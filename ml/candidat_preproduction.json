@@ -1,0 +1,43 @@
+{
+  "sha256": "1c608ef94558dd7dc343ca516b4e06cf760e2b120e6d622affe6eefec2298da3",
+  "entrainement_utc": "2026-11-28T19:57:52.435906+00:00",
+  "dernier_label_entrainement_utc": "2026-11-27T22:38:54.610929+00:00",
+  "modele": "regression_logistique",
+  "seuils": {
+    "PREPRODUCTION": {
+      "courses": 150,
+      "observations": 1500,
+      "prospectives": 30,
+      "completude": 0.8
+    },
+    "PRODUCTION": {
+      "courses": 300,
+      "observations": 3000,
+      "prospectives": 100,
+      "completude": 0.9
+    }
+  },
+  "apprentissage_final": {
+    "observations": 1957,
+    "completes": 1864,
+    "completude": 0.9524782830863566,
+    "criteres": {
+      "Forme PMU": 1864,
+      "Historique comparable": 225,
+      "Distance": 1957,
+      "Discipline": 1957,
+      "Ferrure sourcée": 1957,
+      "Âge": 1957,
+      "Sexe": 1957,
+      "Gains": 1957,
+      "Driver": 435,
+      "Entraîneur": 280,
+      "Tandem cheval-driver": 4,
+      "Comparaison ferrures historiques": 224,
+      "Avis PMU structuré": 0
+    },
+    "courses": 150,
+    "observations_totales": 3279
+  },
+  "rapport": "ml/experiences/20261128T195752435906Z/rapport.json"
+}

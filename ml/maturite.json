@@ -1,11 +1,11 @@
 {
-  "entrainement_utc": "2026-11-23T20:55:31.240657+00:00",
-  "courses": 189,
-  "lignes": 2519,
+  "entrainement_utc": "2026-11-28T19:57:52.435906+00:00",
+  "courses": 258,
+  "lignes": 3379,
   "minimum_courses": 150,
   "minimum_lignes": 1500,
-  "courses_qualifiantes": 90,
-  "observations_qualifiantes": 1197,
+  "courses_qualifiantes": 159,
+  "observations_qualifiantes": 2057,
   "seuils": {
     "PREPRODUCTION": {
       "courses": 150,
@@ -21,26 +21,62 @@
     }
   },
   "couverture": {
-    "observations": 1197,
-    "completes": 1133,
-    "completude": 0.9465329991645781,
+    "observations": 2057,
+    "completes": 1962,
+    "completude": 0.9538162372386971,
     "criteres": {
-      "Forme PMU": 1133,
-      "Historique comparable": 118,
-      "Distance": 1197,
-      "Discipline": 1197,
-      "Ferrure sourcée": 1197,
-      "Âge": 1197,
-      "Sexe": 1197,
-      "Gains": 1197,
-      "Driver": 130,
-      "Entraîneur": 66,
-      "Tandem cheval-driver": 0,
-      "Comparaison ferrures historiques": 88,
+      "Forme PMU": 1962,
+      "Historique comparable": 268,
+      "Distance": 2057,
+      "Discipline": 2057,
+      "Ferrure sourcée": 2057,
+      "Âge": 2057,
+      "Sexe": 2057,
+      "Gains": 2057,
+      "Driver": 513,
+      "Entraîneur": 334,
+      "Tandem cheval-driver": 8,
+      "Comparaison ferrures historiques": 252,
       "Avis PMU structuré": 0
     }
   },
-  "etat": "INSUFFISANT",
+  "etat": "EVALUATION_PROSPECTIVE",
   "maturite": "EXPÉRIMENTAL",
-  "promotion_production": false
+  "promotion_production": false,
+  "version": "1c608ef94558dd7dc343ca516b4e06cf760e2b120e6d622affe6eefec2298da3",
+  "rapport": "ml/experiences/20261128T195752435906Z/rapport.json",
+  "modele": "regression_logistique",
+  "prospective": {
+    "courses": 0,
+    "completude": 0,
+    "moyenne_ml": null,
+    "moyenne_direct": null,
+    "taux_3_sur_3_ml": null,
+    "taux_3_sur_3_direct": null,
+    "taux_au_moins_2_sur_3_ml": null,
+    "taux_au_moins_2_sur_3_direct": null,
+    "comparaison": null
+  },
+  "apprentissage_final": {
+    "observations": 1957,
+    "completes": 1864,
+    "completude": 0.9524782830863566,
+    "criteres": {
+      "Forme PMU": 1864,
+      "Historique comparable": 225,
+      "Distance": 1957,
+      "Discipline": 1957,
+      "Ferrure sourcée": 1957,
+      "Âge": 1957,
+      "Sexe": 1957,
+      "Gains": 1957,
+      "Driver": 435,
+      "Entraîneur": 280,
+      "Tandem cheval-driver": 4,
+      "Comparaison ferrures historiques": 224,
+      "Avis PMU structuré": 0
+    },
+    "courses": 150,
+    "observations_totales": 3279
+  }
 }
