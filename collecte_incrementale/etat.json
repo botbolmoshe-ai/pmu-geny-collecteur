@@ -18255,7 +18255,7 @@
     },
     "2844530": {
       "nom": "MALINE DES ARRIS",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "numero": "4",
       "engagement": "2026-11-27_R1C6",
       "vu_utc": "2026-11-28T21:20:03.411622+00:00",
@@ -18279,19 +18279,48 @@
       "sync_details": {
         "Historique chevaux": {
           "lignes_ajoutees": 1,
-          "cellules_actualisees": 0,
-          "lignes_source": 20
+          "cellules_actualisees": 60,
+          "lignes_source": 21,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 1,
+            "lignes_avant": 40820,
+            "cles_avant": 40820,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 4082,
+            "import_initial_explicite": false,
+            "lignes_attendues": 40821,
+            "lignes_apres": 40821,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
         },
         "Courses & Prévisions": {
           "lignes_ajoutees": 0,
-          "cellules_actualisees": 2,
-          "lignes_source": 1
-        },
-        "Data Quality & KPI": {
-          "indicateurs_actualises": 25
+          "cellules_actualisees": 6,
+          "lignes_source": 3943,
+          "correspondances_geny_verifiees": 3943,
+          "reconciliation_historiques": {
+            "participations_verifiees": 3943,
+            "ecarts_avant": {
+              "nombre_performances": 2,
+              "date_capture": 2
+            },
+            "etats": {
+              "HISTO_OK_NOM_ID": 1109,
+              "HISTO_OK_NOM": 430,
+              "HISTO_NON_COLLECTE": 2225,
+              "HISTO_PARTIEL_GENY": 2,
+              "GENY_IDENTIFIE_CARRIERE_MANQUANTE": 164,
+              "HISTO_PUBLICATION_EN_ATTENTE": 12,
+              "HISTO_AMBIGU": 1
+            }
+          }
         }
       },
-      "sync_utc": "2026-11-14T13:29:47.182554+00:00",
+      "sync_utc": "2026-11-28T21:23:14.771409+00:00",
       "derniere_course_officielle_utc": "2026-11-27T20:18:00+00:00",
       "ferrures_manquantes": 0,
       "depart_a_venir_utc": null,
@@ -109523,7 +109552,7 @@
     }
   },
   "passage_utc": "2026-11-28T21:20:03.411622+00:00",
-  "maj_utc": "2026-11-28T21:22:48.469839+00:00",
+  "maj_utc": "2026-11-28T21:23:14.771477+00:00",
   "bilan": {
     "chevaux_suivis": 3877,
     "tentatives_collecte": 5,
@@ -111514,11 +111543,11 @@
   "sync_kpi_utc": "2026-11-28T21:04:28.844696+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-11-28T21:20:03.411622+00:00",
-    "controle_utc": "2026-11-28T21:22:48.469839+00:00",
+    "controle_utc": "2026-11-28T21:23:14.771477+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
-    "chevaux_confirmes_sheets": 4,
-    "performances_ajoutees_et_confirmees_sheets": 19,
+    "chevaux_confirmes_sheets": 5,
+    "performances_ajoutees_et_confirmees_sheets": 20,
     "requetes_http_geny": 98,
     "requetes_geny_par_ressource": {
       "document": 7,
@@ -111533,8 +111562,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 29.89,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 109.05,
-    "carrieres_publiees_par_heure_cycle": 87.24,
+    "carrieres_validees_par_heure_cycle": 94.06,
+    "carrieres_publiees_par_heure_cycle": 94.06,
     "refus_geny": {
       "403": 0,
       "429": 0
