@@ -20,6 +20,10 @@ on:
         description: 'Découpler l’acquisition de jour et la publication Sheets'
         type: boolean
         default: false
+      publication_seule:
+        description: 'Reprendre la publication des captures sauvegardées dans Git'
+        type: boolean
+        default: false
       date_courses:
         description: 'Date PMU (AAAA-MM-JJ) pour examiner tous les chevaux de cet hippodrome'
         type: string
@@ -41,13 +45,15 @@ concurrency:
   queue: max
 env:
   TZ: Europe/Paris
+  PMU_LOG_COLLECTE: "1"
+  PMU_SHEETS_TAILLE_LOT: ${{ vars.PMU_SHEETS_TAILLE_LOT || 8 }}
 
 jobs:
   historiques:
     permissions:
       contents: write
       actions: write
-    if: inputs.date_courses == '' && inputs.hippodrome == ''
+    if: inputs.date_courses == '' && inputs.hippodrome == '' && !inputs.publication_seule
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency:
@@ -58,6 +64,9 @@ jobs:
       ACQUISITION_INDEPENDANTE: ${{ inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && github.event.schedule == '5,35 7-20 * * *') }}
     outputs:
       publication_independante: ${{ steps.plan.outputs.publication_independante }}
+      recensement_date: ${{ steps.reprise.outputs.date_courses }}
+      recensement_hippodrome: ${{ steps.reprise.outputs.hippodrome }}
+      recensement_archive: ${{ steps.reprise.outputs.archive_execution }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,6 +81,22 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           mkdir -p resultats/incremental
           python -m pmu_geny.persistance_production --restaurer
+      - name: Sélectionner un recensement arrivé à échéance
+        id: reprise
+        if: github.event_name == 'schedule'
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          import os
+          from pathlib import Path
+          from pmu_geny.recensement_historiques import prochain_recensement
+
+          suivi = prochain_recensement(Path('cache_pmu'), datetime.now(timezone.utc))
+          if suivi:
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                  for key in ('date_courses', 'hippodrome', 'archive_execution'):
+                      out.write(f"{key}={suivi.get(key, '')}\n")
+          PY
       - name: Reserver les echeances et respecter la pause avant de charger le navigateur
         id: plan
         run: |
@@ -170,7 +195,7 @@ jobs:
 
   publication:
     needs: historiques
-    if: always() && !cancelled() && needs.historiques.outputs.publication_independante == 'true'
+    if: always() && !cancelled() && (inputs.publication_seule || needs.historiques.outputs.publication_independante == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     concurrency:
@@ -203,7 +228,8 @@ jobs:
         run: python -m pmu_geny.sync_google_sheets
 
   recensement:
-    if: github.event_name == 'workflow_dispatch' && (inputs.date_courses != '' || inputs.hippodrome != '')
+    needs: [historiques, publication]
+    if: always() && !cancelled() && !inputs.publication_seule && ((inputs.date_courses != '' || inputs.hippodrome != '') || needs.historiques.outputs.recensement_date != '')
     permissions:
       contents: write
       actions: write
@@ -213,8 +239,10 @@ jobs:
       group: pmu-donnees-production
       cancel-in-progress: false
       queue: max
-    outputs:
-      reprise_utc: ${{ steps.collecte.outputs.reprise_utc }}
+    env:
+      DATE_COURSES: ${{ inputs.date_courses || needs.historiques.outputs.recensement_date }}
+      HIPPODROME: ${{ inputs.hippodrome || needs.historiques.outputs.recensement_hippodrome }}
+      ARCHIVE_EXECUTION: ${{ inputs.archive_execution || needs.historiques.outputs.recensement_archive }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -224,9 +252,6 @@ jobs:
           python-version: '3.12'
           cache: pip
       - name: Restaurer les données et vérifier le périmètre
-        env:
-          DATE_COURSES: ${{ inputs.date_courses }}
-          HIPPODROME: ${{ inputs.hippodrome }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -241,24 +266,23 @@ jobs:
           python -m pip install -q -r requirements.txt google-auth==2.43.0 requests
           python -m playwright install chromium
       - name: Charger les captures du passage à revalider
-        if: inputs.archive_execution != ''
+        if: env.ARCHIVE_EXECUTION != ''
         uses: actions/download-artifact@v4
         with:
-          name: recensement-historiques-${{ inputs.archive_execution }}-1
-          run-id: ${{ inputs.archive_execution }}
+          name: recensement-historiques-${{ env.ARCHIVE_EXECUTION }}-1
+          run-id: ${{ env.ARCHIVE_EXECUTION }}
           github-token: ${{ github.token }}
           path: archives_recensement
       - name: Examiner chaque cheval et sauvegarder les preuves
         id: collecte
         env:
-          DATE_COURSES: ${{ inputs.date_courses }}
-          HIPPODROME: ${{ inputs.hippodrome }}
-          ARCHIVE_EXECUTION: ${{ inputs.archive_execution }}
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
         run: |
           options=()
-          if [ -n "$ARCHIVE_EXECUTION" ]; then options+=(--archive-recensement archives_recensement); fi
+          if [ -n "$ARCHIVE_EXECUTION" ]; then
+            options+=(--archive-recensement archives_recensement --archive-execution "$ARCHIVE_EXECUTION")
+          fi
           python -m pmu_geny.historiques_incrementaux --publier --date-courses "$DATE_COURSES" --hippodrome "$HIPPODROME" "${options[@]}"
       - name: Demander un cycle PMU réellement dû
         if: steps.collecte.outputs.secours_pmu == 'true' && github.ref == 'refs/heads/main'
@@ -266,7 +290,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/demander_secours_pmu.sh
       - name: Actualiser le référentiel PMU–Geny après le recensement
-        if: steps.collecte.outcome == 'success' && steps.collecte.outputs.secours_pmu != 'true'
+        if: steps.collecte.outcome == 'success' && steps.collecte.outputs.priorite_pmu != 'true'
         env:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
@@ -281,26 +305,3 @@ jobs:
             cache_pmu/collecte_incrementale/recensements/
             resultats/incremental/
           retention-days: 14
-  reprendre_recensement:
-    needs: recensement
-    if: always() && !cancelled() && needs.recensement.outputs.reprise_utc != ''
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - name: Reprendre le lot hors du verrou de production
-        env:
-          REPRISE_UTC: ${{ needs.recensement.outputs.reprise_utc }}
-          GH_TOKEN: ${{ github.token }}
-          DATE_COURSES: ${{ inputs.date_courses }}
-          HIPPODROME: ${{ inputs.hippodrome }}
-          ARCHIVE_EXECUTION: ${{ inputs.archive_execution }}
-        run: |
-          reprise=$(date -u -d "$REPRISE_UTC" +%s)
-          restant=$(( reprise - $(date -u +%s) + 1 ))
-          if [ "$restant" -gt 0 ]; then
-            echo "Prochain passage du lot à partir de $REPRISE_UTC"
-            sleep "$restant"
-          fi
-          gh workflow run historiques-incrementaux.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
-            -f date_courses="$DATE_COURSES" -f hippodrome="$HIPPODROME" -f archive_execution="$ARCHIVE_EXECUTION"

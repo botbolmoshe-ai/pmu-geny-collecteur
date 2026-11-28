@@ -14,7 +14,14 @@ class ConflitPersistance(RuntimeError):
 
 
 def git(root, *args, **kwargs):
-    return subprocess.check_output(['git', '-C', str(root), *args], **kwargs)
+    if os.getenv('PMU_LOG_COLLECTE'):
+        kwargs.setdefault('stderr', subprocess.PIPE)
+    try:
+        return subprocess.check_output(['git', '-C', str(root), *args], **kwargs)
+    except subprocess.CalledProcessError as exc:
+        if exc.stderr:
+            print(exc.stderr.decode(errors='replace'), flush=True)
+        raise
 
 
 def distant(root):

@@ -193,6 +193,7 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
                     horse['historique_complet_au_utc'] = doc.get('extrait_utc')
                     horse['derniere_performance_date'] = max((r.get('date', '') for r in doc['performances']), default='')
                     horse['nombre_performances'] = len(doc['performances'])
+                    horse['nombre_annonce_geny'] = doc['nombre_annonce_geny']
                     from .ferrures_geny import manquantes
                     horse['ferrures_manquantes']=manquantes(doc)
                     horse['collecte'] = 'COMPLET'
@@ -312,7 +313,11 @@ def executer_enfant(horse, out, *, profil=None):
                '--tache', str(task), '--sortie', str(out)]
     if profil:
         command += ['--profil', profil]
-    subprocess.run(command, check=True, timeout=TIMEOUT_COLLECTE)
+    if os.getenv('PMU_LOG_COLLECTE'):
+        with (out/'execution.log').open('w', encoding='utf-8') as journal:
+            subprocess.run(command, check=True, timeout=TIMEOUT_COLLECTE, stdout=journal, stderr=subprocess.STDOUT)
+    else:
+        subprocess.run(command, check=True, timeout=TIMEOUT_COLLECTE)
     return lire(out/'resultat.json')
 
 
@@ -419,7 +424,8 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
     horse.update(id=ident, geny=report['geny'], collecte='COMPLET', sync='A_FAIRE',
                  historique_complet_au_utc=stamp, derniere_verification_utc=stamp,
                  prochaine_verification_utc=(instant(stamp)+timedelta(hours=24)).isoformat(),
-                 nombre_performances=len(doc['performances']), motif_actualisation='', erreur='')
+                 nombre_performances=len(doc['performances']), nombre_annonce_geny=doc['nombre_annonce_geny'],
+                 motif_actualisation='', erreur='')
     # Une collecte validée annule le délai d'échec précédent. Une nouvelle
     # lacune de ferrure ou publication peut ensuite poser son propre délai.
     horse.pop('prochain_essai_utc',None)
@@ -485,7 +491,7 @@ def reinscrire_publications(cache, state, identifiants):
 def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         collect=None, checkpoint=None, sync=None, mode='production', stop_requested=None,
         prochains_depart=False, creneau_reserve=None, nocturne=False, perimetre=None, archive_recensement=None,
-        cadence_geny=None, phase=None):
+        cadence_geny=None, phase=None, archive_execution=None):
     cache = Path(cache)
     now = datetime.now(UTC)
     reprise=None
@@ -501,10 +507,14 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         raise ValueError('PUBLICATION_INCOMPATIBLE_AVEC_ACQUISITION_SEULE')
     queue=reprise.QUEUE if reprise else QUEUE
     associations = {}
+    suivi = None
+    journal_metier = None
     rejeu = {}
     if perimetre:
         from . import recensement_historiques as recensement
         chemin_suivi, suivi = recensement.ouvrir(cache, *perimetre)
+        if archive_execution:
+            suivi['archive_execution'] = archive_execution
         engagements = {f"{suivi['date_courses']}_{course}" for course in suivi['courses']}
         state = alimenter(cache, now, engagements=engagements, associations=associations)
         for contexte, ligne in suivi['chevaux'].items():
@@ -522,6 +532,11 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         if (state.get('sync_kpi') != 'A_REPRENDRE' and prochaine_tache(
                 state, now, {}, phase=phase)[0] is None):
             if not publier or sync or (dernier_controle and now - dernier_controle < timedelta(hours=1)):
+                if os.getenv('PMU_LOG_COLLECTE'):
+                    from .journal_collecte import JournalCollecte
+                    journal_metier = JournalCollecte(cache, state, now, phase=phase)
+                    journal_metier.terminer(state, fin=datetime.now(UTC), sheets=(0, 0),
+                                           motif='AUCUNE_PUBLICATION_DUE')
                 return state
             state['sync_kpi'] = 'A_REPRENDRE'
     else:
@@ -544,6 +559,9 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             state['prochain_acces_geny_utc'] = pause.isoformat()
         else:
             state.pop('prochain_acces_geny_utc', None)
+    if os.getenv('PMU_LOG_COLLECTE'):
+        from .journal_collecte import JournalCollecte
+        journal_metier = JournalCollecte(cache, state, now, phase=phase, suivi=suivi, associations=associations)
     attempts, count, accepted, partials = {}, 0, 0, 0
     sheets_engine = None
     publie_par_lot = publier and sync is None and not reprise
@@ -627,7 +645,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         elif publier or acquisition_seule:
             if reprise:checkpoint_distant(cache,queue=queue)
             else:checkpoint_distant(cache)
-    save()
+    save(distant=not publication_seule)
     syncs = set()
     while deadline is None or time.monotonic() < deadline:
         reason=stop_requested() if stop_requested else None
@@ -774,6 +792,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 else:
                     from .historiques_partiels import conserver
                     if not conserver(cache,horse,report):raise ValueError('HISTORIQUE_NON_VALIDE')
+                    horse.update(nombre_annonce_geny=report.get('nombre_annonce_geny'),
+                                 motifs_incompletude=report.get('motifs', []))
                     partials+=1
                 ident = horse['id']
                 if not reprise and key != ident:
@@ -783,6 +803,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                         for contexte, assoc in associations.items():
                             if assoc == key:
                                 associations[contexte] = ident
+                    if journal_metier:
+                        journal_metier.renommer(key, ident)
                     key = ident
                     attempts[('COLLECTE',key)]=1
                 # Date de vérification != couverture : Geny peut publier la nouvelle course plus tard.
@@ -840,6 +862,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     ligne.update(statut='DEJA_PUBLIE', capture=horse.get('collecte'))
             save()  # Publier les données AVANT toute écriture Sheets.
             if acquisition_seule or horse.get('sync') != 'A_FAIRE':
+                if journal_metier:
+                    journal_metier.suivre(key, horse)
                 continue
             if perimetre and publie_par_lot:
                 captures_du_passage.add(key)
@@ -898,6 +922,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     ajouts_sheets_confirmes += historique.get('lignes_ajoutees', 0)
                 horse.update(sync='OK', sync_utc=datetime.now(UTC).isoformat(), erreur='')
                 horse.pop('prochaine_sync_utc', None)
+                if journal_metier:
+                    journal_metier.suivre(key, horse, publication=True)
                 if reprise and horse.get('collecte')=='COMPLET':reprise.valider_sync(state,horse)
                 if perimetre:
                     for ligne in recensement.lignes_associees(
@@ -912,10 +938,13 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 erreurs_sync += 1
                 horse.update(sync='A_FAIRE', erreur=f'{type(exc).__name__}: {exc}',
                              prochaine_sync_utc=(datetime.now(UTC)+timedelta(minutes=10)).isoformat())
+                if journal_metier:
+                    journal_metier.suivre(key, horse, echec_publication=True)
                 if perimetre:
                     for ligne in recensement.lignes_associees(
                             suivi, associations, key, *recensement.PUBLICATIONS_A_REPRENDRE):
-                        ligne.update(statut='PUBLICATION_A_REPRENDRE', motif=type(exc).__name__)
+                        ligne.update(statut='PUBLICATION_A_REPRENDRE', motif=horse['erreur'],
+                                     reprise_utc=horse['prochaine_sync_utc'])
                 from .controle_sync_sheets import BlocageSynchronisation
                 from .moteur_sheets import SynchronisationOccupee
                 if not perimetre and isinstance(exc,(BlocageSynchronisation,SynchronisationOccupee)):
@@ -927,6 +956,10 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             raise incident_bloquant
     if not publication_seule:
         state.setdefault('motif_fin_passage', 'BUDGET_TEMPS_ATTEINT')
+    if perimetre:
+        suivi.update(motif_fin_passage=state['motif_fin_passage'],
+                     prochain_acces_geny_utc=state.get('prochain_acces_geny_utc'))
+        suivi['reprise_utc'] = recensement.date_reprise(suivi, datetime.now(UTC))
     if prochains_depart and not reprise:
         from .preparation_prochaines import appliquer
         appliquer(cache,state,datetime.now(UTC),nocturne=nocturne)
@@ -953,11 +986,14 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         from .moteur_sheets import SynchroniseurSheets
         if sheets_engine is None:sheets_engine=SynchroniseurSheets(cache,os.environ['GOOGLE_SHEETS_ID'])
         try:
-            controle = sheets_engine.synchroniser_correspondances(include_kpi=True, reprises=not reprise)
-            if not reprise:
+            if reprise:
+                sheets_engine.synchroniser_correspondances()
+                state['sync_kpi_details'] = sheets_engine.synchroniser_kpi()
+            else:
+                controle = sheets_engine.synchroniser_correspondances(include_kpi=True, reprises=True)
                 reinscrire_publications(cache, state, controle.pop('publications_a_reprendre', []))
-            controle.pop('Courses & Prévisions', None)
-            state['sync_kpi_details'] = controle
+                controle.pop('Courses & Prévisions', None)
+                state['sync_kpi_details'] = controle
             attente = sum(h.get('sync') == 'A_FAIRE' for h in state['chevaux'].values())
             state['bilan']['synchronisations_en_attente'] = attente
             if attente:
@@ -969,6 +1005,12 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             raise
         finally:sheets_engine.fermer()
     save()
+    if journal_metier:
+        for key in captures_du_passage:
+            journal_metier.suivre(key, state['chevaux'][key])
+        sheets = (sheets_engine.session.lectures, sheets_engine.session.ecritures) if sheets_engine else (0, 0)
+        journal_metier.terminer(state, fin=datetime.now(UTC), sheets=sheets,
+                               motif=motif if publication_seule else state['motif_fin_passage'])
     if publication_seule and erreurs_sync:
         raise RuntimeError(f'PUBLICATIONS_SHEETS_A_REPRENDRE : {erreurs_sync}')
     return suivi if perimetre else state
@@ -988,9 +1030,12 @@ def main():
     parser.add_argument('--date-courses')
     parser.add_argument('--hippodrome')
     parser.add_argument('--archive-recensement', type=Path)
+    parser.add_argument('--archive-execution')
     args = parser.parse_args()
     if args.archive_recensement and not args.date_courses:
         parser.error('--archive-recensement exige le périmètre du recensement')
+    if args.archive_execution and (not args.archive_recensement or not args.archive_execution.isdigit()):
+        parser.error('--archive-execution exige un numéro de passage et des archives locales')
     if bool(args.date_courses) != bool(args.hippodrome):
         parser.error('--date-courses et --hippodrome doivent être fournis ensemble')
     if args.max_minutes < 1 or (args.max_chevaux is not None and args.max_chevaux < 1):
@@ -1022,26 +1067,23 @@ def main():
     if args.date_courses:
         # Un recensement ne peut pas monopoliser le verrou de production.
         from .echeances_production import besoin_pmu, planifier
+        from .recensement_historiques import date_reprise
 
         sortie_actions = os.getenv('GITHUB_OUTPUT')
         cache = Path(args.cache)
         suivi = run(cache, max_minutes=7, publier=True,
                     stop_requested=lambda: besoin_pmu(cache, datetime.now(UTC)),
                     perimetre=(args.date_courses, args.hippodrome),
-                    archive_recensement=args.archive_recensement)
+                    archive_recensement=args.archive_recensement, archive_execution=args.archive_execution)
         print('BILAN_RECENSEMENT ' + json.dumps(suivi['bilan'], ensure_ascii=False))
         motif = suivi['motif_fin_passage']
-        reprise = None
-        if motif == 'COOLDOWN':
-            reprise = suivi.get('prochain_acces_geny_utc')
-        elif motif in {'BUDGET_TEMPS_ATTEINT', 'ECHEANCE_PMU_PRIORITAIRE', 'CADENCE_GENY_DIFFEREE',
-                      'PUBLICATION_DIFFEREE'}:
-            reprise = (datetime.now(UTC) + timedelta(minutes=15)).isoformat()
+        reprise = suivi.get('reprise_utc') or date_reprise(suivi, datetime.now(UTC))
         if sortie_actions:
             secours = (motif == 'ECHEANCE_PMU_PRIORITAIRE'
                        and planifier(cache, datetime.now(UTC))['secours_pmu'])
             with open(sortie_actions, 'a') as output:
                 output.write(f"secours_pmu={str(secours).lower()}\n")
+                output.write(f"priorite_pmu={str(motif == 'ECHEANCE_PMU_PRIORITAIRE').lower()}\n")
                 if reprise:
                     output.write(f'reprise_utc={reprise}\n')
         return

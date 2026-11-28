@@ -3,15 +3,19 @@
 ## Processus
 
 Le pilote `test/boucle-historiques-courus` (c08feed) a enregistré 163 historiques
-validés et synchronisés. Son principe est repris : un cheval, un processus neuf,
-validation, sauvegarde distante, Sheets, puis le suivant. Le clic sur le nom exact
-et la conservation du code source `Dpg` sont repris du pilote.
+validés et synchronisés. La collecte valide chaque fiche et sauvegarde la capture
+à distance avant publication. Le moteur Sheets relit les clés et les valeurs
+écrites par lot. La taille du lot est configurable dans `PMU_SHEETS_TAILLE_LOT`
+et vaut 8 par défaut.
 
 Le workflow `historiques-incrementaux.yml` prévoit un passage aux minutes 12
 et 42 entre 21 h et 7 h, et aux minutes 05 et 35 entre 7 h et 21 h,
 heure de Paris. L'heure réelle de début détermine le mode si GitHub retarde un
 passage. La nuit, la file des partants à venir passe avant le rattrapage du stock.
 Le passage manuel garde sa durée configurable (20 minutes au maximum).
+L’entrée manuelle `publication_seule` rejoue les écritures Sheets depuis Git.
+Les recensements ciblés gardent leur échéance dans leur checkpoint et reprennent
+au premier passage planifié éligible, après les traitements prioritaires.
 
 Le jour, le workflow **02 — Geny Collecte incrémentale** sauvegarde d’abord
 les captures dans sa file durable. Un job distinct reprend cette file pour la

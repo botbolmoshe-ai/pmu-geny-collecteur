@@ -110,9 +110,13 @@ class WorkflowSyntaxTests(unittest.TestCase):
                               if step.get('env', {}).get('PMU_SUPERVISION_ONLY') == 'referentiel')
         self.assertGreater(recensement['steps'].index(maj_referentiel),
                            recensement['steps'].index(secours_recensement))
-        self.assertIn("steps.collecte.outputs.secours_pmu != 'true'", maj_referentiel['if'])
-        reprise = historique['jobs']['reprendre_recensement']
-        self.assertIn("always() && !cancelled() && needs.recensement.outputs.reprise_utc != ''", reprise['if'])
+        self.assertIn("steps.collecte.outputs.priorite_pmu != 'true'", maj_referentiel['if'])
+        self.assertIn('needs.historiques.outputs.recensement_date', recensement['if'])
+        self.assertEqual(recensement['needs'], ['historiques', 'publication'])
+        self.assertIn('inputs.publication_seule', publier['if'])
+        self.assertNotIn('reprendre_recensement', historique['jobs'])
+        self.assertIn({'cron': '5,35 7-20 * * *', 'timezone': 'Europe/Paris'},
+                      historique.get('on', historique.get(True))['schedule'])
         script_secours = Path(__file__).resolve().parents[1] / secours['run'].removeprefix('bash ')
         relais = pmu['jobs']['traiter-course']['steps'][-1]['run']
         commandes = '''gh() {

@@ -555,7 +555,7 @@ def prochaine_tache(state,now,attempts):
     protected=set(state.get('noms_partants_proteges',[]))
     for key,h in state['chevaux'].items():
         if h.get('cible_equivalente_a') or h.get('autre_contexte_meme_nom') or h.get('nom_passe_en_conflit'):continue
-        if nom_normalise(h.get('nom')) in protected:continue
+        if h.get('sync') == 'A_FAIRE' or nom_normalise(h.get('nom')) in protected:continue
         if (h.get('rattrapage_complet_au_utc') and not h.get('ferrures_manquantes')) or not h.get('motif_actualisation'):continue
         if h.get('collecte') == 'IDENTITE_A_VERIFIER':continue
         if h.get('collecte') == 'LIEN_GENY_A_RESOUDRE' and not h.get('recherche_geny_par_nom'):continue
