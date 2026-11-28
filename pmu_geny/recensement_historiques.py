@@ -6,7 +6,7 @@ import re
 
 from .liaison_chevaux_v22 import nom_normalise
 
-PUBLICATIONS_A_REPRENDRE = frozenset({'A_PUBLIER', 'PUBLICATION_A_REPRENDRE'})
+PUBLICATIONS_A_REPRENDRE = frozenset({'A_PUBLIER', 'PUBLICATION_A_REPRENDRE', 'PUBLICATION_NON_PROUVEE'})
 
 
 def ouvrir(cache, jour, hippodrome):

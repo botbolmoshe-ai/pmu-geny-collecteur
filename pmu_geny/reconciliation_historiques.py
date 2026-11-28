@@ -152,6 +152,10 @@ class ReconciliationHistoriques:
         return diagnostics, anomalies
 
 
+    def publications_a_reprendre(self):
+        return [ident for ident in self.journal
+                if self.historique(ident)[0] == 'HISTO_PUBLICATION_EN_ATTENTE']
+
     def stock_entry(self, horse):
         from .rattrapage_historiques import contexte_verifiable, engagement_canonique
 

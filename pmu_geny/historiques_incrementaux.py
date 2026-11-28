@@ -26,6 +26,7 @@ from .liaison_chevaux_v22 import nom_geny_concordant, nom_normalise
 
 UTC = timezone.utc
 QUEUE = Path('collecte_incrementale/etat.json')
+REPRISE_FERRURES = timedelta(hours=2)
 
 
 def lire(path, default=None):
@@ -181,8 +182,9 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
                 horse['course_url'] = 'https://www.geny.com/course/'+cid[5:]+'/partants-pronostics'
             if not horse.get('geny') and horse.get('course_url'):
                 from .liens_geny_course import pour_cheval
-                link=pour_cheval(cache,code,number,name,now,horse['course_url'])
-                if link:horse['geny']=link
+                lien_course = pour_cheval(cache, code, number, name, now, horse['course_url'])
+                if lien_course and (not ident or ident == lien_course['id']):
+                    horse['geny'] = lien_course
             if ident:
                 horse['id'] = ident
                 doc = capture_valide(cache, ident)
@@ -355,6 +357,12 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
         raise ValueError('IDENTIFIANT_NON_CONCORDANT')
     source = Path(report['dossier'])
     doc = lire(source/'historique_geny.json')
+    from .identites_chevaux import source_identifiant
+    if (str(doc.get('identifiant_cheval', ident)) != ident
+            or source_identifiant(ident, doc.get('source_url')) != 'geny'
+            or not nom_geny_concordant(horse.get('nom'), report['geny'])
+            or doc.get('nom') and nom_normalise(doc['nom']) != nom_normalise(report['geny']['nom'])):
+        raise ValueError('IDENTITE_CAPTURE_GENY_NON_CONCORDANTE')
     if classifier(doc)[0] != 'COMPLET' or not instant(doc.get('extrait_utc')):
         raise ValueError('CONTENU_OU_DATE_NON_VALIDE')
     if instant(doc['extrait_utc']) > datetime.now(UTC):
@@ -418,7 +426,7 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
     horse['ferrures_manquantes']=doc['ferrures_manquantes']
     if doc['ferrures_manquantes']:
         horse['motif_actualisation']='FERRURES_HISTORIQUES_A_COMPLETER'
-        horse['prochain_essai_utc']=(datetime.now(UTC)+timedelta(hours=6)).isoformat()
+        horse['prochain_essai_utc'] = (datetime.now(UTC) + REPRISE_FERRURES).isoformat()
     horse['derniere_performance_date'] = max((r.get('date', '') for r in doc['performances']), default='')
     journal = lire(cache/'etat_persistant.json', {'version': 1, 'chevaux': {}})
     journal.setdefault('chevaux', {})[ident] = {**journal.get('chevaux', {}).get(ident, {}),
@@ -453,6 +461,25 @@ def checkpoint_distant(cache, *, queue=QUEUE, root=None):
                                   'historiques_versions', 'manifestes', 'sources_geny/liens',
                                   'sources_geny/identites', 'etat_persistant.json'),
                    message='PMU : checkpoint collecte incrementale')
+
+
+def reinscrire_publications(cache, state, identifiants):
+    """Remettre en file Sheets les captures signalées absentes à la relecture."""
+    journal = lire(cache/'etat_persistant.json').get('chevaux', {})
+    for ident in identifiants:
+        horse = state['chevaux'].setdefault(ident, {})
+        if horse.get('sync') == 'A_FAIRE':
+            continue
+        doc = capture_valide(cache, ident)
+        if not doc:
+            continue
+        name = doc.get('nom') or journal[ident].get('nom')
+        if not name:
+            continue
+        horse.update(id=ident, nom=horse.get('nom') or name,
+                     geny={'id': ident, 'nom': name, 'url_geny': doc['source_url']},
+                     collecte='COMPLET', sync='A_FAIRE', nombre_performances=len(doc['performances']),
+                     historique_complet_au_utc=doc['extrait_utc'])
 
 
 def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
@@ -491,9 +518,12 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         state = lire(cache/queue, {'version': 1, 'chevaux': {}})
         if state.get('version') != 1 or not isinstance(state.get('chevaux'), dict):
             raise ValueError('FILE_INCREMENTALE_INCOMPATIBLE')
-        if state.get('sync_kpi') != 'A_REPRENDRE' and prochaine_tache(
-                state, now, {}, phase=phase)[0] is None:
-            return state
+        dernier_controle = instant(state.get('sync_kpi_utc'))
+        if (state.get('sync_kpi') != 'A_REPRENDRE' and prochaine_tache(
+                state, now, {}, phase=phase)[0] is None):
+            if not publier or sync or (dernier_controle and now - dernier_controle < timedelta(hours=1)):
+                return state
+            state['sync_kpi'] = 'A_REPRENDRE'
     else:
         state = reprise.preparer(cache,now) if reprise else alimenter(cache, now)
     if not publication_seule:
@@ -627,6 +657,15 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             state['motif_fin_passage']='MAX_CHEVAUX_ATTEINT'
             break
         horse = state['chevaux'][key]
+        if (perimetre and action == 'COLLECTE' and not archive_recensement and horse.get('id')
+                and (horse.get('sync') == 'A_FAIRE' or
+                     (horse.get('collecte') == 'COMPLET' and not horse.get('motif_actualisation')))):
+            for ligne in recensement.lignes_associees(suivi, associations, key, 'A_EXAMINER'):
+                ligne.update(statut='A_PUBLIER', capture=horse.get('collecte'), id_geny=horse['id'],
+                             capture_reutilisee=True)
+            horse['sync'] = 'A_FAIRE'
+            save()
+            continue
         recherche_bloquee = (action == 'COLLECTE' and executor_reel and not capture_archivee
                              and recherche_bloquee_avant_navigation(horse))
         if action == 'COLLECTE' and cadence and not capture_archivee and not recherche_bloquee:
@@ -801,8 +840,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 raise RuntimeError('SYNCHRONISATION_NON_CONFIGUREE')
             historique = horse.get('sync_details', {}).get('Historique chevaux', {})
             publication_provee = historique.get('controle', {}).get('statut') == 'VALIDE'
-            if (publication_seule and sync is None and not publication_provee
-                    and horse.get('nombre_performances') != 0):
+            sans_carriere = horse.get('collecte') == 'COMPLET' and horse.get('nombre_performances') == 0
+            if sync is None and not publication_provee and not sans_carriere:
                 raise RuntimeError('RELECTURE_HISTORIQUE_SHEETS_NON_PROUVEE')
             if publication_provee:
                 sync_confirmees.add(str(horse.get('id') or key))
@@ -816,7 +855,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     preuve = historique.get('controle', {}).get('statut') == 'VALIDE'
                     if preuve:
                         ligne.pop('motif', None)
-                    ligne.update(statut='PUBLIE' if preuve else 'PUBLICATION_NON_PROUVEE',
+                    ligne.update(statut='PUBLIE' if preuve else 'IDENTIFIE_SANS_CARRIERE',
                                  publication_utc=horse['sync_utc'] if preuve else None,
                                  performances_ajoutees=historique.get('lignes_ajoutees', 0) if preuve else 0)
         except Exception as exc:
@@ -858,8 +897,16 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         from .moteur_sheets import SynchroniseurSheets
         if sheets_engine is None:sheets_engine=SynchroniseurSheets(cache,os.environ['GOOGLE_SHEETS_ID'])
         try:
-            sheets_engine.synchroniser_correspondances()
+            if reprise:
+                sheets_engine.synchroniser_correspondances()
+            else:
+                controle = sheets_engine.synchroniser_correspondances(reprises=True)
+                reinscrire_publications(cache, state, controle.get('publications_a_reprendre', []))
             state['sync_kpi_details']=sheets_engine.synchroniser_kpi()
+            attente = sum(h.get('sync') == 'A_FAIRE' for h in state['chevaux'].values())
+            state['bilan']['synchronisations_en_attente'] = attente
+            if attente:
+                state['statut'] = 'PARTIEL_REPRENABLE'
             state['sync_kpi']='OK'
             state['sync_kpi_utc']=datetime.now(UTC).isoformat()
         except Exception:

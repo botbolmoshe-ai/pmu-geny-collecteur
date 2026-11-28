@@ -8,7 +8,7 @@ validation, sauvegarde distante, Sheets, puis le suivant. Le clic sur le nom exa
 et la conservation du code source `Dpg` sont repris du pilote.
 
 Le workflow `historiques-incrementaux.yml` prévoit un passage aux minutes 12
-et 42 entre 21 h et 7 h, et aux minutes 05, 20, 35 et 50 entre 7 h et 21 h,
+et 42 entre 21 h et 7 h, et aux minutes 05 et 35 entre 7 h et 21 h,
 heure de Paris. L'heure réelle de début détermine le mode si GitHub retarde un
 passage. La nuit, la file des partants à venir passe avant le rattrapage du stock.
 Le passage manuel garde sa durée configurable (20 minutes au maximum).
@@ -51,6 +51,7 @@ Une fois la dernière course passée effectivement couverte, l'absence de nouvel
 engagement évite une consultation quotidienne inutile. Une arrivée non encore
 publiée dans la carrière Geny reste `PUBLICATION_GENY_EN_ATTENTE`, retentable
 après six heures ; une simple consultation réussie ne prouve pas cette couverture.
+Les ferrures historiques manquantes sont retentées après deux heures.
 
 Entre 21 h et 7 h, heure de Paris, les partants sans historique complet daté sont
 prioritaires : engagements du jour et du lendemain, puis partants récents encore

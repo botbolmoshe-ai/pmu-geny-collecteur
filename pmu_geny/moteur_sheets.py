@@ -356,8 +356,10 @@ class SynchroniseurSheets:
         diagnostics, anomalies = {}, {}
         if tab == 'Courses & Prévisions' and reconciliation is not None:
             from .reconciliation_historiques import CHAMPS_HISTORIQUE, ReconciliationHistoriques
-            diagnostics, anomalies = ReconciliationHistoriques(
-                self.cache, reconciliation['historique']).participations(existing, incoming)
+            reconciliation_moteur = ReconciliationHistoriques(self.cache, reconciliation['historique'])
+            diagnostics, anomalies = reconciliation_moteur.participations(existing, incoming)
+            if reconciliation.get('reprises'):
+                reconciliation['publications_a_reprendre'] = reconciliation_moteur.publications_a_reprendre()
             # Seule la projection courante possède ces champs de restitution.
             legacy = CHAMPS_HISTORIQUE | {CHAMP, '_note_correspondance_geny'}
             incoming = {key: {field: value for field, value in row.items() if field not in legacy}
@@ -654,11 +656,11 @@ class SynchroniseurSheets:
         return [{name: depuis_nombre(name, value) for name, value in row.items()} for row in rows]
 
     def synchroniser_tables(self,source,*,scope,full_source=False,allow_structure=False,
-                            kpi_source=None,reconcilier=False):
+                            kpi_source=None,reconcilier=False,reprises=False):
         start=time.monotonic();before=(self.session.lectures,self.session.ecritures)
         with verrou_local(self.spreadsheet):
             tables=self.metadata();counts={}
-            reconciliation = {} if reconcilier else None
+            reconciliation = {'reprises': reprises} if reconcilier else None
             # Vérifier l'historique avant toute publication dans les autres onglets.
             for tab,incoming in sorted(source.items(),key=lambda item:item[0]!=HISTORY):
                 if tab not in tables:raise ErreurSynchronisation('Onglet absent : '+tab)
@@ -675,6 +677,8 @@ class SynchroniseurSheets:
         print('SHEETS_MOTEUR_UNIQUE '+json.dumps({'perimetre':scope,
             'lectures_api':self.session.lectures-before[0],'ecritures_api':self.session.ecritures-before[1],
             'duree_secondes':round(time.monotonic()-start,3)},ensure_ascii=False),flush=True)
+        if reprises:
+            counts['publications_a_reprendre'] = reconciliation.get('publications_a_reprendre', [])
         return counts
 
     def synchroniser_cycle(self,include_kpi=True):
@@ -731,10 +735,10 @@ class SynchroniseurSheets:
                 'ids_couverts':[ident for ident,wanted in expected.items() if wanted<=keys],
                 'lignes_historique':len(rows),'controle':control}
 
-    def synchroniser_correspondances(self, *, include_kpi=False):
+    def synchroniser_correspondances(self, *, include_kpi=False, reprises=False):
         """Actualiser les diagnostics courants sur les lignes déjà publiées."""
         return self.synchroniser_tables({'Courses & Prévisions': {}}, scope='CORRESPONDANCES_GENY',
-            reconcilier=True, kpi_source=self.source() if include_kpi else None)
+            reconcilier=True, reprises=reprises, kpi_source=self.source() if include_kpi else None)
 
     def synchroniser_kpi(self):
         with verrou_local(self.spreadsheet):return self._synchroniser_kpi(self.metadata(),self.source(),relire_courses=True)
