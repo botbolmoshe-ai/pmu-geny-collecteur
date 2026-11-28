@@ -109601,7 +109601,7 @@
     },
     "2860284": {
       "nom": "MAGIQUE HAUFOR",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "numero": "6",
       "engagement": "2026-11-27_R1C6",
       "vu_utc": "2026-11-28T21:20:03.411622+00:00",
@@ -109632,11 +109632,57 @@
       "nombre_performances": 13,
       "erreur": "",
       "ferrures_manquantes": 0,
-      "derniere_performance_date": "2026-11-27"
+      "derniere_performance_date": "2026-11-27",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 13,
+          "cellules_actualisees": 0,
+          "lignes_source": 13,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 13,
+            "lignes_avant": 40840,
+            "cles_avant": 40840,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 4084,
+            "import_initial_explicite": false,
+            "lignes_attendues": 40853,
+            "lignes_apres": 40853,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        },
+        "Courses & Prévisions": {
+          "lignes_ajoutees": 0,
+          "cellules_actualisees": 8,
+          "lignes_source": 3943,
+          "correspondances_geny_verifiees": 3943,
+          "reconciliation_historiques": {
+            "participations_verifiees": 3943,
+            "ecarts_avant": {
+              "statut_historique": 2,
+              "nombre_performances": 2,
+              "date_capture": 2
+            },
+            "etats": {
+              "HISTO_OK_NOM_ID": 1111,
+              "HISTO_OK_NOM": 431,
+              "HISTO_NON_COLLECTE": 2225,
+              "HISTO_PARTIEL_GENY": 2,
+              "GENY_IDENTIFIE_CARRIERE_MANQUANTE": 161,
+              "HISTO_PUBLICATION_EN_ATTENTE": 12,
+              "HISTO_AMBIGU": 1
+            }
+          }
+        }
+      },
+      "sync_utc": "2026-11-28T21:24:28.232135+00:00"
     }
   },
   "passage_utc": "2026-11-28T21:20:03.411622+00:00",
-  "maj_utc": "2026-11-28T21:24:02.487905+00:00",
+  "maj_utc": "2026-11-28T21:24:28.232207+00:00",
   "bilan": {
     "chevaux_suivis": 3877,
     "tentatives_collecte": 7,
@@ -111627,11 +111673,11 @@
   "sync_kpi_utc": "2026-11-28T21:04:28.844696+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-11-28T21:20:03.411622+00:00",
-    "controle_utc": "2026-11-28T21:24:02.487905+00:00",
+    "controle_utc": "2026-11-28T21:24:28.232207+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
-    "chevaux_confirmes_sheets": 6,
-    "performances_ajoutees_et_confirmees_sheets": 39,
+    "chevaux_confirmes_sheets": 7,
+    "performances_ajoutees_et_confirmees_sheets": 52,
     "requetes_http_geny": 108,
     "requetes_geny_par_ressource": {
       "document": 9,
@@ -111646,8 +111692,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 39.44,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 105.41,
-    "carrieres_publiees_par_heure_cycle": 90.35,
+    "carrieres_validees_par_heure_cycle": 95.16,
+    "carrieres_publiees_par_heure_cycle": 95.16,
     "refus_geny": {
       "403": 0,
       "429": 0
