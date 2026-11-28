@@ -109856,7 +109856,7 @@
     },
     "2826121": {
       "nom": "MISS MOCCA",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "numero": "11",
       "engagement": "2026-11-27_R1C6",
       "vu_utc": "2026-11-28T21:20:03.411622+00:00",
@@ -109887,11 +109887,57 @@
       "nombre_performances": 11,
       "erreur": "",
       "ferrures_manquantes": 0,
-      "derniere_performance_date": "2026-11-27"
+      "derniere_performance_date": "2026-11-27",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 11,
+          "cellules_actualisees": 0,
+          "lignes_source": 11,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 11,
+            "lignes_avant": 40883,
+            "cles_avant": 40883,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 4089,
+            "import_initial_explicite": false,
+            "lignes_attendues": 40894,
+            "lignes_apres": 40894,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        },
+        "Courses & Prévisions": {
+          "lignes_ajoutees": 0,
+          "cellules_actualisees": 4,
+          "lignes_source": 3943,
+          "correspondances_geny_verifiees": 3943,
+          "reconciliation_historiques": {
+            "participations_verifiees": 3943,
+            "ecarts_avant": {
+              "statut_historique": 1,
+              "nombre_performances": 1,
+              "date_capture": 1
+            },
+            "etats": {
+              "HISTO_OK_NOM_ID": 1113,
+              "HISTO_OK_NOM": 431,
+              "HISTO_NON_COLLECTE": 2225,
+              "HISTO_PARTIEL_GENY": 2,
+              "GENY_IDENTIFIE_CARRIERE_MANQUANTE": 159,
+              "HISTO_PUBLICATION_EN_ATTENTE": 12,
+              "HISTO_AMBIGU": 1
+            }
+          }
+        }
+      },
+      "sync_utc": "2026-11-28T21:27:32.380082+00:00"
     }
   },
   "passage_utc": "2026-11-28T21:20:03.411622+00:00",
-  "maj_utc": "2026-11-28T21:27:07.270702+00:00",
+  "maj_utc": "2026-11-28T21:27:32.380149+00:00",
   "bilan": {
     "chevaux_suivis": 3877,
     "tentatives_collecte": 12,
@@ -111882,11 +111928,11 @@
   "sync_kpi_utc": "2026-11-28T21:04:28.844696+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-11-28T21:20:03.411622+00:00",
-    "controle_utc": "2026-11-28T21:27:07.270702+00:00",
+    "controle_utc": "2026-11-28T21:27:32.380149+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 12,
-    "chevaux_confirmes_sheets": 11,
-    "performances_ajoutees_et_confirmees_sheets": 82,
+    "chevaux_confirmes_sheets": 12,
+    "performances_ajoutees_et_confirmees_sheets": 93,
     "requetes_http_geny": 135,
     "requetes_geny_par_ressource": {
       "document": 14,
@@ -111901,8 +111947,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 64.17,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 101.92,
-    "carrieres_publiees_par_heure_cycle": 93.43,
+    "carrieres_validees_par_heure_cycle": 96.22,
+    "carrieres_publiees_par_heure_cycle": 96.22,
     "refus_geny": {
       "403": 0,
       "429": 0
