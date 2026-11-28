@@ -89,7 +89,7 @@ def priorite_engagement(horse,now,*,manquant):
     return 0 if future else 1
 
 
-def course_geny_connue(cache,engagement):
+def course_geny_connue(cache,engagement,*,observation=None):
     """Rapprocher un engagement à partir des seules preuves déjà sauvegardées."""
     cache=Path(cache)
     match=re.fullmatch(r'(\d{4}-\d{2}-\d{2})_R(\d+)C(\d+)',engagement)
@@ -110,7 +110,7 @@ def course_geny_connue(cache,engagement):
                 cid='GENY-'+str(decision['geny_id'])
     if not cid:
         from .identites_chevaux import course_verifiee
-        cid = course_verifiee(engagement)
+        cid = course_verifiee(engagement, observation=observation)
     return cid if re.fullmatch(r'GENY-\d+',str(cid)) else ''
 
 

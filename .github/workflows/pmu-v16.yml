@@ -110,6 +110,10 @@ jobs:
           print('COURSE ID',m.group(1))
           PYVALID
           python -m pmu_geny.persistance_production --restaurer
+      - name: Relever la couverture historique du jour
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: python -m pmu_geny.couverture_historique
       - name: Planifier le cycle horaire et les echeances H-3 H-2
         id: plan
         env:

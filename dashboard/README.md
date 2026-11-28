@@ -59,3 +59,10 @@ porte sur l'écart de chevaux retrouvés par course.
 ### Performance
 
 Deux barres horizontales TOP3 direct / TOP3 ML, période et hippodrome filtrables, courbes quotidiennes ou cumulées. Les deux méthodes sont comparées exclusivement sur les mêmes courses possédant deux matchings publiés et vérifiés. Les résultats manquants sont exclus, jamais convertis en zéro. Chaque course contribue au même poids ; aucun pronostic n'est recalculé et aucune écriture Sheets n'est effectuée.
+
+La couverture historique compare les chevaux partants distincts disposant d’une
+carrière Geny complète aux partants distincts du jour. Le cycle PMU publie les
+compteurs sur `pmu-data/qualite/couverture_historique.json`. Le point provisoire
+est remplacé par le relevé de l’état durable à 21 h, heure de Paris. Les journées
+sans effectif vérifiable restent absentes. Streamlit utilise une lecture GitHub
+mise en cache dans Performance.

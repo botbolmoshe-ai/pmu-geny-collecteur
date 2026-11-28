@@ -82,7 +82,7 @@ def etablir(cache, course, participants=None, *, index=None, observation=None):
     ids_pmu = {str(h.get('numero', h.get('numPmu'))): h.get('id_pmu')
                for h in participants or [] if isinstance(h, dict)}
     counts = Counter(nom_normalise(name) for name in names.values())
-    cid = course_geny_connue(cache, f"{course['date']}_{course['code']}")
+    cid = course_geny_connue(cache, f"{course['date']}_{course['code']}", observation=observation)
     if cid:
         manifest = load(cache/'manifestes'/f'{cid}.json', {}) or {}
         for block in manifest.get('courses', []):

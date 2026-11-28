@@ -10,6 +10,7 @@ from trot_analytics.logic import couverture_reunions, records, selected, number,
 from trot_analytics.quality import render_quality
 from trot_analytics.correspondance_geny import COLONNE as COLONNE_GENY, STATUTS as STATUTS_GENY, libelle_historique, statut_ligne
 from trot_analytics.performance import render_performance
+from trot_analytics.couverture_historique import lire_couverture, render_couverture
 from trot_analytics.observations import tableau_geny, tableau_observations
 from trot_analytics.usages import GENY_HISTORIQUE, IPR
 from trot_analytics.profils import (
@@ -151,6 +152,7 @@ toolbar=st.columns(2)
 if toolbar[0].button("Actualiser"):
     read_registry.clear()
     read_geny_history.clear()
+    lire_couverture.clear()
 if toolbar[1].button("Déconnexion"):
     st.session_state.authenticated=False
     st.rerun()
@@ -405,6 +407,7 @@ elif page=="Résultats":
             st.plotly_chart(px.bar(both,x="Course",y=["Direct (%)","ML (%)"],barmode="group",range_y=[0,100]),use_container_width=True)
         else: st.info("Pas encore de comparaison ML/direct vérifiable sur un périmètre commun.")
 elif page=="Performance":
+    render_couverture(now)
     render_performance(results,now)
 elif page=="Historique":
     render_geny(page)

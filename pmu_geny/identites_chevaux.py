@@ -59,10 +59,10 @@ def courses_verifiees():
     return json.loads(REGISTRE.read_text(encoding='utf-8')).get('courses_verifiees', [])
 
 
-def course_verifiee(engagement):
+def course_verifiee(engagement, *, observation=None):
     from .echeances_production import instant
 
-    now = datetime.now(timezone.utc)
+    now = observation or datetime.now(timezone.utc)
     matches = {course[1] for proof in courses_verifiees()
                if proof.get('engagement') == engagement and proof.get('http') == 200
                and (stamp := instant(proof.get('capture_utc'))) and stamp <= now
@@ -123,7 +123,7 @@ def cle_inter_sources(row):
 class IndexGeny:
     """Index des preuves d'identité, commun aux collecteurs et aux lecteurs."""
 
-    def __init__(self, cache, *, observations=None):
+    def __init__(self, cache, *, observations=None, observation=None):
         from collections import defaultdict
         from .ml_v19 import load
 
@@ -136,6 +136,8 @@ class IndexGeny:
         self.cache = Path(cache)
         journal = (load(self.cache/'etat_persistant.json', {}) or {}).get('chevaux', {})
         for proof in correspondances():
+            if observation and datetime.fromisoformat(proof['verification_utc']) > observation:
+                continue
             self.ajouter(proof['nom'], proof['identifiants']['geny'], proof['url_geny'], 'REGISTRE_VERIFIE')
         if observations is None:
             snapshot = load(self.cache/'rattrapage_historiques/inventaire_sheets.json', {}) or {}
@@ -176,7 +178,7 @@ class IndexGeny:
             source = urlparse(proof.get('source_url') or '')
             match = re.match(r'/course/(\d+)(?:\D|$)', source.path)
             if (proof.get('engagement') != engagement or proof.get('http') != 200 or not stamp
-                    or stamp > datetime.now(timezone.utc) or source.scheme != 'https'
+                    or stamp > (observation or datetime.now(timezone.utc)) or source.scheme != 'https'
                     or source.hostname not in ('geny.com', 'www.geny.com')
                     or not match or match[1] != str(proof.get('course_geny_id'))):
                 continue
