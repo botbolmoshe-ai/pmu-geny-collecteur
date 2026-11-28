@@ -183,9 +183,12 @@ class MoteurTests(unittest.TestCase):
             inc.ecrire(dest/'historique_geny.json',data)
             return {'complet':True,'identite_verifiee':True,'statut':'COMPLET',
                     'geny':{'id':'123456','nom':'Test','url_geny':data['source_url']},'dossier':str(dest)}
-        failed=Mock();failed.synchroniser_cheval.return_value={}
-        failed.synchroniser_kpi.side_effect=RuntimeError('KPI indisponible')
-        resumed=Mock();resumed.synchroniser_kpi.return_value={}
+        failed = Mock()
+        failed.synchroniser_lot.return_value = {
+            '123456': {'Historique chevaux': {'controle': {'statut': 'VALIDE'}}}}
+        failed.synchroniser_correspondances.side_effect = RuntimeError('KPI indisponible')
+        resumed = Mock()
+        resumed.synchroniser_correspondances.return_value = {'publications_a_reprendre': []}
         with patch.dict(os.environ,{'GOOGLE_SHEETS_ID':'fake'}), \
              patch('pmu_geny.moteur_sheets.SynchroniseurSheets',side_effect=[failed,resumed]) as factory, \
              patch.object(inc.time,'sleep'),patch.object(inc,'executer_enfant',wraps=collect) as extraction:
@@ -194,10 +197,12 @@ class MoteurTests(unittest.TestCase):
             self.assertEqual(inc.lire(self.cache/inc.QUEUE)['sync_kpi'],'A_REPRENDRE')
             result=inc.run(self.cache,publier=True,checkpoint=lambda cache:None,collect=extraction)
         self.assertEqual(result['sync_kpi'],'OK');self.assertEqual(extraction.call_count,1)
-        self.assertEqual(factory.call_count,2);resumed.synchroniser_cheval.assert_not_called()
-        failed.synchroniser_cheval.assert_called_once()
-        self.assertFalse(failed.synchroniser_cheval.call_args.kwargs['include_kpi'])
-        resumed.synchroniser_kpi.assert_called_once();failed.fermer.assert_called_once()
+        self.assertEqual(factory.call_count, 2)
+        resumed.synchroniser_lot.assert_not_called()
+        failed.synchroniser_lot.assert_called_once()
+        self.assertEqual([horse['id'] for horse in failed.synchroniser_lot.call_args.args[0]], ['123456'])
+        resumed.synchroniser_correspondances.assert_called_once_with(include_kpi=True, reprises=True)
+        failed.fermer.assert_called_once()
 
 
 if __name__=='__main__':unittest.main()
