@@ -135,7 +135,7 @@ jobs:
       - name: Enrichir les historiques depuis les archives Geny
         if: steps.plan.outputs.geny == 'true'
         run: |
-          python -m pmu_geny.reparer_ferrures
+          python -m pmu_geny.reparer_ferrures --remettre-en-file
           python -m pmu_geny.persistance_production --cache cache_pmu
       - name: Acquérir les carrières et conserver les captures avant Sheets
         if: env.ACQUISITION_INDEPENDANTE == 'true' && steps.plan.outputs.geny == 'true'

@@ -191,14 +191,18 @@ class FerruresTests(unittest.TestCase):
         (folder / 'diagnostic_geny.html').write_text(html([record]))
         inc.ecrire(folder / 'historique_geny.json', original)
 
-        repaired = reparer(self.cache)
+        repaired = reparer(self.cache, remettre_en_file=True)
         self.assertEqual((repaired['departs_ajoutes'], repaired['ferrures_ajoutees']), (1, 0))
+        self.assertEqual(repaired['historiques_remis_en_file'], 1)
+        queue = inc.lire(self.cache/inc.QUEUE)
+        self.assertEqual(inc.prochaine_tache(queue, self.now, {}, phase='publication'), ('123456', 'SYNC'))
         saved = inc.capture_valide(self.cache, '123456')
         proof = saved['performances'][0]['depart_trot']
         self.assertEqual(proof['mode'], 'Volté')
         self.assertEqual(proof['capture_utc'], original['extrait_utc'])
         self.assertEqual(saved['extrait_utc'], original['extrait_utc'])
-        self.assertEqual(reparer(self.cache)['departs_ajoutes'], 0)
+        self.assertEqual(reparer(self.cache, remettre_en_file=True)['departs_ajoutes'], 0)
+        self.assertEqual(inc.lire(self.cache/inc.QUEUE), queue)
         self.assertEqual(len(list((self.cache / 'historiques_versions/123456').glob('*.json'))), 1)
 
         inc.accepter(self.cache, {'id': '123456', 'nom': 'Test'}, self.report())

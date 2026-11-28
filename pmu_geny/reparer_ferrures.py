@@ -10,7 +10,8 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 
 from .ferrures_geny import enrichir
-from .historiques_incrementaux import lire,ecrire,instant
+from .historiques_incrementaux import QUEUE, ecrire, instant, lire, reinscrire_publications
+from .identites_chevaux import source_identifiant
 
 
 def reparer_partants(cache,fetch=None):
@@ -50,8 +51,9 @@ def reparer_partants(cache,fetch=None):
     return report
 
 
-def reparer(cache,*,partants=False,fetch=None):
+def reparer(cache, *, partants=False, fetch=None, remettre_en_file=False):
     cache=Path(cache);report={'archives_lues':0,'historiques_enrichis':0,'ferrures_ajoutees':0,'departs_ajoutes':0,'conflits':0}
+    identifiants_enrichis = set()
     for html in sorted((cache/'diagnostics').rglob('diagnostic_geny.html')):
         ident=html.parent.name
         if not re.fullmatch(r'\d{4,15}',ident):continue
@@ -60,7 +62,8 @@ def reparer(cache,*,partants=False,fetch=None):
         if not previous or not isinstance(previous.get('performances'),list):continue
         evidence=lire(html.parent/'historique_geny.json')
         url=evidence.get('source_url') or previous.get('source_url','')
-        if not re.search(r'/cheval/'+re.escape(ident)+r'(?:\D|$)',url):continue
+        if source_identifiant(ident, url) != 'geny':
+            continue
         doc=copy.deepcopy(previous)
         result=enrichir(doc,html.read_text(encoding='utf-8'),ident,url,evidence.get('extrait_utc'))
         report['archives_lues']+=1;report['conflits']+=result['conflits']
@@ -73,15 +76,24 @@ def reparer(cache,*,partants=False,fetch=None):
         with target.with_suffix('.csv').open('w',encoding='utf-8-sig',newline='') as stream:
             writer=csv.DictWriter(stream,fieldnames=columns,delimiter=';',extrasaction='ignore')
             writer.writeheader();writer.writerows(doc['performances'])
+        identifiants_enrichis.add(ident)
         report['historiques_enrichis']+=1;report['ferrures_ajoutees']+=result['ferrures_ajoutees']
         report['departs_ajoutes']+=result['departs_ajoutes']
+    if remettre_en_file and identifiants_enrichis:
+        state = lire(cache/QUEUE, {'version': 1, 'chevaux': {}})
+        report['historiques_remis_en_file'] = reinscrire_publications(cache, state, sorted(identifiants_enrichis))
+        ecrire(cache/QUEUE, state)
     if partants:report.update(reparer_partants(cache,fetch))
     return report
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--cache',default='cache_pmu');parser.add_argument('--partants',action='store_true');args=parser.parse_args()
-    report=reparer(Path(args.cache),partants=args.partants)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--cache', default='cache_pmu')
+    parser.add_argument('--partants', action='store_true')
+    parser.add_argument('--remettre-en-file', action='store_true')
+    args = parser.parse_args()
+    report = reparer(Path(args.cache), partants=args.partants, remettre_en_file=args.remettre_en_file)
     out=Path('resultats/ferrures');out.mkdir(parents=True,exist_ok=True)
     (out/'reparation_archives.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print('REPARATION_FERRURES '+json.dumps(report),flush=True)

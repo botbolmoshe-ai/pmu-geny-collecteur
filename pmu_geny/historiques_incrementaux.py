@@ -470,22 +470,31 @@ def checkpoint_distant(cache, *, queue=QUEUE, root=None):
 
 
 def reinscrire_publications(cache, state, identifiants):
-    """Remettre en file Sheets les captures signalées absentes à la relecture."""
+    """Remettre les captures Geny validées dans la file de publication."""
+    from .ferrures_geny import manquantes
+    from .identites_chevaux import source_identifiant
+
     journal = lire(cache/'etat_persistant.json').get('chevaux', {})
+    reinscrits = 0
+    now = datetime.now(UTC)
     for ident in identifiants:
-        horse = state['chevaux'].setdefault(ident, {})
-        if horse.get('sync') == 'A_FAIRE':
-            continue
         doc = capture_valide(cache, ident)
-        if not doc:
+        stamp = instant(doc.get('extrait_utc')) if doc else None
+        if (not stamp or stamp > now
+                or source_identifiant(ident, doc.get('source_url')) != 'geny'
+                or str(doc.get('identifiant_cheval', ident)) != ident):
             continue
-        name = doc.get('nom') or journal[ident].get('nom')
+        name = doc.get('nom') or journal.get(ident, {}).get('nom')
         if not name:
             continue
+        horse = state['chevaux'].setdefault(ident, {})
+        reinscrits += int(horse.get('sync') != 'A_FAIRE')
         horse.update(id=ident, nom=horse.get('nom') or name,
                      geny={'id': ident, 'nom': name, 'url_geny': doc['source_url']},
                      collecte='COMPLET', sync='A_FAIRE', nombre_performances=len(doc['performances']),
+                     ferrures_manquantes=manquantes(doc),
                      historique_complet_au_utc=doc['extrait_utc'])
+    return reinscrits
 
 
 def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
