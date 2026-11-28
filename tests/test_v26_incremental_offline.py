@@ -256,6 +256,30 @@ class IncrementalTests(unittest.TestCase):
             inc.accepter(self.cache, {'nom': 'Test'}, report)
         self.assertEqual(inc.capture_valide(self.cache, '123456'), old)
 
+    def test_publication_sans_travail_ne_rejoue_pas_les_compteurs_precedents(self):
+        import contextlib
+        import io
+        import json
+        import os
+        import sys
+
+        precedent = {'version': 1, 'chevaux': {}, 'sync_kpi_utc': self.now.isoformat(),
+                     'bilan': {'tentatives_collecte': 12, 'captures_validees': 12,
+                               'synchronisations_en_attente': 0},
+                     'publication_cycle': {'chevaux_confirmes_sheets': 11}}
+        inc.ecrire(self.cache/inc.QUEUE, precedent)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), patch.object(sys, 'argv', [
+                'collecte', '--publication-seule', '--cache', str(self.cache)]), patch.dict(
+                    os.environ, {'GOOGLE_SHEETS_ID': 'test', 'GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON': '{}'}):
+            inc.main()
+        bilan = json.loads(out.getvalue().split('BILAN_INCREMENTAL ')[-1])
+        self.assertEqual(bilan['tentatives_collecte'], 0)
+        self.assertEqual(bilan['chevaux_confirmes_sheets'], 0)
+        self.assertEqual(bilan['motif_fin_passage'], 'AUCUNE_PUBLICATION_DUE')
+        self.assertNotIn('captures_validees', bilan)
+        self.assertEqual(inc.lire(self.cache/inc.QUEUE), precedent)
+
     def test_capture_identite_incoherente_non_persistee(self):
         report = self.collect({}, None)
         capture = Path(report['dossier']) / 'historique_geny.json'

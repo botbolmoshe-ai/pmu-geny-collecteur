@@ -541,11 +541,16 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         if (state.get('sync_kpi') != 'A_REPRENDRE' and prochaine_tache(
                 state, now, {}, phase=phase)[0] is None):
             if not publier or sync or (dernier_controle and now - dernier_controle < timedelta(hours=1)):
+                motif = 'AUCUNE_PUBLICATION_DUE'
+                state['publication_cycle'] = {
+                    'debut_utc': now.isoformat(), 'controle_utc': now.isoformat(),
+                    'chevaux_confirmes_sheets': 0, 'performances_ajoutees_et_confirmees_sheets': 0,
+                    'erreurs_sync': 0, 'motif_fin_passage': motif,
+                }
                 if os.getenv('PMU_LOG_COLLECTE'):
                     from .journal_collecte import JournalCollecte
                     journal_metier = JournalCollecte(cache, state, now, phase=phase)
-                    journal_metier.terminer(state, fin=datetime.now(UTC), sheets=(0, 0),
-                                           motif='AUCUNE_PUBLICATION_DUE')
+                    journal_metier.terminer(state, fin=now, sheets=(0, 0), motif=motif)
                 return state
             state['sync_kpi'] = 'A_REPRENDRE'
     else:
@@ -1059,8 +1064,12 @@ def main():
         state = run(Path(args.cache), max_minutes=args.max_minutes, max_chevaux=args.max_chevaux,
                     publier=args.publication_seule, prochains_depart=args.acquisition_seule, phase=phase)
         cycle = 'publication_cycle' if args.publication_seule else 'collecte_cycle'
-        print('BILAN_INCREMENTAL ' + json.dumps({
-            'phase': phase, **state.get('bilan', {}), **state.get(cycle, {})}))
+        bilan = state.get('bilan', {})
+        if args.publication_seule:
+            champs = ('chevaux_suivis', 'synchronisations_en_attente', 'actualisations_en_attente')
+            bilan = {champ: bilan[champ] for champ in champs if champ in bilan}
+            bilan.update(tentatives_collecte=0, requetes_http_geny=0)
+        print('BILAN_INCREMENTAL ' + json.dumps({'phase': phase, **bilan, **state.get(cycle, {})}))
         return
     if args.date_courses and not args.publier:
         from .recensement_historiques import bilan, ouvrir
