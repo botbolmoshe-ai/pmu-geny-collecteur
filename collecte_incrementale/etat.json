@@ -109424,7 +109424,7 @@
     },
     "2822410": {
       "nom": "MALINE DU PLESSIS",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "numero": "2",
       "engagement": "2026-11-27_R1C6",
       "vu_utc": "2026-11-28T21:20:03.411622+00:00",
@@ -109454,11 +109454,59 @@
       "nombre_performances": 15,
       "erreur": "",
       "ferrures_manquantes": 0,
-      "derniere_performance_date": "2026-11-27"
+      "derniere_performance_date": "2026-11-27",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 15,
+          "cellules_actualisees": 0,
+          "lignes_source": 15,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 15,
+            "lignes_avant": 40803,
+            "cles_avant": 40803,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 4081,
+            "import_initial_explicite": false,
+            "lignes_attendues": 40818,
+            "lignes_apres": 40818,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        },
+        "Courses & Prévisions": {
+          "lignes_ajoutees": 0,
+          "cellules_actualisees": 34,
+          "lignes_source": 3943,
+          "correspondances_geny_verifiees": 3943,
+          "reconciliation_historiques": {
+            "participations_verifiees": 3943,
+            "ecarts_avant": {
+              "correspondance": 12,
+              "statut_historique": 19,
+              "nombre_performances": 1,
+              "date_capture": 1,
+              "historique_publie_affiche_absent": 1
+            },
+            "etats": {
+              "HISTO_OK_NOM_ID": 1109,
+              "HISTO_OK_NOM": 430,
+              "HISTO_NON_COLLECTE": 2225,
+              "HISTO_PARTIEL_GENY": 2,
+              "GENY_IDENTIFIE_CARRIERE_MANQUANTE": 164,
+              "HISTO_PUBLICATION_EN_ATTENTE": 12,
+              "HISTO_AMBIGU": 1
+            }
+          }
+        }
+      },
+      "sync_utc": "2026-11-28T21:22:00.615803+00:00"
     }
   },
   "passage_utc": "2026-11-28T21:20:03.411622+00:00",
-  "maj_utc": "2026-11-28T21:21:34.744391+00:00",
+  "maj_utc": "2026-11-28T21:22:00.615872+00:00",
   "bilan": {
     "chevaux_suivis": 3877,
     "tentatives_collecte": 3,
@@ -111449,11 +111497,11 @@
   "sync_kpi_utc": "2026-11-28T21:04:28.844696+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-11-28T21:20:03.411622+00:00",
-    "controle_utc": "2026-11-28T21:21:34.744391+00:00",
+    "controle_utc": "2026-11-28T21:22:00.615872+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
-    "chevaux_confirmes_sheets": 2,
-    "performances_ajoutees_et_confirmees_sheets": 2,
+    "chevaux_confirmes_sheets": 3,
+    "performances_ajoutees_et_confirmees_sheets": 17,
     "requetes_http_geny": 88,
     "requetes_geny_par_ressource": {
       "document": 5,
@@ -111468,8 +111516,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 20.09,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 118.25,
-    "carrieres_publiees_par_heure_cycle": 78.83,
+    "carrieres_validees_par_heure_cycle": 92.15,
+    "carrieres_publiees_par_heure_cycle": 92.15,
     "refus_geny": {
       "403": 0,
       "429": 0
