@@ -32,7 +32,38 @@ def nom_geny_concordant(nom_pmu, fiche):
     return bool(country and country == fiche.get('nationalite_geny') and nom_normalise(base) == actual)
 
 
-def etablir(cache, course, participants=None, *, index=None):
+def _capture_geny(doc, observation):
+    from .echeances_production import instant
+
+    stamp = instant(doc.get('extrait_utc'))
+    if (stamp and stamp <= observation
+            and str(doc.get('source_url', '')).startswith(('https://www.geny.com/', 'https://geny.com/'))
+            and isinstance(doc.get('performances'), list)
+            and (doc.get('statut') == 'COMPLET'
+                 or (doc.get('statut') in ('PARTIEL', 'PARTIEL_HISTORIQUE')
+                     and doc.get('identite_verifiee') is True))):
+        return stamp
+    return None
+
+
+def _historique_observe(cache, ident, complete, partial, observation):
+    for doc in (complete, partial):
+        if _capture_geny(doc, observation):
+            return doc
+    archives = []
+    for path in (cache/'historiques_versions'/ident).glob('*.json'):
+        doc = load(path, {}) or {}
+        stamp = _capture_geny(doc, observation)
+        if stamp:
+            archives.append((stamp, doc))
+    if not archives:
+        return {}
+    latest = max(stamp for stamp, _ in archives)
+    captures = [doc for stamp, doc in archives if stamp == latest]
+    return captures[0] if all(doc == captures[0] for doc in captures) else {}
+
+
+def etablir(cache, course, participants=None, *, index=None, observation=None):
     from collections import Counter
     from .identites_chevaux import IndexGeny
     from .historiques_incrementaux import course_geny_connue
@@ -70,7 +101,10 @@ def etablir(cache, course, participants=None, *, index=None):
         doc = {}
         if ident:
             doc = load(cache/'historiques'/ident/'historique_geny.json', {}) or {}
-            if doc.get('statut') != 'COMPLET':
+            if observation is not None:
+                partial = load(cache/'historiques_partiels'/ident/'historique_geny.json', {}) or {}
+                doc = _historique_observe(cache, ident, doc, partial, observation)
+            elif doc.get('statut') != 'COMPLET':
                 partial = load(cache/'historiques_partiels'/ident/'historique_geny.json', {}) or {}
                 if partial.get('identite_verifiee') is True:
                     doc = partial

@@ -5,7 +5,9 @@ import math
 import re
 
 from dashboard.trot_analytics.correspondance_geny import AMBIGUE, CHAMP, CONFIRMEE, NON_EFFECTUEE
-from dashboard.trot_analytics.dates import PARIS, nombre_paris, vers_nombre
+from dashboard.trot_analytics.dates import (
+    DATE_PATTERN, DATETIME_DISPLAY, DATETIME_PATTERN, EPOCH, PARIS, nombre_paris, vers_nombre,
+)
 from .echeances_production import (
     creneau_nocturne, etat_cooldown_geny, instant, lire, planifier,
 )
@@ -278,8 +280,17 @@ def lignes_referentiel(cache, history, now):
     return rows
 
 
+def _format_date(sheet_id, col, kind, pattern, start=1, stop=None):
+    cells = {'sheetId': sheet_id, 'startRowIndex': start,
+             'startColumnIndex': col, 'endColumnIndex': col+1}
+    if stop is not None:
+        cells['endRowIndex'] = stop
+    return {'repeatCell': {'range': cells,
+        'cell': {'userEnteredFormat': {'numberFormat': {'type': kind, 'pattern': pattern}}},
+        'fields': 'userEnteredFormat.numberFormat'}}
+
+
 def _style(name, sheet_id, cols, timestamps):
-    from dashboard.trot_analytics.dates import DATE_PATTERN, DATETIME_PATTERN
     cell_range = {'sheetId': sheet_id, 'startColumnIndex': 0, 'endColumnIndex': cols}
     header = {**cell_range, 'startRowIndex': 0, 'endRowIndex': 1}
     requests = [
@@ -301,14 +312,39 @@ def _style(name, sheet_id, cols, timestamps):
             ('DATE_TIME', DATETIME_PATTERN) if col in timestamps else None)
         col_range = {'sheetId': sheet_id, 'startColumnIndex': col, 'endColumnIndex': col+1}
         if kind:
-            requests.append({'repeatCell': {'range': {**col_range, 'startRowIndex': 1},
-                'cell': {'userEnteredFormat': {'numberFormat': {'type': kind[0], 'pattern': kind[1]}}},
-                'fields': 'userEnteredFormat.numberFormat'}})
+            requests.append(_format_date(sheet_id, col, *kind))
         width = ((135, 205, 170, 165, 175, 105, 85, 270, 335, 190) if name == SUPERVISION else
                  (85, 155, 105, 100, 200, 105, 205, 100, 205, 230, 240, 110, 170, 170, 170, 270, 170, 190))[col]
         requests.append({'updateDimensionProperties': {'range': {'sheetId': sheet_id, 'dimension': 'COLUMNS',
             'startIndex': col, 'endIndex': col+1}, 'properties': {'pixelSize': width}, 'fields': 'pixelSize'}})
     return requests
+
+
+def _verifier_affichage_supervision(engine, props, rows, timestamps):
+    from .moteur_sheets import ErreurSynchronisation
+    from .sync_google_sheets import lire_feuille_complete
+
+    def ecarts():
+        formatted = lire_feuille_complete(engine.session, engine.base, SUPERVISION, props,
+                                          render_option='FORMATTED_VALUE')
+        corrections = []
+        for i, row in enumerate(rows[1:], start=1):
+            actual = formatted[i] if i < len(formatted) else []
+            for col in sorted(timestamps):
+                value = row[col] if col < len(row) else ''
+                if type(value) not in (int, float):
+                    continue
+                expected = (EPOCH + timedelta(seconds=round(value*86400))).strftime(DATETIME_DISPLAY)
+                if col >= len(actual) or actual[col] != expected:
+                    corrections.append(_format_date(props['sheetId'], col, 'DATE_TIME',
+                                                     DATETIME_PATTERN, i, i+1))
+        return corrections
+
+    corrections = ecarts()
+    if corrections:
+        engine.check(engine.session.post(engine.base+':batchUpdate', json={'requests': corrections}, timeout=30))
+        if ecarts():
+            raise ErreurSynchronisation(f'Horodatages Paris mal affichés dans {SUPERVISION}')
 
 
 def _publier_vue(engine, name, rows, props, timestamps):
@@ -337,6 +373,10 @@ def _publier_vue(engine, name, rows, props, timestamps):
     if len(rows) > height:
         structure.insert(0, {'appendDimension': {'sheetId': sheet_id, 'dimension': 'ROWS',
                                                  'length': len(rows)-height}})
+        if name == REFERENTIEL:
+            structure.append(_format_date(sheet_id, 2, 'DATE', DATE_PATTERN, height, len(rows)))
+            structure.extend(_format_date(sheet_id, col, 'DATE_TIME', DATETIME_PATTERN, height, len(rows))
+                             for col in sorted(timestamps))
         props['gridProperties']['rowCount'] = len(rows)
     if structure:
         engine.check(engine.session.post(engine.base+':batchUpdate', json={'requests': structure}, timeout=30))
@@ -361,6 +401,8 @@ def _publier_vue(engine, name, rows, props, timestamps):
         final = lire_feuille_complete(engine.session, engine.base, name, props, raw_dates=True)
         if len(final) != len(rows) or any(not equal(a, b) for a, b in zip(rows, final)):
             raise ErreurSynchronisation(f'Relecture de {name} différente de la projection')
+    if name == SUPERVISION:
+        _verifier_affichage_supervision(engine, props, rows, timestamps)
     print(f'SUPERVISION_SHEETS onglet={name} lignes_verifiees={len(rows)-1} plages_ecrites={len(data)}', flush=True)
 
 
