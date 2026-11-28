@@ -54,7 +54,7 @@ def ouvrir(cache, jour, hippodrome):
     return path, suivi
 
 
-def tache(suivi, state, associations, pause, syncs, now):
+def tache(suivi, state, associations, pause, syncs, now, *, differer=()):
     """N'utiliser que le périmètre demandé, y compris pour les reprises Sheets."""
     from .historiques_incrementaux import instant
 
@@ -68,7 +68,7 @@ def tache(suivi, state, associations, pause, syncs, now):
             ligne.update(statut='PUBLICATION_A_REPRENDRE', motif='IDENTITE_NON_RECONCILIEE')
             continue
         reprise = instant(chevaux[cle].get('prochaine_sync_utc'))
-        if cle not in syncs and (not reprise or reprise <= now):
+        if cle not in syncs and cle not in differer and (not reprise or reprise <= now):
             return cle, 'SYNC'
         publication_differee = True
     for contexte, ligne in suivi['chevaux'].items():

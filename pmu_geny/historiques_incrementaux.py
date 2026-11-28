@@ -545,7 +545,13 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         else:
             state.pop('prochain_acces_geny_utc', None)
     attempts, count, accepted, partials = {}, 0, 0, 0
-    sheets_engine=None
+    sheets_engine = None
+    publie_par_lot = publier and sync is None and not reprise
+    taille_lot = int(os.getenv('PMU_SHEETS_TAILLE_LOT', '8')) if publie_par_lot else 1
+    if taille_lot < 1:
+        raise ValueError('Taille de lot Sheets positive requise')
+    captures_du_passage = set()
+    forcer_publication = False
     captures_completes = set()
     sync_confirmees = set()
     ajouts_sheets_confirmes, erreurs_sync = 0, 0
@@ -634,12 +640,20 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             capture_archivee = rejeu.pop(key)
             action = 'COLLECTE'
         elif archive_recensement:
-            state['motif_fin_passage'] = 'REVALIDATION_ARCHIVES_TERMINEE'
-            break
+            key, action = recensement.tache(suivi, state, associations, True, syncs, datetime.now(UTC))
+            if action != 'SYNC':
+                state['motif_fin_passage'] = 'REVALIDATION_ARCHIVES_TERMINEE'
+                break
         elif perimetre:
             maintenant = datetime.now(UTC)
             pause = pause_geny_active(cache, maintenant)
-            key, action = recensement.tache(suivi, state, associations, pause, syncs, maintenant)
+            differer = (captures_du_passage if not forcer_publication
+                        and len(captures_du_passage) < taille_lot
+                        and (deadline is None or time.monotonic() + 60 < deadline) else ())
+            key, action = recensement.tache(suivi, state, associations, pause, syncs, maintenant,
+                                            differer=differer)
+            if key is None and differer:
+                key, action = recensement.tache(suivi, state, associations, pause, syncs, maintenant)
             if pause:
                 state['prochain_acces_geny_utc'] = pause.isoformat()
         elif reprise:
@@ -664,6 +678,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 ligne.update(statut='A_PUBLIER', capture=horse.get('collecte'), id_geny=horse['id'],
                              capture_reutilisee=True)
             horse['sync'] = 'A_FAIRE'
+            if publie_par_lot and not horse.get('prochaine_sync_utc'):
+                captures_du_passage.add(key)
             save()
             continue
         recherche_bloquee = (action == 'COLLECTE' and executor_reel and not capture_archivee
@@ -672,6 +688,9 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             delai = cadence.delai(datetime.now(UTC))
             if delai:
                 if delai > INTERVALLE_REPRISE or (deadline is not None and time.monotonic() + delai >= deadline):
+                    if perimetre and captures_du_passage:
+                        forcer_publication = True
+                        continue
                     state['motif_fin_passage'] = 'CADENCE_GENY_DIFFEREE'
                     break
                 debut_attente = time.monotonic()
@@ -822,57 +841,90 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             save()  # Publier les données AVANT toute écriture Sheets.
             if acquisition_seule or horse.get('sync') != 'A_FAIRE':
                 continue
-        if perimetre:
-            syncs.add(key)
-        try:
-            if sync:
-                horse['sync_details'] = sync(horse)
-            elif publier:
-                from .moteur_sheets import SynchroniseurSheets
-                if sheets_engine is None:
-                    sheets_engine=SynchroniseurSheets(cache,os.environ['GOOGLE_SHEETS_ID'])
-                state['sync_kpi']='A_REPRENDRE'
-                if reprise:
-                    horse['sync_details']=sheets_engine.synchroniser_cheval(
-                        horse,include_kpi=False,include_courses=False)
-                else:horse['sync_details']=sheets_engine.synchroniser_cheval(horse,include_kpi=False)
-            else:
-                raise RuntimeError('SYNCHRONISATION_NON_CONFIGUREE')
-            historique = horse.get('sync_details', {}).get('Historique chevaux', {})
-            publication_provee = historique.get('controle', {}).get('statut') == 'VALIDE'
-            sans_carriere = horse.get('collecte') == 'COMPLET' and horse.get('nombre_performances') == 0
-            if sync is None and not publication_provee and not sans_carriere:
-                raise RuntimeError('RELECTURE_HISTORIQUE_SHEETS_NON_PROUVEE')
-            if publication_provee:
-                sync_confirmees.add(str(horse.get('id') or key))
-                ajouts_sheets_confirmes += historique.get('lignes_ajoutees', 0)
-            horse.update(sync='OK', sync_utc=datetime.now(UTC).isoformat(), erreur='')
-            horse.pop('prochaine_sync_utc', None)
-            if reprise and horse.get('collecte')=='COMPLET':reprise.valider_sync(state,horse)
-            if perimetre:
-                for ligne in recensement.lignes_associees(
-                        suivi, associations, key, *recensement.PUBLICATIONS_A_REPRENDRE):
-                    preuve = historique.get('controle', {}).get('statut') == 'VALIDE'
-                    if preuve:
-                        ligne.pop('motif', None)
-                    ligne.update(statut='PUBLIE' if preuve else 'IDENTIFIE_SANS_CARRIERE',
-                                 publication_utc=horse['sync_utc'] if preuve else None,
-                                 performances_ajoutees=historique.get('lignes_ajoutees', 0) if preuve else 0)
-        except Exception as exc:
-            erreurs_sync += 1
-            horse.update(sync='A_FAIRE', erreur=f'{type(exc).__name__}: {exc}',
-                         prochaine_sync_utc=(datetime.now(UTC)+timedelta(minutes=10)).isoformat())
-            if perimetre:
-                for ligne in recensement.lignes_associees(
-                        suivi, associations, key, *recensement.PUBLICATIONS_A_REPRENDRE):
-                    ligne.update(statut='PUBLICATION_A_REPRENDRE', motif=type(exc).__name__)
-            from .controle_sync_sheets import BlocageSynchronisation
-            from .moteur_sheets import SynchronisationOccupee
-            if not perimetre and isinstance(exc,(BlocageSynchronisation,SynchronisationOccupee)):
-                save()
-                if sheets_engine:sheets_engine.fermer()
-                raise  # Incident visible en échec Actions ; ne pas continuer silencieusement.
+            if perimetre and publie_par_lot:
+                captures_du_passage.add(key)
+                continue
+        lot = [key]
+        if publie_par_lot:
+            maintenant = datetime.now(UTC)
+            while len(lot) < taille_lot:
+                if perimetre:
+                    suivant, type_tache = recensement.tache(
+                        suivi, state, associations, True, syncs.union(lot), maintenant)
+                else:
+                    exclusion = {**attempts, **{('SYNC', cle): 1 for cle in lot}}
+                    suivant, type_tache = prochaine_tache(state, maintenant, exclusion, phase='publication')
+                if type_tache != 'SYNC':
+                    break
+                lot.append(suivant)
+        syncs.update(lot)
+        captures_du_passage.difference_update(lot)
+        forcer_publication = False
+        if publier and sync is None and sheets_engine is None:
+            from .moteur_sheets import SynchroniseurSheets
+            sheets_engine = SynchroniseurSheets(cache, os.environ['GOOGLE_SHEETS_ID'])
+        erreur_lot = None
+        resultats_lot = {}
+        if publie_par_lot:
+            state['sync_kpi'] = 'A_REPRENDRE'
+            try:
+                resultats_lot = sheets_engine.synchroniser_lot([state['chevaux'][cle] for cle in lot])
+            except Exception as exc:
+                erreur_lot = exc
+        incident_bloquant = None
+        for key in lot:
+            attempts[('SYNC', key)] = 1
+            horse = state['chevaux'][key]
+            try:
+                if erreur_lot:
+                    raise erreur_lot
+                if publie_par_lot:
+                    horse['sync_details'] = resultats_lot.get(str(horse.get('id') or key), {})
+                elif sync:
+                    horse['sync_details'] = sync(horse)
+                elif publier:
+                    state['sync_kpi'] = 'A_REPRENDRE'
+                    horse['sync_details'] = sheets_engine.synchroniser_cheval(
+                        horse, include_kpi=False, include_courses=False)
+                else:
+                    raise RuntimeError('SYNCHRONISATION_NON_CONFIGUREE')
+                historique = horse.get('sync_details', {}).get('Historique chevaux', {})
+                publication_provee = historique.get('controle', {}).get('statut') == 'VALIDE'
+                sans_carriere = horse.get('collecte') == 'COMPLET' and horse.get('nombre_performances') == 0
+                if sync is None and not publication_provee and not sans_carriere:
+                    raise RuntimeError('RELECTURE_HISTORIQUE_SHEETS_NON_PROUVEE')
+                if publication_provee:
+                    sync_confirmees.add(str(horse.get('id') or key))
+                    ajouts_sheets_confirmes += historique.get('lignes_ajoutees', 0)
+                horse.update(sync='OK', sync_utc=datetime.now(UTC).isoformat(), erreur='')
+                horse.pop('prochaine_sync_utc', None)
+                if reprise and horse.get('collecte')=='COMPLET':reprise.valider_sync(state,horse)
+                if perimetre:
+                    for ligne in recensement.lignes_associees(
+                            suivi, associations, key, *recensement.PUBLICATIONS_A_REPRENDRE):
+                        preuve = historique.get('controle', {}).get('statut') == 'VALIDE'
+                        if preuve:
+                            ligne.pop('motif', None)
+                        ligne.update(statut='PUBLIE' if preuve else 'IDENTIFIE_SANS_CARRIERE',
+                                     publication_utc=horse['sync_utc'] if preuve else None,
+                                     performances_ajoutees=historique.get('lignes_ajoutees', 0) if preuve else 0)
+            except Exception as exc:
+                erreurs_sync += 1
+                horse.update(sync='A_FAIRE', erreur=f'{type(exc).__name__}: {exc}',
+                             prochaine_sync_utc=(datetime.now(UTC)+timedelta(minutes=10)).isoformat())
+                if perimetre:
+                    for ligne in recensement.lignes_associees(
+                            suivi, associations, key, *recensement.PUBLICATIONS_A_REPRENDRE):
+                        ligne.update(statut='PUBLICATION_A_REPRENDRE', motif=type(exc).__name__)
+                from .controle_sync_sheets import BlocageSynchronisation
+                from .moteur_sheets import SynchronisationOccupee
+                if not perimetre and isinstance(exc,(BlocageSynchronisation,SynchronisationOccupee)):
+                    incident_bloquant = exc
         save()
+        if incident_bloquant:
+            if sheets_engine:
+                sheets_engine.fermer()
+            raise incident_bloquant
     if not publication_seule:
         state.setdefault('motif_fin_passage', 'BUDGET_TEMPS_ATTEINT')
     if prochains_depart and not reprise:
@@ -893,16 +945,19 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         reprise.preparer_noms_passes(cache, state, datetime.now(UTC))
         reprise.bilan(state)
         reprise.persister_etat(cache, state)
-    if publier and sync is None and (sheets_engine is not None or state.get('sync_kpi')=='A_REPRENDRE'):
+    priorite_pmu = state.get('motif_fin_passage') == 'ECHEANCE_PMU_PRIORITAIRE'
+    if priorite_pmu and sheets_engine is not None:
+        sheets_engine.fermer()
+    if publier and sync is None and not priorite_pmu and (
+            sheets_engine is not None or state.get('sync_kpi') == 'A_REPRENDRE'):
         from .moteur_sheets import SynchroniseurSheets
         if sheets_engine is None:sheets_engine=SynchroniseurSheets(cache,os.environ['GOOGLE_SHEETS_ID'])
         try:
-            if reprise:
-                sheets_engine.synchroniser_correspondances()
-            else:
-                controle = sheets_engine.synchroniser_correspondances(reprises=True)
-                reinscrire_publications(cache, state, controle.get('publications_a_reprendre', []))
-            state['sync_kpi_details']=sheets_engine.synchroniser_kpi()
+            controle = sheets_engine.synchroniser_correspondances(include_kpi=True, reprises=not reprise)
+            if not reprise:
+                reinscrire_publications(cache, state, controle.pop('publications_a_reprendre', []))
+            controle.pop('Courses & Prévisions', None)
+            state['sync_kpi_details'] = controle
             attente = sum(h.get('sync') == 'A_FAIRE' for h in state['chevaux'].values())
             state['bilan']['synchronisations_en_attente'] = attente
             if attente:

@@ -256,6 +256,15 @@ class IncrementalTests(unittest.TestCase):
             inc.accepter(self.cache, {'nom': 'Test'}, report)
         self.assertEqual(inc.capture_valide(self.cache, '123456'), old)
 
+    def test_capture_identite_incoherente_non_persistee(self):
+        report = self.collect({}, None)
+        capture = Path(report['dossier']) / 'historique_geny.json'
+        document = inc.lire(capture)
+        inc.ecrire(capture, {**document, 'source_url': 'https://www.geny.com/cheval/999999'})
+        with self.assertRaisesRegex(ValueError, 'IDENTITE_CAPTURE_GENY_NON_CONCORDANTE'):
+            inc.accepter(self.cache, {'nom': 'Test', 'id': '123456'}, report)
+        self.assertIsNone(inc.capture_valide(self.cache, '123456'))
+
     def test_identifiant_different_refuse(self):
         report = self.collect({}, None)
         with self.assertRaisesRegex(ValueError, 'IDENTIFIANT'):
