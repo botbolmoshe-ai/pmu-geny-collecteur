@@ -1,14 +1,44 @@
 from datetime import datetime, timedelta, timezone
+import os
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from pmu_geny import historiques_incrementaux as inc
+from pmu_geny import echeances_production as echeances
 from pmu_geny import recensement_historiques as recensement
 
 
 class RecensementTests(unittest.TestCase):
+    def test_reprise_ne_demande_le_secours_que_pour_une_tache_due(self):
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            sortie = cache/'actions'
+            maintenant = datetime(2026, 11, 28, 18, 36, tzinfo=timezone.utc)
+            args = ['historiques_incrementaux', '--cache', temp, '--date-courses', '2026-11-27',
+                    '--hippodrome', 'Vincennes', '--publier']
+            env = {'GITHUB_OUTPUT': str(sortie), 'GOOGLE_SHEETS_ID': 'test',
+                   'GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON': '{}'}
+            with patch.object(sys, 'argv', args), patch.dict(os.environ, env), \
+                    patch.object(inc, 'datetime', wraps=datetime) as horloge, \
+                    patch.object(inc, 'run', return_value={'bilan': {},
+                                     'motif_fin_passage': 'ECHEANCE_PMU_PRIORITAIRE'}):
+                horloge.now.return_value = maintenant
+                for age, secours in ((61, 'true'), (58, 'false')):
+                    with self.subTest(age=age):
+                        inc.ecrire(cache/'orchestration/production_etat.json', {
+                            'dernier_global_publie_utc': (maintenant-timedelta(minutes=age)).isoformat()})
+                        inc.ecrire(cache/'sources_pmu/programme_2026-11-28.json', {
+                            'date_controle_utc': maintenant.isoformat()})
+                        self.assertEqual(echeances.besoin_pmu(cache, maintenant),
+                                         'ECHEANCE_PMU_PRIORITAIRE' if age == 61 else None)
+                        sortie.write_text('')
+                        inc.main()
+                        self.assertIn(f'secours_pmu={secours}\n', sortie.read_text())
+                        self.assertIn('reprise_utc=2026-11-28T18:51:00+00:00\n', sortie.read_text())
+
     def test_recense_les_courses_eligibles_sorties_du_programme_actif(self):
         with tempfile.TemporaryDirectory() as temp:
             cache = Path(temp)

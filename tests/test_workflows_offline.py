@@ -98,13 +98,22 @@ class WorkflowSyntaxTests(unittest.TestCase):
         secours = next(step for step in historique['jobs']['historiques']['steps']
                        if step.get('name', '').startswith('Demander un cycle'))
         self.assertIn("steps.plan.outputs.secours_pmu == 'true'", secours['if'])
+        recensement = historique['jobs']['recensement']
+        secours_recensement = next(step for step in recensement['steps']
+                                  if step.get('name', '').startswith('Demander un cycle'))
+        self.assertIn("steps.collecte.outputs.secours_pmu == 'true'", secours_recensement['if'])
+        self.assertIn("github.ref == 'refs/heads/main'", secours_recensement['if'])
+        self.assertEqual(recensement['permissions']['actions'], 'write')
+        self.assertEqual(secours['run'], secours_recensement['run'])
+        script_secours = Path(__file__).resolve().parents[1] / secours['run'].removeprefix('bash ')
         relais = pmu['jobs']['traiter-course']['steps'][-1]['run']
         commandes = '''gh() {
           if [[ "$1" == api ]]; then printf '%s' "$RUN_ACTIF"; else echo "$*"; fi
         }
         python() { return 0; }
         '''
-        for script, workflow in ((secours['run'], 'pmu-v16.yml'), (relais, 'historiques-incrementaux.yml')):
+        for script, workflow in ((script_secours.read_text(), 'pmu-v16.yml'),
+                                 (relais, 'historiques-incrementaux.yml')):
             for actif in ('', '123'):
                 with self.subTest(workflow=workflow, actif=actif):
                     stdout = subprocess.check_output(
