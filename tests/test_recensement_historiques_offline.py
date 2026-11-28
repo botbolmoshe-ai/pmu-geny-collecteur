@@ -12,6 +12,49 @@ from pmu_geny import recensement_historiques as recensement
 
 
 class RecensementTests(unittest.TestCase):
+    def test_relecture_sheets_reprise_sans_nouvelle_collecte(self):
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            jour = '2026-11-27'
+            contexte = f'{jour}_R1C7_1'
+            inc.ecrire(cache/'sources_pmu'/f'programme_{jour}.json', {'programme': [
+                {'code': 'R1C7', 'hippodrome': 'Paris-Vincennes', 'nombre_declares': 1}]})
+            inc.ecrire(cache/'partants_actuels'/f'{jour}_R1C7.json', {
+                'chevaux': {'1': {'nom': 'Premier', 'statut_np': 'PARTANT'}},
+            })
+            essais = []
+
+            def collect(horse, _):
+                essais.append(horse['nom'])
+                return {'complet': True}
+
+            def accepter(_, horse, __, *, origine):
+                horse.update(id='12345', collecte='COMPLET', sync='A_FAIRE',
+                             historique_complet_au_utc=datetime.now(timezone.utc).isoformat())
+
+            def publier(_):
+                return {'Historique chevaux': {'controle': {'statut': 'VALIDE'}, 'lignes_ajoutees': 2}}
+
+            def panne(_):
+                raise TimeoutError('Relecture indisponible')
+
+            options = {'max_minutes': None, 'perimetre': (jour, 'Vincennes'), 'collect': collect}
+            with patch.object(inc, 'accepter', accepter):
+                reporte = inc.run(cache, **options, sync=panne)
+                self.assertEqual(reporte['motif_fin_passage'], 'PUBLICATION_DIFFEREE')
+                self.assertEqual(reporte['chevaux'][contexte]['statut'], 'PUBLICATION_A_REPRENDRE')
+                attente = inc.run(cache, **options, sync=publier)
+                self.assertEqual(attente['motif_fin_passage'], 'PUBLICATION_DIFFEREE')
+                etat = inc.lire(cache/inc.QUEUE)
+                etat['chevaux']['12345']['prochaine_sync_utc'] = '2026-01-01T00:00:00+00:00'
+                inc.ecrire(cache/inc.QUEUE, etat)
+                final = inc.run(cache, **options, sync=publier)
+                ligne = final['chevaux'][contexte]
+                self.assertEqual(ligne['statut'], 'PUBLIE')
+                self.assertEqual(ligne['performances_ajoutees'], 2)
+                self.assertNotIn('motif', ligne)
+                self.assertEqual(essais, ['Premier'])
+
     def test_reprise_ne_demande_le_secours_que_pour_une_tache_due(self):
         with tempfile.TemporaryDirectory() as temp:
             cache = Path(temp)

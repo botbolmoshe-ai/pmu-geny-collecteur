@@ -6,6 +6,8 @@ import re
 
 from .liaison_chevaux_v22 import nom_normalise
 
+PUBLICATIONS_A_REPRENDRE = frozenset({'A_PUBLIER', 'PUBLICATION_A_REPRENDRE'})
+
 
 def ouvrir(cache, jour, hippodrome):
     from .echeances_production import course_annulee
@@ -52,17 +54,23 @@ def ouvrir(cache, jour, hippodrome):
     return path, suivi
 
 
-def tache(suivi, state, associations, pause, syncs):
+def tache(suivi, state, associations, pause, syncs, now):
     """N'utiliser que le périmètre demandé, y compris pour les reprises Sheets."""
+    from .historiques_incrementaux import instant
+
     chevaux = state['chevaux']
+    publication_differee = False
     for contexte, ligne in suivi['chevaux'].items():
-        cle = associations.get(contexte)
-        if ligne['statut'] != 'A_PUBLIER':
+        if ligne['statut'] not in PUBLICATIONS_A_REPRENDRE:
             continue
-        if cle in chevaux and cle not in syncs:
-            return cle, 'SYNC'
+        cle = associations.get(contexte)
         if cle not in chevaux:
             ligne.update(statut='PUBLICATION_A_REPRENDRE', motif='IDENTITE_NON_RECONCILIEE')
+            continue
+        reprise = instant(chevaux[cle].get('prochaine_sync_utc'))
+        if cle not in syncs and (not reprise or reprise <= now):
+            return cle, 'SYNC'
+        publication_differee = True
     for contexte, ligne in suivi['chevaux'].items():
         if ligne['statut'] != 'A_EXAMINER':
             continue
@@ -73,14 +81,16 @@ def tache(suivi, state, associations, pause, syncs):
             continue
         if not pause:
             return cle, 'COLLECTE'
+    if publication_differee:
+        return None, 'PUBLICATION_DIFFEREE'
     if any(ligne['statut'] == 'A_EXAMINER' for ligne in suivi['chevaux'].values()):
         return None, 'COOLDOWN'
     return None, 'RECENSEMENT_TERMINE'
 
 
-def lignes_associees(suivi, associations, key, statut):
+def lignes_associees(suivi, associations, key, *statuts):
     return [ligne for contexte, ligne in suivi['chevaux'].items()
-            if associations.get(contexte) == key and ligne['statut'] == statut]
+            if associations.get(contexte) == key and ligne['statut'] in statuts]
 
 
 def bilan(suivi):

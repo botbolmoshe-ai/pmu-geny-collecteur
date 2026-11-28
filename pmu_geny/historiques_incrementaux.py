@@ -607,8 +607,9 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             state['motif_fin_passage'] = 'REVALIDATION_ARCHIVES_TERMINEE'
             break
         elif perimetre:
-            pause = pause_geny_active(cache, datetime.now(UTC))
-            key, action = recensement.tache(suivi, state, associations, pause, syncs)
+            maintenant = datetime.now(UTC)
+            pause = pause_geny_active(cache, maintenant)
+            key, action = recensement.tache(suivi, state, associations, pause, syncs, maintenant)
             if pause:
                 state['prochain_acces_geny_utc'] = pause.isoformat()
         elif reprise:
@@ -807,10 +808,14 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 sync_confirmees.add(str(horse.get('id') or key))
                 ajouts_sheets_confirmes += historique.get('lignes_ajoutees', 0)
             horse.update(sync='OK', sync_utc=datetime.now(UTC).isoformat(), erreur='')
+            horse.pop('prochaine_sync_utc', None)
             if reprise and horse.get('collecte')=='COMPLET':reprise.valider_sync(state,horse)
             if perimetre:
-                for ligne in recensement.lignes_associees(suivi, associations, key, 'A_PUBLIER'):
+                for ligne in recensement.lignes_associees(
+                        suivi, associations, key, *recensement.PUBLICATIONS_A_REPRENDRE):
                     preuve = historique.get('controle', {}).get('statut') == 'VALIDE'
+                    if preuve:
+                        ligne.pop('motif', None)
                     ligne.update(statut='PUBLIE' if preuve else 'PUBLICATION_NON_PROUVEE',
                                  publication_utc=horse['sync_utc'] if preuve else None,
                                  performances_ajoutees=historique.get('lignes_ajoutees', 0) if preuve else 0)
@@ -819,7 +824,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             horse.update(sync='A_FAIRE', erreur=f'{type(exc).__name__}: {exc}',
                          prochaine_sync_utc=(datetime.now(UTC)+timedelta(minutes=10)).isoformat())
             if perimetre:
-                for ligne in recensement.lignes_associees(suivi, associations, key, 'A_PUBLIER'):
+                for ligne in recensement.lignes_associees(
+                        suivi, associations, key, *recensement.PUBLICATIONS_A_REPRENDRE):
                     ligne.update(statut='PUBLICATION_A_REPRENDRE', motif=type(exc).__name__)
             from .controle_sync_sheets import BlocageSynchronisation
             from .moteur_sheets import SynchronisationOccupee
@@ -926,7 +932,8 @@ def main():
         reprise = None
         if motif == 'COOLDOWN':
             reprise = suivi.get('prochain_acces_geny_utc')
-        elif motif in {'BUDGET_TEMPS_ATTEINT', 'ECHEANCE_PMU_PRIORITAIRE', 'CADENCE_GENY_DIFFEREE'}:
+        elif motif in {'BUDGET_TEMPS_ATTEINT', 'ECHEANCE_PMU_PRIORITAIRE', 'CADENCE_GENY_DIFFEREE',
+                      'PUBLICATION_DIFFEREE'}:
             reprise = (datetime.now(UTC) + timedelta(minutes=15)).isoformat()
         if sortie_actions:
             secours = (motif == 'ECHEANCE_PMU_PRIORITAIRE'
