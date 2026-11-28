@@ -26,6 +26,9 @@ class AppTests(unittest.TestCase):
         self.credentials=patch('google.oauth2.service_account.Credentials.from_service_account_info',return_value=object())
         self.mock_build=self.build.start();self.addCleanup(self.build.stop)
         self.credentials.start();self.addCleanup(self.credentials.stop)
+        coverage = patch('trot_analytics.couverture_historique.urlopen')
+        self.mock_coverage = coverage.start();self.addCleanup(coverage.stop)
+        self.mock_coverage.return_value.__enter__.return_value.read.return_value = b'{}'
 
     def source(self,history=True,odds=False,market_top3=False,dual_profile=False,ipr=False):
         from trot_analytics.quality_dates import VALUE,TOTAL
@@ -85,7 +88,37 @@ class AppTests(unittest.TestCase):
         self.app.run()
         self.assertEqual(len(self.app.exception),0)
         self.mock_build.assert_not_called()
+        self.mock_coverage.assert_not_called()
         self.assertTrue(any('Version interface :' in x.value for x in self.app.caption))
+
+    def test_performance_couverture_journaliere_et_lecture_en_cache(self):
+        import json
+        self.source()
+        today, yesterday = self.today.isoformat(), (self.today - timedelta(days=1)).isoformat()
+        self.mock_coverage.return_value.__enter__.return_value.read.return_value = json.dumps({
+            'figes': [{'date': yesterday, 'partants': 4, 'historiques_complets': 1, 'taux': 25,
+                       'fige_paris': yesterday + 'T21:00:00+01:00'}],
+            'provisoire': {'date': today, 'partants': 6, 'historiques_complets': 3, 'taux': 50,
+                           'fige_paris': None},
+        }).encode()
+        self.app.session_state.authenticated = True
+        self.app.run()
+        batch = self.api.spreadsheets().values().batchGet
+        self.mock_coverage.assert_not_called()
+        self.app.radio[0].set_value('Performance').run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(len(self.app.get('plotly_chart')), 1)
+        self.assertEqual(self.app.metric[0].value, '50,00 %')
+        self.assertEqual(self.app.metric[0].delta, '+25,00 points')
+        self.assertIn('provisoire', self.app.metric[0].label)
+        chart = json.loads(self.app.get('plotly_chart')[0].proto.spec)
+        self.assertEqual(chart['layout']['yaxis']['range'], [0, 100])
+        self.assertEqual(chart['data'][0]['marker']['symbol'], ['circle', 'circle-open'])
+        for label in ('Chevaux partants', 'Historiques complets', 'Taux de couverture'):
+            self.assertIn(label, chart['data'][0]['hovertemplate'])
+        self.app.run()
+        self.mock_coverage.assert_called_once()
+        self.assertEqual(sum('spreadsheetId' in call.kwargs for call in batch.call_args_list), 1)
 
     def test_navigation_date_filters_and_optional_history(self):
         self.source()

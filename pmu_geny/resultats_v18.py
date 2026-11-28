@@ -41,6 +41,7 @@ def podium_programme(course):
 def enregistrer_resultats(cache:Path,course:dict,participants:dict,*,observe=None):
     from .auto_v18 import _list,_num,save
     from .echeances_production import instant
+    from .partants_actuels_v21 import statut_participation
     depart = instant(course.get('depart'))
     observe = datetime.now(timezone.utc) if observe is None else instant(observe)
     if not depart or not observe or observe <= depart:
@@ -48,10 +49,12 @@ def enregistrer_resultats(cache:Path,course:dict,participants:dict,*,observe=Non
     raw=_list(participants,'participants','partants')
     if not raw:return 'ARRIVEE_NON_VERIFIEE'
     rows=[]
+    statuts = {}
     for item in raw:
         n=_num(item,'numPmu','num','numero','numeroPmu')
         rank=_num(item,'ordreArrivee','rangArrivee','rang')
         if n is None:continue
+        statuts[str(n)] = statut_participation(item) if str(n) not in statuts else 'NP_NON_VERIFIE'
         if rank is not None and rank>0:rows.append({'numero':n,'rang':rank})
     if len({row['numero'] for row in rows}) != len(rows):
         return 'ARRIVEE_NON_VERIFIEE'
@@ -65,7 +68,11 @@ def enregistrer_resultats(cache:Path,course:dict,participants:dict,*,observe=Non
     # officielle n'est pas fournie par cette réponse.
     save(file,{'date':course['date'],'course':course['code'],'source':'PMU_API_PARTICIPANTS',
                'verifie_utc':observe.astimezone(timezone.utc).isoformat(),
-               'podium_definitif_pmu':podium,'arrivee':rows})
+               'podium_definitif_pmu':podium,'arrivee':rows,
+               **({'statuts_participation': statuts}
+                  if len(statuts) == course.get('nombre_declares')
+                  and all(statut in ('PARTANT', 'NON_PARTANT') for statut in statuts.values())
+                  and all(statuts[str(row['numero'])] == 'PARTANT' for row in rows) else {})})
     topfile=Path(cache)/'pronostics'/f"{course['date']}_{course['code']}_top3.json"
     if topfile.exists():
         top=json.loads(topfile.read_text(encoding='utf-8'))
