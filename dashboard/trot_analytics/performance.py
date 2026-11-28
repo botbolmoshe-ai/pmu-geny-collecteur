@@ -61,21 +61,15 @@ def evolution(rows):
     return out
 
 
-def render_performance(results, now):
+def render_performance(rows, period):
     import streamlit as st
     import pandas as pd
     import plotly.express as px
 
     st.subheader("Efficacité comparative")
     st.caption("Chevaux retrouvés dans le podium, indépendamment de leur ordre. Comparaison sur les mêmes courses, avec deux matchings publiés et vérifiés.")
-    rows=performance_rows(results,now)
     if not rows:
         st.info("Aucun résultat vérifiable disponible.")
-        return
-    start,end=rows[0]["date"],rows[-1]["date"]
-    period=st.date_input("Période",value=(start,end),min_value=start,max_value=end,format="DD/MM/YYYY",key="performance_period")
-    if not isinstance(period,(tuple,list)) or len(period)!=2:
-        st.info("Sélectionner les deux dates de la période.")
         return
     hips=sorted({r["hippodrome"] for r in rows if r["hippodrome"]})
     hip=st.selectbox("Hippodrome",["Tous"]+hips,key="performance_hip")

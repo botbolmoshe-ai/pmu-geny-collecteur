@@ -116,9 +116,47 @@ class AppTests(unittest.TestCase):
         self.assertEqual(chart['data'][0]['marker']['symbol'], ['circle', 'circle-open'])
         for label in ('Chevaux partants', 'Historiques complets', 'Taux de couverture'):
             self.assertIn(label, chart['data'][0]['hovertemplate'])
-        self.app.run()
+        period = self.app.date_input(key='performance_period')
+        self.assertEqual(period.value, (self.today - timedelta(days=1), self.today))
+        period.set_value((self.today, self.today)).run()
+        chart = json.loads(self.app.get('plotly_chart')[0].proto.spec)
+        self.assertEqual(chart['data'][0]['marker']['symbol'], ['circle-open'])
+        self.assertEqual(self.app.metric[0].delta, '+25,00 points')
+        previous = self.today - timedelta(days=1)
+        period.set_value((previous, previous)).run()
+        self.assertEqual(self.app.metric[0].value, '25,00 %')
         self.mock_coverage.assert_called_once()
         self.assertEqual(sum('spreadsheetId' in call.kwargs for call in batch.call_args_list), 1)
+
+    def test_performance_periode_commune_aux_deux_sections(self):
+        import json
+        from test_performance import PerformanceTests
+
+        self.source()
+        result_day = self.today - timedelta(days=2)
+        coverage_day = self.today - timedelta(days=1)
+        result = PerformanceTests().row(day=result_day.isoformat())
+        response = self.api.spreadsheets().values().batchGet().execute.return_value
+        response['valueRanges'][1] = {'values': [list(result), list(result.values())]}
+        self.mock_coverage.return_value.__enter__.return_value.read.return_value = json.dumps({
+            'figes': [{'date': coverage_day.isoformat(), 'partants': 4, 'historiques_complets': 1,
+                       'taux': 25, 'fige_paris': coverage_day.isoformat() + 'T21:00:00+01:00'}],
+        }).encode()
+        self.app.session_state.authenticated = True
+        self.app.run()
+        self.app.radio[0].set_value('Performance').run()
+        period = self.app.date_input(key='performance_period')
+        self.assertEqual(len(self.app.date_input), 1)
+        self.assertEqual(period.value, (result_day, coverage_day))
+        self.assertEqual(len(self.app.get('plotly_chart')), 3)
+        period.set_value((result_day, result_day)).run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(len(self.app.get('plotly_chart')), 2)
+        self.assertIn('Aucun relevé de couverture sur cette période.', [item.value for item in self.app.info])
+        period.set_value((coverage_day, coverage_day)).run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(len(self.app.get('plotly_chart')), 1)
+        self.assertEqual(self.app.metric[1].value, '0/0')
 
     def test_navigation_date_filters_and_optional_history(self):
         self.source()

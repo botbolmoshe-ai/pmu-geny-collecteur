@@ -9,8 +9,8 @@ from trot_analytics.dates import PARIS, afficher_instant
 from trot_analytics.logic import couverture_reunions, records, selected, number, timestamp, result_matching
 from trot_analytics.quality import render_quality
 from trot_analytics.correspondance_geny import COLONNE as COLONNE_GENY, STATUTS as STATUTS_GENY, libelle_historique, statut_ligne
-from trot_analytics.performance import render_performance
-from trot_analytics.couverture_historique import lire_couverture, render_couverture
+from trot_analytics.performance import performance_rows, render_performance
+from trot_analytics.couverture_historique import lire_couverture, lire_serie, render_couverture
 from trot_analytics.observations import tableau_geny, tableau_observations
 from trot_analytics.usages import GENY_HISTORIQUE, IPR
 from trot_analytics.profils import (
@@ -407,8 +407,19 @@ elif page=="Résultats":
             st.plotly_chart(px.bar(both,x="Course",y=["Direct (%)","ML (%)"],barmode="group",range_y=[0,100]),use_container_width=True)
         else: st.info("Pas encore de comparaison ML/direct vérifiable sur un périmètre commun.")
 elif page=="Performance":
-    render_couverture(now)
-    render_performance(results,now)
+    coverage = lire_serie(now)
+    comparison = performance_rows(results, now)
+    dates = [row["date"] for row in [*(coverage or []), *comparison]]
+    period = ()
+    if dates:
+        start, end = min(dates), max(dates)
+        period = st.date_input("Période", value=(start, end), min_value=start, max_value=end,
+                               format="DD/MM/YYYY", key="performance_period")
+    if dates and len(period) != 2:
+        st.info("Sélectionner les deux dates de la période.")
+    else:
+        render_couverture(coverage, period)
+        render_performance(comparison, period)
 elif page=="Historique":
     render_geny(page)
 else:
