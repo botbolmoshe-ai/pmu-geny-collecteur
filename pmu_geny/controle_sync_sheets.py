@@ -34,9 +34,10 @@ def journaliser(report):
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open('a', encoding='utf-8') as stream:
         stream.write(json.dumps(report, ensure_ascii=False)+'\n')
-    print('CONTROLE_SHEETS '+json.dumps(report, ensure_ascii=False), flush=True)
+    suivi_metier = os.getenv('PMU_LOG_COLLECTE') and report['statut'] != 'BLOQUE'
+    print(('::debug::' if suivi_metier else '') + 'CONTROLE_SHEETS ' + json.dumps(report, ensure_ascii=False), flush=True)
     summary = os.getenv('GITHUB_STEP_SUMMARY')
-    if summary:
+    if summary and not suivi_metier:
         with open(summary, 'a', encoding='utf-8') as stream:
             stream.write(f"\n- Historique Sheets : **{report['statut']}** — "
                          f"{report.get('motif', '')}; lignes avant={report.get('lignes_avant', '?')}, "

@@ -213,13 +213,13 @@ class RepriseTests(unittest.TestCase):
         for name in protected:inc.ecrire(self.cache/name,{'preuve':'intacte'})
         inc.ecrire(self.cache/inc.QUEUE,{'version':1,'chevaux':{},'preuve':'intacte'})
         before={name:(self.cache/name).read_bytes() for name in protected}
-        events=[];engine=Mock();engine.synchroniser_cheval.return_value={'Historique chevaux':{'lignes_ajoutees':1}}
+        events=[];engine=Mock();engine.synchroniser_cheval.return_value={'Historique chevaux':{'lignes_ajoutees':1, 'controle': {'statut': 'VALIDE'}}}
         engine.synchroniser_kpi.return_value={}
         def checkpoint(cache):events.append(inc.lire(cache/back.QUEUE))
         def publication(horse,**kwargs):
             self.assertEqual(events[-1]['chevaux']['123456']['sync'],'A_FAIRE')
             self.assertIsNotNone(inc.capture_valide(self.cache,'123456'))
-            return {'Historique chevaux':{'lignes_ajoutees':1}}
+            return {'Historique chevaux':{'lignes_ajoutees':1, 'controle': {'statut': 'VALIDE'}}}
         engine.synchroniser_cheval.side_effect=publication
         collect=Mock(side_effect=self.collect)
         with patch.dict(os.environ,{'GOOGLE_SHEETS_ID':'fake'}),patch('pmu_geny.moteur_sheets.SynchroniseurSheets',return_value=engine):
@@ -380,7 +380,8 @@ class RepriseTests(unittest.TestCase):
 
     def test_reprise_kpi_seule_apres_echec_sans_double_collecte(self):
         self.seed();first=Mock();second=Mock()
-        first.synchroniser_cheval.return_value={};first.synchroniser_kpi.side_effect=RuntimeError('KPI indisponible')
+        first.synchroniser_cheval.return_value = {'Historique chevaux': {'controle': {'statut': 'VALIDE'}}}
+        first.synchroniser_kpi.side_effect=RuntimeError('KPI indisponible')
         second.synchroniser_kpi.return_value={};collect=Mock(side_effect=self.collect)
         with patch.dict(os.environ,{'GOOGLE_SHEETS_ID':'fake'}), \
              patch('pmu_geny.moteur_sheets.SynchroniseurSheets',side_effect=[first,second]):
@@ -542,7 +543,7 @@ class RepriseTests(unittest.TestCase):
                 'ancien-b':{'nom':'Test','engagement':day+'|VINCENNES|R1C1'}}})
         collect=Mock(side_effect=self.collect)
         state=inc.run(self.cache,mode='rattrapage',collect=collect,
-            sync=lambda h:{'Historique chevaux':{'lignes_ajoutees':1}})
+            sync=lambda h:{'Historique chevaux':{'lignes_ajoutees':1, 'controle': {'statut': 'VALIDE'}}})
         self.assertEqual(state['inventaire_id'],'lot-fige')
         self.assertEqual(set(state['chevaux']),{'ancien-a','ancien-b'})
         self.assertEqual(collect.call_count,1)

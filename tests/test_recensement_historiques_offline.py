@@ -82,6 +82,22 @@ class RecensementTests(unittest.TestCase):
                         self.assertIn(f'secours_pmu={secours}\n', sortie.read_text())
                         self.assertIn('reprise_utc=2026-11-28T18:51:00+00:00\n', sortie.read_text())
 
+    def test_cron_selectionne_un_checkpoint_du_et_ignore_un_recensement_termine(self):
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            now = datetime(2026, 11, 28, 22, 0, tzinfo=timezone.utc)
+            directory = cache/'collecte_incrementale/recensements'
+            base = {'chevaux': {'cheval': {'statut': 'A_PUBLIER'}},
+                    'controle_utc': (now - timedelta(minutes=20)).isoformat()}
+            inc.ecrire(directory/'echeance-future.json', {
+                **base, 'motif_fin_passage': 'COOLDOWN',
+                'reprise_utc': (now + timedelta(minutes=10)).isoformat()})
+            inc.ecrire(directory/'termine.json', {**base, 'motif_fin_passage': 'RECENSEMENT_TERMINE'})
+            self.assertEqual(recensement.prochain_recensement(cache, now), {})
+            inc.ecrire(directory/'interrompu.json', {**base, 'date_courses': '2026-11-27',
+                       'hippodrome': 'VINCENNES', 'archive_execution': '1234'})
+            self.assertEqual(recensement.prochain_recensement(cache, now)['archive_execution'], '1234')
+
     def test_recense_les_courses_eligibles_sorties_du_programme_actif(self):
         with tempfile.TemporaryDirectory() as temp:
             cache = Path(temp)

@@ -78,6 +78,47 @@ class SheetsSession:
 
 
 class ChaineTests(unittest.TestCase):
+    def test_lot_sheets_partage_les_appels_et_rejoue_sans_doublon(self):
+        from pmu_geny.moteur_sheets import SynchroniseurSheets, ErreurSynchronisation
+
+        tab = 'Historique chevaux'
+        chevaux = [{'id': str(100000 + n), 'geny': {'id': str(100000 + n)}} for n in range(8)]
+        headers = ['cle_performance', 'identifiant_cheval', 'cheval', 'classement', 'ferrure']
+        rows = {h['id']: dict(zip(headers, (h['id'], h['id'], 'Cheval ' + h['id'], '3', 'D4')))
+                for h in chevaux}
+
+        class SessionSansFerrure(SheetsSession):
+            def post(self, url, **kwargs):
+                response = super().post(url, **kwargs)
+                if url.endswith(':append'):
+                    self.tables[tab][1] = [*self.tables[tab][1][:-1], '']
+                return response
+
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(
+                'os.environ', {'PMU_SHEETS_CONTROLES': str(Path(tmp) / 'controle.jsonl')}):
+            def moteur(session):
+                session.tables[tab] = [headers]
+                engine = SynchroniseurSheets(tmp, 'fake-lot', session=session)
+                engine.source = lambda: {tab: rows}
+                return engine
+
+            unitaire = moteur(SheetsSession())
+            for cheval in chevaux:
+                unitaire.synchroniser_cheval(cheval, include_kpi=False, include_courses=False)
+            lot = moteur(SheetsSession())
+            resultat = lot.synchroniser_lot(chevaux)
+            self.assertEqual((unitaire.session.lectures, unitaire.session.ecritures), (40, 8))
+            self.assertEqual((lot.session.lectures, lot.session.ecritures), (5, 1))
+            self.assertEqual(set(resultat), set(rows))
+            self.assertTrue(all(r[tab]['lignes_ajoutees'] == 1 for r in resultat.values()))
+            rejoue = lot.synchroniser_lot(chevaux)
+            self.assertTrue(all(r[tab]['lignes_ajoutees'] == 0 for r in rejoue.values()))
+            self.assertEqual(lot.session.ecritures, 1)
+            invalide = moteur(SessionSansFerrure())
+            with self.assertRaisesRegex(ErreurSynchronisation, 'Cellule historique non confirmée'):
+                invalide.synchroniser_lot(chevaux)
+            self.assertEqual(invalide.synchroniser_lot(chevaux)[chevaux[0]['id']][tab]['lignes_ajoutees'], 0)
+
     def test_migration_dates_sheets_preserve_colonnes_et_version(self):
         from dashboard.trot_analytics.dates import meme_date_sheets, vers_nombre
         from pmu_geny.moteur_sheets import SynchroniseurSheets

@@ -324,7 +324,7 @@ class SynchroniseurSheets:
         return len(confirmed)
 
     def _synchroniser_onglet(self,tab,incoming,properties,*,full_source,allow_structure,
-                             reconciliation=None):
+                             reconciliation=None, lot=False):
         from .sync_google_sheets import lire_feuille_complete,canonical_headers,plan_sheet,colname,DISPLAY_NAMES,reconcilier_cles_historiques,RETIRED_SHEET_COLUMNS,SHEET_HEADER_LABELS
         values=lire_feuille_complete(self.session,self.base,tab,properties,raw_dates=True)
         if not values:raise ErreurSynchronisation('Onglet sans en-tetes : '+tab)
@@ -356,8 +356,10 @@ class SynchroniseurSheets:
         diagnostics, anomalies = {}, {}
         if tab == 'Courses & Prévisions' and reconciliation is not None:
             from .reconciliation_historiques import CHAMPS_HISTORIQUE, ReconciliationHistoriques
-            diagnostics, anomalies = ReconciliationHistoriques(
-                self.cache, reconciliation['historique']).participations(existing, incoming)
+            reconciliation_moteur = ReconciliationHistoriques(self.cache, reconciliation['historique'])
+            diagnostics, anomalies = reconciliation_moteur.participations(existing, incoming)
+            if reconciliation.get('reprises'):
+                reconciliation['publications_a_reprendre'] = reconciliation_moteur.publications_a_reprendre()
             # Seule la projection courante possède ces champs de restitution.
             legacy = CHAMPS_HISTORIQUE | {CHAMP, '_note_correspondance_geny'}
             incoming = {key: {field: value for field, value in row.items() if field not in legacy}
@@ -489,6 +491,8 @@ class SynchroniseurSheets:
             result['correspondances_geny_verifiees'] = self._controler_correspondances(
                 tab, self.metadata()[tab] if formater else properties, effective_headers,
                 correspondances, formater=formater)
+        if reconciliation is not None and tab == 'Courses & Prévisions' and not diagnostics:
+            reconciliation['courses'] = existing
         if diagnostics:
             # Confirmer les trois champs courants sur les lignes réellement écrites.
             changed = (bool(appends) or any(effective_headers[col - 1] in CHAMPS_HISTORIQUE
@@ -516,12 +520,32 @@ class SynchroniseurSheets:
         if control:
             if batches or appends:
                 fresh=self.metadata()[tab]
-                after=lire_feuille_complete(self.session,self.base,tab,fresh)
+                after=lire_feuille_complete(self.session,self.base,tab,fresh,raw_dates=lot)
                 if not after or canonical_headers(after[0])!=effective_headers:
                     raise ErreurSynchronisation('En-tetes modifies pendant la synchronisation')
                 after_rows=[dict(zip(effective_headers,row)) for row in after[1:]]
             else:after_rows=existing
             result['controle']=verifier_apres(control,after_rows)
+            if lot:
+                id_col = effective_headers.index('identifiant_cheval')
+                result['ajouts_par_cheval'] = dict(Counter(str(row[id_col]) for row in appends))
+                result['updates_par_cheval'] = dict(Counter(
+                    str(existing[row - 2].get('identifiant_cheval')) for row, _, _ in updates))
+                # Contrôler chaque cellule du lot écrite après le contrôle global des clés.
+                attendues = [(after_rows[row - 2], effective_headers[col - 1], expected)
+                             for row, col, expected in updates]
+                key_col = effective_headers.index('cle_performance')
+                relues = {row['cle_performance']: row for row in after_rows if row.get('cle_performance')}
+                for append in appends:
+                    actual = relues[append[key_col]]
+                    attendues.extend((actual, field, expected) for field, expected in zip(effective_headers, append))
+                for actual, field, expected in attendues:
+                    observed = actual.get(field, '')
+                    equal = (meme_date_sheets(field, observed, expected) if date_kind(field)
+                             else str(observed) == str(expected))
+                    if not equal:
+                        raise ErreurSynchronisation(
+                            f"Cellule historique non confirmée ({actual.get('cle_performance')}, {field})")
             if reconciliation is not None:
                 reconciliation['historique'] = [
                     {name: depuis_nombre(name, value) for name, value in row.items()} for row in after_rows
@@ -541,7 +565,7 @@ class SynchroniseurSheets:
         headers = canonical_headers(values[0])
         return [dict(zip(headers, row)) for row in values[1:] if row]
 
-    def _synchroniser_kpi(self,tables,source,*,relire_courses=False,courses_verifiees=None):
+    def _synchroniser_kpi(self,tables,source,*,relire_courses=False,courses_verifiees=None,verifier_cotes=False):
         from .kpi_registre import (
             INDICATEURS_RESULTATS, KPI_TAB, PUBLISHED_PREFIXES, calculer_kpi, plan_kpi, totaux_reference,
         )
@@ -551,7 +575,7 @@ class SynchroniseurSheets:
         values=self.check(get_lecture(self.session,self.base+'/values/'+path,
             params={'valueRenderOption':'UNFORMATTED_VALUE'},timeout=30)).get('values',[])
         sheets_courses = self.lire_courses(tables) if relire_courses else courses_verifiees
-        if relire_courses:
+        if relire_courses or verifier_cotes:
             from .sync_google_sheets import COTES_COLUMNS, sheet_value
             published = {(row.get('course_key'), str(row.get('numero'))): row for row in sheets_courses}
             verified = set()
@@ -654,11 +678,11 @@ class SynchroniseurSheets:
         return [{name: depuis_nombre(name, value) for name, value in row.items()} for row in rows]
 
     def synchroniser_tables(self,source,*,scope,full_source=False,allow_structure=False,
-                            kpi_source=None,reconcilier=False):
+                            kpi_source=None,reconcilier=False,reprises=False,lot=False):
         start=time.monotonic();before=(self.session.lectures,self.session.ecritures)
         with verrou_local(self.spreadsheet):
             tables=self.metadata();counts={}
-            reconciliation = {} if reconcilier else None
+            reconciliation = {'reprises': reprises} if reconcilier else None
             # Vérifier l'historique avant toute publication dans les autres onglets.
             for tab,incoming in sorted(source.items(),key=lambda item:item[0]!=HISTORY):
                 if tab not in tables:raise ErreurSynchronisation('Onglet absent : '+tab)
@@ -668,13 +692,16 @@ class SynchroniseurSheets:
                 if reconcilier and tab == 'Courses & Prévisions' and 'historique' not in reconciliation:
                     reconciliation['historique'] = self._lire_historique_courant(tables[HISTORY])
                 counts[tab]=self._synchroniser_onglet(tab,incoming,tables[tab],
-                    full_source=full_source,allow_structure=allow_structure,reconciliation=reconciliation)
+                    full_source=full_source,allow_structure=allow_structure,reconciliation=reconciliation,lot=lot)
             if kpi_source is not None:
                 counts.update(self._synchroniser_kpi(tables,kpi_source,
-                    courses_verifiees=reconciliation.get('courses') if reconcilier else None))
+                    courses_verifiees=reconciliation.get('courses') if reconcilier else None,
+                    verifier_cotes=scope == 'CORRESPONDANCES_GENY'))
         print('SHEETS_MOTEUR_UNIQUE '+json.dumps({'perimetre':scope,
             'lectures_api':self.session.lectures-before[0],'ecritures_api':self.session.ecritures-before[1],
             'duree_secondes':round(time.monotonic()-start,3)},ensure_ascii=False),flush=True)
+        if reprises:
+            counts['publications_a_reprendre'] = reconciliation.get('publications_a_reprendre', [])
         return counts
 
     def synchroniser_cycle(self,include_kpi=True):
@@ -693,6 +720,24 @@ class SynchroniseurSheets:
             tables['Courses & Prévisions'] = {}
         return self.synchroniser_tables(tables,scope='CHEVAL' if include_courses else 'RATTRAPAGE',
             kpi_source=source if include_kpi else None,reconcilier=include_courses)
+
+    def synchroniser_lot(self, chevaux):
+        """Publier plusieurs chevaux sous le même verrou, puis répartir la preuve par ID."""
+        ids = {str(horse['geny']['id']) for horse in chevaux if horse.get('geny')}
+        source = {key: row for key, row in self.source()[HISTORY].items()
+                  if str(row.get('identifiant_cheval')) in ids}
+        presents = {str(row['identifiant_cheval']) for row in source.values()}
+        if not presents:
+            return {}
+        result = self.synchroniser_tables({HISTORY: source}, scope='LOT_GENY', lot=True)[HISTORY]
+        return {
+            ident: {HISTORY: {
+                'controle': result['controle'],
+                'lignes_ajoutees': result['ajouts_par_cheval'].get(ident, 0),
+                'cellules_actualisees': result['updates_par_cheval'].get(ident, 0),
+            }}
+            for ident in presents
+        }
 
     def inventaire_rattrapage(self):
         """Lecture complète seule : inventaire et preuve des clés déjà publiées."""
@@ -731,10 +776,10 @@ class SynchroniseurSheets:
                 'ids_couverts':[ident for ident,wanted in expected.items() if wanted<=keys],
                 'lignes_historique':len(rows),'controle':control}
 
-    def synchroniser_correspondances(self, *, include_kpi=False):
+    def synchroniser_correspondances(self, *, include_kpi=False, reprises=False):
         """Actualiser les diagnostics courants sur les lignes déjà publiées."""
         return self.synchroniser_tables({'Courses & Prévisions': {}}, scope='CORRESPONDANCES_GENY',
-            reconcilier=True, kpi_source=self.source() if include_kpi else None)
+            reconcilier=True, reprises=reprises, kpi_source=self.source() if include_kpi else None)
 
     def synchroniser_kpi(self):
         with verrou_local(self.spreadsheet):return self._synchroniser_kpi(self.metadata(),self.source(),relire_courses=True)

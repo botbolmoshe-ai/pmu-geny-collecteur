@@ -180,13 +180,21 @@ def nom_fiche(html, ident):
     from bs4 import BeautifulSoup
 
     soup = BeautifulSoup(html, 'html.parser')
+    noms = set()
     for script in soup.select('script[type="application/ld+json"]'):
         try:
             data = json.loads(script.get_text())
         except ValueError:
             continue
-        if isinstance(data, dict) and str(data.get('identifier')) == str(ident):
-            return data.get('name', '')
+        if isinstance(data, dict) and str(data.get('identifier')) == str(ident) and isinstance(data.get('name'), str) and data['name']:
+            noms.add(data['name'])
+    if noms:
+        return min(noms) if len({nom_normalise(nom) for nom in noms}) == 1 else ''
+    from .identites_chevaux import source_identifiant
+    canonical = soup.select_one('link[rel="canonical"]')
+    titres = soup.select('main h1') or soup.select('h1')
+    if canonical and source_identifiant(ident, canonical.get('href')) == 'geny' and len(titres) == 1:
+        return titres[0].get_text(' ', strip=True)
     return ''
 
 
@@ -194,7 +202,8 @@ def verifier_candidat(horse,url,status,text,out):
     """Un ID déjà recensé donne une URL candidate, jamais une identité acceptée."""
     ident=str(horse.get('id',''));parsed=urlparse(url)
     actual=re.match(r'/cheval/(\d+)(?:\D|$)',parsed.path)
-    identity=bool(horse.get('nom') and nom_normalise(horse['nom']) in nom_normalise(text[:6000]))
+    expected = nom_normalise(horse.get('nom'))
+    identity = bool(expected and nom_normalise(text) in (expected, 'CHEVAL' + expected))
     proof={'identifiant_attendu':ident,'url_finale':url,'http':status,'nom_verifie':identity,
            'verification_utc':datetime.now(timezone.utc).isoformat()}
     (out/'verification_lien_candidat.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -352,6 +361,7 @@ def collecter(horse, out, *, profil=None):
                     page=page,page_chargee=loaded,
                     http_status=statuses.get(url_fiche),
                     arreter=interrompre)
+                fiche_finale = page.url
             finally:
                 if browser:
                     browser.close()
@@ -365,16 +375,17 @@ def collecter(horse, out, *, profil=None):
                         ctx.close()
         status, reasons = classifier(result)
         folder = out/geny['id']
-        textfile = folder/'diagnostic_texte_geny.txt'
-        text = textfile.read_text(encoding='utf-8') if textfile.exists() else ''
         expected = geny['nom'] if nom_geny_concordant(horse['nom'], geny) else horse['nom']
         htmlfile = folder/'diagnostic_geny.html'
         name = nom_fiche(htmlfile.read_text(encoding='utf-8'), geny['id']) if htmlfile.exists() else ''
-        identity = (nom_normalise(expected) == nom_normalise(name) if name
-                    else bool(nom_normalise(expected) and nom_normalise(expected) in nom_normalise(text[:6000])))
+        from .identites_chevaux import source_identifiant
+        identity = (bool(name and nom_normalise(expected) == nom_normalise(name))
+                    and source_identifiant(geny['id'], fiche_finale) == 'geny')
+        if not identity and status not in ('ACCES_REFUSE_403', 'ACCES_LIMITE_429'):
+            reasons.append('NOM_OU_IDENTIFIANT_FICHE_GENY_NON_CONFIRME')
         report.update(geny=geny, statut=status, motifs=reasons,
                       identite_verifiee=identity, complet=status == 'COMPLET' and identity,
-                      dossier=str(folder))
+                      nombre_annonce_geny=result.get('nombre_annonce_geny'), dossier=str(folder))
     except Exception as exc:
         reason = str(exc)
         reason_codes = {'ACCES_LIMITE_429', 'ACCES_REFUSE_403', 'RECHERCHE_GENY_NON_INTERPRETABLE',

@@ -1,12 +1,47 @@
 """Suivi durable d'un passage de collecte sur tous les chevaux d'un hippodrome."""
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 import re
 
 from .liaison_chevaux_v22 import nom_normalise
 
-PUBLICATIONS_A_REPRENDRE = frozenset({'A_PUBLIER', 'PUBLICATION_A_REPRENDRE'})
+PUBLICATIONS_A_REPRENDRE = frozenset({'A_PUBLIER', 'PUBLICATION_A_REPRENDRE', 'PUBLICATION_NON_PROUVEE'})
+
+
+MOTIFS_REPRENABLES = frozenset({
+    'BUDGET_TEMPS_ATTEINT', 'ECHEANCE_PMU_PRIORITAIRE',
+    'CADENCE_GENY_DIFFEREE', 'PUBLICATION_DIFFEREE', 'COOLDOWN',
+})
+
+
+def date_reprise(suivi, now):
+    if suivi['motif_fin_passage'] == 'COOLDOWN':
+        return suivi.get('prochain_acces_geny_utc')
+    if suivi['motif_fin_passage'] in MOTIFS_REPRENABLES:
+        return (now + timedelta(minutes=15)).isoformat()
+    return None
+
+
+def prochain_recensement(cache, now):
+    from .historiques_incrementaux import instant, lire
+
+    eligibles = []
+    for path in (cache/'collecte_incrementale/recensements').glob('*.json'):
+        suivi = lire(path)
+        motif = suivi.get('motif_fin_passage')
+        if motif and motif not in MOTIFS_REPRENABLES:
+            continue
+        if not any(ligne['statut'] in PUBLICATIONS_A_REPRENDRE | {'A_EXAMINER'}
+                   for ligne in suivi.get('chevaux', {}).values()):
+            continue
+        # Pour un checkpoint antérieur ou un passage interrompu, repartir de sa dernière preuve.
+        due = instant(suivi.get('reprise_utc')) or instant(suivi.get('controle_utc'))
+        if due and due <= now:
+            eligibles.append((due, path.name, suivi))
+    if eligibles:
+        return min(eligibles)[2]
+    return {}
 
 
 def ouvrir(cache, jour, hippodrome):
@@ -54,7 +89,7 @@ def ouvrir(cache, jour, hippodrome):
     return path, suivi
 
 
-def tache(suivi, state, associations, pause, syncs, now):
+def tache(suivi, state, associations, pause, syncs, now, *, differer=()):
     """N'utiliser que le périmètre demandé, y compris pour les reprises Sheets."""
     from .historiques_incrementaux import instant
 
@@ -68,7 +103,7 @@ def tache(suivi, state, associations, pause, syncs, now):
             ligne.update(statut='PUBLICATION_A_REPRENDRE', motif='IDENTITE_NON_RECONCILIEE')
             continue
         reprise = instant(chevaux[cle].get('prochaine_sync_utc'))
-        if cle not in syncs and (not reprise or reprise <= now):
+        if cle not in syncs and cle not in differer and (not reprise or reprise <= now):
             return cle, 'SYNC'
         publication_differee = True
     for contexte, ligne in suivi['chevaux'].items():
