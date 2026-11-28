@@ -100,6 +100,30 @@ class SupervisionTests(unittest.TestCase):
         with patch(reader, return_value=rows[:1]), self.assertRaises(ErreurSynchronisation):
             _publier_vue(engine, SUPERVISION, rows, props, {3, 4})
 
+    def test_referentiel_explique_une_carriere_aux_signatures_identiques(self):
+        ident = '2731917'
+        nom = 'JAZZ PETTEVINIERE'
+        url = f'https://www.geny.com/cheval/{ident}-jazz-petteviniere/course/1698195'
+        performance = {'date': '2026-07-14', 'hippodrome': 'Agon-Coutainville',
+                       'discipline': 'Attelé', 'distance_m': '3450', 'classement': 'Nc'}
+        sauver(self.cache/INCREMENTAL, {'chevaux': {ident: {
+            'nom': nom, 'id': ident, 'geny': {'id': ident, 'nom': nom, 'url_geny': url},
+            'motif_actualisation': 'FERRURES_HISTORIQUES_A_COMPLETER',
+        }}})
+        sauver(self.cache/f'historiques/{ident}/historique_geny.json', {
+            'nom': nom, 'source_url': url, 'statut': 'COMPLET',
+            'extrait_utc': self.now.isoformat(), 'nombre_extrait': 2, 'nombre_annonce_geny': 2,
+            'performances': [{**performance, 'texte_source': texte}
+                             for texte in ('Herbe | Crse E | 23 000 € | Nc', 'Herbe | 23 000 € | Nc')],
+        })
+        publication = {**performance, 'identifiant_cheval': ident, 'cheval': nom, 'source_url': url,
+                       'date_course_historique': performance['date'], 'cle_performance': 'test'}
+        rows = lignes_referentiel(self.cache, [publication], self.now)
+        row = next(row for row in rows if row[1] == 'geny:'+ident)
+        self.assertEqual(row[10:12], ['HISTO_PARTIEL_GENY', 1])
+        self.assertIn('1/2 signatures sportives distinctes', row[15])
+        self.assertIn('FERRURES_HISTORIQUES_A_COMPLETER', row[15])
+
     def test_repare_un_format_perdu_sans_reecrire_la_valeur(self):
         engine = Mock(base='https://sheets.invalid')
         props = {'sheetId': 9, 'gridProperties': {'rowCount': 50, 'columnCount': len(SUPERVISION_HEADERS)}}

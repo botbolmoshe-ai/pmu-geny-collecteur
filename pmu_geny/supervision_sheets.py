@@ -260,14 +260,19 @@ def lignes_referentiel(cache, history, now):
         acquisition = instant(horse.get('historique_maj_utc'))
         retry = instant(tentative.get('reprise_utc') or horse.get('prochain_essai_utc') or horse.get('prochaine_sync_utc'))
         echec = horse.get('dernier_echec_collecte') or {}
+        statut_historique = horse.get('historique_statut', 'HISTO_NON_COLLECTE')
+        motif_file = tentative.get('motif') or echec.get('statut') or horse.get('motif_actualisation', '')
+        motif_historique = (diagnostic.historique(gid)[3]
+                            if gid and statut_historique in {'HISTO_PARTIEL_GENY', 'HISTO_PUBLICATION_EN_ATTENTE'}
+                            else '')
         key = 'geny:'+gid if gid else 'pmu:'+pmu_id if pmu_id else cle_contexte(horse)
         day, _, code = engagement.partition('_')
         row = ['Cheval', key, vers_nombre('Date', day) if code else '', code, name, pmu_id,
                link.get('nom', ''), gid, link.get('url_geny', ''), horse.get(CHAMP) or NON_EFFECTUEE,
-               horse.get('historique_statut', 'HISTO_NON_COLLECTE'),
+               statut_historique,
                horse.get('historique_nb_courses_datees', 0), nombre_paris(search) if search else '',
                nombre_paris(acquisition) if acquisition else '', nombre_paris(retry) if retry else '',
-               tentative.get('motif') or echec.get('statut') or horse.get('motif_actualisation', ''),
+               '\n'.join(filter(None, (motif_historique, motif_file))),
                link.get('preuve', ''), PROVENANCE+source]
         score = (row[9] == CONFIRMEE, bool(pmu_id), search or datetime.min.replace(tzinfo=timezone.utc),
                  bool(link), bool(code))
