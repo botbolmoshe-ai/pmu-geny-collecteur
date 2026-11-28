@@ -8,7 +8,8 @@ from pathlib import Path
 from pmu_geny.formes_contextuelles_v32 import (
     _musique_pmu, _historique_contextuel, noter_partant,
 )
-from pmu_geny.top3_independants_v22 import calculer
+from pmu_geny.ml_v19 import pmu_rows, save
+from pmu_geny.top3_independants_v22 import VERSION_MOTEUR, calculer
 
 NOW = datetime(2026, 11, 15, 9, tzinfo=timezone.utc)
 COURSE = {"date": "2026-11-15", "code": "R1C2",
@@ -18,7 +19,9 @@ COURSE = {"date": "2026-11-15", "code": "R1C2",
 
 
 def hist(races, statut="COMPLET"):
-    return {"statut": statut, "performances": races}
+    return {"statut": statut, "performances": races,
+            "extrait_utc": "2026-11-14T22:00:00+00:00",
+            "source_url": "https://www.geny.com/cheval/42-etoile"}
 
 
 def perf(date="2026-10-25", rang="1", distance="2700", hippodrome="Vincennes",
@@ -99,6 +102,50 @@ class ScoresV32(unittest.TestCase):
 
 
 class IntegrationV32(unittest.TestCase):
+    def test_direct_et_ml_reutilisent_la_capture_disponible_du_bon_homonyme(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            chevaux = [
+                {"numPmu": 1, "nomCheval": "ÉTOILE", "idCheval": "ET-PMU", "age": 5,
+                 "musique": "3a", "nonPartant": False},
+                *({"numPmu": n, "nomCheval": f"CHEVAL {n}", "musique": "2a",
+                   "nonPartant": False} for n in (2, 3, 4)),
+            ]
+            save(cache/"etat_persistant.json", {"chevaux": {
+                "4242": {"nom": "ÉTOILE", "statut": "COMPLET"},
+                "4343": {"nom": "ÉTOILE", "statut": "COMPLET"},
+            }})
+            save(cache/"sources_geny/identites/etoile.json", {
+                "preuve": "FICHE_GENY_VERIFIEE", "nom_attendu": "ÉTOILE", "id_pmu": "ET-PMU",
+                "resolution_utc": "2026-11-14T21:00:00+00:00", "annee_naissance_pmu": 2021,
+                "geny": {"id": "4242", "nom": "ÉTOILE", "url_geny": "https://www.geny.com/cheval/4242-etoile",
+                         "homonymes": [{"id": "4343", "nom": "ÉTOILE",
+                                        "url_geny": "https://www.geny.com/cheval/4343-etoile"}]},
+            })
+            capture = {**hist([perf()]), "source_url": "https://www.geny.com/cheval/4242-etoile"}
+            latest = {**capture, "extrait_utc": "2026-11-15T10:00:00+00:00"}
+            save(cache/"historiques/4242/historique_geny.json", latest)
+            raw = {"participants": chevaux}
+
+            def mesurer():
+                calculer(cache, COURSE, raw, NOW, inclure_cotes=False)
+                doc = json.loads((cache/"pronostics/2026-11-15_R1C2_direct.json").read_text())
+                direct = next(h for h in doc["classement_complet"] if h["numero"] == 1)
+                status, rows, _ = pmu_rows(cache, COURSE, raw, NOW)
+                self.assertEqual(status, "OK")
+                return direct, rows[0]
+
+            direct, ml = mesurer()
+            self.assertEqual(direct["historique_exploitable"], 0)
+            self.assertFalse(ml["historique_ok"])
+            save(cache/"historiques_versions/4242/ancienne.json", capture)
+            direct, ml = mesurer()
+            self.assertEqual(direct["identifiant_historique"], "4242")
+            self.assertEqual(direct["historique_exploitable"], 1)
+            self.assertEqual(ml["methode_liaison"], "ID_PMU_VERIFIE")
+            self.assertTrue(ml["historique_ok"])
+            self.assertGreater(ml["features"]["forme_geny_comparable"], 0)
+
     def test_pmu_geny_palimpseste_scores_sources_et_np(self):
         with tempfile.TemporaryDirectory() as tmp:
             cache = Path(tmp)
@@ -127,7 +174,7 @@ class IntegrationV32(unittest.TestCase):
             self.assertEqual(first["source_forme"], "PMU+GENY_CONTEXTUEL")
             self.assertEqual(first["identifiant_historique"], "42")
             self.assertEqual(first["ferrures_historiques_comparees"], 3)
-            self.assertEqual(doc["version_moteur"], "direct-v32-contextuel")
+            self.assertEqual(doc["version_moteur"], VERSION_MOTEUR)
             # Les cotes n'ont pas de donnee: aucune imputation depuis le direct.
             self.assertEqual(status["cotes"], "DONNEES_INSUFFISANTES")
             # Une nouvelle execution apres depart ne reecrit aucun instantane.

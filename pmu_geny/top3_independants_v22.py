@@ -11,7 +11,7 @@ from .cotes_v19 import calculer_cotes, collecter
 from .departs_trot import POIDS_FORME_MEME_DEPART
 from .profils_partants import PRIORITE, VERSION_PROFILS, evaluer_profils
 
-VERSION_MOTEUR = 'direct-v32-contextuel'
+VERSION_MOTEUR = 'direct-v32-contextuel-capture'
 
 def _musique(value):
     if isinstance(value,dict):
@@ -63,10 +63,10 @@ def _calculer_direct(cache, course, raw, now, clock):
     from .signaux_geny import candidat_classement, signaux as signaux_historiques
     profils=extraire_partants(raw)
     # Les critères courants proviennent exclusivement du relevé PMU fourni.
-    identites=[{'numero':numero,'nom':profil['nom']}
+    identites=[{'numero':numero, **profil}
                for numero,profil in profils.items() if profil.get('nom')]
     # Un nom exact unique ou un identifiant Geny confirme est obligatoire.
-    liens=etablir(cache,course,identites)
+    liens=etablir(cache,course,identites,observation=now)
     base=Path(cache)/'pronostics'/f"{course['date']}_{course['code']}"
     expected=course.get('nombre_declares')
     old = load(Path(str(base)+'_direct.json'), {}) or {}

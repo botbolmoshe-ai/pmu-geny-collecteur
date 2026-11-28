@@ -90,14 +90,31 @@ class SupervisionTests(unittest.TestCase):
         engine = Mock(base='https://sheets.invalid')
         props = {'sheetId': 9, 'gridProperties': {'rowCount': 50, 'columnCount': len(SUPERVISION_HEADERS)}}
         rows = [list(SUPERVISION_HEADERS), ['PMU', 'Cycle global', 'À jour', nombre_paris(self.now)]]
+        formatted = [rows[0], [*rows[1][:3], '27/11/2026 14:16:00']]
         reader = 'pmu_geny.sync_google_sheets.lire_feuille_complete'
-        with patch(reader, side_effect=[rows[:1], rows, rows]):
+        with patch(reader, side_effect=[rows[:1], rows, formatted, rows, formatted]):
             _publier_vue(engine, SUPERVISION, rows, props, {3, 4})
             _publier_vue(engine, SUPERVISION, rows, props, {3, 4})
         self.assertEqual(engine.session.post.call_count, 1)
         self.assertEqual(engine.session.post.call_args.kwargs['json']['data'][0]['values'][1], rows[1])
         with patch(reader, return_value=rows[:1]), self.assertRaises(ErreurSynchronisation):
             _publier_vue(engine, SUPERVISION, rows, props, {3, 4})
+
+    def test_repare_un_format_perdu_sans_reecrire_la_valeur(self):
+        engine = Mock(base='https://sheets.invalid')
+        props = {'sheetId': 9, 'gridProperties': {'rowCount': 50, 'columnCount': len(SUPERVISION_HEADERS)}}
+        rows = [list(SUPERVISION_HEADERS), ['PMU', 'Programme J+1', 'Acquis', nombre_paris(self.now)]]
+        bad = [rows[0], [*rows[1][:3], '46353,59444']]
+        good = [rows[0], [*rows[1][:3], '27/11/2026 14:16:00']]
+        reader = 'pmu_geny.sync_google_sheets.lire_feuille_complete'
+        with patch(reader, side_effect=[rows, bad, good]):
+            _publier_vue(engine, SUPERVISION, rows, props, {3, 4})
+        engine.session.post.assert_called_once()
+        args = engine.session.post.call_args
+        self.assertTrue(args.args[0].endswith(':batchUpdate'))
+        self.assertEqual(args.kwargs['json']['requests'][0]['repeatCell']['range'],
+                         {'sheetId': 9, 'startRowIndex': 1, 'endRowIndex': 2,
+                          'startColumnIndex': 3, 'endColumnIndex': 4})
 
     def test_creation_atomique_presente_deux_vues_filtrees(self):
         engine = Mock(base='https://sheets.invalid')

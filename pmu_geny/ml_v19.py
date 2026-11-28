@@ -173,7 +173,6 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     from .formes_contextuelles_v32 import (
         _discipline, _historique_contextuel, _musique_pmu, chronos_comparables, forme_meme_depart,
     )
-    from .echeances_production import instant
     from .partants_actuels_v21 import extraire_partants, ferrure_normalisee
     from .top3_independants_v22 import _form_score
     from .profils_partants import evaluer_profils
@@ -183,9 +182,11 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     if len(participants)<3:return 'PARTANTS_INSUFFISANTS',[],{}
     from .liaison_chevaux_v22 import etablir, nom_normalise
     profils=extraire_partants(raw, course=course if not legacy else None)
-    names=[{'numero':numero,'nom':profil['nom']}
-           for numero,profil in profils.items() if profil.get('nom')]
-    association=etablir(cache,course,names)
+    identites = [
+        {'numero': numero, **({'nom': profil['nom']} if legacy else profil)}
+        for numero, profil in profils.items() if profil.get('nom')
+    ]
+    association = etablir(cache, course, identites, observation=None if legacy else now)
     context=_valid_context(cache,course,now,legacy=legacy)
     discipline = _discipline(course.get('discipline'))
     has_connections = any(p.get('driver_jockey') or p.get('entraineur') for p in profils.values())
@@ -207,10 +208,6 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
         if not horse_name:return 'IDENTITE_PMU_ABSENTE',[],{}
         link=association.get(str(numero),{})
         ident,histo=link.get('cheval_id',''),link.get('historique',{})
-        historical_stamp = instant(histo.get('extrait_utc'))
-        # La date d'une performance ne prouve pas la disponibilité de sa fiche.
-        if not legacy and (not str(histo.get('source_url', '')).startswith(('https://www.geny.com/', 'https://geny.com/')) or not historical_stamp or historical_stamp > now):
-            histo = {}
         if ident and histo:
             if histo.get('statut')=='PARTIEL_HISTORIQUE':with_partial+=1
             else:with_history+=1

@@ -228,13 +228,12 @@ def noter_partant(participant, course, lien, profil):
     Le numero sert a retrouver la ligne du partant, jamais son identite
     historique. Le lien Geny doit avoir ete verifie par le nom exact/ID.
     """
+    from .profils_partants import LIENS_VERIFIES
+
     discipline = _discipline(course.get("discipline"))
     pmu, n_pmu = _musique_pmu(participant, discipline)
     hist = None
-    if lien.get("cheval_id") and lien.get("methode") in (
-        "NOM_EXACT_UNIQUE", "NOM_EXACT_ET_ID_GENY_CONFIRME",
-        "NOM_AMBIGU_ID_CONFIRME", "ID_GENY_MANIFESTE_VERIFIE"
-    ):
+    if lien.get("cheval_id") and lien.get("methode") in LIENS_VERIFIES:
         document = lien.get("historique") or {}
         if document.get("statut") in ("COMPLET", "PARTIEL", "PARTIEL_HISTORIQUE",
                                       "DONNEES_INCOMPLETES"):
