@@ -8,6 +8,7 @@ from .liaison_chevaux_v22 import nom_normalise
 
 
 def ouvrir(cache, jour, hippodrome):
+    from .echeances_production import course_annulee
     from .historiques_incrementaux import lire
 
     if date.fromisoformat(jour).isoformat() != jour:
@@ -15,7 +16,15 @@ def ouvrir(cache, jour, hippodrome):
     lieu = nom_normalise(hippodrome)
     if not lieu:
         raise ValueError('Hippodrome obligatoire')
-    programme = lire(cache/'sources_pmu'/f'programme_{jour}.json').get('programme', [])
+    archive = lire(cache/'sources_pmu'/f'programme_{jour}.json')
+    # Le programme actif peut perdre des courses après leur départ.
+    selection = {c['code']: c for c in archive.get('programme', [])}
+    for course in archive.get('courses_jalons', archive.get('inventaire_reunions', [])):
+        if course.get('top3_attendu') is True:
+            selection[course['code']] = course
+        if course_annulee(course):
+            selection.pop(course['code'], None)
+    programme = selection.values()
     lieux = {nom_normalise(c['hippodrome']) for c in programme if lieu in nom_normalise(c['hippodrome'])}
     if len(lieux) != 1:
         raise ValueError(f'Hippodrome absent ou ambigu dans le programme PMU du {jour}')

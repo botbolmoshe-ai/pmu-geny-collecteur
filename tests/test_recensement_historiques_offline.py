@@ -9,6 +9,25 @@ from pmu_geny import recensement_historiques as recensement
 
 
 class RecensementTests(unittest.TestCase):
+    def test_recense_les_courses_eligibles_sorties_du_programme_actif(self):
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            jour = '2026-11-27'
+            course = {'code': 'R1C7', 'hippodrome': 'Paris-Vincennes',
+                      'nombre_declares': 1, 'top3_attendu': True}
+            inc.ecrire(cache/'sources_pmu'/f'programme_{jour}.json', {
+                'programme': [{**course, 'code': 'R1C8'}],
+                'courses_jalons': [course,
+                                  {**course, 'code': 'R1C8', 'statut_pmu': 'COURSE_ANNULEE'},
+                                  {**course, 'code': 'R1C9', 'top3_attendu': False}],
+            })
+            inc.ecrire(cache/'partants_actuels'/f'{jour}_R1C7.json', {
+                'chevaux': {'1': {'nom': 'Premier', 'statut_np': 'PARTANT'}},
+            })
+            _, suivi = recensement.ouvrir(cache, jour, 'Vincennes')
+            self.assertEqual(suivi['courses'], ['R1C7'])
+            self.assertEqual(set(suivi['chevaux']), {f'{jour}_R1C7_1'})
+
     def test_examine_le_perimetre_et_reprend_apres_pause_sans_rejouer(self):
         with tempfile.TemporaryDirectory() as temp:
             cache = Path(temp)
