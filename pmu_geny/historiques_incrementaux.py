@@ -913,7 +913,7 @@ def main():
         raise SystemExit('Secrets Sheets absents : aucune collecte lancée')
     if args.date_courses:
         # Un recensement ne peut pas monopoliser le verrou de production.
-        from .echeances_production import besoin_pmu
+        from .echeances_production import besoin_pmu, planifier
 
         sortie_actions = os.getenv('GITHUB_OUTPUT')
         cache = Path(args.cache)
@@ -928,9 +928,13 @@ def main():
             reprise = suivi.get('prochain_acces_geny_utc')
         elif motif in {'BUDGET_TEMPS_ATTEINT', 'ECHEANCE_PMU_PRIORITAIRE', 'CADENCE_GENY_DIFFEREE'}:
             reprise = (datetime.now(UTC) + timedelta(minutes=15)).isoformat()
-        if sortie_actions and reprise:
+        if sortie_actions:
+            secours = (motif == 'ECHEANCE_PMU_PRIORITAIRE'
+                       and planifier(cache, datetime.now(UTC))['secours_pmu'])
             with open(sortie_actions, 'a') as output:
-                output.write(f'reprise_utc={reprise}\n')
+                output.write(f"secours_pmu={str(secours).lower()}\n")
+                if reprise:
+                    output.write(f'reprise_utc={reprise}\n')
         return
     from .rattrapage_historiques import priorite_production
     from .echeances_production import besoin_pmu, motif_pause_collecte_nocturne

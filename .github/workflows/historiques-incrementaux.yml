@@ -88,17 +88,7 @@ jobs:
         if: steps.plan.outputs.secours_pmu == 'true' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          # Le cycle demandé attend la libération du verrou de production.
-          recent=$(date -u -d '3 minutes ago' +%FT%TZ)
-          active=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pmu-v16.yml/runs?branch=main&per_page=30" \
-            --jq ".workflow_runs[] | select(.status != \"completed\" or (.conclusion == \"success\" and .created_at >= \"$recent\")) | .id")
-          if [ -n "$active" ]; then
-            echo "SECOURS_PMU_DIFFERE cycle actif ou recent: $active"
-            exit 0
-          fi
-          gh workflow run pmu-v16.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=auto -f secours=true
-          echo 'SECOURS_PMU_DEMANDE publication a confirmer'
+        run: bash scripts/demander_secours_pmu.sh
       - uses: actions/cache@v4
         if: steps.plan.outputs.geny == 'true'
         with:
@@ -214,6 +204,9 @@ jobs:
 
   recensement:
     if: github.event_name == 'workflow_dispatch' && (inputs.date_courses != '' || inputs.hippodrome != '')
+    permissions:
+      contents: write
+      actions: write
     runs-on: ubuntu-latest
     timeout-minutes: 18
     concurrency:
@@ -267,6 +260,11 @@ jobs:
           options=()
           if [ -n "$ARCHIVE_EXECUTION" ]; then options+=(--archive-recensement archives_recensement); fi
           python -m pmu_geny.historiques_incrementaux --publier --date-courses "$DATE_COURSES" --hippodrome "$HIPPODROME" "${options[@]}"
+      - name: Demander un cycle PMU réellement dû
+        if: steps.collecte.outputs.secours_pmu == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/demander_secours_pmu.sh
       - name: Archiver le bilan et les diagnostics
         if: always()
         uses: actions/upload-artifact@v4
