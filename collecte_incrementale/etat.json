@@ -111093,7 +111093,7 @@
     },
     "2871183": {
       "nom": "NORA DE GUERINIERE",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "numero": "9",
       "engagement": "2026-11-27_R1C8",
       "vu_utc": "2026-11-28T22:06:47.353008+00:00",
@@ -111124,11 +111124,57 @@
       "nombre_performances": 7,
       "erreur": "",
       "ferrures_manquantes": 0,
-      "derniere_performance_date": "2026-11-27"
+      "derniere_performance_date": "2026-11-27",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 7,
+          "cellules_actualisees": 0,
+          "lignes_source": 7,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 7,
+            "lignes_avant": 41423,
+            "cles_avant": 41423,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 4143,
+            "import_initial_explicite": false,
+            "lignes_attendues": 41430,
+            "lignes_apres": 41430,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        },
+        "Courses & Prévisions": {
+          "lignes_ajoutees": 0,
+          "cellules_actualisees": 4,
+          "lignes_source": 3943,
+          "correspondances_geny_verifiees": 3943,
+          "reconciliation_historiques": {
+            "participations_verifiees": 3943,
+            "ecarts_avant": {
+              "statut_historique": 1,
+              "nombre_performances": 1,
+              "date_capture": 1
+            },
+            "etats": {
+              "HISTO_OK_NOM_ID": 1133,
+              "HISTO_OK_NOM": 429,
+              "HISTO_NON_COLLECTE": 2203,
+              "HISTO_PARTIEL_GENY": 2,
+              "GENY_IDENTIFIE_CARRIERE_MANQUANTE": 163,
+              "HISTO_PUBLICATION_EN_ATTENTE": 12,
+              "HISTO_AMBIGU": 1
+            }
+          }
+        }
+      },
+      "sync_utc": "2026-11-28T22:13:34.624382+00:00"
     }
   },
   "passage_utc": "2026-11-28T22:06:47.353008+00:00",
-  "maj_utc": "2026-11-28T22:13:10.132345+00:00",
+  "maj_utc": "2026-11-28T22:13:34.624466+00:00",
   "bilan": {
     "chevaux_suivis": 3877,
     "tentatives_collecte": 11,
@@ -113119,11 +113165,11 @@
   "sync_kpi_utc": "2026-11-28T21:51:08.384556+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-11-28T22:06:47.353008+00:00",
-    "controle_utc": "2026-11-28T22:13:10.132345+00:00",
+    "controle_utc": "2026-11-28T22:13:34.624466+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 11,
-    "chevaux_confirmes_sheets": 10,
-    "performances_ajoutees_et_confirmees_sheets": 175,
+    "chevaux_confirmes_sheets": 11,
+    "performances_ajoutees_et_confirmees_sheets": 182,
     "requetes_http_geny": 130,
     "requetes_geny_par_ressource": {
       "document": 13,
@@ -113138,8 +113184,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 58.35,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 103.45,
-    "carrieres_publiees_par_heure_cycle": 94.05,
+    "carrieres_validees_par_heure_cycle": 97.23,
+    "carrieres_publiees_par_heure_cycle": 97.23,
     "refus_geny": {
       "403": 0,
       "429": 0
