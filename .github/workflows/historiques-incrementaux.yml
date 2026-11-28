@@ -265,6 +265,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/demander_secours_pmu.sh
+      - name: Actualiser le référentiel PMU–Geny après le recensement
+        if: steps.collecte.outcome == 'success' && steps.collecte.outputs.secours_pmu != 'true'
+        env:
+          GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
+          PMU_SUPERVISION_ONLY: 'referentiel'
+        run: python -m pmu_geny.sync_google_sheets
       - name: Archiver le bilan et les diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -276,7 +283,7 @@ jobs:
           retention-days: 14
   reprendre_recensement:
     needs: recensement
-    if: needs.recensement.outputs.reprise_utc != ''
+    if: always() && !cancelled() && needs.recensement.outputs.reprise_utc != ''
     runs-on: ubuntu-latest
     permissions:
       actions: write
