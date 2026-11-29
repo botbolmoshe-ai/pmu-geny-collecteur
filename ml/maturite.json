@@ -1,11 +1,11 @@
 {
-  "entrainement_utc": "2026-11-28T19:57:52.435906+00:00",
-  "courses": 258,
-  "lignes": 3379,
+  "entrainement_utc": "2026-11-29T19:46:45.470700+00:00",
+  "courses": 292,
+  "lignes": 3842,
   "minimum_courses": 150,
   "minimum_lignes": 1500,
-  "courses_qualifiantes": 159,
-  "observations_qualifiantes": 2057,
+  "courses_qualifiantes": 193,
+  "observations_qualifiantes": 2520,
   "seuils": {
     "PREPRODUCTION": {
       "courses": 150,
@@ -21,41 +21,48 @@
     }
   },
   "couverture": {
-    "observations": 2057,
-    "completes": 1962,
-    "completude": 0.9538162372386971,
+    "observations": 2520,
+    "completes": 2382,
+    "completude": 0.9452380952380952,
     "criteres": {
-      "Forme PMU": 1962,
-      "Historique comparable": 268,
-      "Distance": 2057,
-      "Discipline": 2057,
-      "Ferrure sourcée": 2057,
-      "Âge": 2057,
-      "Sexe": 2057,
-      "Gains": 2057,
-      "Driver": 513,
-      "Entraîneur": 334,
-      "Tandem cheval-driver": 8,
-      "Comparaison ferrures historiques": 252,
+      "Forme PMU": 2382,
+      "Historique comparable": 340,
+      "Distance": 2520,
+      "Discipline": 2520,
+      "Ferrure sourcée": 2520,
+      "Âge": 2520,
+      "Sexe": 2520,
+      "Gains": 2520,
+      "Driver": 620,
+      "Entraîneur": 425,
+      "Tandem cheval-driver": 10,
+      "Comparaison ferrures historiques": 319,
       "Avis PMU structuré": 0
     }
   },
   "etat": "EVALUATION_PROSPECTIVE",
-  "maturite": "EXPÉRIMENTAL",
+  "maturite": "PRÉPRODUCTION",
   "promotion_production": false,
   "version": "1c608ef94558dd7dc343ca516b4e06cf760e2b120e6d622affe6eefec2298da3",
   "rapport": "ml/experiences/20261128T195752435906Z/rapport.json",
   "modele": "regression_logistique",
   "prospective": {
-    "courses": 0,
-    "completude": 0,
-    "moyenne_ml": null,
-    "moyenne_direct": null,
-    "taux_3_sur_3_ml": null,
-    "taux_3_sur_3_direct": null,
-    "taux_au_moins_2_sur_3_ml": null,
-    "taux_au_moins_2_sur_3_direct": null,
-    "comparaison": null
+    "courses": 34,
+    "completude": 0.9071274298056156,
+    "moyenne_ml": 0.9411764705882353,
+    "moyenne_direct": 0.8235294117647058,
+    "taux_3_sur_3_ml": 0.029411764705882353,
+    "taux_3_sur_3_direct": 0.0,
+    "taux_au_moins_2_sur_3_ml": 0.23529411764705882,
+    "taux_au_moins_2_sur_3_direct": 0.14705882352941177,
+    "comparaison": {
+      "courses": 34,
+      "ecart_moyen": 0.11764705882352941,
+      "ic95_bootstrap_par_course": [
+        -0.14705882352941177,
+        0.35294117647058826
+      ]
+    }
   },
   "apprentissage_final": {
     "observations": 1957,
