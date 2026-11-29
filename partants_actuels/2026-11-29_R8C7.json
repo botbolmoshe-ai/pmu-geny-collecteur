@@ -1,0 +1,473 @@
+{
+  "date": "2026-11-29",
+  "course": "R8C7",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "dernierRapportDirect",
+    "dernierRapportReference",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "tauxReclamation",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "HARLEY DU CHERISAY",
+      "deferre": "DEFERRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 11149500,
+        "gainsVictoires": 3420000,
+        "gainsPlace": 7729500,
+        "gainsAnneeEnCours": 263000,
+        "gainsAnneePrecedente": 1580500
+      }
+    },
+    {
+      "nom": "IMPACT DE L'ITON",
+      "deferre": "DEFERRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 11987500,
+        "gainsVictoires": 7335000,
+        "gainsPlace": 4652500,
+        "gainsAnneeEnCours": 1375500,
+        "gainsAnneePrecedente": 2034500
+      }
+    },
+    {
+      "nom": "GOLDEN VIKING",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 14921500,
+        "gainsVictoires": 5445000,
+        "gainsPlace": 9476500,
+        "gainsAnneeEnCours": 982500,
+        "gainsAnneePrecedente": 724000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-11-29T08:33:36.119652+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "HARLEY DU CHERISAY-VIVALE DU CHERISAY-ATHOS DES ELFES",
+      "driver_jockey": "L. GUENET",
+      "entraineur": "Mme Barbara GUENET",
+      "proprietaire": "Mme Barbara GUENET",
+      "ferrure": "DP",
+      "musique_pmu": "4a4a6a5a6aDa3a5a0a7a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 111495.0,
+      "nom": "HARLEY DU CHERISAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+        "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+          "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "IMPACT DE L'ITON-ASTREE DE L'ITON-VILLAGE MYSTIC",
+      "driver_jockey": "P. LERENARD",
+      "entraineur": "G. LAURENT",
+      "proprietaire": "Mme Roselyne LAURENT",
+      "ferrure": "DP",
+      "musique_pmu": "0a4a9a8aDaDa4a6a2a5a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 119875.0,
+      "nom": "IMPACT DE L'ITON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+        "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+          "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "GOLDEN VIKING-NAGINA-PAGALOR",
+      "driver_jockey": "Mlle J. BUSSET",
+      "entraineur": "O. CHENE",
+      "proprietaire": "O. CHENE",
+      "musique_pmu": "0a9m0a8a3a7a5m0a6a8a",
+      "sexe": "Hongre",
+      "age_ans": 10,
+      "gains_euros": 149215.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+          "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+        }
+      },
+      "nom": "GOLDEN VIKING",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+        "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "JALISCO FLIGNY-DORIA FLIGNY-BRILLANTISSIME",
+      "driver_jockey": "B. THIENNE",
+      "entraineur": "M. BUSSET",
+      "proprietaire": "Mme Henriette MAILLARD",
+      "ferrure": "D4",
+      "musique_pmu": "0a0a0aDa7a7a4a9aDa4a",
+      "sexe": "Mâle",
+      "age_ans": 7,
+      "gains_euros": 176605.0,
+      "nom": "JALISCO FLIGNY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+        "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+          "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "HADES JULRY-REDINGOTE-CHARLY DU NOYER",
+      "driver_jockey": "K. ACHARD",
+      "entraineur": "J.P. GAUVIN",
+      "proprietaire": "Ecurie JULRY",
+      "ferrure": "D4",
+      "musique_pmu": "8a0a6a1a9a7a3a0a0a0a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 129280.0,
+      "nom": "HADES JULRY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+        "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+          "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "JOCKSTRAP-ETIOPIA DOLCE-PRINCE GEDE",
+      "driver_jockey": "H. CHAUCESSE",
+      "entraineur": "G. CARDINE",
+      "proprietaire": "G. CARDINE",
+      "ferrure": "DA",
+      "musique_pmu": "Da0a7a8a0aDaDaDaDa9a",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 118050.0,
+      "nom": "JOCKSTRAP",
+      "statut_np": "NON_PARTANT",
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+          "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "HIDALGO DES LUCAS-OPHELIE JIM-KOREAN",
+      "driver_jockey": "R. GROSBOT",
+      "entraineur": "D. MARASCO",
+      "proprietaire": "F. ISSAUTIER",
+      "ferrure": "DP/PA",
+      "musique_pmu": "0a0a9aDa7a6a6a0a8a8a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 132450.0,
+      "nom": "HIDALGO DES LUCAS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+        "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+          "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "HOTOT-STAR DE VILLENEUVE-GANYMEDE",
+      "driver_jockey": "N. ERNAULT",
+      "entraineur": "G. CARDINE",
+      "proprietaire": "G. CARDINE",
+      "ferrure": "DA/PP",
+      "musique_pmu": "0a2a1a0a0a3aDa0a1a8a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 138510.0,
+      "nom": "HOTOT",
+      "statut_np": "NON_PARTANT",
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+          "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "HONEY DE TOUCHYVON-VONIE DE TOUCHYVON-JAM PRIDEM",
+      "driver_jockey": "Mme M. MICHEZ",
+      "entraineur": "Y. LAVIGNE",
+      "proprietaire": "Adrien DELBOVE",
+      "musique_pmu": "0a9a7a0a9a0a(25)8a8a3a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 110100.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+          "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+        }
+      },
+      "nom": "HONEY DE TOUCHYVON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+        "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "IOWA DE TOUCHYVON-SQUAW DE TOUCHYVON-VILLAGE MYSTIC",
+      "driver_jockey": "Mlle P. HERRY",
+      "entraineur": "G. TOURON",
+      "proprietaire": "D. CLAEYS",
+      "ferrure": "D4",
+      "musique_pmu": "6a8a4a9a7a7a0a4a6a7a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 91185.0,
+      "nom": "IOWA DE TOUCHYVON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+        "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+          "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "JALNO MADRIK-VALSEUSE D'EURVAD-CRISTAL MONEY",
+      "driver_jockey": "M. LAFFAY",
+      "entraineur": "H. CHAUVE-LAFFAY",
+      "proprietaire": "F. TAULEIGNE",
+      "ferrure": "P4",
+      "musique_pmu": "5m6a9a7m9m3m4a5m0a(25)",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 99980.0,
+      "nom": "JALNO MADRIK",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+        "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+          "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "INJECTABLE-TRUITE D'ASPE-TABLER",
+      "driver_jockey": "C. TRIBOLET",
+      "entraineur": "TH. LEMOINE",
+      "proprietaire": "J.P. MARCHAND",
+      "ferrure": "D4",
+      "musique_pmu": "0a4a4a1a8m0a9a9m5a0a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 100675.0,
+      "nom": "INJECTABLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+        "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+          "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "IMAGIOUS DE VANDEL-MAELIA DE VANDEL-PRODIGIOUS",
+      "driver_jockey": "Mlle E. DUMAS",
+      "entraineur": "TH. LEMOINE",
+      "proprietaire": "J.P. MARCHAND",
+      "ferrure": "D4",
+      "musique_pmu": "6a2a4a7a9a4m7a5a1a1a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 90220.0,
+      "nom": "IMAGIOUS DE VANDEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+        "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R8/C7/participants",
+          "capture_utc": "2026-11-29T08:33:36.119652+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

@@ -1,0 +1,525 @@
+{
+  "date": "2026-11-29",
+  "course": "R16C8",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "KORONA DU CHIFFRES",
+      "deferre": "DEFERRE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 7955000,
+        "gainsVictoires": 5818500,
+        "gainsPlace": 2136500,
+        "gainsAnneeEnCours": 3130500,
+        "gainsAnneePrecedente": 1649000
+      }
+    },
+    {
+      "nom": "INDEX D'YVEL",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 8042000,
+        "gainsVictoires": 3870000,
+        "gainsPlace": 4172000,
+        "gainsAnneeEnCours": 187000,
+        "gainsAnneePrecedente": 894000
+      }
+    },
+    {
+      "nom": "INCANTATOR",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 7827500,
+        "gainsVictoires": 3712500,
+        "gainsPlace": 4115000,
+        "gainsAnneeEnCours": 1636500,
+        "gainsAnneePrecedente": 573500
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-11-29T08:33:38.162732+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "KORONA DU CHIFFRES-BATIDA LE BLANC-SILVER PIERJI",
+      "driver_jockey": "J. CLYNCKE",
+      "entraineur": "Joachim CLYNCKE",
+      "proprietaire": "Mme Mélissa DE CRAEMER",
+      "ferrure": "DA",
+      "musique_pmu": "7a0a0a1a1aDa2a1a3a5a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 79550.0,
+      "nom": "KORONA DU CHIFFRES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "INDEX D'YVEL-DEMOISELLE D'YVEL-UN MEC D'HERIPRE",
+      "driver_jockey": "Y. ACKER",
+      "entraineur": "Mme G. MASSCHAELE",
+      "proprietaire": "Mme G. MASSCHAELE",
+      "ferrure": "D4",
+      "musique_pmu": "9a7aDa5a6a7a4a(25)0a4a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 80420.0,
+      "nom": "INDEX D'YVEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "INCANTATOR-VILLA FRATI-DOLLAR MACKER",
+      "driver_jockey": "S. LABOUTIQUE",
+      "entraineur": "S. LABOUTIQUE",
+      "proprietaire": "S. LABOUTIQUE",
+      "ferrure": "D4",
+      "musique_pmu": "3a4a1a0a2aAa7a2a6a1a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 78275.0,
+      "nom": "INCANTATOR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "JALAYA DES BROUETS-RAMINA DES BROUETS-SCIPION DU GOUTIER",
+      "driver_jockey": "A. DAULIER",
+      "entraineur": "P. DAULIER",
+      "proprietaire": "Mme CH. DAULIER",
+      "ferrure": "D4",
+      "musique_pmu": "6a8a0a0a0a0aDaDa7a0a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 80210.0,
+      "nom": "JALAYA DES BROUETS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "KING OF RACE-CLASSIC COLOR-VALKO JENILAT",
+      "driver_jockey": "Mme B. GUENET",
+      "entraineur": "E. VARIN",
+      "proprietaire": "Ecurie E. VARIN",
+      "ferrure": "P4",
+      "musique_pmu": "2aDa1a1aDa3aGa1a1aDa",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 81175.0,
+      "nom": "KING OF RACE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "JUNTA DES THIRONS-DIVA D'YVEL-UNIVERS DE PAN",
+      "driver_jockey": "TH. HUCHEDE",
+      "entraineur": "F. GIARD",
+      "proprietaire": "Y. CANTAREL",
+      "ferrure": "D4",
+      "musique_pmu": "0a7a2aDaDaDa1a8a0m0a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 78955.0,
+      "nom": "JUNTA DES THIRONS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "JOYEUX CORDIERE-BOLIVIA CORDIERE-ULEX GEDE",
+      "driver_jockey": "P. VAN POLLAERT",
+      "entraineur": "Mme C. DE SOETE",
+      "proprietaire": "J. BAUWENS",
+      "ferrure": "PA",
+      "musique_pmu": "6a4a3a6a1a1a9aDa8a(25)",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 75765.0,
+      "nom": "JOYEUX CORDIERE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "KARA DES DUNES-BRISE D'URZY-QUAKER JET",
+      "driver_jockey": "D. LEPERE",
+      "entraineur": "J.R. DELLIAUX",
+      "proprietaire": "Ecurie du DAMIER",
+      "musique_pmu": "0a9a3a5a(25)6a2a1a1a1a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 71565.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "nom": "KARA DES DUNES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "INDIEN PASS-CHEYENNE PASS-REACH DE VANDEL",
+      "driver_jockey": "PH. DE MUNSTER",
+      "entraineur": "B. HOJKA",
+      "proprietaire": "Mme Sonja BIASINO",
+      "ferrure": "DA",
+      "musique_pmu": "Da7a1a5a5a2a2a4a1a4a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 73480.0,
+      "nom": "INDIEN PASS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "KAP NORMAND-TUBORGANA-PASSWORD",
+      "driver_jockey": "J.Y. MARECHAL",
+      "entraineur": "J.Y. MARECHAL",
+      "proprietaire": "J.Y. MARECHAL",
+      "ferrure": "D4",
+      "musique_pmu": "8m6m0a5a3a3a8m9a0a8a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 72640.0,
+      "nom": "KAP NORMAND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "IDYLLE DU CHATAULT-VODKA DU CHATAULT-UP AND QUICK",
+      "driver_jockey": "Mlle E. GOETZ",
+      "entraineur": "St. PROVOOST",
+      "proprietaire": "Ecurie DANOVER",
+      "ferrure": "DA",
+      "musique_pmu": "0a3a4a5a9a0a0a0a0a0a",
+      "sexe": "Femelle",
+      "age_ans": 8,
+      "gains_euros": 69545.0,
+      "nom": "IDYLLE DU CHATAULT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "KIARHA DE NAPPES-RIMINI-VILLAGE MYSTIC",
+      "driver_jockey": "Mlle F. AUBER",
+      "entraineur": "Sté. Ent. Jonathan VANMEERBECK",
+      "proprietaire": "D. HADDAD",
+      "musique_pmu": "6a4a0a3a5a4a8a0a0a8a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 74460.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "nom": "KIARHA DE NAPPES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "JAVA DES AUGERIES-TOPAZE DU TERME-AMSTRONG JET",
+      "driver_jockey": "M. BRIDAULT",
+      "entraineur": "Raffaele CEPPARULO",
+      "proprietaire": "Raffaele CEPPARULO",
+      "musique_pmu": "0a9a6a4a4a8a8a3aDa5a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 71845.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "nom": "JAVA DES AUGERIES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "JUST LOVE D'ALSACE-STOUPA-ROMBALDI",
+      "driver_jockey": "F. JAEGLER",
+      "entraineur": "F. JAEGLER",
+      "proprietaire": "F. JAEGLER",
+      "musique_pmu": "5a4a2a3m6a5a3a3a5a2a",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 75700.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+          "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+        }
+      },
+      "nom": "JUST LOVE D'ALSACE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 14,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29112026/R16/C8/participants",
+        "capture_utc": "2026-11-29T08:33:38.162732+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    }
+  }
+}

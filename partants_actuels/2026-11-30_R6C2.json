@@ -1,0 +1,475 @@
+{
+  "date": "2026-11-30",
+  "course": "R6C2",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NOBLE LOVE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 111000,
+        "gainsVictoires": 0,
+        "gainsPlace": 111000,
+        "gainsAnneeEnCours": 111000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NEREIDE SIBEY",
+      "deferre": "PROTEGE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 487500,
+        "gainsVictoires": 0,
+        "gainsPlace": 487500,
+        "gainsAnneeEnCours": 487500,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NEPTUNE HAUFOR",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 630000,
+        "gainsVictoires": 630000,
+        "gainsPlace": 0,
+        "gainsAnneeEnCours": 630000,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-11-29T08:35:00.640364+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NOBLE LOVE-ROSE LOVE-FELICIANO",
+      "driver_jockey": "J.ET. ABRIVARD",
+      "entraineur": "M. ABRIVARD",
+      "proprietaire": "D. HOLZAPFEL",
+      "musique_pmu": "7a4aDa8a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 1110.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+          "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+        }
+      },
+      "nom": "NOBLE LOVE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+        "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NEREIDE SIBEY-CELINA DU CHATELET-READY CASH",
+      "driver_jockey": "L. BAUDOUIN",
+      "entraineur": "J.M. BAUDOUIN",
+      "proprietaire": "Ecurie LE RIVAGE",
+      "ferrure": "P4",
+      "musique_pmu": "DaDaDaDa2aDaDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 4875.0,
+      "nom": "NEREIDE SIBEY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+        "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+          "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NEPTUNE HAUFOR-DIVA HAUFOR-HASTRONAUTE",
+      "driver_jockey": "P. SORAIS",
+      "entraineur": "CH. BIGEON",
+      "proprietaire": "Ecurie Christian BIGEON",
+      "musique_pmu": "Da1aDa",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 6300.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+          "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+        }
+      },
+      "nom": "NEPTUNE HAUFOR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+        "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NAIADE SAUTONNE-AURORE SAUTONNE-LOOK DE STAR",
+      "driver_jockey": "ET. DELAUNAY",
+      "entraineur": "M. SASSIER",
+      "proprietaire": "Ecurie de SAUTONNE",
+      "ferrure": "P4",
+      "musique_pmu": "1a4aDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 6520.0,
+      "nom": "NAIADE SAUTONNE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+        "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+          "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NANCIA DU LUPIN-GRACIEUSE DU LUPIN-UN MEC D'HERIPRE",
+      "driver_jockey": "A. WIELS",
+      "entraineur": "J.P. MARMION",
+      "proprietaire": "Ecurie Jean Paul MARMION",
+      "musique_pmu": "1a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 6750.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+          "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+        }
+      },
+      "nom": "NANCIA DU LUPIN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+        "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NAUSICA DE CHANJAC-VICTOIRE PAJELO-UHLAN DU VAL",
+      "driver_jockey": "A.A. DAVID",
+      "entraineur": "A.A. DAVID",
+      "proprietaire": "A.A. DAVID",
+      "musique_pmu": "4a1a5a6a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 7450.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+          "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+        }
+      },
+      "nom": "NAUSICA DE CHANJAC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+        "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NEXT LEVEL RENKA-UNE MISS DE NAPPES-FALCAO DE LAURMA",
+      "driver_jockey": "J.PH. MONCLIN",
+      "entraineur": "Thibault VOLCKAERT",
+      "proprietaire": "Thibault VOLCKAERT",
+      "ferrure": "P4",
+      "musique_pmu": "1a6a7a3aDaDa",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 7690.0,
+      "nom": "NEXT LEVEL RENKA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+        "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+          "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NOCE MIKA-HEROINE MIKA-REAL DE LOU",
+      "driver_jockey": "N. ROUSSEAU",
+      "entraineur": "S. ROGER",
+      "proprietaire": "Ecurie La PETTEVINIERE",
+      "musique_pmu": "Da8a3a5a6a3a3a4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 7840.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+          "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+        }
+      },
+      "nom": "NOCE MIKA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+        "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NICKEL CASH-ULTRA SECRETE-GOETMALS WOOD",
+      "driver_jockey": "A. GUARATO",
+      "entraineur": "S. GUARATO",
+      "proprietaire": "M. JOURNO",
+      "ferrure": "P4",
+      "musique_pmu": "3aDa6a1a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 8005.0,
+      "nom": "NICKEL CASH",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+        "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+          "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NEW LIFE-CITY LIFE-IMPRESSIONIST",
+      "driver_jockey": "R. JOLY",
+      "entraineur": "R. JOLY",
+      "proprietaire": "Ecurie LES FRERES DU TROT",
+      "musique_pmu": "Da4a2aDa7mDmDaDa4a4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 8505.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+          "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+        }
+      },
+      "nom": "NEW LIFE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+        "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NIDZA DE REVE D'OR-HERS AND MINE-LOVE YOU",
+      "driver_jockey": "A. GENDROT",
+      "entraineur": "M. SASSIER",
+      "proprietaire": "Ecurie Gianni FASCELLA",
+      "ferrure": "P4",
+      "musique_pmu": "Da1a4aDa4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 8580.0,
+      "nom": "NIDZA DE REVE D'OR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+        "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+          "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NARCO DE CHANLECY-BRUNE DE CHANLECY-CHARLY DU NOYER",
+      "driver_jockey": "O. RAFFIN",
+      "entraineur": "C. BUHIGNE",
+      "proprietaire": "Ecurie FINAMM",
+      "ferrure": "PA",
+      "musique_pmu": "5a3a5a3a7a3a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 8720.0,
+      "nom": "NARCO DE CHANLECY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+        "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+          "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "NEVERMIND DAY-CORALINA-VOLTIGEUR DE MYRT",
+      "driver_jockey": "CEDRIC TERRY",
+      "entraineur": "ST. MEUNIER",
+      "proprietaire": "M. KOMOROWSKI",
+      "musique_pmu": "2a6a9aDaDmDa7a2a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 8830.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+          "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+        }
+      },
+      "nom": "NEVERMIND DAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026/R6/C2/participants",
+        "capture_utc": "2026-11-29T08:35:00.640364+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    }
+  }
+}
