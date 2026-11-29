@@ -71,65 +71,100 @@ def candidate_path(cache, candidate):
     return path if path.is_file() and sha(path) == digest else None
 
 
+def variables_observees(packed):
+    from .ml_v19 import ACTIVE_FEATURES
+
+    champs = tuple(packed.get('features', ()))
+    return bool(champs and len(champs) == len(set(champs)) and set(champs) <= set(ACTIVE_FEATURES))
+
+
+def versions_observees(cache):
+    """Candidat en évaluation et modèle en service disposant d'un repli validé."""
+    from .garde_modele_ml import PREUVE_SERVICE
+    candidate = load(cache / CANDIDATE, {}) or {}
+    if candidate and not candidate.get('decision'):
+        yield candidate, None
+    live = load(cache / PREUVE_SERVICE, {}) or {}
+    if live.get('decision') == 'ACCEPTE' and live.get('precedent_valide'):
+        yield live, live['precedent_valide']
+
+
 def score_shadow(cache, course, raw, observed, clock, *, prepared=None):
-    """Figer une seule comparaison par course et version, avant son départ."""
+    """Figer le classement candidat ou de suivi sur le même relevé que le Direct."""
     from .ml_v19 import pmu_rows, ranking_for
     import joblib
 
     cache = Path(cache)
-    candidate = load(cache / CANDIDATE, {}) or {}
-    if candidate.get('decision'):
-        return
-    path = candidate_path(cache, candidate)
-    if path is None:
+    versions = list(versions_observees(cache))
+    if not versions:
         return
     key = f"{course['date']}_{course['code']}"
-    target = cache / 'ml/prospectif' / candidate['sha256'] / f'{key}.json'
-    if target.with_suffix('.publication.json').exists():
-        return
     direct_path = cache / 'pronostics' / f'{key}_direct.json'
     direct = load(direct_path, {}) or {}
     depart = instant(course['depart'])
-    trained = instant(candidate.get('entrainement_utc'))
-    if not trained or not trained <= observed < depart:
-        return
-    if instant(direct.get('donnees_observees_utc')) != observed:
+    if instant(direct.get('donnees_observees_utc')) != observed or not depart or observed >= depart:
         return
     status, rows, metadata = prepared if prepared is not None else pmu_rows(cache, course, raw, observed)
     if status != 'OK' or metadata['np_non_verifies']:
         return
-    packed = joblib.load(path)
-    if not {h['numero'] for h in direct.get('top3', [])} <= {h['numero'] for h in rows}:
+    partants = {h['numero'] for h in rows}
+    direct_top = [h['numero'] for h in direct.get('top3', [])]
+    if len(set(direct_top)) != 3 or not set(direct_top) <= partants:
         return
-    ranking = ranking_for(packed, rows)
-    created = clock()
-    if not prevision_valide(direct, depart, created, key=key):
-        return
-    save(target, {
-        'course': key, 'depart': depart.isoformat(), 'calcul_utc': created.isoformat(),
-        'observation_utc': observed.isoformat(), 'direct_sha256': sha(direct_path),
-        'direct': [h['numero'] for h in direct['top3']],
-        'ml': [h['numero'] for h in ranking[:3]], 'couverture': coverage(rows),
-    })
+
+    for candidate, precedent in versions:
+        trained = instant(candidate.get('entrainement_utc'))
+        decision = instant(candidate.get('decision_utc')) if precedent else trained
+        if not trained or not decision or not trained <= decision <= observed:
+            continue
+        target = cache / 'ml/prospectif' / candidate['sha256'] / f'{key}.json'
+        if target.with_suffix('.publication.json').exists():
+            continue
+        path = candidate_path(cache, candidate)
+        if path is None:
+            continue
+        packed = joblib.load(path)
+        if not variables_observees(packed):
+            continue
+        classement = ranking_for(packed, rows)
+        comparaison = {}
+        if precedent:
+            source = candidate_path(cache, precedent)
+            if source is None:
+                continue
+            packed = joblib.load(source)
+            if not variables_observees(packed):
+                continue
+            reference = ranking_for(packed, rows)
+            comparaison = {'precedent': [h['numero'] for h in reference[:3]],
+                           'sha256_precedent': precedent['sha256']}
+        created = clock()
+        if not observed <= created < depart or not prevision_valide(direct, depart, created, key=key):
+            continue
+        save(target, {
+            'course': key, 'depart': depart.isoformat(), 'calcul_utc': created.isoformat(),
+            'observation_utc': observed.isoformat(), 'direct_sha256': sha(direct_path),
+            'direct': direct_top, 'ml': [h['numero'] for h in classement[:3]],
+            'partants': sorted(partants), 'couverture': coverage(rows), **comparaison,
+        })
 
 
 def certify_shadow(cache, key, proof, now):
-    candidate = load(cache / CANDIDATE, {}) or {}
-    if not candidate or candidate.get('decision'):
-        return
-    path = cache / 'ml/prospectif' / candidate['sha256'] / f'{key}.json'
-    doc = load(path, {}) or {}
-    if not doc or doc.get('direct_sha256') != proof['sha256']:
-        return
-    created, depart = instant(doc['calcul_utc']), instant(doc['depart'])
-    if created <= now < depart:
-        certificate = path.with_suffix('.publication.json')
-        if not certificate.exists():
-            save(certificate, {'sha256': sha(path), 'publication_utc': now.isoformat(),
-                               'direct': proof})
+    cache = Path(cache)
+    for candidate, _ in versions_observees(cache):
+        path = cache / 'ml/prospectif' / candidate['sha256'] / f'{key}.json'
+        doc = load(path, {}) or {}
+        if not doc or doc.get('direct_sha256') != proof['sha256']:
+            continue
+        created, depart = instant(doc['calcul_utc']), instant(doc['depart'])
+        if created and depart and created <= now < depart:
+            certificate = path.with_suffix('.publication.json')
+            if not certificate.exists():
+                save(certificate, {'sha256': sha(path), 'publication_utc': now.isoformat(),
+                                   'direct': proof})
 
 
-def comparisons(cache, candidate, now):
+def comparisons(cache, candidate, now, *, precedent=None, definitif=False):
     folder = cache / 'ml/prospectif' / candidate['sha256']
     results = []
     for cert_path in folder.glob('*.publication.json'):
@@ -151,14 +186,24 @@ def comparisons(cache, candidate, now):
             doc.get('depart'), arrival.get('verifie_utc'))]
         if not all(times) or not times[0] <= times[1] <= times[2] <= times[3] <= times[4] < times[5] < times[6] <= now:
             continue
+        if precedent and (doc.get('sha256_precedent') != precedent
+                          or not (decision := instant(candidate.get('decision_utc')))
+                          or times[2] < decision):
+            continue
         try:
             podium = [(int(h['numero']), h['rang']) for h in arrival['arrivee'] if h['rang'] in (1, 2, 3)]
             numbers = {n for n, _ in podium}
             if len(podium) != 3 or len(numbers) != 3 or {rang for _, rang in podium} != {1, 2, 3}:
                 continue
-            if any(len(doc[kind]) != 3 or len(set(doc[kind])) != 3 for kind in ('ml', 'direct')):
+            if (definitif or precedent) and [n for n, _ in sorted(podium, key=lambda p: p[1])] != arrival.get('podium_definitif_pmu'):
                 continue
-            scores = {kind: len(numbers.intersection(doc[kind])) for kind in ('ml', 'direct')}
+            modes = ('ml', 'direct', 'precedent') if precedent else ('ml', 'direct')
+            if any(len(doc[kind]) != 3 or len(set(doc[kind])) != 3 for kind in modes):
+                continue
+            if 'partants' in doc and (not numbers <= set(doc['partants'])
+                    or any(not set(doc[kind]) <= set(doc['partants']) for kind in modes)):
+                continue
+            scores = {kind: len(numbers.intersection(doc[kind])) for kind in modes}
         except (KeyError, TypeError, ValueError):
             continue
         results.append({'course': key, 'arrivee_verifiee_utc': times[6].isoformat(),

@@ -400,6 +400,7 @@ def scores_intervenants(cache, now, discipline):
 
 def train(cache, min_courses=None, min_rows=None, now=None):
     """Figer un candidat puis appliquer une décision sur une cohorte prospective."""
+    from .garde_modele_ml import PREUVE_SERVICE, autorisation, candidat_revoque, ecrire_modele, surveiller
     from .maturite_ml import (CANDIDATE, REPORT, candidate_path, comparisons, coverage,
                              prospective, sha, thresholds)
     import shutil
@@ -421,10 +422,13 @@ def train(cache, min_courses=None, min_rows=None, now=None):
               'seuils': limits, 'couverture': quality, 'etat': 'INSUFFISANT',
               'maturite': 'EXPÉRIMENTAL', 'promotion_production': False}
 
+    if suivi := surveiller(cache, now):
+        status['suivi_modele'] = {k: v for k, v in suivi.items() if k not in ('preuve', 'courses_deja_controlees')}
+
     def finish():
         if live.is_file():
             status['version_en_service'] = sha(live)
-            decision = load(cache / 'ml/preuve_promotion.json', {}) or {}
+            decision = load(cache / PREUVE_SERVICE, {}) or {}
             status['maturite_en_service'] = ('PRODUCTION VALIDÉE' if
                 decision.get('sha256') == status['version_en_service'] else 'MODÈLE HISTORIQUE')
         save(cache / REPORT, status)
@@ -436,14 +440,14 @@ def train(cache, min_courses=None, min_rows=None, now=None):
     if candidate and path is None:
         status['etat'] = 'CANDIDAT_INTEGRITE_INVALIDE'
         return finish()
+    if candidate and candidat_revoque(cache, candidate):
+        status.update(etat='REPLI_MODELE_VALIDE', version=candidate['sha256'],
+                      prospective=candidate['prospective'])
+        if n < candidate['courses_a_la_decision'] + prod['prospectives']:
+            return finish()
+        candidate = {}
     if candidate and candidate.get('decision') == 'ACCEPTE':
-        # Reprise sûre si l'écriture de la preuve et la mise en service ont été interrompues.
-        proof_path = cache / 'ml/preuve_promotion.json'
-        if not live.is_file() or sha(live) != candidate['sha256']:
-            temporary = live.with_suffix('.tmp')
-            shutil.copyfile(path, temporary)
-            temporary.replace(live)
-        save(proof_path, candidate)
+        ecrire_modele(cache, path, candidate)
         status.update(etat='ENTRAINE', maturite='PRODUCTION VALIDÉE',
                       version=candidate['sha256'], prospective=candidate['prospective'])
         if n < candidate['courses_a_la_decision'] + prod['prospectives']:
@@ -452,7 +456,6 @@ def train(cache, min_courses=None, min_rows=None, now=None):
     if candidate and candidate.get('decision') == 'REJETE':
         status.update(etat='NON_PROMU_AVANTAGE_NON_DEMONTRE', version=candidate['sha256'],
                       prospective=candidate['prospective'])
-        # Une nouvelle génération exige au moins une nouvelle cohorte de données.
         if n < candidate['courses_a_la_decision'] + prod['prospectives']:
             return finish()
         candidate = {}
@@ -503,7 +506,7 @@ def train(cache, min_courses=None, min_rows=None, now=None):
 
     # Les paramètres de décision d'une cohorte restent ceux de son lancement.
     pre, prod = (candidate['seuils'][key] for key in ('PREPRODUCTION', 'PRODUCTION'))
-    rows = comparisons(cache, candidate, now)
+    rows = comparisons(cache, candidate, now, definitif=True)
     result = prospective(rows[:prod['prospectives']])
     status.update(etat='EVALUATION_PROSPECTIVE', version=candidate['sha256'],
                   rapport=candidate['rapport'], modele=candidate['modele'],
@@ -516,15 +519,23 @@ def train(cache, min_courses=None, min_rows=None, now=None):
         return finish()
     accepted = (result['completude'] >= prod['completude']
                 and result['comparaison']['ic95_bootstrap_par_course'][0] > 0)
+    if accepted:
+        validation_structure = autorisation(now)
+        if not validation_structure:
+            status['etat'] = 'PROMOTION_SUSPENDUE_RECETTE_127'
+            return finish()
+        candidate['validation_structure'] = validation_structure
+        precedent = load(cache / PREUVE_SERVICE, {})
+        if (live.is_file() and precedent.get('decision') == 'ACCEPTE'
+                and sha(live) == precedent.get('sha256') and candidate_path(cache, precedent)):
+            # Conserver une seule référence de retour arrière par version promue.
+            candidate['precedent_valide'] = {k: v for k, v in precedent.items() if k != 'precedent_valide'}
     candidate.update(decision='ACCEPTE' if accepted else 'REJETE', decision_utc=now.isoformat(),
                      courses_a_la_decision=n, prospective=result,
                      preuve=rows[:prod['prospectives']])
     save(cache / CANDIDATE, candidate)
     if accepted:
-        temporary = live.with_suffix('.tmp')
-        shutil.copyfile(path, temporary)
-        temporary.replace(live)
-        save(cache / 'ml/preuve_promotion.json', candidate)
+        ecrire_modele(cache, path, candidate)
         status.update(etat='ENTRAINE', maturite='PRODUCTION VALIDÉE', promotion_production=True)
     else:
         status.update(etat='NON_PROMU_AVANTAGE_NON_DEMONTRE', maturite='EXPÉRIMENTAL')

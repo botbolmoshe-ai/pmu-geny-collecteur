@@ -125,6 +125,11 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
             ('Borne basse IC 95 %', interval[0], 'Bootstrap apparié par course, différence ML − direct.'),
             ('Borne haute IC 95 %', interval[1], 'Bootstrap apparié par course, différence ML − direct.'),
         ]
+        if monitoring := maturity.get('suivi_modele'):
+            comparison = monitoring.get('comparaison') or {}
+            fields.append(('Suivi de la version validée', monitoring.get('etat', 'COHORTE_EN_COURS'),
+                           f"{monitoring.get('courses_en_attente', 0)} courses en attente. "
+                           f"Dernière cohorte contrôlée : {comparison.get('courses', 0)} courses."))
         for mode in ('ML', 'direct'):
             fields.extend([
                 (f'Taux de 3 sur 3 · {mode}', prospective.get(f'taux_3_sur_3_{mode.lower()}'),
