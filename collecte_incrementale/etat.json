@@ -119844,7 +119844,19 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-11-29T13:50:00+00:00",
       "premier_depart_reunion_utc": "2026-11-29T09:51:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "erreur": "PermissionError: ACCES_REFUSE_403",
+      "prochain_essai_utc": "2026-11-29T19:25:08.092438+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-11-29T13:25:08.092458+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "diagnostic": "resultats/incremental/2791690/1795958704011307614/resultat.json"
+      }
     },
     "2796640": {
       "nom": "LA SPEZIA DE LOU",
@@ -119923,13 +119935,13 @@
     }
   },
   "passage_utc": "2026-11-29T13:24:58.314953+00:00",
-  "maj_utc": "2026-11-29T13:25:01.844809+00:00",
+  "maj_utc": "2026-11-29T13:25:08.159383+00:00",
   "bilan": {
     "chevaux_suivis": 4129,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 8,
     "actualisations_en_attente": 3689
   },
@@ -121907,29 +121919,32 @@
   "sync_kpi_utc": "2026-11-29T13:15:34.825838+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-11-29T13:24:58.314953+00:00",
-    "controle_utc": "2026-11-29T13:25:01.844809+00:00",
+    "controle_utc": "2026-11-29T13:25:08.159383+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 2,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "script": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
-    "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 0,
+    "intervalle_inter_chevaux_secondes": 60,
+    "duree_acces_geny_secondes": 4.08,
+    "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
       "403": 0,
       "429": 0
     },
-    "prochain_acces_geny_utc": null
+    "prochain_acces_geny_utc": "2026-11-29T13:55:08.092351+00:00"
   },
   "publication_cycle": {
     "debut_utc": "2026-11-29T13:14:07.831288+00:00",
@@ -121940,5 +121955,6 @@
     "motif_fin_passage": "PUBLICATIONS_DUES_TRAITEES"
   },
   "derniere_acquisition_validee_utc": "2026-11-29T13:22:03.269122+00:00",
-  "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT"
+  "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
+  "prochain_acces_geny_utc": "2026-11-29T13:55:08.092351+00:00"
 }
