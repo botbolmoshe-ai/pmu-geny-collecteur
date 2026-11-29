@@ -81,19 +81,29 @@ une valeur décimale entre 0 et 1. Une cohorte conserve ses seuils de lancement.
 Après les seuils d'apprentissage de préproduction, le modèle candidat est
 figé et évalué en parallèle du modèle en service. Chaque paire utilise le même
 relevé PMU que le TOP3 direct. Elle compte une fois par course, après confirmation
-de la publication du TOP3 direct avant départ puis vérification de l'arrivée.
+de la publication du TOP3 direct avant départ puis vérification du podium définitif PMU.
 Le contrôle de promotion a lieu sur la première cohorte atteignant l'effectif
 prospectif fixé. Il exige une borne basse strictement positive pour l'intervalle
 bootstrap apparié à 95 %, exprimé en chevaux retrouvés par course. Un rejet
 laisse le modèle en service et le TOP3 direct disponibles. Le candidat n'est
-pas réentraîné entre son évaluation et sa promotion.
+pas réentraîné entre son évaluation et sa promotion. La décision exige également
+le feu vert de recette structurelle #127, versionné dans
+`pilotage/autorisation-promotion-ml.json`. Une version promue est comparée au
+précédent modèle validé, si disponible, au fil de cohortes prospectives disjointes.
+Une borne haute de l'intervalle apparié strictement négative entraîne le retour à
+l'artefact précédent, avec décision persistée avant bascule.
 
 Le cycle inscrit les effectifs, couvertures et résultats sous
 `ml/maturite.json`. Une décision favorable ajoute `ml/preuve_promotion.json`
 avec les empreintes de la version et les preuves appariées. Les indicateurs
 sont relus dans « Data Quality & KPI » après synchronisation et visibles dans
 la section « Maturité ML » du registre actuel de Streamlit. Les scores restent
-non calibrés. Le collecteur ne trace pas la finalité définitive de l'arrivée.
+non calibrés. Certaines arrivées historiques ne possèdent pas la preuve de
+finalité exigée pour l'évaluation prospective actuelle.
+
+Le [bilan du 29 novembre](docs/audit-industrialisation-ml-2026-11-29.md)
+documente la couverture, les prévisions attestées et le rejeu comparé
+CatBoost/LightGBM/Direct–ML.
 
 ## Expérience sans promotion
 

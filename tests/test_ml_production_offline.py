@@ -187,7 +187,8 @@ class ProductionMLTests(unittest.TestCase):
                 result = [{'course': str(n), 'scores': {'direct': 2, 'ml': 3 if advantage else 2},
                            'couverture': {'observations': 4, 'completes': 4}} for n in range(2)]
                 with patch('pmu_geny.maturite_ml.comparisons', return_value=result), \
-                     patch('pmu_geny.maturite_ml.coverage', return_value={'completude': 1}):
+                     patch('pmu_geny.maturite_ml.coverage', return_value={'completude': 1}), \
+                     patch('pmu_geny.garde_modele_ml.autorisation', return_value={'ticket': 127}):
                     status = train(self.root, now=self.now)
                 self.assertEqual(status['promotion_production'], advantage)
                 if advantage:
@@ -195,6 +196,48 @@ class ProductionMLTests(unittest.TestCase):
                     self.assertEqual(load(self.root/'ml/preuve_promotion.json')['preuve'], result)
                 else:
                     self.assertEqual(path.read_bytes(), before)
+
+    def test_stabilisation_is_required_even_when_candidate_wins(self):
+        self.examples()
+        candidate = self.prospective_candidate()
+        before = self.model().read_bytes()
+        results = [{'course': str(n), 'scores': {'direct': 2, 'ml': 3},
+                    'couverture': {'observations': 4, 'completes': 4}} for n in range(2)]
+        with patch('pmu_geny.maturite_ml.comparisons', return_value=results), \
+             patch('pmu_geny.maturite_ml.coverage', return_value={'completude': 1}):
+            status = train(self.root, now=self.now)
+        self.assertEqual(status['etat'], 'PROMOTION_SUSPENDUE_RECETTE_127')
+        self.assertEqual(load(self.root / 'ml/candidat_preproduction.json'), candidate)
+        self.assertEqual((self.root / 'ml/modele.joblib').read_bytes(), before)
+
+    def test_confirmed_degradation_rolls_back_and_candidate_is_not_reactivated(self):
+        from pmu_geny.garde_modele_ml import PREUVE_SERVICE, ecrire_modele, suivi_chemin
+        from pmu_geny.maturite_ml import CANDIDATE, candidate_path, sha
+
+        self.examples()
+        candidate = self.prospective_candidate()
+        previous_model = self.model(modele='precedent')
+        previous = {**candidate, 'sha256': sha(previous_model), 'decision': 'ACCEPTE'}
+        previous_archive = self.root / 'ml/candidats' / previous['sha256'] / 'modele.joblib'
+        previous_archive.parent.mkdir(parents=True)
+        previous_model.replace(previous_archive)
+        candidate.update(decision='ACCEPTE', decision_utc=self.now.isoformat(),
+                         precedent_valide=previous, courses_a_la_decision=3, prospective={})
+        save(self.root / CANDIDATE, candidate)
+        ecrire_modele(self.root, candidate_path(self.root, candidate), candidate)
+        losses = [{'course': str(n), 'scores': {'ml': 0, 'precedent': 2},
+                   'couverture': {'observations': 4, 'completes': 4}} for n in range(2)]
+        with patch('pmu_geny.maturite_ml.comparisons', return_value=losses[:1]):
+            train(self.root, now=self.now)
+        self.assertEqual(sha(previous_model), candidate['sha256'])
+        with patch('pmu_geny.maturite_ml.comparisons', return_value=losses):
+            status = train(self.root, now=self.now)
+        self.assertEqual(status['etat'], 'REPLI_MODELE_VALIDE')
+        self.assertEqual(load(self.root / PREUVE_SERVICE), previous)
+        self.assertEqual(sha(previous_model), previous['sha256'])
+        self.assertEqual(load(self.root / suivi_chemin(candidate))['etat'], 'REPLI_DECIDE')
+        self.assertEqual(train(self.root, now=self.now)['etat'], 'REPLI_MODELE_VALIDE')
+        self.assertEqual(sha(previous_model), previous['sha256'])
 
     def test_shadow_requires_same_observation_and_a_certified_predeparture_publication(self):
         from pmu_geny.echeances_production import enregistrer_publication
@@ -228,6 +271,10 @@ class ProductionMLTests(unittest.TestCase):
                                         'numeros': [horse['numero'] for horse in direct['top3']]}}},
         })
         self.assertEqual(comparisons(self.root, candidate, checked)[0]['scores'], {'direct': 2, 'ml': 3})
+        self.assertEqual(comparisons(self.root, candidate, checked, definitif=True), [])
+        arrival_path = self.root / 'arrivees' / f'{key}.json'
+        save(arrival_path, {**load(arrival_path), 'podium_definitif_pmu': [4, 3, 2]})
+        self.assertEqual(len(comparisons(self.root, candidate, checked, definitif=True)), 1)
         payload = load(target)
         payload['ml'] = [1, 2, 3]
         save(target, payload)

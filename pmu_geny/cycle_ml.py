@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from dashboard.trot_analytics.dates import PARIS
 
+from .garde_modele_ml import FEU_VERT
 from .ml_v19 import load, save, train
 
 
@@ -31,8 +32,10 @@ def run(cache, now=None, force=False):
         digest.update(path.read_bytes())
     for module_file in (Path(__file__), Path(__file__).with_name('ml_v19.py'),
                         *(Path(__file__).with_name(name) for name in ('maturite_ml.py', 'experience_ml.py',
-                            'cycle_ml_experimental.py', 'formes_contextuelles_v32.py'))):
+                            'cycle_ml_experimental.py', 'formes_contextuelles_v32.py', 'garde_modele_ml.py'))):
         digest.update(module_file.read_bytes())
+    if FEU_VERT.is_file():
+        digest.update(FEU_VERT.read_bytes())
     digest.update(json.dumps(thresholds(), sort_keys=True).encode())
     fingerprint = digest.hexdigest()
     from .cycle_ml_experimental import executer
