@@ -104,11 +104,22 @@ jobs:
           PY
       - name: Reserver les echeances et respecter la pause avant de charger le navigateur
         id: plan
+        env:
+          CRENEAU_PLANIFIE: ${{ github.event_name == 'schedule' && (github.event.schedule == '5,35 7-20 * * *' && 'jour' || 'nuit') || 'manuel' }}
         run: |
+          case "$(date +%H)" in
+            2[1-3]|0[0-6]) creneau=nuit ;;
+            *) creneau=jour ;;
+          esac
+          if [ "$CRENEAU_PLANIFIE" != 'manuel' ] && [ "$CRENEAU_PLANIFIE" != "$creneau" ]; then
+            echo "ACQUISITION_PLANIFIEE_HORS_CRENEAU $CRENEAU_PLANIFIE"
+            exit 0
+          fi
           if [ "$ACQUISITION_INDEPENDANTE" = 'true' ]; then
-            case "$(TZ=Europe/Paris date +%H)" in
-              2[1-3]|0[0-6]) echo 'ACQUISITION_DE_JOUR_HORS_CRENEAU'; exit 0 ;;
-            esac
+            if [ "$creneau" != 'jour' ]; then
+              echo 'ACQUISITION_DE_JOUR_HORS_CRENEAU'
+              exit 0
+            fi
             echo 'publication_independante=true' >> "$GITHUB_OUTPUT"
             python -m pmu_geny.echeances_production --cache cache_pmu --collecte-independante
           else

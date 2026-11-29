@@ -16,9 +16,8 @@ def evaluer(cache, now, state=None, *, nocturne=False):
     for ident,h in journal.items():ids.setdefault(nom_normalise(h.get('nom')),set()).add(str(ident))
     engagements=[];issues=[]
     demain = today + timedelta(days=1)
-    days = (today,) if nocturne and local.hour < 21 else (today, demain)
     fraicheur = FRAICHEUR_PREPARATION_NOCTURNE if nocturne else timedelta(hours=6)
-    for day in days:
+    for day in (today, demain):
         program=inc.lire(cache/'sources_pmu'/f'programme_{day}.json')
         stamp=inc.instant(program.get('date_controle_utc'))
         if not stamp or not timedelta(0)<=now-stamp<=fraicheur:
@@ -146,6 +145,8 @@ def decision_fond(cache,now,*,reserve=False,nocturne=False):
         from .echeances_production import planifier
         marker = inc.instant(back.get('dernier_creneau_reserve_utc'))
         prioritaire = state['chevaux'][key]
+        if prioritaire.get('motif_actualisation') == 'HISTORIQUE_ABSENT_OU_NON_DATE':
+            return refuser('PARTANT_PRIORITAIRE_DISPONIBLE')
         depart = inc.instant(prioritaire.get('depart_a_venir_utc'))
         premier_depart = inc.instant(prioritaire.get('premier_depart_reunion_utc')) or depart
         # Le passage prioritaire a déjà reçu son budget. Préserver le prochain

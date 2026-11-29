@@ -8,11 +8,11 @@ validés et synchronisés. La collecte valide chaque fiche et sauvegarde la capt
 écrites par lot. La taille du lot est configurable dans `PMU_SHEETS_TAILLE_LOT`
 et vaut 8 par défaut.
 
-Le workflow `historiques-incrementaux.yml` prévoit un passage aux minutes 12
-et 42 entre 21 h et 7 h, et aux minutes 05 et 35 entre 7 h et 21 h,
-heure de Paris. L'heure réelle de début détermine le mode si GitHub retarde un
-passage. La nuit, la file des partants à venir passe avant le rattrapage du stock.
-Le passage manuel garde sa durée configurable (20 minutes au maximum).
+Le workflow `historiques-incrementaux.yml` est planifié aux minutes 05 et 35
+de 7 h à 20 h, heure de Paris. La nuit, les workflows 02 et 03 alternent toutes
+les 40 minutes, de 21 h (02) à 6 h 20 (02). Un passage planifié 02 qui démarre
+dans l'autre plage horaire est ignoré. Le budget de collecte par défaut est de
+15 minutes, avec un plafond manuel de 20 minutes pour le workflow 02.
 L’entrée manuelle `publication_seule` rejoue les écritures Sheets depuis Git.
 Les recensements ciblés gardent leur échéance dans leur checkpoint et reprennent
 au premier passage planifié éligible, après les traitements prioritaires.
@@ -25,8 +25,8 @@ Le workflow 03 exécute le rattrapage global sur son propre créneau nocturne.
 
 Le cycle global PMU est dû toutes les heures en journée. Les jalons H-3 et H-2,
 les arrivées et les acquisitions J/J+1 gardent leurs preuves propres. Le secours
-réévalue les tâches dues et le relais Geny vérifie qu’aucun passage n’est déjà
-en file avant un déclenchement.
+réévalue les tâches dues. Le relais de jour vers Geny vérifie qu’aucun passage
+n’est déjà en file avant de déclencher le workflow 02 avec un budget de 15 minutes.
 
 Comparer la couverture du même jour dans la file incrémentale, les preuves
 des jalons H-3/H-2 et les publications effectivement relues dans Sheets.
@@ -57,9 +57,9 @@ publiée dans la carrière Geny reste `PUBLICATION_GENY_EN_ATTENTE`, retentable
 après six heures ; une simple consultation réussie ne prouve pas cette couverture.
 Les ferrures historiques manquantes sont retentées après deux heures.
 
-Entre 21 h et 7 h, heure de Paris, les partants sans historique complet daté sont
-prioritaires : engagements du jour et du lendemain, puis partants récents encore
-incomplets, puis simples actualisations. Les liens de courses peuvent être
+Pour les prochains départs, les carrières manquantes du jour puis du lendemain
+passent avant les actualisations et le rattrapage de stock, dès que le profil
+PMU et le délai de réessai permettent la collecte. Les liens de courses peuvent être
 retrouvés depuis l'index Geny déjà sauvegardé, avec le même rapprochement prudent
 que le rattrapage global et sans nouvelle requête au programme. Les liens ambigus
 restent non résolus. La pause partagée après 403/429 s'applique également de nuit.

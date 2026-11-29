@@ -892,7 +892,7 @@ def signaler_alerte_nocturne(state):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--cache',default='cache_pmu')
-    parser.add_argument('--max-minutes',type=int,default=10)
+    parser.add_argument('--max-minutes',type=int,default=15)
     parser.add_argument('--max-chevaux',type=int)
     parser.add_argument('--publier',action='store_true')
     parser.add_argument('--nocturne',action='store_true')
@@ -933,6 +933,9 @@ def main():
         debut = datetime.now(inc.UTC)
         limite = time.monotonic() + args.max_minutes * 60
         initial = inc.lire(cache / QUEUE)
+
+        def budget_epuise():
+            return 'BUDGET_TEMPS_ATTEINT' if time.monotonic() >= limite else None
 
         def progression_locale(state):
             counts = state.get('bilan', {})
@@ -1015,7 +1018,7 @@ def main():
             inc.ecrire(cache/INVENTAIRE,engine.inventaire_rattrapage())
         finally:engine.fermer()
         if args.actualiser_inventaire:
-            recuperer_listes_manquantes(cache, datetime.now(inc.UTC), controle_pmu)
+            recuperer_listes_manquantes(cache, datetime.now(inc.UTC), lambda: budget_epuise() or controle_pmu())
             state = actualiser_inventaire(cache, datetime.now(inc.UTC))
             reason = controle_fond()
             if reason:
@@ -1036,7 +1039,8 @@ def main():
                     persister_etat(cache, state)
                     inc.checkpoint_distant(cache, queue=QUEUE)
 
-                if passage(cache, state, stop_requested=controle_fond, checkpoint=checkpoint_identites):
+                if passage(cache, state, stop_requested=lambda: budget_epuise() or controle_fond(),
+                           checkpoint=checkpoint_identites):
                     state['sync_kpi'] = 'A_REPRENDRE'
                     checkpoint_identites()
                 if reason := controle_fond():

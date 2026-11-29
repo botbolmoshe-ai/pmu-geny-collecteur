@@ -292,13 +292,14 @@ def prochaine_tache(state, now, attempts, *, phase=None):
         if not (h.get('geny') or h.get('course_url') or h.get('recherche_geny_par_nom')):
             h['collecte'] = 'LIEN_GENY_A_RESOUDRE'
             continue
-        # La nuit, combler les carrières absentes avant les actualisations.
-        priority=priorite_engagement(h,now,manquant=h.get('motif_actualisation')=='HISTORIQUE_ABSENT_OU_NON_DATE')
-        enrichment=h.get('motif_actualisation')=='FERRURES_HISTORIQUES_A_COMPLETER'
-        missing=h.get('motif_actualisation')=='HISTORIQUE_ABSENT_OU_NON_DATE'
-        order=((h.get('premier_depart_reunion_utc') or h['depart_a_venir_utc'],
-                enrichment, not missing, h['depart_a_venir_utc'], key) if state.get('politique_collecte')=='PROCHAINS_DEPARTS_SEULEMENT'
-               else (enrichment,priority,h['engagement'],key))
+        missing = h.get('motif_actualisation') == 'HISTORIQUE_ABSENT_OU_NON_DATE'
+        enrichment = h.get('motif_actualisation') == 'FERRURES_HISTORIQUES_A_COMPLETER'
+        if state.get('politique_collecte') == 'PROCHAINS_DEPARTS_SEULEMENT':
+            order = (not missing, h['engagement'][:10],
+                     h.get('premier_depart_reunion_utc') or h['depart_a_venir_utc'],
+                     enrichment, h['depart_a_venir_utc'], key)
+        else:
+            order = (enrichment, priorite_engagement(h, now, manquant=missing), h['engagement'], key)
         candidates.append((order,key))
     if candidates:
         return min(candidates)[1], 'COLLECTE'

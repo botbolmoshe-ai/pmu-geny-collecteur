@@ -1,6 +1,7 @@
 import tempfile,unittest
 from pathlib import Path
 from datetime import datetime,timedelta,timezone
+from unittest.mock import patch
 from pmu_geny import historiques_incrementaux as inc
 from pmu_geny.preparation_prochaines import appliquer,autoriser_fond,decision_fond
 
@@ -40,7 +41,7 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(inc.prochaine_tache(s,self.now,{('COLLECTE',k):1}),(None,'TERMINE'))
         self.assertIsNotNone(autoriser_fond(self.cache,self.now))
 
-    def test_nuit_jour_seulement_dans_l_ordre_des_departs_sans_top3(self):
+    def test_nuit_historiques_manquants_j_puis_j_plus_un_avant_actualisation(self):
         self.now = self.now.replace(hour=1)
         for day in ('2026-11-16', '2026-11-17'):
             inc.ecrire(self.cache / 'sources_pmu' / f'programme_{day}.json',
@@ -54,17 +55,28 @@ class PreparationTests(unittest.TestCase):
         state['passage_utc'] = self.now.isoformat()
         appliquer(self.cache, state, self.now, nocturne=True)
         self.assertEqual(inc.prochaine_tache(state, self.now, {}), (early_key, 'COLLECTE'))
-        attempts = {('COLLECTE', early_key): 1}
-        self.assertEqual(inc.prochaine_tache(state, self.now, attempts), (late_key, 'COLLECTE'))
-        self.assertIsNone(state['chevaux'][next_key]['depart_a_venir_utc'])
+        state['chevaux'][early_key]['motif_actualisation'] = 'VERIFICATION_PERIODIQUE'
+        self.assertEqual(inc.prochaine_tache(state, self.now, {}), (late_key, 'COLLECTE'))
+        attempts = {('COLLECTE', late_key): 1}
+        self.assertEqual(inc.prochaine_tache(state, self.now, attempts), (next_key, 'COLLECTE'))
+        attempts['COLLECTE', next_key] = 1
+        self.assertEqual(inc.prochaine_tache(state, self.now, attempts), (early_key, 'COLLECTE'))
         self.assertEqual(decision_fond(self.cache, self.now, nocturne=True)['motif'],
-                         'CRENEAU_NOCTURNE_APRES_PREPARATION')
+                         'PARTANT_PRIORITAIRE_DISPONIBLE')
         self.assertEqual(decision_fond(self.cache, self.now.replace(hour=6), nocturne=True)['motif'],
                          'PARTANT_PRIORITAIRE_DISPONIBLE')
-        for key in (early_key, late_key):
+        for key in (early_key, late_key, next_key):
             state['chevaux'][key]['prochain_essai_utc'] = (self.now + timedelta(hours=1)).isoformat()
         inc.ecrire(self.cache / inc.QUEUE, state)
         self.assertTrue(decision_fond(self.cache, self.now, nocturne=True)['autorise'])
+
+    def test_fond_nocturne_peut_avancer_si_seule_une_actualisation_reste(self):
+        self.now = self.now.replace(hour=20)
+        self.course('R1C1', '2026-11-17T18:00:00+01:00')
+        with patch.object(inc, 'actualisation_requise', return_value='VERIFICATION_PERIODIQUE'):
+            decision = decision_fond(self.cache, self.now, nocturne=True)
+        self.assertTrue(decision['autorise'])
+        self.assertEqual(decision['motif'], 'CRENEAU_NOCTURNE_APRES_PREPARATION')
 
     def test_course_deja_partie_exclue_meme_si_jour_identique(self):
         e,k=self.course('R1C1','2026-11-16T12:00:00+01:00');s=self.state(e,k)
@@ -91,7 +103,8 @@ class PreparationTests(unittest.TestCase):
         inc.ecrire(self.cache/inc.QUEUE,s)
         self.assertEqual(autoriser_fond(self.cache,self.now),'PARTANT_PRIORITAIRE_DISPONIBLE')
 
-    def test_creneau_borne_respecte_le_jalon_et_la_cadence(self):
+    @patch.object(inc, 'actualisation_requise', return_value='VERIFICATION_PERIODIQUE')
+    def test_creneau_borne_respecte_le_jalon_et_la_cadence(self, _actualisation):
         self.course('R1C8', '2026-11-16T18:00:00+01:00')
         inc.ecrire(self.cache/'orchestration/production_etat.json',
                    {'dernier_global_publie_utc':self.now.isoformat()})

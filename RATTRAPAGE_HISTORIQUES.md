@@ -77,12 +77,12 @@ complète et de relecture après écriture sont ceux de la production.
 
 ## Planification et limites
 
-Le workflow 03 programme le rattrapage aux minutes 27 et 57, entre 21 h et
-07 h en Europe/Paris. Le workflow 02 traite les partants prioritaires aux
-minutes 12 et 42 pendant ce créneau. Les deux chaînes partagent le verrou
-d’accès Geny et le verrou d’écriture Sheets sérialise les publications.
-À chaque passage, le workflow 03 vérifie les obligations PMU et réduit son
-budget si nécessaire. Le lancement manuel applique les mêmes gardes métier.
+Les workflows 02 et 03 alternent toutes les 40 minutes à partir de 21 h,
+heure de Paris. Le premier créneau 03 est à 21 h 40, le dernier à 5 h 40.
+Les deux workflows partagent le verrou d’accès Geny et le verrou de production
+sérialise les publications Sheets. Le workflow 03 vérifie les obligations PMU
+et réduit au besoin son budget de collecte, fixé par défaut à 15 minutes.
+Le lancement manuel applique les mêmes gardes métier.
 
 Entre deux chevaux, le rattrapage vérifie si un cycle PMU ou le collecteur courant
 attend le verrou. Il termine alors son passage et consolide ses KPI pour céder
@@ -108,12 +108,12 @@ Un sous-processus déjà commencé peut terminer après le budget ; sa limite re
 pause partagée de 30 minutes ; aucun accès n'est contourné. Les autres échecs
 conservent un motif et une prochaine tentative après six heures.
 
-Entre 21 h et 7 h Europe/Paris, les cibles déjà engagées dans les courses du jour
-et du lendemain passent avant les anciennes carrières sans engagement. Les
-partants récents encore incomplets viennent ensuite. Cette priorité nocturne
-est partagée avec le collecteur courant ; elle réutilise les index sauvegardés
-pour retrouver les contextes de courses. Aucune collecte n'a lieu pendant une
-pause Geny active et une publication en attente reste reprise sans recollecte.
+Le rattrapage cède au workflow 02 dès qu'une carrière manquante d'un prochain
+départ est éligible à la collecte. Le workflow 02 traite celles du jour puis
+celles du lendemain. La nuit, le workflow 03 peut avancer pendant le délai de
+réessai d’un partant ou entre deux actualisations éligibles. Une pause Geny
+active suspend l’acquisition, et les captures en attente de publication sont
+reprises depuis Git.
 
 **Priorité aux carrières manquantes** : en journée comme la nuit, une carrière
 absente ou partielle passe avant une carrière complète à enrichir en ferrures,
