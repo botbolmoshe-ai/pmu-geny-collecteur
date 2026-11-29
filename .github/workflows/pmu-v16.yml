@@ -428,18 +428,20 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
       - name: Donner le relais aux historiques après le checkpoint PMU
-        if: always() && github.ref == 'refs/heads/main' && steps.cycle_auto.conclusion == 'success' && steps.persistance_finale.conclusion == 'success' && (steps.publication.conclusion == 'success' || steps.perimetre.outputs.mode == 'PREPARATION_JOUR')
+        if: always() && github.ref == 'refs/heads/main' && steps.plan.outputs.nocturne == 'false' && steps.cycle_auto.conclusion == 'success' && steps.persistance_finale.conclusion == 'success' && (steps.publication.conclusion == 'success' || steps.perimetre.outputs.mode == 'PREPARATION_JOUR')
         env:
           GH_TOKEN: ${{ github.token }}
           GENY_ACQUISITION_INDEPENDANTE: ${{ vars.GENY_ACQUISITION_INDEPENDANTE }}
-          PMU_NOCTURNE: ${{ steps.plan.outputs.nocturne }}
         run: |
+          case "$(date +%H)" in
+            2[1-3]|0[0-6]) exit 0 ;;
+          esac
           if python -m pmu_geny.echeances_production --cache cache_pmu --relais-historiques; then
             active=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/historiques-incrementaux.yml/runs?branch=main&per_page=30" \
               --jq '.workflow_runs[] | select(.status != "completed") | .id')
             if [ -z "$active" ]; then
-              options=(-f max_minutes=7)
-              if [ "$GENY_ACQUISITION_INDEPENDANTE" != 'false' ] && [ "$PMU_NOCTURNE" = 'false' ]; then
+              options=(-f max_minutes=15)
+              if [ "$GENY_ACQUISITION_INDEPENDANTE" != 'false' ]; then
                 options+=(-f acquisition_independante=true)
               fi
               gh workflow run historiques-incrementaux.yml --repo "$GITHUB_REPOSITORY" --ref main "${options[@]}"

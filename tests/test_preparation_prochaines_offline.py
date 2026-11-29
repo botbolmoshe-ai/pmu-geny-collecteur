@@ -1,6 +1,8 @@
+import os
 import tempfile,unittest
 from pathlib import Path
 from datetime import datetime,timedelta,timezone
+from unittest.mock import patch
 from pmu_geny import historiques_incrementaux as inc
 from pmu_geny.preparation_prochaines import appliquer,autoriser_fond,decision_fond
 
@@ -40,7 +42,7 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(inc.prochaine_tache(s,self.now,{('COLLECTE',k):1}),(None,'TERMINE'))
         self.assertIsNotNone(autoriser_fond(self.cache,self.now))
 
-    def test_nuit_jour_seulement_dans_l_ordre_des_departs_sans_top3(self):
+    def test_nuit_historiques_manquants_j_puis_j_plus_un_avant_actualisation(self):
         self.now = self.now.replace(hour=1)
         for day in ('2026-11-16', '2026-11-17'):
             inc.ecrire(self.cache / 'sources_pmu' / f'programme_{day}.json',
@@ -54,17 +56,55 @@ class PreparationTests(unittest.TestCase):
         state['passage_utc'] = self.now.isoformat()
         appliquer(self.cache, state, self.now, nocturne=True)
         self.assertEqual(inc.prochaine_tache(state, self.now, {}), (early_key, 'COLLECTE'))
-        attempts = {('COLLECTE', early_key): 1}
-        self.assertEqual(inc.prochaine_tache(state, self.now, attempts), (late_key, 'COLLECTE'))
-        self.assertIsNone(state['chevaux'][next_key]['depart_a_venir_utc'])
+        state['chevaux'][early_key]['motif_actualisation'] = 'VERIFICATION_PERIODIQUE'
+        self.assertEqual(inc.prochaine_tache(state, self.now, {}), (late_key, 'COLLECTE'))
+        attempts = {('COLLECTE', late_key): 1}
+        self.assertEqual(inc.prochaine_tache(state, self.now, attempts), (next_key, 'COLLECTE'))
+        attempts['COLLECTE', next_key] = 1
+        self.assertEqual(inc.prochaine_tache(state, self.now, attempts), (early_key, 'COLLECTE'))
+        self.assertEqual(inc.prochaine_tache(state, self.now, attempts, manquants_seulement=True), (None, 'TERMINE'))
         self.assertEqual(decision_fond(self.cache, self.now, nocturne=True)['motif'],
-                         'CRENEAU_NOCTURNE_APRES_PREPARATION')
+                         'HISTORIQUE_PARTANT_MANQUANT')
         self.assertEqual(decision_fond(self.cache, self.now.replace(hour=6), nocturne=True)['motif'],
-                         'PARTANT_PRIORITAIRE_DISPONIBLE')
-        for key in (early_key, late_key):
+                         'HISTORIQUE_PARTANT_MANQUANT')
+        for key in (early_key, late_key, next_key):
             state['chevaux'][key]['prochain_essai_utc'] = (self.now + timedelta(hours=1)).isoformat()
         inc.ecrire(self.cache / inc.QUEUE, state)
         self.assertTrue(decision_fond(self.cache, self.now, nocturne=True)['autorise'])
+
+    def test_fond_nocturne_peut_avancer_si_seule_une_actualisation_reste(self):
+        self.now = self.now.replace(hour=20)
+        self.course('R1C1', '2026-11-17T18:00:00+01:00')
+        with patch.object(inc, 'actualisation_requise', return_value='VERIFICATION_PERIODIQUE'):
+            decision = decision_fond(self.cache, self.now, nocturne=True)
+        self.assertTrue(decision['autorise'])
+        self.assertEqual(decision['motif'], 'CRENEAU_NOCTURNE_APRES_PREPARATION')
+
+    def test_rattrapage_dedie_partage_son_budget_entre_partants_et_stock(self):
+        from pmu_geny import rattrapage_historiques as back
+
+        prioritaire = {'collecte_cycle': {}, 'motif_fin_passage': 'TERMINE',
+                       'preparation_prochaines_courses': {'couverture_par_jour': {}}}
+        stock = {'chevaux': {}, 'statut': 'EN_COURS', 'inventaire_id': 'test', 'bilan': {},
+                 'phase_reprise': 'CARRIERES_MANQUANTES', 'motif_fin_passage': 'BUDGET_TEMPS_ATTEINT'}
+        with patch('sys.argv', ['rattrapage', '--cache', str(self.cache), '--publier', '--nocturne', '--dedie']), \
+             patch.dict(os.environ, {'GOOGLE_SHEETS_ID': 'test', 'GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON': '{}'}), \
+             patch.object(back, 'priorite_production', return_value=None), \
+             patch('pmu_geny.echeances_production.motif_pause_collecte_nocturne', return_value=None), \
+             patch('pmu_geny.preparation_prochaines.autoriser_fond', side_effect=['HISTORIQUE_PARTANT_MANQUANT', None, None]), \
+             patch.object(back.time, 'monotonic', side_effect=[0, 0, 600, 600]), \
+             patch.object(back, 'preparer', return_value=stock), patch.object(back, 'persister_etat'), \
+             patch('pmu_geny.resolution_identites_courses.passage', return_value=False), \
+             patch('pmu_geny.moteur_sheets.SynchroniseurSheets', **{'return_value.inventaire_rattrapage.return_value': {}}), \
+             patch.object(inc, 'checkpoint_distant'), \
+             patch.object(inc, 'run', side_effect=[prioritaire, stock]) as collecter:
+            back.main()
+        premiere, seconde = [appel.kwargs for appel in collecter.call_args_list]
+        self.assertTrue(premiere['manquants_seulement'])
+        self.assertTrue(premiere['prochains_depart'])
+        self.assertEqual(premiere['max_minutes'], 15)
+        self.assertEqual(seconde['mode'], 'rattrapage')
+        self.assertEqual(seconde['max_minutes'], 5)
 
     def test_course_deja_partie_exclue_meme_si_jour_identique(self):
         e,k=self.course('R1C1','2026-11-16T12:00:00+01:00');s=self.state(e,k)
@@ -91,7 +131,8 @@ class PreparationTests(unittest.TestCase):
         inc.ecrire(self.cache/inc.QUEUE,s)
         self.assertEqual(autoriser_fond(self.cache,self.now),'PARTANT_PRIORITAIRE_DISPONIBLE')
 
-    def test_creneau_borne_respecte_le_jalon_et_la_cadence(self):
+    @patch.object(inc, 'actualisation_requise', return_value='VERIFICATION_PERIODIQUE')
+    def test_creneau_borne_respecte_le_jalon_et_la_cadence(self, _actualisation):
         self.course('R1C8', '2026-11-16T18:00:00+01:00')
         inc.ecrire(self.cache/'orchestration/production_etat.json',
                    {'dernier_global_publie_utc':self.now.isoformat()})

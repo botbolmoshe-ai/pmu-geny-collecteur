@@ -80,7 +80,7 @@ class CadenceTest(unittest.TestCase):
             avancer(2)
             return {'statut': 'INCOMPLET'}
 
-        def premier_choix(state, now, attempts):
+        def premier_choix(state, now, attempts, *, manquants_seulement=False):
             return ('premier', 'COLLECTE') if not attempts else (None, 'TERMINE')
 
         def suivant(state, now, attempts):

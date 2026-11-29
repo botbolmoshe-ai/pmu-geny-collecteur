@@ -21,6 +21,12 @@ INCREMENTAL = 'collecte_incrementale/etat.json'
 RATTRAPAGE = 'rattrapage_historiques/bilan.json'
 MAPPING = 'orchestration/correspondances_geny.json'
 SUIVI_COURSES = 'rattrapage_historiques/resolution_identites_courses.json'
+TICKS_PMU = frozenset(heure * 60 + minute for heure in range(24) for minute in (7, 37))
+TICKS_PMU_JOUR = frozenset(tick for tick in TICKS_PMU if 7 * 60 <= tick < 21 * 60)
+TICKS_GENY_NUIT = range(21 * 60, (24 + 7) * 60, 40)
+TICKS_GENY_02 = frozenset(range(7 * 60 + 5, 21 * 60, 30)) | frozenset(
+    tick % (24 * 60) for tick in TICKS_GENY_NUIT[::2])
+TICKS_GENY_03 = frozenset(tick % (24 * 60) for tick in TICKS_GENY_NUIT[1::2])
 
 SUPERVISION_HEADERS = (
     'Traitement', 'Indicateur', 'État', 'Dernière preuve (Paris)', 'Prochaine échéance (Paris)',
@@ -34,14 +40,13 @@ REFERENTIEL_HEADERS = (
 )
 
 
-def prochain_tick(now, minutes, *, debut=None, jour=False, nuit=False):
+def prochain_tick(now, horaires, *, debut=None):
     debut = max(now, debut or now).astimezone(timezone.utc)
     cursor = debut.replace(second=0, microsecond=0)
     while True:
         if cursor >= debut:
             local = cursor.astimezone(PARIS)
-            en_journee = 7 <= local.hour < 21
-            if local.minute in minutes and (not jour or en_journee) and (not nuit or not en_journee):
+            if local.hour * 60 + local.minute in horaires:
                 return cursor.isoformat()
         cursor += timedelta(minutes=1)
 
@@ -92,7 +97,7 @@ def lignes_supervision(cache, now):
 
     add('Supervision', 'Dernière actualisation de la vue', 'Calculée', CONTROLE,
         'Instant de calcul des états et des âges affichés dans cet onglet.', last=now)
-    tick = prochain_tick(now, (7, 22, 37, 52))
+    tick = prochain_tick(now, TICKS_PMU)
     global_at = instant(state.get('dernier_global_publie_utc'))
     nuit = creneau_nocturne(now)
     global_status = ('Créneau de jour fermé' if nuit else 'À reprendre' if report.get('global', {}).get('statut') == 'A_REPRENDRE'
@@ -101,8 +106,8 @@ def lignes_supervision(cache, now):
     add('PMU', 'Cycle global J/J+1', global_status, CHECKPOINT,
         'Relecture Sheets après acquisition des deux programmes au cours du même cycle.',
         last=state.get('dernier_global_publie_utc'),
-        next_at=prochain_tick(now, (7, 22, 37, 52),
-                              debut=global_at+timedelta(hours=1) if global_at and global_at <= now else now, jour=True),
+        next_at=prochain_tick(now, TICKS_PMU_JOUR,
+                              debut=global_at+timedelta(hours=1) if global_at and global_at <= now else now),
         motif='Reprise au prochain tick PMU éligible.' if global_status in ('À reprendre', 'En retard') else '')
     local_day = now.astimezone(PARIS).date()
     for offset, periode in ((0, 'J'), (1, 'J+1')):
@@ -152,11 +157,8 @@ def lignes_supervision(cache, now):
     for domain, path, queue in (('Geny incrémental', INCREMENTAL, increment), ('Geny rattrapage', RATTRAPAGE, backlog)):
         cycle, bilan = queue.get('collecte_cycle') or {}, queue.get('bilan') or {}
         reprise = instant(cooldown['echeance_utc']) if cooldown['actif'] else None
-        if path == INCREMENTAL:
-            prochain = min(prochain_tick(now, (5, 20, 35, 50), debut=reprise, jour=True),
-                           prochain_tick(now, (12, 42), debut=reprise, nuit=True))
-        else:
-            prochain = prochain_tick(now, (27, 57), debut=reprise, nuit=True)
+        horaires = TICKS_GENY_02 if path == INCREMENTAL else TICKS_GENY_03
+        prochain = prochain_tick(now, horaires, debut=reprise)
         add(domain, 'Carrières acquises', queue.get('statut', 'Non observé'), path,
             'Carrières distinctes complètes validées pendant le dernier passage.',
             last=queue.get('derniere_acquisition_validee_utc') or cycle.get('controle_utc'),
