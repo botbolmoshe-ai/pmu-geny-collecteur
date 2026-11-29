@@ -1,7 +1,7 @@
 {
   "debut": "2026-11-23",
   "fin": "2026-11-29",
-  "controle_utc": "2026-11-29T12:57:02.176888+00:00",
+  "controle_utc": "2026-11-29T15:28:52.857222+00:00",
   "courses": [
     {
       "course": "2026-11-24_R3C1",
@@ -637,54 +637,117 @@
       "partants": 13,
       "partants_notes": 3,
       "preuve_sha256": "683234e54b8d6db785ba3f2fac86401540fa9b76cc9975552b07d80b81f4e24b"
+    },
+    {
+      "course": "2026-11-29_R5C2",
+      "phase": "H2",
+      "version": "ipr-v1",
+      "discipline": "m",
+      "depart_trot": "",
+      "distance": 2550,
+      "scores": {
+        "ipr": 1,
+        "ml": 1
+      },
+      "partants": 15,
+      "partants_notes": 11,
+      "preuve_sha256": "8625f499f1ddd6e72371a68b7e9458efc0157c6f0b1b36747299dbd2b594ef79"
+    },
+    {
+      "course": "2026-11-29_R5C3",
+      "phase": "H2",
+      "version": "ipr-v1",
+      "discipline": "a",
+      "depart_trot": "Autostart",
+      "distance": 2400,
+      "scores": {
+        "ipr": 1,
+        "direct": 1,
+        "ml": 1
+      },
+      "partants": 12,
+      "partants_notes": 12,
+      "preuve_sha256": "fa3b9e1d5b1fb7db49f62935c390cc3b447f352365365922a774cc5e2c1458c6"
+    },
+    {
+      "course": "2026-11-29_R5C4",
+      "phase": "H2",
+      "version": "ipr-v1",
+      "discipline": "a",
+      "depart_trot": "",
+      "distance": 2550,
+      "scores": {
+        "ipr": 1,
+        "direct": 0,
+        "ml": 2
+      },
+      "partants": 17,
+      "partants_notes": 10,
+      "preuve_sha256": "749c6767304b5cae9bad38c3926ae1f0adc7a0b5914a077173fe7c0105d491f5"
+    },
+    {
+      "course": "2026-11-29_R5C7",
+      "phase": "H2",
+      "version": "ipr-v1",
+      "discipline": "a",
+      "depart_trot": "",
+      "distance": 2550,
+      "scores": {
+        "ipr": 0,
+        "direct": 0,
+        "ml": 0
+      },
+      "partants": 16,
+      "partants_notes": 4,
+      "preuve_sha256": "8abf43a13a4b74c891c31b9374b1c6ac9abe4061b473e5422df1e15c915e6595"
     }
   ],
-  "depuis_activation": 40,
+  "depuis_activation": 44,
   "agrege": [
     {
       "phase": "H2",
       "version": "ipr-v1",
-      "courses": 29,
-      "moyenne_sur_3": 1.0689655172413792,
+      "courses": 33,
+      "moyenne_sur_3": 1.0303030303030303,
       "exact_3_sur_3": 1,
-      "taux_partants_notes": 0.5248618784530387,
+      "taux_partants_notes": 0.5379146919431279,
       "appariements": {
         "direct": {
-          "courses": 25,
-          "ecart_moyen": -0.24,
+          "courses": 28,
+          "ecart_moyen": -0.17857142857142858,
           "ic95_bootstrap_par_course": [
-            -0.52,
-            0.08
+            -0.42857142857142855,
+            0.10714285714285714
           ]
         },
         "ml": {
-          "courses": 29,
-          "ecart_moyen": 0.13793103448275862,
+          "courses": 33,
+          "ecart_moyen": 0.09090909090909091,
           "ic95_bootstrap_par_course": [
-            -0.2413793103448276,
-            0.5517241379310345
+            -0.2727272727272727,
+            0.45454545454545453
           ]
         }
       },
       "segments": {
         "discipline": {
           "m": {
-            "courses": 9,
-            "moyenne_sur_3": 1.4444444444444444
+            "courses": 10,
+            "moyenne_sur_3": 1.4
           },
           "a": {
-            "courses": 20,
-            "moyenne_sur_3": 0.9
+            "courses": 23,
+            "moyenne_sur_3": 0.8695652173913043
           }
         },
         "depart_trot": {
           "INCONNU": {
-            "courses": 25,
-            "moyenne_sur_3": 1.16
+            "courses": 28,
+            "moyenne_sur_3": 1.1071428571428572
           },
           "Autostart": {
-            "courses": 4,
-            "moyenne_sur_3": 0.5
+            "courses": 5,
+            "moyenne_sur_3": 0.6
           }
         },
         "distance": {
@@ -718,6 +781,14 @@
           },
           "2650": {
             "courses": 2,
+            "moyenne_sur_3": 1.0
+          },
+          "2550": {
+            "courses": 3,
+            "moyenne_sur_3": 0.6666666666666666
+          },
+          "2400": {
+            "courses": 1,
             "moyenne_sur_3": 1.0
           }
         }
@@ -801,18 +872,18 @@
   "usage": "EXPÉRIMENTAL — NON UTILISÉ DANS LES PRONOSTICS",
   "suivi": {
     "courses": 105,
-    "partants": 1341,
+    "partants": 1340,
     "scores": 297,
-    "taux_calcul": 0.2214765100671141,
-    "dernier_releve_utc": "2026-11-29T12:52:44.545850+00:00",
-    "mediane_score": 24.73,
+    "taux_calcul": 0.22164179104477613,
+    "dernier_releve_utc": "2026-11-29T15:27:58.386466+00:00",
+    "mediane_score": 24.85,
     "ecart_mediane_semaine_precedente": null,
     "taux_manquants": {
-      "ipr_score": 0.7785234899328859,
-      "ipr_rang_shadow": 0.7785234899328859,
+      "ipr_score": 0.7783582089552239,
+      "ipr_rang_shadow": 0.7783582089552239,
       "ipr_confiance": 0.0,
-      "ipr_n_historiques_comparables": 0.7658463832960477,
-      "ipr_couverture": 0.7785234899328859,
+      "ipr_n_historiques_comparables": 0.7656716417910447,
+      "ipr_couverture": 0.7783582089552239,
       "ipr_version": 0.0,
       "ipr_calcul_utc": 0.0,
       "ipr_statut": 0.0,
