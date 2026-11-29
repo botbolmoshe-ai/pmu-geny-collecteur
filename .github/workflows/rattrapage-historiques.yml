@@ -109,6 +109,7 @@ jobs:
               f.write(f'secours={str(secours).lower()}\n')
           PY
       - name: Demander un cycle PMU réellement dû
+        continue-on-error: true
         if: steps.etat.outputs.secours == 'true' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
