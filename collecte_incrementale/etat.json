@@ -113901,7 +113901,24 @@
       "annee_naissance_pmu": 2020,
       "recherche_geny_par_nom": true,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
-      "depart_a_venir_utc": null
+      "depart_a_venir_utc": null,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-06T15:49:34.963662+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-11-29T15:49:34.963678+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-11-29_R16C8_10/1795967374963553032/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-11-29T15:49:34.866397+00:00",
+        "reprise_utc": "2026-12-06T15:49:34.963662+00:00"
+      }
     },
     "2026-11-29_R16C8_11": {
       "nom": "IDYLLE DU CHATAULT",
@@ -121122,13 +121139,13 @@
     }
   },
   "passage_utc": "2026-11-29T15:45:55.267362+00:00",
-  "maj_utc": "2026-11-29T15:49:32.889189+00:00",
+  "maj_utc": "2026-11-29T15:49:34.963704+00:00",
   "bilan": {
     "chevaux_suivis": 4129,
-    "tentatives_collecte": 26,
+    "tentatives_collecte": 27,
     "captures_validees": 6,
     "captures_partielles": 0,
-    "collectes_rejetees": 20,
+    "collectes_rejetees": 21,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3673
   },
@@ -122305,7 +122322,7 @@
   "sync_kpi_utc": "2026-11-29T15:44:58.803115+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-11-29T15:45:55.267362+00:00",
-    "controle_utc": "2026-11-29T15:49:32.889189+00:00",
+    "controle_utc": "2026-11-29T15:49:34.963704+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 0,
@@ -122324,7 +122341,7 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 33.04,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 99.25,
+    "carrieres_validees_par_heure_cycle": 98.32,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
