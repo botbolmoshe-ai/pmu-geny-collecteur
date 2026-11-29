@@ -106145,7 +106145,24 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-11-29T14:30:00+00:00",
       "premier_depart_reunion_utc": "2026-11-29T12:30:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-06T13:21:46.535634+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-11-29T13:21:46.535654+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-11-29_R16C5_12/1795958506535529552/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-11-29T13:21:46.451809+00:00",
+        "reprise_utc": "2026-12-06T13:21:46.535634+00:00"
+      }
     },
     "2026-11-29_R16C5_13": {
       "nom": "MAX LA FRIPOUILLE",
@@ -119793,13 +119810,13 @@
     }
   },
   "passage_utc": "2026-11-29T13:16:26.418818+00:00",
-  "maj_utc": "2026-11-29T13:21:44.647548+00:00",
+  "maj_utc": "2026-11-29T13:21:46.535677+00:00",
   "bilan": {
     "chevaux_suivis": 4129,
-    "tentatives_collecte": 63,
+    "tentatives_collecte": 64,
     "captures_validees": 8,
     "captures_partielles": 0,
-    "collectes_rejetees": 55,
+    "collectes_rejetees": 56,
     "synchronisations_en_attente": 8,
     "actualisations_en_attente": 3698
   },
@@ -121940,7 +121957,7 @@
   "sync_kpi_utc": "2026-11-29T13:15:34.825838+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-11-29T13:16:26.418818+00:00",
-    "controle_utc": "2026-11-29T13:21:44.647548+00:00",
+    "controle_utc": "2026-11-29T13:21:46.535677+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 8,
     "chevaux_confirmes_sheets": 8,
@@ -121959,8 +121976,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 41.75,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 90.5,
-    "carrieres_publiees_par_heure_cycle": 90.5,
+    "carrieres_validees_par_heure_cycle": 89.97,
+    "carrieres_publiees_par_heure_cycle": 89.97,
     "refus_geny": {
       "403": 0,
       "429": 0
