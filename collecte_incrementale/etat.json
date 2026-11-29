@@ -104716,7 +104716,24 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": null,
       "premier_depart_reunion_utc": "2026-11-29T12:30:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-06T13:18:45.663638+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-11-29T13:18:45.663656+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-11-29_R16C2_8/1795958325663542592/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-11-29T13:18:45.586647+00:00",
+        "reprise_utc": "2026-12-06T13:18:45.663638+00:00"
+      }
     },
     "2026-11-29_R16C2_9": {
       "nom": "NASDAQ DU POHOSE",
@@ -119035,13 +119052,13 @@
     }
   },
   "passage_utc": "2026-11-29T13:16:26.418818+00:00",
-  "maj_utc": "2026-11-29T13:18:43.873729+00:00",
+  "maj_utc": "2026-11-29T13:18:45.663676+00:00",
   "bilan": {
     "chevaux_suivis": 4129,
-    "tentatives_collecte": 20,
+    "tentatives_collecte": 21,
     "captures_validees": 4,
     "captures_partielles": 0,
-    "collectes_rejetees": 16,
+    "collectes_rejetees": 17,
     "synchronisations_en_attente": 8,
     "actualisations_en_attente": 3698
   },
@@ -121182,7 +121199,7 @@
   "sync_kpi_utc": "2026-11-29T13:15:34.825838+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-11-29T13:16:26.418818+00:00",
-    "controle_utc": "2026-11-29T13:18:43.873729+00:00",
+    "controle_utc": "2026-11-29T13:18:45.663676+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
     "chevaux_confirmes_sheets": 0,
@@ -121201,7 +121218,7 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 22.34,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 104.76,
+    "carrieres_validees_par_heure_cycle": 103.41,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
