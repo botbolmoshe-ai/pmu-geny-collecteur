@@ -1,7 +1,12 @@
 name: 02 — Geny Collecte incrémentale
 on:
   schedule:
-    - cron: '12,42 0-6,21-23 * * *'
+    # Night: alternate with workflow 03 every 40 minutes (Paris).
+    - cron: '0 1,5,21 * * *'
+      timezone: Europe/Paris
+    - cron: '20 2,6,22 * * *'
+      timezone: Europe/Paris
+    - cron: '40 3,23 * * *'
       timezone: Europe/Paris
     - cron: '5,35 7-20 * * *'
       timezone: Europe/Paris
@@ -10,7 +15,7 @@ on:
       max_minutes:
         description: 'Duree bornee du passage (1 a 20 minutes)'
         type: number
-        default: 7
+        default: 15
         required: true
       nocturne:
         description: 'Rejouer un cycle nocturne pendant la plage 21 h–07 h (Paris)'
@@ -55,7 +60,7 @@ jobs:
       actions: write
     if: inputs.date_courses == '' && inputs.hippodrome == '' && !inputs.publication_seule
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     concurrency:
       group: ${{ (inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && github.event.schedule == '5,35 7-20 * * *')) && format('geny-lecture-{0}', github.run_id) || 'pmu-donnees-production' }}
       cancel-in-progress: false
@@ -140,7 +145,7 @@ jobs:
       - name: Acquérir les carrières et conserver les captures avant Sheets
         if: env.ACQUISITION_INDEPENDANTE == 'true' && steps.plan.outputs.geny == 'true'
         env:
-          MAX_MINUTES: ${{ inputs.max_minutes || 7 }}
+          MAX_MINUTES: ${{ inputs.max_minutes || 15 }}
         run: |
           case "$MAX_MINUTES" in
             [1-9]|1[0-9]|20) ;;
@@ -152,7 +157,7 @@ jobs:
         env:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
-          MAX_MINUTES: ${{ inputs.max_minutes || 7 }}
+          MAX_MINUTES: ${{ inputs.max_minutes || 15 }}
           GH_TOKEN: ${{ github.token }}
           GENY_AUTORISE: ${{ steps.plan.outputs.geny }}
           COLLECTE_NOCTURNE: ${{ steps.plan.outputs.nocturne }}
