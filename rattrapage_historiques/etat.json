@@ -22950,9 +22950,9 @@
       "origines": [
         "SHEETS:Historique chevaux"
       ],
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "A_FAIRE",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "lien_candidat": "https://www.geny.com/cheval/2682755",
       "ferrures_manquantes": 0,
       "identifiants_sources": {
@@ -22961,7 +22961,21 @@
       "course_url": "",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "priorite_lot_96": true
+      "priorite_lot_96": true,
+      "geny": {
+        "id": "2682755",
+        "nom": "Impérial Emir",
+        "url_geny": "https://www.geny.com/cheval/2682755-imperial-emir",
+        "preuve": "FICHE_GENY_VERIFIEE"
+      },
+      "preuve_identite": "FICHE_GENY_VERIFIEE",
+      "historique_complet_au_utc": "2026-11-29T01:28:09.753741+00:00",
+      "derniere_verification_utc": "2026-11-29T01:28:09.753741+00:00",
+      "prochaine_verification_utc": "2026-11-30T01:28:09.753741+00:00",
+      "nombre_performances": 64,
+      "nombre_annonce_geny": 64,
+      "erreur": "",
+      "derniere_performance_date": "2026-11-28"
     },
     "2725641": {
       "id": "2725641",
@@ -80467,23 +80481,23 @@
     "travaux_distincts_restants": 1279,
     "historiques_ferrures_a_completer": 433,
     "carrieres_distinctes_a_completer": 846,
-    "identifiants_sans_carriere_complete": 139,
+    "identifiants_sans_carriere_complete": 138,
     "contextes_distincts_sans_identifiant": 706,
     "noms_distincts_sans_identifiant": 702,
     "identifiants_geny_distincts": 1203,
     "identites_non_resolues": 1008,
     "liens_a_resoudre": 76,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 8166,
-    "tentatives_collecte": 1,
-    "captures_validees": 1,
+    "tentatives_collecte": 2,
+    "captures_validees": 2,
     "captures_partielles": 0,
     "collectes_rejetees": 0
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-11-29T01:26:52.994909+00:00",
-  "maj_utc": "2026-11-29T01:28:00.781789+00:00",
+  "maj_utc": "2026-11-29T01:28:10.793666+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 14,
@@ -82776,27 +82790,27 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-11-29T01:26:52.994909+00:00",
-    "controle_utc": "2026-11-29T01:28:00.781789+00:00",
+    "controle_utc": "2026-11-29T01:28:10.793666+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 1,
+    "carrieres_completes_distinctes": 2,
     "chevaux_confirmes_sheets": 1,
     "performances_ajoutees_et_confirmees_sheets": 62,
-    "requetes_http_geny": 64,
+    "requetes_http_geny": 70,
     "requetes_geny_par_ressource": {
-      "document": 2,
+      "document": 4,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 2,
-      "image": 3
+      "fetch": 4,
+      "image": 5
     },
-    "ressources_geny_servies_du_cache_http": 0,
+    "ressources_geny_servies_du_cache_http": 58,
     "attente_inter_chevaux_secondes": 8.36,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 8.44,
+    "duree_acces_geny_secondes": 15.98,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 53.11,
-    "carrieres_publiees_par_heure_cycle": 53.11,
+    "carrieres_validees_par_heure_cycle": 92.55,
+    "carrieres_publiees_par_heure_cycle": 46.27,
     "refus_geny": {
       "403": 0,
       "429": 0
@@ -82807,5 +82821,5 @@
     },
     "prochain_acces_geny_utc": null
   },
-  "derniere_acquisition_validee_utc": "2026-11-29T01:27:28.515730+00:00"
+  "derniere_acquisition_validee_utc": "2026-11-29T01:28:09.753741+00:00"
 }
