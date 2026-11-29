@@ -1,0 +1,97 @@
+"""Réconcilier les preuves métier sur la clé PMU historique date_RnCn."""
+from functools import lru_cache
+from pathlib import Path
+import re
+
+from .echeances_production import PHASES, STATUTS_PUBLIES, course_annulee, instant, inventaire_pmu, lire, reunions_du_jour
+from .rapprochement_reunions import DELAI, rapprochement_termine
+
+
+def perimetre_du_jour(cache, day, now):
+    cache = Path(cache)
+    programme = lire(cache/'sources_pmu'/f'programme_{day}.json')
+    acquisition = instant(programme.get('date_controle_utc'))
+    inventaire = inventaire_pmu(programme)
+    retenues = {c['code'] for c in programme.get('programme', [])}
+    orchestration = lire(cache/'orchestration'/f'{day}.json').get('courses', {})
+    courses = {c['code']: c for c in inventaire}
+    reunions = {r['reunion']: r for r in reunions_du_jour(cache, day, inventaire=inventaire)}
+
+    @lru_cache(maxsize=None)
+    def preuves_reunion(key):
+        return (lire(cache/'jalons/reunions'/f'{key}.json'),
+                lire(cache/'rapprochements'/f'{key}.json'))
+
+    def horodatage(valeur, avant=None):
+        stamp = instant(valeur)
+        return stamp if stamp and stamp <= now and (avant is None or stamp < avant) else None
+
+    for code in sorted(courses.keys() | orchestration.keys()):
+        match = re.fullmatch(r'(R[1-9]\d*)C[1-9]\d*', code)
+        if not match:
+            continue
+        key = f'{day}_{code}'
+        reunion_key = f'{day}_{match[1]}'
+        reunion = reunions.get(reunion_key, {})
+        course = courses.get(code, {})
+        depart = instant(course.get('depart'))
+        first, last = reunion.get('premier_depart'), reunion.get('dernier_depart')
+        attendue = bool(reunion and course.get('top3_attendu', True) and code in courses)
+        profil = lire(cache/'partants_actuels'/f'{key}.json')
+        preparation = horodatage(profil.get('capture_utc'), depart) if profil.get('chevaux') else None
+        phases = lire(cache/'jalons'/f'{key}.json')
+        certifications, rapprochement = preuves_reunion(reunion_key)
+        publication = lire(cache/'publications'/f'{key}.json')
+        stamps = [horodatage(phase.get('publication_utc'), depart)
+                  for phase in (publication, *phases.values())
+                  if {'direct', 'ml'}.issubset(phase.get('versions', {}))]
+        # La publication hors jalon porte l'heure dans chaque preuve de méthode.
+        versions = publication.get('versions', {})
+        if {'direct', 'ml'}.issubset(versions):
+            preuves = [horodatage(v.get('lecture_sheets_utc'), depart) for v in versions.values()]
+            if all(preuves):
+                stamps.append(max(preuves))
+        dates_publication = [stamp for stamp in stamps if stamp]
+        figes = {phase: stamp for phase, cert in phases.items()
+                 if cert.get('statut') in STATUTS_PUBLIES
+                 and (stamp := horodatage(cert.get('publication_utc'), depart))}
+        if not preparation:
+            captures = [horodatage(version.get('capture_partants_utc'), depart)
+                        for cert in (*phases.values(), publication)
+                        for version in cert.get('versions', {}).values()]
+            preparation = max((stamp for stamp in captures if stamp), default=None)
+        row = rapprochement.get('courses', {}).get(code, {})
+        relu = horodatage(rapprochement.get('publication_sheets_utc'))
+        scores = row.get('scores', {})
+        evalue = next((phase for phase in ('H2', 'H3', 'H1')
+                       if relu and all(f'{phase}_{method}' in scores for method in ('direct', 'ml'))), '')
+        motifs = []
+        if code not in courses:
+            motifs.append('ABSENT_DU_PROGRAMME_COURANT')
+        elif not attendue:
+            motifs.append('COURSE_ANNULEE' if course_annulee(course)
+                          else 'HORS_PERIMETRE_JALONS')
+        if reunion and not reunion['coherente']:
+            motifs.append('PROGRAMME_REUNION_INCOHERENT')
+        if attendue and code not in retenues:
+            motifs.append(course.get('motif_selection') or 'HORS_SELECTION_P1_P2')
+        if attendue and not preparation:
+            motifs.append('PARTANTS_AVANT_DEPART_NON_PROUVES')
+        if attendue and not dates_publication:
+            motifs.append('PUBLICATION_DIRECT_ML_NON_PROUVEE')
+        if attendue and first and first <= now:
+            for phase in PHASES:
+                if phase not in figes:
+                    motif = certifications.get(phase, {}).get('motif') or 'PREMIER_DEPART_PASSE'
+                    motifs.append(f'{phase}_{motif}')
+        if attendue and last and last + DELAI <= now and not rapprochement_termine(reunion_key, rapprochement, reunion['courses']):
+            motifs.append('RAPPROCHEMENT_A_REPRENDRE')
+        elif attendue and relu and not evalue:
+            motifs.append('AUCUNE_PAIRE_FIGEE_EVALUEE')
+        yield {
+            'cle': key, 'course': course, 'capture': horodatage(acquisition),
+            'decouverte': code in courses, 'retenue': code in retenues, 'attendue': attendue,
+            'preparation': preparation, 'publication': max(dates_publication, default=None),
+            'figees': figes, 'resultat_relu': relu if row else None, 'evaluation': evalue,
+            'motifs': motifs,
+        }

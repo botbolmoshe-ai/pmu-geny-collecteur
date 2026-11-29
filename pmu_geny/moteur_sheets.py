@@ -349,6 +349,9 @@ class SynchroniseurSheets:
         existing=[{name: depuis_nombre(name, value) for name, value in zip(headers, row)}
                   for row in values[1:]]
         from dashboard.trot_analytics.correspondance_geny import CHAMP
+        if tab != HISTORY:
+            from .sync_google_sheets import stabiliser_cles_courses
+            incoming = stabiliser_cles_courses(existing, incoming, participations=tab == 'Courses & Prévisions')
         statut_seul = tab == 'Courses & Prévisions' and not allow_structure and any(CHAMP in row for row in incoming.values())
         if statut_seul:
             deja_publies = {f"{row.get('course_key')}|{row.get('numero')}" for row in existing}

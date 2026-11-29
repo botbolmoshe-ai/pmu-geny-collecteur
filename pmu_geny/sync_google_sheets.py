@@ -4,6 +4,7 @@ Aucune information inventée; les champs absents restent vides. Utilise un compt
 partagé comme éditeur sur le Google Sheet. Les secrets ne sont jamais loggés.
 """
 import csv
+from collections import defaultdict
 import hashlib
 import json
 import os
@@ -260,12 +261,11 @@ def colname(n):
 
 
 def course_info(cache,code,date):
-    data=load_json(cache/'sources_pmu'/f'programme_{date}.json')
-    for x in data.get('programme',[]):
-        if x.get('code')==code:return x
-    for x in data.get('inventaire_reunions', []):
-        if x.get('code')==code:return x
-    return {}
+    from .echeances_production import inventaire_pmu
+
+    data = load_json(cache/'sources_pmu'/f'programme_{date}.json')
+    return next((c for c in inventaire_pmu(data) if c.get('code') == code),
+                next((c for c in data.get('programme', []) if c.get('code') == code), {}))
 
 
 def champs_course_pmu(info):
@@ -292,6 +292,37 @@ def course_key(date,hippodrome,code):
     for prefix in ('HIPPODROME DE PARIS-', 'HIPPODROME DE ', "HIPPODROME D'", 'HIPPODROME DU ', 'HIPPODROME DES '):
         if hip.startswith(prefix):hip=hip[len(prefix):];break
     return '|'.join([date,hip,code])
+
+
+def identite_cle_registre(key):
+    parts = str(key or '').split('|')
+    if (len(parts) == 3 and re.fullmatch(r'\d{4}-\d{2}-\d{2}', parts[0])
+            and re.fullmatch(r'R[1-9]\d*C[1-9]\d*', parts[2])):
+        return f'{parts[0]}_{parts[2]}'
+    return None
+
+
+def stabiliser_cles_courses(existing, incoming, *, participations=False):
+    """Garder la clé déjà publiée si seul le libellé de l'hippodrome a changé."""
+    aliases = defaultdict(set)
+    for row in existing:
+        key = row.get('course_key')
+        if identite := identite_cle_registre(key):
+            aliases[identite].add(key)
+    output = {}
+    for key, row in incoming.items():
+        course = row.get('course_key')
+        published = aliases.get(identite_cle_registre(course), set())
+        if len(published) > 1:
+            raise ValueError('CLES_REGISTRE_PMU_AMBIGUES : ' + str(course))
+        if published and course not in published:
+            course, = published
+            row = {**row, 'course_key': course}
+            key = f"{course}|{row['numero']}" if participations else course
+        if key in output:
+            raise ValueError('DOUBLON_CLE_REGISTRE_PMU : ' + str(key))
+        output[key] = row
+    return output
 
 
 def selection_predepart(prediction, departure, now):
@@ -1157,7 +1188,7 @@ def lire_feuille_complete(session, base, tab, properties, page_rows=2000, *, raw
     return values
 
 
-def publier_plan(engine, plan, *, publications=None):
+def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None):
     """Publier toutes les obligations du plan et relire les résultats ciblés."""
     from .moteur_sheets import ErreurSynchronisation
 
@@ -1200,7 +1231,7 @@ def publier_plan(engine, plan, *, publications=None):
     if publications is not None and publications.get(resultats) is False:
         return set()
     try:
-        return verifier_rapprochements_sheets(engine, resultats, reunions, scope)
+        return verifier_rapprochements_sheets(engine, resultats, reunions, scope, erreurs=erreurs_rapprochements)
     except (ErreurSynchronisation, ValueError, RuntimeError, OSError) as exc:
         if publications is None:
             raise
@@ -1209,14 +1240,21 @@ def publier_plan(engine, plan, *, publications=None):
         return set()
 
 
-def verifier_rapprochements_sheets(engine, resultats, reunions, scope):
+def verifier_rapprochements_sheets(engine, resultats, reunions, scope, *, erreurs=None):
     from .moteur_sheets import ErreurSynchronisation
 
+    def signaler(reunion, message):
+        if erreurs is None:
+            raise ErreurSynchronisation(message)
+        erreurs[reunion] = message
+        invalides.add(reunion)
+
+    invalides = set()
     for reunion in reunions:
         record = load_json(engine.cache / 'rapprochements' / f'{reunion}.json')
         codes = {row['rncn'] for row in scope.values() if row['reunion_pmu'] == reunion}
         if record and codes != set(record.get('courses', {})):
-            raise ErreurSynchronisation('Périmètre des résultats incomplet : ' + reunion)
+            signaler(reunion, 'Périmètre des résultats incomplet : ' + reunion)
     if not scope:
         return set()
     values = lire_feuille_complete(engine.session, engine.base, resultats, engine.metadata()[resultats],
@@ -1224,24 +1262,26 @@ def verifier_rapprochements_sheets(engine, resultats, reunions, scope):
     if not values:
         raise ErreurSynchronisation('Relecture des rapprochements vide')
     headers = canonical_headers(values[0])
+    expected_by_key = {identite_cle_registre(key) or key: row for key, row in scope.items()}
     visible = {}
     for values_row in values[1:]:
         row = dict(zip(headers, values_row))
-        key = row.get('course_key')
-        if key in scope and key in visible:
-            raise ErreurSynchronisation('Doublon de résultat dans Sheets : ' + key)
+        original = row.get('course_key')
+        key = identite_cle_registre(original) or original
+        if key in expected_by_key and key in visible:
+            signaler(expected_by_key[key]['reunion_pmu'], 'Doublon de résultat dans Sheets : ' + key)
         visible[key] = row
     evidence = ('arrivee_officielle_numeros', 'arrivee_verifiee_utc', 'statut_evaluation',
                 'matching_direct_pct', 'matching_ml_pct', 'motif_ml_non_evaluable')
     fields_to_check = (*[field for field in RAPPROCHEMENT_COLUMNS
                          if field not in DETAILS_JALONS or field in headers],
                        *[field for field in evidence if field in headers])
-    for key, expected in scope.items():
+    for key, expected in expected_by_key.items():
         actual = visible.get(key, {})
         if not actual or any(not meme_date_sheets(field, sheet_value(field, expected[field]), actual.get(field, ''))
                              for field in fields_to_check if field in expected):
-            raise ErreurSynchronisation('Rapprochement non confirmé dans Sheets : ' + key)
-    return {row['reunion_pmu'] for row in scope.values()}
+            signaler(expected['reunion_pmu'], 'Rapprochement non confirmé dans Sheets : ' + key)
+    return {row['reunion_pmu'] for row in scope.values()} - invalides
 
 
 def main():
@@ -1262,7 +1302,9 @@ def main():
         elif os.getenv('PMU_KPI_DIFFERE')=='true':
             plan = load_json(Path(os.environ['PMU_PLAN'])) if os.getenv('PMU_PLAN') else {}
             publications = {}
-            reunions_verifiees = publier_plan(engine, plan, publications=publications)
+            erreurs_rapprochements = {}
+            reunions_verifiees = publier_plan(engine, plan, publications=publications,
+                                               erreurs_rapprochements=erreurs_rapprochements)
             from .echeances_production import preuves_sheets, sauver
             if os.getenv('PMU_PREUVE_SHEETS'):
                 if plan.get('mode') in ('GLOBAL', 'JALONS') and publications.get(SHEET_TABS[0]):
@@ -1278,8 +1320,9 @@ def main():
                                         observations_verifiees=engine.observations_verifiees)
                 preuves['rapprochements_verifies'] = sorted(reunions_verifiees)
                 preuves['publications'] = publications
+                preuves['erreurs_rapprochements'] = erreurs_rapprochements
                 sauver(os.environ['PMU_PREUVE_SHEETS'], preuves)
-            if not all(publications.values()):
+            if not all(publications.values()) or erreurs_rapprochements:
                 return 1
         else:engine.synchroniser_cycle()
         return 0

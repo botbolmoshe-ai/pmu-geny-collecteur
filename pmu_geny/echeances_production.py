@@ -54,10 +54,13 @@ def identite_course(course):
     return {field: course[field] for field in fields} if all(course.get(f) for f in fields) else None
 
 
+def inventaire_pmu(programme):
+    return programme.get('inventaire_reunions', programme.get('programme', []))
+
+
 def reunions_du_jour(cache, day, *, inventaire=None):
-    programme = lire(Path(cache)/'sources_pmu'/f'programme_{day}.json')
     if inventaire is None:
-        inventaire = programme.get('inventaire_reunions', programme.get('programme', []))
+        inventaire = inventaire_pmu(lire(Path(cache)/'sources_pmu'/f'programme_{day}.json'))
     groupes = defaultdict(list)
     for course in inventaire:
         ident = re.fullmatch(r'(R[1-9]\d*)C[1-9]\d*', course.get('code', ''))
@@ -156,7 +159,8 @@ def planifier(cache, now, force=False):
                      and certificate[phase].get('courses_attendues') == sorted(
                          c['code'] for c in reunion['attendues'])
                      and instant(certificate[phase].get('publication_utc'))
-                     and instant(certificate[phase]['publication_utc']) < first}
+                     and instant(certificate[phase]['publication_utc']) < first
+                     and instant(certificate[phase].get('reference_utc')) == first}
         # Une exécution ne peut attester qu'une version par réunion.
         for phase in reversed(PHASES):
             deadline = first - PHASES[phase]
@@ -170,14 +174,19 @@ def planifier(cache, now, force=False):
             if suivante and now >= first - PHASES[suivante] - ANTICIPATION:
                 continue
             for c in reunion['attendues']:
-                needs.append({'course': f"{day}_{c['code']}", 'reunion': key,
+                course_key = f"{day}_{c['code']}"
+                proof = lire(cache/'jalons'/f'{course_key}.json').get(phase, {})
+                if proof.get('statut') in STATUTS_PUBLIES:
+                    continue  # Toute version certifiée reste immuable si l'horaire évolue.
+                needs.append({'course': course_key, 'reunion': key,
                               'phase': phase, 'echeance': deadline.isoformat()})
             break
     prochain_jalon = min(upcoming).isoformat() if upcoming else None
     prochain_global = last + timedelta(hours=1) if not nuit and last else None
     if prochain_global and prochain_global > now:
         upcoming.append(prochain_global)
-    needs.sort(key=lambda item: (instant(item['echeance']) < now, instant(item['echeance']), item['course']))
+    needs.sort(key=lambda item: (instant(item['echeance']) + PHASES[item['phase']],
+                                 instant(item['echeance']), item['course']))
     selection = list(dict.fromkeys(item['course'].split('_', 1)[1] for item in needs))
     from .rapprochement_reunions import planifier_rapprochements
     prochains_rapprochements = []
@@ -496,7 +505,8 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
         captures = {str(d): instant(lire(cache/'sources_pmu'/f'programme_{d}.json').get('date_controle_utc'))
                     for d in dates}
         started = instant(plan.get('plan_utc'))
-        confirme = bool(courses_confirmees and resultats_confirmes and started and all(
+        confirme = bool(courses_confirmees and resultats_confirmes and started
+                        and not sheets.get('erreurs_rapprochements') and all(
             stamp and started <= stamp <= observation and observation-stamp <= MARGE
             for stamp in captures.values()))
         report['global'] = {'statut': 'PUBLIE' if confirme else 'A_REPRENDRE',
@@ -528,7 +538,9 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                 report['erreurs'].append({'reunion': item['reunion'], 'motif': 'RAPPROCHEMENT_NON_DEMARRE'})
                 continue
             if not resultats_confirmes or item['reunion'] not in sheets.get('rapprochements_verifies', []):
-                report['erreurs'].append({'reunion': item['reunion'], 'motif': 'RAPPROCHEMENT_NON_CONFIRME_SHEETS'})
+                detail = (sheets or {}).get('erreurs_rapprochements', {}).get(item['reunion'])
+                report['erreurs'].append({'reunion': item['reunion'], 'motif': 'RAPPROCHEMENT_NON_CONFIRME_SHEETS',
+                                          **({'detail': detail} if detail else {})})
             elif resultats_confirmes and not record.get('publication_sheets_utc'):
                 record['publication_sheets_utc'] = observation.isoformat()
                 sauver(path, record)
@@ -547,8 +559,11 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                                                        'arrivees_a_reprendre', 'publication_sheets_utc')
             })
     report['reunions'] = []
-    for reunion in reunions:
+    jours_anterieurs = {item['date'] for item in plan.get('rapprochements_dus', []) if item['date'] < day}
+    reunions_passees = [reunion for date in sorted(jours_anterieurs) for reunion in reunions_du_jour(cache, date)]
+    for reunion in (*reunions, *reunions_passees):
         key = reunion['reunion']
+        date_jalon = reunion['date']
         first = reunion['premier_depart']
         expected = sorted(c['code'] for c in reunion['attendues'])
         path = cache/'jalons/reunions'/f'{key}.json'
@@ -557,31 +572,54 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
             if not first or now < first-offset-ANTICIPATION:
                 continue
             previous = records.get(phase, {})
-            if previous.get('statut') in STATUTS_PUBLIES:
+            if (previous.get('statut') in STATUTS_PUBLIES
+                    and instant(previous.get('reference_utc')) == first
+                    and previous.get('courses_attendues') == expected):
                 continue
             per_course = {}
+            reference_modifiee = False
             for code in expected:
-                proof = lire(cache/'jalons'/f'{day}_{code}.json').get(phase, {})
+                proof = lire(cache/'jalons'/f'{date_jalon}_{code}.json').get(phase, {})
                 if (instant(proof.get('reference_utc')) == first
                         and instant(proof.get('echeance')) == first-offset):
                     per_course[code] = proof
+                elif proof.get('statut') in STATUTS_PUBLIES:
+                    reference_modifiee = True
             complete = len(per_course) == len(expected) and all(
                 p['statut'] in STATUTS_PUBLIES for p in per_course.values())
-            due = any((f'{day}_{code}', phase) in phases_dues for code in expected)
-            if not due and now <= first-offset:
+            due = any((f'{date_jalon}_{code}', phase) in phases_dues for code in expected)
+            if not due and now <= first-offset and not complete and not reference_modifiee:
+                continue
+            if not complete and not due and previous.get('motif') in {
+                    'FENETRE_H3_CLOSE', 'PREMIER_DEPART_PASSE'}:
                 continue
             status = 'ECHEC' if due and not courses_confirmees else 'INCOMPLET'
             if complete:
                 status = ('PUBLIE_A_TEMPS' if all(p['statut'] == 'PUBLIE_A_TEMPS'
                           for p in per_course.values()) else 'PUBLIE_EN_RETARD')
+            suivante = PHASE_SUIVANTE.get(phase)
+            motif = None
+            if not complete:
+                if reference_modifiee:
+                    motif = 'REFERENCE_MODIFIEE_PREUVE_CONSERVEE'
+                elif now >= first:
+                    motif = 'PREMIER_DEPART_PASSE'
+                elif suivante and now >= first - PHASES[suivante] - ANTICIPATION:
+                    motif = 'FENETRE_H3_CLOSE'
+                elif due:
+                    motif = 'PUBLICATION_NON_CONFIRMEE' if not courses_confirmees else 'PREUVES_PARTIELLES'
+                else:
+                    motif = 'REPRISE_AVANT_DEPART'
             records[phase] = {
                 'statut': status, 'reference_utc': first.isoformat(), 'version_jalons':VERSION_JALONS,
+                **({'motif': motif} if motif else {}),
                 'hippodrome': reunion['hippodrome'],
                 'inventaire': [{'code': c['code'], 'statut_pmu': c.get('statut_pmu'),
                                 'top3_attendu': c.get('top3_attendu', True)} for c in reunion['courses']],
                 'echeance': (first-offset).isoformat(), 'courses_attendues': expected,
                 'demarrage_utc': min((p['demarrage_utc'] for p in per_course.values()),
-                                     default=plan.get('plan_utc')),
+                                     default=previous.get('demarrage_utc') if not due else plan.get('plan_utc')),
+                'dernier_controle_utc': now.isoformat(),
                 'fin_calcul_utc': max((p['fin_calcul_utc'] for p in per_course.values()
                                       if p.get('fin_calcul_utc')), default=None),
                 'publication_utc': max((p['publication_utc'] for p in per_course.values()),

@@ -32,7 +32,7 @@ on:
         required: false
 permissions:
   contents: write
-  actions: read
+  actions: write
 concurrency:
   group: pmu-geny-acquisition
   cancel-in-progress: false
@@ -84,7 +84,7 @@ jobs:
           import json, os
           from datetime import datetime, timezone
           from pathlib import Path
-          from pmu_geny.echeances_production import budget_collecte_nocturne
+          from pmu_geny.echeances_production import budget_collecte_nocturne, planifier
           path=Path('cache_pmu/rattrapage_historiques/etat.json')
           state=json.loads(path.read_text()) if path.exists() else {}
           done=(state.get('statut')=='TERMINE' and 'historiques_ferrures_a_completer' in state.get('bilan',{})
@@ -96,14 +96,23 @@ jobs:
               assert state['bilan']['cibles_completees']==len(state['chevaux'])
               print('RATTRAPAGE_DEJA_TERMINE',json.dumps(state['bilan']))
           budget = int(os.environ['MAX_MINUTES'])
+          secours = False
           if os.environ['PASSAGE_PLANIFIE'] == 'true':
-              budget = min(budget, budget_collecte_nocturne('cache_pmu', datetime.now(timezone.utc)))
+              now = datetime.now(timezone.utc)
+              budget = min(budget, budget_collecte_nocturne('cache_pmu', now))
+              secours = not budget and planifier('cache_pmu', now)['secours_pmu']
           if not budget:
               print('RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               f.write('actif='+('true' if budget and not done else 'false')+'\n')
               f.write(f'budget={budget}\n')
+              f.write(f'secours={str(secours).lower()}\n')
           PY
+      - name: Demander un cycle PMU réellement dû
+        if: steps.etat.outputs.secours == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/demander_secours_pmu.sh
       - uses: actions/cache@v4
         if: steps.etat.outputs.actif == 'true'
         with:
