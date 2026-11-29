@@ -73,6 +73,37 @@ class DedupHistoriqueTests(unittest.TestCase):
         self.assertEqual(list(restored),['ancienne'])
         self.assertEqual(restored['ancienne']['source_url'],'texte enrichi')
 
+    def test_la_variante_deja_publiee_garde_sa_cle_courte_dans_les_deux_ordres(self):
+        from pmu_geny.moteur_sheets import SynchroniseurSheets
+        from test_v26_chaine_offline import SheetsSession
+
+        ancienne = self.perf('course détaillée', place='Dai', chrono='')
+        nouvelle = self.perf('course', place='Nc', chrono='')
+        before = self.source([ancienne])
+        incoming = self.source([ancienne, nouvelle])
+        key = next(iter(before))
+        self.assertEqual(incoming[key]['classement'], 'Nc')
+        for items in (incoming, dict(reversed(list(incoming.items())))):
+            with self.subTest(ordre=list(items)):
+                restored = reconcilier_cles_historiques(list(before.values()), items)
+                self.assertEqual(len(restored), 2)
+                self.assertEqual(restored[key]['classement'], 'Dai')
+                self.assertEqual({r['classement'] for r in restored.values()}, {'Dai', 'Nc'})
+                replay = reconcilier_cles_historiques(list(restored.values()), incoming)
+                self.assertEqual(restored, replay)
+        session = SheetsSession()
+        headers = list(before[key])
+        session.tables['Historique chevaux'] = [headers, list(before[key].values())]
+        moteur = SynchroniseurSheets(self.cache, 'fake-variante-carentan', session=session)
+        tables = {'Historique chevaux': incoming}
+        first = moteur.synchroniser_tables(tables, scope='LOT_GENY', lot=True)['Historique chevaux']
+        second = moteur.synchroniser_tables(tables, scope='LOT_GENY', lot=True)['Historique chevaux']
+        self.assertEqual(first['lignes_ajoutees'], 1)
+        self.assertEqual(second['lignes_ajoutees'], 0)
+        self.assertEqual(second['cellules_actualisees'], 0)
+        self.assertEqual(second['controle']['statut'], 'VALIDE')
+        self.assertEqual(len(session.tables['Historique chevaux']), 3)
+
     def test_cles_différentes_meme_performance_bloquees_avant_ecriture(self):
         before={'identifiant_cheval':'123','date_course_historique':'2026-11-12',
                 'hippodrome':'Vincennes','discipline':'Attelé','distance_m':'2700',

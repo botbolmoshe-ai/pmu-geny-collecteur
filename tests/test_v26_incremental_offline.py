@@ -205,6 +205,9 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(pending['chevaux']['123456']['sync'], 'A_FAIRE')
         self.assertEqual(checkpoints[-1]['chevaux']['123456']['sync'], 'A_FAIRE')
         self.assertEqual(pending['bilan']['captures_validees'], 1)
+        self.assertEqual(pending['collecte_cycle']['statut_acquisition'], 'VALIDEE')
+        self.assertEqual(pending['collecte_cycle']['statut_sauvegarde'], 'PERSISTEE_DANS_GIT')
+        self.assertEqual(pending['collecte_cycle']['statut_publication'], 'EN_ATTENTE')
         inc.suspendre_geny(self.cache, {}, self.now, '429')
         with self.assertRaisesRegex(RuntimeError, 'PUBLICATIONS_SHEETS_A_REPRENDRE'):
             inc.run(self.cache, phase='publication', collect=collect,
@@ -212,6 +215,8 @@ class IncrementalTests(unittest.TestCase):
         state = inc.lire(self.cache/inc.QUEUE)
         self.assertEqual(state['chevaux']['123456']['sync'], 'A_FAIRE')
         self.assertEqual(state['publication_cycle']['erreurs_sync'], 1)
+        self.assertEqual(state['publication_cycle']['statut_publication'], 'EN_ECHEC')
+        self.assertFalse(inc.publications_dues({**state, 'sync_kpi': 'OK'}, self.now))
         state['chevaux']['123456'].pop('prochaine_sync_utc')
         inc.ecrire(self.cache/inc.QUEUE, state)
         sync = Mock(return_value={'Historique chevaux': {'controle': {'statut': 'VALIDE'},
@@ -221,6 +226,8 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(final['collecte_cycle'], pending['collecte_cycle'])
         self.assertEqual(final['bilan']['captures_validees'], 1)
         self.assertEqual(final['publication_cycle']['performances_ajoutees_et_confirmees_sheets'], 1)
+        self.assertEqual(final['publication_cycle']['statut_publication'], 'CONFIRMEE')
+        self.assertEqual(final['publication_cycle']['statut_acquisition'], 'HORS_PHASE')
         inc.run(self.cache, phase='publication', collect=collect, sync=sync)
         sync.assert_called_once()
         collect.assert_called_once()

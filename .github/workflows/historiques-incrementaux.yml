@@ -10,6 +10,9 @@ on:
       timezone: Europe/Paris
     - cron: '5,35 7-20 * * *'
       timezone: Europe/Paris
+    # Reprise des captures durables, y compris si Geny est indisponible.
+    - cron: '50 * * * *'
+      timezone: Europe/Paris
   workflow_dispatch:
     inputs:
       max_minutes:
@@ -58,7 +61,7 @@ jobs:
     permissions:
       contents: write
       actions: write
-    if: inputs.date_courses == '' && inputs.hippodrome == '' && !inputs.publication_seule
+    if: inputs.date_courses == '' && inputs.hippodrome == '' && !inputs.publication_seule && github.event.schedule != '50 * * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     concurrency:
@@ -211,7 +214,7 @@ jobs:
 
   publication:
     needs: historiques
-    if: always() && !cancelled() && (inputs.publication_seule || needs.historiques.outputs.publication_independante == 'true')
+    if: always() && !cancelled() && (inputs.publication_seule || github.event.schedule == '50 * * * *' || needs.historiques.outputs.publication_independante == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     concurrency:
@@ -223,15 +226,35 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Relire la file durable et publier les captures en attente
-        id: publier
+      - name: Restaurer les captures et vérifier les échéances de publication
+        id: file
         env:
-          GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
-          GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
+          REPRISE_PLANIFIEE: ${{ github.event.schedule == '50 * * * *' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python -m pmu_geny.persistance_production --restaurer
+          python - <<'PY'
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from pmu_geny.historiques_incrementaux import charger_file_publication, publications_dues
+
+          state = charger_file_publication(Path('cache_pmu'))
+          if os.environ['REPRISE_PLANIFIEE'] != 'true' or publications_dues(state, datetime.now(timezone.utc)):
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                  print('publier=true', file=out)
+          else:
+              attente = sum(cheval.get('sync') == 'A_FAIRE' for cheval in state['chevaux'].values())
+              print(f'AUCUNE_PUBLICATION_DUE captures_en_attente={attente}')
+          PY
+      - name: Relire la file durable et publier les captures en attente
+        id: publier
+        if: steps.file.outputs.publier == 'true'
+        env:
+          GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
+        run: |
           python -m pip install -q google-auth==2.43.0 requests beautifulsoup4==4.14.3
           python -m pmu_geny.historiques_incrementaux --cache cache_pmu --publication-seule --max-minutes 3
 

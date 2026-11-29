@@ -29,6 +29,12 @@ QUEUE = Path('collecte_incrementale/etat.json')
 REPRISE_FERRURES = timedelta(hours=2)
 
 
+class PublicationsSheetsAReprendre(RuntimeError):
+    def __init__(self, state):
+        self.state = state
+        super().__init__(f"PUBLICATIONS_SHEETS_A_REPRENDRE : {state['publication_cycle']['erreurs_sync']}")
+
+
 def lire(path, default=None):
     try:
         return json.loads(Path(path).read_text(encoding='utf-8'))
@@ -308,6 +314,18 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
     return None, 'TERMINE'
 
 
+def charger_file_publication(cache):
+    state = lire(cache/QUEUE, {'version': 1, 'chevaux': {}})
+    if state.get('version') != 1 or not isinstance(state.get('chevaux'), dict):
+        raise ValueError('FILE_INCREMENTALE_INCOMPATIBLE')
+    return state
+
+
+def publications_dues(state, now):
+    return (state.get('sync_kpi') == 'A_REPRENDRE'
+            or prochaine_tache(state, now, {}, phase='publication')[0] is not None)
+
+
 def executer_enfant(horse, out, *, profil=None):
     out.mkdir(parents=True, exist_ok=True)
     task = out/'tache.json'
@@ -537,18 +555,20 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         if archive_recensement:
             rejeu = recensement.captures_a_rejouer(archive_recensement, chemin_suivi, suivi, state, associations)
     elif publication_seule:
-        state = lire(cache/queue, {'version': 1, 'chevaux': {}})
-        if state.get('version') != 1 or not isinstance(state.get('chevaux'), dict):
-            raise ValueError('FILE_INCREMENTALE_INCOMPATIBLE')
+        state = charger_file_publication(cache)
         dernier_controle = instant(state.get('sync_kpi_utc'))
-        if (state.get('sync_kpi') != 'A_REPRENDRE' and prochaine_tache(
-                state, now, {}, phase=phase)[0] is None):
+        if not publications_dues(state, now):
             if not publier or sync or (dernier_controle and now - dernier_controle < timedelta(hours=1)):
                 motif = 'AUCUNE_PUBLICATION_DUE'
+                attente = sum(h.get('sync') == 'A_FAIRE' for h in state['chevaux'].values())
                 state['publication_cycle'] = {
                     'debut_utc': now.isoformat(), 'controle_utc': now.isoformat(),
                     'chevaux_confirmes_sheets': 0, 'performances_ajoutees_et_confirmees_sheets': 0,
                     'erreurs_sync': 0, 'motif_fin_passage': motif,
+                    'statut_acquisition': 'HORS_PHASE', 'statut_sauvegarde': 'CAPTURES_RESTAUREES',
+                    'statut_publication': 'EN_ATTENTE' if attente else 'AUCUNE_PUBLICATION_DUE',
+                    'statut_reconciliation': state.get('sync_kpi', 'NON_EXECUTEE'),
+                    'synchronisations_en_attente': attente,
                 }
                 if os.getenv('PMU_LOG_COLLECTE'):
                     from .journal_collecte import JournalCollecte
@@ -590,6 +610,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
     captures_completes = set()
     sync_confirmees = set()
     ajouts_sheets_confirmes, erreurs_sync = 0, 0
+    erreur_reconciliation = None
     refus_geny = {'403': 0, '429': 0}
     refus_http = {'403': 0, '429': 0}
     from collections import Counter
@@ -612,13 +633,27 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         state['maj_utc'] = datetime.now(UTC).isoformat()
         heures = max(1, (instant(state['maj_utc']) - now).total_seconds()) / 3600
         if publication_seule:
+            attente = sum(h.get('sync') == 'A_FAIRE' for h in state['chevaux'].values())
+            if erreurs_sync or erreur_reconciliation:
+                statut_publication = 'EN_ECHEC'
+            elif attente:
+                statut_publication = 'EN_ATTENTE'
+            elif sync_confirmees:
+                statut_publication = 'CONFIRMEE'
+            else:
+                statut_publication = 'AUCUNE_PUBLICATION_DUE'
             state['publication_cycle'] = {
                 'debut_utc': now.isoformat(), 'controle_utc': state['maj_utc'],
                 'chevaux_confirmes_sheets': len(sync_confirmees),
                 'performances_ajoutees_et_confirmees_sheets': ajouts_sheets_confirmes,
                 'erreurs_sync': erreurs_sync,
                 'motif_fin_passage': motif,
+                'statut_acquisition': 'HORS_PHASE', 'statut_sauvegarde': 'CAPTURES_RESTAUREES',
+                'statut_publication': statut_publication, 'synchronisations_en_attente': attente,
+                'statut_reconciliation': state.get('sync_kpi', 'NON_EXECUTEE'),
             }
+            if erreur_reconciliation:
+                state['publication_cycle']['erreur_reconciliation'] = erreur_reconciliation
         else:
             state['collecte_cycle'] = {
                 'debut_utc': state['passage_utc'], 'controle_utc': state['maj_utc'], 'source': 'Geny',
@@ -636,6 +671,14 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 'refus_geny': refus_geny, 'reponses_http_refusees_geny': refus_http,
                 'prochain_acces_geny_utc': state.get('prochain_acces_geny_utc'),
             }
+            if acquisition_seule:
+                state['collecte_cycle'].update(
+                    statut_acquisition=('AVEC_REJETS' if count > accepted + partials else
+                                        'VALIDEE' if count else 'AUCUNE_TENTATIVE'),
+                    statut_sauvegarde='PERSISTEE_DANS_GIT' if distant else 'LOCALE',
+                    statut_publication='EN_ATTENTE' if any(h.get('sync') == 'A_FAIRE'
+                                                           for h in state['chevaux'].values()) else 'HORS_PHASE',
+                )
             state.setdefault('bilan', {}).update(tentatives_collecte=count, captures_validees=accepted,
                 captures_partielles=partials, collectes_rejetees=count-accepted-partials)
         if reprise:
@@ -657,17 +700,26 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         if reprise:ecrire(cache/queue.parent/'bilan.json',reprise.rapport(state, cache=cache))
         if not distant:
             return
-        if checkpoint:
-            checkpoint(cache)
-        elif publier or acquisition_seule:
-            if reprise:checkpoint_distant(cache,queue=queue)
-            else:checkpoint_distant(cache)
+        try:
+            if checkpoint:
+                checkpoint(cache)
+            elif publier or acquisition_seule:
+                if reprise:checkpoint_distant(cache,queue=queue)
+                else:checkpoint_distant(cache)
+        except Exception:
+            if acquisition_seule:
+                state['collecte_cycle']['statut_sauvegarde'] = 'ECHEC'
+                ecrire(cache/queue, state)
+                print('BILAN_INCREMENTAL ' + json.dumps({'phase': phase, **state['collecte_cycle']}), flush=True)
+            raise
     save(distant=not publication_seule)
     syncs = set()
     while deadline is None or time.monotonic() < deadline:
         reason=stop_requested() if stop_requested else None
         if reason:
-            state['motif_fin_passage']=str(reason)
+            motif = str(reason)
+            if not publication_seule:
+                state['motif_fin_passage'] = motif
             break
         capture_archivee = None
         if rejeu:
@@ -995,7 +1047,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         reprise.preparer_noms_passes(cache, state, datetime.now(UTC))
         reprise.bilan(state)
         reprise.persister_etat(cache, state)
-    priorite_pmu = state.get('motif_fin_passage') == 'ECHEANCE_PMU_PRIORITAIRE'
+    priorite_pmu = (motif if publication_seule else state.get('motif_fin_passage')) == 'ECHEANCE_PMU_PRIORITAIRE'
     if priorite_pmu and sheets_engine is not None:
         sheets_engine.fermer()
     if publier and sync is None and not priorite_pmu and (
@@ -1017,8 +1069,14 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 state['statut'] = 'PARTIEL_REPRENABLE'
             state['sync_kpi']='OK'
             state['sync_kpi_utc']=datetime.now(UTC).isoformat()
-        except Exception:
-            state['sync_kpi']='A_REPRENDRE';save()
+        except Exception as exc:
+            state['sync_kpi'] = 'A_REPRENDRE'
+            if publication_seule:
+                erreur_reconciliation = f'{type(exc).__name__}: {exc}'
+                state['statut'] = 'PARTIEL_REPRENABLE'
+            save()
+            if publication_seule:
+                print('BILAN_INCREMENTAL ' + json.dumps({'phase': phase, **state['publication_cycle']}), flush=True)
             raise
         finally:sheets_engine.fermer()
     save()
@@ -1029,7 +1087,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         journal_metier.terminer(state, fin=datetime.now(UTC), sheets=sheets,
                                motif=motif if publication_seule else state['motif_fin_passage'])
     if publication_seule and erreurs_sync:
-        raise RuntimeError(f'PUBLICATIONS_SHEETS_A_REPRENDRE : {erreurs_sync}')
+        raise PublicationsSheetsAReprendre(state)
     return suivi if perimetre else state
 
 
@@ -1064,15 +1122,21 @@ def main():
                                              ('GOOGLE_SHEETS_ID', 'GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON')):
             raise SystemExit('Secrets Sheets absents : publication à reprendre')
         phase = 'publication' if args.publication_seule else 'acquisition'
-        state = run(Path(args.cache), max_minutes=args.max_minutes, max_chevaux=args.max_chevaux,
-                    publier=args.publication_seule, prochains_depart=args.acquisition_seule, phase=phase)
+        erreur = None
+        try:
+            state = run(Path(args.cache), max_minutes=args.max_minutes, max_chevaux=args.max_chevaux,
+                        publier=args.publication_seule, prochains_depart=args.acquisition_seule, phase=phase)
+        except PublicationsSheetsAReprendre as exc:
+            state, erreur = exc.state, exc
         cycle = 'publication_cycle' if args.publication_seule else 'collecte_cycle'
         bilan = state.get('bilan', {})
         if args.publication_seule:
             champs = ('chevaux_suivis', 'synchronisations_en_attente', 'actualisations_en_attente')
             bilan = {champ: bilan[champ] for champ in champs if champ in bilan}
             bilan.update(tentatives_collecte=0, requetes_http_geny=0)
-        print('BILAN_INCREMENTAL ' + json.dumps({'phase': phase, **bilan, **state.get(cycle, {})}))
+        print('BILAN_INCREMENTAL ' + json.dumps({'phase': phase, **bilan, **state.get(cycle, {})}), flush=True)
+        if erreur:
+            raise erreur
         return
     if args.date_courses and not args.publier:
         from .recensement_historiques import bilan, ouvrir

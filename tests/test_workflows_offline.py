@@ -73,6 +73,11 @@ class WorkflowSyntaxTests(unittest.TestCase):
             self.assertEqual(config['jobs'][job]['timeout-minutes'], '35')
             for schedule in config['on']['schedule']:
                 self.assertEqual(schedule['timezone'], 'Europe/Paris')
+                if schedule['cron'] == '50 * * * *':
+                    self.assertEqual(numero, '02')
+                    self.assertIn("github.event.schedule != '50 * * * *'", config['jobs'][job]['if'])
+                    self.assertIn("github.event.schedule == '50 * * * *'", config['jobs']['publication']['if'])
+                    continue
                 minutes, heures, jour, mois, semaine = schedule['cron'].split()
                 self.assertEqual((jour, mois, semaine), ('*', '*', '*'))
                 if '-' in heures:
