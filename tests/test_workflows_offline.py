@@ -61,6 +61,8 @@ class WorkflowSyntaxTests(unittest.TestCase):
                     self.assertIn('RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU', output)
 
     def test_planning_geny_alterne_et_preserve_la_cadence_diurne(self):
+        from pmu_geny.supervision_sheets import TICKS_GENY_02, TICKS_GENY_03
+
         workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
         diurne, nocturne = [], []
         for numero, fichier, job in (
@@ -83,6 +85,8 @@ class WorkflowSyntaxTests(unittest.TestCase):
                                     for h in heures.split(','))
         self.assertEqual(sorted(diurne), list(range(7 * 60 + 5, 21 * 60, 30)))
         self.assertEqual(sorted(nocturne), [(i * 40, '02' if i % 2 == 0 else '03') for i in range(15)])
+        self.assertEqual(TICKS_GENY_02, set(diurne) | {(21 * 60 + m) % (24 * 60) for m, n in nocturne if n == '02'})
+        self.assertEqual(TICKS_GENY_03, {(21 * 60 + m) % (24 * 60) for m, n in nocturne if n == '03'})
 
     def test_cinq_workflows_publics_et_fuseau_paris(self):
         workflows = Path(__file__).resolve().parents[1] / '.github/workflows'

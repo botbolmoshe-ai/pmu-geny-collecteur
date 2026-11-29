@@ -8,7 +8,7 @@ from dashboard.trot_analytics.dates import nombre_paris
 from pmu_geny.echeances_production import sauver
 from pmu_geny.moteur_sheets import ErreurSynchronisation
 from pmu_geny.supervision_sheets import (
-    CHECKPOINT, INCREMENTAL, MAPPING, REFERENTIEL, SUPERVISION, SUPERVISION_HEADERS,
+    CHECKPOINT, INCREMENTAL, MAPPING, REFERENTIEL, SUPERVISION, SUPERVISION_HEADERS, TICKS_PMU, TICKS_PMU_JOUR,
     _publier_vue, lignes_referentiel, lignes_supervision, prochain_tick,
 )
 
@@ -52,8 +52,21 @@ class SupervisionTests(unittest.TestCase):
 
     def test_tick_paris_change_de_jour_et_suit_le_passage_a_l_heure_d_ete(self):
         spring = datetime(2026, 3, 29, 0, 59, tzinfo=timezone.utc)
-        self.assertEqual(prochain_tick(spring, (7, 22, 37, 52)), '2026-03-29T01:07:00+00:00')
-        self.assertEqual(prochain_tick(spring, (7, 22, 37, 52), jour=True), '2026-03-29T05:07:00+00:00')
+        self.assertEqual(prochain_tick(spring, TICKS_PMU), '2026-03-29T01:07:00+00:00')
+        self.assertEqual(prochain_tick(spring, TICKS_PMU_JOUR), '2026-03-29T05:07:00+00:00')
+
+    def test_echeances_geny_affichees_aux_transitions_et_apres_pause(self):
+        soir = datetime(2026, 11, 27, 19, 36, tzinfo=timezone.utc)
+        matin = datetime(2026, 11, 28, 5, 21, tzinfo=timezone.utc)
+        for now, incremental, stock in ((soir, soir + timedelta(minutes=24), soir + timedelta(minutes=64)),
+                                         (matin, matin + timedelta(minutes=44), matin + timedelta(hours=15, minutes=19))):
+            rows = {row[0]: row[4] for row in lignes_supervision(self.cache, now)
+                    if row[1] == 'Carrières acquises'}
+            self.assertEqual(rows['Geny incrémental'], nombre_paris(incremental))
+            self.assertEqual(rows['Geny rattrapage'], nombre_paris(stock))
+        sauver(self.cache/INCREMENTAL, {'prochain_acces_geny_utc': (soir + timedelta(minutes=30)).isoformat()})
+        rows = {row[0]: row[4] for row in lignes_supervision(self.cache, soir) if row[1] == 'Carrières acquises'}
+        self.assertEqual(rows['Geny incrémental'], nombre_paris(soir + timedelta(minutes=104)))
 
     def test_referentiel_identite_et_historique_separes_sans_doublons(self):
         now = self.now.isoformat()
