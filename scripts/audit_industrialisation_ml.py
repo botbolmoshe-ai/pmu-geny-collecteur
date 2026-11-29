@@ -6,6 +6,7 @@ from pmu_geny.audit_ml import audit, audit_captures
 from pmu_geny.echeances_production import instant
 from pmu_geny.experience_classement_ml import rejeu
 from pmu_geny.ml_v19 import save
+from pmu_geny.qualite_criteres_ml import bilan as bilan_criteres
 
 
 def main():
@@ -17,6 +18,8 @@ def main():
     parser.add_argument('--cache-reference', type=Path)
     parser.add_argument('--revision-reference')
     parser.add_argument('--arrete-reference', type=instant)
+    parser.add_argument('--diagnostiquer-archives', action='store_true',
+                        help='Comparer les parseurs sur les documents PMU et Geny locaux')
     parser.add_argument('--ranker', action='append', choices=('catboost', 'lightgbm'), default=[])
     args = parser.parse_args()
     refs = (args.cache_reference, args.revision_reference, args.arrete_reference)
@@ -26,11 +29,16 @@ def main():
            for root in (args.cache, args.cache_reference)):
         parser.error('Le rapport doit être écrit en dehors des caches sources')
     rapport = audit(args.cache, args.arrete, args.revision)
+    rapport['qualite_criteres'] = bilan_criteres(args.cache, args.arrete)
     if all(refs):
         rapport['reference'] = {
             'revision_pmu_data': args.revision_reference, 'arrete_utc': args.arrete_reference.isoformat(),
             'captures': audit_captures(args.cache_reference, args.arrete_reference),
+            'qualite_criteres': bilan_criteres(args.cache_reference, args.arrete_reference),
         }
+    if args.diagnostiquer_archives:
+        from pmu_geny.diagnostic_criteres_ml import diagnostic
+        rapport['diagnostic_parseurs'] = diagnostic(args.cache, args.arrete)
     rapport['rejeu'] = rejeu(args.cache, args.arrete, rapport['publications'], rankers=args.ranker)
     save(args.sortie, rapport)
 

@@ -180,3 +180,80 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scripts.audit_industrialisati
   --arrete-reference 2026-11-26T16:57:38Z \
   --ranker catboost --ranker lightgbm --sortie /tmp/audit-pmu-ml.json
 ```
+
+## Complément au chantier ML · qualification des critères
+
+La matrice précédente, les contrats `ACTIVE_FEATURES` et `CANDIDATS` et
+la partie `qualite_criteres` du rapport JSON couvrent 84 variables archivables.
+Le JSON indique aussi les champs effectivement déclarés par le pointeur du
+modèle actif et leur couverture lors du dernier apprentissage. La section
+Streamlit **Qualité des critères prédictifs** regroupe 30 critères. Elle utilise
+les onglets existants « Data Quality & KPI » et « Historique qualité ».
+Le tableau conserve une ligne par critère avec son taux, le dénominateur et le
+détail des états dans la description. Sélectionner « Relevés historiques » pour
+afficher l'évolution des mesures enregistrées chaque jour. Les observations
+passées dans Sheets sont conservées.
+
+| Famille | Acquisition, qualification et usage |
+| --- | --- |
+| Ferrures | Le flux participants PMU passe par `extraire_partants` et `qualifier_ferrure`. Un code inconnu est invalide. L'absence d'une déclaration de déferrage n'est ferrée que selon la convention PMU déjà sourcée. Geny conserve le code structuré par performance, avec prévention des confusions « PP » piste et « Da » nom propre sous #91/#92/#153. La comparaison historique demande un rapprochement daté. Le Direct contextuel et le ML actif réutilisent ces données. |
+| Intervenants et tandem | Les identités proviennent des champs driver/jockey et entraîneur PMU. `scores_intervenants` exploite les labels connus au relevé, la même discipline et les identités explicites. L'affinité demande un identifiant de cheval, un nom cohérent et un driver apparié. La variante Geny #126 reste candidate. Les archives sous #134/#138 déterminent la disponibilité des identités. |
+| Autostart et recul | `departs_trot` transforme le mode déclaré, `placeCorde` et `handicapDistance`. La voie candidate reconnaît également les codes PMU composés. La ligne exige une capacité documentée et une position cohérente. Une position est non applicable pour un départ volté attesté. Un recul nul avec mode inconnu reste à vérifier. Le Direct expérimental « même mode » et le contrat ML actif conservent leur logique. |
+| Chronos et hippodrome | Les réductions Geny comparables exigent discipline, hippodrome, distance et dates compatibles. Le rapprochement expérimental utilise le libellé d'hippodrome canonique, refuse les sorties contradictoires et n'exploite que l'archive Geny liée avant le départ. `aptitude_hippodrome_normalisee` rejoint le rejeu candidat. Le contrat historique sert de référence. |
+| Catégorie, niveau et piste | Le programme PMU collecte `categorieParticularite`, conditions, parcours, corde et surface. Le numéro d'ordre du texte hippique peut différer de RnCn. L'intitulé exact normalisé de la course valide le bloc descriptif de Groupe/Classe. Une autre épreuve citée dans les conditions est ignorée. Le niveau et le parcours corroborés sont encodés en indicateurs binaires pour le candidat. La catégorie brute, la corde et la surface sont tracées avec le programme. |
+| Disqualifications | Le candidat réemploie la liste de codes explicites de `profils_partants`, y compris D et Dpg. Arrêté et distancé ne sont pas imputés comme disqualification. Un statut ambigu ou un ensemble de sorties insuffisamment documenté laisse la variable vide. |
+| IPR | Contrôle des jalons IPR déjà relus, de leur fenêtre et de leur preuve Geny. Une occurrence par partant au dernier jalon certifié de la course. Appariements IPR/Direct/ML dans le bilan prédictif existant. |
+| Crack et Haut potentiel | Les règles #101/`profils_partants` exigent une identité et des sorties documentées avant départ. Les profils sont hors périmètre pour le monté. Un résultat négatif calculé vaut zéro. Une preuve insuffisante demeure non vérifiée. Les signaux et leurs ablations restent indépendants. |
+
+Les six états sont qualifié, non applicable, absence prouvée, non collecté,
+invalide et non vérifié. Les captures anciennes qui ne distinguent pas la cause
+d'une valeur manquante restent « non vérifiées ». Pour les critères Geny, la
+fraîcheur affichée est l'âge de la preuve au relevé. Pour les valeurs PMU
+directement capturées, le contrôle vérifie la fenêtre d'observation. Les
+historiques anciens ne donnent pas toujours une date de source pour chaque
+composante. L'IPR a sa propre population et les mesures de qualification
+des captures ML incluent les fiches pré-départ indépendamment de la présence
+d'une arrivée. Les compteurs diffèrent donc de ceux de maturité supervisée.
+
+| Mesure attestée | 26/11 (1 804 observations ML) | 29/11 (2 559 observations ML) |
+| --- | ---: | ---: |
+| Ferrure courante | 1 804 | 2 559 |
+| Ferrure historique comparable | 191 | 321 |
+| Chronos comparables | 44 | 100 |
+| Affinité cheval–driver | 0 | 10 |
+| Historique Geny vérifié | 277 | 452 |
+| Crack qualifié / Haut potentiel qualifié | 110 / 110 | 229 / 229 |
+| IPR avec score et preuve Geny, sur ses jalons certifiés | 104/183 partants sur 15 courses | 253/514 partants sur 40 courses |
+
+Sur 416 relectures Geny appariées par identifiant, URL et date d'extrait,
+le diagnostic du parser retrouve **268 aptitudes hippodrome**, contre 0 dans
+les champs figés. La discipline et le départ proviennent du relevé. Le
+libellé du site provient du programme durable, dont certaines éditions
+sont postérieures à la capture. La comparaison sert à corriger le mapping.
+Le compte de disqualifications reste documenté sur 387/416 cas, contre 416
+valeurs numériques dans le champ ancien. Les 29 autres cas sont écartés de
+cette variante faute de preuve suffisante. Sur 330 fiches programme auditées,
+172 classes, 14 groupes et 111 parcours sont interprétables. Les codes
+composés confirment l'autostart, dont la couverture reste à 72 courses dans
+ce lot, où le texte l'indiquait déjà. La reprise s'effectue en lecture seule
+sur les archives et, pour les prochains relevés, via les liens et captures
+Geny disponibles dans la chaîne existante. Les archives et scores figés
+gardent leur empreinte.
+
+Sur les 111 courses hors apprentissage, retirer la ferrure courante coûte
+0,081 cheval du podium par course (IC 95 % [−0,180 ; +0,018]). Retirer le
+tandem laisse le résultat inchangé. Retirer le compte de disqualifications
+coûte 0,009 [−0,045 ; +0,018]. Le rapport détaille les ablations du chrono,
+de la ferrure historique et des autres familles. Les nouveaux champs exigent
+des observations horodatées en apprentissage et en test. Leur contribution
+reste indéterminée sur ce checkpoint, et ils sont intégrés au protocole
+expérimental. Le Direct et le modèle en service gardent leur contrat.
+Les cotes restent un comparateur externe.
+
+L'option `--diagnostiquer-archives` du script de reproduction relit
+`historiques`, `historiques_partiels` et `historiques_versions` du même
+checkpoint. Le classeur réel et la collecte restent hors de cette mesure.
+La recette d'intégration couvre le passage d'une capture à Sheets simulé,
+la relecture des valeurs, l'idempotence, l'historisation quotidienne et
+le rendu Streamlit. La fenêtre de production existante détermine la
+publication du premier relevé réel.

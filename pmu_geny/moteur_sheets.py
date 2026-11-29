@@ -598,9 +598,9 @@ class SynchroniseurSheets:
         metrics = calculer_kpi(self.cache, source, sheets_courses=sheets_courses)
         from .dates_registre import nombre_kpi
         from .migration_dates_sheets import format_cell
-        dates = {key: value for key, (value, _) in metrics.items() if nombre_kpi(value, key) != value}
-        metrics = {key: (nombre_kpi(value, key), definition)
-                   for key, (value, definition) in metrics.items()}
+        dates = {key: value for key, (value, *_) in metrics.items() if nombre_kpi(value, key) != value}
+        metrics = {key: (nombre_kpi(value, key), definition, *total)
+                   for key, (value, definition, *total) in metrics.items()}
         updates=plan_kpi(values,metrics)
         if updates:
             properties = tables[KPI_TAB]
@@ -627,7 +627,7 @@ class SynchroniseurSheets:
             self.check(self.session.post(self.base+'/values:batchUpdate',
                 json={'valueInputOption':'RAW','data':updates},timeout=45))
         totals = totaux_reference(metrics)
-        managed = {key: (value, definition, totals.get(key, '')) for key, (value, definition) in metrics.items()
+        managed = {key: (value, definition, totals.get(key, '')) for key, (value, definition, *_) in metrics.items()
                    if key.startswith(PUBLISHED_PREFIXES) or (
                        key in INDICATEURS_RESULTATS and any(len(row) > 1 and cle_indicateur(row[1]) == key for row in values))}
         if managed:
@@ -659,13 +659,13 @@ class SynchroniseurSheets:
                   f'KPI_SHEETS_VERIFIES={len(seen)}', flush=True)
         if relire_courses:
             print('KPI_COHORTES_SHEETS ' + json.dumps({
-                key: value for key, (value, _) in metrics.items()
+                key: value for key, (value, *_) in metrics.items()
                 if key.startswith(('J · ', 'J+1 · ', 'Rattrapage · lot de 96 · '))},
                 ensure_ascii=False), flush=True)
         print(f'SYNC_GOOGLE_SHEETS onglet={KPI_TAB} indicateurs_actualises={len(updates)}',flush=True)
         if os.getenv('PMU_KPI_HISTORY')=='true':
             from .historique_kpi import enregistrer
-            enregistrer(self,tables)
+            enregistrer(self,tables,source=values)
         return {KPI_TAB:{'indicateurs_actualises':len(updates), 'indicateurs_verifies':len(managed)}}
 
     def _lire_historique_courant(self, properties):

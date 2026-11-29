@@ -51,11 +51,12 @@ def planifier(source,existing,now):
     return updates,max(last,1)
 
 
-def enregistrer(engine,tables,now=None):
+def enregistrer(engine,tables,now=None,*,source=None):
     from .lectures_sheets import get_lecture
-    source_path=quote("'Data Quality & KPI'!A:E",safe="!:'")
-    source=engine.check(get_lecture(engine.session,engine.base+'/values/'+source_path,
-        params={'valueRenderOption':'UNFORMATTED_VALUE'},timeout=30)).get('values',[])
+    if source is None:
+        source_path=quote("'Data Quality & KPI'!A:E",safe="!:'")
+        source=engine.check(get_lecture(engine.session,engine.base+'/values/'+source_path,
+            params={'valueRenderOption':'UNFORMATTED_VALUE'},timeout=30)).get('values',[])
     now=now or datetime.now(timezone.utc)
     if TAB not in tables:
         engine.check(engine.session.post(engine.base+':batchUpdate',json={'requests':[{'addSheet':{

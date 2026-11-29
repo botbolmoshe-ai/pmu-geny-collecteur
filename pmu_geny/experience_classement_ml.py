@@ -9,6 +9,7 @@ from sklearn.metrics import brier_score_loss, log_loss
 
 from .audit_ml import groupes
 from .cycle_ml_actif import modele_actif
+from .criteres_ml import CANDIDATS
 from .echeances_production import PARIS, instant
 from .experience_ml import evaluate, evaluate_hybrid, matrix, paired_interval, summary
 from .ml_v19 import ACTIVE_FEATURES, CHRONO_RESEARCH, FERRURE_RESEARCH, dataset, load, numeric
@@ -34,6 +35,11 @@ FAMILLES = {
     'ferrures': ('ferrure_d4', 'ferrure_dp', 'ferrure_da', 'ferrure_p4', 'ferrure_pa',
                  'ferrure_pp', 'ferrures_historiques_comparees', *FERRURE_RESEARCH),
     'intervenants': ('driver_score', 'entraineur_score', 'tandem_podium_lisse', 'tandem_courses'),
+    'disqualifications': ('disqualifications_120j',),
+    'tandem': ('tandem_podium_lisse', 'tandem_courses'),
+    'ferrure_courante': ('ferrure_d4', 'ferrure_dp', 'ferrure_da', 'ferrure_p4', 'ferrure_pa', 'ferrure_pp'),
+    'ferrure_historique': ('ferrures_historiques_comparees', *FERRURE_RESEARCH),
+    'avis': ('avis_pmu_structure', 'avis_experts_score', 'info_ecurie_score'),
     'meteo_avis': ('meteo_pluie_mm', 'meteo_vent_kmh', 'meteo_temperature_c',
                   'meteo_humidite_pct', 'avis_pmu_structure', 'avis_experts_score', 'info_ecurie_score'),
 }
@@ -42,6 +48,8 @@ ENRICHIES = (*BASE, *GENY_FIELDS)
 VARIANTES = {
     'actif_reentraine': ACTIVE_FEATURES, 'logistique_reference': BASE,
     'geny_combinees': ENRICHIES,
+    'criteres_qualifies_combines': (*BASE, *(f for fields in CANDIDATS.values() for f in fields)),
+    **{f'candidat_{nom}': (*BASE, *champs) for nom, champs in CANDIDATS.items()},
     **{f'avec_{f}': (*BASE, f) for f in GENY_FIELDS},
     **{f'avec_{f}': (*BASE, f) for f in SIGNAUX_PROFILS},
     **{f'sans_{nom}': tuple(f for f in BASE if f not in famille) for nom, famille in FAMILLES.items()},
@@ -160,6 +168,7 @@ def rejeu(cache, arrete, publications, rankers=()):
     variantes = {**VARIANTES, **{nom: ENRICHIES for nom in rankers}}
     evaluations, calibrations = defaultdict(dict), defaultdict(lambda: ([], []))
     blocs, couverture_variantes = [], defaultdict(list)
+    champs_qualifies = {f for champs in CANDIDATS.values() for f in champs}
     publiees = defaultdict(list)
     for phase, rapport in publications.items():
         for p in rapport['paires']:
@@ -187,8 +196,12 @@ def rejeu(cache, arrete, publications, rankers=()):
                     break
         for nom, champs in variantes.items():
             modifiees = set(champs) ^ set(BASE)
-            if modifiees and any(numeric(r['features'].get(f)) is not None for r in a for f in modifiees):
+            present_train = any(numeric(r['features'].get(f)) is not None for r in a for f in modifiees)
+            if modifiees and present_train:
                 couverture_variantes[nom].append(jour)
+            if modifiees & champs_qualifies and (not present_train or not any(
+                    numeric(r['features'].get(f)) is not None for r in t for f in modifiees)):
+                continue
             predict = ajuster(nom, champs, a, modele)
             scores = predict(matrix(t, champs))
             evaluations[nom].update(evaluate(t, scores)['selections'])
@@ -247,5 +260,7 @@ def rejeu(cache, arrete, publications, rankers=()):
         'modele_actif_reentraine': modele, 'blocs': blocs,
         'dependances': {nom: version(nom) for nom in ('numpy', 'scikit-learn', *rankers)},
         'variables': variantes, 'blocs_avec_variables_modifiees_renseignees_en_train': dict(couverture_variantes),
+        'statuts_criteres_candidats': {nom: 'EVALUE' if nom in resultats else 'DONNEES_HORODATEES_INSUFFISANTES'
+                                    for nom, champs in variantes.items() if set(champs) & champs_qualifies},
         'resultats': resultats,
     }
