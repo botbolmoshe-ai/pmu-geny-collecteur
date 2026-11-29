@@ -266,6 +266,12 @@ jobs:
           then
             bash scripts/demander_secours_pmu.sh
           fi
+      - name: Reprendre le créneau nocturne Geny si le workflow 03 manque
+        continue-on-error: true
+        if: github.event.schedule == '50 * * * *' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.demander_secours_geny
       - name: Relire la file durable et publier les captures en attente
         id: publier
         if: steps.file.outputs.publier == 'true'

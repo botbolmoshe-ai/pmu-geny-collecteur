@@ -10,6 +10,10 @@ on:
       timezone: Europe/Paris
   workflow_dispatch:
     inputs:
+      secours_planifie:
+        description: 'Reprendre un créneau nocturne absent avec les gardes du cron'
+        type: boolean
+        default: false
       max_minutes:
         description: 'Budget de collecte du passage (1 a 15 minutes)'
         type: number
@@ -74,7 +78,7 @@ jobs:
           RECONCILIER_IDENTITES: ${{ inputs.reconcilier_identites || false }}
           ARCHIVES_DIAGNOSTICS: ${{ inputs.archives_diagnostics || '' }}
           MAX_MINUTES: ${{ inputs.max_minutes || 15 }}
-          PASSAGE_PLANIFIE: ${{ github.event_name == 'schedule' }}
+          PASSAGE_PLANIFIE: ${{ github.event_name == 'schedule' || inputs.secours_planifie }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -131,7 +135,7 @@ jobs:
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
           PMU_SHEETS_TAILLE_LOT: ${{ vars.PMU_SHEETS_TAILLE_LOT || 8 }}
           MAX_MINUTES: ${{ steps.etat.outputs.budget }}
-          PASSAGE_PLANIFIE: ${{ github.event_name == 'schedule' }}
+          PASSAGE_PLANIFIE: ${{ github.event_name == 'schedule' || inputs.secours_planifie }}
           ARCHIVES_DIAGNOSTICS: ${{ inputs.archives_diagnostics || '' }}
           ACTUALISER_INVENTAIRE: ${{ inputs.actualiser_inventaire || false }}
           RECONCILIER_IDENTITES: ${{ inputs.reconcilier_identites || false }}
