@@ -861,7 +861,7 @@ def suivre_creneau_nocturne(previous, now, *, reason, pause, progress):
         'COOLDOWN', 'COOLDOWN_GENY_GLOBAL', 'PASSAGE_LOCAL_SANS_GENY', 'MAX_CHEVAUX_ATTEINT',
         'PRIORITE_PRODUCTION_EN_ATTENTE', 'PRIORITE_PRODUCTION_NON_VERIFIABLE',
         'ECHEANCE_PMU_PRIORITAIRE', 'HORS_CRENEAU_NOCTURNE',
-        'PARTANT_PRIORITAIRE_DISPONIBLE', 'REPRISE_PARTANT_PRIORITAIRE_IMMINENTE',
+        'PARTANT_PRIORITAIRE_DISPONIBLE', 'HISTORIQUE_PARTANT_MANQUANT', 'REPRISE_PARTANT_PRIORITAIRE_IMMINENTE',
         'PREPARATION_PROCHAINES_COURSES_INCOMPLETE', 'PUBLICATION_HISTORIQUE_EN_ATTENTE',
     })
     same_slot = previous.get('creneau') == slot
@@ -967,6 +967,19 @@ def main():
 
         reason = controle_pmu() if args.actualiser_inventaire else controle_fond()
         pause = pause_geny_active(cache, datetime.now(inc.UTC), back=initial)
+        if (reason == 'HISTORIQUE_PARTANT_MANQUANT' and args.dedie and args.nocturne
+                and not maintenance and not args.local and args.max_chevaux is None and not pause):
+            restant = (limite - time.monotonic()) / 60
+            if restant > 0:
+                urgent = inc.run(cache, max_minutes=restant, publier=True, prochains_depart=True,
+                                 nocturne=True, manquants_seulement=True,
+                                 stop_requested=lambda: budget_epuise() or controle_pmu())
+                print('RATTRAPAGE_PRIORITE_PARTANTS ' + json.dumps({
+                    **urgent['collecte_cycle'], 'motif_fin_passage': urgent['motif_fin_passage'],
+                    'couverture_par_jour': urgent['preparation_prochaines_courses']['couverture_par_jour'],
+                }), flush=True)
+                if not budget_epuise():
+                    reason = controle_fond()
         if not reason and (args.local or pause):
             reason = 'COOLDOWN_GENY_GLOBAL' if pause else 'PASSAGE_LOCAL_SANS_GENY'
 

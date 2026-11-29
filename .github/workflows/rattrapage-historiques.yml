@@ -119,6 +119,7 @@ jobs:
         env:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
+          PMU_SHEETS_TAILLE_LOT: ${{ vars.PMU_SHEETS_TAILLE_LOT || 8 }}
           MAX_MINUTES: ${{ steps.etat.outputs.budget }}
           PASSAGE_PLANIFIE: ${{ github.event_name == 'schedule' }}
           ARCHIVES_DIAGNOSTICS: ${{ inputs.archives_diagnostics || '' }}

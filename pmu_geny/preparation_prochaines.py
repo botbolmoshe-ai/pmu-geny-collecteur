@@ -146,7 +146,7 @@ def decision_fond(cache,now,*,reserve=False,nocturne=False):
         marker = inc.instant(back.get('dernier_creneau_reserve_utc'))
         prioritaire = state['chevaux'][key]
         if prioritaire.get('motif_actualisation') == 'HISTORIQUE_ABSENT_OU_NON_DATE':
-            return refuser('PARTANT_PRIORITAIRE_DISPONIBLE')
+            return refuser('HISTORIQUE_PARTANT_MANQUANT' if nocturne else 'PARTANT_PRIORITAIRE_DISPONIBLE')
         depart = inc.instant(prioritaire.get('depart_a_venir_utc'))
         premier_depart = inc.instant(prioritaire.get('premier_depart_reunion_utc')) or depart
         # Le passage prioritaire a déjà reçu son budget. Préserver le prochain

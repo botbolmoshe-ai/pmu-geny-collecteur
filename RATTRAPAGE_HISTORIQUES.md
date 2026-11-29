@@ -108,10 +108,11 @@ Un sous-processus déjà commencé peut terminer après le budget ; sa limite re
 pause partagée de 30 minutes ; aucun accès n'est contourné. Les autres échecs
 conservent un motif et une prochaine tentative après six heures.
 
-Le rattrapage cède au workflow 02 dès qu'une carrière manquante d'un prochain
-départ est éligible à la collecte. Le workflow 02 traite celles du jour puis
-celles du lendemain. La nuit, le workflow 03 peut avancer pendant le délai de
-réessai d’un partant ou entre deux actualisations éligibles. Une pause Geny
+La nuit, le workflow 03 reprend d’abord la file du workflow 02 si des carrières
+manquantes sont éligibles, dans l’ordre J puis J+1. Il réserve le budget restant
+au stock lorsque les priorités le permettent et cède si le workflow 02 attend.
+Il peut avancer pendant le délai de réessai d’un partant ou entre deux
+actualisations éligibles. Une pause Geny
 active suspend l’acquisition, et les captures en attente de publication sont
 reprises depuis Git.
 

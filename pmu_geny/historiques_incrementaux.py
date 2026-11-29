@@ -263,7 +263,7 @@ def materialiser_manifestes(cache, state):
                 'nombre_partants_attendu': len(horses), 'partants': horses}]})
 
 
-def prochaine_tache(state, now, attempts, *, phase=None):
+def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=False):
     if phase != 'acquisition':
         # Les synchronisations échouées sont reprises depuis leurs captures.
         for key, h in state['chevaux'].items():
@@ -280,6 +280,9 @@ def prochaine_tache(state, now, attempts, *, phase=None):
     for key, h in state['chevaux'].items():
         if not h.get('motif_actualisation') or h.get('sync') == 'A_FAIRE':
             continue
+        missing = h['motif_actualisation'] == 'HISTORIQUE_ABSENT_OU_NON_DATE'
+        if manquants_seulement and not missing:
+            continue
         if state.get('politique_collecte')=='PROCHAINS_DEPARTS_SEULEMENT':
             depart=instant(h.get('depart_a_venir_utc'))
             if not depart or depart<=now or not h.get('preparation_pmu_ok'):continue
@@ -292,7 +295,6 @@ def prochaine_tache(state, now, attempts, *, phase=None):
         if not (h.get('geny') or h.get('course_url') or h.get('recherche_geny_par_nom')):
             h['collecte'] = 'LIEN_GENY_A_RESOUDRE'
             continue
-        missing = h.get('motif_actualisation') == 'HISTORIQUE_ABSENT_OU_NON_DATE'
         enrichment = h.get('motif_actualisation') == 'FERRURES_HISTORIQUES_A_COMPLETER'
         if state.get('politique_collecte') == 'PROCHAINS_DEPARTS_SEULEMENT':
             order = (not missing, h['engagement'][:10],
@@ -501,7 +503,7 @@ def reinscrire_publications(cache, state, identifiants):
 def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         collect=None, checkpoint=None, sync=None, mode='production', stop_requested=None,
         prochains_depart=False, creneau_reserve=None, nocturne=False, perimetre=None, archive_recensement=None,
-        cadence_geny=None, phase=None, archive_execution=None):
+        cadence_geny=None, phase=None, archive_execution=None, manquants_seulement=False):
     cache = Path(cache)
     now = datetime.now(UTC)
     reprise=None
@@ -694,7 +696,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         elif phase:
             key, action = prochaine_tache(state, datetime.now(UTC), attempts, phase=phase)
         else:
-            key, action = prochaine_tache(state, datetime.now(UTC), attempts)
+            key, action = prochaine_tache(state, datetime.now(UTC), attempts, manquants_seulement=manquants_seulement)
         if key is None:
             motif = action
             if not publication_seule:
