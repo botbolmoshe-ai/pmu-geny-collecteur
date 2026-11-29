@@ -177,6 +177,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     from .top3_independants_v22 import _form_score
     from .profils_partants import evaluer_profils
     from .signaux_geny import signaux
+    from .criteres_ml import programme_qualifie, relever
     cache=Path(cache)
     participants=_list(raw,'participants','partants')
     if len(participants)<3:return 'PARTANTS_INSUFFISANTS',[],{}
@@ -193,6 +194,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     connection_scores = scores_intervenants(cache, now, discipline) if (
         not legacy and discipline and has_connections) else {}
     from .avis_experts_v22 import POSITIVE
+    preuve_programme = programme_qualifie(course) if not legacy else None
     rows=[];seen=set();with_history=0;with_partial=0;unknown_np=0
     for item in participants:
         if not isinstance(item,dict):continue
@@ -286,7 +288,12 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
                 if value is not None:
                     research['avis_pmu_structure'] = value
         features_values=features({'numero':numero,'nom':horse_name},histo,course,c,legacy=legacy)
-        rows.append({'numero':numero,'cheval_id':ident,'nom':horse_name,
+        qualification = {}
+        if not legacy:
+            candidates, etats = relever(course, preuve_programme, item, profil, link, now, champs=research)
+            research.update(candidates)
+            qualification = {'qualite_criteres': etats}
+        rows.append({'numero':numero,'cheval_id':ident,'nom':horse_name, **qualification,
                      'historique_ok':bool(histo),'historique_complet':bool(histo) and histo.get('statut')=='COMPLET',
                      'methode_liaison':link.get('methode','NON_ASSOCIE'),
                      'source_historique':histo.get('source_url'),

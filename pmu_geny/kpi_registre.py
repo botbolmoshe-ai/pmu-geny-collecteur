@@ -8,12 +8,14 @@ import math
 
 from dashboard.trot_analytics.correspondance_geny import CHAMP, COLONNE, CONFIRMEE, KPI_PREFIX, STATUTS, statut_ligne
 from dashboard.trot_analytics.dates import afficher_indicateur, cle_indicateur
+from dashboard.trot_analytics.quality import CRITERES_PREFIX, CRITERES_SECTION
 
 KPI_TAB = 'Data Quality & KPI'
 PREFIXES_ANCIENNES_ECHEANCES = ('Échéances · H2 ', 'Échéances · H1 ')
 PERIMETRE_RESULTATS = 'Registre · Courses distinctes du périmètre résultats et prévisions'
 INDICATEURS_RESULTATS = ('Courses avec arrivée officielle', 'Courses avec arrivée vérifiée', 'Courses évaluées')
 DIMENSIONS_KPI = {
+    CRITERES_PREFIX: CRITERES_SECTION,
     KPI_PREFIX: COLONNE,
     'Cotes PMU · ': 'Cotes PMU',
     'Collecte · ': 'Collecte',
@@ -35,6 +37,7 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
     from .sync_google_sheets import source_rows, limiter_cours_registre
     from .liaison_chevaux_v22 import nom_normalise
     from .partants_actuels_v21 import ferrure_normalisee
+    from .qualite_criteres_ml import kpi_criteres
     cache=Path(cache);now=now or datetime.now(timezone.utc)
     source=source if source is not None else limiter_cours_registre(source_rows(cache))
     participants=list(source['Courses & Prévisions'].values())
@@ -416,6 +419,7 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
                sum(r.get('historique_statut') == 'GENY_IDENTIFIE_CARRIERE_MANQUANTE' for r in history_rows),
                'Identités Geny confirmées sans données de carrière utilisables.'),
         *ml_metrics,
+        *kpi_criteres(cache, now).items(),
         *odds_metrics,
         *operational,
         metric('Chevaux distincts rencontrés',len({nom_normalise(r.get('cheval')) for r in participants if nom_normalise(r.get('cheval'))}),'Noms normalisés distincts ; identifiant stable à privilégier.'),
@@ -532,10 +536,11 @@ def totaux_reference(metrics):
         totals['Autostart prospectif · Courses avec au moins 2 sur 3'] = paired
     prospective=value('ML prospectif · Courses évaluées')
     if prospective is not None:totals['ML prospectif · TOP3 ML exacts']=prospective
+    totals.update({label: values[2] for label, values in metrics.items() if len(values) == 3})
     return totals
 
 
-PUBLISHED_PREFIXES = ('ML expérimental · ', 'ML prospectif · ', 'Maturité ML · ', 'Autostart prospectif · ',
+PUBLISHED_PREFIXES = (CRITERES_PREFIX, 'ML expérimental · ', 'ML prospectif · ', 'Maturité ML · ', 'Autostart prospectif · ',
                       'Échéances · ', 'H+30 · ', 'Collecte · ', 'Cotes PMU · ', 'Registre · ', 'J · ', 'J+1 · ', 'Rattrapage · ', 'Historique courant · ', KPI_PREFIX)
 
 
@@ -554,7 +559,7 @@ def plan_kpi(values, metrics):
             updates.append({'range':f"'{KPI_TAB}'!E{number}",'values':[['']]})
             continue
         if len(row)>1 and (label := cle_indicateur(row[1])) in metrics:
-            value,definition=metrics[label]
+            value,definition=metrics[label][:2]
             visible = afficher_indicateur(label)
             desired=[value,definition]+([totals[label]] if label in totals else [])
             end='E' if label in totals else 'D'
@@ -566,7 +571,8 @@ def plan_kpi(values, metrics):
                 updates.append({'range':f"'{KPI_TAB}'!C{number}:{end}{number}",'values':[desired]})
     present={cle_indicateur(row[1]) for row in values[1:] if len(row)>1}
     last=max((i for i,row in enumerate(values,start=1) if any(str(v or '').strip() for v in row)),default=1)
-    for label,(value,definition) in metrics.items():
+    for label, measure in metrics.items():
+        value, definition = measure[:2]
         if label.startswith(PUBLISHED_PREFIXES) and label not in present:
             last+=1
             desired=[dimension(label) or 'ML',afficher_indicateur(label),value,definition]+([totals[label]] if label in totals else [])

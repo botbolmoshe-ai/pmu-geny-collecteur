@@ -6,6 +6,9 @@ from .dates import (
 from .logic import number,timestamp
 from .correspondance_geny import KPI_PREFIX
 
+CRITERES_SECTION = 'Qualité des critères prédictifs'
+CRITERES_PREFIX = 'Qualité prédictive · '
+
 TOTAL_FIELD = "Total de référence (automatique)"
 COLUMNS = ["Indicateur", "Description", "Nombre / valeur", "Total"]
 
@@ -24,7 +27,7 @@ def display_value(value, *, rate=False):
 
 
 def is_rate(label):
-    return label.startswith(("Taux", "Maturité ML · Taux", "Maturité ML · Couverture ·", "Cotes PMU · Taux"))
+    return label.startswith(("Taux", "Maturité ML · Taux", "Maturité ML · Couverture ·", "Cotes PMU · Taux", CRITERES_PREFIX))
 
 
 def quality_sections(kpis, query=""):
@@ -40,6 +43,8 @@ def quality_sections(kpis, query=""):
         # These new metrics can still be published under the generic ML dimension.
         if label.startswith("Maturité ML · "):
             dimension = "Maturité ML"
+        elif label.startswith(CRITERES_PREFIX):
+            dimension = CRITERES_SECTION
         elif label.startswith("Autostart prospectif · "):
             dimension = "Autostart prospectif"
         elif label.startswith(("Échéances · H1 ", "Échéances · H2 ")):
@@ -124,6 +129,8 @@ def render_quality(kpis, courses=None, history=None):
     if series:
         numeric = [r for r in series if not indicateur_horodate(r.get('Indicateur'))
                    and number(r.get('Valeur (automatique)')) is not None]
+        if section == CRITERES_SECTION:
+            numeric = [r for r in numeric if r['Indicateur'].startswith(CRITERES_PREFIX)]
         labels=sorted({r['Indicateur'] for r in numeric})
         with st.expander("Évolution d’un indicateur",expanded=False):
             st.caption("Les totaux de référence sont affichés pour comparer des périmètres qui peuvent évoluer.")
