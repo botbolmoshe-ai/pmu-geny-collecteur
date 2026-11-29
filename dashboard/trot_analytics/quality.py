@@ -129,6 +129,8 @@ def render_quality(kpis, courses=None, history=None):
     if series:
         numeric = [r for r in series if not indicateur_horodate(r.get('Indicateur'))
                    and number(r.get('Valeur (automatique)')) is not None]
+        if section == CRITERES_SECTION:
+            numeric = [r for r in numeric if r['Indicateur'].startswith(CRITERES_PREFIX)]
         labels=sorted({r['Indicateur'] for r in numeric})
         with st.expander("Évolution d’un indicateur",expanded=False):
             st.caption("Les totaux de référence sont affichés pour comparer des périmètres qui peuvent évoluer.")

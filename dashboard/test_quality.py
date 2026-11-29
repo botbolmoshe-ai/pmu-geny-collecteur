@@ -50,6 +50,40 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(list(quality_sections(rows,"  DÉPART ")),["Échéances"])
         self.assertEqual(quality_sections(rows,"Introuvable"),{})
 
+    def test_predictive_criterion_has_a_daily_chart_within_its_section(self):
+        from datetime import datetime, timedelta
+        from streamlit.testing.v1 import AppTest
+        from trot_analytics.dates import PARIS
+
+        today = datetime.now(PARIS).date()
+        app = AppTest.from_string("""
+from datetime import datetime, time, timedelta
+from trot_analytics.dates import PARIS
+from trot_analytics.quality import render_quality
+
+today = datetime.now(PARIS).date()
+label = 'Qualité prédictive · Ferrure courante'
+source = {'Dimension': 'Qualité des critères prédictifs', 'Indicateur': label,
+          'Total de référence (automatique)': 4, 'Définition / réserve': 'PMU'}
+
+def history(day, row):
+    return {**row, 'Date du relevé': day.isoformat(), 'Relevé UTC': datetime.combine(day, time(), PARIS).isoformat()}
+
+rows = [history(today - timedelta(days=days), {**source, 'Valeur (automatique)': value})
+        for days, value in ((2, .5), (1, .75))]
+rows.append(history(today - timedelta(days=1), {'Dimension': 'ML', 'Indicateur': 'Nombre de courses',
+                                               'Valeur (automatique)': 7}))
+render_quality([], courses=[], history=rows)
+""").run()
+        app.selectbox(key='quality_mode').set_value('Relevés historiques').run()
+        app.date_input(key='quality_period').set_value((today - timedelta(days=2), today - timedelta(days=1))).run()
+        app.selectbox(key='quality_section').set_value('Qualité des critères prédictifs').run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.selectbox(key='quality_trend').options, ['Qualité prédictive · Ferrure courante'])
+        self.assertEqual(len(app.get('plotly_chart')), 1)
+        self.assertEqual(list(app.dataframe[0].value['Nombre / valeur']), ['50,0 %', '75,0 %'])
+        self.assertEqual(list(app.dataframe[0].value['Total']), ['4', '4'])
+
     def test_text_timestamps_and_decimals_are_display_values(self):
         self.assertEqual(display_value("2026-11-17T16:02:00+00:00"),"17/11/2026 17:02:00")
         self.assertEqual(display_value(1.02564),"1,03")
