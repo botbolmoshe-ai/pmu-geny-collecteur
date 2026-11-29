@@ -104848,7 +104848,24 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": null,
       "premier_depart_reunion_utc": "2026-11-29T12:30:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-06T13:19:48.808861+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-11-29T13:19:48.808879+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-11-29_R16C2_14/1795958388808757493/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-11-29T13:19:48.728379+00:00",
+        "reprise_utc": "2026-12-06T13:19:48.808861+00:00"
+      }
     },
     "2026-11-29_R16C3_1": {
       "nom": "ORELIE DES CHARMES",
@@ -119103,13 +119120,13 @@
     }
   },
   "passage_utc": "2026-11-29T13:16:26.418818+00:00",
-  "maj_utc": "2026-11-29T13:19:46.916445+00:00",
+  "maj_utc": "2026-11-29T13:19:48.808901+00:00",
   "bilan": {
     "chevaux_suivis": 4129,
-    "tentatives_collecte": 26,
+    "tentatives_collecte": 27,
     "captures_validees": 6,
     "captures_partielles": 0,
-    "collectes_rejetees": 20,
+    "collectes_rejetees": 21,
     "synchronisations_en_attente": 8,
     "actualisations_en_attente": 3698
   },
@@ -121250,7 +121267,7 @@
   "sync_kpi_utc": "2026-11-29T13:15:34.825838+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-11-29T13:16:26.418818+00:00",
-    "controle_utc": "2026-11-29T13:19:46.916445+00:00",
+    "controle_utc": "2026-11-29T13:19:48.808901+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 0,
@@ -121269,7 +121286,7 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 31.79,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 107.73,
+    "carrieres_validees_par_heure_cycle": 106.72,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
