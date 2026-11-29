@@ -9,5 +9,5 @@ if [ -n "$active" ]; then
     echo "SECOURS_PMU_DIFFERE cycle actif ou recent: $active"
     exit 0
 fi
-gh workflow run pmu-v16.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=auto -f secours=true
+gh workflow run pmu-v16.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=auto -f secours=true -f sans_relais_geny=true
 echo 'SECOURS_PMU_DEMANDE publication a confirmer'
