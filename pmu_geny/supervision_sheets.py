@@ -468,6 +468,8 @@ def _publier_vue(engine, name, rows, props, timestamps, *, previous=None):
         before = [previous[i] if i < len(previous) else [] for i in range(start, stop)]
         after = [rows[i] if i < len(rows) else ['']*width for i in range(start, stop)]
         if any(not equal(a, b) for a, b in zip(before, after)):
+            if name == REFERENTIEL:
+                after = [row + [''] * (width - len(row)) for row in after]
             data.append({'range': f"'{name}'!A{start+1}:{colname(width)}{stop}", 'values': after})
     for start in range(0, len(data), 4):
         engine.check(engine.session.post(engine.base+'/values:batchUpdate',

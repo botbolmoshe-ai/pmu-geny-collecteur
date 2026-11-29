@@ -166,4 +166,4 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(engine.session.post.call_count, 2)
         self.assertEqual(props['gridProperties']['columnCount'], len(REFERENTIEL_HEADERS))
         data = engine.session.post.call_args.kwargs['json']['data'][0]
-        self.assertEqual(data['values'][1], horse)
+        self.assertEqual(data['values'][1], horse + [''] * (len(REFERENTIEL_HEADERS) - len(horse)))
