@@ -22,6 +22,10 @@ on:
         description: 'Réévaluer les tâches dues, sans forcer un cycle global'
         type: boolean
         default: false
+      sans_relais_geny:
+        description: 'Exécuter les obligations PMU sans déclencher de cycle Geny'
+        type: boolean
+        default: false
       ml_validation:
         description: 'Jour de validation de experience_ml (AAAA-MM-JJ)'
         type: string
@@ -157,7 +161,7 @@ jobs:
             timeout 45s python -m playwright install chromium || echo 'GENY_CHROMIUM_NON_DISPONIBLE : PMU et Google Sheets continuent'
           fi
       - name: Installer les dependances ML (cycles legers inclus)
-        if: steps.plan.outputs.executer == 'true' && steps.plan.outputs.mode != 'PREPARATION_JOUR'
+        if: steps.plan.outputs.executer == 'true' && (steps.plan.outputs.mode != 'PREPARATION_JOUR' || steps.plan.outputs.nocturne == 'false')
         continue-on-error: true
         run: python -m pip install -q -r requirements-ml.txt
       - name: Cycle automatique quotidien PMU et prévisions
@@ -175,7 +179,7 @@ jobs:
           PYRUN
       - name: Traiter aussi les rapprochements dus pendant les autres cycles
         id: rapprochements_complementaires
-        if: always() && steps.plan.outputs.executer == 'true' && steps.plan.outputs.mode != 'PREPARATION_JOUR' && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'auto')
+        if: always() && steps.plan.outputs.executer == 'true' && !cancelled() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'auto')
         run: |
           python - <<'PYRESULTATS'
           from pathlib import Path
@@ -295,7 +299,7 @@ jobs:
 
       - name: Synchroniser le registre Google Sheets (apres persistance)
         id: publication
-        if: always() && steps.plan.outputs.executer == 'true' && steps.plan.outputs.mode != 'PREPARATION_JOUR' && steps.persistance.conclusion == 'success'
+        if: always() && steps.plan.outputs.executer == 'true' && steps.perimetre.outputs.mode != 'PREPARATION_JOUR' && steps.persistance.conclusion == 'success'
         env:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
@@ -309,7 +313,7 @@ jobs:
 
       - name: Certifier les publications et les echeances reelles
         id: certification
-        if: always() && steps.plan.outputs.executer == 'true' && steps.plan.outputs.mode != 'PREPARATION_JOUR'
+        if: always() && steps.plan.outputs.executer == 'true' && steps.perimetre.outputs.mode != 'PREPARATION_JOUR'
         env:
           PUBLICATION_REUSSIE: ${{ steps.publication.conclusion == 'success' }}
         run: |
@@ -364,7 +368,7 @@ jobs:
           PMU_KPI_HISTORY: 'true'
         run: python -m pmu_geny.sync_google_sheets
       - name: Actualiser la supervision pmu-data
-        if: always() && !cancelled() && steps.persistance_finale.conclusion == 'success' && steps.plan.outputs.mode != 'PREPARATION_JOUR'
+        if: always() && !cancelled() && steps.persistance_finale.conclusion == 'success' && steps.perimetre.outputs.mode != 'PREPARATION_JOUR'
         env:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
@@ -428,7 +432,7 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
       - name: Donner le relais aux historiques après le checkpoint PMU
-        if: always() && github.ref == 'refs/heads/main' && steps.plan.outputs.nocturne == 'false' && steps.cycle_auto.conclusion == 'success' && steps.persistance_finale.conclusion == 'success' && (steps.publication.conclusion == 'success' || steps.perimetre.outputs.mode == 'PREPARATION_JOUR')
+        if: always() && github.ref == 'refs/heads/main' && !inputs.sans_relais_geny && steps.plan.outputs.nocturne == 'false' && steps.cycle_auto.conclusion == 'success' && steps.persistance_finale.conclusion == 'success' && (steps.publication.conclusion == 'success' || steps.perimetre.outputs.mode == 'PREPARATION_JOUR')
         env:
           GH_TOKEN: ${{ github.token }}
           GENY_ACQUISITION_INDEPENDANTE: ${{ vars.GENY_ACQUISITION_INDEPENDANTE }}

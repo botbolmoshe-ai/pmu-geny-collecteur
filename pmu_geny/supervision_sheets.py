@@ -8,6 +8,7 @@ from dashboard.trot_analytics.correspondance_geny import AMBIGUE, CHAMP, CONFIRM
 from dashboard.trot_analytics.dates import (
     DATE_PATTERN, DATETIME_DISPLAY, DATETIME_PATTERN, EPOCH, PARIS, nombre_paris, vers_nombre,
 )
+from .perimetre_production import perimetre_du_jour
 from .echeances_production import (
     creneau_nocturne, etat_cooldown_geny, instant, lire, planifier,
 )
@@ -37,7 +38,10 @@ REFERENTIEL_HEADERS = (
     'URL Geny', 'Correspondance', 'Historique courant', 'Performances relues',
     'Dernière recherche (Paris)', 'Dernière collecte (Paris)', 'Prochaine reprise (Paris)',
     'Motif / action', 'Preuve', 'Source pmu-data',
+    'Périmètre PMU', 'Programme observé (Paris)', 'Partants préparés (Paris)',
+    'Prévision publiée (Paris)', 'Jalons figés', 'Résultat relu (Paris)', 'Jalon évalué', 'Écarts PMU',
 )
+REFERENTIEL_DATES = {12, 13, 14, 19, 20, 21, 23}
 
 
 def prochain_tick(now, horaires, *, debut=None):
@@ -117,9 +121,46 @@ def lignes_supervision(cache, now):
         statut = ('À acquérir' if not capture else 'À rafraîchir'
                   if offset == 0 and not nuit and now-capture >= timedelta(minutes=30) else 'Acquis')
         add('PMU', f'Programme {periode}', statut, path,
-            'Dernière acquisition du programme et nombre de courses retenues.',
+            'Dernière acquisition du programme et nombre de courses retenues pour la sélection P1/P2.',
             last=capture, next_at=tick if offset == 0 else None,
             mesure=len(programme.get('programme', [])) if capture else '')
+    day = local_day.isoformat()
+    perimetre = list(perimetre_du_jour(cache, day, now))
+    attendues = [row for row in perimetre if row['attendue']]
+    motifs_selection = Counter(row['course'].get('motif_selection') or 'HORS_SELECTION_P1_P2'
+                               for row in attendues if not row['retenue'])
+    source = f'sources_pmu/programme_{day}.json'
+    acquired = max((row['capture'] for row in perimetre if row['capture']), default=None)
+    if acquired:
+        add('PMU', 'Courses découvertes J', 'Inventoriées', source,
+            'Courses du programme PMU, toutes disciplines et réunions confondues.',
+            last=acquired, mesure=sum(row['decouverte'] for row in perimetre))
+        add('PMU', 'Courses attendues aux jalons J', 'Périmètre réconcilié', source,
+            'Courses de trot attendues dans les réunions suivies, y compris hors sélection P1/P2.',
+            last=acquired, mesure=len(attendues),
+            motif=' · '.join(f'{motif} ({n})' for motif, n in sorted(motifs_selection.items())))
+        for label, field, path, definition in (
+            ('Courses préparées J', 'preparation', 'partants_actuels/',
+             'Partants PMU observés avant le départ sur le périmètre attendu.'),
+            ('Courses publiées Direct/ML J', 'publication', 'publications/',
+             'Paire pré-départ relue dans Sheets sur le périmètre attendu.'),
+            ('Courses évaluées Direct/ML J', 'evaluation', 'rapprochements/',
+             'Paire de jalon comparée à une arrivée officielle et bilan relu dans Sheets.'),
+        ):
+            evaluees = [row for row in attendues if row[field]]
+            dates = [row['resultat_relu'] if field == 'evaluation' else row[field] for row in evaluees]
+            add('PMU', label, 'Complet' if len(evaluees) == len(attendues) else 'Partiel', path,
+                definition, last=max(dates, default=None), mesure=f'{len(evaluees)} / {len(attendues)}')
+        for phase in ('H3', 'H2'):
+            preuves = [row for row in attendues if phase in row['figees']]
+            manques = Counter(motif for row in attendues for motif in row['motifs']
+                              if motif.startswith(phase + '_'))
+            add('Prévisions', f'Courses figées H-{phase[1:]} J',
+                'Complet' if len(preuves) == len(attendues) else 'Partiel', 'jalons/',
+                'Courses avec une paire de prévisions figée et attestée pour ce jalon.',
+                last=max((row['figees'][phase] for row in preuves), default=None),
+                mesure=f'{len(preuves)} / {len(attendues)}',
+                motif=' · '.join(f'{motif} ({n})' for motif, n in sorted(manques.items())))
     jalons = plan['jalons_dus']
     add('Prévisions', 'Jalons H-3 / H-2', 'À publier' if jalons else 'À surveiller', CHECKPOINT,
         'Couples course–jalon dus au moment de la lecture. Les versions certifiées restent dans jalons/.',
@@ -197,14 +238,13 @@ def lignes_supervision(cache, now):
     return rows
 
 
-def lignes_referentiel(cache, history, now):
+def lignes_referentiel(cache, history, now, *, chevaux_existants=None):
     from .historiques_incrementaux import course_geny_connue
     from .identites_chevaux import courses_verifiees, preuve_resolution_valide
     from .liaison_chevaux_v22 import nom_normalise
     from .rattrapage_historiques import QUEUE, cle_contexte, engagement_canonique
     from .reconciliation_historiques import ReconciliationHistoriques
 
-    diagnostic = ReconciliationHistoriques(cache, history, now=now)
     mapping = lire(cache/MAPPING)
     suivi = lire(cache/SUIVI_COURSES).get('courses', {})
     preuves = {p['engagement']: p for p in courses_verifiees()}
@@ -213,26 +253,41 @@ def lignes_referentiel(cache, history, now):
     for path in sorted((cache/'orchestration').glob('????-??-??.json')):
         courses.update({f'{path.stem}_{code}': course
                         for code, course in lire(path).get('courses', {}).items()})
-    for engagement in sorted(mapping.keys() | courses.keys() | suivi.keys() | preuves.keys()):
+    perimetre = {row['cle']: row for file in (cache/'sources_pmu').glob('programme_????-??-??.json')
+                 for row in perimetre_du_jour(cache, file.stem.removeprefix('programme_'), now)}
+    for engagement in sorted(mapping.keys() | courses.keys() | suivi.keys() | preuves.keys() | perimetre.keys()):
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}_R\d+C\d+', engagement):
             continue
         day, code = engagement.split('_')
         course = courses.get(engagement, {})
         decision = course.get('rapprochement_geny') or {}
-        cid = course_geny_connue(cache, engagement).removeprefix('GENY-')
+        production = perimetre.get(engagement, {})
+        info = production.get('course', {})
+        cid = (course_geny_connue(cache, engagement).removeprefix('GENY-')
+               if course or engagement in mapping or engagement in preuves or engagement in suivi else '')
         manifeste = lire(cache/'manifestes'/f'GENY-{cid}.json') if cid else {}
         proof = preuves.get(engagement, {})
         recherche = suivi.get(engagement, {})
         statut = CONFIRMEE if cid else decision.get('statut') or NON_EFFECTUEE
         source = (MAPPING if engagement in mapping else SUIVI_COURSES if engagement in suivi
                   else f'orchestration/{day}.json')
-        rows.append(['Course', 'course:'+engagement, vers_nombre('Date', day), code, course.get('nom', ''),
+        scope = ('P1/P2' if production.get('retenue') else 'JALONS_HORS_P1_P2'
+                 if production.get('attendue') else 'PROGRAMME_PMU' if production.get('decouverte') else '')
+        dates = [nombre_paris(production[field]) if production.get(field) else ''
+                 for field in ('capture', 'preparation', 'publication', 'resultat_relu')]
+        rows.append(['Course', 'course:'+engagement, vers_nombre('Date', day), code,
+                     info.get('nom') or course.get('nom', ''),
                      '', '', cid, proof.get('source_url') or manifeste.get('course_url')
                      or (f'https://www.geny.com/course/{cid}/partants-pronostics' if cid else ''),
                      statut, '', '', nombre_paris(recherche['lecture_utc']) if instant(recherche.get('lecture_utc')) else '',
                      '', '', recherche.get('statut') or decision.get('motif', ''),
-                     decision.get('methode') or ('Correspondance archivée' if cid else ''), PROVENANCE+source])
+                     decision.get('methode') or ('Correspondance archivée' if cid else ''), PROVENANCE+source,
+                     scope, *dates[:3], '/'.join(production.get('figees', {})), dates[3],
+                     production.get('evaluation', ''), ' · '.join(production.get('motifs', []))])
 
+    if chevaux_existants is not None:
+        return [*rows, *chevaux_existants]
+    diagnostic = ReconciliationHistoriques(cache, history, now=now)
     stock = lire(cache/QUEUE).get('chevaux', {})
     observations = [(horse, str(QUEUE)) for horse in stock.values()]
     observations.extend((horse, INCREMENTAL) for horse in lire(cache/INCREMENTAL).get('chevaux', {}).values())
@@ -321,7 +376,8 @@ def _style(name, sheet_id, cols, timestamps):
         if kind:
             requests.append(_format_date(sheet_id, col, *kind))
         width = ((135, 205, 170, 165, 175, 105, 85, 270, 335, 190) if name == SUPERVISION else
-                 (85, 155, 105, 100, 200, 105, 205, 100, 205, 230, 240, 110, 170, 170, 170, 270, 170, 190))[col]
+                 (85, 155, 105, 100, 200, 105, 205, 100, 205, 230, 240, 110, 170, 170, 170, 270, 170, 190,
+                  160, 175, 175, 175, 125, 175, 125, 350))[col]
         requests.append({'updateDimensionProperties': {'range': {'sheetId': sheet_id, 'dimension': 'COLUMNS',
             'startIndex': col, 'endIndex': col+1}, 'properties': {'pixelSize': width}, 'fields': 'pixelSize'}})
     return requests
@@ -354,7 +410,7 @@ def _verifier_affichage_supervision(engine, props, rows, timestamps):
             raise ErreurSynchronisation(f'Horodatages Paris mal affichés dans {SUPERVISION}')
 
 
-def _publier_vue(engine, name, rows, props, timestamps):
+def _publier_vue(engine, name, rows, props, timestamps, *, previous=None):
     from .moteur_sheets import ErreurSynchronisation
     from .sync_google_sheets import colname, lire_feuille_complete
 
@@ -371,12 +427,24 @@ def _publier_vue(engine, name, rows, props, timestamps):
         ]}, timeout=30))
         previous = []
     else:
-        previous = lire_feuille_complete(engine.session, engine.base, name, props, raw_dates=True)
-        if previous and (previous[0] != rows[0] or any(len(row) > width for row in previous)):
+        if previous is None:
+            previous = lire_feuille_complete(engine.session, engine.base, name, props, raw_dates=True)
+        anciens_entetes = list(REFERENTIEL_HEADERS[:18])
+        if previous and (previous[0] != rows[0]
+                         and not (name == REFERENTIEL and previous[0] == anciens_entetes)
+                         or any(len(row) > width for row in previous)):
             raise ErreurSynchronisation(f'En-têtes inattendus dans {name}')
     sheet_id = props['sheetId']
     structure = []
     height = props['gridProperties']['rowCount']
+    grid_width = props['gridProperties']['columnCount']
+    if width > grid_width:
+        structure.append({'appendDimension': {'sheetId': sheet_id, 'dimension': 'COLUMNS',
+                                              'length': width-grid_width}})
+        props['gridProperties']['columnCount'] = width
+    if name == REFERENTIEL and previous and previous[0] == list(REFERENTIEL_HEADERS[:18]):
+        structure.extend(_format_date(sheet_id, col, 'DATE_TIME', DATETIME_PATTERN)
+                         for col in sorted(timestamps) if col >= 18)
     if len(rows) > height:
         structure.insert(0, {'appendDimension': {'sheetId': sheet_id, 'dimension': 'ROWS',
                                                  'length': len(rows)-height}})
@@ -400,6 +468,8 @@ def _publier_vue(engine, name, rows, props, timestamps):
         before = [previous[i] if i < len(previous) else [] for i in range(start, stop)]
         after = [rows[i] if i < len(rows) else ['']*width for i in range(start, stop)]
         if any(not equal(a, b) for a, b in zip(before, after)):
+            if name == REFERENTIEL:
+                after = [row + [''] * (width - len(row)) for row in after]
             data.append({'range': f"'{name}'!A{start+1}:{colname(width)}{stop}", 'values': after})
     for start in range(0, len(data), 4):
         engine.check(engine.session.post(engine.base+'/values:batchUpdate',
@@ -415,7 +485,7 @@ def _publier_vue(engine, name, rows, props, timestamps):
 
 def synchroniser(engine, *, avec_referentiel, now=None):
     from .moteur_sheets import ErreurSynchronisation, verrou_local
-    from .sync_google_sheets import SHEET_TABS
+    from .sync_google_sheets import SHEET_TABS, lire_feuille_complete
 
     now = now or datetime.now(timezone.utc)
     with verrou_local(engine.spreadsheet):
@@ -427,8 +497,14 @@ def synchroniser(engine, *, avec_referentiel, now=None):
                 raise ErreurSynchronisation('Historique source absent du registre')
             published = engine._lire_historique_courant(history)
             publier_referentiel(engine, published, tables.get(REFERENTIEL), now)
+        else:
+            props = tables[REFERENTIEL]
+            previous = lire_feuille_complete(engine.session, engine.base, REFERENTIEL, props, raw_dates=True)
+            chevaux = [row for row in previous[1:] if row and row[0] == 'Cheval']
+            rows = lignes_referentiel(engine.cache, None, now, chevaux_existants=chevaux)
+            _publier_vue(engine, REFERENTIEL, rows, props, REFERENTIEL_DATES, previous=previous)
 
 
 def publier_referentiel(engine, published, properties, now=None):
     rows = lignes_referentiel(engine.cache, published, now or datetime.now(timezone.utc))
-    _publier_vue(engine, REFERENTIEL, rows, properties, {12, 13, 14})
+    _publier_vue(engine, REFERENTIEL, rows, properties, REFERENTIEL_DATES)

@@ -146,6 +146,7 @@ def programme_diagnostic(doc, date):
                       'allocation_eur': metadata['allocation_eur'], 'date': date,
                       'code': course_inventaire['code'], 'hippodrome': hp,
                       'nom': _str(c, 'libelle', 'nomCourse'), 'depart': instant.isoformat(),
+                      'statut_pmu': c.get('statut'),
                       'nombre_declares': nb, 'num_reunion': numero_reunion, 'num_course': no,
                       'distance_m': _num(c, 'distance', 'distanceMetres', 'distanceCourse'),
                       'discipline': metadata['discipline'], 'podium_definitif_pmu': podium_definitif,
@@ -257,6 +258,8 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
     print('DIAGNOSTIC_PMU '+json.dumps(controle,ensure_ascii=False))
     if actualiser_plan:
         priorites = actualiser_plan()
+        if prioritaire:
+            selection = priorites
     codes_metier = {c['code'] for c in courses}
     if prioritaire or (production and date == now.astimezone(PARIS).date().isoformat()):
         # La certification du jour couvre toutes les courses attendues de la réunion.
@@ -267,9 +270,16 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
     # Le lendemain est prepare des publication du programme PMU, sans limitation a 18h.
     from .planification_v20_2 import selectionner_courses
     selected=selectionner_courses(courses, now, date, selection, True if selection_complete is None else selection_complete,
-                                state, max_courses=len(courses))
+                                state, max_courses=len(courses)) if not prioritaire or selection else []
+    def avant_depart(course, at):
+        statut = course.get('statut_pmu') or ''
+        return (at < datetime.fromisoformat(course['depart'])
+                and statut not in {'DEPART_DONNE', 'COURSE_EN_COURS', 'FIN_COURSE'}
+                and not statut.startswith('ARRIVEE_')
+                and not (cache/'arrivees'/f"{date}_{course['code']}.json").exists())
+
     if production:
-        selected = [c for c in selected if datetime.fromisoformat(c['depart']) > now]
+        selected = [c for c in selected if avant_depart(c, now)]
     order = {code: index for index, code in enumerate(priorites)}
     if order:
         selected.sort(key=lambda course: order.get(course['code'], len(order)))
@@ -310,7 +320,8 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
     # par course entre collecte, modèles, contrôle des NP et résultats.
     for course in selected:
         depart = datetime.fromisoformat(course['depart'])
-        if not decision_autorisee(clock(), date, depart):
+        current = clock()
+        if not avant_depart(course, current) or not decision_autorisee(current, date, depart):
             continue
         code = course['code']
         entry = state['courses'].setdefault(code, {'identifiant_geny': None, 'etat': 'A_DECOUVRIR'})
@@ -375,8 +386,8 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         key=c['code']; entry=state['courses'].setdefault(key,{'identifiant_geny':None,'etat':'A_DECOUVRIR'})
         entry.update({'depart':c['depart'],'nom':c['nom'],'hippodrome':c['hippodrome'],'nombre_declares':c['nombre_declares'], 'priorite_metier':c.get('priorite_metier'), 'motif_selection':c.get('motif_selection')})
         departure=datetime.fromisoformat(c['depart'])
-        est_partie=now>=departure
-        fenetre_decision=decision_autorisee(now,date,departure)
+        est_partie = not avant_depart(c, now)
+        fenetre_decision = not est_partie and decision_autorisee(now, date, departure)
         # Aucune prévision rétroactive, même si PMU n'a pas encore communiqué le statut.
         if est_partie:
             entry['traitement']='RESULTATS_SEULEMENT'
@@ -402,8 +413,8 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         else:
             entry.pop('erreur_pmu_participants', None)
         now = clock()
-        est_partie = now >= departure
-        fenetre_decision = decision_autorisee(now, date, departure)
+        est_partie = not avant_depart(c, now)
+        fenetre_decision = not est_partie and decision_autorisee(now, date, departure)
         if est_partie:
             entry['traitement'] = 'RESULTATS_SEULEMENT'
         try:

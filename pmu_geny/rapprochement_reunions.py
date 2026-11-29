@@ -12,6 +12,7 @@ from .resultats_v18 import classement_podium
 
 REPRISE = timedelta(minutes=30)
 DELAI = timedelta(minutes=30)
+ATTENTES = Path("rapprochements/a_traiter.json")
 
 
 def inventaire_confirme(record):
@@ -77,11 +78,36 @@ def depart_archive(cache, key, method, proof, identite):
     return None
 
 
+def rapprochement_termine(reunion, record, courses=None):
+    return (record.get('statut') == 'COMPLET' and record.get('publication_sheets_utc')
+            and inventaire_confirme(record) and not relecture_preuves_due(reunion, record)
+            and (courses is None or 'courses' not in record
+                 or set(record['courses']) == {c['code'] for c in courses}))
+
+
+def suivre_rapprochements(cache, now):
+    """Conserver les réunions observées avant leur échéance, même après J+1."""
+    cache = Path(cache)
+    path = cache / ATTENTES
+    previous = lire(path)
+    pending = set(previous)
+    day = now.astimezone(PARIS).date().isoformat()
+    reunions = {r['reunion']: r['courses'] for r in reunions_du_jour(cache, day)}
+    pending.update(reunions)
+    current = {key: True for key in sorted(pending)
+               if not rapprochement_termine(key, lire(cache/'rapprochements'/f'{key}.json'), reunions.get(key))}
+    if current != previous:
+        sauver(path, current)
+    return current
+
+
 def planifier_rapprochements(cache, now, *, prochaines=None):
     cache = Path(cache)
     day = now.astimezone(PARIS).date()
     dates = {day.isoformat(), (day - timedelta(days=1)).isoformat()}
-    # Les reprises déjà engagées survivent à la rotation J/J-1.
+    # Les obligations observées et les reprises survivent à la rotation J/J-1.
+    pending = lire(cache / ATTENTES)
+    dates.update(key.split('_', 1)[0] for key in pending)
     for path in (cache/'rapprochements').glob('????-??-??_R*.json'):
         if (record := lire(path)) and (record.get('statut') == 'INCOMPLET'
                                        or not record.get('publication_sheets_utc')
@@ -96,11 +122,10 @@ def planifier_rapprochements(cache, now, *, prochaines=None):
                 continue
             key = reunion['reunion']
             previous = lire(cache/'rapprochements'/f'{key}.json')
-            if (previous.get('statut') == 'COMPLET' and previous.get('publication_sheets_utc')
-                    and inventaire_confirme(previous) and not relecture_preuves_due(key, previous)):
+            if rapprochement_termine(key, previous, reunion['courses']):
                 continue
             # Pas de lancement en masse sur les archives préexistantes.
-            if not previous and now > last + timedelta(hours=36):
+            if not previous and key not in pending and now > last + timedelta(hours=36):
                 continue
             echeance = last + DELAI
             retry = instant(previous.get('prochaine_reprise_utc'))
@@ -183,9 +208,8 @@ def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
             continue
         path = cache/'rapprochements'/f'{key}.json'
         old = lire(path)
-        if old and 'inventaire_pmu_verifie' in old and (
-                not old.get('publication_sheets_utc') or
-                (old.get('statut') == 'COMPLET' and not relecture_preuves_due(key, old))):
+        if rapprochement_termine(key, old, reunion['courses']) or (
+                'inventaire_pmu_verifie' in old and not old.get('publication_sheets_utc')):
             continue
         url = BASE + datetime.fromisoformat(date).strftime('%d%m%Y')
         programme_path = cache/'sources_pmu'/f'programme_{date}.json'
