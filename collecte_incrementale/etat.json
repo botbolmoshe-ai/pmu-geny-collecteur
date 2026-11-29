@@ -105194,7 +105194,24 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-11-29T13:30:00+00:00",
       "premier_depart_reunion_utc": "2026-11-29T12:30:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-06T13:20:06.967376+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-11-29T13:20:06.967394+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-11-29_R16C3_11/1795958406967276847/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-11-29T13:20:06.897148+00:00",
+        "reprise_utc": "2026-12-06T13:20:06.967376+00:00"
+      }
     },
     "2026-11-29_R16C3_12": {
       "nom": "OUATE DU CHENE",
@@ -119273,13 +119290,13 @@
     }
   },
   "passage_utc": "2026-11-29T13:16:26.418818+00:00",
-  "maj_utc": "2026-11-29T13:20:05.141362+00:00",
+  "maj_utc": "2026-11-29T13:20:06.967415+00:00",
   "bilan": {
     "chevaux_suivis": 4129,
-    "tentatives_collecte": 36,
+    "tentatives_collecte": 37,
     "captures_validees": 6,
     "captures_partielles": 0,
-    "collectes_rejetees": 30,
+    "collectes_rejetees": 31,
     "synchronisations_en_attente": 8,
     "actualisations_en_attente": 3698
   },
@@ -121420,7 +121437,7 @@
   "sync_kpi_utc": "2026-11-29T13:15:34.825838+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-11-29T13:16:26.418818+00:00",
-    "controle_utc": "2026-11-29T13:20:05.141362+00:00",
+    "controle_utc": "2026-11-29T13:20:06.967415+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 0,
@@ -121439,7 +121456,7 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 31.79,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 98.76,
+    "carrieres_validees_par_heure_cycle": 97.94,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
