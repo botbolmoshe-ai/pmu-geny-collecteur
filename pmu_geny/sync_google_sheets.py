@@ -1050,19 +1050,46 @@ def reconcilier_cles_historiques(existing_rows, incoming):
             return cle_inter_sources(row)
         return cle_sportive(row)
     known={}
+    occupied=set()
     for row in existing_rows:
         identity=identity_for(row)
+        key=str(row.get('cle_performance') or '').strip()
+        occupied.add(key)
         if identity is not None:
             if identity in known and identity[0] in alias_ids:
                 raise ValueError('CORRESPONDANCE_HISTORIQUE_AMBIGUE')
-            known[identity]=str(row.get('cle_performance') or '').strip()
+            known[identity]=key
     output={}
+    unmatched=[]
     for row in incoming.values():
         candidate=dict(row)
         identity=identity_for(candidate)
-        if identity is not None and identity in known:
-            candidate['cle_performance']=known[identity]
+        if identity not in known:
+            unmatched.append(candidate)
+            continue
+        key=known[identity]
+        if key in output:
+            raise ValueError('DOUBLON_CLE_APRES_RAPPROCHEMENT_HISTORIQUE: '+key)
+        candidate['cle_performance']=key
+        output[key]=candidate
+    matched=set(output)
+    proposed={str(row.get('cle_performance') or '').strip() for row in unmatched}
+    for candidate in unmatched:
         key=str(candidate.get('cle_performance') or '').strip()
+        if key in matched:
+            # L'ordre du texte peut attribuer la clé courte à une autre course.
+            # La ligne relue garde sa clé et la nouvelle variante obtient un suffixe sportif.
+            sport=cle_sportive(candidate)
+            existing_sport=cle_sportive(output[key])
+            if not sport or not existing_sport or sport[:3]!=existing_sport[:3] or sport==existing_sport:
+                raise ValueError('DOUBLON_CLE_APRES_RAPPROCHEMENT_HISTORIQUE: '+key)
+            signature=json.dumps(sport, ensure_ascii=False).encode('utf-8')
+            variant=f"{'|'.join(sport[:3])}|{hashlib.sha256(signature).hexdigest()[:16]}"
+            if variant in occupied or variant in proposed or variant in output:
+                raise ValueError('DOUBLON_CLE_APRES_RAPPROCHEMENT_HISTORIQUE: '+variant)
+            print(f'VARIANTE_HISTORIQUE_CLE_DISTINCTE cle_conservee={key} cle_attribuee={variant}', flush=True)
+            key=variant
+            candidate['cle_performance']=key
         if key in output:
             raise ValueError('DOUBLON_CLE_APRES_RAPPROCHEMENT_HISTORIQUE: '+key)
         output[key]=candidate
