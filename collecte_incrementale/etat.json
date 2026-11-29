@@ -113530,7 +113530,24 @@
       "annee_naissance_pmu": 2021,
       "recherche_geny_par_nom": true,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
-      "depart_a_venir_utc": null
+      "depart_a_venir_utc": null,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-06T15:48:39.384138+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-11-29T15:48:39.384153+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-11-29_R16C6_11/1795967319383999563/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-11-29T15:48:39.288529+00:00",
+        "reprise_utc": "2026-12-06T15:48:39.384138+00:00"
+      }
     },
     "2786151": {
       "nom": "L'ARC EN CIEL",
@@ -120932,13 +120949,13 @@
     }
   },
   "passage_utc": "2026-11-29T15:45:55.267362+00:00",
-  "maj_utc": "2026-11-29T15:48:37.585575+00:00",
+  "maj_utc": "2026-11-29T15:48:39.384180+00:00",
   "bilan": {
     "chevaux_suivis": 4129,
-    "tentatives_collecte": 14,
+    "tentatives_collecte": 15,
     "captures_validees": 5,
     "captures_partielles": 0,
-    "collectes_rejetees": 9,
+    "collectes_rejetees": 10,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3673
   },
@@ -122115,7 +122132,7 @@
   "sync_kpi_utc": "2026-11-29T15:44:58.803115+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-11-29T15:45:55.267362+00:00",
-    "controle_utc": "2026-11-29T15:48:37.585575+00:00",
+    "controle_utc": "2026-11-29T15:48:39.384180+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
     "chevaux_confirmes_sheets": 0,
@@ -122134,7 +122151,7 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 27.61,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 110.89,
+    "carrieres_validees_par_heure_cycle": 109.68,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
