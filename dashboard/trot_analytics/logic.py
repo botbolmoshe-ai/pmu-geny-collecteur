@@ -1,5 +1,5 @@
 """Read-only presentation helpers. No prediction or collection."""
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 import math
 from .dates import depuis_nombre, instant_iso
 
@@ -95,12 +95,10 @@ def couverture_reunions(groups, now):
         ferrures = sum(bool(row.get('Ferrure · Course du jour')) and row.get('PMU · État ferrure') in {
             'CODE_RECONNU', 'CONVENTION_PMU', 'FERRURE_DISPONIBLE_SOURCEE', 'PMU_FERRURE_DISPONIBLE'}
             for row in horses)
-        minutes = (entry['depart'] - timedelta(hours=2) - now).total_seconds() / 60
         result.append({
             'Réunion': reunion, 'Hippodrome': hippodrome, 'Partants confirmés': len(horses),
             'Historiques exploitables': histories, 'Ferrures sourcées': ferrures,
             'Historiques manquants': len(horses) - histories, 'Ferrures manquantes': len(horses) - ferrures,
             'Couverture historique': f'{histories / len(horses):.0%}' if horses else '—',
-            'Temps avant H-2': f'{math.ceil(minutes)} min' if minutes > 0 else 'Échu',
         })
     return result

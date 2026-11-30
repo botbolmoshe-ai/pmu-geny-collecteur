@@ -10,7 +10,7 @@ from dashboard.trot_analytics.dates import (
 )
 from .perimetre_production import perimetre_du_jour
 from .echeances_production import (
-    creneau_nocturne, etat_cooldown_geny, instant, lire, planifier,
+    PERIODE_CONTROLE, PHASES, creneau_nocturne, etat_cooldown_geny, instant, jalons_du_jour, lire, planifier,
 )
 
 SUPERVISION = 'PMU_DATA'
@@ -22,7 +22,7 @@ INCREMENTAL = 'collecte_incrementale/etat.json'
 RATTRAPAGE = 'rattrapage_historiques/bilan.json'
 MAPPING = 'orchestration/correspondances_geny.json'
 SUIVI_COURSES = 'rattrapage_historiques/resolution_identites_courses.json'
-TICKS_PMU = frozenset(heure * 60 + minute for heure in range(24) for minute in (7, 37))
+TICKS_PMU = frozenset(range(0, 24 * 60, PERIODE_CONTROLE // timedelta(minutes=1)))
 TICKS_PMU_JOUR = frozenset(tick for tick in TICKS_PMU if 7 * 60 <= tick < 21 * 60)
 TICKS_GENY_NUIT = range(21 * 60, (24 + 7) * 60, 40)
 TICKS_GENY_02 = frozenset(range(7 * 60 + 5, 21 * 60, 30)) | frozenset(
@@ -161,11 +161,19 @@ def lignes_supervision(cache, now):
                 last=max((row['figees'][phase] for row in preuves), default=None),
                 mesure=f'{len(preuves)} / {len(attendues)}',
                 motif=' · '.join(f'{motif} ({n})' for motif, n in sorted(manques.items())))
-    jalons = plan['jalons_dus']
-    add('Prévisions', 'Jalons H-3 / H-2', 'À publier' if jalons else 'À surveiller', CHECKPOINT,
-        'Couples course–jalon dus au moment de la lecture. Les versions certifiées restent dans jalons/.',
-        last=state.get('dernier_jalon_publie_utc'), next_at=tick if jalons else plan['prochain_jalon_utc'],
-        mesure=len(jalons))
+    reference, courses, archive = jalons_du_jour(cache, day)
+    for phase, offset in PHASES.items():
+        deadline = reference - offset if reference and courses else None
+        preuve = archive.get('jalons', {}).get(phase, {})
+        statut = {'PUBLIE_A_TEMPS': 'Relu dans les 5 min', 'PUBLIE_EN_RETARD': 'Relu en retard',
+                  'MANQUE': 'Manqué', 'INCOMPLET': 'Partiel'}.get(preuve.get('statut'))
+        if not statut:
+            statut = ('Aucun jalon planifié' if not deadline else
+                      'Prévu' if now < deadline else 'À reprendre')
+        add('Prévisions', f'Jalon quotidien H-{phase[1:]}', statut, f'jalons/jours/{day}.json',
+            'Échéance déterminée par le premier départ P1/P2 de la journée de Paris. Paires relues dans Sheets.',
+            last=preuve.get('publication_utc'), next_at=deadline,
+            mesure=f"{len(preuve.get('courses_certifiees', []))} / {len(courses)}")
     rapprochements = plan['rapprochements_dus']
     rapprochement = (state.get('dernier_rapprochement_publie_utc'), CHECKPOINT)
     arrivee = (state.get('derniere_arrivee_verifiee_utc'), CHECKPOINT)

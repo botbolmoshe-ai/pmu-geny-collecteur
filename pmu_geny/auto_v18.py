@@ -222,7 +222,7 @@ def update_np(cache, course, manifest, pmu_data):
                                        'nouveau':r['statut_participation']} for r in rows if old.get(r['numero'],{}).get('statut_participation')!=r['statut_participation']]}
     save(target,doc);return doc
 
-def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto', max_discoveries:int=2, now=None, selection_complete=None, clock=None, priorites=(), production=False, prioritaire=False, actualiser_plan=None, preparation_seule=False):
+def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto', max_discoveries:int=2, now=None, selection_complete=None, clock=None, priorites=(), production=False, prioritaire=False, actualiser_plan=None, preparation_seule=False, reprises_jalons=()):
     if clock is None:
         clock=(lambda:now) if now is not None else (lambda:datetime.now(PARIS))
     now=now or clock()
@@ -258,8 +258,10 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
     print('DIAGNOSTIC_PMU '+json.dumps(controle,ensure_ascii=False))
     if actualiser_plan:
         priorites = actualiser_plan()
+        if priorites:
+            prioritaire = True
         if prioritaire:
-            selection = priorites
+            selection = [code for code in priorites if code not in reprises_jalons]
     codes_metier = {c['code'] for c in courses}
     if prioritaire or (production and date == now.astimezone(PARIS).date().isoformat()):
         # La certification du jour couvre toutes les courses attendues de la réunion.
@@ -284,6 +286,7 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
     if order:
         selected.sort(key=lambda course: order.get(course['code'], len(order)))
     from .cotes_v19 import calculer_cotes, collecter
+    from .echeances_production import STATUTS_PUBLIES
     from .planification_v20_2 import decision_autorisee
 
     participants_by_course = {}
@@ -431,10 +434,27 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                 except Exception as exc:
                     entry['statut_avis_experts'] = 'EXPERTS_NON_VERIFIES'
                     entry['erreur_avis_experts'] = f'{type(exc).__name__}: {exc}'
-            if fenetre_decision and pmu_participants is not None:
+            recalcul = fenetre_decision and pmu_participants is not None
+            if recalcul and production and not prioritaire:
+                course_key = f'{date}_{key}'
+                jalons = load(cache/'jalons'/f'{course_key}.json', {})
+                deja_publie = any(jalons.get(phase, {}).get('statut') in STATUTS_PUBLIES
+                                  for phase in ('H3', 'H2'))
+                recalcul = False
+                if deja_publie:
+                    profile = load(cache/'partants_actuels'/f'{course_key}.json', {})
+                    direct = load(cache/'pronostics'/f'{course_key}_direct.json', {})
+                    ml = load(cache/'pronostics'/f'{course_key}_ml_latest.json', {})
+                    np = {int(n) for n, h in profile.get('chevaux', {}).items()
+                          if h.get('statut_np') == 'NON_PARTANT'}
+                    recalcul = bool(np - set(direct.get('non_partants_confirmes', []))
+                                    or np.intersection(h['numero'] for h in ml.get('top3', []))
+                                    or direct.get('depart') != c['depart']
+                                    or ml.get('depart') != c['depart'])
+            if recalcul:
                 try:
                     from .top3_independants_v22 import calculer
-                    direct = calculer(cache, c, pmu_participants, now=observed, clock=clock, inclure_cotes=False)
+                    direct = calculer(cache, c, pmu_participants, now=observed, clock=clock, inclure_cotes=False, jalon=prioritaire)
                     if isinstance(direct, dict):
                         entry['paliers_independants'] = {**direct, 'cotes': entry.get('statut_top3_cotes')}
                 except Exception as exc:

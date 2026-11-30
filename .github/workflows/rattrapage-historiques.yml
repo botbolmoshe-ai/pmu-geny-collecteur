@@ -84,7 +84,7 @@ jobs:
           import json, os
           from datetime import datetime, timezone
           from pathlib import Path
-          from pmu_geny.echeances_production import budget_collecte_nocturne, planifier
+          from pmu_geny.echeances_production import budget_collecte_nocturne, planifier, protection_jalons
           path=Path('cache_pmu/rattrapage_historiques/etat.json')
           state=json.loads(path.read_text()) if path.exists() else {}
           done=(state.get('statut')=='TERMINE' and 'historiques_ferrures_a_completer' in state.get('bilan',{})
@@ -97,8 +97,11 @@ jobs:
               print('RATTRAPAGE_DEJA_TERMINE',json.dumps(state['bilan']))
           budget = int(os.environ['MAX_MINUTES'])
           secours = False
-          if os.environ['PASSAGE_PLANIFIE'] == 'true':
-              now = datetime.now(timezone.utc)
+          now = datetime.now(timezone.utc)
+          if protection_jalons('cache_pmu', now):
+              budget = 0
+              secours = planifier('cache_pmu', now)['secours_pmu']
+          elif os.environ['PASSAGE_PLANIFIE'] == 'true':
               budget = min(budget, budget_collecte_nocturne('cache_pmu', now))
               secours = not budget and planifier('cache_pmu', now)['secours_pmu']
           if not budget:

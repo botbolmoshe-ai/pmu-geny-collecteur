@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
-from .echeances_production import PHASES, STATUTS_PUBLIES, course_annulee, instant, inventaire_pmu, lire, reunions_du_jour
+from .echeances_production import PHASES, STATUTS_PUBLIES, course_annulee, course_ouverte, instant, inventaire_pmu, jalons_du_jour, lire, reunions_du_jour
 from .rapprochement_reunions import DELAI, rapprochement_termine
 
 
@@ -17,10 +17,11 @@ def perimetre_du_jour(cache, day, now):
     courses = {c['code']: c for c in inventaire}
     reunions = {r['reunion']: r for r in reunions_du_jour(cache, day, inventaire=inventaire)}
 
+    reference, _, _ = jalons_du_jour(cache, day, list(reunions.values()))
+
     @lru_cache(maxsize=None)
-    def preuves_reunion(key):
-        return (lire(cache/'jalons/reunions'/f'{key}.json'),
-                lire(cache/'rapprochements'/f'{key}.json'))
+    def preuve_rapprochement(key):
+        return lire(cache/'rapprochements'/f'{key}.json')
 
     def horodatage(valeur, avant=None):
         stamp = instant(valeur)
@@ -35,12 +36,12 @@ def perimetre_du_jour(cache, day, now):
         reunion = reunions.get(reunion_key, {})
         course = courses.get(code, {})
         depart = instant(course.get('depart'))
-        first, last = reunion.get('premier_depart'), reunion.get('dernier_depart')
-        attendue = bool(reunion and course.get('top3_attendu', True) and code in courses)
+        last = reunion.get('dernier_depart')
+        attendue = bool(reunion and course.get('top3_attendu', True) and code in courses and not course_annulee(course))
         profil = lire(cache/'partants_actuels'/f'{key}.json')
         preparation = horodatage(profil.get('capture_utc'), depart) if profil.get('chevaux') else None
         phases = lire(cache/'jalons'/f'{key}.json')
-        certifications, rapprochement = preuves_reunion(reunion_key)
+        rapprochement = preuve_rapprochement(reunion_key)
         publication = lire(cache/'publications'/f'{key}.json')
         stamps = [horodatage(phase.get('publication_utc'), depart)
                   for phase in (publication, *phases.values())
@@ -79,11 +80,11 @@ def perimetre_du_jour(cache, day, now):
             motifs.append('PARTANTS_AVANT_DEPART_NON_PROUVES')
         if attendue and not dates_publication:
             motifs.append('PUBLICATION_DIRECT_ML_NON_PROUVEE')
-        if attendue and first and first <= now:
-            for phase in PHASES:
-                if phase not in figes:
-                    motif = certifications.get(phase, {}).get('motif') or 'PREMIER_DEPART_PASSE'
-                    motifs.append(f'{phase}_{motif}')
+        if attendue and reference:
+            for phase, offset in PHASES.items():
+                if phase not in figes and now >= reference - offset:
+                    ouvert = course_ouverte(cache, day, course, now)
+                    motifs.append(f"{phase}_{'REPRISE_AVANT_DEPART' if ouvert else 'DEPART_PASSE'}")
         if attendue and last and last + DELAI <= now and not rapprochement_termine(reunion_key, rapprochement, reunion['courses']):
             motifs.append('RAPPROCHEMENT_A_REPRENDRE')
         elif attendue and relu and not evalue:

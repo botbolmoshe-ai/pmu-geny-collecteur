@@ -52,16 +52,16 @@ class ProductionTests(unittest.TestCase):
         retard = self.premier - timedelta(minutes=2)
         self.assertEqual({j['phase'] for j in prod.planifier(self.cache, retard)['jalons_dus']}, {'H2'})
         plan = prod.planifier(self.cache, self.premier)
-        self.assertFalse(plan['jalons_dus'])
+        self.assertEqual(plan['selection'], ['R16C2'])
         prod.enregistrer_publication(self.cache, self.premier, plan, False)
-        cert = prod.lire(self.cache/'jalons/reunions'/f'{self.jour}_R16.json')
-        self.assertEqual(cert['H2']['motif'], 'PREMIER_DEPART_PASSE')
-        self.assertIsNone(cert['H2']['demarrage_utc'])
+        cert = prod.lire(self.cache/'jalons/jours'/f'{self.jour}.json')['jalons']
+        self.assertEqual(cert['H2']['courses_a_reprendre'], ['R16C2'])
+        self.assertEqual(cert['H2']['courses_sans_preuve'], ['R16C1', 'R16C2'])
         self.assertEqual(path.read_bytes(), archive)
 
     def test_reprise_partielle_ne_recalcule_pas_une_course_deja_figee(self):
         self.creer_programme()
-        now = self.premier - timedelta(hours=2, minutes=15)
+        now = self.premier - timedelta(hours=2)
         path = self.cache/'jalons'/f'{self.jour}_R16C1.json'
         prod.sauver(path, {'H2': {'statut': 'PUBLIE_A_TEMPS',
                                  'reference_utc': self.premier.isoformat(),
@@ -69,7 +69,7 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(prod.planifier(self.cache, now)['selection'], ['R16C2'])
 
     def test_preparation_replanifie_le_jalon_revele_par_le_programme(self):
-        now = self.premier - timedelta(hours=2, minutes=20)
+        now = self.premier - timedelta(hours=3)
         prod.sauver(self.plan, {'mode': 'PREPARATION_JOUR', 'global_du': False,
                                'date_preparation': self.jour, 'rapprochements_dus': []})
 
@@ -84,7 +84,7 @@ class ProductionTests(unittest.TestCase):
             cycle_production.executer(self.cache, self.plan, lambda: now)
         self.assertEqual(acquisition.call_count, 2)
         self.assertEqual(prod.lire(self.plan)['mode'], 'JALONS')
-        self.assertEqual({item['phase'] for item in prod.lire(self.plan)['jalons_dus']}, {'H2'})
+        self.assertEqual({item['phase'] for item in prod.lire(self.plan)['jalons_dus']}, {'H3'})
 
     def test_aucune_prevision_si_pmu_annonce_une_course_deja_terminee(self):
         now = self.premier - timedelta(minutes=1)

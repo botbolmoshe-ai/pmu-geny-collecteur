@@ -30,6 +30,11 @@ def is_rate(label):
     return label.startswith(("Taux", "Maturité ML · Taux", "Maturité ML · Couverture ·", "Cotes PMU · Taux", CRITERES_PREFIX))
 
 
+def est_jalon_archive(label):
+    return " quotidien · " not in label and label.startswith(
+        ("Échéances · H1 ", "Échéances · H2 ", "Échéances · H-2 ", "Échéances · H-3 "))
+
+
 def quality_sections(kpis, query=""):
     """Keep the source denominator; no ratio or total is inferred by the UI."""
     sections = OrderedDict()
@@ -47,7 +52,7 @@ def quality_sections(kpis, query=""):
             dimension = CRITERES_SECTION
         elif label.startswith("Autostart prospectif · "):
             dimension = "Autostart prospectif"
-        elif label.startswith(("Échéances · H1 ", "Échéances · H2 ")):
+        elif est_jalon_archive(label):
             dimension = "Échéances · Archives des anciens jalons"
         elif label.startswith(("Échéances · ", "H+30 · ")):
             dimension = "Échéances"

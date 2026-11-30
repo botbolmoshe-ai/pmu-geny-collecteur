@@ -11,7 +11,6 @@ from dashboard.trot_analytics.dates import afficher_indicateur, cle_indicateur
 from dashboard.trot_analytics.quality import CRITERES_PREFIX, CRITERES_SECTION
 
 KPI_TAB = 'Data Quality & KPI'
-PREFIXES_ANCIENNES_ECHEANCES = ('Échéances · H2 ', 'Échéances · H1 ')
 PERIMETRE_RESULTATS = 'Registre · Courses distinctes du périmètre résultats et prévisions'
 INDICATEURS_RESULTATS = ('Courses avec arrivée officielle', 'Courses avec arrivée vérifiée', 'Courses évaluées')
 DIMENSIONS_KPI = {
@@ -179,31 +178,24 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
             ('Courses avec au moins 2 sur 3', start.get('au_moins_2_sur_3'), 'Variante expérimentale, sur les courses appariées.'),
         ):
             operational.append(metric('Autostart prospectif · ' + label, '' if value is None else value, definition))
-    from .echeances_production import PARIS, PHASES, ANTICIPATION, instant, reunions_du_jour
+    from .echeances_production import PARIS, PHASES, PERIODE_CONTROLE, instant, jalons_du_jour, preuve_jalon
     from .rapprochement_reunions import aggreger
     day = now.astimezone(PARIS).date().isoformat()
-    reunions = list(reunions_du_jour(cache, day))
+    first, courses, _ = jalons_du_jour(cache, day)
     for phase, offset in PHASES.items():
-        expected = ontime = missed = 0
-        for reunion in reunions:
-            first = reunion['premier_depart']
-            if not first or now < first-offset-ANTICIPATION:
-                continue
-            expected += 1
-            proof = _load(cache/'jalons/reunions'/f"{reunion['reunion']}.json").get(phase, {})
-            ok = (proof.get('statut') == 'PUBLIE_A_TEMPS'
-                  and instant(proof.get('echeance')) == first-offset
-                  and (published := instant(proof.get('publication_utc'))) is not None
-                  and first-offset-ANTICIPATION <= published <= min(now, first-offset)
-                  and instant(proof.get('reference_utc')) == first
-                  and proof.get('courses_attendues') == sorted(c['code'] for c in reunion['attendues']))
-            ontime += int(ok)
-            missed += int(now > first-offset and not ok)
-        label = f'H-{phase[1:]}'
+        deadline = first - offset if first and courses else None
+        ouverte = bool(deadline and now >= deadline)
+        preuves = [_load(cache/'jalons'/f'{day}_{code}.json').get(phase, {}) for code in courses] if ouverte else []
+        ponctuel = bool(ouverte and all(preuve_jalon(proof, first, phase)
+                        and instant(proof['publication_utc']) <= min(now, deadline+PERIODE_CONTROLE)
+                        for proof in preuves))
+        label = f'Échéances · H-{phase[1:]} quotidien'
         operational.extend([
-            metric('Échéances · '+label+' ouvertes', expected, 'Réunions dont la fenêtre est ouverte aujourd’hui.'),
-            metric('Échéances · '+label+' publiées à temps', ontime, 'Toutes les courses attendues certifiées à temps.'),
-            metric('Échéances · '+label+' dépassées sans preuve à temps', missed, 'Réunions hors délai sans certificat ponctuel.')])
+            metric(label+' · Échéance UTC', deadline.isoformat() if deadline else '', 'Heure prévue du jalon quotidien.'),
+            metric(label+' · Ouvert', int(ouverte), 'Un jalon pour la journée de Paris, ancré sur le premier départ P1/P2.'),
+            metric(label+' · Publié dans les 5 min', int(ponctuel), 'Paires Direct/ML relues dans Sheets pour toutes les courses attendues.'),
+            metric(label+' · Dépassé sans preuve', int(bool(ouverte and now > deadline+PERIODE_CONTROLE and not ponctuel)),
+                   'Cinq minutes écoulées depuis le jalon quotidien sans preuve complète.')])
     rapprochements = [_load(path) for path in (cache/'rapprochements').glob('????-??-??_R*.json')]
     operational.append(metric('H+30 · Arrivées à reprendre',
                               sum(len(r.get('arrivees_a_reprendre', [])) for r in rapprochements),
@@ -501,11 +493,11 @@ def totaux_reference(metrics):
         totals['Moyenne de chevaux TOP3 retrouvés']=3
     from .echeances_production import PHASES
     for phase in PHASES:
-        phase = f'H-{phase[1:]}'
-        opened=value('Échéances · '+phase+' ouvertes')
+        label = f'Échéances · H-{phase[1:]} quotidien'
+        opened = value(label+' · Ouvert')
         if opened is not None:
-            totals['Échéances · '+phase+' publiées à temps']=opened
-            totals['Échéances · '+phase+' dépassées sans preuve à temps']=opened
+            totals[label+' · Publié dans les 5 min'] = opened
+            totals[label+' · Dépassé sans preuve'] = opened
     qualifying=value('Maturité ML · Observations qualifiantes')
     if qualifying is not None:
         totals.update({label: qualifying for label in metrics if label.startswith(

@@ -4,7 +4,7 @@ import json
 from urllib.parse import quote
 
 from dashboard.trot_analytics.dates import PARIS, cle_indicateur, depuis_nombre, indicateur_horodate, vers_nombre
-from .kpi_registre import PREFIXES_ANCIENNES_ECHEANCES
+from dashboard.trot_analytics.quality import est_jalon_archive
 
 TAB='Historique qualité'
 SOURCE_HEADERS=['Dimension','Indicateur','Valeur (automatique)','Définition / réserve','Total de référence (automatique)']
@@ -35,7 +35,7 @@ def planifier(source,existing,now):
         if len(row)<2 or not str(row[1] or '').strip():continue
         label=cle_indicateur(str(row[1]))
         # Les anciennes lignes restent visibles dans le registre, figées à leur dernier relevé.
-        if label.startswith(PREFIXES_ANCIENNES_ECHEANCES):
+        if est_jalon_archive(label):
             continue
         if label in labels:raise ValueError('INDICATEUR_KPI_EN_DOUBLE')
         labels.add(label)

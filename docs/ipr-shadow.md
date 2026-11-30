@@ -10,7 +10,7 @@ La moyenne est pondérée par la récence, la distance, l'hippodrome, la grande/
 
 ## Publication et mesure
 
-Les neuf colonnes IPR sont ajoutées à droite. Le statut d'usage contrôle l'italique des en-têtes et des cellules. Une note d'en-tête conserve la légende. Le registre présente la dernière version calculée avant départ. Une observation de préparation J+1 est signalée comme telle et ne constitue pas un TOP3 IPR. Seules les versions H-3/H-2 calculées dans la fenêtre et relues dans le registre avant le premier départ de la réunion sont figées pour l'évaluation prospective.
+Les neuf colonnes IPR sont ajoutées à droite. Le statut d'usage contrôle l'italique des en-têtes et des cellules. Une note d'en-tête conserve la légende. Le registre présente la dernière version calculée avant départ. Une observation de préparation J+1 est signalée comme telle et ne constitue pas un TOP3 IPR. Seules les versions H-3/H-2 calculées à partir de l’échéance quotidienne et relues dans le registre avant le départ de la course sont figées pour l'évaluation prospective.
 
 Le bilan glissant sur sept jours se trouve dans `ipr/bilan.json`. Il contient les détails par course, les segments, la fraîcheur, le taux de calcul, les champs manquants et l'écart de médiane entre semaines. Les comparaisons appariées exigent le même jalon, le même relevé, la même liste de partants et une arrivée PMU vérifiée. L'intervalle bootstrap porte sur les courses appariées.
 

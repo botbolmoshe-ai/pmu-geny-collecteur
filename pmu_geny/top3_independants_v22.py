@@ -40,18 +40,18 @@ def _form_score(participant):
     ranks=[int(re.match(r'\d+',t).group()) if t[0].isdigit() else 0 for t in series]
     return round(sum(points.get(r,0.0)*(1-0.12*i) for i,r in enumerate(ranks)),3)
 
-def calculer(cache, course, raw, now=None, clock=None, *, inclure_cotes=True):
+def calculer(cache, course, raw, now=None, clock=None, *, inclure_cotes=True, jalon=False):
     """Compatibilité des appels existants, avec publication du marché séparée."""
     now = now or datetime.now(timezone.utc)
     output = {}
     if inclure_cotes:
         collecter(cache, course, raw, now)
         output['cotes'] = calculer_cotes(cache, course, now, clock)
-    output['direct'] = _calculer_direct(cache, course, raw, now, clock)
+    output['direct'] = _calculer_direct(cache, course, raw, now, clock, jalon=jalon)
     return output
 
 
-def _calculer_direct(cache, course, raw, now, clock):
+def _calculer_direct(cache, course, raw, now, clock, *, jalon=False):
     depart=datetime.fromisoformat(course['depart'])
     if now.tzinfo is None or depart.tzinfo is None:raise ValueError('Fuseau obligatoire')
     if now>=depart:return 'APRES_DEPART'
@@ -126,7 +126,7 @@ def _calculer_direct(cache, course, raw, now, clock):
     except (KeyError, ValueError, TypeError):
         pass
     complete_list = expected is not None and len(all_numbers) == int(expected)
-    if old_usable and len(old_ranking) > len(ranking) and not (complete_list and len(eligible) < 3):
+    if not jalon and old_usable and len(old_ranking) > len(ranking) and not (complete_list and len(eligible) < 3):
         if known_np == set(old.get('non_partants_confirmes', [])):
             return 'ANCIEN_RELEVE_PLUS_COMPLET'
         ranking = old_ranking

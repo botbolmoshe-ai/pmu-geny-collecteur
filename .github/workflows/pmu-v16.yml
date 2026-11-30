@@ -7,8 +7,7 @@ on:
     paths:
       - 'pilotage/declencher-production-v21.txt'
   schedule:
-    # Tick léger ; cycle horaire ou rafraîchissement ciblé H-3/H-2 selon le plan.
-    - cron: '7,37 * * * *'
+    - cron: '*/5 * * * *'
       timezone: Europe/Paris
   workflow_dispatch:
     inputs:
@@ -73,7 +72,28 @@ env:
   TZ: Europe/Paris
 
 jobs:
+  controle-echeances:
+    if: github.event_name == 'schedule'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      executer: ${{ steps.echeances.outputs.executer }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pmu_geny
+            dashboard/trot_analytics
+            scripts
+      - id: echeances
+        name: Contrôler le programme et les obligations durables
+        run: bash scripts/controler_echeances_pmu.sh
+
   traiter-course:
+    needs: controle-echeances
+    if: always() && !cancelled() && (github.event_name != 'schedule' || needs.controle-echeances.outputs.executer == 'true' || needs.controle-echeances.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     concurrency:
@@ -114,33 +134,12 @@ jobs:
           print('COURSE ID',m.group(1))
           PYVALID
           python -m pmu_geny.persistance_production --restaurer
-      - name: Relever la couverture historique du jour
-        if: github.event_name == 'schedule'
-        continue-on-error: true
-        run: python -m pmu_geny.couverture_historique
-      - name: Planifier le cycle horaire et les echeances H-3 H-2
+      - name: Replanifier les obligations sous le verrou de publication
         id: plan
         env:
           FORCER_AUTO: ${{ github.event_name != 'schedule' && !inputs.secours }}
           MODE_PRODUCTION: ${{ inputs.mode || 'auto' }}
         run: python -m pmu_geny.echeances_production --cache cache_pmu
-      - name: Auditer le checkpoint du rattrapage historique
-        if: steps.plan.outputs.executer == 'true'
-        shell: bash
-        run: |
-          rapport=resultats/audit_checkpoint_rattrapage.json
-          if python -m pmu_geny.audit_checkpoint cache_pmu/rattrapage_historiques/bilan.json --seuil-heures 6 > "$rapport"; then
-            cat "$rapport"
-          else
-            code=$?
-            if [ "$code" -eq 1 ]; then
-              cat "$rapport"
-              echo "::warning::Le checkpoint de rattrapage contient des alertes. Voir le rapport d'audit."
-            else
-              rm -f "$rapport"
-              echo "::warning::L'audit du checkpoint de rattrapage n'a pas produit de rapport (code $code)."
-            fi
-          fi
       - name: Restaurer le cache du navigateur Playwright
         if: steps.plan.outputs.executer == 'true' && (inputs.mode == 'decouvrir' || inputs.mode == 'collecter')
         uses: actions/cache@v4
@@ -321,8 +320,12 @@ jobs:
       - name: Persister immédiatement les versions figées et les preuves
         if: always() && steps.plan.outputs.executer == 'true'
         run: python -m pmu_geny.persistance_production --cache cache_pmu
+      - name: Relever la couverture historique du jour
+        if: always() && steps.perimetre.outputs.mode == 'GLOBAL' && steps.persistance_finale.conclusion == 'success'
+        continue-on-error: true
+        run: python -m pmu_geny.couverture_historique
       - name: Relever les articles 24H au Trot avant les prochaines courses
-        if: always() && steps.publication.conclusion == 'success' && (steps.perimetre.outputs.mode == 'GLOBAL' || steps.perimetre.outputs.mode == 'JALONS' || steps.perimetre.outputs.mode == 'RAPPROCHEMENT')
+        if: always() && steps.publication.conclusion == 'success' && (steps.perimetre.outputs.mode == 'GLOBAL' || steps.perimetre.outputs.mode == 'RAPPROCHEMENT')
         continue-on-error: true
         run: timeout 45s python -m pmu_geny.avis_24h_trot --cache cache_pmu
       - name: Réparer les ferrures courantes après la publication globale
@@ -378,13 +381,12 @@ jobs:
           python -m pip install -q google-auth==2.43.0 requests
           python -m pmu_geny.sync_google_sheets
       - name: Archiver le plan et le controle de production
-        if: always()
+        if: always() && steps.plan.outputs.executer == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: pilotage-production-${{ github.run_id }}
           path: |
             resultats/plan_production.json
-            resultats/audit_checkpoint_rattrapage.json
             cache_pmu/qualite/dernier_controle_production.json
             cache_pmu/jalons/
             cache_pmu/rapprochements/

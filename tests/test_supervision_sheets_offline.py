@@ -32,7 +32,7 @@ class SupervisionTests(unittest.TestCase):
         self.assertEqual(rows['Cycle global J/J+1'][3], nombre_paris(prev))
         self.assertEqual(rows['Cycle global J/J+1'][6], 169)
         self.assertEqual(rows['Publication PMU'][2], 'Horodatage futur')
-        self.assertNotEqual(rows['Jalons H-3 / H-2'][3], rows['Cycle global J/J+1'][3])
+        self.assertNotEqual(rows['Jalon quotidien H-3'][3], rows['Cycle global J/J+1'][3])
 
     def test_une_preuve_anterieure_au_checkpoint_reste_visible(self):
         publication = self.now - timedelta(hours=3)
@@ -52,8 +52,8 @@ class SupervisionTests(unittest.TestCase):
 
     def test_tick_paris_change_de_jour_et_suit_le_passage_a_l_heure_d_ete(self):
         spring = datetime(2026, 3, 29, 0, 59, tzinfo=timezone.utc)
-        self.assertEqual(prochain_tick(spring, TICKS_PMU), '2026-03-29T01:07:00+00:00')
-        self.assertEqual(prochain_tick(spring, TICKS_PMU_JOUR), '2026-03-29T05:07:00+00:00')
+        self.assertEqual(prochain_tick(spring, TICKS_PMU), '2026-03-29T01:00:00+00:00')
+        self.assertEqual(prochain_tick(spring, TICKS_PMU_JOUR), '2026-03-29T05:00:00+00:00')
 
     def test_echeances_geny_affichees_aux_transitions_et_apres_pause(self):
         soir = datetime(2026, 11, 27, 19, 36, tzinfo=timezone.utc)

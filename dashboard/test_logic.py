@@ -20,7 +20,7 @@ class Tests(unittest.TestCase):
         early = {**late, 'Course R/C': 'R1C1', 'Départ (Paris)': '2026-11-17T12:30:00+01:00',
                  'Non-partant (NP)': 'NON_PARTANT'}
         row, = couverture_reunions({'late': [late], 'early': [early]}, now)
-        self.assertEqual(row['Temps avant H-2'], '30 min')
+        self.assertNotIn('Temps avant H-2', row)
         self.assertEqual(row['Partants confirmés'], 1)
         self.assertEqual(row['Historiques exploitables'], 1)
         self.assertEqual(row['Ferrures sourcées'], 1)

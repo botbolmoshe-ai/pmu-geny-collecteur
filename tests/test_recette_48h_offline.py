@@ -1,5 +1,6 @@
 """Recette PMU sur 48 heures virtuelles avec pannes aux interfaces réseau."""
 from datetime import datetime, timedelta, timezone
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -22,6 +23,21 @@ class Recette48h(TestCase):
             call({'Courses & Prévisions': {}}, scope='CYCLE_PMU', full_source=True, allow_structure=True),
             call({'Résultats & Analyse': {}}, scope='CYCLE_PMU', full_source=True, allow_structure=True),
         ])
+
+    def test_global_ne_publie_pas_un_top3_apres_depart(self):
+        engine = Mock()
+        now = datetime(2026, 11, 30, 12, tzinfo=timezone.utc)
+        future = (now + timedelta(minutes=1)).isoformat()
+        closed = {'heure_depart_paris': now.isoformat(), 'top3_direct_top3': 'OUI',
+                  'ml_top3': 'OUI', 'version_ml_utc': (now-timedelta(hours=2)).isoformat(),
+                  'non_partant': 'PARTANT'}
+        engine.source.return_value = {'Courses & Prévisions': {
+            'closed': closed, 'future': {**closed, 'heure_depart_paris': future}},
+            'Résultats & Analyse': {}}
+        publier_plan(engine, {'mode': 'GLOBAL'}, now=now)
+        rows = engine.synchroniser_tables.call_args_list[0].args[0]['Courses & Prévisions']
+        self.assertEqual(rows['closed'], {'heure_depart_paris': now.isoformat(), 'non_partant': 'PARTANT'})
+        self.assertEqual(rows['future']['ml_top3'], 'OUI')
 
     def test_preuve_jalon_reutilisable_si_onglet_resultats_en_echec(self):
         engine = Mock()
@@ -110,7 +126,7 @@ class Recette48h(TestCase):
     def test_jalon_avant_7h_et_global_restreint(self):
         with TemporaryDirectory() as tmp:
             cache = Path(tmp)
-            now = datetime(2026, 11, 24, 4, 56, tzinfo=timezone.utc)
+            now = datetime(2026, 11, 24, 5, 0, tzinfo=timezone.utc)
             date = now.date().isoformat()
             prod.sauver(cache/'sources_pmu'/f'programme_{date}.json', {'programme': [
                 {'code': 'R1C1', 'date': date, 'depart': f'{date}T09:00:00+01:00'}]})
@@ -211,43 +227,152 @@ class Recette48h(TestCase):
                         self.assertLess(prod.instant(prediction['calcul_utc']), prod.instant(prediction['depart']))
             print('RECETTE_CYCLE_PYTHON_48H', sorted(retries), checkpoints)
 
-    def test_cycles_globaux_dus_sur_trois_heures_de_jalons_concurrents(self):
+    def test_le_jalon_prend_la_priorite_sur_le_cycle_global(self):
         from pmu_geny.cycle_production import executer
 
         with TemporaryDirectory() as tmp:
             cache = Path(tmp)
             plan_path = cache/'plan.json'
-            start = datetime(2026, 11, 27, 10, tzinfo=timezone.utc)
-            day, tomorrow = '2026-11-27', '2026-11-28'
+            now = datetime(2026, 11, 27, 10, tzinfo=timezone.utc)
+            day = now.date().isoformat()
             meetings = [{'code': f'R{index+1}C1',
-                         'depart': (start+timedelta(hours=index+3)).isoformat()} for index in range(3)]
-            initial = start - timedelta(hours=1)
-            prod.sauver(cache/'orchestration/production_etat.json', {'dernier_global_publie_utc':initial.isoformat()})
+                         'depart': (now+timedelta(hours=index+3)).isoformat()} for index in range(3)]
             prod.sauver(cache/'sources_pmu'/f'programme_{day}.json',
-                        {'date_controle_utc':initial.isoformat(), 'programme':meetings})
+                        {'date_controle_utc': now.isoformat(), 'programme': meetings})
 
-            def acquisition(cache, date, selection, *args, now, actualiser_plan=None, **kwargs):
-                self.assertEqual(selection, [])
-                prod.sauver(cache/'sources_pmu'/f'programme_{date}.json',
-                            {'date_controle_utc':now.isoformat(), 'programme':meetings if date == day else []})
-                if actualiser_plan:
-                    self.assertTrue(actualiser_plan())
+            def acquisition(cache, date, selection, *args, actualiser_plan=None, **kwargs):
+                self.assertEqual(selection, ['R1C1', 'R2C1', 'R3C1'])
+                self.assertEqual(actualiser_plan(), selection)
+                self.assertTrue(kwargs['prioritaire'])
 
-            for index in range(3):
-                now = start + timedelta(hours=index)
-                with self.subTest(now=now), patch('pmu_geny.cycle_production.run', side_effect=acquisition) as run:
-                    plan = prod.planifier(cache, now)
-                    self.assertTrue(plan['global_du'])
-                    self.assertEqual(plan['mode'], 'JALONS')
-                    prod.sauver(plan_path, plan)
-                    executer(cache, plan_path, lambda: now)
-                    self.assertEqual([call.args[1] for call in run.call_args_list], [day, tomorrow])
-                    effective = prod.lire(plan_path)
-                    self.assertEqual(effective['mode'], 'GLOBAL')
-                    self.assertTrue(effective['jalons_dus'])
-                    report = prod.enregistrer_publication(cache, now, effective, True,
-                        sheets={'lecture_utc':now.isoformat(), 'courses':{}})
-                    self.assertEqual(report['global']['statut'], 'PUBLIE')
-                    checkpoint = prod.lire(cache/'orchestration/production_etat.json')
-                    self.assertEqual(checkpoint['dernier_global_publie_utc'], now.isoformat())
-                    self.assertNotIn('dernier_jalon_publie_utc', checkpoint)
+            with patch('pmu_geny.cycle_production.run', side_effect=acquisition) as run:
+                plan = prod.planifier(cache, now)
+                self.assertTrue(plan['global_du'])
+                self.assertEqual(plan['mode'], 'JALONS')
+                prod.sauver(plan_path, plan)
+                executer(cache, plan_path, lambda: now)
+                self.assertEqual([call.args[1] for call in run.call_args_list], [day])
+                self.assertEqual(prod.lire(plan_path)['mode'], 'JALONS')
+
+    def test_rejeu_du_30_novembre_couvre_deux_reunions_et_reprend_une_ecriture_sheets(self):
+        from pmu_geny.auto_v18 import BASE, programme_diagnostic
+        from pmu_geny.cycle_ml_actif import entrainer
+        from pmu_geny.cycle_production import executer
+        from pmu_geny.moteur_sheets import SynchroniseurSheets
+        from test_v26_chaine_offline import Response, SheetsSession
+
+        with TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            plan_path = cache/'plan.json'
+            day = '2026-11-30'
+            first = datetime.fromisoformat(f'{day}T12:15:00+01:00')
+            second = datetime.fromisoformat(f'{day}T13:55:00+01:00')
+            now = datetime.fromisoformat(f'{day}T09:37:00+01:00')
+            calls = []
+
+            def course(depart):
+                return {'numOrdre': 1, 'heureDepart': int(depart.timestamp()*1000), 'libelle': 'Prix test',
+                        'nombreDeclaresPartants': 8, 'specialite': 'TROT_ATTELE',
+                        'montantPrix': 18000, 'distance': 2700}
+
+            programme = {'programme': {'reunions': [
+                {'numOfficiel': n, 'pays': 'FRA', 'hippodrome': {'libelleLong': hip}, 'courses': [course(depart)]}
+                for n, hip, depart in ((6, 'Nantes', first), (1, 'Vincennes', second))
+            ]}}
+            retenues, stats = programme_diagnostic(programme, day)
+            self.assertEqual([(c['code'], c['priorite_metier']) for c in retenues], [('R6C1', 'P2'), ('R1C1', 'P1')])
+            prod.sauver(cache/'sources_pmu'/f'programme_{day}.json',
+                        {'programme': retenues, 'inventaire_reunions': stats['inventaire_reunions']})
+            # Un modèle expérimental peut être chargé sans historique Geny sur les courses du jour.
+            previous = '2026-11-29'
+            prod.sauver(cache/'ml/instantanes'/f'{previous}_R1C1.json',
+                        {'date': previous, 'code': 'R1C1', 'depart': f'{previous}T12:00:00+00:00',
+                         'capture_utc': f'{previous}T10:00:00+00:00',
+                         'chevaux': [{'numero': n, 'features': {'pmu_score_direct': n, 'age_ans': 5}}
+                                     for n in range(1, 5)]})
+            prod.sauver(cache/'arrivees'/f'{previous}_R1C1.json',
+                        {'date': previous, 'course': 'R1C1', 'verifie_utc': f'{previous}T13:00:00+00:00',
+                         'arrivee': [{'numero': n, 'rang': n} for n in (1, 2, 3)]})
+            entrainer(cache, now-timedelta(minutes=30))
+            np = set()
+
+            def pmu(url):
+                calls.append(url)
+                if url == BASE + '30112026':
+                    return programme
+                self.assertTrue(url.endswith('/participants'))
+                return {'participants': [
+                    {'numPmu': n, 'nom': f'Cheval {n}', 'nonPartant': n in np,
+                     'age': 5, 'sexe': 'HONGRES', 'gainsCarriere': n*10000, 'musique': '1a2a3a'}
+                    for n in range(1, 9)]}
+
+            tab = 'Courses & Prévisions'
+            headers = ('course_key', 'numero', 'date_course', 'rncn', 'cheval', 'non_partant',
+                       'top3_direct_rang', 'top3_direct_top3', 'top3_direct_utc',
+                       'ml_rang', 'ml_top3', 'version_ml_utc')
+            class Registre(SheetsSession):
+                def post(self, url, **kwargs):
+                    if 'requests' in kwargs['json']:
+                        return Response({})
+                    return super().post(url, **kwargs)
+
+            session = Registre()
+            session.tables[tab] = [list(headers)]
+            session.tables['Résultats & Analyse'] = [['course_key']]
+            engine = SynchroniseurSheets(cache, 'recette-quotidienne', session=session)
+
+            def cycle(phase):
+                plan = prod.planifier(cache, now)
+                self.assertEqual(plan['selection'], ['R6C1', 'R1C1'])
+                self.assertEqual({item['phase'] for item in plan['jalons_dus']}, {phase})
+                prod.sauver(plan_path, plan)
+                executer(cache, plan_path, lambda: now)
+                return prod.lire(plan_path)
+
+            def publication(plan, relire):
+                with patch.object(engine, 'source', side_effect=lambda: source_rows(cache, now=now)):
+                    publier_plan(engine, plan, now=now)
+                if not relire:
+                    return prod.enregistrer_publication(cache, now, plan, False)
+                preuve = prod.preuves_sheets(engine.lire_courses(engine.metadata()), now)
+                return prod.enregistrer_publication(cache, now, plan, True, sheets=preuve)
+
+            with patch('pmu_geny.auto_v18.get_json', side_effect=pmu), patch(
+                    'socket.socket.connect', side_effect=AssertionError('réseau interdit')):
+                plan = cycle('H3')
+                self.assertEqual(len(calls), 3)
+                publication(plan, False)
+                self.assertEqual(len(session.tables[tab]), 17)
+                self.assertFalse((cache/'jalons/2026-11-30_R6C1.json').exists())
+                writes = len(session.writes)
+                now += timedelta(minutes=5)
+                plan = cycle('H3')
+                self.assertTrue(all('tentative_utc' in item for item in plan['jalons_dus']))
+                self.assertEqual(len(calls), 4)
+                h3 = publication(plan, True)['jalons_quotidiens']['jalons']['H3']
+                self.assertEqual(h3['statut'], 'PUBLIE_EN_RETARD')
+                self.assertEqual(len(session.writes), writes)
+                self.assertEqual(len(session.tables[tab]), 17)
+
+                key = f'{day}_R6C1'
+                version_h3 = (cache/'jalons'/f'{key}.json').read_bytes()
+                now = datetime.fromisoformat(f'{day}T10:15:00+01:00')
+                np.add(1)
+                plan = cycle('H2')
+                report = publication(plan, True)
+                self.assertEqual(report['jalons_quotidiens']['jalons']['H2']['statut'], 'PUBLIE_A_TEMPS')
+                cert = prod.lire(cache/'jalons'/f'{key}.json')
+                self.assertEqual(prod.lire(cache/cert['H2']['versions']['ml']['fichier'])['top3'][0]['numero'], 2)
+                self.assertEqual(cert['H3'], json.loads(version_h3)['H3'])
+                self.assertFalse(prod.planifier(cache, now)['jalons_dus'])
+                now = datetime.fromisoformat(f'{day}T11:00:00+01:00')
+                np.add(2)
+                saved_h2 = (cache/'jalons'/f'{key}.json').read_bytes()
+                # Le contrôle ultérieur des NP conserve les deux preuves de jalon.
+                from pmu_geny.auto_v18 import run
+                with patch('pmu_geny.contexte_meteo_v20.collecter_meteo', return_value='TEST'), patch(
+                        'pmu_geny.sources_experts_v23.collecter', return_value='TEST'):
+                    run(cache, day, [], 0, max_discoveries=0, now=now, production=True)
+                self.assertEqual((cache/'jalons'/f'{key}.json').read_bytes(), saved_h2)
+                direct = prod.lire(cache/'pronostics'/f'{key}_direct.json')
+                self.assertEqual(direct['non_partants_confirmes'], [1, 2])
