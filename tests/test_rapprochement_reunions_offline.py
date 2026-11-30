@@ -70,6 +70,10 @@ class RapprochementReunionsTests(TestCase):
         network.assert_not_called()
         production.enregistrer_publication(self.cache, now, plan, True,
                                             sheets={'lecture_utc': now.isoformat(), 'rapprochements_verifies': ['2026-11-21_R1']})
+        retrospective_path = self.cache/'qualite/retrospectives'/f'{self.day}.json'
+        premiere_course = production.lire(retrospective_path)['courses']
+        self.assertEqual(list(premiere_course), ['R1C1'])
+        self.assertEqual(premiere_course['R1C1']['lecture_sheets_utc'], now.isoformat())
         later = now + timedelta(minutes=5)
         self.assertEqual(first['prochaine_reprise_utc'], later.isoformat())
         self.assertEqual(rapprochement.planifier_rapprochements(self.cache, later-timedelta(seconds=1)), [])
@@ -95,6 +99,9 @@ class RapprochementReunionsTests(TestCase):
         final = production.lire(result_path)
         self.assertEqual(final['premiere_lecture_sheets_utc'], now.isoformat())
         self.assertEqual(final['courses']['R1C2']['lecture_sheets_utc'], later.isoformat())
+        courses_relues = production.lire(retrospective_path)['courses']
+        self.assertEqual(courses_relues['R1C1'], premiere_course['R1C1'])
+        self.assertEqual(courses_relues['R1C2']['lecture_sheets_utc'], later.isoformat())
 
     def test_deux_echeances_distinctes_et_priorite_sur_global_et_geny(self):
         from pmu_geny.cycle_production import executer

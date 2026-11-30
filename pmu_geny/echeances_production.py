@@ -591,7 +591,10 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
     if courses_confirmees or resultats_confirmes:
         avancer('derniere_publication_pmu_utc', observation)
     report['rapprochements'] = []
-    if plan.get('rapprochements_dus') and plan.get('mode') in ('RAPPROCHEMENT', 'GLOBAL', 'JALONS'):
+    if plan.get('rapprochements_dus') and mode in ('RAPPROCHEMENT', 'GLOBAL', 'JALONS'):
+        from .rapprochement_reunions import DELAI, hippodrome_concordant
+        from .retrospective_production import enregistrer_courses_relues
+
         for item in plan.get('rapprochements_dus', []):
             path = cache/'rapprochements'/f"{item['reunion']}.json"
             record = lire(path)
@@ -601,7 +604,6 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                 # légitimement : ne pas faire échouer la certification.
                 current = next((r for r in reunions_du_jour(cache, item['date'])
                                 if r['reunion'] == item['reunion']), None)
-                from .rapprochement_reunions import DELAI
                 if current and current['dernier_depart'] and now < current['dernier_depart'] + DELAI:
                     report['rapprochements'].append({
                         'reunion': item['reunion'], 'statut': 'DIFFERE_DEPART_REPORTE',
@@ -609,8 +611,6 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                     continue
                 report['erreurs'].append({'reunion': item['reunion'], 'motif': 'RAPPROCHEMENT_NON_DEMARRE'})
                 continue
-            from .rapprochement_reunions import hippodrome_concordant
-
             if not hippodrome_concordant(record, item.get('hippodrome')):
                 report['erreurs'].append({'reunion': item['reunion'], 'motif': 'HIPPODROME_ARCHIVE_DIVERGENT'})
                 continue
@@ -628,6 +628,8 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                         course.setdefault('lecture_sheets_utc', observation.isoformat())
                         record['premiere_lecture_sheets_utc'] = (
                             record.get('premiere_lecture_sheets_utc') or observation.isoformat())
+                # Le cycle persiste le certificat et sa rétrospective ensemble.
+                enregistrer_courses_relues(cache, item['reunion'], record, os.getenv('GITHUB_RUN_ID'))
                 sauver(path, record)
             if relu:
                 avancer('dernier_rapprochement_publie_utc', observation)

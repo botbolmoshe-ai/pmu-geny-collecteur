@@ -29,6 +29,29 @@ def bilan_a_produire(cache, jour, now):
             and (not stamp or now >= stamp + timedelta(hours=1)))
 
 
+def enregistrer_courses_relues(cache, identifiant, record, run_id):
+    path = cache/fichier(identifiant.split('_', 1)[0])
+    bilan = lire(path)
+    courses = bilan.get('courses', {})
+    updates = {}
+    for code, course in record.get('courses', {}).items():
+        if course['statut'] != 'ARRIVEE_OFFICIELLE':
+            continue
+        lecture = course.get('lecture_sheets_utc') or record['publication_sheets_utc']
+        if courses.get(code, {}).get('lecture_sheets_utc') == lecture:
+            continue
+        updates[code] = {
+            'reunion': identifiant, 'echeance': record.get('echeance'),
+            'declenchement_utc': record.get('declenchement_utc'),
+            'lecture_sheets_utc': lecture, 'rapproche_utc': course.get('rapproche_utc'),
+            'statut': course['statut'], 'versions_evaluees': sorted(course.get('scores', {})),
+            'scores': {label: score['hits_top3'] for label, score in course.get('scores', {}).items()},
+            'top3_attendu': course.get('top3_attendu', False), 'run': run_id,
+        }
+    if updates:
+        sauver(path, {**bilan, 'courses': {**courses, **updates}})
+
+
 def enregistrer_cycle(cache, plan, now, *, run_id, tentative, source, etapes):
     jour = plan['date']
     rapport = lire(cache/'qualite/dernier_controle_production.json')
@@ -64,26 +87,9 @@ def enregistrer_cycle(cache, plan, now, *, run_id, tentative, source, etapes):
         if not identifiant or not reunion.get('lecture_confirmee') or not reunion.get('publication_sheets_utc'):
             continue
         jour_reunion = identifiant.split('_', 1)[0]
-        path = cache/fichier(jour_reunion)
-        bilan = lire(path)
         record = lire(cache/'rapprochements'/f'{identifiant}.json')
-        for code, course in record.get('courses', {}).items():
-            courses = bilan.setdefault('courses', {})
-            if course['statut'] != 'ARRIVEE_OFFICIELLE':
-                continue
-            lecture = course.get('lecture_sheets_utc') or reunion['publication_sheets_utc']
-            if courses.get(code, {}).get('lecture_sheets_utc') == lecture:
-                continue
-            courses[code] = {
-                'reunion': identifiant, 'echeance': record.get('echeance'),
-                'declenchement_utc': record.get('declenchement_utc'),
-                'lecture_sheets_utc': lecture, 'rapproche_utc': course.get('rapproche_utc'),
-                'statut': course['statut'], 'versions_evaluees': sorted(course.get('scores', {})),
-                'scores': {label: score['hits_top3'] for label, score in course.get('scores', {}).items()},
-                'top3_attendu': course.get('top3_attendu', False), 'run': run_id,
-            }
-        sauver(path, bilan)
-        if bilan.get('cloture_utc'):
+        enregistrer_courses_relues(cache, identifiant, record, run_id)
+        if lire(cache/fichier(jour_reunion)).get('cloture_utc'):
             cloturer(cache, jour_reunion, now)
 
 
