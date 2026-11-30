@@ -115,6 +115,7 @@ def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
         tomorrow = today + timedelta(days=1)
         run(cache, tomorrow.isoformat(), [], 0, max_discoveries=0, now=clock(),
             selection_complete=True, clock=clock, production=True)
+        suivre_rapprochements(cache, clock())
 
 
 def suite_rapprochement_due(cache, plan, now):

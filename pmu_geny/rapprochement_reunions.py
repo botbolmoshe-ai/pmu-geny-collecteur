@@ -92,13 +92,15 @@ def rapprochement_termine(reunion, record, courses=None):
 
 
 def suivre_rapprochements(cache, now):
-    """Conserver les réunions observées avant leur échéance, même après J+1."""
+    """Conserver les réunions de J et J+1 dès la capture du programme."""
     cache = Path(cache)
     path = cache / ATTENTES
     previous = lire(path)
     pending = set(previous)
-    day = now.astimezone(PARIS).date().isoformat()
-    reunions = {r['reunion']: r['courses'] for r in reunions_du_jour(cache, day)}
+    day = now.astimezone(PARIS).date()
+    dates = (day, day + timedelta(days=1))
+    reunions = {r['reunion']: r['courses']
+                for date in dates for r in reunions_du_jour(cache, date.isoformat())}
     pending.update(reunions)
     current = {key: True for key in sorted(pending)
                if not rapprochement_termine(key, lire(cache/'rapprochements'/f'{key}.json'), reunions.get(key))}

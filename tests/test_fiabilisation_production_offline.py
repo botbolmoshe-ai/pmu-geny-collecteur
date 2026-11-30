@@ -105,7 +105,8 @@ class ProductionTests(unittest.TestCase):
 
     def test_h30_survit_a_une_interruption_de_plus_de_36_heures(self):
         self.creer_programme()
-        resultats.suivre_rapprochements(self.cache, self.premier)
+        # Le programme a été prévu à J-1 et aucun runner ne tourne le jour J.
+        resultats.suivre_rapprochements(self.cache, self.premier - timedelta(days=1))
         now = self.premier + timedelta(days=3)
         due, = resultats.planifier_rapprochements(self.cache, now)
         self.assertEqual(due['reunion'], f'{self.jour}_R16')
