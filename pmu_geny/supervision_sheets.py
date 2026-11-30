@@ -13,7 +13,7 @@ from .echeances_production import (
     PERIODE_CONTROLE, PHASES, creneau_nocturne, etat_cooldown_geny, instant, jalons_du_jour, lire, planifier, reunions_du_jour,
 )
 from .retrospective_production import DOSSIER, fichier
-from .rapprochement_reunions import ATTENTES, rapprochement_termine, suivi_reunion
+from .rapprochement_reunions import ATTENTES, hippodrome_concordant, rapprochement_termine, suivi_reunion
 
 SUPERVISION = 'PMU_DATA'
 REFERENTIEL = 'Referentiel_pmu_data'
@@ -203,7 +203,10 @@ def lignes_supervision(cache, now):
             statut = ('Certifié' if complete else 'Programme incohérent' if not due else
                       'Prévu' if now < due else 'À rapprocher' if not record else
                       'À relire dans Sheets' if not suivi['publication_sheets_utc'] else 'Arrivées partielles')
-            if retard is not None and retard > PERIODE_CONTROLE.total_seconds():
+            if not hippodrome_concordant(record, suivi['hippodrome']):
+                statut = 'Hippodrome divergent'
+            elif ((retard is not None and retard > PERIODE_CONTROLE.total_seconds())
+                  or (retard is None and due and now > due + PERIODE_CONTROLE)):
                 statut += ' · hors délai'
             debut = instant(suivi['dernier_demarrage_utc'])
             fin = instant(suivi['fin_utc'])

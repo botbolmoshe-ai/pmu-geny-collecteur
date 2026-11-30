@@ -609,6 +609,11 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                     continue
                 report['erreurs'].append({'reunion': item['reunion'], 'motif': 'RAPPROCHEMENT_NON_DEMARRE'})
                 continue
+            from .rapprochement_reunions import hippodrome_concordant
+
+            if not hippodrome_concordant(record, item.get('hippodrome')):
+                report['erreurs'].append({'reunion': item['reunion'], 'motif': 'HIPPODROME_ARCHIVE_DIVERGENT'})
+                continue
             fin = instant(record.get('fin_utc'))
             relu = (resultats_confirmes and item['reunion'] in sheets.get('rapprochements_verifies', [])
                     and (not fin or fin <= observation))

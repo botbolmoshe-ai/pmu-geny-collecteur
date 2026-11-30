@@ -78,8 +78,14 @@ def depart_archive(cache, key, method, proof, identite):
     return None
 
 
+def hippodrome_concordant(record, hippodrome):
+    archive = record.get('hippodrome')
+    return not archive or not hippodrome or archive.strip().casefold() == hippodrome.strip().casefold()
+
+
 def rapprochement_termine(reunion, record, courses=None):
-    return (record.get('statut') == 'COMPLET' and record.get('publication_sheets_utc')
+    hippodrome = next((course['hippodrome'] for course in courses or [] if course.get('hippodrome')), None)
+    return (hippodrome_concordant(record, hippodrome) and record.get('statut') == 'COMPLET' and record.get('publication_sheets_utc')
             and inventaire_confirme(record) and not relecture_preuves_due(reunion, record)
             and (courses is None or 'courses' not in record
                  or set(record['courses']) == {c['code'] for c in courses}))
@@ -252,8 +258,7 @@ def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
                 retry and started < retry):
             continue
         hippodrome = item.get('hippodrome') or reunion['hippodrome']
-        old_hippodrome = old.get('hippodrome')
-        if old_hippodrome and hippodrome and old_hippodrome.casefold() != hippodrome.casefold():
+        if not hippodrome_concordant(old, hippodrome):
             continue
         url = BASE + datetime.fromisoformat(date).strftime('%d%m%Y')
         programme_path = cache/'sources_pmu'/f'programme_{date}.json'
