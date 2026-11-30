@@ -42176,7 +42176,7 @@
       "course_url": "https://www.geny.com/course/1698684/partants-pronostics",
       "numero": "13",
       "engagement": "2026-11-15_R4C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-29_R5C7",
@@ -42196,7 +42196,10 @@
       "historique_complet_au_utc": "2026-11-29T13:00:00.986037+00:00",
       "cible_equivalente_a": "contexte:37a73eb0431f96b68c9095cf",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:37a73eb0431f96b68c9095cf"
+      "autre_contexte_meme_nom": "contexte:37a73eb0431f96b68c9095cf",
+      "rattrapage_complet_au_utc": "2026-11-29T13:00:00.986037+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:1e7e96aee21d9e508a282190": {
       "nom": "HELIOS DJEMA",
@@ -58019,7 +58022,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C7",
@@ -58041,7 +58044,33 @@
       "preuve_identite": "CAPTURE_GENY",
       "nombre_performances": 78,
       "historique_complet_au_utc": "2026-11-29T13:00:00.986037+00:00",
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 0,
+          "cellules_actualisees": 0,
+          "lignes_source": 78,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 0,
+            "lignes_avant": 47112,
+            "cles_avant": 47112,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 4712,
+            "import_initial_explicite": false,
+            "lignes_attendues": 47112,
+            "lignes_apres": 47112,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-11-30T02:32:41.828856+00:00",
+      "erreur": "",
+      "rattrapage_complet_au_utc": "2026-11-29T13:00:00.986037+00:00",
+      "ajouts_confirmes": 0
     },
     "contexte:b0cfa164bfd3784b33c899c9": {
       "nom": "HELIOS DJEMA",
@@ -81302,12 +81331,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1411,
-    "cibles_restantes": 1173,
+    "cibles_completees": 1413,
+    "cibles_restantes": 1171,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1257,
+    "travaux_distincts_restants": 1256,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 829,
+    "carrieres_distinctes_a_completer": 828,
     "identifiants_sans_carriere_complete": 133,
     "contextes_distincts_sans_identifiant": 686,
     "noms_distincts_sans_identifiant": 682,
@@ -81315,7 +81344,7 @@
     "identites_non_resolues": 980,
     "liens_a_resoudre": 76,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 10,
+    "synchronisations_en_attente": 8,
     "ajouts_confirmes": 8366,
     "tentatives_collecte": 0,
     "captures_validees": 0,
@@ -81324,7 +81353,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-11-30T02:29:10.566580+00:00",
-  "maj_utc": "2026-11-30T02:32:23.695523+00:00",
+  "maj_utc": "2026-11-30T02:32:41.852505+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 23,
@@ -83224,10 +83253,10 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-11-30T02:29:10.566580+00:00",
-    "controle_utc": "2026-11-30T02:32:23.695523+00:00",
+    "controle_utc": "2026-11-30T02:32:41.852505+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
-    "chevaux_confirmes_sheets": 10,
+    "chevaux_confirmes_sheets": 11,
     "performances_ajoutees_et_confirmees_sheets": 0,
     "requetes_http_geny": 0,
     "requetes_geny_par_ressource": {},
@@ -83237,7 +83266,7 @@
     "duree_acces_geny_secondes": 0.0,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
-    "carrieres_publiees_par_heure_cycle": 186.4,
+    "carrieres_publiees_par_heure_cycle": 187.42,
     "refus_geny": {
       "403": 0,
       "429": 0
