@@ -128963,7 +128963,30 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-12-01T14:05:00+00:00",
       "premier_depart_reunion_utc": "2026-12-01T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "collecte": "A_REPRENDRE",
+      "geny": {
+        "id": "2907944",
+        "nom": "Oloroso",
+        "url_geny": "https://www.geny.com/cheval/2907944-oloroso/course/1701586",
+        "nationalite_geny": null,
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "id": "2907944",
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-01T03:18:04.972457+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-11-30T21:18:04.972468+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2026-12-01_R1C3_1/1796073479994127210/resultat.json"
+      }
     },
     "2026-12-01_R1C3_2": {
       "nom": "OREGON TRAIL",
@@ -131282,13 +131305,13 @@
     }
   },
   "passage_utc": "2026-11-30T21:16:03.339183+00:00",
-  "maj_utc": "2026-11-30T21:17:57.885247+00:00",
+  "maj_utc": "2026-11-30T21:18:04.986668+00:00",
   "bilan": {
     "chevaux_suivis": 4215,
-    "tentatives_collecte": 3,
+    "tentatives_collecte": 4,
     "captures_validees": 3,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3827
   },
@@ -131769,27 +131792,27 @@
   "sync_kpi_utc": "2026-11-30T21:12:41.701218+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-11-30T21:16:03.339183+00:00",
-    "controle_utc": "2026-11-30T21:17:57.885247+00:00",
+    "controle_utc": "2026-11-30T21:18:04.986668+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "chevaux_confirmes_sheets": 3,
     "performances_ajoutees_et_confirmees_sheets": 27,
-    "requetes_http_geny": 74,
+    "requetes_http_geny": 90,
     "requetes_geny_par_ressource": {
-      "document": 3,
+      "document": 6,
       "stylesheet": 2,
-      "script": 52,
+      "script": 63,
       "font": 3,
-      "fetch": 6,
+      "fetch": 8,
       "image": 8
     },
-    "ressources_geny_servies_du_cache_http": 114,
+    "ressources_geny_servies_du_cache_http": 218,
     "attente_inter_chevaux_secondes": 5.89,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 15.13,
+    "duree_acces_geny_secondes": 20.11,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 94.29,
-    "carrieres_publiees_par_heure_cycle": 94.29,
+    "carrieres_validees_par_heure_cycle": 88.78,
+    "carrieres_publiees_par_heure_cycle": 88.78,
     "refus_geny": {
       "403": 0,
       "429": 0
