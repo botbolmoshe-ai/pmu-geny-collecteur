@@ -30,6 +30,10 @@ def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
     plan = lire(plan_path)
     now = clock()
     mode = plan['mode']
+    if mode == 'PREPARATION_J1':
+        run(cache, plan['preparation_j1']['date'], [], 0, now=now, clock=clock,
+            preparation_seule=True, actualiser_partants=True)
+        return None
     if mode == 'BILAN':
         return None
     if mode == 'RAPPROCHEMENT':
@@ -126,7 +130,7 @@ def suite_rapprochement_due(cache, plan, now):
         return False
     fresh = planifier(cache, now)
     return (fresh['executer'] and not fresh['rapprochements_dus']
-            and fresh['mode'] in {'GLOBAL', 'JALONS', 'PREPARATION_JOUR'})
+            and fresh['mode'] in {'GLOBAL', 'JALONS', 'PREPARATION_JOUR', 'PREPARATION_J1'})
 
 
 def _versions_calcul(cache, key, depart):

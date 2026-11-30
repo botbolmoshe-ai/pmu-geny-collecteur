@@ -5,7 +5,7 @@ Geny reste optionnel et soumis à sa politique de refus/cooldown. Aucune
 prévision ni arrivée n'est inventée quand les données sont indisponibles.
 """
 from __future__ import annotations
-import argparse, json, os, re, sys, unicodedata
+import argparse, hashlib, json, os, re, sys, unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -222,7 +222,7 @@ def update_np(cache, course, manifest, pmu_data):
                                        'nouveau':r['statut_participation']} for r in rows if old.get(r['numero'],{}).get('statut_participation')!=r['statut_participation']]}
     save(target,doc);return doc
 
-def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto', max_discoveries:int=2, now=None, selection_complete=None, clock=None, priorites=(), production=False, prioritaire=False, actualiser_plan=None, preparation_seule=False, reprises_jalons=()):
+def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto', max_discoveries:int=2, now=None, selection_complete=None, clock=None, priorites=(), production=False, prioritaire=False, actualiser_plan=None, preparation_seule=False, reprises_jalons=(), actualiser_partants=False):
     if clock is None:
         clock=(lambda:now) if now is not None else (lambda:datetime.now(PARIS))
     now=now or clock()
@@ -305,16 +305,34 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         return participants_by_course[code]
 
     if preparation_seule:
-        from .echeances_production import profil_preparation_disponible
-        from .partants_actuels_v21 import enregistrer
+        from .echeances_production import course_annulee, profil_preparation_disponible
+        from .partants_actuels_v21 import enregistrer, extraire_partants
 
         erreurs_partants = []
         for course in courses:
-            if profil_preparation_disponible(cache, date, course, clock()):
+            if course_annulee(course) or not avant_depart(course, clock()):
+                continue
+            profil_ok = profil_preparation_disponible(cache, date, course, clock())
+            if profil_ok and not actualiser_partants:
                 continue
             raw, observed, error = charger_participants(course['code'])
-            if error or enregistrer(cache, course, raw, observe=observed) != 'PARTANTS_ACTUELS_ENREGISTRES':
+            if error:
                 erreurs_partants.append(course['code'])
+                continue
+            if actualiser_partants:
+                champs = extraire_partants(raw, course=course)
+                empreinte = hashlib.sha256(json.dumps(champs, sort_keys=True).encode()).hexdigest()
+                path = cache/'partants_actuels'/f"{date}_{course['code']}.json"
+                if profil_ok and empreinte == (load(path) or {}).get('empreinte_pmu'):
+                    continue
+                declares = course.get('nombre_declares')
+                if not champs or (declares and len(champs) != declares):
+                    erreurs_partants.append(course['code'])
+                    continue
+            if enregistrer(cache, course, raw, observe=observed) != 'PARTANTS_ACTUELS_ENREGISTRES':
+                erreurs_partants.append(course['code'])
+            elif actualiser_partants:
+                save(path, {**load(path), 'empreinte_pmu': empreinte})
         controle['partants_a_reprendre'] = erreurs_partants
         save(cache/'sources_pmu'/f'diagnostic_{date}.json', controle)
         return controle

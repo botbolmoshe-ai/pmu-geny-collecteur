@@ -7,7 +7,7 @@ from .echeances_production import FRAICHEUR_PREPARATION_NOCTURNE, pause_geny_act
 from .liaison_chevaux_v22 import nom_normalise
 
 
-def evaluer(cache, now, state=None, *, nocturne=False):
+def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
     cache=Path(cache);state=state or inc.lire(cache/inc.QUEUE,{'chevaux':{}})
     local = now.astimezone(PARIS)
     today = local.date()
@@ -18,6 +18,8 @@ def evaluer(cache, now, state=None, *, nocturne=False):
     demain = today + timedelta(days=1)
     fraicheur = FRAICHEUR_PREPARATION_NOCTURNE if nocturne else timedelta(hours=6)
     for day in (today, demain):
+        if date_cible is not None and str(day) != date_cible:
+            continue
         program=inc.lire(cache/'sources_pmu'/f'programme_{day}.json')
         stamp=inc.instant(program.get('date_controle_utc'))
         if not stamp or not timedelta(0)<=now-stamp<=fraicheur:

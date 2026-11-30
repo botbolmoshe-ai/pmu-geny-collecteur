@@ -116,6 +116,15 @@ jobs:
           esac
           if [ "$CRENEAU_PLANIFIE" != 'manuel' ] && [ "$CRENEAU_PLANIFIE" != "$creneau" ]; then
             echo "ACQUISITION_PLANIFIEE_HORS_CRENEAU $CRENEAU_PLANIFIE"
+            python - <<'PYRELAIS'
+          from datetime import datetime, timezone
+          import os
+          from pmu_geny.echeances_production import planifier
+
+          if planifier('cache_pmu', datetime.now(timezone.utc))['secours_pmu']:
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                  print('secours_pmu=true', file=out)
+          PYRELAIS
             exit 0
           fi
           if [ "$ACQUISITION_INDEPENDANTE" = 'true' ]; then

@@ -60,6 +60,11 @@ class RecensementTests(unittest.TestCase):
             cache = Path(temp)
             sortie = cache/'actions'
             maintenant = datetime(2026, 11, 28, 18, 36, tzinfo=timezone.utc)
+            obligation = echeances.obligation_j1(cache, maintenant)
+            inc.ecrire(cache/echeances.fichier_j1(obligation['date']), {
+                'creneau': obligation['creneau'], 'controle_utc': maintenant.isoformat(),
+                'publication_complete': True,
+            })
             args = ['historiques_incrementaux', '--cache', temp, '--date-courses', '2026-11-27',
                     '--hippodrome', 'Vincennes', '--publier']
             env = {'GITHUB_OUTPUT': str(sortie), 'GOOGLE_SHEETS_ID': 'test',
