@@ -269,17 +269,11 @@ class EcheancesTests(unittest.TestCase):
         self.assertEqual(phases['H2']['statut'],'PUBLIE_A_TEMPS')
 
     def test_jalon_relu_libere_la_suite_globale_sans_attendre_un_tick(self):
-        from pmu_geny.cycle_production import isoler_publication_jalon, suite_jalon_due
+        from pmu_geny.cycle_production import suite_jalon_due
 
         now = self.now + timedelta(hours=1)
         plan = e.planifier(self.cache, now)
         self.assertTrue(plan['global_du'])
-        plan['rapprochements_dus'] = [{'reunion': '2026-11-16_R1'}]
-        path = self.cache/'plan.json'
-        e.sauver(path, plan)
-        plan = isoler_publication_jalon(path)
-        self.assertNotIn('rapprochements_dus', plan)
-        self.assertEqual(plan['rapprochements_differes'], [{'reunion': '2026-11-16_R1'}])
         self.assertFalse(suite_jalon_due(self.cache, plan, now))
         self.predictions(now)
         self.publish(now, plan)

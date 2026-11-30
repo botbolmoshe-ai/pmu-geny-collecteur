@@ -7,14 +7,6 @@ from .echeances_production import MARGE, PARIS, PERIODE_CONTROLE, instant, lire,
 from .rapprochement_reunions import suivre_rapprochements
 
 
-def isoler_publication_jalon(plan_path):
-    plan = lire(plan_path)
-    if plan['mode'] == 'JALONS' and plan.get('rapprochements_dus'):
-        plan['rapprochements_differes'] = plan.pop('rapprochements_dus')
-        sauver(plan_path, plan)
-    return plan
-
-
 def suite_jalon_due(cache, plan, now):
     """Enchaîner une autre obligation après progrès attesté, sans boucle du même jalon."""
     phase = next(iter(plan.get('jalons_dus', [])), {}).get('phase')
@@ -40,6 +32,9 @@ def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
     mode = plan['mode']
     if mode == 'BILAN':
         return None
+    if mode == 'RAPPROCHEMENT':
+        # L'échéance des résultats prime sur les captures J/J+1.
+        return None
     global_du = mode != 'JALONS' and plan.get('global_du', mode == 'GLOBAL')
 
     def preparer():
@@ -49,7 +44,7 @@ def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
         if diagnostic['statut'] == 'ERREUR_COLLECTE' or diagnostic['partants_a_reprendre']:
             raise RuntimeError('PREPARATION_PMU_A_REPRENDRE')
 
-    if mode == 'PREPARATION_JOUR' or (mode == 'RAPPROCHEMENT' and not global_du):
+    if mode == 'PREPARATION_JOUR':
         if plan.get('date_preparation'):
             preparer()
         fresh = planifier(cache, clock())
@@ -122,6 +117,17 @@ def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
             selection_complete=True, clock=clock, production=True)
 
 
+def suite_rapprochement_due(cache, plan, now):
+    controle = lire(cache/'qualite/dernier_controle_production.json')
+    if controle.get('plan', {}).get('plan_utc') != plan.get('plan_utc'):
+        return False
+    if not any(r.get('lecture_confirmee') for r in controle.get('rapprochements', [])):
+        return False
+    fresh = planifier(cache, now)
+    return (fresh['executer'] and not fresh['rapprochements_dus']
+            and fresh['mode'] in {'GLOBAL', 'JALONS', 'PREPARATION_JOUR'})
+
+
 def _versions_calcul(cache, key, depart):
     versions = [lire(cache/'pronostics'/f'{key}_{suffix}.json') for suffix in ('direct', 'ml_latest')]
     if all(len(doc.get('top3', [])) == 3 and instant(doc.get('calcul_utc'))
@@ -134,7 +140,10 @@ if __name__ == '__main__':
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--suite-jalon', action='store_true', required=True)
-    parser.parse_args()
-    raise SystemExit(not suite_jalon_due(Path('cache_pmu'), lire('resultats/plan_production.json'),
-                                        datetime.now(timezone.utc)))
+    suite = parser.add_mutually_exclusive_group(required=True)
+    suite.add_argument('--suite-jalon', action='store_true')
+    suite.add_argument('--suite-rapprochement', action='store_true')
+    args = parser.parse_args()
+    verifier = suite_jalon_due if args.suite_jalon else suite_rapprochement_due
+    raise SystemExit(not verifier(Path('cache_pmu'), lire('resultats/plan_production.json'),
+                                  datetime.now(timezone.utc)))

@@ -807,8 +807,8 @@ def source_rows(cache, *, now=None):
             archive_key = f'{date}_{code}'
             certificate = load_json(cache/'jalons'/f'{archive_key}.json')
             podium = podium_officiel(cache, archive_key, departure, now) if departure else None
-            rejets = {}
-            if podium and any(proof.get('versions') for proof in certificate.values()):
+            rejets = row.get('rejets', {})
+            if 'rejets' not in row and podium and any(proof.get('versions') for proof in certificate.values()):
                 archived = comparer(cache, archive_key, departure, podium, certificate, rejets=rejets, course=info)
             for label, score in archived.items():
                 report_row['score_' + label.lower()] = score['hits_top3']
@@ -1295,10 +1295,11 @@ def verifier_rapprochements_sheets(engine, resultats, reunions, scope, *, erreur
                 'matching_direct_pct', 'matching_ml_pct', 'motif_ml_non_evaluable')
     fields_to_check = (*[field for field in RAPPROCHEMENT_COLUMNS
                          if field not in DETAILS_JALONS or field in headers],
-                       *[field for field in evidence if field in headers])
+                       *evidence)
     for key, expected in expected_by_key.items():
         actual = visible.get(key, {})
-        if not actual or any(not meme_date_sheets(field, sheet_value(field, expected[field]), actual.get(field, ''))
+        if not actual or any(field not in headers for field in evidence if expected.get(field) not in (None, '')) or any(
+                not meme_date_sheets(field, sheet_value(field, expected[field]), actual.get(field, ''))
                              for field in fields_to_check if field in expected):
             signaler(expected['reunion_pmu'], 'Rapprochement non confirmé dans Sheets : ' + key)
     return {row['reunion_pmu'] for row in scope.values()} - invalides

@@ -10,9 +10,10 @@ from dashboard.trot_analytics.dates import (
 )
 from .perimetre_production import perimetre_du_jour
 from .echeances_production import (
-    PERIODE_CONTROLE, PHASES, creneau_nocturne, etat_cooldown_geny, instant, jalons_du_jour, lire, planifier,
+    PERIODE_CONTROLE, PHASES, creneau_nocturne, etat_cooldown_geny, instant, jalons_du_jour, lire, planifier, reunions_du_jour,
 )
 from .retrospective_production import DOSSIER, fichier
+from .rapprochement_reunions import ATTENTES, rapprochement_termine, suivi_reunion
 
 SUPERVISION = 'PMU_DATA'
 REFERENTIEL = 'Referentiel_pmu_data'
@@ -188,6 +189,43 @@ def lignes_supervision(cache, now):
         'Nombre de réunions à traiter. Échéance 30 minutes après le dernier départ de chaque réunion.',
         last=rapprochement[0],
         next_at=tick if rapprochements else plan['prochain_rapprochement_utc'], mesure=len(rapprochements))
+    dates = {day, (local_day - timedelta(days=1)).isoformat()}
+    dates.update(key.split('_', 1)[0] for key in lire(cache/ATTENTES))
+    for date in sorted(dates, reverse=True):
+        for reunion in reunions_du_jour(cache, date):
+            key = reunion['reunion']
+            path = f'rapprochements/{key}.json'
+            record = lire(cache/path)
+            suivi = suivi_reunion(reunion, record)
+            due = instant(suivi['echeance'])
+            complete = rapprochement_termine(key, record, reunion['courses'])
+            retard = suivi['retard_declenchement_secondes']
+            statut = ('Certifié' if complete else 'Programme incohérent' if not due else
+                      'Prévu' if now < due else 'À rapprocher' if not record else
+                      'À relire dans Sheets' if not suivi['publication_sheets_utc'] else 'Arrivées partielles')
+            if retard is not None and retard > PERIODE_CONTROLE.total_seconds():
+                statut += ' · hors délai'
+            debut = instant(suivi['dernier_demarrage_utc'])
+            fin = instant(suivi['fin_utc'])
+            details = []
+            if debut:
+                details.append('Tentative ' + debut.astimezone(PARIS).strftime('%d/%m %H:%M:%S'))
+            if fin:
+                details.append('Rapproché ' + fin.astimezone(PARIS).strftime('%d/%m %H:%M:%S'))
+            if suivi['arrivees_a_reprendre']:
+                details.append('Arrivées manquantes ' + ', '.join(suivi['arrivees_a_reprendre']))
+            if not complete and not record.get('inventaire_pmu_verifie') and record:
+                details.append('Inventaire PMU à vérifier')
+            add('Résultats', ' · '.join(filter(None, (key, suivi['hippodrome']))), statut,
+                path if record else f'sources_pmu/programme_{date}.json',
+                'Écart en secondes entre H+30 (dernier départ de la réunion) et le premier démarrage.',
+                last=suivi['publication_sheets_utc'] or suivi['premiere_lecture_sheets_utc'],
+                next_at=(None if complete else (suivi['prochaine_reprise_utc'] or tick)
+                         if due and now >= due else due),
+                mesure=round(retard, 3) if retard is not None else '', motif=' · '.join(details))
+            if due:
+                add('Résultats', f'{key} · H+30', 'Échéance', path if record else f'sources_pmu/programme_{date}.json',
+                    'Échéance de rapprochement de la réunion, à H+30.', next_at=due)
     add('Résultats', 'Arrivée officielle', 'Vérifiée' if arrivee[0] else 'Preuve attendue',
         arrivee[1], 'Dernière observation PMU d’un podium relu dans les résultats Sheets.',
         last=arrivee[0])
