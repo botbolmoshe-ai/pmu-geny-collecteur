@@ -208,6 +208,8 @@ def lignes_supervision(cache, now):
             elif ((retard is not None and retard > PERIODE_CONTROLE.total_seconds())
                   or (retard is None and due and now > due + PERIODE_CONTROLE)):
                 statut += ' · hors délai'
+            reprise = instant(suivi['prochaine_reprise_utc'])
+            prochaine = max(reprise, instant(tick)) if reprise else tick
             debut = instant(suivi['dernier_demarrage_utc'])
             fin = instant(suivi['fin_utc'])
             details = []
@@ -223,8 +225,7 @@ def lignes_supervision(cache, now):
                 path if record else f'sources_pmu/programme_{date}.json',
                 'Écart en secondes entre H+30 (dernier départ de la réunion) et le premier démarrage.',
                 last=suivi['publication_sheets_utc'] or suivi['premiere_lecture_sheets_utc'],
-                next_at=(None if complete else (suivi['prochaine_reprise_utc'] or tick)
-                         if due and now >= due else due),
+                next_at=None if complete else prochaine if due and now >= due else due,
                 mesure=round(retard, 3) if retard is not None else '', motif=' · '.join(details))
             if due:
                 add('Résultats', f'{key} · H+30', 'Échéance', path if record else f'sources_pmu/programme_{date}.json',
