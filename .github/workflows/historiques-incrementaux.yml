@@ -318,7 +318,13 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python -m pmu_geny.persistance_production --restaurer
-          if python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import protection_jalons; raise SystemExit(not protection_jalons("cache_pmu", datetime.now(timezone.utc)))'; then
+          if python - <<'PY'
+          from datetime import datetime, timedelta, timezone
+          from pmu_geny.echeances_production import protection_jalons
+
+          raise SystemExit(not protection_jalons('cache_pmu', datetime.now(timezone.utc), marge=timedelta(minutes=18)))
+          PY
+          then
             echo 'RECENSEMENT_DIFFERE_PRIORITE_JALON'
             exit 0
           fi

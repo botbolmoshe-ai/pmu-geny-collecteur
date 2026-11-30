@@ -12,6 +12,7 @@ from .perimetre_production import perimetre_du_jour
 from .echeances_production import (
     PERIODE_CONTROLE, PHASES, creneau_nocturne, etat_cooldown_geny, instant, jalons_du_jour, lire, planifier,
 )
+from .retrospective_production import DOSSIER, fichier
 
 SUPERVISION = 'PMU_DATA'
 REFERENTIEL = 'Referentiel_pmu_data'
@@ -198,6 +199,19 @@ def lignes_supervision(cache, now):
         CONTROLE, 'Anomalies détectées lors du dernier contrôle de production.',
         last=report.get('controle_utc'), mesure=sum(status.values()),
         motif=' · '.join(f'{motif} ({n})' for motif, n in sorted(status.items())))
+    veille = fichier(local_day - timedelta(days=1))
+    retrospect = lire(cache/veille)
+    if retrospect.get('cloture_utc'):
+        add('Supervision', 'Rétrospective de la veille', retrospect['statut'], str(veille),
+            'Obligations, relectures, écarts et reprises documentés par exécution.',
+            last=retrospect['cloture_utc'], mesure=len(retrospect.get('courses', {})),
+            motif=' · '.join(retrospect.get('alertes', [])))
+    suivi = DOSSIER/'recette.json'
+    recette = lire(cache/suivi)
+    if recette:
+        add('Supervision', 'Recette réelle de sept journées', recette['statut'], str(suivi),
+            'Journées conformes avec preuves GitHub, relecture Sheets et contrôle Streamlit.',
+            mesure=f"{recette['conformes']} / {recette['attendus']}")
     incident = cooldown.get('dernier_incident') or {}
     add('Geny', 'Accès à la source', 'En pause' if cooldown['actif'] else 'Disponible pour la reprise',
         'etat_persistant.json', 'Dernier refus observé et fin du délai commun de suspension.',

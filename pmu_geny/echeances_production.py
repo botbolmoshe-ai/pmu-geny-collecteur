@@ -189,11 +189,12 @@ def planifier_jalons(cache, day, now, reunions=None):
     return first, needs, upcoming
 
 
-def protection_jalons(cache, now):
+def protection_jalons(cache, now, *, marge=None):
     cache = Path(cache)
     day = now.astimezone(PARIS).date().isoformat()
     _, needs, upcoming = planifier_jalons(cache, day, now)
-    return bool(needs or (upcoming and min(upcoming) <= now + MARGE_COLLECTE))
+    marge = MARGE_COLLECTE if marge is None else marge
+    return bool(needs or (upcoming and min(upcoming) <= now + marge))
 
 
 def planifier(cache, now, force=False):
@@ -203,7 +204,8 @@ def planifier(cache, now, force=False):
     cache = Path(cache)
     previous = lire(cache/'orchestration/production_etat.json')
     last = instant(previous.get('dernier_global_publie_utc'))
-    day = now.astimezone(PARIS).date().isoformat()
+    jour_local = now.astimezone(PARIS).date()
+    day = jour_local.isoformat()
     nuit = creneau_nocturne(now)
     global_due = not nuit and (force or not last or not timedelta(0) <= now-last < timedelta(hours=1))
     preparation = preparation_nocturne(cache, now) if nuit else None
@@ -232,12 +234,17 @@ def planifier(cache, now, force=False):
     prochains_rapprochements = []
     results = planifier_rapprochements(cache, now, prochaines=prochains_rapprochements)
     upcoming.extend(prochains_rapprochements)
-    secours = bool(selection or results or (nuit and preparation) or secours_programme or global_due)
+    from .retrospective_production import bilan_a_produire
+    veille = jour_local - timedelta(days=1)
+    bilan = (veille.isoformat() if not selection and
+             (not upcoming or min(upcoming) > now + MARGE_COLLECTE) and
+             bilan_a_produire(cache, veille, now) else None)
+    secours = bool(selection or results or (nuit and preparation) or secours_programme or global_due or bilan)
     return {'plan_utc':now.isoformat(), 'date':day, 'erreurs': erreurs, 'version_jalons':VERSION_JALONS,
-            'executer':bool(global_due or selection or results or preparation),
+            'executer':bool(global_due or selection or results or preparation or bilan),
             'mode': ('JALONS' if selection else 'RAPPROCHEMENT' if results else
-                     'PREPARATION_JOUR' if preparation else 'GLOBAL' if global_due else 'ATTENTE'),
-            'date_preparation': preparation, 'global_du': global_due, 'secours_pmu': secours,
+                     'PREPARATION_JOUR' if preparation else 'GLOBAL' if global_due else 'BILAN' if bilan else 'ATTENTE'),
+            'date_preparation': preparation, 'date_bilan': bilan, 'global_du': global_due, 'secours_pmu': secours,
             'reference_jalons_utc': first.isoformat() if first else None,
             'selection':selection, 'prochain_jalon_utc':prochain_jalon, 'jalons_dus':needs, 'rapprochements_dus':results,
             'prochain_rapprochement_utc': min(prochains_rapprochements).isoformat() if prochains_rapprochements else None,
@@ -257,6 +264,13 @@ def besoin_pmu(cache, now):
 
 # Sous-processus (240 s), cadence adaptative (60 s), sauvegarde et relais.
 MARGE_COLLECTE = timedelta(minutes=8)
+
+
+def attente_jalon(plan, now):
+    prochain = instant(plan.get('prochain_jalon_utc'))
+    if prochain and not plan.get('jalons_dus') and timedelta(0) < prochain - now <= PERIODE_CONTROLE:
+        return prochain - now
+    return timedelta(0)
 
 
 def limite_collecte_nocturne(cache, now):
@@ -397,6 +411,12 @@ def preuves_sheets(rows, now, *, observations_verifiees=False):
             groups[f'{day}_{code}'].append(row)
     proofs = {}
     for key, group in groups.items():
+        try:
+            numeros = [int(row['numero']) for row in group]
+        except (KeyError, TypeError, ValueError):
+            continue
+        if len(numeros) != len(set(numeros)):
+            continue
         for kind, rank, selected, version in (
             ('direct', 'top3_direct_rang', 'top3_direct_top3', 'top3_direct_utc'),
             ('ml', 'ml_rang', 'ml_top3', 'version_ml_utc'),
@@ -599,8 +619,9 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                             current = instant(mises_a_jour.get('derniere_arrivee_verifiee_utc'))
                             avancer('derniere_arrivee_verifiee_utc', max(current or stamp, stamp))
             report['rapprochements'].append({
-                field: record.get(field) for field in ('reunion', 'echeance', 'declenchement_utc', 'statut',
-                                                       'arrivees_a_reprendre', 'publication_sheets_utc')
+                'lecture_confirmee': bool(resultats_confirmes and item['reunion'] in sheets.get('rapprochements_verifies', [])),
+                **{field: record.get(field) for field in ('reunion', 'echeance', 'declenchement_utc', 'statut',
+                                                         'arrivees_a_reprendre', 'publication_sheets_utc')},
             })
     report['jalons_quotidiens'] = {}
     if first and attendues:
@@ -661,6 +682,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cache', default='cache_pmu')
     parser.add_argument('--plan', default='resultats/plan_production.json')
+    controle = parser.add_mutually_exclusive_group()
+    controle.add_argument('--anticiper-jalon', action='store_true')
+    controle.add_argument('--attendre-jalon', action='store_true')
     parser.add_argument('--certifier', action='store_true')
     parser.add_argument('--strict', action='store_true')
     parser.add_argument('--collecte', action='store_true')
@@ -686,6 +710,16 @@ def main():
             result = plan_collecte(args.cache, now, nocturne=nocturne, independante=args.collecte_independante)
         else:
             result = planifier(args.cache, now, force=os.getenv('FORCER_AUTO')=='true')
+            attente = attente_jalon(result, now)
+            if attente and args.anticiper_jalon:
+                result.update(executer=True)
+            if attente and args.attendre_jalon:
+                from time import sleep
+                print(f'JALON_IMMINENT attente_secondes={attente.total_seconds():.3f}', flush=True)
+                sleep(attente.total_seconds())
+                now = datetime.now(timezone.utc)
+                result = planifier(args.cache, now)
+                nuit = creneau_nocturne(now)
         if not collecte and (mode := os.getenv('MODE_PRODUCTION', 'auto')) != 'auto':
             autorise = not creneau_nocturne(now) or mode in {'decouvrir', 'collecter', 'consolider'}
             if mode in {'decouvrir', 'collecter'} and protection_jalons(args.cache, now):

@@ -1,15 +1,45 @@
 """Exécuter les obligations PMU sous le verrou de production."""
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from .auto_v18 import run
 from .echeances_production import MARGE, PARIS, PERIODE_CONTROLE, instant, lire, planifier, sauver
 from .rapprochement_reunions import suivre_rapprochements
 
 
+def isoler_publication_jalon(plan_path):
+    plan = lire(plan_path)
+    if plan['mode'] == 'JALONS' and plan.get('rapprochements_dus'):
+        plan['rapprochements_differes'] = plan.pop('rapprochements_dus')
+        sauver(plan_path, plan)
+    return plan
+
+
+def suite_jalon_due(cache, plan, now):
+    """Enchaîner une autre obligation après progrès attesté, sans boucle du même jalon."""
+    phase = next(iter(plan.get('jalons_dus', [])), {}).get('phase')
+    if plan.get('mode') != 'JALONS' or not phase:
+        return False
+    controle = lire(cache/'qualite/dernier_controle_production.json')
+    quotidien = controle.get('jalons_quotidiens', {}).get('jalons', {}).get(phase, {})
+    publication = instant(quotidien.get('publication_utc'))
+    started = instant(plan.get('plan_utc'))
+    if not publication or not started or not started <= publication <= now:
+        return False
+    fresh = planifier(cache, now)
+    suivant = next(iter(fresh['jalons_dus']), {}).get('phase')
+    if suivant:
+        return phase == 'H3' and suivant == 'H2'
+    prochain = instant(fresh['prochain_jalon_utc'])
+    return fresh['executer'] and (not prochain or prochain > now + PERIODE_CONTROLE)
+
+
 def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
     plan = lire(plan_path)
     now = clock()
     mode = plan['mode']
+    if mode == 'BILAN':
+        return None
     global_du = mode != 'JALONS' and plan.get('global_du', mode == 'GLOBAL')
 
     def preparer():
@@ -98,3 +128,13 @@ def _versions_calcul(cache, key, depart):
            and instant(doc.get('depart')) == instant(depart) for doc in versions):
         return [doc['calcul_utc'] for doc in versions]
     return []
+
+
+if __name__ == '__main__':
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--suite-jalon', action='store_true', required=True)
+    parser.parse_args()
+    raise SystemExit(not suite_jalon_due(Path('cache_pmu'), lire('resultats/plan_production.json'),
+                                        datetime.now(timezone.utc)))
