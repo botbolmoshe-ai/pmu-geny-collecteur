@@ -268,6 +268,45 @@ class EcheancesTests(unittest.TestCase):
         phases=e.lire(self.cache/'jalons'/f'{self.key}.json')
         self.assertEqual(phases['H2']['statut'],'PUBLIE_A_TEMPS')
 
+    def test_jalon_relu_libere_la_suite_globale_sans_attendre_un_tick(self):
+        from pmu_geny.cycle_production import isoler_publication_jalon, suite_jalon_due
+
+        now = self.now + timedelta(hours=1)
+        plan = e.planifier(self.cache, now)
+        self.assertTrue(plan['global_du'])
+        plan['rapprochements_dus'] = [{'reunion': '2026-11-16_R1'}]
+        path = self.cache/'plan.json'
+        e.sauver(path, plan)
+        plan = isoler_publication_jalon(path)
+        self.assertNotIn('rapprochements_dus', plan)
+        self.assertEqual(plan['rapprochements_differes'], [{'reunion': '2026-11-16_R1'}])
+        self.assertFalse(suite_jalon_due(self.cache, plan, now))
+        self.predictions(now)
+        self.publish(now, plan)
+        self.assertTrue(suite_jalon_due(self.cache, plan, now))
+        self.assertFalse(suite_jalon_due(self.cache, plan, now + timedelta(minutes=57)))
+        self.assertTrue(suite_jalon_due(self.cache, plan, now + timedelta(hours=1)))
+
+    def test_controle_peut_reserver_un_jalon_sans_le_declarer_du(self):
+        due = self.depart - timedelta(hours=3)
+        for minutes in (6, 5, 1, 0):
+            with self.subTest(minutes=minutes):
+                now = due - timedelta(minutes=minutes)
+                plan = e.planifier(self.cache, now)
+                expected = timedelta(minutes=minutes if minutes <= 5 else 0)
+                self.assertEqual(e.attente_jalon(plan, now), expected)
+                self.assertEqual(bool(plan['jalons_dus']), minutes == 0)
+        now = due - timedelta(minutes=12)
+        self.assertFalse(e.protection_jalons(self.cache, now))
+        self.assertTrue(e.protection_jalons(self.cache, now, marge=timedelta(minutes=18)))
+
+    def test_doublon_hors_top3_interdit_la_preuve_du_jalon(self):
+        rows = [{'date_course': '2026-11-17', 'rncn': 'R3C1', 'numero': n, 'non_partant': 'PARTANT',
+                 'top3_direct_rang': n, 'top3_direct_top3': 'OUI' if n < 4 else 'NON',
+                 'top3_direct_utc': self.now.isoformat()} for n in (1, 2, 3, 4)]
+        self.assertIn(self.key, e.preuves_sheets(rows, self.now)['courses'])
+        self.assertNotIn(self.key, e.preuves_sheets([*rows, rows[-1]], self.now)['courses'])
+
     def test_tick_manquant_et_echeances_concurrentes(self):
         day = self.key.split('_')[0]
         path = self.cache/'sources_pmu'/f'programme_{day}.json'

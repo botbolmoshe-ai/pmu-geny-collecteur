@@ -139,7 +139,13 @@ jobs:
         env:
           FORCER_AUTO: ${{ github.event_name != 'schedule' && !inputs.secours }}
           MODE_PRODUCTION: ${{ inputs.mode || 'auto' }}
-        run: python -m pmu_geny.echeances_production --cache cache_pmu
+          CONTROLE_PLANIFIE: ${{ github.event_name == 'schedule' || inputs.secours }}
+        run: |
+          args=()
+          if [[ "$CONTROLE_PLANIFIE" == 'true' ]]; then
+            args+=(--attendre-jalon)
+          fi
+          python -m pmu_geny.echeances_production --cache cache_pmu "${args[@]}"
       - name: Restaurer le cache du navigateur Playwright
         if: steps.plan.outputs.executer == 'true' && (inputs.mode == 'decouvrir' || inputs.mode == 'collecter')
         uses: actions/cache@v4
@@ -147,7 +153,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
       - name: Installer les dependances du mode choisi
-        if: steps.plan.outputs.executer == 'true'
+        if: steps.plan.outputs.executer == 'true' && steps.plan.outputs.mode != 'BILAN'
         env:
           MODE_PRODUCTION: ${{ inputs.mode || 'auto' }}
         shell: bash
@@ -160,7 +166,7 @@ jobs:
             timeout 45s python -m playwright install chromium || echo 'GENY_CHROMIUM_NON_DISPONIBLE : PMU et Google Sheets continuent'
           fi
       - name: Installer les dependances ML (cycles legers inclus)
-        if: steps.plan.outputs.executer == 'true' && (steps.plan.outputs.mode != 'PREPARATION_JOUR' || steps.plan.outputs.nocturne == 'false')
+        if: steps.plan.outputs.executer == 'true' && steps.plan.outputs.mode != 'BILAN' && (steps.plan.outputs.mode != 'PREPARATION_JOUR' || steps.plan.outputs.nocturne == 'false')
         continue-on-error: true
         run: python -m pip install -q -r requirements-ml.txt
       - name: Cycle automatique quotidien PMU et prévisions
@@ -176,27 +182,28 @@ jobs:
           from pmu_geny.cycle_production import executer
           executer(Path('cache_pmu'), Path('resultats/plan_production.json'))
           PYRUN
+      - name: Identifier le périmètre après actualisation du programme
+        if: always() && steps.plan.outputs.executer == 'true'
+        id: perimetre
+        run: |
+          python - <<'PYMODE'
+          import os
+          from pathlib import Path
+          from pmu_geny.cycle_production import isoler_publication_jalon
+          plan = isoler_publication_jalon(Path('resultats/plan_production.json'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print('mode=' + plan['mode'], file=output)
+              print('date_bilan=' + (plan.get('date_bilan') or ''), file=output)
+          PYMODE
       - name: Traiter aussi les rapprochements dus pendant les autres cycles
         id: rapprochements_complementaires
-        if: always() && steps.plan.outputs.executer == 'true' && !cancelled() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'auto')
+        if: always() && steps.plan.outputs.executer == 'true' && !contains(fromJSON('["JALONS", "BILAN"]'), steps.perimetre.outputs.mode) && !cancelled() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'auto')
         run: |
           python - <<'PYRESULTATS'
           from pathlib import Path
           from pmu_geny.rapprochement_reunions import rattraper_obligations
           rattraper_obligations(Path('cache_pmu'), Path('resultats/plan_production.json'))
           PYRESULTATS
-      - name: Identifier le périmètre après actualisation du programme
-        if: always() && steps.plan.outputs.executer == 'true'
-        id: perimetre
-        run: |
-          python - <<'PYMODE'
-          import json, os
-          from pathlib import Path
-          plan = json.loads(Path('resultats/plan_production.json').read_text())
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-              print('mode=' + plan['mode'], file=output)
-              print('rapprochements=' + str(bool(plan.get('rapprochements_dus'))).lower(), file=output)
-          PYMODE
       - name: Experience ML manuelle avec jour de test exclu
         if: steps.plan.outputs.executer == 'true' && (inputs.mode == 'experience_ml')
         env:
@@ -298,7 +305,7 @@ jobs:
 
       - name: Synchroniser le registre Google Sheets (apres persistance)
         id: publication
-        if: always() && steps.plan.outputs.executer == 'true' && steps.perimetre.outputs.mode != 'PREPARATION_JOUR' && steps.persistance.conclusion == 'success'
+        if: always() && steps.plan.outputs.executer == 'true' && !contains(fromJSON('["PREPARATION_JOUR", "BILAN"]'), steps.perimetre.outputs.mode) && steps.persistance.conclusion == 'success'
         env:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
@@ -312,16 +319,26 @@ jobs:
 
       - name: Certifier les publications et les echeances reelles
         id: certification
-        if: always() && steps.plan.outputs.executer == 'true' && steps.perimetre.outputs.mode != 'PREPARATION_JOUR'
+        if: always() && steps.plan.outputs.executer == 'true' && !contains(fromJSON('["PREPARATION_JOUR", "BILAN"]'), steps.perimetre.outputs.mode)
         env:
           PUBLICATION_REUSSIE: ${{ steps.publication.conclusion == 'success' }}
         run: |
           python -m pmu_geny.echeances_production --cache cache_pmu --certifier --strict --preuve-sheets resultats/synchronisation/preuves_top3.json
       - name: Persister immédiatement les versions figées et les preuves
+        id: persistance_preuves
         if: always() && steps.plan.outputs.executer == 'true'
         run: python -m pmu_geny.persistance_production --cache cache_pmu
+      - name: Demander la suite des obligations après un jalon relu
+        if: always() && !cancelled() && github.ref == 'refs/heads/main' && steps.perimetre.outputs.mode == 'JALONS' && steps.publication.conclusion == 'success' && steps.persistance_preuves.conclusion == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PMU_RUN_SOURCE: ${{ github.run_id }}
+        run: |
+          if python -m pmu_geny.cycle_production --suite-jalon; then
+            bash scripts/demander_secours_pmu.sh
+          fi
       - name: Relever la couverture historique du jour
-        if: always() && steps.perimetre.outputs.mode == 'GLOBAL' && steps.persistance_finale.conclusion == 'success'
+        if: always() && steps.perimetre.outputs.mode == 'GLOBAL' && steps.persistance_preuves.conclusion == 'success'
         continue-on-error: true
         run: python -m pmu_geny.couverture_historique
       - name: Relever les articles 24H au Trot avant les prochaines courses
@@ -337,7 +354,7 @@ jobs:
           print(reparer_partants(Path('cache_pmu')))
           PYFERRURES
       - name: Apprentissage ML unique apres les cycles de resultats
-        if: always() && steps.plan.outputs.executer == 'true' && steps.publication.conclusion == 'success' && steps.plan.outputs.nocturne == 'false' && (steps.perimetre.outputs.mode == 'GLOBAL' || steps.perimetre.outputs.mode == 'RAPPROCHEMENT' || steps.perimetre.outputs.rapprochements == 'true' || inputs.mode == 'entrainer_ml')
+        if: always() && steps.plan.outputs.executer == 'true' && steps.publication.conclusion == 'success' && steps.plan.outputs.nocturne == 'false' && (steps.perimetre.outputs.mode == 'GLOBAL' || steps.perimetre.outputs.mode == 'RAPPROCHEMENT' || inputs.mode == 'entrainer_ml')
         env:
           ML_PREPRODUCTION_COURSES: ${{ vars.ML_PREPRODUCTION_COURSES }}
           ML_PREPRODUCTION_OBSERVATIONS: ${{ vars.ML_PREPRODUCTION_OBSERVATIONS }}
@@ -357,6 +374,26 @@ jobs:
           else
             python -m pmu_geny.cycle_ml --cache cache_pmu
           fi
+      - name: Auditer la cohérence du registre et de Streamlit en fin de journée
+        id: audit_bilan
+        if: always() && !cancelled() && steps.perimetre.outputs.date_bilan != '' && steps.persistance_preuves.conclusion == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PMU_DATE_BILAN: ${{ steps.perimetre.outputs.date_bilan }}
+          GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
+        run: |
+          python -m pip install -q -r dashboard/requirements.txt requests
+          python -m scripts.auditer_bilan_pmu
+      - name: Enregistrer la rétrospective technique et le suivi de recette
+        if: always() && !cancelled() && steps.perimetre.outputs.mode != ''
+        env:
+          PMU_BILAN_CYCLE: ${{ steps.cycle_auto.conclusion }}
+          PMU_BILAN_PUBLICATION: ${{ steps.publication.conclusion }}
+          PMU_BILAN_CERTIFICATION: ${{ steps.certification.conclusion }}
+          PMU_BILAN_PERSISTANCE: ${{ steps.persistance_preuves.conclusion }}
+        run: python -m pmu_geny.retrospective_production
       - name: Conserver les preuves meme si le controle fonctionnel echoue
         id: persistance_finale
         if: always() && steps.plan.outputs.executer == 'true'
@@ -371,7 +408,7 @@ jobs:
           PMU_KPI_HISTORY: 'true'
         run: python -m pmu_geny.sync_google_sheets
       - name: Actualiser la supervision pmu-data
-        if: always() && !cancelled() && steps.persistance_finale.conclusion == 'success' && steps.perimetre.outputs.mode != 'PREPARATION_JOUR'
+        if: always() && !cancelled() && steps.persistance_finale.conclusion == 'success' && (steps.perimetre.outputs.mode != 'PREPARATION_JOUR' || steps.perimetre.outputs.date_bilan != '')
         env:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'

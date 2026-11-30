@@ -25,6 +25,7 @@ git -C "$cache" sparse-checkout set --no-cone --stdin <<EOF
 /arrivees/${jour}_*.json
 /rapprochements/
 /sources_pmu/programme_$veille.json
+/qualite/retrospectives/$veille.json
 EOF
 git -C "$cache" fetch --quiet --depth=1 --filter=blob:none origin pmu-data
 git -C "$cache" checkout --quiet --detach FETCH_HEAD
@@ -48,4 +49,4 @@ if dates:
     subprocess.run(['git', '-C', str(cache), 'sparse-checkout', 'add', '--no-cone', '--stdin'],
                    input=patterns, text=True, check=True)
 PY
-python -m pmu_geny.echeances_production --cache "$cache"
+python -m pmu_geny.echeances_production --cache "$cache" --anticiper-jalon
