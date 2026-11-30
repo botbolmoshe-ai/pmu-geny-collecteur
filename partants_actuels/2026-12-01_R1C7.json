@@ -1,0 +1,522 @@
+{
+  "date": "2026-12-01",
+  "course": "R1C7",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "LUXE D'ERABLE",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 8757000,
+        "gainsVictoires": 4702500,
+        "gainsPlace": 4054500,
+        "gainsAnneeEnCours": 2888000,
+        "gainsAnneePrecedente": 4269000
+      }
+    },
+    {
+      "nom": "LORIGRE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 9049000,
+        "gainsVictoires": 5287500,
+        "gainsPlace": 3761500,
+        "gainsAnneeEnCours": 84000,
+        "gainsAnneePrecedente": 5685000
+      }
+    },
+    {
+      "nom": "LOOKING D'AURCY",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 9241500,
+        "gainsVictoires": 8280000,
+        "gainsPlace": 961500,
+        "gainsAnneeEnCours": 1899000,
+        "gainsAnneePrecedente": 3575000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-11-30T09:58:44.182662+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "LUXE D'ERABLE-RUE D'ERABLE-GU D'HERIPRE",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "CL. THOMAIN",
+      "proprietaire": "Ecurie du HARAS D'ERABLE",
+      "ferrure": "D4",
+      "musique_pmu": "8aDaDa1a4a3a9a7a(25)2a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 87570.0,
+      "nom": "LUXE D'ERABLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "LORIGRE-CLEMENCE D'EM-GU D'HERIPRE",
+      "driver_jockey": "P. BOUGON BOUGEARD",
+      "entraineur": "F. TERRY",
+      "proprietaire": "S. BENNARROUCHE",
+      "musique_pmu": "9a9a0a7aDaDa8a7a9a(25)",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 90490.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "nom": "LORIGRE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "LOOKING D'AURCY-FORTALEZA D'AURCY-URIEL SPEED",
+      "driver_jockey": "R. CONGARD",
+      "entraineur": "N. BAZIRE",
+      "proprietaire": "C. LELARGE",
+      "musique_pmu": "7m9a0a0a7a1m0a(25)1m5a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 92415.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "nom": "LOOKING D'AURCY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "LET IT SNOW-CRANBERRY DREAM-SINGALO",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "J. BAUDRON",
+      "proprietaire": "J. BAUDRON",
+      "ferrure": "D4",
+      "musique_pmu": "1a7a0a0aDa2aDa3a2a(25)",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 95630.0,
+      "nom": "LET IT SNOW",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "LAUSSAC DU BUISSON-BECASSE DU BUISSON-VULCAIN DE VANDEL",
+      "driver_jockey": "F. NIVARD",
+      "entraineur": "TH. RAFFEGEAU",
+      "proprietaire": "Ecurie Thierry RAFFEGEAU",
+      "ferrure": "D4",
+      "musique_pmu": "2a4a0a9a0a5aDaDaDa5a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 99830.0,
+      "nom": "LAUSSAC DU BUISSON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "LOOK MESLOIS-CLASSIC MESLOISE-FABULOUS WOOD",
+      "driver_jockey": "P. BELLOCHE",
+      "entraineur": "P. BELLOCHE",
+      "proprietaire": "Ecurie B",
+      "ferrure": "D4",
+      "musique_pmu": "DaDaDa6a1a6a4aDaDa1a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 101245.0,
+      "nom": "LOOK MESLOIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "LEONARDO ROC-UNFAITHFULLY-DJANGO RIFF",
+      "driver_jockey": "CEDRIC TERRY",
+      "entraineur": "F. TERRY",
+      "proprietaire": "Ecurie WATCH BUY WIN",
+      "musique_pmu": "(25)Da7a(24)Da3a5a7a4a6a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 102240.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "nom": "LEONARDO ROC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "LIQUIDATEUR-CATIKA DU MOUTCHIC-EXCELLENT",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "L.CL. ABRIVARD",
+      "proprietaire": "Mme Marie-Noëlle LUSSEAU",
+      "ferrure": "DP/PA",
+      "musique_pmu": "0a3aDaDa5a0a5aDaAaDa",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 102550.0,
+      "nom": "LIQUIDATEUR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "LEVEL ONE SYGA-VENUS D'ARDENNES-ETONNANT",
+      "driver_jockey": "A. LAURENT",
+      "entraineur": "A. LAURENT",
+      "proprietaire": "Ecurie Alain LAURENT",
+      "ferrure": "D4",
+      "musique_pmu": "8a0a2a3a5a3a1a2aDa2a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 105135.0,
+      "nom": "LEVEL ONE SYGA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "LOUISON-TOUJOURS CONTENTE-RODRIGO JET",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "E. VARIN",
+      "proprietaire": "Ecurie E. VARIN",
+      "ferrure": "D4",
+      "musique_pmu": "Da5a1a0a1aDa0a(25)0a4a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 107590.0,
+      "nom": "LOUISON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "LOYAL DU CHOQUEL-BRISE DU CHOQUEL-ROYAL DREAM",
+      "driver_jockey": "F. LAGADEUC",
+      "entraineur": "N. BRIDAULT",
+      "proprietaire": "B. BRIDAULT",
+      "ferrure": "D4",
+      "musique_pmu": "4a5a0a8a8a3aDa8a1a1a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 110500.0,
+      "nom": "LOYAL DU CHOQUEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "L'ATOLL-DIAPHANE-ERODE LUDOIS",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "S. BOURLIER",
+      "proprietaire": "Ecurie Stéphane BOURLIER",
+      "ferrure": "D4",
+      "musique_pmu": "4aDaDa5a2a3a4a2a(25)6a",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 114510.0,
+      "nom": "L'ATOLL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "LAGNU MAG-ELISIONE MAG-SINGALO",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "B. BOURGOIN",
+      "proprietaire": "M. AGOSTINI",
+      "ferrure": "D4",
+      "musique_pmu": "6a0a6a9a7a8a8a0a0a5a",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 116600.0,
+      "nom": "LAGNU MAG",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "LOVE KILLS-CAIPIROSKA-BOOSTER WINNER",
+      "driver_jockey": "PH. MASSCHAELE",
+      "entraineur": "Renaud JULIEN",
+      "proprietaire": "Ecurie MIL'STUD",
+      "ferrure": "DA",
+      "musique_pmu": "6a1a1a2a1a2a1a2a1a1a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 121520.0,
+      "nom": "LOVE KILLS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "LOCO FLIGNY-DORIA FLIGNY-CAPTAIN SPARROW",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "Sté. Ent. Grégory THOREL",
+      "proprietaire": "Sté. Ent. Grégory THOREL",
+      "ferrure": "D4",
+      "musique_pmu": "7a1a0a8a0a1aDa6a1aDm",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 124105.0,
+      "nom": "LOCO FLIGNY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+        "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01122026/R1/C7/participants",
+          "capture_utc": "2026-11-30T09:58:44.182662+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
