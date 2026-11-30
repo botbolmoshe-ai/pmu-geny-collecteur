@@ -153,16 +153,34 @@ class EcheancesTests(unittest.TestCase):
                 self.assertEqual(e.planifier(self.cache, matin)['mode'], 'GLOBAL')
                 self.assertTrue(e.plan_collecte(self.cache, matin)['secours_pmu'])
 
-    def test_21h_ne_declenche_que_la_preparation_manquante(self):
-        soir = datetime(2026, 11, 24, 21, tzinfo=e.PARIS)
-        self.mark_global(soir - timedelta(hours=3))
-        self.assertEqual(e.planifier(self.cache, soir - timedelta(minutes=1))['mode'], 'GLOBAL')
-        plan = e.planifier(self.cache, soir)
-        self.assertEqual((plan['mode'], plan['date_preparation']), ('PREPARATION_JOUR', '2026-11-25'))
-        self.assertTrue(e.plan_collecte(self.cache, soir, nocturne=True)['secours_pmu'])
-        self.mark_preparation(soir)
-        self.assertEqual(e.planifier(self.cache, soir)['mode'], 'ATTENTE')
-        self.assertTrue(e.plan_collecte(self.cache, soir, nocturne=True)['executer'])
+    def test_preparation_j1_toutes_les_demi_heures_et_controle_a_21h(self):
+        for month in (1, 7):
+            debut = datetime(2026, month, 24, 18, tzinfo=e.PARIS)
+            date_j1 = (debut.date() + timedelta(days=1)).isoformat()
+            self.assertIsNone(e.obligation_j1(self.cache, debut - timedelta(minutes=1)))
+            for slot in range(7):
+                now = debut + timedelta(minutes=slot * 30)
+                plan = e.planifier(self.cache, now)
+                j1 = plan['preparation_j1']
+                self.assertEqual((plan['mode'], j1['date'], j1['controle_21h']),
+                                 ('PREPARATION_J1', date_j1, slot == 6))
+                self.assertTrue(plan['secours_pmu'])
+                e.sauver(self.cache / e.fichier_j1(date_j1), {'creneau': j1['creneau'],
+                         'controle_utc': now.isoformat(), 'publication_complete': True, 'streamlit': True})
+                self.assertIsNone(e.obligation_j1(self.cache, now + timedelta(minutes=5)))
+            self.mark_preparation(now)
+            self.assertTrue(e.plan_collecte(self.cache, now, nocturne=True)['executer'])
+            self.assertIsNone(e.obligation_j1(self.cache, now + timedelta(hours=5)))
+
+    def test_preparation_j1_echec_repris_sans_boucle_immediate(self):
+        now = datetime(2026, 11, 24, 21, tzinfo=e.PARIS)
+        obligation = e.obligation_j1(self.cache, now)
+        e.sauver(self.cache / e.fichier_j1(obligation['date']), {
+            'creneau': obligation['creneau'], 'controle_utc': now.isoformat(),
+            'publication_complete': False,
+        })
+        self.assertIsNone(e.obligation_j1(self.cache, now + timedelta(minutes=10)))
+        self.assertEqual(e.obligation_j1(self.cache, now + timedelta(minutes=30)), obligation)
 
     def test_creneau_nocturne_suit_paris_ete_hiver_et_garde_la_marge(self):
         for month, hour_utc in ((1, 5), (7, 4)):
@@ -181,6 +199,11 @@ class EcheancesTests(unittest.TestCase):
     def test_budget_nocturne_franchit_minuit_et_reserve_les_arrivees(self):
         now = datetime(2026, 11, 17, 22, 55, tzinfo=timezone.utc)
         self.mark_global(now)
+        obligation = e.obligation_j1(self.cache, now)
+        e.sauver(self.cache / e.fichier_j1(obligation['date']), {
+            'creneau': obligation['creneau'], 'controle_utc': now.isoformat(),
+            'publication_complete': True, 'streamlit': True,
+        })
         e.sauver(self.cache / 'sources_pmu/programme_2026-11-17.json', {'programme': []})
         self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 15)
         e.sauver(self.cache / 'sources_pmu/programme_2026-11-17.json', {'programme': [{
