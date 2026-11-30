@@ -53,3 +53,13 @@ class RetrospectiveProductionTests(unittest.TestCase):
         sauver(self.cache/fichier('2026-12-07'), {'statut': 'CONFORME'})
         result = recette(self.cache)
         self.assertEqual((result['statut'], result['conformes']), ('VALIDEE', 7))
+
+    def test_audit_manuel_reste_une_intervention_apres_une_reprise_automatique(self):
+        sauver(self.cache/fichier(self.jour), {
+            'audits': {'41.1': {'source': 'MANUEL_OU_NON_ATTESTE'},
+                       '42.1': {'source': 'AUTOMATIQUE'}},
+            'verification_vues': {'run': '42', 'sheets': True, 'streamlit': True, 'integrite': True},
+        })
+        bilan = cloturer(self.cache, self.jour, self.now)
+        self.assertIn('INTERVENTION_MANUELLE_OU_ORIGINE_NON_PROUVEE', bilan['alertes'])
+        self.assertNotIn('COHERENCE_SHEETS_STREAMLIT_OU_INTEGRITE_NON_PROUVEE', bilan['alertes'])

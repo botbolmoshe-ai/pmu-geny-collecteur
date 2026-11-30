@@ -24,7 +24,8 @@ def bilan_a_produire(cache, jour, now):
         return True
     audit = bilan.get('verification_vues', {})
     stamp = instant(bilan.get('dernier_audit_utc'))
-    return (not audit.get('streamlit') and bilan.get('tentatives_audit', 0) < 3
+    tentatives = max(len(bilan.get('audits', {})), bilan.get('tentatives_audit', 0))
+    return (not audit.get('streamlit') and tentatives < 3
             and (not stamp or now >= stamp + timedelta(hours=1)))
 
 
@@ -113,14 +114,17 @@ def cloturer(cache, jour, now):
             alertes.append(f'{key}_RAPPROCHEMENT_A_PROUVER')
     if not programme or not reunions or not cycles:
         alertes.append('COUVERTURE_PRODUCTION_NON_PROUVEE')
-    if any(c['source'] != 'AUTOMATIQUE' for c in cycles.values()):
+    audits = bilan.get('audits', {})
+    if (any(c['source'] != 'AUTOMATIQUE' for c in cycles.values())
+            or any(a['source'] != 'AUTOMATIQUE' for a in audits.values())):
         alertes.append('INTERVENTION_MANUELLE_OU_ORIGINE_NON_PROUVEE')
     globaux = [c for c in cycles.values() if c['global'].get('statut') == 'PUBLIE']
     if not globaux:
         alertes.append('GLOBAL_J_J1_NON_PROUVE')
     echecs = {key: cycle['erreurs'] for key, cycle in cycles.items() if cycle['erreurs']}
     preuve_vues = bilan.get('verification_vues', {})
-    if not all(preuve_vues.get(champ) for champ in ('sheets', 'streamlit', 'integrite')):
+    if (not all(preuve_vues.get(champ) for champ in ('sheets', 'streamlit', 'integrite'))
+            or not any(audit_id.split('.', 1)[0] == preuve_vues.get('run') for audit_id in audits)):
         alertes.append('COHERENCE_SHEETS_STREAMLIT_OU_INTEGRITE_NON_PROUVEE')
     bilan.update(date=jour, cloture_utc=bilan.get('cloture_utc') or now.isoformat(),
                  jalons=jalons, rapprochements=rapprochements, globaux_certifies=len(globaux),
@@ -160,7 +164,8 @@ def main():
     if jour_bilan := plan.get('date_bilan'):
         path = cache/fichier(jour_bilan)
         bilan = lire(path)
-        bilan['tentatives_audit'] = bilan.get('tentatives_audit', 0) + 1
+        audit_id = f"{os.environ['GITHUB_RUN_ID']}.{tentative}"
+        bilan.setdefault('audits', {})[audit_id] = {'source': source, 'controle_utc': now.isoformat()}
         bilan['dernier_audit_utc'] = now.isoformat()
         sauver(path, bilan)
         cloturer(cache, jour_bilan, now)
