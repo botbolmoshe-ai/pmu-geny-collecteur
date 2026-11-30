@@ -47,11 +47,11 @@ def calculer(cache, course, raw, now=None, clock=None, *, inclure_cotes=True, ja
     if inclure_cotes:
         collecter(cache, course, raw, now)
         output['cotes'] = calculer_cotes(cache, course, now, clock)
-    output['direct'] = _calculer_direct(cache, course, raw, now, clock)
+    output['direct'] = _calculer_direct(cache, course, raw, now, clock, jalon=jalon)
     return output
 
 
-def _calculer_direct(cache, course, raw, now, clock):
+def _calculer_direct(cache, course, raw, now, clock, *, jalon=False):
     depart=datetime.fromisoformat(course['depart'])
     if now.tzinfo is None or depart.tzinfo is None:raise ValueError('Fuseau obligatoire')
     if now>=depart:return 'APRES_DEPART'
