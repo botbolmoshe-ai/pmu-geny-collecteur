@@ -44,7 +44,7 @@ class HistoryTests(unittest.TestCase):
         import json
 
         old_label = 'Échéances · H2 ouvertes'
-        current_label = 'Échéances · H-2 ouvertes'
+        current_label = 'Échéances · H-2 quotidien · Ouvert'
         old_day = self.now.date().isoformat()
         old = [json.dumps([old_day, old_label]), old_day, self.now.isoformat(),
                'ML', old_label, 5, 'Ancien jalon', 5]

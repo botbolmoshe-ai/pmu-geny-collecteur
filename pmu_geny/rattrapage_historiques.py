@@ -827,7 +827,11 @@ def priorite_production(paths=None):
                 timeout=5)
             response.raise_for_status()
             runs = response.json()['workflow_runs']
-            if any(run.get('path', '').split('@', 1)[0] in paths for run in runs):
+            # Les passages planifiés ne font souvent que le contrôle léger.
+            # Les obligations locales sont déjà contrôlées avant chaque cheval.
+            if any(run.get('path', '').split('@', 1)[0] in paths and not (
+                    run.get('path', '').split('@', 1)[0] == '.github/workflows/pmu-v16.yml'
+                    and run.get('event') == 'schedule') for run in runs):
                 return 'PRIORITE_PRODUCTION_EN_ATTENTE'
             if len(runs) == 100:
                 return 'PRIORITE_PRODUCTION_NON_VERIFIABLE'

@@ -40,7 +40,7 @@ def _form_score(participant):
     ranks=[int(re.match(r'\d+',t).group()) if t[0].isdigit() else 0 for t in series]
     return round(sum(points.get(r,0.0)*(1-0.12*i) for i,r in enumerate(ranks)),3)
 
-def calculer(cache, course, raw, now=None, clock=None, *, inclure_cotes=True):
+def calculer(cache, course, raw, now=None, clock=None, *, inclure_cotes=True, jalon=False):
     """Compatibilité des appels existants, avec publication du marché séparée."""
     now = now or datetime.now(timezone.utc)
     output = {}
@@ -126,7 +126,7 @@ def _calculer_direct(cache, course, raw, now, clock):
     except (KeyError, ValueError, TypeError):
         pass
     complete_list = expected is not None and len(all_numbers) == int(expected)
-    if old_usable and len(old_ranking) > len(ranking) and not (complete_list and len(eligible) < 3):
+    if not jalon and old_usable and len(old_ranking) > len(ranking) and not (complete_list and len(eligible) < 3):
         if known_np == set(old.get('non_partants_confirmes', [])):
             return 'ANCIEN_RELEVE_PLUS_COMPLET'
         ranking = old_ranking

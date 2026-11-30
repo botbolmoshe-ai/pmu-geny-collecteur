@@ -67,20 +67,20 @@ class EcheancesTests(unittest.TestCase):
         self.mark_global(now - timedelta(minutes=10))
         path = self.cache/'sources_pmu'/'programme_2026-11-17.json'
         programme = e.lire(path)
-        programme['date_controle_utc'] = (now - timedelta(minutes=15)).isoformat()
+        programme['date_controle_utc'] = (now - timedelta(minutes=30)).isoformat()
         e.sauver(path, programme)
         plan = e.planifier(self.cache, now)
         self.assertEqual((plan['mode'], plan['date_preparation']), ('PREPARATION_JOUR', '2026-11-17'))
-        self.assertFalse(plan['secours_pmu'])
+        self.assertTrue(plan['secours_pmu'])
         self.assertFalse(plan['global_du'])
-        self.assertTrue(e.planifier(self.cache, now + timedelta(minutes=15))['secours_pmu'])
 
     def test_collecte_ne_charge_pas_navigateur_pendant_pause_sauf_publication_a_reprendre(self):
         e.sauver(self.cache/'etat_persistant.json',{'dernier_blocage_geny':{'utc':self.now.isoformat(),'code':'403'}})
         self.assertFalse(e.plan_collecte(self.cache,self.now)['executer'])
         e.sauver(self.cache/'collecte_incrementale/etat.json',{'chevaux':{'x':{'sync':'A_FAIRE'}}})
-        self.assertFalse(e.plan_collecte(self.cache,self.now)['executer'])
-        earlier = self.now - timedelta(minutes=40)
+        self.assertTrue(e.plan_collecte(self.cache,self.now)['executer'])
+        self.assertFalse(e.plan_collecte(self.cache,self.now)['geny'])
+        earlier = self.now - timedelta(minutes=60)
         self.mark_global(earlier)
         path = self.cache/'sources_pmu'/'programme_2026-11-17.json'
         e.sauver(path, {**e.lire(path), 'date_controle_utc': earlier.isoformat()})
@@ -191,7 +191,7 @@ class EcheancesTests(unittest.TestCase):
                          'ECHEANCE_PMU_PRIORITAIRE')
 
     def test_relecture_sheets_justifie_la_version_avant_depart(self):
-        now = self.now + timedelta(minutes=20)
+        now = self.now + timedelta(minutes=60)
         self.predictions(now)
         plan = e.planifier(self.cache, now)
         rows = [{'date_course': '2026-11-17', 'rncn': 'R3C1', 'numero': str(n),
@@ -213,18 +213,21 @@ class EcheancesTests(unittest.TestCase):
         self.assertEqual(certificate['versions']['ml']['lecture_sheets_utc'], now.isoformat())
         self.assertEqual(certificate['versions']['ml']['capture_partants_utc'], now.isoformat())
 
-    def test_h3_reserve_trente_minutes_et_reste_du_si_non_publie(self):
-        now=self.now+timedelta(minutes=30)
+    def test_h3_reserve_la_collecte_et_reste_du_si_non_publie(self):
+        now=self.now+timedelta(minutes=60)
+        self.assertFalse(e.protection_jalons(self.cache, now-timedelta(minutes=9)))
+        self.assertTrue(e.protection_jalons(self.cache, now-timedelta(minutes=8)))
+        self.assertFalse(e.plan_collecte(self.cache, now-timedelta(minutes=8), independante=True)['geny'])
         plan=e.planifier(self.cache,now)
         self.assertEqual(plan['mode'],'JALONS')
         self.assertEqual(plan['selection'],['R3C1'])
         self.assertEqual(plan['jalons_dus'][0]['phase'],'H3')
         self.assertEqual(e.besoin_pmu(self.cache,now),'ECHEANCE_PMU_PRIORITAIRE')
 
-    def test_anticipation_55_minutes_sans_relacher_la_fraicheur(self):
-        before=self.now+timedelta(minutes=4)
-        self.assertEqual(e.planifier(self.cache,before)['mode'],'ATTENTE')
-        opened=self.now+timedelta(minutes=5)
+    def test_pas_anticipation_et_fraicheur_de_la_relecture(self):
+        before=self.now+timedelta(minutes=59)
+        self.assertFalse(e.planifier(self.cache,before)['jalons_dus'])
+        opened=self.now+timedelta(minutes=60)
         self.assertEqual(e.planifier(self.cache,opened)['jalons_dus'][0]['phase'],'H3')
         self.predictions(opened)
         late=opened+timedelta(minutes=31)
@@ -233,7 +236,7 @@ class EcheancesTests(unittest.TestCase):
         self.assertEqual(e.lire(self.cache/'jalons'/f'{self.key}.json')['H3']['statut'],'INCOMPLET')
 
     def test_retard_atteste_ne_reinitialise_pas_indefiniment_le_global(self):
-        now=self.now+timedelta(minutes=62)
+        now=self.now+timedelta(minutes=66)
         self.predictions(now)
         for day in ('2026-11-17','2026-11-18'):
             path=self.cache/'sources_pmu'/f'programme_{day}.json'
@@ -245,7 +248,7 @@ class EcheancesTests(unittest.TestCase):
         self.assertEqual(e.planifier(self.cache,now)['mode'],'ATTENTE')
 
     def test_publication_reussie_gel_immuable_puis_h2(self):
-        now=self.now+timedelta(minutes=40)
+        now=self.now+timedelta(minutes=60)
         self.predictions(now)
         plan=e.planifier(self.cache,now)
         report=self.publish(now,plan)
@@ -258,7 +261,7 @@ class EcheancesTests(unittest.TestCase):
         programme = self.cache/'sources_pmu'/'programme_2026-11-17.json'
         e.sauver(programme, {**e.lire(programme), 'date_controle_utc': now.isoformat()})
         self.assertFalse(e.planifier(self.cache,now)['executer'])
-        later=self.now+timedelta(minutes=95)
+        later=self.now+timedelta(minutes=120)
         self.predictions(later)
         self.publish(later)
         self.assertEqual(path.read_bytes(),frozen)
@@ -272,16 +275,15 @@ class EcheancesTests(unittest.TestCase):
         second = self.depart + timedelta(hours=1, minutes=20)
         data['programme'].append({'code': 'R1C1', 'depart': second.isoformat()})
         e.sauver(path, data)
-        tick = self.depart - timedelta(hours=2, minutes=35)
+        tick = self.depart - timedelta(hours=1, minutes=40)
         plan = e.planifier(self.cache, tick)
         self.assertEqual([(item['course'], item['phase'], item['echeance']) for item in plan['jalons_dus']], [
-            (self.key, 'H2', (self.depart-timedelta(hours=2)).isoformat()),
-            (f'{day}_R1C1', 'H3', (second-timedelta(hours=3)).isoformat()),
+            (self.key, 'H3', (self.depart-timedelta(hours=3)).isoformat()),
+            (f'{day}_R1C1', 'H3', (self.depart-timedelta(hours=3)).isoformat()),
         ])
         result = e.enregistrer_publication(self.cache, tick, plan, False)
-        first, = [r for r in result['reunions'] if r['reunion'] == f'{day}_R3']
-        self.assertEqual(first['jalons']['H3']['statut'], 'INCOMPLET')
-        self.assertNotIn('H1', first['jalons'])
+        self.assertEqual(result['jalons_quotidiens']['jalons']['H3']['statut'], 'INCOMPLET')
+        self.assertEqual({j['phase'] for j in e.planifier(self.cache, tick)['jalons_dus']}, {'H2'})
 
     def test_ancien_h2_reste_h2_et_ancien_h1_reste_immuable(self):
         from pmu_geny.kpi_registre import calculer_kpi, plan_kpi
@@ -295,22 +297,20 @@ class EcheancesTests(unittest.TestCase):
         e.sauver(path, {'H2': old_h2, 'H1': old_h1})
         now = self.depart - timedelta(minutes=50)
         plan = e.planifier(self.cache, now)
-        self.assertEqual(plan['jalons_dus'], [])
+        self.assertEqual({j['phase'] for j in plan['jalons_dus']}, {'H3'})
         e.enregistrer_publication(self.cache, now, plan, False)
-        certs = e.lire(path)
-        self.assertEqual(certs['H2'], old_h2)
-        self.assertEqual(certs['H1'], old_h1)
+        self.assertEqual(e.lire(path), {'H2': old_h2, 'H1': old_h1})
         source = {'Courses & Prévisions': {}, 'Résultats & Analyse': {}}
         metrics = calculer_kpi(self.cache, source, now)
-        self.assertEqual(metrics['Échéances · H-2 publiées à temps'][0], 1)
-        self.assertEqual(metrics['Échéances · H-3 dépassées sans preuve à temps'][0], 1)
+        self.assertEqual(metrics['Échéances · H-2 quotidien · Publié dans les 5 min'][0], 0)
+        self.assertEqual(metrics['Échéances · H-3 quotidien · Dépassé sans preuve'][0], 1)
         updates = plan_kpi([[], ['ML', 'Échéances · H2 publiées à temps', 5, 'Historique', 5]], metrics)
         updates_by_label = {row['values'][0][1]: row for row in updates if row['range'].startswith("'Data Quality & KPI'!A")}
         self.assertNotIn('Échéances · H2 publiées à temps', updates_by_label)
-        self.assertEqual(updates_by_label['Échéances · H-2 publiées à temps']['values'][0][4], 1)
+        self.assertEqual(updates_by_label['Échéances · H-2 quotidien · Publié dans les 5 min']['values'][0][2], 0)
 
     def test_echec_sheets_ne_certifie_ni_jalon_ni_cycle_global(self):
-        now=self.now+timedelta(minutes=40);self.predictions(now)
+        now=self.now+timedelta(minutes=60);self.predictions(now)
         before=(self.cache/'orchestration/production_etat.json').read_bytes()
         e.enregistrer_publication(self.cache,now,{'mode':'GLOBAL'},False)
         self.assertFalse((self.cache/'publications'/f'{self.key}.json').exists())
@@ -319,7 +319,7 @@ class EcheancesTests(unittest.TestCase):
         self.assertTrue(e.planifier(self.cache,now)['executer'])
 
     def test_h3_incomplet_reessaie_sans_reecrire_les_copies(self):
-        now=self.now+timedelta(minutes=35);self.predictions(now,ml=False)
+        now=self.now+timedelta(minutes=60);self.predictions(now,ml=False)
         self.publish(now)
         incomplete = e.lire(self.cache/'jalons'/f'{self.key}.json')['H3']
         self.assertEqual(incomplete['statut'], 'INCOMPLET')
@@ -332,15 +332,15 @@ class EcheancesTests(unittest.TestCase):
         for p,data in copies.items():self.assertEqual(p.read_bytes(),data)
 
     def test_horodatage_calcul_avant_deadline_ne_masque_pas_publication_tardive(self):
-        now=self.now+timedelta(minutes=59);self.predictions(now)
-        published=self.now+timedelta(minutes=62)
+        now=self.now+timedelta(minutes=60);self.predictions(now)
+        published=self.now+timedelta(minutes=66)
         self.publish(published, e.planifier(self.cache, now))
         phase=e.lire(self.cache/'jalons'/f'{self.key}.json')['H3']
         self.assertEqual(phase['statut'],'PUBLIE_EN_RETARD')
-        self.assertEqual(phase['retard_secondes'],120)
+        self.assertEqual(phase['retard_secondes'],360)
 
     def test_relecture_future_ne_certifie_pas_une_publication(self):
-        now = self.now + timedelta(minutes=40)
+        now = self.now + timedelta(minutes=60)
         self.predictions(now)
         report = self.publish(now, observation=now + timedelta(seconds=1))
         self.assertFalse(report['publication_reussie'])
@@ -354,7 +354,7 @@ class EcheancesTests(unittest.TestCase):
         self.assertFalse((self.cache/'jalons'/f'{self.key}.json').exists())
 
     def test_np_et_ml_futur_ou_course_etrangere_invalident_le_controle(self):
-        now=self.now+timedelta(minutes=40);self.predictions(now)
+        now=self.now+timedelta(minutes=60);self.predictions(now)
         path=self.cache/'pronostics'/f'{self.key}_ml_latest.json';original=e.lire(path)
         for field,value in [('course','R3C2'),('entrainement_utc',(now+timedelta(seconds=1)).isoformat())]:
             with self.subTest(field=field):
@@ -369,7 +369,7 @@ class EcheancesTests(unittest.TestCase):
         self.assertIn('JALON_INCOMPLET',[r['motif'] for r in report['erreurs']])
 
     def test_cycle_global_non_valide_sur_programme_ancien(self):
-        now=self.now+timedelta(minutes=40);self.predictions(now)
+        now=self.now+timedelta(minutes=60);self.predictions(now)
         path = self.cache/'orchestration/production_etat.json'
         before = e.lire(path)['dernier_global_publie_utc']
         report = self.publish(now, {**e.planifier(self.cache,now), 'mode': 'GLOBAL'})
@@ -378,7 +378,7 @@ class EcheancesTests(unittest.TestCase):
         self.assertEqual(report['global']['statut'], 'A_REPRENDRE')
 
     def test_une_panne_resultats_nefface_pas_la_preuve_du_jalon(self):
-        now = self.now + timedelta(minutes=40)
+        now = self.now + timedelta(minutes=60)
         self.predictions(now)
         plan = {**e.planifier(self.cache, now), 'mode': 'GLOBAL'}
         by_type = {mode: {'calcul_utc': now.isoformat(), 'numeros': [1, 2, 3]}
@@ -392,22 +392,22 @@ class EcheancesTests(unittest.TestCase):
         self.assertEqual(saved['dernier_jalon_publie_utc'], now.isoformat())
 
     def test_cycle_cible_ne_recertifie_pas_les_courses_non_rafraichies(self):
-        now=self.now+timedelta(minutes=40);self.predictions(now)
+        now=self.now+timedelta(minutes=60);self.predictions(now)
         path=self.cache/'sources_pmu/programme_2026-11-17.json';data=e.lire(path)
         data['programme'].append({'code':'R3C2','depart':(self.depart+timedelta(minutes=35)).isoformat()})
         e.sauver(path,data)
         plan = e.planifier(self.cache, now)
         self.assertEqual(plan['selection'], ['R3C1', 'R3C2'])
         report = self.publish(now, plan)
-        self.assertEqual(report['reunions'][0]['jalons']['H3']['statut'], 'INCOMPLET')
+        self.assertEqual(report['jalons_quotidiens']['jalons']['H3']['statut'], 'INCOMPLET')
         self.assertEqual([r['course'] for r in report['courses']], [self.key, '2026-11-17_R3C2'])
 
     def test_reunion_complete_et_lecture_ponctuelle_avant_certification(self):
-        start = self.now + timedelta(minutes=50)
+        start = self.now + timedelta(minutes=60)
         day = self.key.split('_')[0]
         program_path = self.cache/'sources_pmu'/f'programme_{day}.json'
         program = e.lire(program_path)
-        second = self.depart + timedelta(minutes=40)
+        second = self.depart + timedelta(minutes=60)
         program['programme'].append({'code': 'R3C2', 'depart': second.isoformat()})
         e.sauver(program_path, program)
         self.predictions(start)
@@ -421,11 +421,11 @@ class EcheancesTests(unittest.TestCase):
         deadline = self.depart - timedelta(hours=3)
         plan = e.planifier(self.cache, start)
         result = self.publish(deadline + timedelta(seconds=3), plan,
-                              observation=deadline - timedelta(seconds=1))
-        h2 = result['reunions'][0]['jalons']['H3']
+                              observation=deadline + timedelta(seconds=1))
+        h2 = result['jalons_quotidiens']['jalons']['H3']
         self.assertEqual(h2['statut'], 'PUBLIE_A_TEMPS')
         self.assertEqual(h2['courses_attendues'], ['R3C1', 'R3C2'])
-        self.assertEqual(h2['publication_utc'], (deadline - timedelta(seconds=1)).isoformat())
+        self.assertEqual(h2['publication_utc'], (deadline + timedelta(seconds=1)).isoformat())
         self.assertEqual(result['erreurs'], [])
 
     def test_ecrivains_sheets_dans_la_meme_file_sans_annulation(self):
@@ -457,7 +457,7 @@ class EcheancesTests(unittest.TestCase):
         day = now.date().isoformat()
         self.mark_global(now)
         old = {'code': 'R7C1', 'date': day, 'hippodrome': 'Vincennes',
-               'depart': (now - timedelta(minutes=40)).isoformat()}
+               'depart': (now - timedelta(minutes=60)).isoformat()}
         e.sauver(self.cache/'sources_pmu'/f'programme_{day}.json', {
             'programme': [old], 'inventaire_reunions': [old]})
         plan = e.planifier(self.cache, now)

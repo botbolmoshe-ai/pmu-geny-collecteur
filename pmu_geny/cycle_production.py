@@ -2,7 +2,7 @@
 from datetime import datetime, timedelta, timezone
 
 from .auto_v18 import run
-from .echeances_production import PARIS, lire, planifier, sauver
+from .echeances_production import MARGE, PARIS, PERIODE_CONTROLE, instant, lire, planifier, sauver
 from .rapprochement_reunions import suivre_rapprochements
 
 
@@ -10,7 +10,7 @@ def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
     plan = lire(plan_path)
     now = clock()
     mode = plan['mode']
-    global_du = plan.get('global_du', mode == 'GLOBAL')
+    global_du = mode != 'JALONS' and plan.get('global_du', mode == 'GLOBAL')
 
     def preparer():
         diagnostic = run(cache, plan['date_preparation'], [], 0, now=clock(),
@@ -32,22 +32,34 @@ def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
         if mode == 'RAPPROCHEMENT' and not global_du:
             return None
 
-    # Les modalités de calcul et de publication globales restent actives lorsque
-    # le programme actualisé révèle des jalons. Ceux-ci passent en tête du calcul.
+    # Un global peut révéler un jalon en rafraîchissant le programme J.
     if global_du:
         plan['mode'] = 'GLOBAL'
         sauver(plan_path, plan)
+
+    reprises = set()
+    tentatives_path = cache/'jalons/tentatives'/f"{plan['date']}.json"
+    tentatives = lire(tentatives_path)
 
     def actualiser():
         current = clock()
         suivre_rapprochements(cache, current)
         fresh = planifier(cache, current)
+        for item in fresh['jalons_dus']:
+            tentative = tentatives.get(item['course'], {})
+            capture = instant(tentative.get('capture_utc'))
+            if (tentative.get('phase') == item['phase'] and tentative.get('echeance') == item['echeance']
+                    and capture and timedelta(0) <= current - capture <= MARGE - PERIODE_CONTROLE
+                    and _versions_calcul(cache, item['course'], item['depart']) == tentative.get('versions')):
+                item['tentative_utc'] = tentative['demarrage_utc']
+                reprises.add(item['course'].split('_', 1)[1])
         obligations = {r['reunion']: r for r in plan['rapprochements_dus']}
         obligations.update({r['reunion']: r for r in fresh['rapprochements_dus']})
-        effective_mode = ('RAPPROCHEMENT' if not global_du and not fresh['selection'] and obligations
-                          else plan['mode'])
+        effective_mode = ('JALONS' if fresh['selection'] else plan['mode'] if global_du else
+                          'RAPPROCHEMENT' if obligations else 'PREPARATION_JOUR')
         sauver(plan_path, {**plan, 'mode': effective_mode, 'selection': fresh['selection'],
                            'jalons_dus': fresh['jalons_dus'], 'erreurs': fresh['erreurs'],
+                           'reference_jalons_utc': fresh['reference_jalons_utc'],
                            'prochain_jalon_utc': fresh['prochain_jalon_utc'],
                            'prochain_rapprochement_utc': fresh['prochain_rapprochement_utc'],
                            'prochain_besoin_utc': fresh['prochain_besoin_utc'],
@@ -58,8 +70,31 @@ def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
     run(cache, today.isoformat(), [] if global_du else plan['selection'], 0,
         max_discoveries=0, now=now, selection_complete=True, clock=clock,
         priorites=plan['selection'], production=True, prioritaire=mode == 'JALONS' and not global_du,
-        actualiser_plan=actualiser)
-    if global_du:
+        actualiser_plan=actualiser, reprises_jalons=reprises)
+    effectif = lire(plan_path)
+    if effectif['mode'] == 'JALONS':
+        for item in effectif['jalons_dus']:
+            key = item['course']
+            if 'tentative_utc' in item:
+                continue
+            versions = _versions_calcul(cache, key, item['depart'])
+            capture = instant(lire(cache/'partants_actuels'/f'{key}.json').get('capture_utc'))
+            debut = instant(effectif['plan_utc'])
+            if capture and capture >= debut and versions and all(instant(s) >= debut for s in versions):
+                tentatives[key] = {'phase': item['phase'], 'echeance': item['echeance'],
+                                   'demarrage_utc': effectif['plan_utc'],
+                                   'capture_utc': capture.isoformat(), 'versions': versions}
+        if tentatives:
+            sauver(tentatives_path, tentatives)
+    if effectif['mode'] == 'GLOBAL':
         tomorrow = today + timedelta(days=1)
         run(cache, tomorrow.isoformat(), [], 0, max_discoveries=0, now=clock(),
             selection_complete=True, clock=clock, production=True)
+
+
+def _versions_calcul(cache, key, depart):
+    versions = [lire(cache/'pronostics'/f'{key}_{suffix}.json') for suffix in ('direct', 'ml_latest')]
+    if all(len(doc.get('top3', [])) == 3 and instant(doc.get('calcul_utc'))
+           and instant(doc.get('depart')) == instant(depart) for doc in versions):
+        return [doc['calcul_utc'] for doc in versions]
+    return []

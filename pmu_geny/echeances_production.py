@@ -13,12 +13,9 @@ from dashboard.trot_analytics.dates import PARIS, instant_iso as instant
 
 PHASES = {'H3': timedelta(hours=3), 'H2': timedelta(hours=2)}
 PHASES_LECTURE = (*PHASES, 'H1')
-VERSION_JALONS = 'H3_H2'
-PHASE_SUIVANTE = dict(zip(PHASES, tuple(PHASES)[1:]))
-MARGE = timedelta(minutes=30)  # fraîcheur des données, inchangée
-# Quatre ticks au plus par heure. Conserver presque toute la fenêtre d'une
-# heure pour absorber plusieurs ticks manquants, avec un cycle observé à 3 min 30.
-ANTICIPATION = timedelta(minutes=55)
+VERSION_JALONS = 'H3_H2_QUOTIDIENS'
+PERIODE_CONTROLE = timedelta(minutes=5)
+MARGE = timedelta(minutes=30)
 
 
 def lire(path):
@@ -90,7 +87,7 @@ def creneau_nocturne(now):
 
 
 FRAICHEUR_PREPARATION_NOCTURNE = timedelta(hours=24)
-PERIODE_PROGRAMME_JOUR = timedelta(minutes=12)
+PERIODE_PROGRAMME_JOUR = timedelta(minutes=30)
 
 
 def profil_preparation_disponible(cache, date, course, now):
@@ -122,6 +119,83 @@ def preparation_nocturne(cache, now):
     return date
 
 
+def course_ouverte(cache, day, course, now):
+    depart = instant(course.get('depart'))
+    statut = course.get('statut_pmu') or ''
+    if (depart is None or now >= depart or course_annulee(course)
+            or statut in {'DEPART_DONNE', 'COURSE_EN_COURS', 'FIN_COURSE'}
+            or statut.startswith('ARRIVEE_')):
+        return False
+    arrivee = lire(cache/'arrivees'/f"{day}_{course['code']}.json")
+    if not arrivee:
+        return True
+    verifie = instant(arrivee.get('verifie_utc'))
+    return bool(verifie and now < verifie)
+
+
+def jalons_du_jour(cache, day, reunions=None):
+    cache = Path(cache)
+    archive = lire(cache/'jalons/jours'/f'{day}.json')
+    programme = lire(cache/'sources_pmu'/f'programme_{day}.json')
+    departs = [
+        depart.astimezone(timezone.utc)
+        for course in programme.get('programme', [])
+        if course.get('priorite_metier') in (None, 'P1', 'P2') and not course_annulee(course)
+        and (depart := instant(course.get('depart'))) and depart.astimezone(PARIS).date().isoformat() == day
+    ]
+    first = instant(archive.get('reference_utc')) or min(departs, default=None)
+    reunions = list(reunions_du_jour(cache, day)) if reunions is None else reunions
+    courses = {c['code']: c for r in reunions if r['coherente'] for c in r['attendues']}
+    return first, courses, archive
+
+
+def preuve_jalon(proof, first, phase):
+    publication = instant(proof.get('publication_utc'))
+    return (proof.get('version_jalons') == VERSION_JALONS and proof.get('statut') in STATUTS_PUBLIES
+            and instant(proof.get('reference_utc')) == first
+            and publication is not None and publication >= first - PHASES[phase])
+
+
+def planifier_jalons(cache, day, now, reunions=None):
+    needs, upcoming = [], []
+    first, courses, archive = jalons_du_jour(cache, day, reunions)
+    if first:
+        ouvertes = sorted((c for c in courses.values() if course_ouverte(cache, day, c, now)),
+                          key=lambda c: (instant(c['depart']), c['code']))
+        preuves = {c['code']: lire(cache/'jalons'/f"{day}_{c['code']}.json") for c in ouvertes}
+        priorite_finale = (now >= first - PHASES['H2'] and (
+            archive.get('jalons', {}).get('H3') or
+            (ouvertes and instant(ouvertes[0]['depart']) <= now + PERIODE_CONTROLE)))
+        ordre = ('H2', 'H3') if priorite_finale else PHASES
+        for phase in ordre:
+            deadline = first - PHASES[phase]
+            restantes = [
+                c for c in ouvertes
+                if preuves[c['code']].get(phase, {}).get('statut') not in STATUTS_PUBLIES
+                and not (phase == 'H3' and preuves[c['code']].get('H2', {}).get('statut') in STATUTS_PUBLIES)
+            ]
+            if not restantes:
+                continue
+            if now < deadline:
+                upcoming.append(deadline)
+            elif not needs:
+                # Un passage par version. Le prochain contrôle reprend H-2 après H-3.
+                needs = [{'course': f"{day}_{c['code']}", 'phase': phase,
+                          'echeance': deadline.isoformat(), 'reference_utc': first.isoformat(),
+                          'depart': c['depart']}
+                         for c in restantes]
+            else:
+                upcoming.append(deadline)
+    return first, needs, upcoming
+
+
+def protection_jalons(cache, now):
+    cache = Path(cache)
+    day = now.astimezone(PARIS).date().isoformat()
+    _, needs, upcoming = planifier_jalons(cache, day, now)
+    return bool(needs or (upcoming and min(upcoming) <= now + MARGE_COLLECTE))
+
+
 def planifier(cache, now, force=False):
     if now.tzinfo is None:
         raise ValueError('Heure avec fuseau obligatoire')
@@ -144,49 +218,15 @@ def planifier(cache, now, force=False):
             secours_programme = not capture or not timedelta(0) <= now-capture < MARGE
             if not global_due:
                 preparation = day
-    needs, upcoming, erreurs = [], [], []
-    for reunion in reunions_du_jour(cache, day):
-        key = reunion['reunion']
-        first = reunion['premier_depart']
-        if not first:
-            erreurs.append({'reunion': key, 'motif': 'PROGRAMME_REUNION_INCOHERENT'})
-            continue
-        if now >= first:
-            continue
-        certificate = lire(cache/'jalons/reunions'/f'{key}.json')
-        fulfilled = {phase for phase in PHASES
-                     if certificate.get(phase, {}).get('statut') in STATUTS_PUBLIES
-                     and certificate[phase].get('courses_attendues') == sorted(
-                         c['code'] for c in reunion['attendues'])
-                     and instant(certificate[phase].get('publication_utc'))
-                     and instant(certificate[phase]['publication_utc']) < first
-                     and instant(certificate[phase].get('reference_utc')) == first}
-        # Une exécution ne peut attester qu'une version par réunion.
-        for phase in reversed(PHASES):
-            deadline = first - PHASES[phase]
-            start = deadline - ANTICIPATION
-            if phase in fulfilled:
-                continue
-            if now < start:
-                upcoming.append(start)
-                continue
-            suivante = PHASE_SUIVANTE.get(phase)
-            if suivante and now >= first - PHASES[suivante] - ANTICIPATION:
-                continue
-            for c in reunion['attendues']:
-                course_key = f"{day}_{c['code']}"
-                proof = lire(cache/'jalons'/f'{course_key}.json').get(phase, {})
-                if proof.get('statut') in STATUTS_PUBLIES:
-                    continue  # Toute version certifiée reste immuable si l'horaire évolue.
-                needs.append({'course': course_key, 'reunion': key,
-                              'phase': phase, 'echeance': deadline.isoformat()})
-            break
+    erreurs = []
+    reunions = list(reunions_du_jour(cache, day))
+    erreurs.extend({'reunion': r['reunion'], 'motif': 'PROGRAMME_REUNION_INCOHERENT'}
+                   for r in reunions if not r['coherente'])
+    first, needs, upcoming = planifier_jalons(cache, day, now, reunions)
     prochain_jalon = min(upcoming).isoformat() if upcoming else None
     prochain_global = last + timedelta(hours=1) if not nuit and last else None
     if prochain_global and prochain_global > now:
         upcoming.append(prochain_global)
-    needs.sort(key=lambda item: (instant(item['echeance']) + PHASES[item['phase']],
-                                 instant(item['echeance']), item['course']))
     selection = list(dict.fromkeys(item['course'].split('_', 1)[1] for item in needs))
     from .rapprochement_reunions import planifier_rapprochements
     prochains_rapprochements = []
@@ -198,6 +238,7 @@ def planifier(cache, now, force=False):
             'mode': ('JALONS' if selection else 'RAPPROCHEMENT' if results else
                      'PREPARATION_JOUR' if preparation else 'GLOBAL' if global_due else 'ATTENTE'),
             'date_preparation': preparation, 'global_du': global_due, 'secours_pmu': secours,
+            'reference_jalons_utc': first.isoformat() if first else None,
             'selection':selection, 'prochain_jalon_utc':prochain_jalon, 'jalons_dus':needs, 'rapprochements_dus':results,
             'prochain_rapprochement_utc': min(prochains_rapprochements).isoformat() if prochains_rapprochements else None,
             'prochain_besoin_utc':min(upcoming).isoformat() if upcoming else None}
@@ -209,7 +250,7 @@ def besoin_pmu(cache, now):
         return motif_pause_collecte_nocturne(cache, now)
     plan = planifier(cache, now)
     prochain = instant(plan['prochain_jalon_utc'])
-    if (plan['secours_pmu'] or (prochain and prochain <= now + MARGE_COLLECTE)):
+    if plan['secours_pmu'] or (prochain and prochain <= now + MARGE_COLLECTE):
         return 'ECHEANCE_PMU_PRIORITAIRE'
     return None
 
@@ -289,7 +330,7 @@ def plan_collecte(cache, now, *, nocturne=False, independante=False):
     motif = motif_pause_collecte_nocturne(cache, now) if nocturne else besoin_pmu(cache, now)
     if motif:
         secours = motif == 'ECHEANCE_PMU_PRIORITAIRE' and planifier(cache, now)['secours_pmu']
-        if not independante:
+        if not independante or protection_jalons(cache, now):
             return {**result, 'executer': False, 'motif': motif, 'geny': False, 'secours_pmu': secours}
         result['secours_pmu'] = secours
     if cooldown['actif']:
@@ -392,14 +433,14 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
     mises_a_jour = {}
 
     def avancer(champ, valeur):
-        previous = instant(checkpoints.get(champ))
+        previous = instant(mises_a_jour.get(champ, checkpoints.get(champ)))
         if valeur and valeur <= now and (not previous or previous > now or valeur > previous):
             mises_a_jour[champ] = valeur.astimezone(timezone.utc).isoformat()
 
     day = plan.get('date') or now.astimezone(PARIS).date().isoformat()
     reunions = list(reunions_du_jour(cache, day))
-    by_course = {c['code']: r for r in reunions for c in r['attendues']}
-    phases_dues = {(item['course'], item['phase']) for item in plan.get('jalons_dus', [])}
+    first, attendues, archive = jalons_du_jour(cache, day, reunions)
+    phases_dues = {(item['course'], item['phase']): item for item in plan.get('jalons_dus', [])}
     observation = instant(sheets.get('lecture_utc')) if sheets else None
     publications = sheets.get('publications') if sheets else None
     observation_valide = bool(observation and observation <= now)
@@ -418,7 +459,7 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
             if plan.get('mode')=='JALONS' and c['code'] not in plan.get('selection',[c['code']]):
                 continue
             depart = instant(c.get('depart'))
-            if not depart or depart <= now:
+            if not observation or not course_ouverte(cache, day, c, observation):
                 continue  # Aucune attestation de publication pré-départ rétrospective.
             key = day+'_'+c['code']
             profile = lire(cache/'partants_actuels'/f'{key}.json')
@@ -433,8 +474,10 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
             for kind, suffix in (('direct','direct'), ('ml','ml_latest')):
                 path = cache/'pronostics'/f'{key}_{suffix}.json'
                 doc = lire(path)
-                valid = prevision_valide(doc, depart, now, ml=kind=='ml', key=key)
-                if (not valid or not captured or not timedelta(0)<=now-captured<=MARGE
+                if not doc and mode == 'GLOBAL':
+                    continue  # Le cycle horaire peut précéder le jalon quotidien.
+                valid = prevision_valide(doc, depart, observation, ml=kind=='ml', key=key)
+                if (not valid or not captured or not timedelta(0)<=observation-captured<=MARGE
                         or not {int(h['numero']) for h in doc.get('top3',[])}.issubset(eligible)):
                     report['erreurs'].append({'course':key, 'mode':kind, 'motif':'TOP3_ABSENT_OU_INVALIDE'})
                     continue
@@ -464,15 +507,16 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
             for phase, offset in PHASES.items():
                 if phases.get(phase, {}).get('statut') in STATUTS_PUBLIES:
                     continue
-                first = by_course[c['code']]['premier_depart']
-                deadline = first-offset
-                if ((key, phase) not in phases_dues or observation is None
-                        or observation >= first or now < deadline-ANTICIPATION):
+                item = phases_dues.get((key, phase))
+                deadline = instant(item.get('echeance')) if item else None
+                reference = instant(item.get('reference_utc')) if item else None
+                debut = instant(item.get('tentative_utc', plan.get('plan_utc'))) if item else None
+                if not (first and reference == first and debut and deadline == first-offset
+                        and deadline <= observation < depart):
                     continue
                 selected = {}
                 for kind, proof in proofs.items():
-                    if instant(proof['calcul_utc']) < max(
-                            deadline-ANTICIPATION, instant(plan['plan_utc'])):
+                    if instant(proof['calcul_utc']) < max(deadline, debut):
                         continue
                     stamp = instant(proof['calcul_utc']).astimezone(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
                     frozen = cache/'jalons'/key/f'{phase}_{kind}_{stamp}.json'
@@ -486,14 +530,14 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                                       'sha256':hashlib.sha256(frozen.read_bytes()).hexdigest()}
                 complete = len(selected) == 2
                 phases[phase] = {'echeance':deadline.isoformat(), 'controle_utc':now.isoformat(),
-                    'reference_utc':first.isoformat(), 'demarrage_utc':plan['plan_utc'], 'version_jalons':VERSION_JALONS,
+                    'reference_utc':first.isoformat(), 'demarrage_utc':debut.isoformat(), 'version_jalons':VERSION_JALONS,
                     'fin_calcul_utc':max((p['calcul_utc'] for p in selected.values()), default=None),
                     'publication_utc':observation.isoformat() if complete else None,
-                    'statut':('PUBLIE_A_TEMPS' if observation<=deadline else 'PUBLIE_EN_RETARD') if complete else 'INCOMPLET',
+                    'statut':('PUBLIE_A_TEMPS' if observation<=deadline+PERIODE_CONTROLE else 'PUBLIE_EN_RETARD') if complete else 'INCOMPLET',
                     'retard_secondes':max(0, (observation-deadline).total_seconds()), 'versions':selected}
                 if not complete:
                     report['erreurs'].append({'course':key,'phase':phase,'motif':'JALON_INCOMPLET'})
-                elif observation>deadline:
+                elif observation>deadline+PERIODE_CONTROLE:
                     report['erreurs'].append({'course':key,'phase':phase,'motif':'JALON_PUBLIE_EN_RETARD'})
             if phases:
                 sauver(cache/'jalons'/f'{key}.json', phases)
@@ -558,81 +602,43 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                 field: record.get(field) for field in ('reunion', 'echeance', 'declenchement_utc', 'statut',
                                                        'arrivees_a_reprendre', 'publication_sheets_utc')
             })
-    report['reunions'] = []
-    jours_anterieurs = {item['date'] for item in plan.get('rapprochements_dus', []) if item['date'] < day}
-    reunions_passees = [reunion for date in sorted(jours_anterieurs) for reunion in reunions_du_jour(cache, date)]
-    for reunion in (*reunions, *reunions_passees):
-        key = reunion['reunion']
-        date_jalon = reunion['date']
-        first = reunion['premier_depart']
-        expected = sorted(c['code'] for c in reunion['attendues'])
-        path = cache/'jalons/reunions'/f'{key}.json'
-        records = lire(path)
+    report['jalons_quotidiens'] = {}
+    if first and attendues:
+        phases = {}
+        proofs = {code: lire(cache/'jalons'/f'{day}_{code}.json') for code in attendues}
         for phase, offset in PHASES.items():
-            if not first or now < first-offset-ANTICIPATION:
+            deadline = first - offset
+            if now < deadline:
                 continue
-            previous = records.get(phase, {})
-            if (previous.get('statut') in STATUTS_PUBLIES
-                    and instant(previous.get('reference_utc')) == first
-                    and previous.get('courses_attendues') == expected):
-                continue
-            per_course = {}
-            reference_modifiee = False
-            for code in expected:
-                proof = lire(cache/'jalons'/f'{date_jalon}_{code}.json').get(phase, {})
-                if (instant(proof.get('reference_utc')) == first
-                        and instant(proof.get('echeance')) == first-offset):
-                    per_course[code] = proof
-                elif proof.get('statut') in STATUTS_PUBLIES:
-                    reference_modifiee = True
-            complete = len(per_course) == len(expected) and all(
-                p['statut'] in STATUTS_PUBLIES for p in per_course.values())
-            due = any((f'{date_jalon}_{code}', phase) in phases_dues for code in expected)
-            if not due and now <= first-offset and not complete and not reference_modifiee:
-                continue
-            if not complete and not due and previous.get('motif') in {
-                    'FENETRE_H3_CLOSE', 'PREMIER_DEPART_PASSE'}:
-                continue
-            status = 'ECHEC' if due and not courses_confirmees else 'INCOMPLET'
-            if complete:
-                status = ('PUBLIE_A_TEMPS' if all(p['statut'] == 'PUBLIE_A_TEMPS'
-                          for p in per_course.values()) else 'PUBLIE_EN_RETARD')
-            suivante = PHASE_SUIVANTE.get(phase)
-            motif = None
-            if not complete:
-                if reference_modifiee:
-                    motif = 'REFERENCE_MODIFIEE_PREUVE_CONSERVEE'
-                elif now >= first:
-                    motif = 'PREMIER_DEPART_PASSE'
-                elif suivante and now >= first - PHASES[suivante] - ANTICIPATION:
-                    motif = 'FENETRE_H3_CLOSE'
-                elif due:
-                    motif = 'PUBLICATION_NON_CONFIRMEE' if not courses_confirmees else 'PREUVES_PARTIELLES'
-                else:
-                    motif = 'REPRISE_AVANT_DEPART'
-            records[phase] = {
-                'statut': status, 'reference_utc': first.isoformat(), 'version_jalons':VERSION_JALONS,
-                **({'motif': motif} if motif else {}),
-                'hippodrome': reunion['hippodrome'],
-                'inventaire': [{'code': c['code'], 'statut_pmu': c.get('statut_pmu'),
-                                'top3_attendu': c.get('top3_attendu', True)} for c in reunion['courses']],
-                'echeance': (first-offset).isoformat(), 'courses_attendues': expected,
-                'demarrage_utc': min((p['demarrage_utc'] for p in per_course.values()),
-                                     default=previous.get('demarrage_utc') if not due else plan.get('plan_utc')),
-                'dernier_controle_utc': now.isoformat(),
-                'fin_calcul_utc': max((p['fin_calcul_utc'] for p in per_course.values()
-                                      if p.get('fin_calcul_utc')), default=None),
-                'publication_utc': max((p['publication_utc'] for p in per_course.values()),
-                                       default=None) if complete else None,
-                'courses': per_course,
+            attestees = {code: versions[phase] for code, versions in proofs.items()
+                         if preuve_jalon(versions.get(phase, {}), first, phase)}
+            dates = [instant(p['publication_utc']) for p in attestees.values()]
+            manque = sorted(attendues.keys() - attestees.keys())
+            ouvertes = [code for code in manque if course_ouverte(cache, day, attendues[code], now)
+                        and proofs[code].get(phase, {}).get('statut') not in STATUTS_PUBLIES
+                        and not (phase == 'H3' and proofs[code].get('H2', {}).get('statut') in STATUTS_PUBLIES)]
+            complet = not manque
+            statut = ('PUBLIE_A_TEMPS' if max(dates) <= deadline+PERIODE_CONTROLE else 'PUBLIE_EN_RETARD'
+                      ) if complet else 'INCOMPLET' if ouvertes else 'MANQUE'
+            phases[phase] = {
+                'statut': statut, 'echeance': deadline.isoformat(),
+                'courses_attendues': sorted(attendues), 'courses_certifiees': sorted(attestees),
+                'courses_a_reprendre': ouvertes, 'courses_sans_preuve': manque,
+                'publication_utc': max(dates).isoformat() if complet else None,
+                'retard_secondes': max(0, (max(dates)-deadline).total_seconds()) if complet else None,
             }
-            if complete and due:
-                avancer('dernier_jalon_publie_utc', instant(records[phase]['publication_utc']))
-            if due and status != 'PUBLIE_A_TEMPS':
-                report['erreurs'].append({'reunion': key, 'phase': phase, 'motif': status})
-        if records:
-            sauver(path, records)
-            report['reunions'].append({'reunion': key, 'jalons': records})
+            if complet:
+                avancer('dernier_jalon_publie_utc', max(dates))
+            elif any((f'{day}_{code}', phase) in phases_dues for code in manque):
+                report['erreurs'].append({'date': day, 'phase': phase, 'motif': f'JALON_QUOTIDIEN_{statut}'})
+        if phases:
+            quotidien = {'date': day, 'version_jalons': VERSION_JALONS, 'jalons': phases}
+            # La référence commune reste fixe dès la première preuve relue.
+            if archive.get('reference_utc') or any(p['courses_certifiees'] for p in phases.values()):
+                quotidien['reference_utc'] = first.isoformat()
+            report['jalons_quotidiens'] = quotidien
+            if quotidien != archive:
+                sauver(cache/'jalons/jours'/f'{day}.json', quotidien)
     from .ipr import actif
     if actif():
         from .ipr_prospectif import certifier, mesurer
@@ -682,6 +688,8 @@ def main():
             result = planifier(args.cache, now, force=os.getenv('FORCER_AUTO')=='true')
         if not collecte and (mode := os.getenv('MODE_PRODUCTION', 'auto')) != 'auto':
             autorise = not creneau_nocturne(now) or mode in {'decouvrir', 'collecter', 'consolider'}
+            if mode in {'decouvrir', 'collecter'} and protection_jalons(args.cache, now):
+                autorise = False
             result.update(executer=autorise, mode='MANUEL' if autorise else 'ATTENTE')
         sauver(args.plan, result)
         if os.getenv('GITHUB_OUTPUT'):

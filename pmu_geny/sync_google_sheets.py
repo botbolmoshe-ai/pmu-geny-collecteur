@@ -1188,7 +1188,7 @@ def lire_feuille_complete(session, base, tab, properties, page_rows=2000, *, raw
     return values
 
 
-def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None):
+def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None, now=None):
     """Publier toutes les obligations du plan et relire les résultats ciblés."""
     from .moteur_sheets import ErreurSynchronisation
 
@@ -1204,7 +1204,13 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
         restitution = CHAMPS_HISTORIQUE | {STATUT_GENY, '_note_correspondance_geny'}
         participants = source[courses]
         if mode == 'JALONS':
+            from .echeances_production import course_ouverte, jalons_du_jour
+
             codes = set(plan['selection'])
+            if now is not None:
+                _, programme, _ = jalons_du_jour(engine.cache, plan['date'])
+                codes = {code for code in codes & programme.keys()
+                         if course_ouverte(engine.cache, plan['date'], programme[code], now)}
             participants = {key: row for key, row in participants.items()
                             if row.get('date_course') == plan['date'] and row.get('rncn') in codes}
         tables[courses] = {key: {field: val for field, val in row.items() if field not in restitution}
@@ -1304,7 +1310,7 @@ def main():
             publications = {}
             erreurs_rapprochements = {}
             reunions_verifiees = publier_plan(engine, plan, publications=publications,
-                                               erreurs_rapprochements=erreurs_rapprochements)
+                                               erreurs_rapprochements=erreurs_rapprochements, now=datetime.now(timezone.utc))
             from .echeances_production import preuves_sheets, sauver
             if os.getenv('PMU_PREUVE_SHEETS'):
                 if plan.get('mode') in ('GLOBAL', 'JALONS') and publications.get(SHEET_TABS[0]):

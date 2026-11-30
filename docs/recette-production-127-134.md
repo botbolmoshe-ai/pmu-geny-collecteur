@@ -22,7 +22,7 @@ Les runs créés du 25 novembre au 27 novembre, jusqu’au contrôle du 27 à 09
 | Obligation | Déclencheur | Entrée et exécution | Preuve et reprise |
 | --- | --- | --- | --- |
 | Programme PMU J/J+1 | Cycle global, préparation nocturne ou actualisation légère du programme J | Programme PMU horodaté, partants si nécessaires à la préparation | Programme et diagnostic durables. Reprise au prochain tick. Secours si la fraîcheur du programme J atteint 30 min |
-| H-3/H-2 et non-partants | Échéance calculée par réunion | Partants PMU observés, calcul Direct et ML sur les preuves disponibles | Relecture Sheets, version gelée et statut ponctuel, tardif ou incomplet. Aucune correction rétroactive du figement |
+| H-3/H-2 et non-partants | Deux échéances quotidiennes calculées sur le premier départ retenu P1/P2 | Partants PMU observés, calcul Direct et ML avec les données disponibles | Relecture Sheets, version gelée, retard mesuré en secondes. Les retraits donnent lieu à une actualisation avant le départ de la course |
 | Arrivées H+30 | Dernière course maintenue de la réunion +30 min | Inventaire confirmé et arrivée officielle PMU | Certificat de rapprochement et relecture Sheets, puis reprise d’un incomplet même si la date a changé |
 | Identités et historiques Geny | Passage incrémental, puis créneau de stock | Partants J/J+1 prioritaires, index et liens validés, puis carrières et ferrures | Délais persistants, réserve partagée, refus 403/429 et Retry-After, checkpoint de capture avant publication |
 | Publication Geny de jour | File durable du passage incrémental indépendant | Dernière révision pmu-data, écritures sous le groupe commun à tous les writers Sheets | Contrôle des clés et de la relecture. Reprise de la capture au passage suivant, y compris sous cooldown Geny |
@@ -116,3 +116,20 @@ Direct et le ML actuel transmettent désormais l’âge et l’ID PMU au rapproc
 Lecture du 28 à 18 h 34 Paris, à partir de la vue calculée à 16:36:28. Le dernier global certifié était 16:28:59, le programme J a été acquis à 16:25:43. Le dernier passage incrémental a observé 154 requêtes pour 12 carrières, la publication a relu 95 performances et comptait 6 synchronisations en attente. Le dernier lot nocturne comptait 1 366 cibles complétées sur 2 584 et 76 publications sur le lot fixe de 96. Le registre affiche 277 arrivées vérifiées pour un périmètre de 316 courses. Le référentiel confirme 33 performances pour LOVELY JENILOU (2802343), 35 pour LACIENDA FLASH (2805504) et une identité vérifiée pour L’AMIRAL TURGOT (2816916), avec 0 performance publiée.
 
 Restent à documenter avant clôture le bilan des 28 et 29 et le respect des objectifs de déclenchement, la comparaison Geny à cohorte identique, les preuves des cinq identités de R1C7, les 20 publications du lot et la carrière de L’AMIRAL TURGOT. Les commandes de reprise et les références figées ci-dessus permettent de poursuivre sans modifier les prévisions pré-départ. [Archives de production](https://github.com/botbolmoshe-ai/pmu-geny-collecteur/tree/1f162fea0766143bab7c105f8c440326b7d2f729) · [Supervision](https://docs.google.com/spreadsheets/d/1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo/edit#gid=1) · [Référentiel](https://docs.google.com/spreadsheets/d/1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo/edit#gid=2)
+
+
+## Rejeu du 30 novembre et jalons quotidiens
+
+Le programme acquis la veille à 20 h 45 fixe Nantes R6C1 (P2) à 12 h 15 et Vincennes R1C1 (P1) à 13 h 55, heure de Paris. Quinze courses relèvent de la sélection P1/P2. Seize courses sont attendues aux jalons, dont R6C8. Le seul cycle PMU Actions visible au 30/11 avant 9 h 42 est celui de 1 h 40, sans tâche prévue par le plan. Le dernier checkpoint global est celui du 29/11 à 20 h 46. L’absence de run aux créneaux attendus est constatée. Le motif interne à GitHub n’est pas observable. [Programme archivé](https://github.com/botbolmoshe-ai/pmu-geny-collecteur/blob/761323272c8b114dc98566037f09e31fd703fc12/sources_pmu/programme_2026-11-30.json) · [Run](https://github.com/botbolmoshe-ai/pmu-geny-collecteur/actions/runs/46330312609)
+
+| Heure de Paris | Ancien plan avec le programme archivé | Nouveau plan sans certificat préalable |
+|---|---|---|
+| 9 h 07 | H-3 Nantes, 8 courses | Global |
+| 9 h 15 | H-3 Nantes, 8 courses | H-3 quotidien, 16 courses |
+| 9 h 37 | H-2 Nantes, 8 courses | H-3 à reprendre, 16 courses |
+| 10 h 15 | H-2 Nantes et H-3 Vincennes | H-2 quotidien, 16 courses si H-3 a été relu |
+| 12 h 16 | H-2 Vincennes, 8 courses | Rattrapage limité aux 15 départs encore ouverts, selon les preuves existantes |
+
+Le code précédent ouvrait chaque fenêtre 55 minutes avant son échéance et fermait H-3 à l’ouverture de H-2. À Nantes cette bascule tombait à 9 h 20. Un premier passage à 9 h 37 abandonnait donc H-3 alors que toutes les courses étaient encore ouvertes. Une fois la première course partie, le plan ignorait aussi les départs suivants de cette réunion. Le verrou commun avec Geny constituait un risque de contention. Les traces disponibles ne relient aucun blocage de ce verrou au créneau manqué étudié.
+
+Le contrôle toutes les cinq minutes charge les seules données du plan et lance un cycle complet uniquement lorsqu’une obligation est due. Le cycle replanifie sous le verrou. Les collectes cèdent à l’approche des jalons. Les rapprochements continuent à partir du dernier départ de chaque réunion +30 min. Les tentatives fraîches sont conservées dans PMU_DATA pour reprendre la relecture ou l’écriture Sheets sans recalcul ni doublon. Une version certifiée est horodatée à la relecture. Le seuil de ponctualité opérationnelle est de cinq minutes après l’échéance, tandis que le retard exact reste visible. Passé le départ d’une course, toute absence de preuve demeure visible. Si les deux jalons sont dus, H-2 devient prioritaire après une tentative H-3, ou à l’approche immédiate du premier départ encore ouvert.

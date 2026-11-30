@@ -27,15 +27,15 @@ class RapprochementReunionsTests(TestCase):
         production.sauver(self.cache/'sources_pmu'/f'programme_{day}.json', {'programme': courses})
 
     def test_deux_reunions_meme_hippodrome_et_echeance_commune_aux_courses(self):
-        now = self.first - timedelta(hours=2, minutes=35)
+        now = self.first - timedelta(hours=3)
         plan = production.planifier(self.cache, now, force=True)
         self.assertEqual(plan['mode'], 'JALONS')
-        self.assertEqual(plan['selection'], ['R1C1', 'R1C2'])
+        self.assertEqual(plan['selection'], ['R1C1', 'R1C2', 'R2C1'])
         self.assertEqual({row['echeance'] for row in plan['jalons_dus']},
-                         {(self.first-timedelta(hours=2)).isoformat()})
+                         {(self.first-timedelta(hours=3)).isoformat()})
         self.assertEqual(production.besoin_pmu(self.cache, now), 'ECHEANCE_PMU_PRIORITAIRE')
         later = production.planifier(self.cache, now + timedelta(hours=3))
-        self.assertEqual(later['selection'], ['R2C1'])
+        self.assertEqual(later['selection'], ['R1C2', 'R2C1'])
 
     def test_changement_heure_automne(self):
         self.day = '2026-10-25'

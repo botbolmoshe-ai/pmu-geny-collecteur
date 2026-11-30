@@ -56,7 +56,7 @@ Copier **le contenu** de ce dossier dans la racine du dépôt GitHub existant (`
 
 ## Ce qui est opérationnel dans le code
 - Ancien collecteur Geny et stockage V16–V18 préservés.
-- Pour les réunions de trot P1/P2, les jalons Direct et ML H-3 puis H-2 sont calculés depuis le premier départ de la réunion. La ponctualité est attestée par la relecture de Sheets. Les anciens certificats et relevés KPI conservent leur heure et leur libellé.
+- Le premier départ de trot P1/P2 de la journée de Paris fixe deux jalons quotidiens sur toutes les courses de trot attendues. H-3 actualise et publie Direct et ML. H-2 actualise, recalcule et fige les prévisions finales après relecture de Sheets. Les échéances sont vérifiées toutes les cinq minutes et les reprises concernent chaque course encore ouverte.
 - Baseline expérimentale de référence à H-2 (fenêtre de capture H-2h15 à H-2h00); à la déclaration ultérieure d'un NP : nouvelle baseline sans le cheval retiré, **la référence initiale n'est pas réécrite**.
 - Génération automatique de `exports/GENY-ID/comparatif_predictions.csv` : un enregistrement par cheval, classements baseline initial/final, classement ML si entraîné, cotes horodatées, résultats et nombres de bonnes sélections, statut NP.
 - Instantanés de **variables pré-départ uniquement**, sans cotes, cotes séparées sous `cotes/`, audit des horodatages.

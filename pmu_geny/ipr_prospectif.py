@@ -7,7 +7,7 @@ from statistics import median
 
 from dashboard.trot_analytics.dates import meme_date_sheets
 from dashboard.trot_analytics.usages import IPR
-from .echeances_production import ANTICIPATION, PARIS, PHASES, instant, lire, sauver
+from .echeances_production import PARIS, PHASES, instant, lire, sauver
 from .ipr import VERSION
 from .performance_prospective import prevision_publiee
 
@@ -45,8 +45,8 @@ def certifier(cache, plan, sheets):
         depart = instant(forecast.get('depart'))
         if (forecast.get('version') != VERSION or forecast.get('preparation') or not forecast.get('top3')
                 or not depart or not observed or not calculated
-                or not max(start, deadline-ANTICIPATION) <= observed <= calculated <= publication
-                or publication >= min(depart, deadline+PHASES[phase])):
+                or not max(instant(item.get('tentative_utc')) or start, deadline) <= observed <= calculated <= publication
+                or publication >= depart):
             continue
         expected = forecast['chevaux']
         actual = sheets.get('ipr', {}).get(key, {})

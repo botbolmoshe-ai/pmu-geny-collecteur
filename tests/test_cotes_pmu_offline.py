@@ -54,7 +54,8 @@ class CotesPMUTests(TestCase):
         self.assertEqual(meteo.call_count, 1)
         self.assertEqual(experts.call_count, 1)
         for code in (self.course['code'], extra['code']):
-            self.assertTrue((self.cache/'pronostics'/f"{self.course['date']}_{code}_direct.json").exists())
+            self.assertTrue((self.cache/'partants_actuels'/f"{self.course['date']}_{code}.json").exists())
+            self.assertFalse((self.cache/'pronostics'/f"{self.course['date']}_{code}_direct.json").exists())
 
     def test_cache_partiel_conserve_les_cotes_et_leurs_dates(self):
         first = [self.participant(i, i + 1) for i in range(1, 6)]
