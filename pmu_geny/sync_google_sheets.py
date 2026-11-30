@@ -1213,6 +1213,20 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
                          if course_ouverte(engine.cache, plan['date'], programme[code], now)}
             participants = {key: row for key, row in participants.items()
                             if row.get('date_course') == plan['date'] and row.get('rncn') in codes}
+        if mode == 'GLOBAL' and now is not None:
+            from .echeances_production import instant
+
+            # Les lignes de partants restent actualisables après départ. Les
+            # versions pré-départ déjà affichées restent dans le registre.
+            def champs_actifs(row):
+                depart = instant(row.get('heure_depart_paris'))
+                if not depart or now < depart:
+                    return row
+                return {field: val for field, val in row.items() if not (
+                    field.startswith(('top3_direct_', 'ml_', 'version_ml_', 'gagnant_direct_', 'gagnant_ml_'))
+                    or field in {'statut_prevision', 'mode_calcul_top3'})}
+
+            participants = {key: champs_actifs(row) for key, row in participants.items()}
         tables[courses] = {key: {field: val for field, val in row.items() if field not in restitution}
                            for key, row in participants.items()}
     if mode not in ('JALONS', 'RAPPROCHEMENT', 'GLOBAL'):

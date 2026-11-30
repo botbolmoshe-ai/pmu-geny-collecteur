@@ -24,6 +24,21 @@ class Recette48h(TestCase):
             call({'Résultats & Analyse': {}}, scope='CYCLE_PMU', full_source=True, allow_structure=True),
         ])
 
+    def test_global_ne_publie_pas_un_top3_apres_depart(self):
+        engine = Mock()
+        now = datetime(2026, 11, 30, 12, tzinfo=timezone.utc)
+        future = (now + timedelta(minutes=1)).isoformat()
+        closed = {'heure_depart_paris': now.isoformat(), 'top3_direct_top3': 'OUI',
+                  'ml_top3': 'OUI', 'version_ml_utc': (now-timedelta(hours=2)).isoformat(),
+                  'non_partant': 'PARTANT'}
+        engine.source.return_value = {'Courses & Prévisions': {
+            'closed': closed, 'future': {**closed, 'heure_depart_paris': future}},
+            'Résultats & Analyse': {}}
+        publier_plan(engine, {'mode': 'GLOBAL'}, now=now)
+        rows = engine.synchroniser_tables.call_args_list[0].args[0]['Courses & Prévisions']
+        self.assertEqual(rows['closed'], {'heure_depart_paris': now.isoformat(), 'non_partant': 'PARTANT'})
+        self.assertEqual(rows['future']['ml_top3'], 'OUI')
+
     def test_preuve_jalon_reutilisable_si_onglet_resultats_en_echec(self):
         engine = Mock()
         engine.source.return_value = {'Courses & Prévisions': {}, 'Résultats & Analyse': {}}
