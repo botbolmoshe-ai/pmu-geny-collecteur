@@ -375,7 +375,7 @@
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "traitement": "PREPARATION_AVANT_DEPART",
-      "statut_meteo": "METEO_CAPTUREE_4",
+      "statut_meteo": "METEO_RECENTE",
       "statut_partants_actuels": "PARTANTS_ACTUELS_ENREGISTRES",
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
@@ -415,10 +415,10 @@
   },
   "alertes": [],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-11-30T16:46:03.349468+00:00",
+  "dernier_controle_pmu": "2026-11-30T16:56:15.163191+00:00",
   "diagnostic_pmu": {
     "date": "2026-11-30",
-    "horodatage_utc": "2026-11-30T16:46:03.349468+00:00",
+    "horodatage_utc": "2026-11-30T16:56:15.163191+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30112026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 15,
@@ -1347,16 +1347,20 @@
         "date": "2026-11-30",
         "hippodrome": "HIPPODROME MARSEILLE PONT DE VIVAUX",
         "depart": "2026-11-30T17:42:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          1,
+          4,
+          5
+        ]
       },
       {
         "code": "R4C4",
         "date": "2026-11-30",
         "hippodrome": "HIPPODROME MARSEILLE PONT DE VIVAUX",
         "depart": "2026-11-30T18:15:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
