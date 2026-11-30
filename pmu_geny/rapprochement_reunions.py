@@ -7,10 +7,10 @@ import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .echeances_production import PARIS, PHASES_LECTURE, course_annulee, identite_course, instant, lire, reunions_du_jour, sauver
+from .echeances_production import PARIS, PERIODE_CONTROLE, PHASES_LECTURE, course_annulee, identite_course, instant, lire, reunions_du_jour, sauver
 from .resultats_v18 import classement_podium
 
-REPRISE = timedelta(minutes=30)
+REPRISE = PERIODE_CONTROLE
 DELAI = timedelta(minutes=30)
 ATTENTES = Path("rapprochements/a_traiter.json")
 
@@ -78,8 +78,14 @@ def depart_archive(cache, key, method, proof, identite):
     return None
 
 
+def hippodrome_concordant(record, hippodrome):
+    archive = record.get('hippodrome')
+    return not archive or not hippodrome or archive.strip().casefold() == hippodrome.strip().casefold()
+
+
 def rapprochement_termine(reunion, record, courses=None):
-    return (record.get('statut') == 'COMPLET' and record.get('publication_sheets_utc')
+    hippodrome = next((course['hippodrome'] for course in courses or [] if course.get('hippodrome')), None)
+    return (hippodrome_concordant(record, hippodrome) and record.get('statut') == 'COMPLET' and record.get('publication_sheets_utc')
             and inventaire_confirme(record) and not relecture_preuves_due(reunion, record)
             and (courses is None or 'courses' not in record
                  or set(record['courses']) == {c['code'] for c in courses}))
@@ -99,6 +105,43 @@ def suivre_rapprochements(cache, now):
     if current != previous:
         sauver(path, current)
     return current
+
+
+def prochain_controle(now):
+    minutes = REPRISE // timedelta(minutes=1)
+    return now.replace(second=0, microsecond=0) + timedelta(minutes=minutes - now.minute % minutes)
+
+
+def prochaine_reprise(record):
+    retry = instant(record.get('prochaine_reprise_utc'))
+    start = instant(record.get('dernier_demarrage_utc'))
+    # Les rapprochements archivés avant la migration avaient un délai de 30 min.
+    if retry and start:
+        return min(retry, prochain_controle(start))
+    return retry
+
+
+def suivi_reunion(reunion, record):
+    deadline = reunion['dernier_depart']
+    started = instant(record.get('declenchement_utc'))
+    publication = record.get('publication_sheets_utc')
+    premiere_lecture = record.get('premiere_lecture_sheets_utc')
+    if 'premiere_lecture_sheets_utc' not in record and any(
+            row.get('statut') == 'ARRIVEE_OFFICIELLE' for row in record.get('courses', {}).values()):
+        premiere_lecture = publication
+    echeance = deadline + DELAI if deadline else None
+    return {
+        'hippodrome': reunion['hippodrome'],
+        'echeance': echeance.isoformat() if echeance else None,
+        'declenchement_utc': record.get('declenchement_utc'),
+        'dernier_demarrage_utc': record.get('dernier_demarrage_utc'),
+        'fin_utc': record.get('fin_utc'),
+        'premiere_lecture_sheets_utc': premiere_lecture,
+        'publication_sheets_utc': publication,
+        'retard_declenchement_secondes': (started - echeance).total_seconds() if started and echeance else None,
+        'prochaine_reprise_utc': reprise.isoformat() if (reprise := prochaine_reprise(record)) else None,
+        'arrivees_a_reprendre': record.get('arrivees_a_reprendre', []),
+    }
 
 
 def planifier_rapprochements(cache, now, *, prochaines=None):
@@ -128,14 +171,15 @@ def planifier_rapprochements(cache, now, *, prochaines=None):
             if not previous and key not in pending and now > last + timedelta(hours=36):
                 continue
             echeance = last + DELAI
-            retry = instant(previous.get('prochaine_reprise_utc'))
+            retry = prochaine_reprise(previous)
             disponible = max(echeance, retry) if retry and previous.get('publication_sheets_utc') else echeance
             if now < disponible:
                 if prochaines is not None:
                     prochaines.append(disponible)
                 continue
-            due.append({'reunion': key, 'date': date, 'echeance': echeance.isoformat()})
-    return due
+            due.append({'reunion': key, 'date': date, 'hippodrome': reunion['hippodrome'],
+                        'echeance': echeance.isoformat()})
+    return sorted(due, key=lambda item: item['echeance'])
 
 
 def podium_officiel(cache, key, depart, now):
@@ -208,8 +252,13 @@ def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
             continue
         path = cache/'rapprochements'/f'{key}.json'
         old = lire(path)
+        retry = prochaine_reprise(old)
         if rapprochement_termine(key, old, reunion['courses']) or (
-                'inventaire_pmu_verifie' in old and not old.get('publication_sheets_utc')):
+                'inventaire_pmu_verifie' in old and not old.get('publication_sheets_utc')) or (
+                retry and started < retry):
+            continue
+        hippodrome = item.get('hippodrome') or reunion['hippodrome']
+        if not hippodrome_concordant(old, hippodrome):
             continue
         url = BASE + datetime.fromisoformat(date).strftime('%d%m%Y')
         programme_path = cache/'sources_pmu'/f'programme_{date}.json'
@@ -223,7 +272,8 @@ def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
                 programmes[date] = None
         programme = programmes[date]
         current = next((r for r in reunions_du_jour(cache, date, inventaire=programme)
-                        if r['reunion'] == key and r['coherente']), None) if programme is not None else None
+                        if r['reunion'] == key and r['coherente']
+                        and (not hippodrome or (r['hippodrome'] or '').casefold() == hippodrome.casefold())), None) if programme is not None else None
         verified_inventory = current is not None
         if current:
             reunion = current
@@ -232,6 +282,13 @@ def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
         rows = {}
         for course in reunion['courses']:
             code = course['code']
+            captured = old.get('courses', {}).get(code, {})
+            if (captured.get('statut') in {'ARRIVEE_OFFICIELLE', 'COURSE_ANNULEE'}
+                    and not relecture_preuves_due(key, old)):
+                rows[code] = dict(captured)
+                if captured.get('statut') == 'ARRIVEE_OFFICIELLE' and old.get('publication_sheets_utc'):
+                    rows[code].setdefault('lecture_sheets_utc', old['publication_sheets_utc'])
+                continue
             course_key = f'{date}_{code}'
             if course_annulee(course):
                 rows[code] = {'statut': 'COURSE_ANNULEE', 'podium': None,
@@ -251,16 +308,21 @@ def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
                 except (ValueError, OSError, TypeError, KeyError, RuntimeError):
                     pass
             certificate = lire(cache/'jalons'/f'{course_key}.json')
+            rejets = {}
+            scores = comparer(cache, course_key, depart, podium, certificate, rejets=rejets, course=course) if podium else {}
             rows[code] = {'statut': 'ARRIVEE_OFFICIELLE' if podium else status,
+                          'rapproche_utc': clock().isoformat() if podium else None,
                           'podium': podium, 'top3_attendu': course.get('top3_attendu', True),
-                          'scores': comparer(cache, course_key, depart, podium, certificate, course=course) if podium else {}}
+                          'scores': scores, 'rejets': rejets}
         pending = sorted(code for code, row in rows.items()
                          if not row['podium'] and row['statut'] != 'COURSE_ANNULEE')
         finished = clock()
         deadline = reunion['dernier_depart'] + DELAI
         incomplete = bool(pending or not verified_inventory)
         revision = revision_preuves(key)
-        sauver(path, {**item, 'echeance': deadline.isoformat(),
+        tick = prochain_controle(started)
+        sauver(path, {**item, 'echeance': deadline.isoformat(), 'hippodrome': reunion['hippodrome'],
+                      'premiere_lecture_sheets_utc': suivi_reunion(reunion, old)['premiere_lecture_sheets_utc'],
                       **({'revision_preuves_programme': revision} if revision and verified_inventory
                          and len(programmes_archives(date)) == len(ARCHIVES_PROGRAMME[date]) else {}),
                       'reference_utc': reunion['dernier_depart'].isoformat(),
@@ -271,7 +333,7 @@ def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
                       'dernier_demarrage_utc': started.isoformat(), 'fin_utc': finished.isoformat(),
                       'statut': 'INCOMPLET' if incomplete else 'COMPLET',
                       'arrivees_a_reprendre': pending,
-                      'prochaine_reprise_utc': (finished + REPRISE).isoformat() if incomplete else None,
+                      'prochaine_reprise_utc': tick.isoformat() if incomplete else None,
                       'courses': rows, 'performances': aggreger(rows.values())})
 
 

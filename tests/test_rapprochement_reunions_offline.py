@@ -70,7 +70,9 @@ class RapprochementReunionsTests(TestCase):
         network.assert_not_called()
         production.enregistrer_publication(self.cache, now, plan, True,
                                             sheets={'lecture_utc': now.isoformat(), 'rapprochements_verifies': ['2026-11-21_R1']})
-        later = now + timedelta(minutes=30)
+        later = now + timedelta(minutes=5)
+        self.assertEqual(first['prochaine_reprise_utc'], later.isoformat())
+        self.assertEqual(rapprochement.planifier_rapprochements(self.cache, later-timedelta(seconds=1)), [])
         plan = production.planifier(self.cache, later)
         verified = {**provisional, 'podium_definitif_pmu': [1, 2, 3]}
         with patch('pmu_geny.auto_v18.programme_diagnostic', return_value=(
@@ -82,6 +84,46 @@ class RapprochementReunionsTests(TestCase):
         self.assertEqual(final['statut'], 'COMPLET')
         self.assertEqual(final['declenchement_utc'], now.isoformat())
         self.assertEqual(final['arrivees_a_reprendre'], [])
+        self.assertEqual(final['courses']['R1C1']['rapproche_utc'], now.isoformat())
+        self.assertEqual(final['courses']['R1C1']['lecture_sheets_utc'], now.isoformat())
+        self.assertEqual(final['courses']['R1C2']['rapproche_utc'], later.isoformat())
+        self.assertNotIn('publication_sheets_utc', final)
+        production.enregistrer_publication(self.cache, later, plan, True,
+                                            sheets={'lecture_utc': later.isoformat(),
+                                                    'rapprochements_verifies': ['2026-11-21_R1']})
+        self.assertEqual(rapprochement.planifier_rapprochements(self.cache, later), [])
+        final = production.lire(result_path)
+        self.assertEqual(final['premiere_lecture_sheets_utc'], now.isoformat())
+        self.assertEqual(final['courses']['R1C2']['lecture_sheets_utc'], later.isoformat())
+
+    def test_deux_echeances_distinctes_et_priorite_sur_global_et_geny(self):
+        from pmu_geny.cycle_production import executer
+        from pmu_geny.supervision_sheets import lignes_supervision
+
+        self.courses[-1]['hippodrome'] = 'Nantes'
+        production.sauver(self.cache/'sources_pmu'/f'programme_{self.day}.json',
+                           {'inventaire_reunions': self.courses})
+        now = self.last + timedelta(minutes=30)
+        early = production.planifier(self.cache, now - timedelta(minutes=2))
+        self.assertEqual(production.attente_jalon(early, now - timedelta(minutes=2)), timedelta(minutes=2))
+        self.assertEqual(rapprochement.planifier_rapprochements(self.cache, now - timedelta(seconds=1)), [])
+        plan = production.planifier(self.cache, now)
+        self.assertTrue(plan['global_du'])
+        self.assertEqual([(row['reunion'], row['hippodrome']) for row in plan['rapprochements_dus']],
+                         [(f'{self.day}_R1', 'Vincennes')])
+        self.assertFalse(production.plan_collecte(self.cache, now, independante=True)['executer'])
+        plan_path = self.cache/'plan.json'
+        production.sauver(plan_path, plan)
+        with patch('pmu_geny.cycle_production.run') as global_cycle:
+            executer(self.cache, plan_path, lambda: now)
+        global_cycle.assert_not_called()
+        later = self.first + timedelta(hours=3, minutes=30)
+        self.assertEqual([row['reunion'] for row in rapprochement.planifier_rapprochements(self.cache, later)],
+                         [f'{self.day}_R1', f'{self.day}_R2'])
+        supervision = lignes_supervision(self.cache, now)
+        statuses = {row[1]: row[2] for row in supervision}
+        self.assertEqual(statuses[f'{self.day}_R1 · Vincennes'], 'À rapprocher')
+        self.assertEqual(statuses[f'{self.day}_R2 · Nantes'], 'Prévu')
 
     def test_scores_figes_alimentent_les_onglets_et_kpi(self):
         from pmu_geny.kpi_registre import calculer_kpi

@@ -190,11 +190,15 @@ def planifier_jalons(cache, day, now, reunions=None):
 
 
 def protection_jalons(cache, now, *, marge=None):
+    """Réserver les écritures PMU à l’approche des jalons et des rapprochements."""
+    from .rapprochement_reunions import planifier_rapprochements
+
     cache = Path(cache)
     day = now.astimezone(PARIS).date().isoformat()
-    _, needs, upcoming = planifier_jalons(cache, day, now)
+    _, jalons, upcoming = planifier_jalons(cache, day, now)
+    rapprochements = planifier_rapprochements(cache, now, prochaines=upcoming)
     marge = MARGE_COLLECTE if marge is None else marge
-    return bool(needs or (upcoming and min(upcoming) <= now + marge))
+    return bool(jalons or rapprochements or (upcoming and min(upcoming) <= now + marge))
 
 
 def planifier(cache, now, force=False):
@@ -256,8 +260,9 @@ def besoin_pmu(cache, now):
     if creneau_nocturne(now):
         return motif_pause_collecte_nocturne(cache, now)
     plan = planifier(cache, now)
-    prochain = instant(plan['prochain_jalon_utc'])
-    if plan['secours_pmu'] or (prochain and prochain <= now + MARGE_COLLECTE):
+    if plan['secours_pmu'] or any(
+            (prochain := instant(plan[field])) and prochain <= now + MARGE_COLLECTE
+            for field in ('prochain_jalon_utc', 'prochain_rapprochement_utc')):
         return 'ECHEANCE_PMU_PRIORITAIRE'
     return None
 
@@ -267,8 +272,11 @@ MARGE_COLLECTE = timedelta(minutes=8)
 
 
 def attente_jalon(plan, now):
-    prochain = instant(plan.get('prochain_jalon_utc'))
-    if prochain and not plan.get('jalons_dus') and timedelta(0) < prochain - now <= PERIODE_CONTROLE:
+    prochains = [stamp for field in ('prochain_jalon_utc', 'prochain_rapprochement_utc')
+                 if (stamp := instant(plan.get(field)))]
+    prochain = min(prochains, default=None)
+    if (prochain and not plan.get('jalons_dus') and not plan.get('rapprochements_dus')
+            and timedelta(0) < prochain - now <= PERIODE_CONTROLE):
         return prochain - now
     return timedelta(0)
 
@@ -601,14 +609,27 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                     continue
                 report['erreurs'].append({'reunion': item['reunion'], 'motif': 'RAPPROCHEMENT_NON_DEMARRE'})
                 continue
-            if not resultats_confirmes or item['reunion'] not in sheets.get('rapprochements_verifies', []):
+            from .rapprochement_reunions import hippodrome_concordant
+
+            if not hippodrome_concordant(record, item.get('hippodrome')):
+                report['erreurs'].append({'reunion': item['reunion'], 'motif': 'HIPPODROME_ARCHIVE_DIVERGENT'})
+                continue
+            fin = instant(record.get('fin_utc'))
+            relu = (resultats_confirmes and item['reunion'] in sheets.get('rapprochements_verifies', [])
+                    and (not fin or fin <= observation))
+            if not relu:
                 detail = (sheets or {}).get('erreurs_rapprochements', {}).get(item['reunion'])
                 report['erreurs'].append({'reunion': item['reunion'], 'motif': 'RAPPROCHEMENT_NON_CONFIRME_SHEETS',
                                           **({'detail': detail} if detail else {})})
-            elif resultats_confirmes and not record.get('publication_sheets_utc'):
+            elif not record.get('publication_sheets_utc'):
                 record['publication_sheets_utc'] = observation.isoformat()
+                for course in record.get('courses', {}).values():
+                    if course.get('statut') == 'ARRIVEE_OFFICIELLE':
+                        course.setdefault('lecture_sheets_utc', observation.isoformat())
+                        record['premiere_lecture_sheets_utc'] = (
+                            record.get('premiere_lecture_sheets_utc') or observation.isoformat())
                 sauver(path, record)
-            if resultats_confirmes and item['reunion'] in sheets.get('rapprochements_verifies', []):
+            if relu:
                 avancer('dernier_rapprochement_publie_utc', observation)
                 for code, course in record.get('courses', {}).items():
                     if course.get('statut') == 'ARRIVEE_OFFICIELLE':
@@ -619,9 +640,12 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                             current = instant(mises_a_jour.get('derniere_arrivee_verifiee_utc'))
                             avancer('derniere_arrivee_verifiee_utc', max(current or stamp, stamp))
             report['rapprochements'].append({
-                'lecture_confirmee': bool(resultats_confirmes and item['reunion'] in sheets.get('rapprochements_verifies', [])),
+                'lecture_confirmee': bool(relu),
                 **{field: record.get(field) for field in ('reunion', 'echeance', 'declenchement_utc', 'statut',
-                                                         'arrivees_a_reprendre', 'publication_sheets_utc')},
+                                                         'arrivees_a_reprendre', 'publication_sheets_utc',
+                                                         'premiere_lecture_sheets_utc', 'hippodrome', 'fin_utc',
+                                                         'dernier_demarrage_utc', 'retard_declenchement_secondes',
+                                                         'prochaine_reprise_utc')},
             })
     report['jalons_quotidiens'] = {}
     if first and attendues:

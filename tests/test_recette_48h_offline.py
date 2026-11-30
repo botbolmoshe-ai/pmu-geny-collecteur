@@ -88,7 +88,9 @@ class Recette48h(TestCase):
                 rows = [row for row in expected.values() if row.get('reunion_pmu') == f'{date}_R1']
                 self.assertEqual(len(rows), 2)
                 headers = ['course_key', 'reunion_pmu', 'rapprochement_statut',
-                           'rapprochement_arrivee_statut', 'rapprochement_declenchement_utc', 'jalon_compare']
+                           'rapprochement_arrivee_statut', 'rapprochement_declenchement_utc', 'jalon_compare',
+                           'arrivee_officielle_numeros', 'arrivee_verifiee_utc', 'statut_evaluation',
+                           'matching_direct_pct', 'matching_ml_pct', 'motif_ml_non_evaluable']
                 table = [[DISPLAY_NAMES.get(field, field) for field in headers],
                          *[[row.get(field, '') for field in headers] for row in rows]]
                 with patch('pmu_geny.sync_google_sheets.lire_feuille_complete', return_value=table[:-1]):
@@ -189,7 +191,9 @@ class Recette48h(TestCase):
                     rows = list(source['Résultats & Analyse'].values())
                     headers = ['course_key', 'reunion_pmu', 'rapprochement_statut',
                                'rapprochement_arrivee_statut', 'rapprochement_declenchement_utc',
-                               'jalon_compare', 'arrivee_officielle_numeros']
+                               'jalon_compare', 'arrivee_officielle_numeros', 'arrivee_verifiee_utc',
+                               'statut_evaluation', 'matching_direct_pct', 'matching_ml_pct',
+                               'motif_ml_non_evaluable']
                     grid = [[DISPLAY_NAMES.get(k, k) for k in headers],
                             *[[row.get(k, '') for k in headers] for row in rows]]
                     due = [item['reunion'] for item in plan['rapprochements_dus']]

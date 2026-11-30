@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 
 from .echeances_production import PERIODE_CONTROLE, PHASES, instant, lire, reunions_du_jour, sauver
-from .rapprochement_reunions import DELAI, rapprochement_termine
+from .rapprochement_reunions import rapprochement_termine, suivi_reunion
 
 DOSSIER = Path('qualite/retrospectives')
 DEBUT_RECETTE = date(2026, 12, 1)
@@ -68,11 +68,18 @@ def enregistrer_cycle(cache, plan, now, *, run_id, tentative, source, etapes):
         bilan = lire(path)
         record = lire(cache/'rapprochements'/f'{identifiant}.json')
         for code, course in record.get('courses', {}).items():
-            bilan.setdefault('courses', {})[code] = {
+            courses = bilan.setdefault('courses', {})
+            if course['statut'] != 'ARRIVEE_OFFICIELLE':
+                continue
+            lecture = course.get('lecture_sheets_utc') or reunion['publication_sheets_utc']
+            if courses.get(code, {}).get('lecture_sheets_utc') == lecture:
+                continue
+            courses[code] = {
                 'reunion': identifiant, 'echeance': record.get('echeance'),
                 'declenchement_utc': record.get('declenchement_utc'),
-                'lecture_sheets_utc': reunion['publication_sheets_utc'],
+                'lecture_sheets_utc': lecture, 'rapproche_utc': course.get('rapproche_utc'),
                 'statut': course['statut'], 'versions_evaluees': sorted(course.get('scores', {})),
+                'scores': {label: score['hits_top3'] for label, score in course.get('scores', {}).items()},
                 'top3_attendu': course.get('top3_attendu', False), 'run': run_id,
             }
         sauver(path, bilan)
@@ -105,13 +112,15 @@ def cloturer(cache, jour, now):
     for reunion in reunions:
         key = reunion['reunion']
         record = lire(cache/'rapprochements'/f'{key}.json')
-        echeance = reunion['dernier_depart'] + DELAI if reunion['dernier_depart'] else None
-        rapprochements[key] = {'echeance': echeance.isoformat() if echeance else None,
-            'statut': record.get('statut', 'NON_PROUVE'), 'publication_sheets_utc': record.get('publication_sheets_utc'),
+        suivi = suivi_reunion(reunion, record)
+        rapprochements[key] = {**suivi, 'statut': record.get('statut', 'NON_PROUVE'),
             'officielles': sum(row['statut'] == 'ARRIVEE_OFFICIELLE' for row in record.get('courses', {}).values()),
             'attendues': len(reunion['courses']), 'a_reprendre': record.get('arrivees_a_reprendre', [])}
         if not rapprochement_termine(key, record, reunion['courses']):
             alertes.append(f'{key}_RAPPROCHEMENT_A_PROUVER')
+        retard = suivi['retard_declenchement_secondes']
+        if retard is None or not 0 <= retard <= PERIODE_CONTROLE.total_seconds():
+            alertes.append(f'{key}_H30_HORS_TOLERANCE_OU_NON_PROUVE')
     if not programme or not reunions or not cycles:
         alertes.append('COUVERTURE_PRODUCTION_NON_PROUVEE')
     audits = bilan.get('audits', {})
