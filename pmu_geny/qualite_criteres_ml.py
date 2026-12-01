@@ -4,10 +4,10 @@ from statistics import median
 
 from .criteres_ml import CANDIDATS, ETATS, INVALIDE, NON_APPLICABLE, NON_VERIFIE, QUALIFIE
 from .echeances_production import instant
-from .ml_v19 import ACTIVE_FEATURES, CHRONO_RESEARCH, FERRURE_RESEARCH, MODEL_SCHEMA, load, numeric
+from .ml_v19 import ACTIVE_FEATURES, CHRONO_RESEARCH, MODEL_SCHEMA, load, numeric
 from .profils_partants import LIENS_VERIFIES
 from .signaux_geny import FIELDS as GENY_FIELDS
-from dashboard.trot_analytics.quality import CRITERES_PREFIX, CRITERES_SECTION
+from dashboard.trot_analytics.quality import CRITERES_PREFIX
 
 FERRURES = ('ferrure_d4', 'ferrure_dp', 'ferrure_da', 'ferrure_p4', 'ferrure_pa', 'ferrure_pp')
 # Champs nécessaires à la couverture composite, source au relevé et utilisation effective.

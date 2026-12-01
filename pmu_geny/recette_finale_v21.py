@@ -9,7 +9,6 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .audit_generique_hors_ligne import main as _unused  # module d'audit déjà présent
 from .controle_historique import classifier
 from .reprise_historiques_v21 import HORSES, EXPECTED_PERFS
 
