@@ -1,0 +1,380 @@
+{
+  "date": "2026-12-02",
+  "course": "R4C4",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "handicapPoids",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NEWTON DE BELFOND",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 86000,
+        "gainsVictoires": 0,
+        "gainsPlace": 86000,
+        "gainsAnneeEnCours": 86000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NEOH DAIRPET",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 1638000,
+        "gainsVictoires": 0,
+        "gainsPlace": 1638000,
+        "gainsAnneeEnCours": 1536000,
+        "gainsAnneePrecedente": 102000
+      }
+    },
+    {
+      "nom": "NIRJHARA",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 1737500,
+        "gainsVictoires": 0,
+        "gainsPlace": 1737500,
+        "gainsAnneeEnCours": 1400000,
+        "gainsAnneePrecedente": 337500
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-01T08:57:37.663740+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NEWTON DE BELFOND-GIRL DE BELFOND-OFFSHORE DREAM",
+      "driver_jockey": "ALEXANDRE BODIN",
+      "entraineur": "E. VARIN",
+      "proprietaire": "W. HEIDLAS",
+      "musique_pmu": "0mDm5a7a8aDa8a7a8a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 860.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+          "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+        }
+      },
+      "nom": "NEWTON DE BELFOND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+        "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NEOH DAIRPET-EGERIE D'ATOUT-CAPTAIN SPARROW",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "Sté. Ent. Jonathan VANMEERBECK",
+      "proprietaire": "D. HADDAD",
+      "musique_pmu": "4a4a6a6mDa3m4a6aDaDa",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 16380.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+          "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+        }
+      },
+      "nom": "NEOH DAIRPET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+        "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NIRJHARA-BHAGYA-BOLD EAGLE",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "W. BIGEON",
+      "proprietaire": "J. SECHE",
+      "ferrure": "PA",
+      "musique_pmu": "3m2m7mDa(25)DaDaDa2a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 17375.0,
+      "nom": "NIRJHARA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+        "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+          "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NECTAR DE BOMO-GRAMINEE DE BOMO-BIRD PARKER",
+      "driver_jockey": "F. DESMIGNEUX",
+      "entraineur": "R. JOLY",
+      "proprietaire": "R. JOLY",
+      "ferrure": "P4",
+      "musique_pmu": "5m1mDmDm7m(25)2m0m4m8a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 19770.0,
+      "nom": "NECTAR DE BOMO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+        "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+          "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NOBLE DIABLE MEF-HANAVERIE MEF-DIABLE DE VAUVERT",
+      "driver_jockey": "S.E. PASQUIER",
+      "entraineur": "B. LEFEVRE",
+      "proprietaire": "Mme EVELYNE MARTIN",
+      "musique_pmu": "4m5a5a3a5a3aAa9a5a3a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 21260.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+          "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+        }
+      },
+      "nom": "NOBLE DIABLE MEF",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+        "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NAME IS DAIRPET-ERAGONNE MAYBE-FELICIANO",
+      "driver_jockey": "A. LAMY",
+      "entraineur": "J. GRUMETZ",
+      "proprietaire": "J. GRUMETZ",
+      "ferrure": "P4",
+      "musique_pmu": "8mDm1m6m7m4mDm4m",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 23890.0,
+      "nom": "NAME IS DAIRPET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+        "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+          "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NEW HOPE DE COUZAN-ELITE DE BAS-MAGNIFICENT RODNEY",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "M. BONNEFOY",
+      "proprietaire": "Ecurie Laurent GUELERAUD",
+      "ferrure": "PA",
+      "musique_pmu": "5m6m2m1m5m",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 24220.0,
+      "nom": "NEW HOPE DE COUZAN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+        "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+          "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NOOK DE CONROS-DOELANAISE BREIZH-RICAN WAY",
+      "driver_jockey": "LILIAN BERTIN",
+      "entraineur": "P. LABROUSSE",
+      "proprietaire": "P. LABROUSSE",
+      "musique_pmu": "7m3m4m2m3m3m3m3a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 25380.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+          "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+        }
+      },
+      "nom": "NOOK DE CONROS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+        "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NIKY D'AMOUR-ISLAS BALEARES-AS DORE",
+      "driver_jockey": "R. VILAULT",
+      "entraineur": "J. BORDAS",
+      "proprietaire": "J. BORDAS",
+      "ferrure": "P4",
+      "musique_pmu": "9m6m3mDm1m5m",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 27360.0,
+      "nom": "NIKY D'AMOUR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+        "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+          "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NICE DREAM MESLOIS-TROIKA MESLOISE-EXPRESS JET",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "P. BELLOCHE",
+      "proprietaire": "Ecurie B",
+      "ferrure": "PA",
+      "musique_pmu": "3m1mDm1mDa6aDm5m(25)Dm",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 29910.0,
+      "nom": "NICE DREAM MESLOIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+        "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C4/participants",
+          "capture_utc": "2026-12-01T08:57:37.663740+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

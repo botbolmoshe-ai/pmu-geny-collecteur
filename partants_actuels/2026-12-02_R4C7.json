@@ -1,0 +1,561 @@
+{
+  "date": "2026-12-02",
+  "course": "R4C7",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "ecurie",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "tauxReclamation",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "ORAGE VINCI",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 462000,
+        "gainsVictoires": 0,
+        "gainsPlace": 462000,
+        "gainsAnneeEnCours": 462000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "OCEA DU POMMEREUX",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 155000,
+        "gainsVictoires": 0,
+        "gainsPlace": 155000,
+        "gainsAnneeEnCours": 155000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "OKLAHOMA CITY",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 175000,
+        "gainsVictoires": 0,
+        "gainsPlace": 175000,
+        "gainsAnneeEnCours": 175000,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-01T08:57:41.224958+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "ORAGE VINCI-CHABANOU-ORLANDO VICI",
+      "driver_jockey": "B. ROBIN",
+      "entraineur": "B. ROBIN",
+      "proprietaire": "B. ROBIN",
+      "musique_pmu": "Da5a5a3a8a",
+      "sexe": "Mâle",
+      "age_ans": 2,
+      "gains_euros": 4620.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+          "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+        }
+      },
+      "nom": "ORAGE VINCI",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+        "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "OCEA DU POMMEREUX-FLORA DU POMMEREUX-ENINO DU POMMEREUX",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "S. ROGER",
+      "proprietaire": "N. LOLIC",
+      "musique_pmu": "5a4a9aDa",
+      "sexe": "Femelle",
+      "age_ans": 2,
+      "gains_euros": 1550.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+          "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+        }
+      },
+      "nom": "OCEA DU POMMEREUX",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+        "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "OKLAHOMA CITY-GAIA DE FONTAINE-GATSBY PERRINE",
+      "driver_jockey": "G. GELORMINI",
+      "entraineur": "N. RAIMBEAUX",
+      "proprietaire": "Guy PROFIZI",
+      "musique_pmu": "3aDaDa",
+      "sexe": "Femelle",
+      "age_ans": 2,
+      "gains_euros": 1750.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+          "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+        }
+      },
+      "nom": "OKLAHOMA CITY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+        "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "OLYMPE KAYZ-DELFINIA JET-DIABLE DE VAUVERT",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "J.ET. LE BEC",
+      "proprietaire": "Karim AYOUAZ",
+      "musique_pmu": "4m5a6aDa9a4aDa",
+      "sexe": "Femelle",
+      "age_ans": 2,
+      "gains_euros": 3270.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+          "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+        }
+      },
+      "nom": "OLYMPE KAYZ",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+        "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "OLIU MAG-FAMOUS VICTORY-BIRD PARKER",
+      "driver_jockey": "N. BAZIRE",
+      "entraineur": "B. BOURGOIN",
+      "proprietaire": "M. AGOSTINI",
+      "musique_pmu": "7aDa9a9a7aDaDa3a",
+      "sexe": "Mâle",
+      "age_ans": 2,
+      "gains_euros": 2180.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+          "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+        }
+      },
+      "nom": "OLIU MAG",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+        "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "OLBIA CASTELETS-STREET GIRL-GELATI CUT",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "R.CH. LARUE",
+      "proprietaire": "Ecurie de WINDCUT",
+      "musique_pmu": "5aDa3aDaDa2a5a4a",
+      "sexe": "Femelle",
+      "age_ans": 2,
+      "gains_euros": 9970.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+          "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+        }
+      },
+      "nom": "OLBIA CASTELETS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+        "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "OBOY BILOU-FLORETTE BILOU-FAIRPLAY D'URZY",
+      "driver_jockey": "F. BLANDIN",
+      "entraineur": "F. BLANDIN",
+      "proprietaire": "G. BLANDIN",
+      "musique_pmu": "7aDa8a2a8a0a7aDa3aDa",
+      "sexe": "Hongre",
+      "age_ans": 2,
+      "gains_euros": 7580.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+          "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+        }
+      },
+      "nom": "OBOY BILOU",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+        "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "OASIS DREAM-ITSIE-ERIDAN",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "B. ROBIN",
+      "proprietaire": "B. ROBIN",
+      "musique_pmu": "5a5a4a",
+      "sexe": "Femelle",
+      "age_ans": 2,
+      "gains_euros": 3525.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+          "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+        }
+      },
+      "nom": "OASIS DREAM",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+        "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "ONE NIGHT LOVE-ENERGIE DE TILLARD-SEVERINO",
+      "driver_jockey": "A. LAMY",
+      "entraineur": "B. MARIE",
+      "proprietaire": "Ecurie BKM",
+      "musique_pmu": "6a2a0a",
+      "sexe": "Femelle",
+      "age_ans": 2,
+      "gains_euros": 2800.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+          "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+        }
+      },
+      "nom": "ONE NIGHT LOVE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+        "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "OUZO DU POMMEREUX-DOLGA DU POMMEREUX-UP AND QUICK",
+      "driver_jockey": "F. OUVRIE",
+      "entraineur": "S. ROGER",
+      "proprietaire": "N. LOLIC",
+      "musique_pmu": "Da6a6a",
+      "sexe": "Hongre",
+      "age_ans": 2,
+      "gains_euros": 550.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+          "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+        }
+      },
+      "nom": "OUZO DU POMMEREUX",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+        "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "OVERDOSE BOND-DONATELLA BOND-GO ON BOY",
+      "driver_jockey": "R. DERIEUX",
+      "entraineur": "R. DERIEUX",
+      "proprietaire": "Thierry CATTAN",
+      "musique_pmu": "Da",
+      "sexe": "Femelle",
+      "age_ans": 2,
+      "gains_euros": 0.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+          "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+        }
+      },
+      "nom": "OVERDOSE BOND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+        "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "ODIN MARBEN-IANE MARCEAUX-CARAT WILLIAMS",
+      "driver_jockey": "M. LEGROS",
+      "entraineur": "B. MARIE",
+      "proprietaire": "R.G. BELLAICHE",
+      "musique_pmu": "Da8a5a",
+      "sexe": "Mâle",
+      "age_ans": 2,
+      "gains_euros": 625.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+          "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+        }
+      },
+      "nom": "ODIN MARBEN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+        "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "ORCHIDEE D'AVRIL-FORTUNE DU BISSON-OFFSHORE DREAM",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "M. KROUCHI",
+      "proprietaire": "Ecurie KROUCHI MANSOUR",
+      "musique_pmu": "9a6a",
+      "sexe": "Femelle",
+      "age_ans": 2,
+      "gains_euros": 210.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+          "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+        }
+      },
+      "nom": "ORCHIDEE D'AVRIL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026/R4/C7/participants",
+        "capture_utc": "2026-12-01T08:57:41.224958+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    }
+  }
+}
