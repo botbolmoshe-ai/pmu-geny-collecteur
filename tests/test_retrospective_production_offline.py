@@ -4,7 +4,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from pmu_geny.echeances_production import lire, planifier, sauver
-from pmu_geny.retrospective_production import bilan_a_produire, cloturer, enregistrer_cycle, fichier, recette
+from pmu_geny.retrospective_production import (bilan_a_produire, cloturer, enregistrer_cycle, fichier, recette,
+                                               source_cycle)
 
 
 class RetrospectiveProductionTests(unittest.TestCase):
@@ -26,6 +27,17 @@ class RetrospectiveProductionTests(unittest.TestCase):
         self.assertTrue(bilan_a_produire(self.cache, self.now.date(), self.now + timedelta(hours=1)))
         sauver(path, {**lire(path), 'tentatives_audit': 3})
         self.assertFalse(bilan_a_produire(self.cache, self.now.date(), self.now + timedelta(hours=1)))
+
+    def test_attestation_des_origines_de_cycle(self):
+        self.assertEqual(source_cycle('schedule', '1', 'x'), 'AUTOMATIQUE')
+        self.assertEqual(source_cycle('workflow_dispatch', '1', 'github-actions[bot]'), 'AUTOMATIQUE')
+        # Minuteur externe : jeton du propriétaire ET déclaration explicite.
+        self.assertEqual(source_cycle('workflow_dispatch', '1', 'proprio', True, 'proprio'), 'AUTOMATIQUE')
+        self.assertEqual(source_cycle('workflow_dispatch', '1', 'proprio', False, 'proprio'), 'MANUEL_OU_NON_ATTESTE')
+        self.assertEqual(source_cycle('workflow_dispatch', '1', 'autre', True, 'proprio'), 'MANUEL_OU_NON_ATTESTE')
+        self.assertEqual(source_cycle('workflow_dispatch', '1', 'proprio', True, ''), 'MANUEL_OU_NON_ATTESTE')
+        # Une relance reste non attestée.
+        self.assertEqual(source_cycle('workflow_dispatch', '2', 'proprio', True, 'proprio'), 'MANUEL_OU_NON_ATTESTE')
 
     def test_relecture_absente_ou_tardive_et_origine_manuelle_ecartent_la_journee(self):
         run = self.now - timedelta(hours=10)

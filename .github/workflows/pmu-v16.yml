@@ -25,6 +25,10 @@ on:
         description: 'Exécuter les obligations PMU sans déclencher de cycle Geny'
         type: boolean
         default: false
+      minuteur_externe:
+        description: 'Tick envoyé par le minuteur externe (jeton du propriétaire du dépôt)'
+        type: boolean
+        default: false
       ml_validation:
         description: 'Jour de validation de experience_ml (AAAA-MM-JJ)'
         type: string
@@ -73,7 +77,8 @@ env:
 
 jobs:
   controle-echeances:
-    if: github.event_name == 'schedule'
+    # Même contrôle léger pour un tick planifié et pour un secours/minuteur externe.
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.secours)
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -93,7 +98,7 @@ jobs:
 
   traiter-course:
     needs: controle-echeances
-    if: always() && !cancelled() && (github.event_name != 'schedule' || needs.controle-echeances.outputs.executer == 'true' || needs.controle-echeances.result == 'failure')
+    if: always() && !cancelled() && ((github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.secours)) || needs.controle-echeances.outputs.executer == 'true' || needs.controle-echeances.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     concurrency:
@@ -398,6 +403,7 @@ jobs:
           PMU_BILAN_PUBLICATION: ${{ steps.publication.conclusion }}
           PMU_BILAN_CERTIFICATION: ${{ steps.certification.conclusion }}
           PMU_BILAN_PERSISTANCE: ${{ steps.persistance_preuves.conclusion }}
+          PMU_MINUTEUR_EXTERNE: ${{ inputs.minuteur_externe && 'true' || 'false' }}
         run: python -m pmu_geny.retrospective_production
       - name: Conserver les preuves meme si le controle fonctionnel echoue
         id: persistance_finale

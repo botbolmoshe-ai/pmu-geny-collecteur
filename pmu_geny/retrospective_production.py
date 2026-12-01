@@ -162,15 +162,26 @@ def recette(cache):
             'statut': 'VALIDEE' if conformes == DUREE_RECETTE else 'EN_COURS'}
 
 
+def source_cycle(event, tentative, acteur, minuteur_externe=False, proprietaire=''):
+    """Attester un cycle automatique : tick planifié, secours du workflow ou minuteur externe.
+
+    Le minuteur externe s'authentifie avec le jeton du propriétaire du dépôt et se déclare.
+    Tout autre lancement (manuel, relance) reste non attesté.
+    """
+    minuteur = bool(minuteur_externe) and bool(proprietaire) and acteur == proprietaire
+    auto = tentative == '1' and (event == 'schedule' or
+           (event == 'workflow_dispatch' and (acteur == 'github-actions[bot]' or minuteur)))
+    return 'AUTOMATIQUE' if auto else 'MANUEL_OU_NON_ATTESTE'
+
+
 def main():
     cache = Path('cache_pmu')
     plan = lire('resultats/plan_production.json')
     now = datetime.now(timezone.utc)
-    event = os.environ['GITHUB_EVENT_NAME']
+    source = source_cycle(os.environ['GITHUB_EVENT_NAME'], os.environ['GITHUB_RUN_ATTEMPT'],
+                          os.environ['GITHUB_ACTOR'], os.environ.get('PMU_MINUTEUR_EXTERNE') == 'true',
+                          os.environ.get('GITHUB_REPOSITORY_OWNER', ''))
     tentative = os.environ['GITHUB_RUN_ATTEMPT']
-    auto = tentative == '1' and (event == 'schedule' or
-           (event == 'workflow_dispatch' and os.environ['GITHUB_ACTOR'] == 'github-actions[bot]'))
-    source = 'AUTOMATIQUE' if auto else 'MANUEL_OU_NON_ATTESTE'
     if plan['mode'] != 'BILAN':
         enregistrer_cycle(cache, plan, now, run_id=os.environ['GITHUB_RUN_ID'],
                           tentative=tentative, source=source,
