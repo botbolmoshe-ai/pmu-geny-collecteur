@@ -5,12 +5,10 @@ Geny reste optionnel et soumis à sa politique de refus/cooldown. Aucune
 prévision ni arrivée n'est inventée quand les données sont indisponibles.
 """
 from __future__ import annotations
-import argparse, json, os, re, sys, unicodedata
+import argparse, json, re, unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
-from urllib.error import HTTPError, URLError
-from urllib.parse import quote
 from dashboard.trot_analytics.dates import PARIS
 from .export_v17 import exporter
 

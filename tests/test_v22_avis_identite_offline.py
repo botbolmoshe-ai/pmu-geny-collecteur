@@ -1,22 +1,13 @@
-"""Regressions expert opinions and auditable horse identity."""
+"""Regressions identité des chevaux, profils partants et colonnes du rapport."""
 import json
 import tempfile
 import unittest
-from datetime import datetime,timezone
 from pathlib import Path
 from pmu_geny.liaison_chevaux_v22 import etablir
-from pmu_geny.avis_experts_v22 import collecter, parser_zone_quinte, url_quinte
-from pmu_geny.sync_google_sheets import source_rows
 
 COURSE={'date':'2026-11-12','code':'R1C1',
         'nom':'PRIX MARCEL LAURENT','hippodrome':'HIPPODROME DE PARIS-VINCENNES',
         'depart':'2026-11-12T13:55:00+01:00'}
-HTML='''<html><body><h1>Tiercé Quarté Quinté Vincennes Prix Marcel Laurent</h1>
-<table><tr><th>N°</th><th>Cheval</th><th>Avis</th></tr>
-<tr><td>1</td><td>Lombok Jiel DP/PA</td><td><img alt="Positif" src="avis.png"></td></tr>
-<tr><td>2</td><td>Frank Gio D4</td><td><img alt="Neutre"></td></tr>
-<tr><td>3</td><td>Magic Night</td><td><img alt="Négatif"></td></tr>
-</table></body></html>'''
 
 class TestExpertsAndIdentity(unittest.TestCase):
  def setUp(self):
@@ -25,25 +16,6 @@ class TestExpertsAndIdentity(unittest.TestCase):
  def write(self,path,data):
   target=self.root/path;target.parent.mkdir(parents=True,exist_ok=True)
   target.write_text(json.dumps(data),encoding='utf-8')
- def test_date_source(self):
-  self.assertEqual(url_quinte('2026-11-12'),
-                   'https://www.zone-turf.fr/quinte/jeudi-12-novembre-2026/')
- def test_zone_expert_exact_num_name_before_depart(self):
-  raw={'participants':[{'numPmu':1,'nomCheval':'Lombok Jiel'},
-                        {'numPmu':2,'nomCheval':'Frank Gio'},
-                        {'numPmu':3,'nomCheval':'Magic Night'}]}
-  now=datetime(2026,11,11,13,0,tzinfo=timezone.utc)
-  self.assertEqual(collecter(self.root,COURSE,raw,now,fetch=lambda url:HTML),
-                   'ZONE_TURF_AVIS_RECUPERES')
-  d=json.loads((self.root/'avis_experts/2026-11-12_R1C1.json').read_text())
-  self.assertEqual(d['chevaux']['1']['avis_zone_turf'],'Avis positif (Zone-Turf)')
-  self.assertEqual(d['chevaux']['2']['avis_zone_turf'],'Avis neutre (Zone-Turf)')
-  self.assertEqual(d['chevaux']['3']['avis_zone_turf'],'Avis negatif (Zone-Turf)')
-  self.assertEqual(collecter(self.root,COURSE,raw,now,fetch=lambda url:None),
-                   'ZONE_TURF_AVIS_RECUPERES')
- def test_ambiguous_horse_name_and_race_never_attributed(self):
-  self.assertEqual(parser_zone_quinte(HTML,{**COURSE,'nom':'PRIX AUTRE'}, {'1':{'nom':'Lombok Jiel'}}),{})
-  self.assertEqual(parser_zone_quinte(HTML,COURSE,{'1':{'nom':'Cheval Different'}}),{})
  def test_stable_geny_id_first_over_name(self):
   self.write('etat_persistant.json',{'chevaux':{
     '1111':{'nom':'Lombok Jiel','statut':'COMPLET'},
@@ -97,20 +69,6 @@ class TestExpertsAndIdentity(unittest.TestCase):
   from pmu_geny.partants_actuels_v21 import ferrure_historique_explicite
   self.assertEqual(ferrure_historique_explicite('Vincennes 2100 D4 1e'),'D4')
   self.assertEqual(ferrure_historique_explicite('Vincennes 2100 D - dur 5e'),'')
- def test_real_archived_zone_profile(self):
-  from pmu_geny.avis_experts_v22 import parser_zone_profils
-  ref=Path('reference_pmu')
-  page=ref/'avis_experts/pages/2026-11-12_quinte.html'
-  entrants=ref/'partants_actuels/2026-11-12_R1C1.json'
-  if not page.exists() or not entrants.exists():self.skipTest('archives non montées')
-  raw=json.loads(entrants.read_text(encoding='utf-8'))
-  participants=raw['chevaux']
-  result=parser_zone_profils(page.read_text(encoding='utf-8'),COURSE,participants)
-  self.assertIn('1',result)
-  self.assertEqual(result['1']['age_ans'],5)
-  self.assertEqual(result['1']['sexe'],'Mâle')
-  self.assertEqual(result['1']['gains_euros'],888175)
-  self.assertEqual(result['1']['ferrure'],'DP/PA')
  def test_report_fields_are_compact_and_essential(self):
   from pmu_geny.sync_google_sheets import REPORT_COLUMNS,DISPLAY_NAMES,canonical_headers
   for phase in ('h3', 'h2'):

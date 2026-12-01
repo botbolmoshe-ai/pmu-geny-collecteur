@@ -2,7 +2,6 @@
 
 Pas d'inférence de pronostic à partir des cotes, des notes ou de l'ordre HTML.
 Les parseurs ne lisent que les blocs de la course attestée, jamais ses références.
-Les parseurs Equidia/ZEturf restent lisibles pour les archives, sans accès réseau.
 """
 from __future__ import annotations
 import hashlib
@@ -10,33 +9,13 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse, urljoin
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
-from bs4 import BeautifulSoup
 from .ml_v19 import load, save
 from .liaison_chevaux_v22 import nom_normalise
 
 SOURCES = ('pmu',)
 HOSTS = {'online.turfinfo.api.pmu.fr'}
-
-def text(node):
-    return ' '.join(node.get_text(' ', strip=True).split()) if node else ''
-
-def track(value):
-    value=nom_normalise(value).lower()
-    for prefix in ('hippodromedeparis', 'hippodromedes', 'hippodromedu', 'hippodromede', 'hippodromed', 'paris'):
-        if value.startswith(prefix):return value[len(prefix):]
-    return value
-
-def title(value):
-    value=re.sub(r'\s*\([^)]*\)\s*$','',str(value or ''))
-    value=nom_normalise(value).lower()
-    return value[4:] if value.startswith('prix') else value
-
-def same_race(course, date, hippodrome, name):
-    return (date==course['date'] and bool(title(name)) and
-            title(name)==title(course.get('nom','')) and
-            bool(track(hippodrome)) and track(hippodrome)==track(course.get('hippodrome','')))
 
 def fetch_public(url):
     parsed=urlparse(url)
@@ -56,113 +35,6 @@ def number(value):
 
 def matched(participants, num, name):
     return bool(num and nom_normalise(name) and nom_normalise(name)==nom_normalise(participants.get(str(num),{}).get('nom','')))
-
-def ferrure_label(value):
-    from .ferrures_geny import libelle_ferrure
-    return libelle_ferrure(value)
-
-def profile_equidia(p):
-    from .partants_actuels_v21 import age_valide, sexe_normalise, gains_valides
-    horse=p.get('cheval') or {}
-    fields={'age_ans':age_valide(p.get('age_cheval',horse.get('age_cheval'))),
-            'sexe':sexe_normalise(p.get('sexe_cheval',horse.get('sexe_cheval'))),
-            'gains_euros':gains_valides(p.get('gains_carriere',horse.get('gains_carriere'))),
-            'driver_jockey':(p.get('monte') or {}).get('nom_monte'),
-            'entraineur':(p.get('entraineur') or {}).get('nom_entraineur'),
-            'musique':p.get('musique',horse.get('musique'))}
-    return {k:v for k,v in fields.items() if v is not None and v!=''}
-
-def parser_equidia(html, course, participants, code=None):
-    soup=BeautifulSoup(html,'html.parser')
-    state=soup.find('script',id='serverApp-state')
-    if not state:raise ValueError('EQUiDIA_STRUCTURE_ABSENTE')
-    data=json.loads(state.string or state.get_text())
-    rc=code or course['code']
-    r,c=rc.split('C')
-    key=f"courses/{course['date']}/{r}/C{c}"
-    race=data.get('v2/'+key,{})
-    reunion=race.get('reunion') or {}
-    if not same_race(course,reunion.get('date_reunion'),reunion.get('lib_reunion',''),race.get('liblong_prix_course','')):
-        raise ValueError('COURSE_NON_CORRESPONDANTE')
-    answers={}
-    for p in race.get('partants',[]):
-        n=number(p.get('num_partant'));name=(p.get('cheval') or {}).get('nom_cheval','')
-        if not matched(participants,n,name):continue
-        item={'nom':name,'profil':profile_equidia(p)}
-        if p.get('libelle_avis_entraineur'):item['avis_entraineur']=p['libelle_avis_entraineur']
-        answers[str(n)]=item
-    interviews=data.get(key+'/interview',{}) or {}
-    for interview in interviews.get('interview_partants',[]):
-        p=interview.get('partant') or {}
-        n=number(p.get('num_partant'));name=(p.get('cheval') or {}).get('nom_cheval','')
-        if matched(participants,n,name) and str(n) in answers and interview.get('texte'):
-            answers[str(n)]['interview']={'auteur':interview.get('personne',''),'texte':interview['texte']}
-    # La ferrure textuelle est publiée dans le tableau ; aucun code numérique supposé.
-    for row in soup.select('table.course-result-table tr'):
-        name=text(row.select_one('.name-cheval'))
-        for item in answers.values():
-            if nom_normalise(item['nom'])==nom_normalise(name):
-                icon=row.select_one('svg[aria-label]')
-                ferr=ferrure_label(icon.get('aria-label','')) if icon else ''
-                if ferr:item['profil']['ferrure']=ferr
-    prono=data.get(key+'/pronostic',{}) or {}
-    ranking=[]
-    if prono.get('status')=='published':
-        for p in prono.get('pronostic_analyses',[]):
-            n=number(p.get('num_partant'));name=(p.get('cheval') or {}).get('nom_cheval','')
-            if not matched(participants,n,name) or str(n) not in answers:continue
-            item=answers[str(n)]
-            if p.get('analysis_horse'):item['commentaire']=p['analysis_horse']
-            rank=number(p.get('position'))
-            if rank:ranking.append((rank,n))
-        # Publier uniquement un ordre explicitement donné, sans doublon de rang.
-    ordered=[n for rank,n in sorted(ranking)] if len({r for r,n in ranking})==len(ranking) else []
-    creator=prono.get('creator') or {}
-    return {'chevaux':answers,'pronostic':ordered,
-            'auteur':' '.join(str(creator.get(k,'')) for k in ('firstname','lastname')).strip(),
-            'publication':prono.get('published_at',''),
-            'parametres':{k:race[k] for k in ('discipline','distance','lib_parcours_course','categ_course','type_course','conditions_txt_course','montant_total_allocation') if race.get(k) is not None}}
-
-def links(html, pattern):
-    soup=BeautifulSoup(html,'html.parser')
-    return sorted({urlparse(a['href']).path for a in soup.select('a[href]')
-                   if not urlparse(a['href']).netloc and re.fullmatch(pattern,urlparse(a['href']).path)})
-
-def parser_zeturf(html, course, participants):
-    soup=BeautifulSoup(html,'html.parser')
-    heading=soup.select_one('h1.nom-course');name=text(soup.select_one('h2.nom-course'))
-    date=datetime.fromisoformat(course['date']).strftime('%d/%m/%Y')
-    if not heading or date not in text(heading) or not same_race(course,course['date'],text(heading.select_one('.hippodrome')),name):
-        raise ValueError('COURSE_NON_CORRESPONDANTE')
-    from .partants_actuels_v21 import sexe_normalise
-    answers={}
-    for row in soup.select('table.table-runners tr[data-runner]'):
-        n=number(row.get('data-runner'));a=row.select_one('a.horse-name')
-        # Le libellé accessible contient parfois la ferrure : texte direct seulement.
-        horse=' '.join(a.find_all(string=True,recursive=False)).strip() if a else ''
-        horse=re.sub(r'\s*\(NP\)\s*$','',horse,flags=re.I).strip()
-        if not matched(participants,n,horse):continue
-        profile={}
-        sa=re.fullmatch(r'([MHF])/(\d{1,2})',text(row.select_one('.sexe-age')))
-        if sa and 2<=int(sa[2])<=25:profile.update(age_ans=int(sa[2]),sexe=sexe_normalise(sa[1]))
-        record=row.select_one('td.record')
-        rec=' '.join(record.find_all(string=True,recursive=False)) if record else ''
-        gains=re.search(r'(\d[\d\s\u202f\u00a0]*)\s*€',rec)
-        if gains:profile['gains_euros']=int(re.sub(r'\s','',gains[1]))
-        ferr=ferrure_label(text(row.select_one('[id^=deferres-][role=tooltip]')))
-        if ferr:profile['ferrure']=ferr
-        item={'nom':horse,'profil':profile}
-        comment=text(row.select_one('td.info .score-ia-hidden'))
-        if comment:item['commentaire']=comment
-        opinion=text(row.select_one('[id^=avis-entraineur-][role=tooltip]'))
-        if opinion:item['avis_entraineur']=opinion
-        answers[str(n)]=item
-    ordered=[number(text(x)) for x in soup.select('.prono-cards .numero-cheval-card')]
-    if any(str(n) not in answers for n in ordered) or len(set(ordered))!=len(ordered):ordered=[]
-    return {'chevaux':answers,'pronostic':ordered,
-            'auteur':text(soup.select_one('#analyse-zeturf .pronostiqueur')),
-            'commentaire_course':text(soup.select_one('#analyse-zeturf .pronostic')),
-            'parametres':{'conditions_txt_course':text(soup.select_one('.conditions'))}}
 
 def parser_pmu(prono, course, participants):
     from dashboard.trot_analytics.dates import PARIS

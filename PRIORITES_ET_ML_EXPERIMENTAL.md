@@ -79,11 +79,11 @@ Le rejeu rétrospectif reste séparé du candidat actif, entraîné sur toutes l
 observations admissibles disponibles. Ce candidat fournit désormais des
 sélections explicitement expérimentales si aucun modèle promu n'est disponible.
 Son statut et ses effectifs sont visibles dans les KPI. Voir
-[les corrections du 17 novembre](CORRECTIONS_PRODUCTION_20261117.md).
+[les corrections du 17 novembre](docs/historique/CORRECTIONS_PRODUCTION_20261117.md).
 L'absence d'un premier TOP3 ne bloque plus la collecte des partants préparés ;
 les premières prévisions du jour sont calculables dès minuit local.
 
 ## Priorités P0 du 17 novembre
 
 Les files d'attente, créneaux d'historiques, contrôles légers et preuves de
-publication H-2/H-1 sont décrits dans [les correctifs P0](CORRECTIFS_P0_20261117.md).
+publication H-2/H-1 sont décrits dans [les correctifs P0](docs/historique/CORRECTIFS_P0_20261117.md).
