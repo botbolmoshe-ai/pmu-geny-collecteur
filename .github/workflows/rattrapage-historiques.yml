@@ -13,9 +13,9 @@ on:
   workflow_dispatch:
     inputs:
       max_minutes:
-        description: 'Budget de collecte du passage (1 a 15 minutes)'
+        description: 'Budget de collecte du passage (1 a 20 minutes)'
         type: number
-        default: 15
+        default: 20
         required: true
       actualiser_inventaire:
         description: 'Inclure explicitement les chevaux rencontrés depuis le début du lot'
@@ -54,12 +54,12 @@ jobs:
     steps:
       - name: Valider le budget avant de charger la collecte
         env:
-          MAX_MINUTES: ${{ inputs.max_minutes || 15 }}
+          MAX_MINUTES: ${{ inputs.max_minutes || 20 }}
         run: |
           case "$MAX_MINUTES" in
-            [1-9]|1[0-5]) ;;
+            [1-9]|1[0-9]|20) ;;
             *)
-              echo '::error::Budget du rattrapage hors plage. Saisir un entier de 1 à 15 minutes.'
+              echo '::error::Budget du rattrapage hors plage. Saisir un entier de 1 à 20 minutes.'
               exit 2
               ;;
           esac
@@ -76,7 +76,7 @@ jobs:
           ACTUALISER_INVENTAIRE: ${{ inputs.actualiser_inventaire || false }}
           RECONCILIER_IDENTITES: ${{ inputs.reconcilier_identites || false }}
           ARCHIVES_DIAGNOSTICS: ${{ inputs.archives_diagnostics || '' }}
-          MAX_MINUTES: ${{ inputs.max_minutes || 15 }}
+          MAX_MINUTES: ${{ inputs.max_minutes || 20 }}
         run: |
           if [ "$WF03_MANUEL" != 'true' ]; then
             case "$(date +%H)" in
@@ -105,7 +105,9 @@ jobs:
               print('RATTRAPAGE_DEJA_TERMINE',json.dumps(state['bilan']))
           now = datetime.now(timezone.utc)
           manuel = os.environ.get('WF03_MANUEL') == 'true'
-          budget = min(int(os.environ['MAX_MINUTES']), 15 if manuel else budget_collecte_nocturne('cache_pmu', now))
+          budget = int(os.environ['MAX_MINUTES'])
+          if not manuel:
+              budget = min(budget, budget_collecte_nocturne('cache_pmu', now))
           print(f'RATTRAPAGE_PREFLIGHT manuel={manuel} budget={budget} lot_termine={done}')
           if not budget:
               print('RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU')
@@ -138,12 +140,11 @@ jobs:
           args=(--dedie)
           if [ "$WF03_MANUEL" = 'true' ]; then
             args+=(--manuel)
-            budget=15
           else
             args+=(--nocturne)
             budget=$(python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import budget_collecte_nocturne; print(budget_collecte_nocturne("cache_pmu", datetime.now(timezone.utc)))')
+            if [ "$budget" -lt "$MAX_MINUTES" ]; then MAX_MINUTES="$budget"; fi
           fi
-          if [ "$budget" -lt "$MAX_MINUTES" ]; then MAX_MINUTES="$budget"; fi
           if [ "$MAX_MINUTES" -le 0 ]; then
             echo 'RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU'
             exit 0

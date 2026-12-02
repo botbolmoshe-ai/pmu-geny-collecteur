@@ -16,6 +16,7 @@ PHASES_LECTURE = (*PHASES, 'H1')
 VERSION_JALONS = 'H3_H2_QUOTIDIENS'
 PERIODE_CONTROLE = timedelta(minutes=5)
 MARGE = timedelta(minutes=30)
+BUDGET_MAX_RATTRAPAGE_MINUTES = 20
 
 
 def lire(path):
@@ -351,7 +352,7 @@ def motif_pause_collecte_nocturne(cache, now):
 
 def budget_collecte_nocturne(cache, now):
     restant, _ = limite_collecte_nocturne(cache, now)
-    return min(15, restant // timedelta(minutes=1))
+    return min(BUDGET_MAX_RATTRAPAGE_MINUTES, restant // timedelta(minutes=1))
 
 
 def etat_cooldown_geny(cache, now, *, prod=None, back=None):

@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from . import historiques_incrementaux as inc
+from .echeances_production import BUDGET_MAX_RATTRAPAGE_MINUTES
 from .liaison_chevaux_v22 import nom_normalise
 
 QUEUE=Path('rattrapage_historiques/etat.json')
@@ -896,7 +897,7 @@ def signaler_alerte_nocturne(state):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--cache',default='cache_pmu')
-    parser.add_argument('--max-minutes',type=int,default=15)
+    parser.add_argument('--max-minutes', type=int, default=BUDGET_MAX_RATTRAPAGE_MINUTES)
     parser.add_argument('--max-chevaux',type=int)
     parser.add_argument('--publier',action='store_true')
     parser.add_argument('--nocturne',action='store_true')
@@ -909,7 +910,10 @@ def main():
     parser.add_argument('--archives-diagnostics',default='')
     parser.add_argument('--reconcilier-identites',action='store_true')
     args=parser.parse_args()
-    if not 1<=args.max_minutes<=15 or (args.max_chevaux is not None and args.max_chevaux < 1):parser.error('Bornes positives, duree maximale 15 minutes')
+    if not 1 <= args.max_minutes <= BUDGET_MAX_RATTRAPAGE_MINUTES:
+        parser.error(f'Le budget doit être compris entre 1 et {BUDGET_MAX_RATTRAPAGE_MINUTES} minutes')
+    if args.max_chevaux is not None and args.max_chevaux < 1:
+        parser.error('Le nombre maximal de chevaux doit être positif')
     cache=Path(args.cache)
     if args.publier:
         if not all(os.environ.get(k) for k in ('GOOGLE_SHEETS_ID','GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON')):
