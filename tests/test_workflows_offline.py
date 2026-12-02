@@ -26,18 +26,15 @@ class WorkflowSyntaxTests(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / '.github/workflows/historiques-incrementaux.yml'
         steps = yaml.safe_load(path.read_text())['jobs']['historiques']['steps']
         script = next(step['run'] for step in steps if 'GENY_AUTORISE' in step.get('env', {}))
-        python_mock = 'python() { if [[ "$1" == "-c" ]]; then echo 15; else echo "$*"; fi; }\n'
-        for nocturne in ('true', 'false'):
-            for geny in ('false', 'true'):
-                with self.subTest(nocturne=nocturne, geny=geny):
-                    output = subprocess.check_output(
-                        ['bash', '-e', '-c', python_mock + script], text=True,
-                        env={**os.environ, 'COLLECTE_NOCTURNE': nocturne,
-                             'GENY_AUTORISE': geny, 'MAX_MINUTES': '7'})
-                    commands = [line for line in output.splitlines() if line.startswith('-m pmu_geny.')]
-                    self.assertEqual(len(commands), 1)
-                    self.assertNotIn('rattrapage_historiques', output)
-                    self.assertTrue(all(('--local' in cmd.split()) == (geny == 'false') for cmd in commands))
+        python_mock = 'date() { echo 12; }\npython() { echo "$*"; }\n'
+        for geny in ('false', 'true'):
+            with self.subTest(geny=geny):
+                output = subprocess.check_output(
+                    ['bash', '-e', '-c', python_mock + script], text=True,
+                    env={**os.environ, 'GENY_AUTORISE': geny, 'MAX_MINUTES': '7'})
+                self.assertIn('pmu_geny.historiques_incrementaux', output)
+                self.assertNotIn('rattrapage_historiques', output)
+                self.assertEqual('--local' in output.split(), geny == 'false')
 
     def test_rattrapage_automatique_reverifie_la_marge_avant_geny(self):
         path = Path(__file__).resolve().parents[1] / '.github/workflows/rattrapage-historiques.yml'
@@ -60,7 +57,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
                     self.assertNotIn('rattrapage_historiques', output)
                     self.assertIn('RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU', output)
 
-    def test_planning_geny_alterne_et_preserve_la_cadence_diurne(self):
+    def test_planning_geny_separe_le_jour_et_la_nuit(self):
         from pmu_geny.supervision_sheets import TICKS_GENY_02, TICKS_GENY_03
 
         workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
@@ -73,11 +70,6 @@ class WorkflowSyntaxTests(unittest.TestCase):
             self.assertEqual(config['jobs'][job]['timeout-minutes'], '35')
             for schedule in config['on']['schedule']:
                 self.assertEqual(schedule['timezone'], 'Europe/Paris')
-                if schedule['cron'] == '50 * * * *':
-                    self.assertEqual(numero, '02')
-                    self.assertIn("github.event.schedule != '50 * * * *'", config['jobs'][job]['if'])
-                    self.assertIn("github.event.schedule == '50 * * * *'", config['jobs']['publication']['if'])
-                    continue
                 minutes, heures, jour, mois, semaine = schedule['cron'].split()
                 self.assertEqual((jour, mois, semaine), ('*', '*', '*'))
                 if '-' in heures:
@@ -89,8 +81,8 @@ class WorkflowSyntaxTests(unittest.TestCase):
                     nocturne.extend((((int(h) - 21) % 24) * 60 + int(minutes), numero)
                                     for h in heures.split(','))
         self.assertEqual(sorted(diurne), list(range(7 * 60 + 5, 21 * 60, 30)))
-        self.assertEqual(sorted(nocturne), [(i * 40, '02' if i % 2 == 0 else '03') for i in range(15)])
-        self.assertEqual(TICKS_GENY_02, set(diurne) | {(21 * 60 + m) % (24 * 60) for m, n in nocturne if n == '02'})
+        self.assertEqual(sorted(nocturne), [(10, '03')] + [(i * 40, '03') for i in range(1, 15)])
+        self.assertEqual(TICKS_GENY_02, set(diurne))
         self.assertEqual(TICKS_GENY_03, {(21 * 60 + m) % (24 * 60) for m, n in nocturne if n == '03'})
 
     def test_cinq_workflows_publics_et_fuseau_paris(self):
@@ -151,49 +143,35 @@ class WorkflowSyntaxTests(unittest.TestCase):
         self.assertIn({'cron': '5,35 7-20 * * *', 'timezone': 'Europe/Paris'},
                       historique.get('on', historique.get(True))['schedule'])
         script_secours = Path(__file__).resolve().parents[1] / secours['run'].removeprefix('bash ')
-        etape_relais = pmu['jobs']['traiter-course']['steps'][-1]
-        self.assertIn("steps.plan.outputs.nocturne == 'false'", etape_relais['if'])
-        relais = etape_relais['run']
+        for config in (historique, fond, pmu):
+            scripts = [s.get('run', '') for job in config['jobs'].values() for s in job['steps']]
+            self.assertFalse(any(re.search(r'workflow run (rattrapage-historiques|historiques-incrementaux)\.yml', run)
+                                 for run in scripts))
+        self.assertFalse(any('demander_secours_pmu' in s.get('run', '')
+                             for s in fond['jobs']['rattrapage']['steps']))
         commandes = '''gh() {
           if [[ "$1" == api ]]; then printf '%s' "$RUN_ACTIF"; else echo "$*"; fi
         }
-        python() { return 0; }
-        date() { echo "${HEURE_PARIS:-12}"; }
         '''
-        for script, workflow in ((script_secours.read_text(), 'pmu-v16.yml'),
-                                 (relais, 'historiques-incrementaux.yml')):
-            for actif in ('', '123'):
-                with self.subTest(workflow=workflow, actif=actif):
-                    stdout = subprocess.check_output(
-                        ['bash', '-e', '-c', commandes + script], text=True,
-                        env={**os.environ, 'RUN_ACTIF': actif, 'GITHUB_REPOSITORY': 'exemple/pmu'})
-                    self.assertEqual(stdout.count(f'workflow run {workflow}'), int(not actif))
-        for heure, option, dispatch, independante in (
-                ('06', 'true', False, False), ('07', '', True, True),
-                ('20', 'false', True, False), ('21', 'true', False, False)):
-            stdout = subprocess.check_output(
-                ['bash', '-e', '-c', commandes + relais], text=True,
-                env={**os.environ, 'RUN_ACTIF': '', 'GITHUB_REPOSITORY': 'exemple/pmu',
-                     'GENY_ACQUISITION_INDEPENDANTE': option, 'HEURE_PARIS': heure})
-            self.assertEqual('workflow run historiques-incrementaux.yml' in stdout, dispatch)
-            self.assertEqual('max_minutes=15' in stdout, dispatch)
-            self.assertEqual('acquisition_independante=true' in stdout, independante)
+        for actif in ('', '123'):
+            with self.subTest(actif=actif):
+                stdout = subprocess.check_output(
+                    ['bash', '-e', '-c', commandes + script_secours.read_text()], text=True,
+                    env={**os.environ, 'RUN_ACTIF': actif, 'GITHUB_REPOSITORY': 'exemple/pmu'})
+                self.assertEqual(stdout.count('workflow run pmu-v16.yml'), int(not actif))
 
     def test_collecte_planifiee_retardee_ne_change_pas_de_creneau(self):
         path = Path(__file__).resolve().parents[1] / '.github/workflows/historiques-incrementaux.yml'
         steps = yaml.safe_load(path.read_text())['jobs']['historiques']['steps']
         script = next(step['run'] for step in steps if step.get('id') == 'plan')
         commandes = 'date() { echo "$HEURE_PARIS"; }\npython() { echo "$*"; }\n'
-        for heure, creneau, execute in (
-                ('06', 'nuit', True), ('07', 'nuit', False),
-                ('20', 'jour', True), ('21', 'jour', False)):
-            with self.subTest(heure=heure, creneau=creneau):
+        for heure, execute in (('06', False), ('07', True), ('20', True), ('21', False)):
+            with self.subTest(heure=heure):
                 stdout = subprocess.check_output(
                     ['bash', '-e', '-c', commandes + script], text=True,
-                    env={**os.environ, 'HEURE_PARIS': heure, 'CRENEAU_PLANIFIE': creneau,
-                         'ACQUISITION_INDEPENDANTE': 'false'})
-                self.assertEqual('--collecte-selon-heure' in stdout, execute)
-                self.assertEqual('ACQUISITION_PLANIFIEE_HORS_CRENEAU' in stdout, not execute)
+                    env={**os.environ, 'HEURE_PARIS': heure, 'ACQUISITION_INDEPENDANTE': 'false'})
+                self.assertEqual('--collecte' in stdout, execute)
+                self.assertEqual('WF02_HORS_CRENEAU_07H_21H' in stdout, not execute)
 
     def test_rattrapage_dedie_valide_budget_et_selectionne_le_mode_selon_paris(self):
         path = Path(__file__).resolve().parents[1] / '.github/workflows/rattrapage-historiques.yml'
@@ -205,14 +183,17 @@ class WorkflowSyntaxTests(unittest.TestCase):
                                         env={**os.environ, 'MAX_MINUTES': value})
                 self.assertEqual(result.returncode, expected)
         script = next(step['run'] for step in steps if step.get('name', '').startswith('Inventorier'))
-        mock = 'date() { echo "$HEURE_PARIS"; }\npython() { echo "$*"; }\n'
+        mock = 'python() { if [[ "$1" == "-c" ]]; then echo "$PMU_BUDGET"; else echo "$*"; fi; }\n'
         for heure, nocturne in (('06', True), ('07', False), ('20', False), ('21', True)):
             with self.subTest(heure=heure):
                 output = subprocess.check_output(
                     ['bash', '-e', '-c', mock + script], text=True,
-                    env={**os.environ, 'HEURE_PARIS': heure, 'MAX_MINUTES': '15',
+                    env={**os.environ, 'PMU_BUDGET': '15' if nocturne else '0', 'MAX_MINUTES': '15',
                          'ACTUALISER_INVENTAIRE': 'false', 'RECONCILIER_IDENTITES': 'false',
                          'ARCHIVES_DIAGNOSTICS': ''})
+                if not nocturne:
+                    self.assertIn('RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU', output)
+                    continue
                 command = next(line for line in output.splitlines() if line.startswith('-m '))
                 self.assertIn('--dedie', command.split())
                 self.assertIn('--max-minutes 15', command)

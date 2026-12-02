@@ -155,7 +155,13 @@ def cloturer(cache, jour, now):
             'date': lendemain.isoformat(), 'premiere_publication_utc': j1.get('premiere_publication_utc'),
             'controle_21h': controle,
         }
-    echecs = {key: cycle['erreurs'] for key, cycle in cycles.items() if cycle['erreurs']}
+    echecs = {}
+    for key, cycle in cycles.items():
+        motifs = dict(cycle['erreurs'])
+        motifs.update({f'ETAPE_{nom.upper()}_EN_ECHEC': 1 for nom, statut in cycle['etapes'].items()
+                       if statut == 'failure'})
+        if motifs:
+            echecs[key] = motifs
     preuve_vues = bilan.get('verification_vues', {})
     if (not all(preuve_vues.get(champ) for champ in ('sheets', 'streamlit', 'integrite'))
             or not any(audit_id.split('.', 1)[0] == preuve_vues.get('run') for audit_id in audits)):

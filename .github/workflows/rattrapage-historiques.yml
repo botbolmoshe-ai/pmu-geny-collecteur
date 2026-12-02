@@ -1,19 +1,17 @@
 name: 03 — Geny Rattrapage global
 on:
   schedule:
-    # Night: alternate with workflow 02 every 40 minutes (Paris).
-    - cron: '40 1,5,21 * * *'
+    # Laisser le contrôle PMU de 21 h passer avant le premier lot.
+    - cron: '10 21 * * *'
       timezone: Europe/Paris
-    - cron: '0 3,23 * * *'
+    - cron: '40 1,3,5,21,23 * * *'
       timezone: Europe/Paris
-    - cron: '20 0,4 * * *'
+    - cron: '0 1,3,5,23 * * *'
+      timezone: Europe/Paris
+    - cron: '20 0,2,4,6,22 * * *'
       timezone: Europe/Paris
   workflow_dispatch:
     inputs:
-      secours_planifie:
-        description: 'Reprendre un créneau nocturne absent avec les gardes du cron'
-        type: boolean
-        default: false
       max_minutes:
         description: 'Budget de collecte du passage (1 a 15 minutes)'
         type: number
@@ -36,7 +34,7 @@ on:
         required: false
 permissions:
   contents: write
-  actions: write
+  actions: read
 concurrency:
   group: pmu-geny-acquisition
   cancel-in-progress: false
@@ -78,8 +76,11 @@ jobs:
           RECONCILIER_IDENTITES: ${{ inputs.reconcilier_identites || false }}
           ARCHIVES_DIAGNOSTICS: ${{ inputs.archives_diagnostics || '' }}
           MAX_MINUTES: ${{ inputs.max_minutes || 15 }}
-          PASSAGE_PLANIFIE: ${{ github.event_name == 'schedule' || inputs.secours_planifie }}
         run: |
+          case "$(date +%H)" in
+            2[1-3]|0[0-6]) ;;
+            *) echo 'WF03_HORS_CRENEAU_21H_07H'; exit 0 ;;
+          esac
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           mkdir -p resultats/rattrapage
@@ -88,7 +89,7 @@ jobs:
           import json, os
           from datetime import datetime, timezone
           from pathlib import Path
-          from pmu_geny.echeances_production import budget_collecte_nocturne, planifier, protection_jalons
+          from pmu_geny.echeances_production import budget_collecte_nocturne
           path=Path('cache_pmu/rattrapage_historiques/etat.json')
           state=json.loads(path.read_text()) if path.exists() else {}
           done=(state.get('statut')=='TERMINE' and 'historiques_ferrures_a_completer' in state.get('bilan',{})
@@ -99,27 +100,13 @@ jobs:
               assert state['sync_kpi']=='OK'
               assert state['bilan']['cibles_completees']==len(state['chevaux'])
               print('RATTRAPAGE_DEJA_TERMINE',json.dumps(state['bilan']))
-          budget = int(os.environ['MAX_MINUTES'])
-          secours = False
-          now = datetime.now(timezone.utc)
-          secours = planifier('cache_pmu', now)['secours_pmu']
-          if protection_jalons('cache_pmu', now):
-              budget = 0
-          elif os.environ['PASSAGE_PLANIFIE'] == 'true':
-              budget = min(budget, budget_collecte_nocturne('cache_pmu', now))
+          budget = min(int(os.environ['MAX_MINUTES']), budget_collecte_nocturne('cache_pmu', datetime.now(timezone.utc)))
           if not budget:
               print('RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               f.write('actif='+('true' if budget and not done else 'false')+'\n')
               f.write(f'budget={budget}\n')
-              f.write(f'secours={str(secours).lower()}\n')
           PY
-      - name: Demander un cycle PMU réellement dû
-        continue-on-error: true
-        if: steps.etat.outputs.secours == 'true' && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash scripts/demander_secours_pmu.sh
       - uses: actions/cache@v4
         if: steps.etat.outputs.actif == 'true'
         with:
@@ -137,27 +124,17 @@ jobs:
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
           PMU_SHEETS_TAILLE_LOT: ${{ vars.PMU_SHEETS_TAILLE_LOT || 8 }}
           MAX_MINUTES: ${{ steps.etat.outputs.budget }}
-          PASSAGE_PLANIFIE: ${{ github.event_name == 'schedule' || inputs.secours_planifie }}
           ARCHIVES_DIAGNOSTICS: ${{ inputs.archives_diagnostics || '' }}
           ACTUALISER_INVENTAIRE: ${{ inputs.actualiser_inventaire || false }}
           RECONCILIER_IDENTITES: ${{ inputs.reconcilier_identites || false }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          args=(--dedie)
-          if [ "$PASSAGE_PLANIFIE" = 'true' ]; then
-            budget=$(python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import budget_collecte_nocturne; print(budget_collecte_nocturne("cache_pmu", datetime.now(timezone.utc)))')
-            if [ "$budget" -lt "$MAX_MINUTES" ]; then MAX_MINUTES="$budget"; fi
-            if [ "$MAX_MINUTES" -le 0 ]; then
-              echo 'RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU'
-              exit 0
-            fi
-          fi
-          if [ "$PASSAGE_PLANIFIE" = 'true' ]; then
-            args+=(--nocturne)
-          else
-            case "$(date +%H)" in
-              2[1-3]|0[0-6]) args+=(--nocturne);;
-            esac
+          args=(--dedie --nocturne)
+          budget=$(python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import budget_collecte_nocturne; print(budget_collecte_nocturne("cache_pmu", datetime.now(timezone.utc)))')
+          if [ "$budget" -lt "$MAX_MINUTES" ]; then MAX_MINUTES="$budget"; fi
+          if [ "$MAX_MINUTES" -le 0 ]; then
+            echo 'RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU'
+            exit 0
           fi
           printf 'RATTRAPAGE_DEDIE budget_minutes=%s options=%s\n' "$MAX_MINUTES" "${args[*]}"
           if [ "$ACTUALISER_INVENTAIRE" = 'true' ]; then args+=(--actualiser-inventaire); fi
@@ -170,7 +147,11 @@ jobs:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
           PMU_SUPERVISION_ONLY: 'referentiel'
-        run: python -m pmu_geny.sync_google_sheets
+        run: |
+          case "$(date +%H)" in
+            2[1-3]|0[0-6]) python -m pmu_geny.sync_google_sheets ;;
+            *) echo 'WF03_HORS_CRENEAU_21H_07H' ;;
+          esac
       - name: Archiver le bilan et les controles
         if: always()
         uses: actions/upload-artifact@v4

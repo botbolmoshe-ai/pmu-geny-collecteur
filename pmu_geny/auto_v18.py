@@ -253,7 +253,10 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         controle['courses_depuis_cache']=len(courses)
     state['diagnostic_pmu']=controle
     save(cache/'sources_pmu'/f'diagnostic_{date}.json',controle)
-    print('DIAGNOSTIC_PMU '+json.dumps(controle,ensure_ascii=False))
+    print(f"PMU_PROGRAMME date={date} statut={controle['statut']} "
+          f"courses={controle['courses_retenues']}", flush=True)
+    if controle.get('erreur'):
+        print(f"::error::PMU_PROGRAMME_INDISPONIBLE {date} {controle['erreur']}", flush=True)
     if actualiser_plan:
         priorites = actualiser_plan()
         if priorites:

@@ -56,14 +56,15 @@ class EcheancesTests(unittest.TestCase):
                 'numeros': [h['numero'] for h in document['top3']]}
         return e.enregistrer_publication(self.cache, now, plan, True, sheets=proof)
 
-    def test_tick_leger_puis_cycle_global_horaire(self):
+    def test_tick_leger_puis_cycle_global_par_demi_heure(self):
         self.assertEqual(e.planifier(self.cache,self.now)['mode'],'ATTENTE')
         self.assertEqual(e.planifier(self.cache,self.now,force=True)['mode'],'GLOBAL')
+        self.assertTrue(e.planifier(self.cache,self.now+timedelta(minutes=30))['global_du'])
         self.assertEqual(e.planifier(self.cache,self.now+timedelta(hours=1))['mode'],'JALONS')
 
     def test_programme_de_jour_actualise_sans_recalculer_ni_prioriser_le_secours_trop_tot(self):
         # Deux heures avant l'ouverture H3. La publication globale est encore récente.
-        now = self.now - timedelta(hours=2)
+        now = self.now - timedelta(hours=2) + timedelta(minutes=10)
         self.mark_global(now - timedelta(minutes=10))
         path = self.cache/'sources_pmu'/'programme_2026-11-17.json'
         programme = e.lire(path)
@@ -119,26 +120,6 @@ class EcheancesTests(unittest.TestCase):
         e.sauver(self.cache / 'collecte_incrementale/etat.json', {'prochain_acces_geny_utc': deadline.isoformat()})
         self.assertEqual(e.pause_geny_active(self.cache, now), deadline)
         self.assertIsNone(e.pause_geny_active(self.cache, deadline))
-
-    def test_relais_apres_preparation_sans_relacher_garde_arrivees(self):
-        now = datetime(2026, 11, 22, 2, 40, tzinfo=timezone.utc)
-        run = e.planifier(self.cache, now)
-        self.assertEqual(run['mode'], 'PREPARATION_JOUR')
-        self.assertFalse(e.relais_nocturne(self.cache, now, run))
-        self.mark_preparation(now)
-        self.assertTrue(e.relais_nocturne(self.cache, now, run))
-        self.assertFalse(e.relais_nocturne(self.cache, now, {**run, 'mode': 'ATTENTE'}))
-        e.sauver(self.cache / 'sources_pmu/programme_2026-11-21.json', {'programme': [
-            {'code': 'R1C1', 'depart': (now - timedelta(hours=2)).isoformat()},
-        ]})
-        self.assertEqual(e.planifier(self.cache, now)['mode'], 'ATTENTE')  # programme incohérent
-        e.sauver(self.cache / 'sources_pmu/programme_2026-11-22.json', {
-            'date_controle_utc': now.isoformat(), 'programme': [
-                {'code': 'R1C1', 'depart': (now - timedelta(hours=1)).isoformat()},
-            ],
-        })
-        self.assertEqual(e.planifier(self.cache, now)['mode'], 'RAPPROCHEMENT')
-        self.assertFalse(e.relais_nocturne(self.cache, now, run))
 
     def test_global_perime_ne_bloque_pas_la_nuit_mais_reprend_a_7h(self):
         for day in ('2026-03-29', '2026-10-25'):

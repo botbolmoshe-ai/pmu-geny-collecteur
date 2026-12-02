@@ -1,17 +1,7 @@
 name: 02 — Geny Collecte incrémentale
 on:
   schedule:
-    # Night: alternate with workflow 03 every 40 minutes (Paris).
-    - cron: '0 1,5,21 * * *'
-      timezone: Europe/Paris
-    - cron: '20 2,6,22 * * *'
-      timezone: Europe/Paris
-    - cron: '40 3,23 * * *'
-      timezone: Europe/Paris
     - cron: '5,35 7-20 * * *'
-      timezone: Europe/Paris
-    # Reprise des captures durables, y compris si Geny est indisponible.
-    - cron: '50 * * * *'
       timezone: Europe/Paris
   workflow_dispatch:
     inputs:
@@ -21,11 +11,11 @@ on:
         default: 15
         required: true
       nocturne:
-        description: 'Rejouer un cycle nocturne pendant la plage 21 h–07 h (Paris)'
+        description: 'Paramètre conservé pour les anciens appels. Le rattrapage de nuit relève de WF03.'
         type: boolean
         default: false
       acquisition_independante:
-        description: 'Découpler l’acquisition et la publication Sheets'
+        description: 'Découpler l’acquisition de jour et la publication Sheets'
         type: boolean
         default: false
       publication_seule:
@@ -61,15 +51,15 @@ jobs:
     permissions:
       contents: write
       actions: write
-    if: inputs.date_courses == '' && inputs.hippodrome == '' && !inputs.publication_seule && github.event.schedule != '50 * * * *'
+    if: inputs.date_courses == '' && inputs.hippodrome == '' && !inputs.publication_seule
     runs-on: ubuntu-latest
     timeout-minutes: 35
     concurrency:
-      group: ${{ (inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && github.event_name == 'schedule')) && format('geny-lecture-{0}', github.run_id) || 'pmu-donnees-production' }}
+      group: ${{ (inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && github.event.schedule == '5,35 7-20 * * *')) && format('geny-lecture-{0}', github.run_id) || 'pmu-donnees-production' }}
       cancel-in-progress: false
       queue: max
     env:
-      ACQUISITION_INDEPENDANTE: ${{ inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && github.event_name == 'schedule') }}
+      ACQUISITION_INDEPENDANTE: ${{ inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && github.event.schedule == '5,35 7-20 * * *') }}
     outputs:
       publication_independante: ${{ steps.plan.outputs.publication_independante }}
       recensement_date: ${{ steps.reprise.outputs.date_courses }}
@@ -107,31 +97,15 @@ jobs:
           PY
       - name: Reserver les echeances et respecter la pause avant de charger le navigateur
         id: plan
-        env:
-          CRENEAU_PLANIFIE: ${{ github.event_name == 'schedule' && (github.event.schedule == '5,35 7-20 * * *' && 'jour' || 'nuit') || 'manuel' }}
         run: |
           case "$(date +%H)" in
-            2[1-3]|0[0-6]) creneau=nuit ;;
-            *) creneau=jour ;;
+            2[1-3]|0[0-6]) echo 'WF02_HORS_CRENEAU_07H_21H'; exit 0 ;;
           esac
-          if [ "$CRENEAU_PLANIFIE" != 'manuel' ] && [ "$CRENEAU_PLANIFIE" != "$creneau" ]; then
-            echo "ACQUISITION_PLANIFIEE_HORS_CRENEAU $CRENEAU_PLANIFIE"
-            python - <<'PYRELAIS'
-          from datetime import datetime, timezone
-          import os
-          from pmu_geny.echeances_production import planifier
-
-          if planifier('cache_pmu', datetime.now(timezone.utc))['secours_pmu']:
-              with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-                  print('secours_pmu=true', file=out)
-          PYRELAIS
-            exit 0
-          fi
           if [ "$ACQUISITION_INDEPENDANTE" = 'true' ]; then
             echo 'publication_independante=true' >> "$GITHUB_OUTPUT"
-            python -m pmu_geny.echeances_production --cache cache_pmu --collecte-independante --collecte-selon-heure
+            python -m pmu_geny.echeances_production --cache cache_pmu --collecte-independante
           else
-            python -m pmu_geny.echeances_production --cache cache_pmu --collecte-selon-heure
+            python -m pmu_geny.echeances_production --cache cache_pmu --collecte
           fi
       - name: Demander un cycle PMU réellement dû
         continue-on-error: true
@@ -163,43 +137,18 @@ jobs:
           python -m pmu_geny.reparer_ferrures --remettre-en-file
           python -m pmu_geny.persistance_production --cache cache_pmu
       - name: Acquérir les carrières et conserver les captures avant Sheets
-        id: acquisition
         if: env.ACQUISITION_INDEPENDANTE == 'true' && steps.plan.outputs.geny == 'true'
         env:
           MAX_MINUTES: ${{ inputs.max_minutes || 15 }}
-          COLLECTE_NOCTURNE: ${{ steps.plan.outputs.nocturne }}
         run: |
           case "$MAX_MINUTES" in
             [1-9]|1[0-9]|20) ;;
             *) exit 2 ;;
           esac
-          options=()
-          if [ "$COLLECTE_NOCTURNE" = 'true' ]; then
-            budget=$(python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import budget_collecte_nocturne; print(budget_collecte_nocturne("cache_pmu", datetime.now(timezone.utc)))')
-            MAX_MINUTES=$(( budget < MAX_MINUTES ? budget : MAX_MINUTES ))
-            options+=(--nocturne)
-          fi
-          if [ "$MAX_MINUTES" -le 0 ]; then
-            echo 'ACQUISITION_DIFFEREE_HORS_CRENEAU_OU_ECHEANCE_PMU'
-            exit 0
-          fi
-          debut=$SECONDS
-          python -m pmu_geny.historiques_incrementaux --cache cache_pmu --acquisition-seule --max-minutes "$MAX_MINUTES" "${options[@]}"
-          echo "minutes_restantes=$(( (MAX_MINUTES * 60 - (SECONDS - debut)) / 60 ))" >> "$GITHUB_OUTPUT"
-      - name: Relayer le budget nocturne libre au stock global
-        if: github.ref == 'refs/heads/main' && steps.acquisition.outputs.stock_libre == 'true' && fromJSON(steps.acquisition.outputs.minutes_restantes || '0') >= 3
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          MINUTES_RESTANTES: ${{ steps.acquisition.outputs.minutes_restantes }}
-        run: |
-          since=$(date -u -d '20 minutes ago' +%FT%TZ)
-          actifs=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/rattrapage-historiques.yml/runs" \
-            -f branch=main -f "created=>=$since" -f per_page=20 \
-            --jq '.workflow_runs[] | select(.status != "completed") | .id')
-          if [ -z "$actifs" ]; then
-            gh workflow run rattrapage-historiques.yml --ref main -f "max_minutes=$MINUTES_RESTANTES" -f secours_planifie=true
-          fi
+          case "$(date +%H)" in
+            2[1-3]|0[0-6]) echo 'WF02_HORS_CRENEAU_07H_21H'; exit 0 ;;
+          esac
+          python -m pmu_geny.historiques_incrementaux --cache cache_pmu --acquisition-seule --max-minutes "$MAX_MINUTES"
       - name: Collecter, sauvegarder et synchroniser un cheval puis le suivant
         if: env.ACQUISITION_INDEPENDANTE != 'true' && steps.plan.outputs.executer == 'true'
         env:
@@ -208,7 +157,6 @@ jobs:
           MAX_MINUTES: ${{ inputs.max_minutes || 15 }}
           GH_TOKEN: ${{ github.token }}
           GENY_AUTORISE: ${{ steps.plan.outputs.geny }}
-          COLLECTE_NOCTURNE: ${{ steps.plan.outputs.nocturne }}
         run: |
           options=()
           if [ "$GENY_AUTORISE" != 'true' ]; then options+=(--local); fi
@@ -216,15 +164,10 @@ jobs:
           import os
           assert 1 <= int(os.environ['MAX_MINUTES']) <= 20
           PY
-          if [ "$COLLECTE_NOCTURNE" = 'true' ]; then
-            budget=$(python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import budget_collecte_nocturne; print(budget_collecte_nocturne("cache_pmu", datetime.now(timezone.utc)))')
-            prioritaire=$(( budget < MAX_MINUTES ? budget : MAX_MINUTES ))
-            if [ "$prioritaire" -gt 0 ]; then
-              python -m pmu_geny.historiques_incrementaux --cache cache_pmu --max-minutes "$prioritaire" --publier --nocturne "${options[@]}"
-            fi
-          else
-            python -m pmu_geny.historiques_incrementaux --cache cache_pmu --max-minutes "$MAX_MINUTES" --publier "${options[@]}"
-          fi
+          case "$(date +%H)" in
+            2[1-3]|0[0-6]) echo 'WF02_HORS_CRENEAU_07H_21H'; exit 0 ;;
+          esac
+          python -m pmu_geny.historiques_incrementaux --cache cache_pmu --max-minutes "$MAX_MINUTES" --publier "${options[@]}"
       - name: Actualiser le référentiel après un passage groupé
         if: always() && !cancelled() && env.ACQUISITION_INDEPENDANTE != 'true' && steps.plan.outputs.executer == 'true'
         env:
@@ -251,7 +194,7 @@ jobs:
       contents: write
       actions: write
     needs: historiques
-    if: always() && !cancelled() && (inputs.publication_seule || github.event.schedule == '50 * * * *' || needs.historiques.outputs.publication_independante == 'true')
+    if: always() && !cancelled() && (inputs.publication_seule || needs.historiques.outputs.publication_independante == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     concurrency:
@@ -265,9 +208,10 @@ jobs:
           python-version: '3.12'
       - name: Restaurer les captures et vérifier les échéances de publication
         id: file
-        env:
-          REPRISE_PLANIFIEE: ${{ github.event.schedule == '50 * * * *' }}
         run: |
+          case "$(date +%H)" in
+            2[1-3]|0[0-6]) echo 'WF02_HORS_CRENEAU_07H_21H'; exit 0 ;;
+          esac
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python -m pmu_geny.persistance_production --restaurer
@@ -282,7 +226,7 @@ jobs:
               print('PUBLICATION_GENY_DIFFEREE_PRIORITE_JALON')
               raise SystemExit(0)
           state = charger_file_publication(Path('cache_pmu'))
-          if os.environ['REPRISE_PLANIFIEE'] != 'true' or publications_dues(state, datetime.now(timezone.utc)):
+          if publications_dues(state, datetime.now(timezone.utc)):
               with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
                   print('publier=true', file=out)
           else:
@@ -295,6 +239,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          case "$(date +%H)" in
+            2[1-3]|0[0-6]) echo 'WF02_HORS_CRENEAU_07H_21H'; exit 0 ;;
+          esac
           if python - <<'PY'
           from datetime import datetime, timezone
           from pmu_geny.echeances_production import planifier
@@ -304,12 +251,6 @@ jobs:
           then
             bash scripts/demander_secours_pmu.sh
           fi
-      - name: Reprendre le créneau nocturne Geny si le workflow 03 manque
-        continue-on-error: true
-        if: github.event.schedule == '50 * * * *' && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python -m scripts.demander_secours_geny
       - name: Relire la file durable et publier les captures en attente
         id: publier
         if: steps.file.outputs.publier == 'true'
@@ -318,6 +259,9 @@ jobs:
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
         run: |
           python -m pip install -q google-auth==2.43.0 requests beautifulsoup4==4.14.3
+          case "$(date +%H)" in
+            2[1-3]|0[0-6]) echo 'WF02_HORS_CRENEAU_07H_21H'; exit 0 ;;
+          esac
           python -m pmu_geny.historiques_incrementaux --cache cache_pmu --publication-seule --max-minutes 3
 
       - name: Actualiser le référentiel PMU–Geny
@@ -355,6 +299,9 @@ jobs:
       - name: Restaurer les données et vérifier le périmètre
         id: preflight
         run: |
+          case "$(date +%H)" in
+            2[1-3]|0[0-6]) echo 'WF02_HORS_CRENEAU_07H_21H'; exit 0 ;;
+          esac
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python -m pmu_geny.persistance_production --restaurer
@@ -399,6 +346,9 @@ jobs:
           if [ -n "$ARCHIVE_EXECUTION" ]; then
             options+=(--archive-recensement archives_recensement --archive-execution "$ARCHIVE_EXECUTION")
           fi
+          case "$(date +%H)" in
+            2[1-3]|0[0-6]) echo 'WF02_HORS_CRENEAU_07H_21H'; exit 0 ;;
+          esac
           python -m pmu_geny.historiques_incrementaux --publier --date-courses "$DATE_COURSES" --hippodrome "$HIPPODROME" "${options[@]}"
       - name: Demander un cycle PMU réellement dû
         if: steps.collecte.outputs.secours_pmu == 'true' && github.ref == 'refs/heads/main'

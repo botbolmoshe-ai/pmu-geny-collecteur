@@ -68,7 +68,8 @@ def main():
     a=p.parse_args()
     doc=evaluer(a.cache,a.debut)
     content=json.dumps(doc,ensure_ascii=False,indent=2)
-    print("QUALITE_REGISTRE_V21 "+json.dumps(doc,ensure_ascii=False))
+    print(f"QUALITE_REGISTRE_V21 courses={doc['nombre_courses']} partants={doc['nombre_partants']} "
+          f"bilans={doc['nombre_bilans']} performances={doc['nombre_performances_historiques']}")
     if a.sortie:
         out=Path(a.sortie);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(content,encoding="utf-8")
 
