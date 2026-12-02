@@ -41592,7 +41592,7 @@
       "course_url": "https://www.geny.com/course/1698677/partants-pronostics",
       "numero": "12",
       "engagement": "2026-11-15_R4C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C3",
@@ -41618,7 +41618,32 @@
       "nombre_performances": 43,
       "nombre_annonce_geny": 43,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 43,
+          "cellules_actualisees": 0,
+          "lignes_source": 43,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 43,
+            "lignes_avant": 54648,
+            "cles_avant": 54648,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5465,
+            "import_initial_explicite": false,
+            "lignes_attendues": 54691,
+            "lignes_apres": 54691,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:42:28.152529+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:42:04.713217+00:00",
+      "ajouts_confirmes": 43
     },
     "contexte:337aad2a046fb0ba7eb69e26": {
       "nom": "KAPRICCIO",
@@ -58189,9 +58214,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C3",
       "numero": "12",
       "numero_reconcilie_depuis_snapshot": true,
@@ -58214,7 +58239,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:17200a450c0472f1a3bd1a16",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:17200a450c0472f1a3bd1a16"
+      "autre_contexte_meme_nom": "contexte:17200a450c0472f1a3bd1a16",
+      "rattrapage_complet_au_utc": "2026-12-02T11:42:04.713217+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:42:04.713217+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:e695b1f7d9dfb43b816f2a7e": {
       "nom": "KAPRICCIO",
@@ -83394,12 +83423,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1524,
-    "cibles_restantes": 1060,
+    "cibles_completees": 1526,
+    "cibles_restantes": 1058,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1188,
+    "travaux_distincts_restants": 1187,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 760,
+    "carrieres_distinctes_a_completer": 759,
     "identifiants_sans_carriere_complete": 88,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -83407,8 +83436,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 9831,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 9874,
     "tentatives_collecte": 12,
     "captures_validees": 12,
     "captures_partielles": 0,
@@ -83416,7 +83445,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:34:51.499139+00:00",
-  "maj_utc": "2026-12-02T11:42:05.311798+00:00",
+  "maj_utc": "2026-12-02T11:42:28.173572+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -85538,11 +85567,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:34:51.499139+00:00",
-    "controle_utc": "2026-12-02T11:42:05.311798+00:00",
+    "controle_utc": "2026-12-02T11:42:28.173572+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 12,
-    "chevaux_confirmes_sheets": 11,
-    "performances_ajoutees_et_confirmees_sheets": 458,
+    "chevaux_confirmes_sheets": 12,
+    "performances_ajoutees_et_confirmees_sheets": 501,
     "requetes_http_geny": 129,
     "requetes_geny_par_ressource": {
       "document": 12,
@@ -85557,8 +85586,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 65.95,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 99.58,
-    "carrieres_publiees_par_heure_cycle": 91.28,
+    "carrieres_validees_par_heure_cycle": 94.6,
+    "carrieres_publiees_par_heure_cycle": 94.6,
     "refus_geny": {
       "403": 0,
       "429": 0
