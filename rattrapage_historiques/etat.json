@@ -40253,9 +40253,9 @@
       "course_url": "https://www.geny.com/course/1698672/partants-pronostics",
       "numero": "10",
       "engagement": "2026-11-15_R3C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-27_R5C2",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2020,
@@ -40274,7 +40274,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:2f6623282f0245c5f8d2f231",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:2f6623282f0245c5f8d2f231"
+      "autre_contexte_meme_nom": "contexte:2f6623282f0245c5f8d2f231",
+      "rattrapage_complet_au_utc": "2026-12-02T11:17:32.035535+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:17:32.035535+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:509c904762ddcc2c8f4a57b0": {
       "nom": "KENNEDY TOUCH",
@@ -56549,7 +56553,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C7",
@@ -56579,7 +56583,32 @@
       "nombre_performances": 36,
       "nombre_annonce_geny": 36,
       "erreur": "",
-      "derniere_performance_date": "2026-11-27"
+      "derniere_performance_date": "2026-11-27",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 36,
+          "cellules_actualisees": 0,
+          "lignes_source": 36,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 36,
+            "lignes_avant": 54105,
+            "cles_avant": 54105,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5411,
+            "import_initial_explicite": false,
+            "lignes_attendues": 54141,
+            "lignes_apres": 54141,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:17:51.242007+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:17:32.035535+00:00",
+      "ajouts_confirmes": 36
     },
     "contexte:106c8f5eefb38864773e0b69": {
       "nom": "KENNEDY TOUCH",
@@ -82926,12 +82955,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1498,
-    "cibles_restantes": 1086,
+    "cibles_completees": 1500,
+    "cibles_restantes": 1084,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1201,
+    "travaux_distincts_restants": 1200,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 773,
+    "carrieres_distinctes_a_completer": 772,
     "identifiants_sans_carriere_complete": 101,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -82939,8 +82968,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 9288,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 9324,
     "tentatives_collecte": 23,
     "captures_validees": 23,
     "captures_partielles": 0,
@@ -82948,7 +82977,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:03:30.666232+00:00",
-  "maj_utc": "2026-12-02T11:17:32.578317+00:00",
+  "maj_utc": "2026-12-02T11:17:51.260576+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 13,
@@ -85070,11 +85099,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:03:30.666232+00:00",
-    "controle_utc": "2026-12-02T11:17:32.578317+00:00",
+    "controle_utc": "2026-12-02T11:17:51.260576+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 23,
-    "chevaux_confirmes_sheets": 22,
-    "performances_ajoutees_et_confirmees_sheets": 922,
+    "chevaux_confirmes_sheets": 23,
+    "performances_ajoutees_et_confirmees_sheets": 958,
     "requetes_http_geny": 175,
     "requetes_geny_par_ressource": {
       "document": 23,
@@ -85089,8 +85118,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 120.44,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 98.35,
-    "carrieres_publiees_par_heure_cycle": 94.07,
+    "carrieres_validees_par_heure_cycle": 96.21,
+    "carrieres_publiees_par_heure_cycle": 96.21,
     "refus_geny": {
       "403": 0,
       "429": 0
