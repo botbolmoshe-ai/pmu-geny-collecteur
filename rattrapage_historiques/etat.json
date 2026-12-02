@@ -28143,7 +28143,7 @@
         "PMU:2026-11-14_R3C1"
       ],
       "engagement": "2026-11-14_R3C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "numero": "7",
@@ -28172,7 +28172,32 @@
       "nombre_performances": 28,
       "nombre_annonce_geny": 28,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 28,
+          "cellules_actualisees": 0,
+          "lignes_source": 28,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 28,
+            "lignes_avant": 53497,
+            "cles_avant": 53497,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5350,
+            "import_initial_explicite": false,
+            "lignes_attendues": 53525,
+            "lignes_apres": 53525,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:09:43.474275+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:09:24.710783+00:00",
+      "ajouts_confirmes": 28
     },
     "contexte:ce884effe93b2896fdcfb352": {
       "nom": "LASH PERRINE",
@@ -43647,9 +43672,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C1",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C1",
       "numero": "7",
       "numero_reconcilie_depuis_snapshot": true,
@@ -43672,7 +43697,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:f43c608856740165432cbf8c",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:f43c608856740165432cbf8c"
+      "autre_contexte_meme_nom": "contexte:f43c608856740165432cbf8c",
+      "rattrapage_complet_au_utc": "2026-12-02T11:09:24.710783+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:09:24.710783+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:ac02f19e2e1f1647a3e8d3d2": {
       "nom": "LASH PERRINE",
@@ -82458,12 +82487,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1472,
-    "cibles_restantes": 1112,
+    "cibles_completees": 1474,
+    "cibles_restantes": 1110,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1214,
+    "travaux_distincts_restants": 1213,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 786,
+    "carrieres_distinctes_a_completer": 785,
     "identifiants_sans_carriere_complete": 114,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -82471,8 +82500,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 8680,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 8708,
     "tentatives_collecte": 10,
     "captures_validees": 10,
     "captures_partielles": 0,
@@ -82480,7 +82509,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:03:30.666232+00:00",
-  "maj_utc": "2026-12-02T11:09:25.195636+00:00",
+  "maj_utc": "2026-12-02T11:09:43.507704+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 13,
@@ -84602,11 +84631,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:03:30.666232+00:00",
-    "controle_utc": "2026-12-02T11:09:25.195636+00:00",
+    "controle_utc": "2026-12-02T11:09:43.507704+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 10,
-    "chevaux_confirmes_sheets": 9,
-    "performances_ajoutees_et_confirmees_sheets": 314,
+    "chevaux_confirmes_sheets": 10,
+    "performances_ajoutees_et_confirmees_sheets": 342,
     "requetes_http_geny": 109,
     "requetes_geny_par_ressource": {
       "document": 10,
@@ -84621,8 +84650,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 52.31,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 101.54,
-    "carrieres_publiees_par_heure_cycle": 91.39,
+    "carrieres_validees_par_heure_cycle": 96.56,
+    "carrieres_publiees_par_heure_cycle": 96.56,
     "refus_geny": {
       "403": 0,
       "429": 0
