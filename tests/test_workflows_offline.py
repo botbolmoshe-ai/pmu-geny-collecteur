@@ -62,11 +62,11 @@ class WorkflowSyntaxTests(unittest.TestCase):
 
         workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
         diurne, nocturne = [], []
-        for numero, fichier, job in (
-                ('02', 'historiques-incrementaux.yml', 'historiques'),
-                ('03', 'rattrapage-historiques.yml', 'rattrapage')):
+        for numero, fichier, job, budget in (
+                ('02', 'historiques-incrementaux.yml', 'historiques', '15'),
+                ('03', 'rattrapage-historiques.yml', 'rattrapage', '20')):
             config = yaml.load((workflows / fichier).read_text(), Loader=yaml.BaseLoader)
-            self.assertEqual(config['on']['workflow_dispatch']['inputs']['max_minutes']['default'], '15')
+            self.assertEqual(config['on']['workflow_dispatch']['inputs']['max_minutes']['default'], budget)
             self.assertEqual(config['jobs'][job]['timeout-minutes'], '35')
             for schedule in config['on']['schedule']:
                 self.assertEqual(schedule['timezone'], 'Europe/Paris')
@@ -177,7 +177,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / '.github/workflows/rattrapage-historiques.yml'
         steps = yaml.safe_load(path.read_text())['jobs']['rattrapage']['steps']
         check = steps[0]['run']
-        for value, expected in (('1', 0), ('15', 0), ('0', 2), ('20', 2), ('2.5', 2)):
+        for value, expected in (('1', 0), ('15', 0), ('20', 0), ('0', 2), ('21', 2), ('2.5', 2)):
             with self.subTest(budget=value):
                 result = subprocess.run(['bash', '-e', '-c', check], text=True, capture_output=True,
                                         env={**os.environ, 'MAX_MINUTES': value})
@@ -188,7 +188,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
             with self.subTest(heure=heure):
                 output = subprocess.check_output(
                     ['bash', '-e', '-c', mock + script], text=True,
-                    env={**os.environ, 'PMU_BUDGET': '15' if nocturne else '0', 'MAX_MINUTES': '15',
+                    env={**os.environ, 'PMU_BUDGET': '15' if nocturne else '0', 'MAX_MINUTES': '20', 'WF03_MANUEL': 'false',
                          'ACTUALISER_INVENTAIRE': 'false', 'RECONCILIER_IDENTITES': 'false',
                          'ARCHIVES_DIAGNOSTICS': ''})
                 if not nocturne:
