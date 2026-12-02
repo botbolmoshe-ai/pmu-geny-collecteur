@@ -25,6 +25,10 @@ on:
         description: 'Réévaluer les tâches dues, sans forcer un cycle global'
         type: boolean
         default: false
+      minuteur_externe:
+        description: 'Tick automatique déclaré par cron-job.org (mode auto, secours requis)'
+        type: boolean
+        default: false
       sans_relais_geny:
         description: 'Paramètre conservé pour les anciens appels. Les cycles Geny ont leur propre planning.'
         type: boolean
@@ -77,7 +81,7 @@ env:
 
 jobs:
   controle-echeances:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'auto' && inputs.secours && inputs.minuteur_externe && inputs.date_j1 == '')
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -97,7 +101,7 @@ jobs:
 
   traiter-course:
     needs: controle-echeances
-    if: always() && !cancelled() && (github.event_name != 'schedule' || needs.controle-echeances.outputs.executer == 'true' || needs.controle-echeances.result == 'failure')
+    if: always() && !cancelled() && (needs.controle-echeances.result == 'skipped' || needs.controle-echeances.outputs.executer == 'true' || needs.controle-echeances.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     concurrency:
@@ -424,6 +428,7 @@ jobs:
       - name: Enregistrer la rétrospective technique
         if: always() && !cancelled() && steps.perimetre.outputs.mode != ''
         env:
+          PMU_MINUTEUR_EXTERNE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'auto' && inputs.secours && inputs.minuteur_externe && inputs.date_j1 == '' }}
           PMU_BILAN_CYCLE: ${{ steps.cycle_auto.conclusion }}
           PMU_BILAN_PUBLICATION: ${{ steps.publication.conclusion }}
           PMU_BILAN_CERTIFICATION: ${{ steps.certification.conclusion }}
