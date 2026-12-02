@@ -28166,9 +28166,9 @@
         "PMU:2026-11-14_R3C1"
       ],
       "engagement": "2026-11-14_R3C1",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "numero": "8",
       "numero_reconcilie_depuis_snapshot": true,
       "engagement_prioritaire": "2026-11-14_R3C1",
@@ -28190,7 +28190,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:ac02f19e2e1f1647a3e8d3d2",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:ac02f19e2e1f1647a3e8d3d2"
+      "autre_contexte_meme_nom": "contexte:ac02f19e2e1f1647a3e8d3d2",
+      "rattrapage_complet_au_utc": "2026-12-02T11:06:55.536939+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:06:55.536939+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:b2af0bfe7070a763cfb1afb1": {
       "nom": "LAZAN DE PASSIEU",
@@ -43565,7 +43569,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C1",
@@ -43595,7 +43599,32 @@
       "nombre_performances": 32,
       "nombre_annonce_geny": 32,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 32,
+          "cellules_actualisees": 0,
+          "lignes_source": 32,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 32,
+            "lignes_avant": 53371,
+            "cles_avant": 53371,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5338,
+            "import_initial_explicite": false,
+            "lignes_attendues": 53403,
+            "lignes_apres": 53403,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:07:14.556968+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:06:55.536939+00:00",
+      "ajouts_confirmes": 32
     },
     "contexte:efaecd15c3ca5a32bf66c36f": {
       "nom": "LAZAN DE PASSIEU",
@@ -82314,12 +82343,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1464,
-    "cibles_restantes": 1120,
+    "cibles_completees": 1466,
+    "cibles_restantes": 1118,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1218,
+    "travaux_distincts_restants": 1217,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 790,
+    "carrieres_distinctes_a_completer": 789,
     "identifiants_sans_carriere_complete": 118,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -82327,8 +82356,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 8554,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 8586,
     "tentatives_collecte": 6,
     "captures_validees": 6,
     "captures_partielles": 0,
@@ -82336,7 +82365,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:03:30.666232+00:00",
-  "maj_utc": "2026-12-02T11:06:56.020763+00:00",
+  "maj_utc": "2026-12-02T11:07:14.576181+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 13,
@@ -84458,11 +84487,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:03:30.666232+00:00",
-    "controle_utc": "2026-12-02T11:06:56.020763+00:00",
+    "controle_utc": "2026-12-02T11:07:14.576181+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
-    "chevaux_confirmes_sheets": 5,
-    "performances_ajoutees_et_confirmees_sheets": 188,
+    "chevaux_confirmes_sheets": 6,
+    "performances_ajoutees_et_confirmees_sheets": 220,
     "requetes_http_geny": 91,
     "requetes_geny_par_ressource": {
       "document": 6,
@@ -84477,8 +84506,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 32.35,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 105.18,
-    "carrieres_publiees_par_heure_cycle": 87.65,
+    "carrieres_validees_par_heure_cycle": 96.47,
+    "carrieres_publiees_par_heure_cycle": 96.47,
     "refus_geny": {
       "403": 0,
       "429": 0
