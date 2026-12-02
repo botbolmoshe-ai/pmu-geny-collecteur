@@ -147,6 +147,7 @@ def preparation_nocturne(cache, now):
     return date
 
 
+
 def course_ouverte(cache, day, course, now):
     depart = instant(course.get('depart'))
     statut = course.get('statut_pmu') or ''
@@ -224,9 +225,9 @@ def protection_jalons(cache, now, *, marge=None):
     cache = Path(cache)
     day = now.astimezone(PARIS).date().isoformat()
     _, jalons, upcoming = planifier_jalons(cache, day, now)
-    rapprochements = planifier_rapprochements(cache, now, prochaines=upcoming)
+    planifier_rapprochements(cache, now, premieres_echeances=upcoming)
     marge = MARGE_COLLECTE if marge is None else marge
-    return bool(jalons or rapprochements or (upcoming and min(upcoming) <= now + marge))
+    return bool(jalons or (upcoming and min(upcoming) <= now + marge))
 
 
 def planifier(cache, now, force=False, date_j1=None):
@@ -312,6 +313,9 @@ def attente_jalon(plan, now):
 
 
 def limite_collecte_nocturne(cache, now):
+    from .rapprochement_reunions import planifier_rapprochements
+
+    cache = Path(cache)
     local = now.astimezone(PARIS)
     if 7 <= local.hour < 21:
         return timedelta(), 'HORS_CRENEAU_NOCTURNE'
@@ -320,12 +324,14 @@ def limite_collecte_nocturne(cache, now):
     restant = fin.astimezone(timezone.utc) - now - MARGE_COLLECTE
     if restant <= timedelta():
         return timedelta(), 'HORS_CRENEAU_NOCTURNE'
-    plan = planifier(cache, now)
-    if plan['executer']:
+    _, jalons, upcoming = planifier_jalons(cache, local.date().isoformat(), now)
+    if jalons:
         return timedelta(), 'ECHEANCE_PMU_PRIORITAIRE'
-    besoin = instant(plan['prochain_besoin_utc'])
-    if besoin:
-        restant = min(restant, besoin - now - MARGE_COLLECTE)
+    # Une reprise d'arrivée après une première tentative n'immobilise pas
+    # Geny à chaque tick de cinq minutes. Le premier H+30 garde sa réserve.
+    planifier_rapprochements(cache, now, premieres_echeances=upcoming)
+    if upcoming:
+        restant = min(restant, min(upcoming) - now - MARGE_COLLECTE)
     if restant <= timedelta():
         return timedelta(), 'ECHEANCE_PMU_PRIORITAIRE'
     return restant, None
@@ -380,9 +386,11 @@ def plan_collecte(cache, now, *, nocturne=False, independante=False):
     if cooldown['actif']:
         result.update(geny=False, prochain_acces_geny_utc=cooldown['echeance_utc'])
     motif = motif_pause_collecte_nocturne(cache, now) if nocturne else besoin_pmu(cache, now)
+    if nocturne:
+        result['secours_pmu'] = planifier(cache, now)['secours_pmu']
     if motif:
         secours = motif == 'ECHEANCE_PMU_PRIORITAIRE' and planifier(cache, now)['secours_pmu']
-        if not independante or obligation_j1(cache, now) or protection_jalons(cache, now):
+        if nocturne or not independante or protection_jalons(cache, now):
             return {**result, 'executer': False, 'motif': motif, 'geny': False, 'secours_pmu': secours}
         result['secours_pmu'] = secours
     if cooldown['actif']:
@@ -404,6 +412,9 @@ def relais_historiques(cache, now, plan, *, nocturne=False):
     if mode == 'GLOBAL':
         last = instant(lire(Path(cache) / 'orchestration/production_etat.json').get('dernier_global_publie_utc'))
         if not last or not debut <= last <= now:
+            return False
+    if mode == 'PREPARATION_JOUR' and creneau_nocturne(now):
+        if preparation_nocturne(Path(cache), now) == plan.get('date_preparation'):
             return False
     nuit = creneau_nocturne(now)
     if (nocturne and not nuit) or (nuit and budget_collecte_nocturne(cache, now) < 2):

@@ -920,15 +920,13 @@ def main():
             print('RATTRAPAGE_DEJA_TERMINE', flush=True)
             return
         verifier_echeances = motif_pause_collecte_nocturne if args.nocturne else besoin_pmu
-        # Seul le passage intégré a déjà consacré un budget à la file incrémentale.
-        workflows = {'.github/workflows/pmu-v16.yml'} if args.nocturne and not args.dedie else None
-
         def controle_pmu():
             now = datetime.now(inc.UTC)
             if not inc.nuit_collecte(now):
-                return verifier_echeances(cache, now) or priorite_production(workflows)
-            return verifier_echeances(cache, now) or (priorite_production(
-                {'.github/workflows/historiques-incrementaux.yml'}) if args.dedie else None)
+                return verifier_echeances(cache, now) or priorite_production()
+            # 02 et 03 partagent déjà le verrou d'accès Geny. Un run 02 en
+            # attente pourrait faire uniquement une publication ou un contrôle.
+            return verifier_echeances(cache, now)
 
         def controle_fond():
             return controle_pmu() or autoriser_fond(cache,datetime.now(inc.UTC), reserve=not args.nocturne,
@@ -948,6 +946,8 @@ def main():
                     counts.get('identites_non_resolues', 0))
 
         avant = progression_locale(initial)
+        prioritaire_a_progresse = False
+
         def suivre(state, reason):
             now = datetime.now(inc.UTC)
             state.update(controle_ordonnancement_utc=now.isoformat(), motif_ordonnancement=reason)
@@ -957,7 +957,7 @@ def main():
             debut_cycle = inc.instant(cycle.get('debut_utc'))
             fresh = cycle if debut_cycle and debut_cycle >= debut else {}
             after = progression_locale(state)
-            progress = bool(fresh.get('carrieres_completes_distinctes')
+            progress = bool(prioritaire_a_progresse or fresh.get('carrieres_completes_distinctes')
                             or fresh.get('chevaux_confirmes_sheets')
                             or state.get('bilan', {}).get('captures_partielles') and fresh
                             or after[0] > avant[0] or after[1] > avant[1]
@@ -978,6 +978,10 @@ def main():
                 urgent = inc.run(cache, max_minutes=restant, publier=True, prochains_depart=True,
                                  nocturne=True, manquants_seulement=True,
                                  stop_requested=lambda: budget_epuise() or controle_pmu())
+                cycle_prioritaire = urgent['collecte_cycle']
+                prioritaire_a_progresse = bool(cycle_prioritaire['carrieres_completes_distinctes']
+                                              or cycle_prioritaire['performances_ajoutees_et_confirmees_sheets']
+                                              or urgent.get('bilan', {}).get('captures_partielles'))
                 print('RATTRAPAGE_PRIORITE_PARTANTS ' + json.dumps({
                     **urgent['collecte_cycle'], 'motif_fin_passage': urgent['motif_fin_passage'],
                     'couverture_par_jour': urgent['preparation_prochaines_courses']['couverture_par_jour'],
@@ -1022,18 +1026,21 @@ def main():
                     now = datetime.now(inc.UTC)
                     state = preparer(cache, now)
                     if prochaine_tache(state, now, {})[1] == 'SYNC':
-                        state = inc.run(cache, max_minutes=args.max_minutes, max_chevaux=0,
+                        restant = (limite - time.monotonic()) / 60
+                        if restant > 0:
+                            state = inc.run(cache, max_minutes=restant, max_chevaux=0,
                                         publier=True, mode='rattrapage', nocturne=args.nocturne,
-                                        stop_requested=controle_pmu)
+                                        stop_requested=lambda: budget_epuise() or controle_pmu())
             differer(reason, state)
             return
-        engine=SynchroniseurSheets(cache,os.environ['GOOGLE_SHEETS_ID'])
+        engine = SynchroniseurSheets(cache, os.environ['GOOGLE_SHEETS_ID'])
         try:
             if args.reconcilier_identites:
                 from .reconcilier_identites_sheets import reparer
                 reparer(engine)
-            inc.ecrire(cache/INVENTAIRE,engine.inventaire_rattrapage())
-        finally:engine.fermer()
+            inc.ecrire(cache / INVENTAIRE, engine.inventaire_rattrapage())
+        finally:
+            engine.fermer()
         if args.actualiser_inventaire:
             recuperer_listes_manquantes(cache, datetime.now(inc.UTC), lambda: budget_epuise() or controle_pmu())
             state = actualiser_inventaire(cache, datetime.now(inc.UTC))

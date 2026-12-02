@@ -483,7 +483,7 @@ def checkpoint_distant(cache, *, queue=QUEUE, root=None):
     """Publier le delta de collecte et conserver les preuves des autres chaînes."""
     from .persistance_production import publier
 
-    paths = (queue, queue.parent / 'recensements') if queue == QUEUE else (queue.parent,)
+    paths = (queue, queue.parent / 'recensements', queue.parent / 'passages') if queue == QUEUE else (queue.parent,)
     return publier(cache, root, chemins=(*paths, 'historiques', 'historiques_partiels',
                                   'historiques_versions', 'manifestes', 'sources_geny/liens',
                                   'sources_geny/identites', 'etat_persistant.json'),
@@ -681,6 +681,20 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 )
             state.setdefault('bilan', {}).update(tentatives_collecte=count, captures_validees=accepted,
                 captures_partielles=partials, collectes_rejetees=count-accepted-partials)
+        if run_id := os.getenv('GITHUB_RUN_ID'):
+            local = now.astimezone(PARIS)
+            nuit = nuit_collecte(now)
+            jour = local.date() - timedelta(days=nuit and local.hour < 7)
+            path = cache / queue.parent / 'passages' / f'{jour}.json'
+            passages = lire(path)
+            key = f"{run_id}.{os.getenv('GITHUB_RUN_ATTEMPT', '1')}.{phase or ('recensement' if perimetre else 'groupe')}"
+            passages[key] = {
+                'periode': 'nuit' if nuit else 'jour',
+                'debut_utc': now.isoformat(), 'controle_utc': state['maj_utc'],
+                'carrieres_completes': sorted(captures_completes),
+                'lignes_relues': ajouts_sheets_confirmes, 'motif': state.get('motif_fin_passage', motif),
+            }
+            ecrire(path, passages)
         if reprise:
             previous = {field: state['bilan'].get(field) for field in (
                 'contextes_distincts_sans_identifiant', 'noms_distincts_sans_identifiant',
@@ -746,7 +760,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         elif reprise:
             key, action = reprise.prochaine_tache(state, datetime.now(UTC), attempts)
         elif phase:
-            key, action = prochaine_tache(state, datetime.now(UTC), attempts, phase=phase)
+            key, action = prochaine_tache(state, datetime.now(UTC), attempts, phase=phase,
+                                           manquants_seulement=manquants_seulement)
         else:
             key, action = prochaine_tache(state, datetime.now(UTC), attempts, manquants_seulement=manquants_seulement)
         if key is None:
@@ -1116,16 +1131,25 @@ def main():
     if args.max_minutes < 1 or (args.max_chevaux is not None and args.max_chevaux < 1):
         parser.error('Bornes positives requises')
     if args.acquisition_seule or args.publication_seule:
-        if args.date_courses or args.nocturne or args.local or args.publier:
-            parser.error('Phases indépendantes réservées au passage incrémental de jour')
+        if args.date_courses or args.local or args.publier or (args.publication_seule and args.nocturne):
+            parser.error('Phases indépendantes réservées à la collecte ou à la publication incrémentale')
         if args.publication_seule and not all(os.environ.get(k) for k in
                                              ('GOOGLE_SHEETS_ID', 'GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON')):
             raise SystemExit('Secrets Sheets absents : publication à reprendre')
         phase = 'publication' if args.publication_seule else 'acquisition'
+        from .echeances_production import motif_pause_collecte_nocturne, protection_jalons
+
+        def garder_echeance():
+            maintenant = datetime.now(UTC)
+            if args.nocturne:
+                return motif_pause_collecte_nocturne(args.cache, maintenant)
+            return 'ECHEANCE_PMU_PRIORITAIRE' if protection_jalons(args.cache, maintenant) else None
+
         erreur = None
         try:
             state = run(Path(args.cache), max_minutes=args.max_minutes, max_chevaux=args.max_chevaux,
-                        publier=args.publication_seule, prochains_depart=args.acquisition_seule, phase=phase)
+                        publier=args.publication_seule, prochains_depart=args.acquisition_seule, phase=phase,
+                        nocturne=args.nocturne, manquants_seulement=args.nocturne, stop_requested=garder_echeance)
         except PublicationsSheetsAReprendre as exc:
             state, erreur = exc.state, exc
         cycle = 'publication_cycle' if args.publication_seule else 'collecte_cycle'
@@ -1135,6 +1159,10 @@ def main():
             bilan = {champ: bilan[champ] for champ in champs if champ in bilan}
             bilan.update(tentatives_collecte=0, requetes_http_geny=0)
         print('BILAN_INCREMENTAL ' + json.dumps({'phase': phase, **bilan, **state.get(cycle, {})}), flush=True)
+        if args.acquisition_seule and args.nocturne and state['motif_fin_passage'] == 'TERMINE':
+            if output := os.getenv('GITHUB_OUTPUT'):
+                with open(output, 'a', encoding='utf-8') as stream:
+                    print('stock_libre=true', file=stream)
         if erreur:
             raise erreur
         return

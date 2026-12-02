@@ -191,6 +191,15 @@ jobs:
           from pmu_geny.cycle_production import executer
           executer(Path('cache_pmu'), Path('resultats/plan_production.json'))
           PYRUN
+      - name: Traiter aussi les rapprochements dus pendant les autres cycles
+        id: rapprochements_complementaires
+        if: always() && steps.plan.outputs.executer == 'true' && steps.plan.outputs.mode != 'BILAN' && !cancelled() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'auto')
+        run: |
+          python - <<'PYRESULTATS'
+          from pathlib import Path
+          from pmu_geny.rapprochement_reunions import rattraper_obligations
+          rattraper_obligations(Path('cache_pmu'), Path('resultats/plan_production.json'))
+          PYRESULTATS
       - name: Identifier le périmètre après actualisation du programme
         if: always() && steps.plan.outputs.executer == 'true'
         id: perimetre
@@ -207,15 +216,6 @@ jobs:
               if plan['mode'] == 'PREPARATION_J1' and (j1.get('controle_21h') or j1.get('manuel')):
                   print('date_controle_j1=' + j1['date'], file=output)
           PYMODE
-      - name: Traiter aussi les rapprochements dus pendant les autres cycles
-        id: rapprochements_complementaires
-        if: always() && steps.plan.outputs.executer == 'true' && steps.perimetre.outputs.mode != 'BILAN' && !cancelled() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'auto')
-        run: |
-          python - <<'PYRESULTATS'
-          from pathlib import Path
-          from pmu_geny.rapprochement_reunions import rattraper_obligations
-          rattraper_obligations(Path('cache_pmu'), Path('resultats/plan_production.json'))
-          PYRESULTATS
       - name: Experience ML manuelle avec jour de test exclu
         if: steps.plan.outputs.executer == 'true' && (inputs.mode == 'experience_ml')
         env:
@@ -444,12 +444,12 @@ jobs:
           PMU_KPI_HISTORY: 'true'
         run: python -m pmu_geny.sync_google_sheets
       - name: Actualiser la supervision pmu-data
-        if: always() && !cancelled() && steps.persistance_finale.conclusion == 'success' && (steps.perimetre.outputs.mode != 'PREPARATION_JOUR' || steps.perimetre.outputs.date_bilan != '') && steps.perimetre.outputs.mode != 'PREPARATION_J1'
+        if: always() && !cancelled() && steps.persistance_finale.conclusion == 'success' && (steps.perimetre.outputs.mode != 'PREPARATION_JOUR' || steps.perimetre.outputs.date_bilan != '')
         env:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
           PMU_CACHE: cache_pmu
-          PMU_SUPERVISION_ONLY: 'true'
+          PMU_SUPERVISION_ONLY: ${{ steps.perimetre.outputs.mode == 'PREPARATION_J1' && 'supervision' || 'true' }}
         run: |
           python -m pip install -q google-auth==2.43.0 requests
           python -m pmu_geny.sync_google_sheets

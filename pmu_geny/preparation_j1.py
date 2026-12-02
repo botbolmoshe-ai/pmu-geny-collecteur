@@ -103,7 +103,12 @@ def main():
     report = controler(args.cache, obligation, datetime.now(timezone.utc), lire(args.preuve),
                        streamlit=None if not streamlit or streamlit == 'skipped' else streamlit == 'success')
     path = args.cache / fichier_j1(report['date'])
-    precedent = lire(path).get('controle_21h')
+    ancien = lire(path)
+    if ancienne_publication := ancien.get('premiere_publication_utc'):
+        report['premiere_publication_utc'] = ancienne_publication
+    elif report['publication_complete']:
+        report['premiere_publication_utc'] = report['controle_utc']
+    precedent = ancien.get('controle_21h')
     if precedent or obligation['controle_21h']:
         report['controle_21h'] = precedent or dict(report)
     sauver(path, report)

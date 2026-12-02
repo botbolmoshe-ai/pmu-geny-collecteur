@@ -2,10 +2,10 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
-from trot_analytics.dates import PARIS, afficher_instant
+from trot_analytics.dates import DATETIME_DISPLAY, EPOCH, PARIS, afficher_instant
 from trot_analytics.logic import couverture_reunions, records, selected, number, timestamp, result_matching
 from trot_analytics.quality import render_quality
 from trot_analytics.correspondance_geny import COLONNE as COLONNE_GENY, STATUTS as STATUTS_GENY, libelle_historique, statut_ligne
@@ -21,6 +21,7 @@ from trot_analytics.profils import (
 st.set_page_config(page_title="TROT Analytics",page_icon="📊",layout="wide")
 TABS=("Courses & Prévisions","Résultats & Analyse","Data Quality & KPI")
 HISTORY_TAB="Historique qualité"
+SUPERVISION_TAB="PMU_DATA"
 SCOPES=["https://www.googleapis.com/auth/spreadsheets.readonly"]
 
 @st.cache_data(ttl=120,show_spinner=False)
@@ -29,8 +30,9 @@ def read_registry():
     api=build("sheets","v4",credentials=creds,cache_discovery=False)
     ranges=[f"'{TABS[0]}'", f"'{TABS[1]}'", f"'{TABS[2]}'!A1:AZ"]
     metadata=api.spreadsheets().get(spreadsheetId=st.secrets['spreadsheet_id'],fields='sheets(properties(title))').execute(num_retries=2)
-    has_history=any(s.get('properties',{}).get('title')==HISTORY_TAB for s in metadata.get('sheets',[]))
-    if has_history:ranges.append("'"+HISTORY_TAB+"'!A1:H")
+    tabs = {s.get('properties', {}).get('title') for s in metadata.get('sheets', [])}
+    optional = [(name, columns) for name, columns in ((HISTORY_TAB, 'H'), (SUPERVISION_TAB, 'J')) if name in tabs]
+    ranges.extend(f"'{name}'!A1:{columns}" for name, columns in optional)
     resp=api.spreadsheets().values().batchGet(spreadsheetId=st.secrets["spreadsheet_id"],
         ranges=ranges,valueRenderOption="UNFORMATTED_VALUE").execute(num_retries=2)
     values = [v.get("values", []) for v in resp.get("valueRanges", [])]
@@ -60,7 +62,8 @@ def read_registry():
     data=[records(v) for v in values]
     if len(data)!=len(ranges): raise ValueError("Onglets manquants")
     if not data[0] or "Clé course (technique)" not in data[0][0]: raise ValueError("Schéma courses incompatible")
-    return (*data[:3],data[3] if has_history else [],datetime.now(timezone.utc))
+    extras = dict(zip((name for name, _ in optional), data[3:]))
+    return (*data[:3], extras.get(HISTORY_TAB, []), extras.get(SUPERVISION_TAB, []), datetime.now(timezone.utc))
 
 @st.cache_data(ttl=300, show_spinner=False)
 def read_geny_history():
@@ -158,7 +161,7 @@ if toolbar[1].button("Déconnexion"):
     st.rerun()
 try:
     with st.spinner("Lecture du registre…"):
-        courses,results,kpis,quality_history,loaded=read_registry()
+        courses,results,kpis,quality_history,supervision,loaded=read_registry()
 except Exception:
     st.error("Registre inaccessible ou configuration incompatible. Aucune donnée simulée.")
     st.stop()
@@ -423,6 +426,15 @@ elif page=="Performance":
 elif page=="Historique":
     render_geny(page)
 else:
+    if supervision:
+        with st.expander("Supervision de la production PMU"):
+            for row in supervision:
+                for column in ("Dernière preuve (Paris)", "Prochaine échéance (Paris)"):
+                    value = row.get(column)
+                    if isinstance(value, (int, float)):
+                        row[column] = (EPOCH + timedelta(days=value)).strftime(DATETIME_DISPLAY)
+            st.dataframe(supervision, hide_index=True, use_container_width=True,
+                         column_config={"Source pmu-data": st.column_config.LinkColumn("Preuve Git")})
     render_quality(kpis,courses=courses,history=quality_history)
     with st.expander("Liste nominative des correspondances PMU–Geny"):
         filtre = st.multiselect("Statuts à afficher", list(STATUTS_GENY),

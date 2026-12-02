@@ -25,7 +25,7 @@ on:
         type: boolean
         default: false
       acquisition_independante:
-        description: 'Découpler l’acquisition de jour et la publication Sheets'
+        description: 'Découpler l’acquisition et la publication Sheets'
         type: boolean
         default: false
       publication_seule:
@@ -65,11 +65,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     concurrency:
-      group: ${{ (inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && github.event.schedule == '5,35 7-20 * * *')) && format('geny-lecture-{0}', github.run_id) || 'pmu-donnees-production' }}
+      group: ${{ (inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && github.event_name == 'schedule')) && format('geny-lecture-{0}', github.run_id) || 'pmu-donnees-production' }}
       cancel-in-progress: false
       queue: max
     env:
-      ACQUISITION_INDEPENDANTE: ${{ inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && github.event.schedule == '5,35 7-20 * * *') }}
+      ACQUISITION_INDEPENDANTE: ${{ inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && github.event_name == 'schedule') }}
     outputs:
       publication_independante: ${{ steps.plan.outputs.publication_independante }}
       recensement_date: ${{ steps.reprise.outputs.date_courses }}
@@ -128,16 +128,13 @@ jobs:
             exit 0
           fi
           if [ "$ACQUISITION_INDEPENDANTE" = 'true' ]; then
-            if [ "$creneau" != 'jour' ]; then
-              echo 'ACQUISITION_DE_JOUR_HORS_CRENEAU'
-              exit 0
-            fi
             echo 'publication_independante=true' >> "$GITHUB_OUTPUT"
-            python -m pmu_geny.echeances_production --cache cache_pmu --collecte-independante
+            python -m pmu_geny.echeances_production --cache cache_pmu --collecte-independante --collecte-selon-heure
           else
             python -m pmu_geny.echeances_production --cache cache_pmu --collecte-selon-heure
           fi
       - name: Demander un cycle PMU réellement dû
+        continue-on-error: true
         if: steps.plan.outputs.secours_pmu == 'true' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -166,15 +163,43 @@ jobs:
           python -m pmu_geny.reparer_ferrures --remettre-en-file
           python -m pmu_geny.persistance_production --cache cache_pmu
       - name: Acquérir les carrières et conserver les captures avant Sheets
+        id: acquisition
         if: env.ACQUISITION_INDEPENDANTE == 'true' && steps.plan.outputs.geny == 'true'
         env:
           MAX_MINUTES: ${{ inputs.max_minutes || 15 }}
+          COLLECTE_NOCTURNE: ${{ steps.plan.outputs.nocturne }}
         run: |
           case "$MAX_MINUTES" in
             [1-9]|1[0-9]|20) ;;
             *) exit 2 ;;
           esac
-          python -m pmu_geny.historiques_incrementaux --cache cache_pmu --acquisition-seule --max-minutes "$MAX_MINUTES"
+          options=()
+          if [ "$COLLECTE_NOCTURNE" = 'true' ]; then
+            budget=$(python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import budget_collecte_nocturne; print(budget_collecte_nocturne("cache_pmu", datetime.now(timezone.utc)))')
+            MAX_MINUTES=$(( budget < MAX_MINUTES ? budget : MAX_MINUTES ))
+            options+=(--nocturne)
+          fi
+          if [ "$MAX_MINUTES" -le 0 ]; then
+            echo 'ACQUISITION_DIFFEREE_HORS_CRENEAU_OU_ECHEANCE_PMU'
+            exit 0
+          fi
+          debut=$SECONDS
+          python -m pmu_geny.historiques_incrementaux --cache cache_pmu --acquisition-seule --max-minutes "$MAX_MINUTES" "${options[@]}"
+          echo "minutes_restantes=$(( (MAX_MINUTES * 60 - (SECONDS - debut)) / 60 ))" >> "$GITHUB_OUTPUT"
+      - name: Relayer le budget nocturne libre au stock global
+        if: github.ref == 'refs/heads/main' && steps.acquisition.outputs.stock_libre == 'true' && fromJSON(steps.acquisition.outputs.minutes_restantes || '0') >= 3
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINUTES_RESTANTES: ${{ steps.acquisition.outputs.minutes_restantes }}
+        run: |
+          since=$(date -u -d '20 minutes ago' +%FT%TZ)
+          actifs=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/rattrapage-historiques.yml/runs" \
+            -f branch=main -f "created=>=$since" -f per_page=20 \
+            --jq '.workflow_runs[] | select(.status != "completed") | .id')
+          if [ -z "$actifs" ]; then
+            gh workflow run rattrapage-historiques.yml --ref main -f "max_minutes=$MINUTES_RESTANTES" -f secours_planifie=true
+          fi
       - name: Collecter, sauvegarder et synchroniser un cheval puis le suivant
         if: env.ACQUISITION_INDEPENDANTE != 'true' && steps.plan.outputs.executer == 'true'
         env:

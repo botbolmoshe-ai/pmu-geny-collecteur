@@ -102,12 +102,11 @@ jobs:
           budget = int(os.environ['MAX_MINUTES'])
           secours = False
           now = datetime.now(timezone.utc)
+          secours = planifier('cache_pmu', now)['secours_pmu']
           if protection_jalons('cache_pmu', now):
               budget = 0
-              secours = planifier('cache_pmu', now)['secours_pmu']
           elif os.environ['PASSAGE_PLANIFIE'] == 'true':
               budget = min(budget, budget_collecte_nocturne('cache_pmu', now))
-              secours = not budget and planifier('cache_pmu', now)['secours_pmu']
           if not budget:
               print('RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:

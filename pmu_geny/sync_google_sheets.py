@@ -1326,7 +1326,8 @@ def main():
         engine=SynchroniseurSheets(cache,spreadsheet)
         if supervision:
             from .supervision_sheets import synchroniser
-            synchroniser(engine, avec_referentiel=supervision == 'referentiel')
+            synchroniser(engine, avec_referentiel=supervision == 'referentiel',
+                         supervision_seule=supervision == 'supervision')
         elif os.getenv('PMU_KPI_ONLY')=='true':engine.synchroniser_kpi()
         elif os.getenv('PMU_KPI_DIFFERE')=='true':
             plan = load_json(Path(os.environ['PMU_PLAN'])) if os.getenv('PMU_PLAN') else {}

@@ -146,7 +146,7 @@ def suivi_reunion(reunion, record):
     }
 
 
-def planifier_rapprochements(cache, now, *, prochaines=None):
+def planifier_rapprochements(cache, now, *, prochaines=None, premieres_echeances=None):
     cache = Path(cache)
     day = now.astimezone(PARIS).date()
     dates = {day.isoformat(), (day - timedelta(days=1)).isoformat()}
@@ -175,6 +175,8 @@ def planifier_rapprochements(cache, now, *, prochaines=None):
             echeance = last + DELAI
             retry = prochaine_reprise(previous)
             disponible = max(echeance, retry) if retry and previous.get('publication_sheets_utc') else echeance
+            if premieres_echeances is not None and not instant(previous.get('declenchement_utc')):
+                premieres_echeances.append(echeance)
             if now < disponible:
                 if prochaines is not None:
                     prochaines.append(disponible)
@@ -234,6 +236,8 @@ def rattraper_obligations(cache, plan_path, clock=lambda: datetime.now(timezone.
     obligations = {item['reunion']: item for item in plan.get('rapprochements_dus', [])}
     obligations.update({item['reunion']: item for item in planifier_rapprochements(cache, clock())})
     plan['rapprochements_dus'] = list(obligations.values())
+    if obligations and plan['mode'] == 'PREPARATION_JOUR':
+        plan['mode'] = 'RAPPROCHEMENT'
     sauver(plan_path, plan)
     if obligations:
         rapprocher(cache, plan, clock)

@@ -213,6 +213,35 @@ class EcheancesTests(unittest.TestCase):
         self.assertEqual(e.motif_pause_collecte_nocturne(self.cache, now + timedelta(minutes=5)),
                          'ECHEANCE_PMU_PRIORITAIRE')
 
+    def test_bilan_de_minuit_ne_coupe_pas_le_budget_geny(self):
+        now = datetime(2026, 12, 1, 0, 0, 25, tzinfo=e.PARIS)
+        self.mark_preparation(now)
+        plan = e.planifier(self.cache, now)
+        self.assertEqual(plan['mode'], 'BILAN')
+        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 15)
+        collecte = e.plan_collecte(self.cache, now, nocturne=True, independante=True)
+        self.assertTrue(collecte['geny'])
+        self.assertTrue(collecte['secours_pmu'])
+
+    def test_reprise_h30_attend_arrivees_sans_reserver_geny_en_continu(self):
+        now = datetime(2026, 11, 17, 22, 55, tzinfo=timezone.utc)
+        self.mark_preparation(now)
+        key = '2026-11-17_R1'
+        depart = now - timedelta(minutes=40)
+        e.sauver(self.cache/'sources_pmu/programme_2026-11-17.json', {'programme': [
+            {'code': 'R1C1', 'depart': depart.isoformat()},
+        ]})
+        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 0)
+        e.sauver(self.cache/'rapprochements'/f'{key}.json', {
+            'declenchement_utc': (depart + timedelta(minutes=30)).isoformat(),
+            'publication_sheets_utc': (now - timedelta(minutes=1)).isoformat(),
+            'prochaine_reprise_utc': now.isoformat(),
+            'statut': 'INCOMPLET',
+        })
+        self.assertEqual(e.planifier(self.cache, now)['rapprochements_dus'][0]['reunion'], key)
+        self.assertFalse(e.protection_jalons(self.cache, now))
+        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 15)
+
     def test_relecture_sheets_justifie_la_version_avant_depart(self):
         now = self.now + timedelta(minutes=60)
         self.predictions(now)

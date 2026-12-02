@@ -10,7 +10,7 @@ from dashboard.trot_analytics.dates import (
 )
 from .perimetre_production import perimetre_du_jour
 from .echeances_production import (
-    PERIODE_CONTROLE, PHASES, creneau_nocturne, etat_cooldown_geny, instant, jalons_du_jour, lire, planifier, reunions_du_jour,
+    PERIODE_CONTROLE, PHASES, creneau_nocturne, etat_cooldown_geny, fichier_j1, instant, jalons_du_jour, lire, planifier, reunions_du_jour,
 )
 from .retrospective_production import DOSSIER, fichier
 from .rapprochement_reunions import ATTENTES, hippodrome_concordant, rapprochement_termine, suivi_reunion
@@ -126,6 +126,15 @@ def lignes_supervision(cache, now):
             'Dernière acquisition du programme et nombre de courses retenues pour la sélection P1/P2.',
             last=capture, next_at=tick if offset == 0 else None,
             mesure=len(programme.get('programme', [])) if capture else '')
+    demain = local_day + timedelta(days=1)
+    preuve_j1 = fichier_j1(demain)
+    preparation = lire(cache / preuve_j1)
+    if preparation:
+        add('PMU', 'Préparation J+1 relue', 'Relue' if preparation.get('publication_complete') else 'À reprendre',
+            str(preuve_j1), 'Dernier contrôle du programme et des partants du lendemain.',
+            last=preparation.get('controle_utc'),
+            mesure=preparation.get('sheets', {}).get('partants_relus', ''),
+            motif=' · '.join(preparation.get('motifs', {})))
     day = local_day.isoformat()
     perimetre = list(perimetre_du_jour(cache, day, now))
     attendues = [row for row in perimetre if row['attendue']]
@@ -264,9 +273,11 @@ def lignes_supervision(cache, now):
         reprise = instant(cooldown['echeance_utc']) if cooldown['actif'] else None
         horaires = TICKS_GENY_02 if path == INCREMENTAL else TICKS_GENY_03
         prochain = prochain_tick(now, horaires, debut=reprise)
-        add(domain, 'Carrières acquises', queue.get('statut', 'Non observé'), path,
+        acquisition_statut = ('Progression' if cycle.get('carrieres_completes_distinctes') else
+                             'Aucune carrière complète' if cycle else 'Non observée')
+        add(domain, 'Carrières acquises', acquisition_statut, path,
             'Carrières distinctes complètes validées pendant le dernier passage.',
-            last=queue.get('derniere_acquisition_validee_utc') or cycle.get('controle_utc'),
+            last=queue.get('derniere_acquisition_validee_utc'),
             mesure=cycle.get('carrieres_completes_distinctes', ''),
             next_at=prochain,
             motif=queue.get('motif_ordonnancement') or queue.get('motif_fin_passage', ''))
@@ -277,7 +288,8 @@ def lignes_supervision(cache, now):
                 and (not derniere_publication or dernier_passage >= derniere_publication)):
             publication = cycle
         publication_statut = ('Erreur de synchronisation' if publication.get('erreurs_sync') else
-                              'Relue' if publication else 'Non observée')
+                              'Relue' if publication.get('chevaux_confirmes_sheets') else
+                              'Aucune publication confirmée' if publication else 'Non observée')
         add(domain, 'Performances publiées', publication_statut, path,
             'Performances ajoutées et confirmées pendant le dernier passage de publication.',
             last=publication.get('controle_utc'), mesure=publication.get('performances_ajoutees_et_confirmees_sheets', ''),
@@ -289,6 +301,25 @@ def lignes_supervision(cache, now):
         add(domain, 'Requêtes Geny', 'Mesuré' if 'requetes_http_geny' in cycle else 'Non mesuré', path,
             'Requêtes réseau Geny observées lors du dernier passage, hors réponses servies du cache HTTP.',
             last=cycle.get('controle_utc'), mesure=cycle.get('requetes_http_geny', ''))
+    nuit_jour = local_day - timedelta(days=now.astimezone(PARIS).hour < 21)
+    for periode, date in (('jour', local_day), ('nuit', nuit_jour)):
+        chemins = (f'collecte_incrementale/passages/{date}.json', f'rattrapage_historiques/passages/{date}.json')
+        passages = [p for chemin in chemins for p in lire(cache / chemin).values() if p['periode'] == periode]
+        if passages:
+            ids = {ident for passage in passages for ident in passage['carrieres_completes']}
+            lignes = sum(p['lignes_relues'] for p in passages)
+            dernier = max(passages, key=lambda p: p['controle_utc'])
+            add('Geny', f'Progression {periode} · {date}', 'Progression' if ids or lignes else 'Aucune progression',
+                chemins[0] if (cache / chemins[0]).exists() else chemins[1],
+                'Carrières complètes distinctes sauvegardées et nouvelles lignes effectivement confirmées.',
+                last=dernier['controle_utc'], mesure=f'{len(ids)} carrières / {lignes} lignes', motif=dernier['motif'])
+    for date, couverture in increment.get('preparation_prochaines_courses', {}).get('couverture_par_jour', {}).items():
+        if date not in {str(local_day), str(demain)}:
+            continue
+        add('Geny', f'Couverture des partants · {date}', 'Mesurée', INCREMENTAL,
+            'Partants encore à courir dont la carrière complète est disponible dans PMU_DATA.',
+            last=increment['preparation_prochaines_courses'].get('controle_utc'),
+            mesure=f"{couverture['historiques_complets']} / {couverture['partants']}")
     bilan = backlog.get('bilan') or {}
     lot = backlog.get('lot_96') or {}
     total = bilan.get('cibles_inventoriees')
@@ -547,7 +578,7 @@ def _publier_vue(engine, name, rows, props, timestamps, *, previous=None):
     print(f'SUPERVISION_SHEETS onglet={name} lignes_verifiees={len(rows)-1} plages_ecrites={len(data)}', flush=True)
 
 
-def synchroniser(engine, *, avec_referentiel, now=None):
+def synchroniser(engine, *, avec_referentiel, supervision_seule=False, now=None):
     from .moteur_sheets import ErreurSynchronisation, verrou_local
     from .sync_google_sheets import SHEET_TABS, lire_feuille_complete
 
@@ -555,6 +586,8 @@ def synchroniser(engine, *, avec_referentiel, now=None):
     with verrou_local(engine.spreadsheet):
         tables = engine.metadata()
         _publier_vue(engine, SUPERVISION, lignes_supervision(engine.cache, now), tables.get(SUPERVISION), {3, 4})
+        if supervision_seule:
+            return
         if avec_referentiel or REFERENTIEL not in tables:
             history = tables.get(SHEET_TABS[1])
             if not history:

@@ -31,8 +31,16 @@ def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
     now = clock()
     mode = plan['mode']
     if mode == 'PREPARATION_J1':
-        run(cache, plan['preparation_j1']['date'], [], 0, now=now, clock=clock,
-            preparation_seule=True, actualiser_partants=True)
+        obligation = plan['preparation_j1']
+        date = obligation['date']
+        diagnostic = lire(cache/'sources_pmu'/f'diagnostic_{date}.json')
+        capture = instant(diagnostic.get('horodatage_utc'))
+        if not (capture and instant(obligation['creneau']) <= capture <= now
+                and diagnostic.get('statut') == 'COURSES_DISPONIBLES'
+                and diagnostic.get('partants_a_reprendre') == []):
+            run(cache, date, [], 0, now=now, clock=clock,
+                preparation_seule=True, actualiser_partants=True)
+        suivre_rapprochements(cache, clock())
         return None
     if mode == 'BILAN':
         return None

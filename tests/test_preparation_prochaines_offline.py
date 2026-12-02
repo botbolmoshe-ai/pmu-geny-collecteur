@@ -78,12 +78,14 @@ class PreparationTests(unittest.TestCase):
         with patch.object(inc, 'actualisation_requise', return_value='VERIFICATION_PERIODIQUE'):
             decision = decision_fond(self.cache, self.now, nocturne=True)
         self.assertTrue(decision['autorise'])
-        self.assertEqual(decision['motif'], 'CRENEAU_NOCTURNE_APRES_PREPARATION')
+        self.assertEqual(decision['motif'], 'CRENEAU_LIBRE_ENTRE_PARTANTS')
 
     def test_rattrapage_dedie_partage_son_budget_entre_partants_et_stock(self):
         from pmu_geny import rattrapage_historiques as back
 
-        prioritaire = {'collecte_cycle': {}, 'motif_fin_passage': 'TERMINE',
+        prioritaire = {'collecte_cycle': {'carrieres_completes_distinctes': 1,
+                                         'performances_ajoutees_et_confirmees_sheets': 2},
+                       'motif_fin_passage': 'TERMINE',
                        'preparation_prochaines_courses': {'couverture_par_jour': {}}}
         stock = {'chevaux': {}, 'statut': 'EN_COURS', 'inventaire_id': 'test', 'bilan': {},
                  'phase_reprise': 'CARRIERES_MANQUANTES', 'motif_fin_passage': 'BUDGET_TEMPS_ATTEINT'}
@@ -261,6 +263,13 @@ class PreparationTests(unittest.TestCase):
         deferred = inc.lire(self.cache/back.QUEUE)
         self.assertEqual(deferred['motif_ordonnancement'], 'PREPARATION_INCOMPLETE')
         self.assertNotIn('motif_fin_passage', deferred)
+
+    def test_nuit_un_echec_sheets_differe_ne_bloque_pas_le_stock(self):
+        from datetime import timedelta
+        inc.ecrire(self.cache/inc.QUEUE, {'version': 1, 'chevaux': {'123456': {
+            'sync': 'A_FAIRE', 'prochaine_sync_utc': (self.now + timedelta(hours=1)).isoformat(),
+        }}})
+        self.assertIsNone(autoriser_fond(self.cache, self.now, nocturne=True))
 
     def test_publication_locale_autorisee_quand_geny_est_en_pause(self):
         from unittest.mock import patch
