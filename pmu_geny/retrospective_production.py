@@ -1,4 +1,4 @@
-"""Bilan des obligations et recette réelle à partir des preuves de production."""
+"""Bilan quotidien des obligations à partir des preuves de production."""
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 import os
@@ -8,8 +8,8 @@ from .echeances_production import PARIS, PERIODE_CONTROLE, PHASES, fichier_j1, i
 from .rapprochement_reunions import rapprochement_termine, suivi_reunion
 
 DOSSIER = Path('qualite/retrospectives')
-DEBUT_RECETTE = date(2026, 12, 1)
-DUREE_RECETTE = 7
+PREMIER_BILAN = date(2026, 11, 30)
+SUIVI_RECETTE = DOSSIER / 'recette.json'
 
 
 def fichier(jour):
@@ -17,7 +17,7 @@ def fichier(jour):
 
 
 def bilan_a_produire(cache, jour, now):
-    if jour < DEBUT_RECETTE - timedelta(days=1):
+    if jour < PREMIER_BILAN:
         return False
     bilan = lire(cache/fichier(jour))
     if not bilan.get('cloture_utc'):
@@ -176,15 +176,11 @@ def cloturer(cache, jour, now):
     return bilan
 
 
-def recette(cache):
-    jours = {}
-    for offset in range(DUREE_RECETTE):
-        jour = DEBUT_RECETTE + timedelta(days=offset)
-        bilan = lire(cache/fichier(jour))
-        jours[jour.isoformat()] = bilan.get('statut', 'EN_ATTENTE_DE_PREUVES')
-    conformes = sum(statut == 'CONFORME' for statut in jours.values())
-    return {'jours': jours, 'conformes': conformes, 'attendus': DUREE_RECETTE,
-            'statut': 'VALIDEE' if conformes == DUREE_RECETTE else 'EN_COURS'}
+def arreter_recette(cache, now):
+    path = cache / SUIVI_RECETTE
+    suivi = lire(path)
+    if suivi.get('statut') == 'EN_COURS':
+        sauver(path, {**suivi, 'statut': 'ARRETEE', 'arret_utc': now.isoformat()})
 
 
 def main():
@@ -219,8 +215,7 @@ def main():
         bilan['dernier_audit_utc'] = now.isoformat()
         sauver(path, bilan)
         cloturer(cache, jour_bilan, now)
-    if jour_bilan or plan['mode'] in ('GLOBAL', 'RAPPROCHEMENT'):
-        sauver(cache/DOSSIER/'recette.json', recette(cache))
+    arreter_recette(cache, now)
 
 
 if __name__ == '__main__':

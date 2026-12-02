@@ -421,7 +421,7 @@ jobs:
         run: |
           python -m pip install -q -r dashboard/requirements.txt requests
           python -m scripts.auditer_bilan_pmu
-      - name: Enregistrer la rétrospective technique et le suivi de recette
+      - name: Enregistrer la rétrospective technique
         if: always() && !cancelled() && steps.perimetre.outputs.mode != ''
         env:
           PMU_BILAN_CYCLE: ${{ steps.cycle_auto.conclusion }}

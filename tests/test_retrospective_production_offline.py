@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from pmu_geny.echeances_production import lire, planifier, sauver
-from pmu_geny.retrospective_production import bilan_a_produire, cloturer, enregistrer_cycle, fichier, recette
+from pmu_geny.retrospective_production import SUIVI_RECETTE, arreter_recette, bilan_a_produire, cloturer, enregistrer_cycle, fichier
 
 
 class RetrospectiveProductionTests(unittest.TestCase):
@@ -41,18 +41,18 @@ class RetrospectiveProductionTests(unittest.TestCase):
         self.assertIsNone(bilan['cycles']['42.1']['publication_reussie'])
         self.assertIn('H3_HORS_TOLERANCE_OU_NON_PROUVE', bilan['alertes'])
         self.assertIn('INTERVENTION_MANUELLE_OU_ORIGINE_NON_PROUVEE', bilan['alertes'])
-        self.assertEqual(recette(self.cache)['statut'], 'EN_COURS')
-        self.assertEqual(recette(self.cache)['conformes'], 0)
 
-    def test_sept_journees_distinctes_et_consecutives_requises(self):
-        for jour in range(1, 7):
-            sauver(self.cache/fichier(f'2026-12-0{jour}'), {'statut': 'CONFORME'})
-        sauver(self.cache/fichier('2026-12-08'), {'statut': 'CONFORME'})
-        result = recette(self.cache)
-        self.assertEqual((result['statut'], result['conformes']), ('EN_COURS', 6))
-        sauver(self.cache/fichier('2026-12-07'), {'statut': 'CONFORME'})
-        result = recette(self.cache)
-        self.assertEqual((result['statut'], result['conformes']), ('VALIDEE', 7))
+    def test_arret_conserve_les_preuves_et_ne_relance_pas_le_compteur(self):
+        path = self.cache / SUIVI_RECETTE
+        origine = {'statut': 'EN_COURS', 'jours': {self.jour: 'ECARTS_OU_PREUVES_MANQUANTES'},
+                   'conformes': 0, 'attendus': 7}
+        sauver(path, origine)
+        arreter_recette(self.cache, self.now)
+        archive = lire(path)
+        self.assertEqual(archive, {**origine, 'statut': 'ARRETEE', 'arret_utc': self.now.isoformat()})
+        sauver(self.cache / fichier('2026-12-02'), {'statut': 'CONFORME'})
+        arreter_recette(self.cache, self.now + timedelta(days=1))
+        self.assertEqual(lire(path), archive)
 
     def test_audit_manuel_reste_une_intervention_apres_une_reprise_automatique(self):
         sauver(self.cache/fichier(self.jour), {
