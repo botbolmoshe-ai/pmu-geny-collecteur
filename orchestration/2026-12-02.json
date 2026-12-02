@@ -23,7 +23,7 @@
         "direct": "CALCULE_COMPLET",
         "cotes": "CALCULE_COMPLET"
       },
-      "statut_snapshot_ml": "CAPTURE_PMU",
+      "statut_snapshot_ml": "DEJA_CAPTURE",
       "statut_ml": "ML_EXPERIMENTAL_CALCULE"
     },
     "R4C2": {
@@ -48,7 +48,7 @@
         "direct": "CALCULE_PARTIEL",
         "cotes": "CALCULE_COMPLET"
       },
-      "statut_snapshot_ml": "CAPTURE_PMU",
+      "statut_snapshot_ml": "DEJA_CAPTURE",
       "statut_ml": "ML_EXPERIMENTAL_CALCULE"
     },
     "R4C3": {
@@ -73,7 +73,7 @@
         "direct": "CALCULE_COMPLET",
         "cotes": "CALCULE_COMPLET"
       },
-      "statut_snapshot_ml": "CAPTURE_PMU",
+      "statut_snapshot_ml": "DEJA_CAPTURE",
       "statut_ml": "ML_EXPERIMENTAL_CALCULE"
     },
     "R4C4": {
@@ -98,7 +98,7 @@
         "direct": "CALCULE_COMPLET",
         "cotes": "CALCULE_COMPLET"
       },
-      "statut_snapshot_ml": "CAPTURE_PMU",
+      "statut_snapshot_ml": "DEJA_CAPTURE",
       "statut_ml": "ML_EXPERIMENTAL_CALCULE"
     },
     "R4C5": {
@@ -123,7 +123,7 @@
         "direct": "CALCULE_COMPLET",
         "cotes": "CALCULE_COMPLET"
       },
-      "statut_snapshot_ml": "CAPTURE_PMU",
+      "statut_snapshot_ml": "DEJA_CAPTURE",
       "statut_ml": "ML_EXPERIMENTAL_CALCULE"
     },
     "R4C6": {
@@ -148,7 +148,7 @@
         "direct": "CALCULE_PARTIEL",
         "cotes": "CALCULE_COMPLET"
       },
-      "statut_snapshot_ml": "CAPTURE_PMU",
+      "statut_snapshot_ml": "DEJA_CAPTURE",
       "statut_ml": "ML_EXPERIMENTAL_CALCULE"
     },
     "R4C7": {
@@ -173,7 +173,7 @@
         "direct": "CALCULE_COMPLET",
         "cotes": "CALCULE_COMPLET"
       },
-      "statut_snapshot_ml": "CAPTURE_PMU",
+      "statut_snapshot_ml": "DEJA_CAPTURE",
       "statut_ml": "ML_EXPERIMENTAL_CALCULE"
     },
     "R4C8": {
@@ -198,16 +198,16 @@
         "direct": "CALCULE_PARTIEL",
         "cotes": "CALCULE_COMPLET"
       },
-      "statut_snapshot_ml": "CAPTURE_PMU",
+      "statut_snapshot_ml": "DEJA_CAPTURE",
       "statut_ml": "ML_EXPERIMENTAL_CALCULE"
     }
   },
   "alertes": [],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-02T12:43:06.627004+00:00",
+  "dernier_controle_pmu": "2026-12-02T13:36:44.493120+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-02",
-    "horodatage_utc": "2026-12-02T12:43:06.627004+00:00",
+    "horodatage_utc": "2026-12-02T13:36:44.493120+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 8,
@@ -649,16 +649,20 @@
         "date": "2026-12-02",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
         "depart": "2026-12-02T13:55:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          10,
+          2,
+          15
+        ]
       },
       {
         "code": "R1C2",
         "date": "2026-12-02",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
-        "depart": "2026-12-02T14:30:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-02T14:31:00+01:00",
+        "statut_pmu": "ARRIVEE_PROVISOIRE",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -760,7 +764,7 @@
         "date": "2026-12-02",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-02T13:27:00+01:00",
-        "statut_pmu": "ARRIVEE_DEFINITIVE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
         "podium_definitif_pmu": [
           1,
@@ -773,16 +777,20 @@
         "date": "2026-12-02",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-02T14:12:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          6,
+          2,
+          3
+        ]
       },
       {
         "code": "R2C6",
         "date": "2026-12-02",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-02T14:47:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
