@@ -26,6 +26,7 @@ git -C "$cache" sparse-checkout set --no-cone --stdin <<EOF
 /rapprochements/
 /sources_pmu/programme_$veille.json
 /qualite/retrospectives/$veille.json
+/qualite/preparations_j1/$jour.json
 /qualite/preparations_j1/$demain.json
 EOF
 git -C "$cache" fetch --quiet --depth=1 --filter=blob:none origin pmu-data

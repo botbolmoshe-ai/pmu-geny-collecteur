@@ -26,10 +26,9 @@ MAPPING = 'orchestration/correspondances_geny.json'
 SUIVI_COURSES = 'rattrapage_historiques/resolution_identites_courses.json'
 TICKS_PMU = frozenset(range(0, 24 * 60, PERIODE_CONTROLE // timedelta(minutes=1)))
 TICKS_PMU_JOUR = frozenset(tick for tick in TICKS_PMU if 7 * 60 <= tick < 21 * 60)
-TICKS_GENY_NUIT = range(21 * 60, (24 + 7) * 60, 40)
-TICKS_GENY_02 = frozenset(range(7 * 60 + 5, 21 * 60, 30)) | frozenset(
-    tick % (24 * 60) for tick in TICKS_GENY_NUIT[::2])
-TICKS_GENY_03 = frozenset(tick % (24 * 60) for tick in TICKS_GENY_NUIT[1::2])
+TICKS_GENY_02 = frozenset(range(7 * 60 + 5, 21 * 60, 30))
+TICKS_GENY_03 = frozenset([21 * 60 + 10] + [
+    tick % (24 * 60) for tick in range(21 * 60 + 40, (24 + 7) * 60, 40)])
 
 SUPERVISION_HEADERS = (
     'Traitement', 'Indicateur', 'État', 'Dernière preuve (Paris)', 'Prochaine échéance (Paris)',
@@ -107,13 +106,15 @@ def lignes_supervision(cache, now):
     global_at = instant(state.get('dernier_global_publie_utc'))
     nuit = creneau_nocturne(now)
     global_status = ('Créneau de jour fermé' if nuit else 'À reprendre' if report.get('global', {}).get('statut') == 'A_REPRENDRE'
-                     else 'En retard' if global_at and now-global_at >= timedelta(hours=2)
+                     else 'En retard' if global_at and now-global_at >= timedelta(minutes=35)
                      else 'À exécuter' if plan['global_du'] else 'À jour')
     add('PMU', 'Cycle global J/J+1', global_status, CHECKPOINT,
         'Relecture Sheets après acquisition des deux programmes au cours du même cycle.',
         last=state.get('dernier_global_publie_utc'),
-        next_at=prochain_tick(now, TICKS_PMU_JOUR,
-                              debut=global_at+timedelta(hours=1) if global_at and global_at <= now else now),
+        next_at=prochain_tick(
+            now, TICKS_PMU_JOUR,
+            debut=now.replace(minute=now.minute // 30 * 30, second=0, microsecond=0) + timedelta(minutes=30)
+            if not nuit and not plan['global_du'] else now),
         motif='Reprise au prochain tick PMU éligible.' if global_status in ('À reprendre', 'En retard') else '')
     local_day = now.astimezone(PARIS).date()
     for offset, periode in ((0, 'J'), (1, 'J+1')):

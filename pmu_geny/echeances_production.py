@@ -114,13 +114,20 @@ def obligation_j1(cache, now, date_forcee=None):
             raise ValueError('DATE_PREPARATION_J1_HORS_J_OU_J1')
         return {'date': date_forcee, 'creneau': now.isoformat(),
                 'controle_21h': date_forcee != demain or local.hour >= 21, 'manuel': True}
-    if local.hour < 18:
+    if 7 <= local.hour < 18:
         return None
-    date = demain
-    echeance = local.replace(hour=21, minute=0, second=0, microsecond=0)
+    apres_minuit = local.hour < 7
+    date = local.date().isoformat() if apres_minuit else demain
+    soir = local - timedelta(days=apres_minuit)
+    echeance = soir.replace(hour=21, minute=0, second=0, microsecond=0)
     debut = (local.replace(minute=local.minute // 30 * 30, second=0, microsecond=0)
              if local < echeance else echeance)
     precedent = lire(cache / fichier_j1(date))
+    if apres_minuit and not precedent:
+        programme = lire(cache / 'sources_pmu' / f'programme_{date}.json')
+        capture = instant(programme.get('date_controle_utc'))
+        if not capture or capture.astimezone(PARIS).date() != soir.date():
+            return None  # La préparation nocturne normale acquiert alors le programme.
     creneau = instant(precedent.get('creneau'))
     essai = instant(precedent.get('controle_utc'))
     if creneau and essai and debut <= creneau <= essai <= now:
@@ -240,7 +247,9 @@ def planifier(cache, now, force=False, date_j1=None):
     jour_local = now.astimezone(PARIS).date()
     day = jour_local.isoformat()
     nuit = creneau_nocturne(now)
-    global_due = not nuit and (force or not last or not timedelta(0) <= now-last < timedelta(hours=1))
+    dernier_cycle = instant(previous.get('dernier_global_plan_utc')) or last
+    slot = now.replace(minute=now.minute // 30 * 30, second=0, microsecond=0)
+    global_due = not nuit and (force or not dernier_cycle or not slot <= dernier_cycle <= now)
     preparation = preparation_nocturne(cache, now) if nuit else None
     secours_programme = False
     if not nuit:
@@ -259,9 +268,8 @@ def planifier(cache, now, force=False, date_j1=None):
                    for r in reunions if not r['coherente'])
     first, needs, upcoming = planifier_jalons(cache, day, now, reunions)
     prochain_jalon = min(upcoming).isoformat() if upcoming else None
-    prochain_global = last + timedelta(hours=1) if not nuit and last else None
-    if prochain_global and prochain_global > now:
-        upcoming.append(prochain_global)
+    if not nuit:
+        upcoming.append(slot + PERIODE_PROGRAMME_JOUR)
     selection = list(dict.fromkeys(item['course'].split('_', 1)[1] for item in needs))
     from .rapprochement_reunions import planifier_rapprochements
     prochains_rapprochements = []
@@ -401,29 +409,6 @@ def plan_collecte(cache, now, *, nocturne=False, independante=False):
             for h in prod.get('chevaux', {}).values())
         return {**result, 'executer': nocturne or pending, 'motif': 'COOLDOWN_GENY_GLOBAL'}
     return result
-
-
-def relais_historiques(cache, now, plan, *, nocturne=False):
-    """Relayer seulement après une tâche PMU utile et persistée."""
-    mode = plan.get('mode')
-    debut = instant(plan.get('plan_utc'))
-    if mode not in {'PREPARATION_JOUR', 'RAPPROCHEMENT', 'GLOBAL', 'JALONS'} or not debut or debut > now:
-        return False
-    if mode == 'GLOBAL':
-        last = instant(lire(Path(cache) / 'orchestration/production_etat.json').get('dernier_global_publie_utc'))
-        if not last or not debut <= last <= now:
-            return False
-    if mode == 'PREPARATION_JOUR' and creneau_nocturne(now):
-        if preparation_nocturne(Path(cache), now) == plan.get('date_preparation'):
-            return False
-    nuit = creneau_nocturne(now)
-    if (nocturne and not nuit) or (nuit and budget_collecte_nocturne(cache, now) < 2):
-        return False
-    return plan_collecte(cache, now, nocturne=nuit)['executer']
-
-
-def relais_nocturne(cache, now, plan):
-    return relais_historiques(cache, now, plan, nocturne=True)
 
 
 def prevision_valide(doc, depart, now, ml=False, key=None):
@@ -627,6 +612,7 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                                            for d, stamp in captures.items()}}
         if confirme:
             avancer('dernier_global_publie_utc', observation)
+            avancer('dernier_global_plan_utc', started)
         else:
             report['erreurs'].append({'motif': 'GLOBAL_J_J1_NON_PROUVE'})
     if courses_confirmees or resultats_confirmes:
@@ -672,6 +658,11 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                 # Le cycle persiste le certificat et sa rétrospective ensemble.
                 enregistrer_courses_relues(cache, item['reunion'], record, os.getenv('GITHUB_RUN_ID'))
                 sauver(path, record)
+            retard = record.get('retard_declenchement_secondes')
+            if retard is not None and retard > PERIODE_CONTROLE.total_seconds():
+                report['erreurs'].append({'reunion': item['reunion'], 'motif': 'RAPPROCHEMENT_DEMARRE_EN_RETARD'})
+            if record.get('statut') == 'INCOMPLET':
+                report['erreurs'].append({'reunion': item['reunion'], 'motif': 'RAPPROCHEMENT_INCOMPLET'})
             if relu:
                 avancer('dernier_rapprochement_publie_utc', observation)
                 for code, course in record.get('courses', {}).items():
@@ -759,14 +750,9 @@ def main():
     parser.add_argument('--collecte-selon-heure', action='store_true')
     parser.add_argument('--collecte-independante', action='store_true')
     parser.add_argument('--preuve-sheets')
-    parser.add_argument('--relais-nocturne', action='store_true')
-    parser.add_argument('--relais-historiques', action='store_true')
     parser.add_argument('--date-j1')
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
-    if args.relais_nocturne or args.relais_historiques:
-        autorise = relais_historiques(args.cache, now, lire(args.plan), nocturne=args.relais_nocturne)
-        raise SystemExit(0 if autorise else 1)
     if args.certifier:
         result = enregistrer_publication(args.cache, now, lire(args.plan), os.getenv('PUBLICATION_REUSSIE')=='true',
                                             sheets=lire(args.preuve_sheets) if args.preuve_sheets else None)
@@ -802,9 +788,20 @@ def main():
                 if collecte:
                     f.write('geny='+str(result['geny']).lower()+'\n')
                     f.write('secours_pmu='+str(result.get('secours_pmu', False)).lower()+'\n')
-    print(json.dumps(result, ensure_ascii=False))
-    if args.certifier and args.strict and (not result['publication_reussie'] or result['erreurs']):
-        raise SystemExit(2)
+    if args.certifier:
+        from collections import Counter
+
+        motifs = Counter(e['motif'] for e in result['erreurs'])
+        print(f"CERTIFICATION {result['plan']['mode']} preuves_sheets={result['publication_reussie']}", flush=True)
+        for motif, total in sorted(motifs.items()):
+            niveau = 'warning' if motif.endswith('_EN_RETARD') else 'error'
+            print(f'::{niveau}::{motif} ({total})', flush=True)
+        if args.strict and (not result['publication_reussie'] or any(
+                not motif.endswith('_EN_RETARD') for motif in motifs)):
+            raise SystemExit(2)
+    else:
+        detail = result.get('motif', '')
+        print(f"PLAN {result['mode']} executer={result['executer']} {detail}", flush=True)
 
 
 if __name__ == '__main__':
