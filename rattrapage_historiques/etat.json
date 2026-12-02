@@ -41316,9 +41316,9 @@
       "course_url": "https://www.geny.com/course/1698677/partants-pronostics",
       "numero": "4",
       "engagement": "2026-11-15_R4C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C3",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2020,
@@ -41337,7 +41337,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:b8883e6aeb2d8d65c3265c13",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:b8883e6aeb2d8d65c3265c13"
+      "autre_contexte_meme_nom": "contexte:b8883e6aeb2d8d65c3265c13",
+      "rattrapage_complet_au_utc": "2026-12-02T11:48:20.753815+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:48:20.753815+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:ec3fc1efdd2c820c181eb295": {
       "nom": "KAPORAL GAME",
@@ -58162,7 +58166,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C3",
@@ -58192,7 +58196,32 @@
       "nombre_performances": 57,
       "nombre_annonce_geny": 57,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 57,
+          "cellules_actualisees": 0,
+          "lignes_source": 57,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 57,
+            "lignes_avant": 55063,
+            "cles_avant": 55063,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5507,
+            "import_initial_explicite": false,
+            "lignes_attendues": 55120,
+            "lignes_apres": 55120,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:48:46.746553+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:48:20.753815+00:00",
+      "ajouts_confirmes": 57
     },
     "contexte:842b9782103783e3ca527cc0": {
       "nom": "KAPORAL GAME",
@@ -83754,12 +83783,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1544,
-    "cibles_restantes": 1040,
+    "cibles_completees": 1546,
+    "cibles_restantes": 1038,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1178,
+    "travaux_distincts_restants": 1177,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 750,
+    "carrieres_distinctes_a_completer": 749,
     "identifiants_sans_carriere_complete": 78,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -83767,8 +83796,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 10246,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 10303,
     "tentatives_collecte": 22,
     "captures_validees": 22,
     "captures_partielles": 0,
@@ -83776,7 +83805,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:34:51.499139+00:00",
-  "maj_utc": "2026-12-02T11:48:21.462141+00:00",
+  "maj_utc": "2026-12-02T11:48:46.766022+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -85898,11 +85927,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:34:51.499139+00:00",
-    "controle_utc": "2026-12-02T11:48:21.462141+00:00",
+    "controle_utc": "2026-12-02T11:48:46.766022+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 22,
-    "chevaux_confirmes_sheets": 21,
-    "performances_ajoutees_et_confirmees_sheets": 873,
+    "chevaux_confirmes_sheets": 22,
+    "performances_ajoutees_et_confirmees_sheets": 930,
     "requetes_http_geny": 179,
     "requetes_geny_par_ressource": {
       "document": 22,
@@ -85917,8 +85946,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 119.69,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 97.78,
-    "carrieres_publiees_par_heure_cycle": 93.34,
+    "carrieres_validees_par_heure_cycle": 94.82,
+    "carrieres_publiees_par_heure_cycle": 94.82,
     "refus_geny": {
       "403": 0,
       "429": 0
