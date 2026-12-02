@@ -27,6 +27,19 @@ class CadenceTest(unittest.TestCase):
         self.assertEqual(CadenceGeny(self.cache).delai(self.now + timedelta(seconds=269)), 1)
         self.assertEqual(CadenceGeny(self.cache).delai(self.now + timedelta(seconds=270)), 0)
 
+    def test_intervalle_wf02_est_persistant_et_la_reprise_reste_a_60(self):
+        with patch.dict('os.environ', {'GENY_INTERVALLE_NORMAL_SECONDES': '20'}):
+            cadence = CadenceGeny(self.cache)
+            cadence.terminer(self.now, valide=True)
+            self.assertEqual(cadence.delai(self.now), 20)
+        cadence_globale = CadenceGeny(self.cache)
+        self.assertEqual(cadence_globale.delai(self.now), 20)
+        self.assertEqual(cadence_globale.intervalle, 30)
+        with patch.dict('os.environ', {'GENY_INTERVALLE_NORMAL_SECONDES': '20'}):
+            cadence = CadenceGeny(self.cache)
+            cadence.terminer(self.now, refus=True)
+            self.assertEqual(cadence.delai(self.now), 60)
+
     def test_retry_after_precede_la_reprise_a_60_puis_30(self):
         reprise = self.now + timedelta(hours=2)
         incremental.suspendre_geny(self.cache, {}, self.now, '429', reprise.isoformat())
