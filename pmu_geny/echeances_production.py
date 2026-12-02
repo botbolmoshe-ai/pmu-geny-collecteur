@@ -114,13 +114,20 @@ def obligation_j1(cache, now, date_forcee=None):
             raise ValueError('DATE_PREPARATION_J1_HORS_J_OU_J1')
         return {'date': date_forcee, 'creneau': now.isoformat(),
                 'controle_21h': date_forcee != demain or local.hour >= 21, 'manuel': True}
-    if local.hour < 18:
+    if 7 <= local.hour < 18:
         return None
-    date = demain
-    echeance = local.replace(hour=21, minute=0, second=0, microsecond=0)
+    apres_minuit = local.hour < 7
+    date = local.date().isoformat() if apres_minuit else demain
+    soir = local - timedelta(days=apres_minuit)
+    echeance = soir.replace(hour=21, minute=0, second=0, microsecond=0)
     debut = (local.replace(minute=local.minute // 30 * 30, second=0, microsecond=0)
              if local < echeance else echeance)
     precedent = lire(cache / fichier_j1(date))
+    if apres_minuit and not precedent:
+        programme = lire(cache / 'sources_pmu' / f'programme_{date}.json')
+        capture = instant(programme.get('date_controle_utc'))
+        if not capture or capture.astimezone(PARIS).date() != soir.date():
+            return None  # La préparation nocturne normale acquiert alors le programme.
     creneau = instant(precedent.get('creneau'))
     essai = instant(precedent.get('controle_utc'))
     if creneau and essai and debut <= creneau <= essai <= now:

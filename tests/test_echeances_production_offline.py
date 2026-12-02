@@ -162,6 +162,8 @@ class EcheancesTests(unittest.TestCase):
         })
         self.assertIsNone(e.obligation_j1(self.cache, now + timedelta(minutes=10)))
         self.assertEqual(e.obligation_j1(self.cache, now + timedelta(minutes=30)), obligation)
+        self.assertEqual(e.obligation_j1(self.cache, now + timedelta(hours=4)), obligation)
+        self.assertIsNone(e.obligation_j1(self.cache, now + timedelta(hours=10)))
 
     def test_creneau_nocturne_suit_paris_ete_hiver_et_garde_la_marge(self):
         for month, hour_utc in ((1, 5), (7, 4)):
