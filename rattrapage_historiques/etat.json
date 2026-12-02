@@ -27869,7 +27869,7 @@
         "PMU:2026-11-14_R3C1"
       ],
       "engagement": "2026-11-14_R3C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "numero": "1",
@@ -27898,7 +27898,32 @@
       "nombre_performances": 38,
       "nombre_annonce_geny": 38,
       "erreur": "",
-      "derniere_performance_date": "2026-11-21"
+      "derniere_performance_date": "2026-11-21",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 38,
+          "cellules_actualisees": 0,
+          "lignes_source": 38,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 38,
+            "lignes_avant": 53333,
+            "cles_avant": 53333,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5334,
+            "import_initial_explicite": false,
+            "lignes_attendues": 53371,
+            "lignes_apres": 53371,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:06:36.914478+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:06:18.134391+00:00",
+      "ajouts_confirmes": 38
     },
     "contexte:764b38b6cb7509f7f53500fd": {
       "nom": "LOVELY LA CHENAIE",
@@ -43245,9 +43270,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C1",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C1",
       "numero": "1",
       "numero_reconcilie_depuis_snapshot": true,
@@ -43270,7 +43295,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:7e75d199c56cf83c9f1d8acc",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:7e75d199c56cf83c9f1d8acc"
+      "autre_contexte_meme_nom": "contexte:7e75d199c56cf83c9f1d8acc",
+      "rattrapage_complet_au_utc": "2026-12-02T11:06:18.134391+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:06:18.134391+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:3f4c0deee224e8081cbc5d60": {
       "nom": "LOVELY LA CHENAIE",
@@ -82278,12 +82307,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1462,
-    "cibles_restantes": 1122,
+    "cibles_completees": 1464,
+    "cibles_restantes": 1120,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1219,
+    "travaux_distincts_restants": 1218,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 791,
+    "carrieres_distinctes_a_completer": 790,
     "identifiants_sans_carriere_complete": 119,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -82291,8 +82320,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 8516,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 8554,
     "tentatives_collecte": 5,
     "captures_validees": 5,
     "captures_partielles": 0,
@@ -82300,7 +82329,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:03:30.666232+00:00",
-  "maj_utc": "2026-12-02T11:06:18.678512+00:00",
+  "maj_utc": "2026-12-02T11:06:36.934119+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 13,
@@ -84422,11 +84451,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:03:30.666232+00:00",
-    "controle_utc": "2026-12-02T11:06:18.678512+00:00",
+    "controle_utc": "2026-12-02T11:06:36.934119+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
-    "chevaux_confirmes_sheets": 4,
-    "performances_ajoutees_et_confirmees_sheets": 150,
+    "chevaux_confirmes_sheets": 5,
+    "performances_ajoutees_et_confirmees_sheets": 188,
     "requetes_http_geny": 85,
     "requetes_geny_par_ressource": {
       "document": 5,
@@ -84441,8 +84470,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 27.37,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 107.14,
-    "carrieres_publiees_par_heure_cycle": 85.71,
+    "carrieres_validees_par_heure_cycle": 96.64,
+    "carrieres_publiees_par_heure_cycle": 96.64,
     "refus_geny": {
       "403": 0,
       "429": 0
