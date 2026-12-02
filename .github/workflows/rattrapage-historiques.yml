@@ -12,6 +12,10 @@ on:
       timezone: Europe/Paris
   workflow_dispatch:
     inputs:
+      minuteur_externe:
+        description: 'Déclenchement automatique nocturne par le minuteur externe'
+        type: boolean
+        default: false
       max_minutes:
         description: 'Budget de collecte du passage (1 a 30 minutes)'
         type: number
@@ -41,10 +45,11 @@ concurrency:
   queue: max
 env:
   TZ: Europe/Paris
-  WF03_MANUEL: ${{ github.event_name == 'workflow_dispatch' }}
+  WF03_MANUEL: ${{ github.event_name == 'workflow_dispatch' && !inputs.minuteur_externe }}
 
 jobs:
   rattrapage:
+    if: github.event_name != 'schedule' || vars.PMU_W03_MINUTEUR_EXTERNE != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     concurrency:
