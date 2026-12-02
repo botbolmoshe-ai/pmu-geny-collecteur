@@ -40033,7 +40033,7 @@
       "course_url": "https://www.geny.com/course/1698672/partants-pronostics",
       "numero": "4",
       "engagement": "2026-11-15_R3C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C7",
@@ -40059,7 +40059,32 @@
       "nombre_performances": 28,
       "nombre_annonce_geny": 28,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 28,
+          "cellules_actualisees": 0,
+          "lignes_source": 28,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 28,
+            "lignes_avant": 54190,
+            "cles_avant": 54190,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5419,
+            "import_initial_explicite": false,
+            "lignes_attendues": 54218,
+            "lignes_apres": 54218,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:35:36.473101+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:35:11.829979+00:00",
+      "ajouts_confirmes": 28
     },
     "contexte:b01632901bcd039d9cf34a98": {
       "nom": "KEO DE LA PRADE",
@@ -56362,9 +56387,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C7",
       "numero": "4",
       "numero_reconcilie_depuis_snapshot": true,
@@ -56387,7 +56412,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:4200e9f4026c64d98f0df1b8",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:4200e9f4026c64d98f0df1b8"
+      "autre_contexte_meme_nom": "contexte:4200e9f4026c64d98f0df1b8",
+      "rattrapage_complet_au_utc": "2026-12-02T11:35:11.829979+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:35:11.829979+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:d3969a2e32e2effca26f4380": {
       "nom": "KEO DE LA PRADE",
@@ -82998,12 +83027,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1502,
-    "cibles_restantes": 1082,
+    "cibles_completees": 1504,
+    "cibles_restantes": 1080,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1199,
+    "travaux_distincts_restants": 1198,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 771,
+    "carrieres_distinctes_a_completer": 770,
     "identifiants_sans_carriere_complete": 99,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -83011,8 +83040,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 9373,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 9401,
     "tentatives_collecte": 1,
     "captures_validees": 1,
     "captures_partielles": 0,
@@ -83020,7 +83049,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:34:51.499139+00:00",
-  "maj_utc": "2026-12-02T11:35:12.373701+00:00",
+  "maj_utc": "2026-12-02T11:35:36.494084+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -85142,11 +85171,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:34:51.499139+00:00",
-    "controle_utc": "2026-12-02T11:35:12.373701+00:00",
+    "controle_utc": "2026-12-02T11:35:36.494084+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
-    "chevaux_confirmes_sheets": 0,
-    "performances_ajoutees_et_confirmees_sheets": 0,
+    "chevaux_confirmes_sheets": 1,
+    "performances_ajoutees_et_confirmees_sheets": 28,
     "requetes_http_geny": 63,
     "requetes_geny_par_ressource": {
       "document": 1,
@@ -85161,8 +85190,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 7.23,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 172.46,
-    "carrieres_publiees_par_heure_cycle": 0.0,
+    "carrieres_validees_par_heure_cycle": 80.01,
+    "carrieres_publiees_par_heure_cycle": 80.01,
     "refus_geny": {
       "403": 0,
       "429": 0
