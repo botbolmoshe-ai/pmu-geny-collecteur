@@ -102,6 +102,34 @@ def profil_preparation_disponible(cache, date, course, now):
                 and chevaux and (not declares or len(chevaux) == int(declares)))
 
 
+def fichier_j1(date):
+    return Path('qualite/preparations_j1') / f'{date}.json'
+
+
+def obligation_j1(cache, now, date_forcee=None):
+    local = now.astimezone(PARIS)
+    demain = (local.date() + timedelta(days=1)).isoformat()
+    if date_forcee:
+        if date_forcee not in {local.date().isoformat(), demain}:
+            raise ValueError('DATE_PREPARATION_J1_HORS_J_OU_J1')
+        return {'date': date_forcee, 'creneau': now.isoformat(),
+                'controle_21h': date_forcee != demain or local.hour >= 21, 'manuel': True}
+    if local.hour < 18:
+        return None
+    date = demain
+    echeance = local.replace(hour=21, minute=0, second=0, microsecond=0)
+    debut = (local.replace(minute=local.minute // 30 * 30, second=0, microsecond=0)
+             if local < echeance else echeance)
+    precedent = lire(cache / fichier_j1(date))
+    creneau = instant(precedent.get('creneau'))
+    essai = instant(precedent.get('controle_utc'))
+    if creneau and essai and debut <= creneau <= essai <= now:
+        if (local < echeance or (precedent.get('publication_complete') and precedent.get('streamlit'))
+                or now - essai < PERIODE_PROGRAMME_JOUR):
+            return None
+    return {'date': date, 'creneau': debut.isoformat(), 'controle_21h': local >= echeance}
+
+
 def preparation_nocturne(cache, now):
     local = now.astimezone(PARIS)
     date = (local.date() + timedelta(days=local.hour >= 21)).isoformat()
@@ -117,6 +145,7 @@ def preparation_nocturne(cache, now):
     if dernier_essai and timedelta(0) <= now - dernier_essai < timedelta(hours=1):
         return None
     return date
+
 
 
 def course_ouverte(cache, day, course, now):
@@ -196,12 +225,12 @@ def protection_jalons(cache, now, *, marge=None):
     cache = Path(cache)
     day = now.astimezone(PARIS).date().isoformat()
     _, jalons, upcoming = planifier_jalons(cache, day, now)
-    rapprochements = planifier_rapprochements(cache, now, prochaines=upcoming)
+    planifier_rapprochements(cache, now, premieres_echeances=upcoming)
     marge = MARGE_COLLECTE if marge is None else marge
-    return bool(jalons or rapprochements or (upcoming and min(upcoming) <= now + marge))
+    return bool(jalons or (upcoming and min(upcoming) <= now + marge))
 
 
-def planifier(cache, now, force=False):
+def planifier(cache, now, force=False, date_j1=None):
     if now.tzinfo is None:
         raise ValueError('Heure avec fuseau obligatoire')
     now = now.astimezone(timezone.utc)
@@ -243,12 +272,14 @@ def planifier(cache, now, force=False):
     bilan = (veille.isoformat() if not selection and
              (not upcoming or min(upcoming) > now + MARGE_COLLECTE) and
              bilan_a_produire(cache, veille, now) else None)
-    secours = bool(selection or results or (nuit and preparation) or secours_programme or global_due or bilan)
+    j1 = obligation_j1(cache, now, date_j1)
+    secours = bool(selection or results or j1 or (nuit and preparation) or secours_programme or global_due or bilan)
     return {'plan_utc':now.isoformat(), 'date':day, 'erreurs': erreurs, 'version_jalons':VERSION_JALONS,
-            'executer':bool(global_due or selection or results or preparation or bilan),
+            'executer':bool(global_due or selection or results or j1 or preparation or bilan),
             'mode': ('JALONS' if selection else 'RAPPROCHEMENT' if results else
-                     'PREPARATION_JOUR' if preparation else 'GLOBAL' if global_due else 'BILAN' if bilan else 'ATTENTE'),
-            'date_preparation': preparation, 'date_bilan': bilan, 'global_du': global_due, 'secours_pmu': secours,
+                     'PREPARATION_J1' if j1 else 'PREPARATION_JOUR' if preparation else 'GLOBAL' if global_due else
+                     'BILAN' if bilan else 'ATTENTE'),
+            'date_preparation': preparation, 'preparation_j1': j1, 'date_bilan': bilan, 'global_du': global_due, 'secours_pmu': secours,
             'reference_jalons_utc': first.isoformat() if first else None,
             'selection':selection, 'prochain_jalon_utc':prochain_jalon, 'jalons_dus':needs, 'rapprochements_dus':results,
             'prochain_rapprochement_utc': min(prochains_rapprochements).isoformat() if prochains_rapprochements else None,
@@ -282,6 +313,9 @@ def attente_jalon(plan, now):
 
 
 def limite_collecte_nocturne(cache, now):
+    from .rapprochement_reunions import planifier_rapprochements
+
+    cache = Path(cache)
     local = now.astimezone(PARIS)
     if 7 <= local.hour < 21:
         return timedelta(), 'HORS_CRENEAU_NOCTURNE'
@@ -290,12 +324,14 @@ def limite_collecte_nocturne(cache, now):
     restant = fin.astimezone(timezone.utc) - now - MARGE_COLLECTE
     if restant <= timedelta():
         return timedelta(), 'HORS_CRENEAU_NOCTURNE'
-    plan = planifier(cache, now)
-    if plan['executer']:
+    _, jalons, upcoming = planifier_jalons(cache, local.date().isoformat(), now)
+    if jalons:
         return timedelta(), 'ECHEANCE_PMU_PRIORITAIRE'
-    besoin = instant(plan['prochain_besoin_utc'])
-    if besoin:
-        restant = min(restant, besoin - now - MARGE_COLLECTE)
+    # Une reprise d'arrivée après une première tentative n'immobilise pas
+    # Geny à chaque tick de cinq minutes. Le premier H+30 garde sa réserve.
+    planifier_rapprochements(cache, now, premieres_echeances=upcoming)
+    if upcoming:
+        restant = min(restant, min(upcoming) - now - MARGE_COLLECTE)
     if restant <= timedelta():
         return timedelta(), 'ECHEANCE_PMU_PRIORITAIRE'
     return restant, None
@@ -350,9 +386,11 @@ def plan_collecte(cache, now, *, nocturne=False, independante=False):
     if cooldown['actif']:
         result.update(geny=False, prochain_acces_geny_utc=cooldown['echeance_utc'])
     motif = motif_pause_collecte_nocturne(cache, now) if nocturne else besoin_pmu(cache, now)
+    if nocturne:
+        result['secours_pmu'] = planifier(cache, now)['secours_pmu']
     if motif:
         secours = motif == 'ECHEANCE_PMU_PRIORITAIRE' and planifier(cache, now)['secours_pmu']
-        if not independante or protection_jalons(cache, now):
+        if nocturne or not independante or protection_jalons(cache, now):
             return {**result, 'executer': False, 'motif': motif, 'geny': False, 'secours_pmu': secours}
         result['secours_pmu'] = secours
     if cooldown['actif']:
@@ -374,6 +412,9 @@ def relais_historiques(cache, now, plan, *, nocturne=False):
     if mode == 'GLOBAL':
         last = instant(lire(Path(cache) / 'orchestration/production_etat.json').get('dernier_global_publie_utc'))
         if not last or not debut <= last <= now:
+            return False
+    if mode == 'PREPARATION_JOUR' and creneau_nocturne(now):
+        if preparation_nocturne(Path(cache), now) == plan.get('date_preparation'):
             return False
     nuit = creneau_nocturne(now)
     if (nocturne and not nuit) or (nuit and budget_collecte_nocturne(cache, now) < 2):
@@ -477,7 +518,7 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
     resultats_confirmes = observation_valide and (
         publie if publications is None else publications.get('Résultats & Analyse', False))
     mode = plan.get('mode')
-    if mode in ('GLOBAL', 'JALONS', 'RAPPROCHEMENT'):
+    if mode in ('GLOBAL', 'JALONS', 'RAPPROCHEMENT', 'PREPARATION_J1'):
         report['publication_reussie'] = bool(observation_valide and publie)
         if not report['publication_reussie']:
             report['erreurs'].append({'motif': 'PUBLICATION_SHEETS_NON_PROUVEE'})
@@ -591,7 +632,7 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
     if courses_confirmees or resultats_confirmes:
         avancer('derniere_publication_pmu_utc', observation)
     report['rapprochements'] = []
-    if plan.get('rapprochements_dus') and mode in ('RAPPROCHEMENT', 'GLOBAL', 'JALONS'):
+    if plan.get('rapprochements_dus') and mode in ('RAPPROCHEMENT', 'GLOBAL', 'JALONS', 'PREPARATION_J1'):
         from .rapprochement_reunions import DELAI, hippodrome_concordant
         from .retrospective_production import enregistrer_courses_relues
 
@@ -720,6 +761,7 @@ def main():
     parser.add_argument('--preuve-sheets')
     parser.add_argument('--relais-nocturne', action='store_true')
     parser.add_argument('--relais-historiques', action='store_true')
+    parser.add_argument('--date-j1')
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     if args.relais_nocturne or args.relais_historiques:
@@ -735,7 +777,7 @@ def main():
         if collecte:
             result = plan_collecte(args.cache, now, nocturne=nocturne, independante=args.collecte_independante)
         else:
-            result = planifier(args.cache, now, force=os.getenv('FORCER_AUTO')=='true')
+            result = planifier(args.cache, now, force=os.getenv('FORCER_AUTO')=='true', date_j1=args.date_j1)
             attente = attente_jalon(result, now)
             if attente and args.anticiper_jalon:
                 result.update(executer=True)

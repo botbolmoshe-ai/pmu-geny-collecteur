@@ -1195,11 +1195,12 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
     mode = plan.get('mode')
     courses, _, resultats = SHEET_TABS
     reunions = {row['reunion'] for row in plan.get('rapprochements_dus', [])}
-    source = engine.source() if reunions or mode in ('JALONS', 'GLOBAL') else {}
+    publie_partants = mode in ('JALONS', 'GLOBAL', 'PREPARATION_J1')
+    source = engine.source() if reunions or publie_partants else {}
     scope = {key: row for key, row in source.get(resultats, {}).items()
              if row.get('reunion_pmu') in reunions}
     tables = {}
-    if mode in ('JALONS', 'GLOBAL'):
+    if publie_partants:
         from .reconciliation_historiques import CHAMPS_HISTORIQUE
         restitution = CHAMPS_HISTORIQUE | {STATUT_GENY, '_note_correspondance_geny'}
         participants = source[courses]
@@ -1213,6 +1214,13 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
                          if course_ouverte(engine.cache, plan['date'], programme[code], now)}
             participants = {key: row for key, row in participants.items()
                             if row.get('date_course') == plan['date'] and row.get('rncn') in codes}
+        if mode == 'PREPARATION_J1':
+            from .preparation_j1 import courses_attendues
+
+            date = plan['preparation_j1']['date']
+            codes = courses_attendues(engine.cache, date)
+            participants = {key: row for key, row in participants.items()
+                            if row.get('date_course') == date and row.get('rncn') in codes}
         if mode == 'GLOBAL' and now is not None:
             from .echeances_production import instant
 
@@ -1229,7 +1237,7 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
             participants = {key: champs_actifs(row) for key, row in participants.items()}
         tables[courses] = {key: {field: val for field, val in row.items() if field not in restitution}
                            for key, row in participants.items()}
-    if mode not in ('JALONS', 'RAPPROCHEMENT', 'GLOBAL'):
+    if not publie_partants and mode != 'RAPPROCHEMENT':
         engine.synchroniser_cycle(include_kpi=False)
         return set()
     if mode == 'GLOBAL':
@@ -1318,7 +1326,8 @@ def main():
         engine=SynchroniseurSheets(cache,spreadsheet)
         if supervision:
             from .supervision_sheets import synchroniser
-            synchroniser(engine, avec_referentiel=supervision == 'referentiel')
+            synchroniser(engine, avec_referentiel=supervision == 'referentiel',
+                         supervision_seule=supervision == 'supervision')
         elif os.getenv('PMU_KPI_ONLY')=='true':engine.synchroniser_kpi()
         elif os.getenv('PMU_KPI_DIFFERE')=='true':
             plan = load_json(Path(os.environ['PMU_PLAN'])) if os.getenv('PMU_PLAN') else {}
@@ -1328,7 +1337,7 @@ def main():
                                                erreurs_rapprochements=erreurs_rapprochements, now=datetime.now(timezone.utc))
             from .echeances_production import preuves_sheets, sauver
             if os.getenv('PMU_PREUVE_SHEETS'):
-                if plan.get('mode') in ('GLOBAL', 'JALONS') and publications.get(SHEET_TABS[0]):
+                if plan.get('mode') in ('GLOBAL', 'JALONS', 'PREPARATION_J1') and publications.get(SHEET_TABS[0]):
                     try:
                         rows = engine.lire_courses(engine.metadata())
                     except (ErreurSynchronisation, ValueError, RuntimeError, OSError) as exc:
@@ -1339,6 +1348,10 @@ def main():
                     rows = []
                 preuves = preuves_sheets(rows, datetime.now(timezone.utc),
                                         observations_verifiees=engine.observations_verifiees)
+                if plan.get('mode') == 'PREPARATION_J1' and publications.get(SHEET_TABS[0]):
+                    from .preparation_j1 import relire_partants
+
+                    preuves['preparation_j1'] = relire_partants(cache, plan['preparation_j1']['date'], rows)
                 preuves['rapprochements_verifies'] = sorted(reunions_verifiees)
                 preuves['publications'] = publications
                 preuves['erreurs_rapprochements'] = erreurs_rapprochements

@@ -7,7 +7,7 @@ from .echeances_production import FRAICHEUR_PREPARATION_NOCTURNE, pause_geny_act
 from .liaison_chevaux_v22 import nom_normalise
 
 
-def evaluer(cache, now, state=None, *, nocturne=False):
+def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
     cache=Path(cache);state=state or inc.lire(cache/inc.QUEUE,{'chevaux':{}})
     local = now.astimezone(PARIS)
     today = local.date()
@@ -18,6 +18,8 @@ def evaluer(cache, now, state=None, *, nocturne=False):
     demain = today + timedelta(days=1)
     fraicheur = FRAICHEUR_PREPARATION_NOCTURNE if nocturne else timedelta(hours=6)
     for day in (today, demain):
+        if date_cible is not None and str(day) != date_cible:
+            continue
         program=inc.lire(cache/'sources_pmu'/f'programme_{day}.json')
         stamp=inc.instant(program.get('date_controle_utc'))
         if not stamp or not timedelta(0)<=now-stamp<=fraicheur:
@@ -137,9 +139,10 @@ def decision_fond(cache,now,*,reserve=False,nocturne=False):
         result['blocages']=issues
         if not nocturne:
             return refuser('PREPARATION_PROCHAINES_COURSES_INCOMPLETE')
-    if any(h.get('sync')=='A_FAIRE' for h in state['chevaux'].values()):
+    if not nocturne and any(h.get('sync')=='A_FAIRE' for h in state['chevaux'].values()):
         return refuser('PUBLICATION_HISTORIQUE_EN_ATTENTE')
-    key,action=inc.prochaine_tache(state,now,{})
+    key,action=inc.prochaine_tache(state,now,{}, phase='acquisition' if nocturne else None,
+                                  manquants_seulement=nocturne)
     if key is not None:
         result['tache_prioritaire']={'cle':key,'action':action}
         from .echeances_production import planifier
@@ -148,12 +151,6 @@ def decision_fond(cache,now,*,reserve=False,nocturne=False):
         if prioritaire.get('motif_actualisation') == 'HISTORIQUE_ABSENT_OU_NON_DATE':
             return refuser('HISTORIQUE_PARTANT_MANQUANT' if nocturne else 'PARTANT_PRIORITAIRE_DISPONIBLE')
         depart = inc.instant(prioritaire.get('depart_a_venir_utc'))
-        premier_depart = inc.instant(prioritaire.get('premier_depart_reunion_utc')) or depart
-        # Le passage prioritaire a déjà reçu son budget. Préserver le prochain
-        # cycle complet de préparation si la réunion approche du premier jalon.
-        if nocturne and action == 'COLLECTE' and premier_depart and premier_depart - now > timedelta(hours=3):
-            result.update(autorise=True, motif='CRENEAU_NOCTURNE_APRES_PREPARATION')
-            return result
         plan = planifier(cache, now) if reserve else {}
         next_pmu = inc.instant(plan.get('prochain_besoin_utc'))
         if (reserve and action == 'COLLECTE' and depart and depart - now > timedelta(minutes=30)
@@ -173,7 +170,7 @@ def decision_fond(cache,now,*,reserve=False,nocturne=False):
                 and retry and now<retry<depart):retries.append(retry)
     if retries:
         result['prochaine_reprise_prioritaire_utc']=min(retries).isoformat()
-        if min(retries)-now<=timedelta(minutes=6):
+        if not nocturne and min(retries)-now<=timedelta(minutes=6):
             return refuser('REPRISE_PARTANT_PRIORITAIRE_IMMINENTE')
     result.update(autorise=True,motif='PREPARATION_COMPLETE' if report['pret'] else 'CRENEAU_LIBRE_ENTRE_PARTANTS')
     return result

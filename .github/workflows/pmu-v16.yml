@@ -17,6 +17,10 @@ on:
         required: true
         default: 'auto'
         options: ['auto', 'decouvrir', 'collecter', 'controle_np', 'consolider', 'entrainer_ml', 'experience_ml']
+      date_j1:
+        description: 'Reprendre explicitement la préparation de J ou J+1 (AAAA-MM-JJ, heure de Paris)'
+        type: string
+        default: ''
       secours:
         description: 'Réévaluer les tâches dues, sans forcer un cycle global'
         type: boolean
@@ -140,10 +144,15 @@ jobs:
           FORCER_AUTO: ${{ github.event_name != 'schedule' && !inputs.secours }}
           MODE_PRODUCTION: ${{ inputs.mode || 'auto' }}
           CONTROLE_PLANIFIE: ${{ github.event_name == 'schedule' || inputs.secours }}
+          DATE_J1: ${{ inputs.date_j1 }}
         run: |
           args=()
           if [[ "$CONTROLE_PLANIFIE" == 'true' ]]; then
             args+=(--attendre-jalon)
+          fi
+          if [[ -n "$DATE_J1" ]]; then
+            [[ "$MODE_PRODUCTION" == auto ]] || exit 2
+            args+=(--date-j1 "$DATE_J1")
           fi
           python -m pmu_geny.echeances_production --cache cache_pmu "${args[@]}"
       - name: Restaurer le cache du navigateur Playwright
@@ -166,7 +175,7 @@ jobs:
             timeout 45s python -m playwright install chromium || echo 'GENY_CHROMIUM_NON_DISPONIBLE : PMU et Google Sheets continuent'
           fi
       - name: Installer les dependances ML (cycles legers inclus)
-        if: steps.plan.outputs.executer == 'true' && !contains(fromJSON('["BILAN", "RAPPROCHEMENT"]'), steps.plan.outputs.mode) && (steps.plan.outputs.mode != 'PREPARATION_JOUR' || steps.plan.outputs.nocturne == 'false')
+        if: steps.plan.outputs.executer == 'true' && !contains(fromJSON('["BILAN", "RAPPROCHEMENT", "PREPARATION_J1"]'), steps.plan.outputs.mode) && (steps.plan.outputs.mode != 'PREPARATION_JOUR' || steps.plan.outputs.nocturne == 'false')
         continue-on-error: true
         run: python -m pip install -q -r requirements-ml.txt
       - name: Cycle automatique quotidien PMU et prévisions
@@ -182,6 +191,15 @@ jobs:
           from pmu_geny.cycle_production import executer
           executer(Path('cache_pmu'), Path('resultats/plan_production.json'))
           PYRUN
+      - name: Traiter aussi les rapprochements dus pendant les autres cycles
+        id: rapprochements_complementaires
+        if: always() && steps.plan.outputs.executer == 'true' && steps.plan.outputs.mode != 'BILAN' && !cancelled() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'auto')
+        run: |
+          python - <<'PYRESULTATS'
+          from pathlib import Path
+          from pmu_geny.rapprochement_reunions import rattraper_obligations
+          rattraper_obligations(Path('cache_pmu'), Path('resultats/plan_production.json'))
+          PYRESULTATS
       - name: Identifier le périmètre après actualisation du programme
         if: always() && steps.plan.outputs.executer == 'true'
         id: perimetre
@@ -194,16 +212,10 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               print('mode=' + plan['mode'], file=output)
               print('date_bilan=' + (plan.get('date_bilan') or ''), file=output)
+              j1 = plan.get('preparation_j1') or {}
+              if plan['mode'] == 'PREPARATION_J1' and (j1.get('controle_21h') or j1.get('manuel')):
+                  print('date_controle_j1=' + j1['date'], file=output)
           PYMODE
-      - name: Traiter aussi les rapprochements dus pendant les autres cycles
-        id: rapprochements_complementaires
-        if: always() && steps.plan.outputs.executer == 'true' && steps.perimetre.outputs.mode != 'BILAN' && !cancelled() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'auto')
-        run: |
-          python - <<'PYRESULTATS'
-          from pathlib import Path
-          from pmu_geny.rapprochement_reunions import rattraper_obligations
-          rattraper_obligations(Path('cache_pmu'), Path('resultats/plan_production.json'))
-          PYRESULTATS
       - name: Experience ML manuelle avec jour de test exclu
         if: steps.plan.outputs.executer == 'true' && (inputs.mode == 'experience_ml')
         env:
@@ -324,6 +336,25 @@ jobs:
           PUBLICATION_REUSSIE: ${{ steps.publication.conclusion == 'success' }}
         run: |
           python -m pmu_geny.echeances_production --cache cache_pmu --certifier --strict --preuve-sheets resultats/synchronisation/preuves_top3.json
+      - name: Vérifier dans Streamlit la date et les courses relues dans Sheets
+        id: streamlit_j1
+        if: always() && !cancelled() && steps.perimetre.outputs.date_controle_j1 != '' && steps.publication.conclusion == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PMU_DATE_STREAMLIT: ${{ steps.perimetre.outputs.date_controle_j1 }}
+          GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
+        run: |
+          python -m pip install -q -r dashboard/requirements.txt
+          python -m scripts.valider_streamlit_registre
+
+      - name: Attester J+1 et alerter si le contrôle de 21 h est incomplet
+        if: always() && !cancelled() && steps.perimetre.outputs.mode == 'PREPARATION_J1'
+        env:
+          PMU_STREAMLIT_J1: ${{ steps.streamlit_j1.outcome }}
+        run: python -m pmu_geny.preparation_j1
+
       - name: Persister immédiatement les versions figées et les preuves
         id: persistance_preuves
         if: always() && steps.plan.outputs.executer == 'true'
@@ -398,13 +429,17 @@ jobs:
           PMU_BILAN_PUBLICATION: ${{ steps.publication.conclusion }}
           PMU_BILAN_CERTIFICATION: ${{ steps.certification.conclusion }}
           PMU_BILAN_PERSISTANCE: ${{ steps.persistance_preuves.conclusion }}
-        run: python -m pmu_geny.retrospective_production
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export PMU_CREATION_RUN="$(timeout 8s gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)" || true
+          export PMU_DEBUT_JOB="$(timeout 8s gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" --jq '.jobs[] | select(.name == "traiter-course") | .started_at')" || true
+          python -m pmu_geny.retrospective_production
       - name: Conserver les preuves meme si le controle fonctionnel echoue
         id: persistance_finale
         if: always() && steps.plan.outputs.executer == 'true'
         run: python -m pmu_geny.persistance_production --cache cache_pmu
       - name: Consolider les KPI apres certification et persistance
-        if: always() && steps.plan.outputs.executer == 'true' && steps.publication.conclusion == 'success' && steps.persistance_finale.conclusion == 'success'
+        if: always() && steps.plan.outputs.executer == 'true' && steps.publication.conclusion == 'success' && steps.persistance_finale.conclusion == 'success' && steps.perimetre.outputs.mode != 'PREPARATION_J1'
         env:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
@@ -418,7 +453,7 @@ jobs:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
           PMU_CACHE: cache_pmu
-          PMU_SUPERVISION_ONLY: 'true'
+          PMU_SUPERVISION_ONLY: ${{ steps.perimetre.outputs.mode == 'PREPARATION_J1' && 'supervision' || 'true' }}
         run: |
           python -m pip install -q google-auth==2.43.0 requests
           python -m pmu_geny.sync_google_sheets
@@ -430,6 +465,7 @@ jobs:
           path: |
             resultats/plan_production.json
             cache_pmu/qualite/dernier_controle_production.json
+            cache_pmu/qualite/preparations_j1/
             cache_pmu/jalons/
             cache_pmu/rapprochements/
             cache_pmu/publications/
@@ -447,7 +483,7 @@ jobs:
 
 
       - name: Audit de completude des TOP3 et donnees courantes
-        if: steps.plan.outputs.executer == 'true' && (always())
+        if: steps.plan.outputs.executer == 'true' && always() && steps.perimetre.outputs.mode != 'PREPARATION_J1'
         shell: bash
         run: |
           set -euo pipefail
