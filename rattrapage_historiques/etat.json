@@ -28207,7 +28207,7 @@
         "PMU:2026-11-14_R3C1"
       ],
       "engagement": "2026-11-14_R3C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "numero": "9",
@@ -28236,7 +28236,32 @@
       "nombre_performances": 39,
       "nombre_annonce_geny": 39,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 39,
+          "cellules_actualisees": 0,
+          "lignes_source": 39,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 39,
+            "lignes_avant": 53437,
+            "cles_avant": 53437,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5344,
+            "import_initial_explicite": false,
+            "lignes_attendues": 53476,
+            "lignes_apres": 53476,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:08:29.247624+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:08:09.915182+00:00",
+      "ajouts_confirmes": 39
     },
     "contexte:9c805e0d3bb9ad4201055e8b": {
       "nom": "NOLANN DES AGETS",
@@ -43675,9 +43700,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C1",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C1",
       "numero": "9",
       "numero_reconcilie_depuis_snapshot": true,
@@ -43700,7 +43725,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:b2af0bfe7070a763cfb1afb1",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:b2af0bfe7070a763cfb1afb1"
+      "autre_contexte_meme_nom": "contexte:b2af0bfe7070a763cfb1afb1",
+      "rattrapage_complet_au_utc": "2026-12-02T11:08:09.915182+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:08:09.915182+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:eb49e2d66b27eb8e49381268": {
       "nom": "NOLANN DES AGETS",
@@ -82386,12 +82415,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1468,
-    "cibles_restantes": 1116,
+    "cibles_completees": 1470,
+    "cibles_restantes": 1114,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1216,
+    "travaux_distincts_restants": 1215,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 788,
+    "carrieres_distinctes_a_completer": 787,
     "identifiants_sans_carriere_complete": 116,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -82399,8 +82428,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 8620,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 8659,
     "tentatives_collecte": 8,
     "captures_validees": 8,
     "captures_partielles": 0,
@@ -82408,7 +82437,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:03:30.666232+00:00",
-  "maj_utc": "2026-12-02T11:08:10.472158+00:00",
+  "maj_utc": "2026-12-02T11:08:29.267492+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 13,
@@ -84530,11 +84559,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:03:30.666232+00:00",
-    "controle_utc": "2026-12-02T11:08:10.472158+00:00",
+    "controle_utc": "2026-12-02T11:08:29.267492+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 8,
-    "chevaux_confirmes_sheets": 7,
-    "performances_ajoutees_et_confirmees_sheets": 254,
+    "chevaux_confirmes_sheets": 8,
+    "performances_ajoutees_et_confirmees_sheets": 293,
     "requetes_http_geny": 101,
     "requetes_geny_par_ressource": {
       "document": 8,
@@ -84549,8 +84578,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 42.45,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 102.93,
-    "carrieres_publiees_par_heure_cycle": 90.06,
+    "carrieres_validees_par_heure_cycle": 96.45,
+    "carrieres_publiees_par_heure_cycle": 96.45,
     "refus_geny": {
       "403": 0,
       "429": 0
