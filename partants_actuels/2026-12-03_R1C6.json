@@ -1,0 +1,579 @@
+{
+  "date": "2026-12-03",
+  "course": "R1C6",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "PEBBLES NEWPORT",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 4163800,
+        "gainsVictoires": 0,
+        "gainsPlace": 360000,
+        "gainsAnneeEnCours": 360000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "THANKS",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 4244300,
+        "gainsVictoires": 0,
+        "gainsPlace": 0,
+        "gainsAnneeEnCours": 0,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "GIANCA CAPAR",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 4291000,
+        "gainsVictoires": 0,
+        "gainsPlace": 0,
+        "gainsAnneeEnCours": 0,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-02T06:49:50.792495+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "PEBBLES NEWPORT-WINTER OLYMPICS-READLY EXPRESS",
+      "driver_jockey": "F. VERKAIK",
+      "entraineur": "Thomas BOS",
+      "proprietaire": "P.S. TER BORGH (HOL)",
+      "musique_pmu": "3a1a1a9aDa0a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 41638.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "nom": "PEBBLES NEWPORT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "THANKS-TERESANNA-CANTAB HALL",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "W. NIMCZYK",
+      "proprietaire": "Paul KUHSTRATER (GER)",
+      "ferrure": "D4",
+      "musique_pmu": "5a5a6a2a2a1a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 42443.0,
+      "nom": "THANKS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "GIANCA CAPAR-THEA DEL RIO-THE BANK",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "H.E. BONDO",
+      "proprietaire": "Salvatore GALATI (ITY)",
+      "ferrure": "D4",
+      "musique_pmu": "2a5a3a2a1a2a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 42910.0,
+      "nom": "GIANCA CAPAR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "GRACEFUL D'ARC-REUTERS OK-COKSTILE",
+      "driver_jockey": "F. NIVARD",
+      "entraineur": "Edoardo LOCCISANO",
+      "proprietaire": "COSTRUZIONI E TRA. DI DIO (ITY)",
+      "ferrure": "D4",
+      "musique_pmu": "7a5a5aDa1a1a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 44022.0,
+      "nom": "GRACEFUL D'ARC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "MYRENA-NEFERTITE DEL RIO-MISTER J.P.",
+      "driver_jockey": "G. GELORMINI",
+      "entraineur": "H. GRIFT",
+      "proprietaire": "CARPE DIEM STABLES (HOL)",
+      "ferrure": "D4",
+      "musique_pmu": "2a6a1a2a1a1a7a(25)2a9a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 45708.0,
+      "nom": "MYRENA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "GAGA LADY (ITY)-DARMENSITA-MISTER J.P.",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "M. MOTTIER",
+      "proprietaire": "Ecurie Jean-Pierre BARJON",
+      "ferrure": "D4",
+      "musique_pmu": "8a9a1a1a8a0a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 57284.0,
+      "nom": "GAGA LADY (ITY)",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "MOONSTAR JYL-ESTRELLA JYL-CHARLY DU NOYER",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "H.E. BONDO",
+      "proprietaire": "A. GOKESCH (AUT)",
+      "ferrure": "DP/PA",
+      "musique_pmu": "2a4a5a7a0a5a6aAaDaDa",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 62035.0,
+      "nom": "MOONSTAR JYL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "MOUSTACHE-EASY VINIERE-GIROLAMO",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "L. CHARBONNEL",
+      "proprietaire": "John SEYCHELL (MAL)",
+      "musique_pmu": "9a9a2a7a1a9a6a6a2a1a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 62675.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "nom": "MOUSTACHE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "GIAVA WISE L-ANNELI HANOVER (US)-VARENNE",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "H.E. BONDO",
+      "proprietaire": "Ecurie TULIPAN (ITY)",
+      "ferrure": "D4",
+      "musique_pmu": "2a7a2a5a0a6a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 64060.0,
+      "nom": "GIAVA WISE L",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "MILADY DE MONTCEAU-TRINITY-BLUE PASS",
+      "driver_jockey": "G.A. POU POU",
+      "entraineur": "G.A. POU POU",
+      "proprietaire": "Ecurie Gabriel POU POU",
+      "ferrure": "D4",
+      "musique_pmu": "3a8a9a3a4a5a1a3a6a5a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 64420.0,
+      "nom": "MILADY DE MONTCEAU",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "MISS MATTERS-VANITY MATTERS-READY CASH",
+      "driver_jockey": "THEO DUVALDESTIN",
+      "entraineur": "TH. DUVALDESTIN",
+      "proprietaire": "Ecurie Jean-Pierre BARJON",
+      "ferrure": "D4",
+      "musique_pmu": "DaAa3a3a8a3a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 64936.0,
+      "nom": "MISS MATTERS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "MERIDA DU GRANIT-ROMA DE LOU-NIKY",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "J.PH. MONCLIN",
+      "proprietaire": "D. PASSARD",
+      "ferrure": "D4",
+      "musique_pmu": "0aDa2a(25)3a5a1a4a6a4a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 65490.0,
+      "nom": "MERIDA DU GRANIT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "MOUSKIE DE GUEZ-ARMESS DE GUEZ-BOLD EAGLE",
+      "driver_jockey": "N. BAZIRE",
+      "entraineur": "N. BAZIRE",
+      "proprietaire": "Ecurie VAUTORS",
+      "ferrure": "D4",
+      "musique_pmu": "DaDa0a8a5aDaDa4a(25)Da",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 66210.0,
+      "nom": "MOUSKIE DE GUEZ",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "MY LUCK-CHANCE DES DOUITS-GALIUS",
+      "driver_jockey": "E. DE JESUS",
+      "entraineur": "A. DE JESUS",
+      "proprietaire": "Ecurie F.C.",
+      "musique_pmu": "1a1a3a2a2a(25)2a1a1a3a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 67200.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "nom": "MY LUCK",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "MARIE DI LEONE-ULKA DES CHAMPS-READY CASH",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "H. LE BEC",
+      "proprietaire": "D. GAGUECH",
+      "ferrure": "DP/PA",
+      "musique_pmu": "0a2a0a7a0a6a4a(25)2a2a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 68390.0,
+      "nom": "MARIE DI LEONE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "16": {
+      "id_pmu": "MORNING NEWS-TORREVIERA-LOVE YOU",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "Sté. Ent. Etienne DUBOIS",
+      "proprietaire": "Sté. Ent. Etienne DUBOIS",
+      "ferrure": "DP/PA",
+      "musique_pmu": "7a3a0a0aDa7a(25)4aDaDa",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 69190.0,
+      "nom": "MORNING NEWS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "17": {
+      "id_pmu": "MANOLA DE MUZE-NOLAILA-BOCCADOR DE SIMM",
+      "driver_jockey": "F. LAGADEUC",
+      "entraineur": "S. GUARATO",
+      "proprietaire": "J. DE BRABANDER",
+      "ferrure": "D4",
+      "musique_pmu": "1a3aDm5a1aDaDa6a3a2a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 69250.0,
+      "nom": "MANOLA DE MUZE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+        "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03122026/R1/C6/participants",
+          "capture_utc": "2026-12-02T06:49:50.792495+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
