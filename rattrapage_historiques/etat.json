@@ -39223,7 +39223,7 @@
       "course_url": "https://www.geny.com/course/1698671/partants-pronostics",
       "numero": "9",
       "engagement": "2026-11-15_R3C5",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C5",
@@ -39249,7 +39249,32 @@
       "nombre_performances": 65,
       "nombre_annonce_geny": 65,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 65,
+          "cellules_actualisees": 0,
+          "lignes_source": 65,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 65,
+            "lignes_avant": 53582,
+            "cles_avant": 53582,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5359,
+            "import_initial_explicite": false,
+            "lignes_attendues": 53647,
+            "lignes_apres": 53647,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:11:35.237973+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:11:16.226234+00:00",
+      "ajouts_confirmes": 65
     },
     "contexte:06a27de6e1eff9743d687673": {
       "nom": "HELIOS D'ELA",
@@ -55261,9 +55286,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C5",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C5",
       "numero": "9",
       "numero_reconcilie_depuis_snapshot": true,
@@ -55286,7 +55311,11 @@
       "course_geny_deja_lue": true,
       "cible_equivalente_a": "contexte:546ba81624b4fb46c970b33e",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:546ba81624b4fb46c970b33e"
+      "autre_contexte_meme_nom": "contexte:546ba81624b4fb46c970b33e",
+      "rattrapage_complet_au_utc": "2026-12-02T11:11:16.226234+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:11:16.226234+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:01bd70c49694d8d6c4d25221": {
       "nom": "HELIOS D'ELA",
@@ -82566,12 +82595,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1478,
-    "cibles_restantes": 1106,
+    "cibles_completees": 1480,
+    "cibles_restantes": 1104,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1211,
+    "travaux_distincts_restants": 1210,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 783,
+    "carrieres_distinctes_a_completer": 782,
     "identifiants_sans_carriere_complete": 111,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -82579,8 +82608,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 8765,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 8830,
     "tentatives_collecte": 13,
     "captures_validees": 13,
     "captures_partielles": 0,
@@ -82588,7 +82617,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:03:30.666232+00:00",
-  "maj_utc": "2026-12-02T11:11:16.927474+00:00",
+  "maj_utc": "2026-12-02T11:11:35.256725+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 13,
@@ -84710,11 +84739,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:03:30.666232+00:00",
-    "controle_utc": "2026-12-02T11:11:16.927474+00:00",
+    "controle_utc": "2026-12-02T11:11:35.256725+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 13,
-    "chevaux_confirmes_sheets": 12,
-    "performances_ajoutees_et_confirmees_sheets": 399,
+    "chevaux_confirmes_sheets": 13,
+    "performances_ajoutees_et_confirmees_sheets": 464,
     "requetes_http_geny": 125,
     "requetes_geny_par_ressource": {
       "document": 13,
@@ -84729,8 +84758,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 67.55,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 100.37,
-    "carrieres_publiees_par_heure_cycle": 92.65,
+    "carrieres_validees_par_heure_cycle": 96.58,
+    "carrieres_publiees_par_heure_cycle": 96.58,
     "refus_geny": {
       "403": 0,
       "429": 0
