@@ -41217,7 +41217,7 @@
       "course_url": "https://www.geny.com/course/1698677/partants-pronostics",
       "numero": "2",
       "engagement": "2026-11-15_R4C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C3",
@@ -41243,7 +41243,32 @@
       "nombre_performances": 38,
       "nombre_annonce_geny": 38,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 38,
+          "cellules_actualisees": 0,
+          "lignes_source": 38,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 38,
+            "lignes_avant": 54748,
+            "cles_avant": 54748,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5475,
+            "import_initial_explicite": false,
+            "lignes_attendues": 54786,
+            "lignes_apres": 54786,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:44:20.941204+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:43:56.995547+00:00",
+      "ajouts_confirmes": 38
     },
     "contexte:a13d546efe46ee1b246b28a7": {
       "nom": "KILLY D'IRATY",
@@ -57924,9 +57949,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C3",
       "numero": "2",
       "numero_reconcilie_depuis_snapshot": true,
@@ -57949,7 +57974,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:3d440a7987ad4e82582297fb",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:3d440a7987ad4e82582297fb"
+      "autre_contexte_meme_nom": "contexte:3d440a7987ad4e82582297fb",
+      "rattrapage_complet_au_utc": "2026-12-02T11:43:56.995547+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:43:56.995547+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:df645e8eea80b7cb8c33a664": {
       "nom": "KILLY D'IRATY",
@@ -83502,12 +83531,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1530,
-    "cibles_restantes": 1054,
+    "cibles_completees": 1532,
+    "cibles_restantes": 1052,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1185,
+    "travaux_distincts_restants": 1184,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 757,
+    "carrieres_distinctes_a_completer": 756,
     "identifiants_sans_carriere_complete": 85,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -83515,8 +83544,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 9931,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 9969,
     "tentatives_collecte": 15,
     "captures_validees": 15,
     "captures_partielles": 0,
@@ -83524,7 +83553,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:34:51.499139+00:00",
-  "maj_utc": "2026-12-02T11:43:57.559067+00:00",
+  "maj_utc": "2026-12-02T11:44:20.966053+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -85646,11 +85675,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:34:51.499139+00:00",
-    "controle_utc": "2026-12-02T11:43:57.559067+00:00",
+    "controle_utc": "2026-12-02T11:44:20.966053+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 15,
-    "chevaux_confirmes_sheets": 14,
-    "performances_ajoutees_et_confirmees_sheets": 558,
+    "chevaux_confirmes_sheets": 15,
+    "performances_ajoutees_et_confirmees_sheets": 596,
     "requetes_http_geny": 145,
     "requetes_geny_par_ressource": {
       "document": 15,
@@ -85665,8 +85694,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 81.58,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 98.89,
-    "carrieres_publiees_par_heure_cycle": 92.3,
+    "carrieres_validees_par_heure_cycle": 94.83,
+    "carrieres_publiees_par_heure_cycle": 94.83,
     "refus_geny": {
       "403": 0,
       "429": 0
