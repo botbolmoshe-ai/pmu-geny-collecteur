@@ -13,9 +13,9 @@ on:
   workflow_dispatch:
     inputs:
       max_minutes:
-        description: 'Budget de collecte du passage (1 a 20 minutes)'
+        description: 'Budget de collecte du passage (1 a 30 minutes)'
         type: number
-        default: 20
+        default: 30
         required: true
       actualiser_inventaire:
         description: 'Inclure explicitement les chevaux rencontrés depuis le début du lot'
@@ -46,7 +46,7 @@ env:
 jobs:
   rattrapage:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     concurrency:
       group: pmu-donnees-production
       cancel-in-progress: false
@@ -54,12 +54,12 @@ jobs:
     steps:
       - name: Valider le budget avant de charger la collecte
         env:
-          MAX_MINUTES: ${{ inputs.max_minutes || 20 }}
+          MAX_MINUTES: ${{ inputs.max_minutes || 30 }}
         run: |
           case "$MAX_MINUTES" in
-            [1-9]|1[0-9]|20) ;;
+            [1-9]|1[0-9]|2[0-9]|30) ;;
             *)
-              echo '::error::Budget du rattrapage hors plage. Saisir un entier de 1 à 20 minutes.'
+              echo '::error::Budget du rattrapage hors plage. Saisir un entier de 1 à 30 minutes.'
               exit 2
               ;;
           esac
@@ -76,7 +76,7 @@ jobs:
           ACTUALISER_INVENTAIRE: ${{ inputs.actualiser_inventaire || false }}
           RECONCILIER_IDENTITES: ${{ inputs.reconcilier_identites || false }}
           ARCHIVES_DIAGNOSTICS: ${{ inputs.archives_diagnostics || '' }}
-          MAX_MINUTES: ${{ inputs.max_minutes || 20 }}
+          MAX_MINUTES: ${{ inputs.max_minutes || 30 }}
         run: |
           if [ "$WF03_MANUEL" != 'true' ]; then
             case "$(date +%H)" in
