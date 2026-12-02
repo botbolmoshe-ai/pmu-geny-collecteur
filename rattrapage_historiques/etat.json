@@ -40217,9 +40217,9 @@
       "course_url": "https://www.geny.com/course/1698672/partants-pronostics",
       "numero": "9",
       "engagement": "2026-11-15_R3C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C7",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2020,
@@ -40238,7 +40238,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:2a667d36739d4afca69b2383",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:2a667d36739d4afca69b2383"
+      "autre_contexte_meme_nom": "contexte:2a667d36739d4afca69b2383",
+      "rattrapage_complet_au_utc": "2026-12-02T11:16:54.631410+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:16:54.631410+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:62e0bc9dfacb362bbd905dd5": {
       "nom": "KISS PAULCA",
@@ -56482,7 +56486,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C7",
@@ -56512,7 +56516,32 @@
       "nombre_performances": 57,
       "nombre_annonce_geny": 57,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 57,
+          "cellules_actualisees": 0,
+          "lignes_source": 57,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 57,
+            "lignes_avant": 54048,
+            "cles_avant": 54048,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5405,
+            "import_initial_explicite": false,
+            "lignes_attendues": 54105,
+            "lignes_apres": 54105,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:17:13.765176+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:16:54.631410+00:00",
+      "ajouts_confirmes": 57
     },
     "contexte:2f6623282f0245c5f8d2f231": {
       "nom": "KISS PAULCA",
@@ -82890,12 +82919,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1496,
-    "cibles_restantes": 1088,
+    "cibles_completees": 1498,
+    "cibles_restantes": 1086,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1202,
+    "travaux_distincts_restants": 1201,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 774,
+    "carrieres_distinctes_a_completer": 773,
     "identifiants_sans_carriere_complete": 102,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -82903,8 +82932,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 9231,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 9288,
     "tentatives_collecte": 22,
     "captures_validees": 22,
     "captures_partielles": 0,
@@ -82912,7 +82941,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:03:30.666232+00:00",
-  "maj_utc": "2026-12-02T11:16:55.285934+00:00",
+  "maj_utc": "2026-12-02T11:17:13.784349+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 13,
@@ -85034,11 +85063,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:03:30.666232+00:00",
-    "controle_utc": "2026-12-02T11:16:55.285934+00:00",
+    "controle_utc": "2026-12-02T11:17:13.784349+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 22,
-    "chevaux_confirmes_sheets": 21,
-    "performances_ajoutees_et_confirmees_sheets": 865,
+    "chevaux_confirmes_sheets": 22,
+    "performances_ajoutees_et_confirmees_sheets": 922,
     "requetes_http_geny": 170,
     "requetes_geny_par_ressource": {
       "document": 22,
@@ -85053,8 +85082,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 115.37,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 98.43,
-    "carrieres_publiees_par_heure_cycle": 93.96,
+    "carrieres_validees_par_heure_cycle": 96.22,
+    "carrieres_publiees_par_heure_cycle": 96.22,
     "refus_geny": {
       "403": 0,
       "429": 0
