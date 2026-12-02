@@ -40389,7 +40389,7 @@
       "course_url": "https://www.geny.com/course/1698672/partants-pronostics",
       "numero": "12",
       "engagement": "2026-11-15_R3C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-29_R5C6",
@@ -40415,7 +40415,32 @@
       "nombre_performances": 42,
       "nombre_annonce_geny": 42,
       "erreur": "",
-      "derniere_performance_date": "2026-11-29"
+      "derniere_performance_date": "2026-11-29",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 42,
+          "cellules_actualisees": 0,
+          "lignes_source": 42,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 42,
+            "lignes_avant": 54281,
+            "cles_avant": 54281,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5429,
+            "import_initial_explicite": false,
+            "lignes_attendues": 54323,
+            "lignes_apres": 54323,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:36:51.751941+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:36:27.484954+00:00",
+      "ajouts_confirmes": 42
     },
     "contexte:b90a0dd4a4d154d1b5c44d62": {
       "nom": "KRISTAL DU PALAIS",
@@ -56762,9 +56787,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C7",
       "numero": "12",
       "numero_reconcilie_depuis_snapshot": true,
@@ -56787,7 +56812,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:6a9733b3a9d3d9f08b89db12",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:6a9733b3a9d3d9f08b89db12"
+      "autre_contexte_meme_nom": "contexte:6a9733b3a9d3d9f08b89db12",
+      "rattrapage_complet_au_utc": "2026-12-02T11:36:27.484954+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:36:27.484954+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:063a4d3111c1aa930bde7631": {
       "nom": "KRISTAL DU PALAIS",
@@ -83070,12 +83099,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1506,
-    "cibles_restantes": 1078,
+    "cibles_completees": 1508,
+    "cibles_restantes": 1076,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1197,
+    "travaux_distincts_restants": 1196,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 769,
+    "carrieres_distinctes_a_completer": 768,
     "identifiants_sans_carriere_complete": 97,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -83083,8 +83112,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 9464,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 9506,
     "tentatives_collecte": 3,
     "captures_validees": 3,
     "captures_partielles": 0,
@@ -83092,7 +83121,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:34:51.499139+00:00",
-  "maj_utc": "2026-12-02T11:36:28.065570+00:00",
+  "maj_utc": "2026-12-02T11:36:51.773463+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -85214,11 +85243,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:34:51.499139+00:00",
-    "controle_utc": "2026-12-02T11:36:28.065570+00:00",
+    "controle_utc": "2026-12-02T11:36:51.773463+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
-    "chevaux_confirmes_sheets": 2,
-    "performances_ajoutees_et_confirmees_sheets": 91,
+    "chevaux_confirmes_sheets": 3,
+    "performances_ajoutees_et_confirmees_sheets": 133,
     "requetes_http_geny": 74,
     "requetes_geny_par_ressource": {
       "document": 3,
@@ -85233,8 +85262,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 18.44,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 111.84,
-    "carrieres_publiees_par_heure_cycle": 74.56,
+    "carrieres_validees_par_heure_cycle": 89.79,
+    "carrieres_publiees_par_heure_cycle": 89.79,
     "refus_geny": {
       "403": 0,
       "429": 0
