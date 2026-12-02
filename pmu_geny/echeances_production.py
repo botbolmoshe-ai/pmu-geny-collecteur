@@ -89,6 +89,7 @@ def creneau_nocturne(now):
 
 FRAICHEUR_PREPARATION_NOCTURNE = timedelta(hours=24)
 PERIODE_PROGRAMME_JOUR = timedelta(minutes=30)
+PERIODE_CYCLE_GLOBAL = timedelta(minutes=45)
 
 
 def profil_preparation_disponible(cache, date, course, now):
@@ -249,7 +250,8 @@ def planifier(cache, now, force=False, date_j1=None):
     day = jour_local.isoformat()
     nuit = creneau_nocturne(now)
     dernier_cycle = instant(previous.get('dernier_global_plan_utc')) or last
-    slot = now.replace(minute=now.minute // 30 * 30, second=0, microsecond=0)
+    origine = now.astimezone(PARIS).replace(hour=7, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+    slot = origine + ((now - origine) // PERIODE_CYCLE_GLOBAL) * PERIODE_CYCLE_GLOBAL
     global_due = not nuit and (force or not dernier_cycle or not slot <= dernier_cycle <= now)
     preparation = preparation_nocturne(cache, now) if nuit else None
     secours_programme = False
@@ -270,7 +272,7 @@ def planifier(cache, now, force=False, date_j1=None):
     first, needs, upcoming = planifier_jalons(cache, day, now, reunions)
     prochain_jalon = min(upcoming).isoformat() if upcoming else None
     if not nuit:
-        upcoming.append(slot + PERIODE_PROGRAMME_JOUR)
+        upcoming.append(slot + PERIODE_CYCLE_GLOBAL)
     selection = list(dict.fromkeys(item['course'].split('_', 1)[1] for item in needs))
     from .rapprochement_reunions import planifier_rapprochements
     prochains_rapprochements = []
