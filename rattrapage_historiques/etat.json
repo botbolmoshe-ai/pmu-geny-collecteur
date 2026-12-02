@@ -28065,9 +28065,9 @@
         "PMU:2026-11-14_R3C1"
       ],
       "engagement": "2026-11-14_R3C1",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "numero": "5",
       "numero_reconcilie_depuis_snapshot": true,
       "engagement_prioritaire": "2026-11-14_R3C1",
@@ -28089,7 +28089,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:b1b2e154732cda67f449fe10",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:b1b2e154732cda67f449fe10"
+      "autre_contexte_meme_nom": "contexte:b1b2e154732cda67f449fe10",
+      "rattrapage_complet_au_utc": "2026-12-02T11:07:32.663034+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:07:32.663034+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:be8a1fae1bb348b13ce0d335": {
       "nom": "LOGAN JIEL",
@@ -43442,7 +43446,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C1",
@@ -43472,7 +43476,32 @@
       "nombre_performances": 34,
       "nombre_annonce_geny": 34,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 34,
+          "cellules_actualisees": 0,
+          "lignes_source": 34,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 34,
+            "lignes_avant": 53403,
+            "cles_avant": 53403,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5341,
+            "import_initial_explicite": false,
+            "lignes_attendues": 53437,
+            "lignes_apres": 53437,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:07:51.719507+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:07:32.663034+00:00",
+      "ajouts_confirmes": 34
     },
     "contexte:7bd9c8cf0e0d78f46ba69f69": {
       "nom": "LOGAN JIEL",
@@ -82350,12 +82379,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1466,
-    "cibles_restantes": 1118,
+    "cibles_completees": 1468,
+    "cibles_restantes": 1116,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1217,
+    "travaux_distincts_restants": 1216,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 789,
+    "carrieres_distinctes_a_completer": 788,
     "identifiants_sans_carriere_complete": 117,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -82363,8 +82392,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 8586,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 8620,
     "tentatives_collecte": 7,
     "captures_validees": 7,
     "captures_partielles": 0,
@@ -82372,7 +82401,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:03:30.666232+00:00",
-  "maj_utc": "2026-12-02T11:07:33.180708+00:00",
+  "maj_utc": "2026-12-02T11:07:51.737088+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 13,
@@ -84494,11 +84523,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:03:30.666232+00:00",
-    "controle_utc": "2026-12-02T11:07:33.180708+00:00",
+    "controle_utc": "2026-12-02T11:07:51.737088+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
-    "chevaux_confirmes_sheets": 6,
-    "performances_ajoutees_et_confirmees_sheets": 220,
+    "chevaux_confirmes_sheets": 7,
+    "performances_ajoutees_et_confirmees_sheets": 254,
     "requetes_http_geny": 96,
     "requetes_geny_par_ressource": {
       "document": 7,
@@ -84513,8 +84542,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 37.38,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 103.91,
-    "carrieres_publiees_par_heure_cycle": 89.07,
+    "carrieres_validees_par_heure_cycle": 96.53,
+    "carrieres_publiees_par_heure_cycle": 96.53,
     "refus_geny": {
       "403": 0,
       "429": 0
