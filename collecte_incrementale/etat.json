@@ -134767,7 +134767,30 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-12-03T14:40:00+00:00",
       "premier_depart_reunion_utc": "2026-12-03T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "collecte": "A_REPRENDRE",
+      "geny": {
+        "id": "2909936",
+        "nom": "Ottawa du Plessis",
+        "url_geny": "https://www.geny.com/cheval/2909936-ottawa-du-plessis/course/1702106",
+        "nationalite_geny": null,
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "id": "2909936",
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-03T04:11:05.555114+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-02T22:11:05.555130+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2026-12-03_R1C4_1/1796249460020374968/resultat.json"
+      }
     },
     "2026-12-03_R1C4_2": {
       "nom": "ODYSSEE DU FER",
@@ -138587,13 +138610,13 @@
     }
   },
   "passage_utc": "2026-12-02T21:53:13.156465+00:00",
-  "maj_utc": "2026-12-02T22:10:57.553487+00:00",
+  "maj_utc": "2026-12-02T22:11:05.573897+00:00",
   "bilan": {
     "chevaux_suivis": 4386,
-    "tentatives_collecte": 27,
+    "tentatives_collecte": 28,
     "captures_validees": 27,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4001
   },
@@ -139174,27 +139197,27 @@
   "sync_kpi_utc": "2026-12-02T08:24:56.441071+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-02T21:53:13.156465+00:00",
-    "controle_utc": "2026-12-02T22:10:57.553487+00:00",
+    "controle_utc": "2026-12-02T22:11:05.573897+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 27,
     "chevaux_confirmes_sheets": 27,
     "performances_ajoutees_et_confirmees_sheets": 1283,
-    "requetes_http_geny": 230,
+    "requetes_http_geny": 243,
     "requetes_geny_par_ressource": {
-      "document": 33,
+      "document": 36,
       "stylesheet": 2,
       "script": 66,
       "font": 3,
-      "fetch": 62,
+      "fetch": 72,
       "image": 64
     },
-    "ressources_geny_servies_du_cache_http": 1641,
+    "ressources_geny_servies_du_cache_http": 1758,
     "attente_inter_chevaux_secondes": 111.59,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 157.07,
+    "duree_acces_geny_secondes": 162.6,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 91.32,
-    "carrieres_publiees_par_heure_cycle": 91.32,
+    "carrieres_validees_par_heure_cycle": 90.64,
+    "carrieres_publiees_par_heure_cycle": 90.64,
     "refus_geny": {
       "403": 0,
       "429": 0
