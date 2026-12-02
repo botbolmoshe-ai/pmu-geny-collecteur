@@ -40125,9 +40125,9 @@
       "course_url": "https://www.geny.com/course/1698672/partants-pronostics",
       "numero": "6",
       "engagement": "2026-11-15_R3C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C7",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2020,
@@ -40146,7 +40146,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:85108f16d1fcb068af26c534",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:85108f16d1fcb068af26c534"
+      "autre_contexte_meme_nom": "contexte:85108f16d1fcb068af26c534",
+      "rattrapage_complet_au_utc": "2026-12-02T11:37:04.967979+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:37:04.967979+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:008f47e97e67715375ac6303": {
       "nom": "KENZO DE LA CRIERE",
@@ -56493,7 +56497,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C7",
@@ -56523,7 +56527,32 @@
       "nombre_performances": 35,
       "nombre_annonce_geny": 35,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 35,
+          "cellules_actualisees": 0,
+          "lignes_source": 35,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 35,
+            "lignes_avant": 54323,
+            "cles_avant": 54323,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5433,
+            "import_initial_explicite": false,
+            "lignes_attendues": 54358,
+            "lignes_apres": 54358,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:37:29.036170+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:37:04.967979+00:00",
+      "ajouts_confirmes": 35
     },
     "contexte:fef0b4ff470d76b60ecc4146": {
       "nom": "KENZO DE LA CRIERE",
@@ -83106,12 +83135,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1508,
-    "cibles_restantes": 1076,
+    "cibles_completees": 1510,
+    "cibles_restantes": 1074,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1196,
+    "travaux_distincts_restants": 1195,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 768,
+    "carrieres_distinctes_a_completer": 767,
     "identifiants_sans_carriere_complete": 96,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -83119,8 +83148,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 9506,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 9541,
     "tentatives_collecte": 4,
     "captures_validees": 4,
     "captures_partielles": 0,
@@ -83128,7 +83157,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:34:51.499139+00:00",
-  "maj_utc": "2026-12-02T11:37:05.569143+00:00",
+  "maj_utc": "2026-12-02T11:37:29.056496+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -85250,11 +85279,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:34:51.499139+00:00",
-    "controle_utc": "2026-12-02T11:37:05.569143+00:00",
+    "controle_utc": "2026-12-02T11:37:29.056496+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
-    "chevaux_confirmes_sheets": 3,
-    "performances_ajoutees_et_confirmees_sheets": 133,
+    "chevaux_confirmes_sheets": 4,
+    "performances_ajoutees_et_confirmees_sheets": 168,
     "requetes_http_geny": 80,
     "requetes_geny_par_ressource": {
       "document": 4,
@@ -85269,8 +85298,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 23.67,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 107.41,
-    "carrieres_publiees_par_heure_cycle": 80.55,
+    "carrieres_validees_par_heure_cycle": 91.4,
+    "carrieres_publiees_par_heure_cycle": 91.4,
     "refus_geny": {
       "403": 0,
       "429": 0
