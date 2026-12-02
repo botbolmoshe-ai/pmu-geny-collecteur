@@ -1,11 +1,11 @@
 {
-  "entrainement_utc": "2026-11-30T19:00:35.903408+00:00",
-  "courses": 308,
-  "lignes": 4069,
+  "entrainement_utc": "2026-12-02T21:26:17.347108+00:00",
+  "courses": 324,
+  "lignes": 4289,
   "minimum_courses": 150,
   "minimum_lignes": 1500,
-  "courses_qualifiantes": 209,
-  "observations_qualifiantes": 2747,
+  "courses_qualifiantes": 225,
+  "observations_qualifiantes": 2967,
   "seuils": {
     "PREPRODUCTION": {
       "courses": 150,
@@ -21,22 +21,22 @@
     }
   },
   "couverture": {
-    "observations": 2747,
-    "completes": 2592,
-    "completude": 0.9435748088824172,
+    "observations": 2967,
+    "completes": 2794,
+    "completude": 0.9416919447253118,
     "criteres": {
-      "Forme PMU": 2592,
-      "Historique comparable": 489,
-      "Distance": 2747,
-      "Discipline": 2747,
-      "Ferrure sourcée": 2747,
-      "Âge": 2747,
-      "Sexe": 2747,
-      "Gains": 2747,
-      "Driver": 711,
-      "Entraîneur": 498,
-      "Tandem cheval-driver": 11,
-      "Comparaison ferrures historiques": 504,
+      "Forme PMU": 2794,
+      "Historique comparable": 597,
+      "Distance": 2967,
+      "Discipline": 2967,
+      "Ferrure sourcée": 2967,
+      "Âge": 2967,
+      "Sexe": 2967,
+      "Gains": 2967,
+      "Driver": 866,
+      "Entraîneur": 584,
+      "Tandem cheval-driver": 16,
+      "Comparaison ferrures historiques": 626,
       "Avis PMU structuré": 0
     }
   },
@@ -47,20 +47,20 @@
   "rapport": "ml/experiences/20261128T195752435906Z/rapport.json",
   "modele": "regression_logistique",
   "prospective": {
-    "courses": 50,
-    "completude": 0.9130434782608695,
-    "moyenne_ml": 0.92,
-    "moyenne_direct": 0.8,
-    "taux_3_sur_3_ml": 0.02,
+    "courses": 66,
+    "completude": 0.9142857142857143,
+    "moyenne_ml": 0.9545454545454546,
+    "moyenne_direct": 0.8636363636363636,
+    "taux_3_sur_3_ml": 0.015151515151515152,
     "taux_3_sur_3_direct": 0.0,
-    "taux_au_moins_2_sur_3_ml": 0.2,
-    "taux_au_moins_2_sur_3_direct": 0.14,
+    "taux_au_moins_2_sur_3_ml": 0.21212121212121213,
+    "taux_au_moins_2_sur_3_direct": 0.16666666666666666,
     "comparaison": {
-      "courses": 50,
-      "ecart_moyen": 0.12,
+      "courses": 66,
+      "ecart_moyen": 0.09090909090909091,
       "ic95_bootstrap_par_course": [
-        -0.1,
-        0.34
+        -0.10606060606060606,
+        0.2878787878787879
       ]
     }
   },
@@ -86,168 +86,120 @@
     "courses": 150,
     "observations_totales": 3279
   },
-  "jour_paris": "2026-11-30",
-  "empreinte_donnees": "eca801244aa88a2515e28248ff47e04c9099625f168f4c6c574b677a3d88a752",
+  "jour_paris": "2026-12-02",
+  "empreinte_donnees": "1ebe21049569a4b430a3e86ad0d213e9fd235adcb16d63c38cba4e258e7e165f",
   "experimental": {
     "version_cycle": 1,
-    "empreinte_donnees": "eca801244aa88a2515e28248ff47e04c9099625f168f4c6c574b677a3d88a752",
-    "execute_utc": "2026-11-30T19:00:35.903408+00:00",
+    "empreinte_donnees": "1ebe21049569a4b430a3e86ad0d213e9fd235adcb16d63c38cba4e258e7e165f",
+    "execute_utc": "2026-12-02T21:26:17.347108+00:00",
     "statut": "EXPERIMENTAL_NON_CALIBRE_NON_DEPLOYE",
-    "courses_admissibles": 308,
-    "lignes_admissibles": 4069,
+    "courses_admissibles": 324,
+    "lignes_admissibles": 4289,
     "promotion_production": false,
-    "rapport": "ml/experiences/automatique-eca801244aa88a2515e2/rapport.json",
-    "validation_day": "2026-11-29",
-    "test_day": "2026-11-30",
-    "modele": "regression_logistique",
+    "rapport": "ml/experiences/automatique-1ebe21049569a4b430a3/rapport.json",
+    "validation_day": "2026-12-01",
+    "test_day": "2026-12-02",
+    "modele": "gradient_boosting",
     "test_ml": {
-      "courses": 16,
-      "chevaux_retrouves": 16,
-      "moyenne": 1.0,
-      "au_moins_2_sur_3": 4,
+      "courses": 8,
+      "chevaux_retrouves": 10,
+      "moyenne": 1.25,
+      "au_moins_2_sur_3": 3,
       "exact_3_sur_3": 0,
       "distribution": {
-        "0": 4,
-        "1": 8,
-        "2": 4
+        "0": 1,
+        "1": 4,
+        "2": 3
       },
       "hits_par_course": {
-        "2026-11-30_R1C1": 2,
-        "2026-11-30_R1C2": 1,
-        "2026-11-30_R1C3": 0,
-        "2026-11-30_R1C4": 1,
-        "2026-11-30_R1C5": 1,
-        "2026-11-30_R1C6": 1,
-        "2026-11-30_R1C7": 1,
-        "2026-11-30_R1C8": 0,
-        "2026-11-30_R6C1": 2,
-        "2026-11-30_R6C2": 0,
-        "2026-11-30_R6C3": 2,
-        "2026-11-30_R6C4": 1,
-        "2026-11-30_R6C5": 2,
-        "2026-11-30_R6C6": 0,
-        "2026-11-30_R6C7": 1,
-        "2026-11-30_R6C8": 1
+        "2026-12-02_R4C1": 1,
+        "2026-12-02_R4C2": 0,
+        "2026-12-02_R4C3": 1,
+        "2026-12-02_R4C4": 1,
+        "2026-12-02_R4C5": 1,
+        "2026-12-02_R4C6": 2,
+        "2026-12-02_R4C7": 2,
+        "2026-12-02_R4C8": 2
       },
       "selections": {
-        "2026-11-30_R1C1": [
-          15,
-          17,
-          10
-        ],
-        "2026-11-30_R1C2": [
-          14,
-          13,
-          7
-        ],
-        "2026-11-30_R1C3": [
+        "2026-12-02_R4C1": [
           12,
-          11,
-          13
-        ],
-        "2026-11-30_R1C4": [
-          9,
-          5,
-          7
-        ],
-        "2026-11-30_R1C5": [
-          3,
-          6,
-          9
-        ],
-        "2026-11-30_R1C6": [
-          9,
-          6,
-          12
-        ],
-        "2026-11-30_R1C7": [
-          3,
-          11,
-          5
-        ],
-        "2026-11-30_R1C8": [
-          17,
-          9,
-          10
-        ],
-        "2026-11-30_R6C1": [
           4,
-          2,
-          8
+          7
         ],
-        "2026-11-30_R6C2": [
-          3,
-          12,
-          1
+        "2026-12-02_R4C2": [
+          10,
+          5,
+          11
         ],
-        "2026-11-30_R6C3": [
-          12,
-          13,
-          16
+        "2026-12-02_R4C3": [
+          11,
+          5,
+          2
         ],
-        "2026-11-30_R6C4": [
-          6,
+        "2026-12-02_R4C4": [
+          10,
           8,
           7
         ],
-        "2026-11-30_R6C5": [
-          12,
-          14,
-          7
-        ],
-        "2026-11-30_R6C6": [
-          10,
-          3,
-          6
-        ],
-        "2026-11-30_R6C7": [
-          12,
+        "2026-12-02_R4C5": [
+          2,
           11,
-          10
-        ],
-        "2026-11-30_R6C8": [
-          12,
-          3,
           13
+        ],
+        "2026-12-02_R4C6": [
+          7,
+          10,
+          17
+        ],
+        "2026-12-02_R4C7": [
+          4,
+          1,
+          8
+        ],
+        "2026-12-02_R4C8": [
+          10,
+          6,
+          2
         ]
       }
     },
     "comparaison": {
-      "courses": 14,
-      "ecart_moyen": 0.2857142857142857,
+      "courses": 8,
+      "ecart_moyen": 0.125,
       "ic95_bootstrap_par_course": [
-        -0.2857142857142857,
-        0.8571428571428571
+        -0.25,
+        0.5
       ]
     },
     "decoupage": {
       "train": {
-        "courses": 258,
-        "lignes": 3379,
+        "courses": 308,
+        "lignes": 4069,
         "premier_depart": "2026-11-11T16:42:00+01:00",
-        "dernier_depart": "2026-11-28T18:10:00+01:00"
+        "dernier_depart": "2026-11-30T18:00:00+01:00"
       },
       "validation": {
-        "courses": 34,
-        "lignes": 463,
-        "premier_depart": "2026-11-29T10:51:00+01:00",
-        "dernier_depart": "2026-11-29T17:10:00+01:00"
+        "courses": 8,
+        "lignes": 110,
+        "premier_depart": "2026-12-01T13:55:00+01:00",
+        "dernier_depart": "2026-12-01T18:00:00+01:00"
       },
       "test": {
-        "courses": 16,
-        "lignes": 227,
-        "premier_depart": "2026-11-30T12:15:00+01:00",
-        "dernier_depart": "2026-11-30T18:00:00+01:00"
+        "courses": 8,
+        "lignes": 110,
+        "premier_depart": "2026-12-02T15:57:00+01:00",
+        "dernier_depart": "2026-12-02T19:59:00+01:00"
       }
     }
   },
   "experimental_actif": {
     "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
-    "verification_utc": "2026-11-30T19:00:35.903408+00:00",
-    "empreinte_entrainement": "6752f6ec768e4c43c04c823c12ce18f7f3140b619b77647d72b4634fe8c8675d",
-    "courses": 308,
-    "lignes": 4069,
-    "modele": "regression_logistique",
+    "verification_utc": "2026-12-02T21:26:17.347108+00:00",
+    "empreinte_entrainement": "2fde5eeb95cfe25d79e42094471c74ec939ef5eade1943958fa9350aaed939b7",
+    "courses": 324,
+    "lignes": 4289,
+    "modele": "gradient_boosting",
     "promotion_production": false,
     "schema": "pmu-podium-actif-v1",
     "variables_modele": [
@@ -314,81 +266,81 @@
     "nature": "CANDIDAT_EXPERIMENTAL_NON_CALIBRE",
     "evaluation": "A_MESURER_SUR_LES_PREVISIONS_FUTURES_ENREGISTREES",
     "couverture_variables": {
-      "courses_30j": 656,
-      "courses_60j": 656,
-      "courses_120j": 656,
-      "podiums_30j": 446,
-      "podiums_120j": 594,
-      "victoires_120j": 656,
-      "disqualifications_120j": 656,
-      "score_forme": 594,
-      "forme_30j": 446,
-      "forme_ancien": 537,
-      "jours_repos": 633,
-      "distance_m": 4069,
-      "distance_ecart_m": 633,
+      "courses_30j": 808,
+      "courses_60j": 808,
+      "courses_120j": 808,
+      "podiums_30j": 544,
+      "podiums_120j": 729,
+      "victoires_120j": 808,
+      "disqualifications_120j": 808,
+      "score_forme": 729,
+      "forme_30j": 544,
+      "forme_ancien": 659,
+      "jours_repos": 775,
+      "distance_m": 4289,
+      "distance_ecart_m": 775,
       "aptitude_hippodrome": 0,
-      "taux_podium_distance": 601,
-      "nb_partants": 2747,
-      "meteo_pluie_mm": 804,
-      "meteo_vent_kmh": 804,
-      "meteo_temperature_c": 804,
-      "meteo_humidite_pct": 804,
+      "taux_podium_distance": 730,
+      "nb_partants": 2967,
+      "meteo_pluie_mm": 1024,
+      "meteo_vent_kmh": 1024,
+      "meteo_temperature_c": 1024,
+      "meteo_humidite_pct": 1024,
       "avis_experts_score": 0,
       "info_ecurie_score": 0,
-      "driver_score": 711,
-      "entraineur_score": 498,
-      "pmu_score_direct": 3945,
-      "age_ans": 3815,
-      "gains_euros": 3815,
-      "sexe_male": 3815,
-      "sexe_femelle": 3815,
-      "sexe_hongre": 3815,
-      "ferrure_d4": 2747,
-      "ferrure_dp": 2747,
-      "ferrure_da": 2747,
-      "ferrure_p4": 2747,
-      "ferrure_pa": 2747,
-      "ferrure_pp": 2747,
-      "discipline_montee": 2747,
-      "forme_pmu_discipline": 2592,
-      "forme_geny_comparable": 489,
-      "forme_ferrure_neutre": 504,
-      "forme_ferrure_moderee": 504,
-      "forme_ferrure_actuelle": 504,
-      "chrono_comparable_mediane_sec_km": 152,
-      "chrono_comparable_nb_sorties": 152,
-      "tandem_podium_lisse": 11,
-      "tandem_courses": 11,
+      "driver_score": 866,
+      "entraineur_score": 584,
+      "pmu_score_direct": 4164,
+      "age_ans": 4035,
+      "gains_euros": 4035,
+      "sexe_male": 4035,
+      "sexe_femelle": 4035,
+      "sexe_hongre": 4035,
+      "ferrure_d4": 2967,
+      "ferrure_dp": 2967,
+      "ferrure_da": 2967,
+      "ferrure_p4": 2967,
+      "ferrure_pa": 2967,
+      "ferrure_pp": 2967,
+      "discipline_montee": 2967,
+      "forme_pmu_discipline": 2794,
+      "forme_geny_comparable": 597,
+      "forme_ferrure_neutre": 626,
+      "forme_ferrure_moderee": 626,
+      "forme_ferrure_actuelle": 626,
+      "chrono_comparable_mediane_sec_km": 181,
+      "chrono_comparable_nb_sorties": 181,
+      "tandem_podium_lisse": 16,
+      "tandem_courses": 16,
       "avis_pmu_structure": 0,
-      "position_autostart_absolue": 508,
-      "depart_autostart": 605,
-      "distance_autostart": 605,
-      "position_autostart_relative": 161,
-      "ligne_autostart": 161,
-      "forme_geny_meme_depart": 49,
-      "sorties_geny_meme_depart": 49,
-      "recul_depart_m": 1911,
-      "est_crack": 343,
-      "est_haut_potentiel": 343,
-      "sorties_geny_comparables_120j": 514,
-      "ferrures_historiques_comparees": 416
+      "position_autostart_absolue": 566,
+      "depart_autostart": 663,
+      "distance_autostart": 663,
+      "position_autostart_relative": 219,
+      "ligne_autostart": 219,
+      "forme_geny_meme_depart": 60,
+      "sorties_geny_meme_depart": 60,
+      "recul_depart_m": 2073,
+      "est_crack": 427,
+      "est_haut_potentiel": 427,
+      "sorties_geny_comparables_120j": 666,
+      "ferrures_historiques_comparees": 538
     },
-    "entrainement_utc": "2026-11-30T19:00:35.903408+00:00",
-    "dernier_label_entrainement_utc": "2026-11-30T19:00:04.524653+00:00",
-    "fichier_modele": "ml/modeles_experimentaux/6752f6ec768e4c43c04c823c12ce18f7f3140b619b77647d72b4634fe8c8675d/modele.joblib",
-    "sha256_modele": "2aa6f95924cdeab3dbf8a305434125467b01e865ea3ec4345bf1a76814aa2062",
+    "entrainement_utc": "2026-12-02T21:26:17.347108+00:00",
+    "dernier_label_entrainement_utc": "2026-12-02T21:25:42.252427+00:00",
+    "fichier_modele": "ml/modeles_experimentaux/2fde5eeb95cfe25d79e42094471c74ec939ef5eade1943958fa9350aaed939b7/modele.joblib",
+    "sha256_modele": "c35d2597f604792a1962eb157f53f85c049cf297efc3e261e93523a78933bad6",
     "execution": "ENTRAINE"
   },
   "performance_prospective": {
     "nature": "PREVISIONS_PUBLIEES_AVANT_DEPART",
-    "controle_utc": "2026-11-30T19:00:35.903408+00:00",
-    "courses": 225,
-    "moyenne_ml": 1.0444444444444445,
-    "moyenne_direct": 1.0666666666666667,
-    "ecart_ml_direct": -0.022222222222222223,
+    "controle_utc": "2026-12-02T21:26:17.347108+00:00",
+    "courses": 241,
+    "moyenne_ml": 1.045643153526971,
+    "moyenne_direct": 1.066390041493776,
+    "ecart_ml_direct": -0.02074688796680498,
     "exact_3_sur_3_ml": 3,
-    "au_moins_2_sur_3_ml": 65,
+    "au_moins_2_sur_3_ml": 70,
     "resultats": [
       {
         "course": "2026-11-17_R3C6",
@@ -3539,6 +3491,230 @@
           "ml": "18b09632f7ca7c3aa1f368dcf3ab67f114a44d36dc50a6abfc36c6ccb92a8876"
         },
         "empreinte_modele": "d6545a22dc47afe2273586bf38d7baf4b99515d26bd4862294b0f76c081a1eeb"
+      },
+      {
+        "course": "2026-12-01_R1C1",
+        "depart": "2026-12-01T13:55:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T00:29:53.403354+00:00",
+        "scores": {
+          "direct": 0,
+          "ml": 0
+        },
+        "versions": {
+          "direct": "3a01b86cf24bbea9b387af002bbca0918897e794236d0b5b9440cee0d4421ed6",
+          "ml": "664eb6dd6c7849d143d407cbd65332b4e8b5e866737c93f830247a0585ef8847"
+        },
+        "empreinte_modele": "2aa6f95924cdeab3dbf8a305434125467b01e865ea3ec4345bf1a76814aa2062"
+      },
+      {
+        "course": "2026-12-01_R1C2",
+        "depart": "2026-12-01T14:30:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T00:29:53.668231+00:00",
+        "scores": {
+          "direct": 1,
+          "ml": 1
+        },
+        "versions": {
+          "direct": "a1fe156255c80c16f9db030dab7ee4439dc476c0dce3276469d69edde4f06b44",
+          "ml": "39e89761bc27c619ef23ef7fdca87b37073a8270aea42f89d06e7553743653c0"
+        },
+        "empreinte_modele": "2aa6f95924cdeab3dbf8a305434125467b01e865ea3ec4345bf1a76814aa2062"
+      },
+      {
+        "course": "2026-12-01_R1C3",
+        "depart": "2026-12-01T15:05:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T00:29:53.912870+00:00",
+        "scores": {
+          "direct": 1,
+          "ml": 2
+        },
+        "versions": {
+          "direct": "a676c4acab666ddf618c4ce3ba8b0913212653733ae70c8448e281a6c2a0a9b3",
+          "ml": "eec2959c02d4df2b25fc5b7e1d414733b7c2ced87a554f82363742960f2b46be"
+        },
+        "empreinte_modele": "2aa6f95924cdeab3dbf8a305434125467b01e865ea3ec4345bf1a76814aa2062"
+      },
+      {
+        "course": "2026-12-01_R1C4",
+        "depart": "2026-12-01T15:40:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T00:29:54.176410+00:00",
+        "scores": {
+          "direct": 2,
+          "ml": 0
+        },
+        "versions": {
+          "direct": "0afbf108ad607dbb02e1c9314342dde2a3a4cbf2ee423e2fff4196d23d22ae6b",
+          "ml": "2add276eb3222a977b184347dc1abe9950642b29da8d23f554b4f2686993e04e"
+        },
+        "empreinte_modele": "2aa6f95924cdeab3dbf8a305434125467b01e865ea3ec4345bf1a76814aa2062"
+      },
+      {
+        "course": "2026-12-01_R1C5",
+        "depart": "2026-12-01T16:15:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T00:29:54.306328+00:00",
+        "scores": {
+          "direct": 1,
+          "ml": 2
+        },
+        "versions": {
+          "direct": "bcc79fc5aadd4de6de2e190c812109d5f5328f806246aab480406e9a2d752c31",
+          "ml": "ba9d4cf1b072a890f0ad0177baa560224fdb4e60c241fc3bf4480b27877ad705"
+        },
+        "empreinte_modele": "2aa6f95924cdeab3dbf8a305434125467b01e865ea3ec4345bf1a76814aa2062"
+      },
+      {
+        "course": "2026-12-01_R1C6",
+        "depart": "2026-12-01T16:50:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T00:29:54.701310+00:00",
+        "scores": {
+          "direct": 2,
+          "ml": 2
+        },
+        "versions": {
+          "direct": "a6dd7ac8af0a8f2cbfab9454e531c5a3416df9cfdcaeb709f02771bd20361a90",
+          "ml": "d41356c9d53b528b39626067f3cdb2ad06ea366139101d37c9a2ea879fe55907"
+        },
+        "empreinte_modele": "2aa6f95924cdeab3dbf8a305434125467b01e865ea3ec4345bf1a76814aa2062"
+      },
+      {
+        "course": "2026-12-01_R1C7",
+        "depart": "2026-12-01T17:25:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T00:29:54.904949+00:00",
+        "scores": {
+          "direct": 1,
+          "ml": 1
+        },
+        "versions": {
+          "direct": "df17b5b91a96e7a1341ecc631db36b7318a0b42619f64119b58ce993ec2cf0e2",
+          "ml": "9b634896c6dcc4dfef9d669323e1470b85b3ddb01e8668067e560fb43121a91d"
+        },
+        "empreinte_modele": "2aa6f95924cdeab3dbf8a305434125467b01e865ea3ec4345bf1a76814aa2062"
+      },
+      {
+        "course": "2026-12-01_R1C8",
+        "depart": "2026-12-01T18:00:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T00:29:55.154869+00:00",
+        "scores": {
+          "direct": 1,
+          "ml": 1
+        },
+        "versions": {
+          "direct": "b6774558d20df15198fe3d608fa759ce58bd9f0c7c7f6a9656837db91820bacc",
+          "ml": "774a46c2ebbe427b272e5cf1a54b9fbe2bec06cb746a9f6db8b8d4ca04f8a671"
+        },
+        "empreinte_modele": "2aa6f95924cdeab3dbf8a305434125467b01e865ea3ec4345bf1a76814aa2062"
+      },
+      {
+        "course": "2026-12-02_R4C1",
+        "depart": "2026-12-02T15:57:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T21:25:40.421574+00:00",
+        "scores": {
+          "direct": 1,
+          "ml": 1
+        },
+        "versions": {
+          "direct": "e216be6d087409a5647dd50e4c74000a8a9d0c9457efd57ff4a203c4d3c6b455",
+          "ml": "c4a129f2e472926f7325b1af95f8e45c4df1e31baea3c20ef31c9436350f3bc9"
+        },
+        "empreinte_modele": "311931ca4be5b974ac36d7b40cc97d41d6b3d96ceae09e6ad5340cc20eb7a537"
+      },
+      {
+        "course": "2026-12-02_R4C2",
+        "depart": "2026-12-02T16:32:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T21:25:41.021476+00:00",
+        "scores": {
+          "direct": 0,
+          "ml": 1
+        },
+        "versions": {
+          "direct": "21e9dad245fc117ef5b9e5659a517c7d0a0efce8fb564c6d68d1aaabb9b40432",
+          "ml": "a1fb7d7d43040668efb445fc2e51e4d8f89a535508193e8fc152d51d43592d9e"
+        },
+        "empreinte_modele": "311931ca4be5b974ac36d7b40cc97d41d6b3d96ceae09e6ad5340cc20eb7a537"
+      },
+      {
+        "course": "2026-12-02_R4C3",
+        "depart": "2026-12-02T17:07:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T21:25:41.253947+00:00",
+        "scores": {
+          "direct": 1,
+          "ml": 0
+        },
+        "versions": {
+          "direct": "2b2f39e731d1533660e16cdb58d11a2df5df09129b68be6503f271c6d3bb199a",
+          "ml": "a3cc7943035f8dee6299fa9e15101038938934be086ce627f8677269cc1fa9dd"
+        },
+        "empreinte_modele": "311931ca4be5b974ac36d7b40cc97d41d6b3d96ceae09e6ad5340cc20eb7a537"
+      },
+      {
+        "course": "2026-12-02_R4C4",
+        "depart": "2026-12-02T17:42:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T21:25:41.439486+00:00",
+        "scores": {
+          "direct": 2,
+          "ml": 2
+        },
+        "versions": {
+          "direct": "66de5541f9959e46a932b2793739b84f5cfa37da43139ae74cd0d143b33177d6",
+          "ml": "f1a22f23c3aa192d7c694067a92e94053c1030723c12a6e8b11bfef1af9478b9"
+        },
+        "empreinte_modele": "311931ca4be5b974ac36d7b40cc97d41d6b3d96ceae09e6ad5340cc20eb7a537"
+      },
+      {
+        "course": "2026-12-02_R4C5",
+        "depart": "2026-12-02T18:20:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T21:25:41.628218+00:00",
+        "scores": {
+          "direct": 0,
+          "ml": 0
+        },
+        "versions": {
+          "direct": "e079d737ccc915bfe76e325eb8b24ef7c43b17c9fb56f8865ddd513a1b090202",
+          "ml": "9f58ff2f197ac635d8c93de619aeccfc7162a5a0bbfffece4ac920d0630c3fb2"
+        },
+        "empreinte_modele": "311931ca4be5b974ac36d7b40cc97d41d6b3d96ceae09e6ad5340cc20eb7a537"
+      },
+      {
+        "course": "2026-12-02_R4C6",
+        "depart": "2026-12-02T18:55:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T21:25:41.811156+00:00",
+        "scores": {
+          "direct": 1,
+          "ml": 1
+        },
+        "versions": {
+          "direct": "1b3460fe196085836ded52a0cff9ec9053712328c5fb8f8e53466a0daf182fcf",
+          "ml": "5aa3f85386950c945ce12c9c2bb1a49a75778906d2cbf697f623d7d6eb80824b"
+        },
+        "empreinte_modele": "311931ca4be5b974ac36d7b40cc97d41d6b3d96ceae09e6ad5340cc20eb7a537"
+      },
+      {
+        "course": "2026-12-02_R4C7",
+        "depart": "2026-12-02T19:27:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T21:25:42.037930+00:00",
+        "scores": {
+          "direct": 1,
+          "ml": 1
+        },
+        "versions": {
+          "direct": "d76749ba9cc4276c0975b8bab66f5800a7152b25050c15ceea0a508969bba44e",
+          "ml": "3dc733dffd05c8e3615c7a9c353b980045c46fbec37d6b6d56a086eb018ef958"
+        },
+        "empreinte_modele": "311931ca4be5b974ac36d7b40cc97d41d6b3d96ceae09e6ad5340cc20eb7a537"
+      },
+      {
+        "course": "2026-12-02_R4C8",
+        "depart": "2026-12-02T19:59:00+01:00",
+        "arrivee_verifiee_utc": "2026-12-02T21:25:42.252427+00:00",
+        "scores": {
+          "direct": 2,
+          "ml": 2
+        },
+        "versions": {
+          "direct": "dd92566fcfd1f8583df705159b7d3be989bdc416b6e222da8ef612b613a006a4",
+          "ml": "8bbb39d3d76822bdcb8c7e988f4a56621f002a59144a83315f72ce9492b641d0"
+        },
+        "empreinte_modele": "311931ca4be5b974ac36d7b40cc97d41d6b3d96ceae09e6ad5340cc20eb7a537"
       }
     ],
     "rejets": [
@@ -3553,17 +3729,17 @@
     ],
     "regle_ajustement": "Réentraînement sur nouveaux labels admissibles ; choix sur validation temporelle, sans promotion sur ces seuls scores.",
     "candidat_depart": {
-      "courses": 11,
-      "direct_evaluable": 209,
+      "courses": 13,
+      "direct_evaluable": 225,
       "rejets": [],
       "statut": "EXPERIMENTAL",
-      "moyenne": 1.0909090909090908,
-      "moyenne_direct": 1.0909090909090908,
+      "moyenne": 1.0769230769230769,
+      "moyenne_direct": 1.0769230769230769,
       "ecart_moyen": 0.0,
       "exact_3_sur_3": 0,
       "au_moins_2_sur_3": 4,
       "comparaison": {
-        "courses": 11,
+        "courses": 13,
         "ecart_moyen": 0.0,
         "ic95_bootstrap_par_course": [
           0.0,
@@ -3581,7 +3757,9 @@
         "2026-11-27_R1C3": 1,
         "2026-11-29_R16C4": 2,
         "2026-11-29_R5C3": 1,
-        "2026-11-29_R8C7": 2
+        "2026-11-29_R8C7": 2,
+        "2026-12-01_R1C8": 1,
+        "2026-12-02_R4C3": 1
       },
       "scores_direct_par_course": {
         "2026-11-19_R4C2": 2,
@@ -3594,7 +3772,9 @@
         "2026-11-27_R1C3": 1,
         "2026-11-29_R16C4": 2,
         "2026-11-29_R5C3": 1,
-        "2026-11-29_R8C7": 2
+        "2026-11-29_R8C7": 2,
+        "2026-12-01_R1C8": 1,
+        "2026-12-02_R4C3": 1
       }
     }
   }
