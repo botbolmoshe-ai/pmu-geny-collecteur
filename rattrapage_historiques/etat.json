@@ -38240,9 +38240,9 @@
       "course_url": "https://www.geny.com/course/1698673/partants-pronostics",
       "numero": "2",
       "engagement": "2026-11-15_R3C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-29_R5C8",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2021,
@@ -38259,7 +38259,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:2bdb897d91eb2b9ffb968f70",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:2bdb897d91eb2b9ffb968f70"
+      "autre_contexte_meme_nom": "contexte:2bdb897d91eb2b9ffb968f70",
+      "rattrapage_complet_au_utc": "2026-12-02T11:10:01.815232+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:10:01.815232+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:ead08027b48af6f324d9b73d": {
       "nom": "LIBERTINE DE FRECA",
@@ -54173,7 +54177,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C3",
@@ -54201,7 +54205,32 @@
       "nombre_performances": 31,
       "nombre_annonce_geny": 31,
       "erreur": "",
-      "derniere_performance_date": "2026-11-29"
+      "derniere_performance_date": "2026-11-29",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 31,
+          "cellules_actualisees": 0,
+          "lignes_source": 31,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 31,
+            "lignes_avant": 53525,
+            "cles_avant": 53525,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5353,
+            "import_initial_explicite": false,
+            "lignes_attendues": 53556,
+            "lignes_apres": 53556,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:10:20.303885+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:10:01.815232+00:00",
+      "ajouts_confirmes": 31
     },
     "contexte:005800e510adac596a3723a8": {
       "nom": "LIBERTINE DE FRECA",
@@ -82494,12 +82523,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1474,
-    "cibles_restantes": 1110,
+    "cibles_completees": 1476,
+    "cibles_restantes": 1108,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1213,
+    "travaux_distincts_restants": 1212,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 785,
+    "carrieres_distinctes_a_completer": 784,
     "identifiants_sans_carriere_complete": 113,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -82507,8 +82536,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 8708,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 8739,
     "tentatives_collecte": 11,
     "captures_validees": 11,
     "captures_partielles": 0,
@@ -82516,7 +82545,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:03:30.666232+00:00",
-  "maj_utc": "2026-12-02T11:10:02.289715+00:00",
+  "maj_utc": "2026-12-02T11:10:20.322551+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 13,
@@ -84638,11 +84667,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:03:30.666232+00:00",
-    "controle_utc": "2026-12-02T11:10:02.289715+00:00",
+    "controle_utc": "2026-12-02T11:10:20.322551+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 11,
-    "chevaux_confirmes_sheets": 10,
-    "performances_ajoutees_et_confirmees_sheets": 342,
+    "chevaux_confirmes_sheets": 11,
+    "performances_ajoutees_et_confirmees_sheets": 373,
     "requetes_http_geny": 114,
     "requetes_geny_par_ressource": {
       "document": 11,
@@ -84657,8 +84686,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 57.24,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 101.12,
-    "carrieres_publiees_par_heure_cycle": 91.93,
+    "carrieres_validees_par_heure_cycle": 96.67,
+    "carrieres_publiees_par_heure_cycle": 96.67,
     "refus_geny": {
       "403": 0,
       "429": 0
