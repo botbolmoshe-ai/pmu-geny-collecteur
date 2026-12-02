@@ -900,6 +900,8 @@ def main():
     parser.add_argument('--max-chevaux',type=int)
     parser.add_argument('--publier',action='store_true')
     parser.add_argument('--nocturne',action='store_true')
+    parser.add_argument('--manuel', action='store_true',
+                        help='WF03 manuel : verrou GitHub effectif, sans réservation théorique PMU')
     parser.add_argument('--dedie', action='store_true',
                         help='Préserver aussi la priorité de la collecte incrémentale en attente')
     parser.add_argument('--local',action='store_true', help='Réconciliation et publication sans requête Geny')
@@ -919,8 +921,14 @@ def main():
         if args.nocturne and not maintenance and inc.lire(cache / QUEUE).get('statut') == 'TERMINE':
             print('RATTRAPAGE_DEJA_TERMINE', flush=True)
             return
+        if args.manuel and not (args.dedie and os.getenv('GITHUB_ACTIONS') == 'true'
+                               and os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch'
+                               and os.getenv('WF03_MANUEL') == 'true'):
+            raise SystemExit('Mode manuel réservé au workflow dédié sous verrou GitHub')
         verifier_echeances = motif_pause_collecte_nocturne if args.nocturne else besoin_pmu
         def controle_pmu():
+            if args.manuel:
+                return None  # Les verrous de workflow et de publication sont déjà détenus.
             now = datetime.now(inc.UTC)
             if not inc.nuit_collecte(now):
                 return verifier_echeances(cache, now) or priorite_production()
@@ -929,6 +937,8 @@ def main():
             return verifier_echeances(cache, now)
 
         def controle_fond():
+            if args.manuel:
+                return 'COOLDOWN_GENY_GLOBAL' if pause_geny_active(cache, datetime.now(inc.UTC)) else None
             return controle_pmu() or autoriser_fond(cache,datetime.now(inc.UTC), reserve=not args.nocturne,
                 nocturne=args.nocturne, diagnostic=Path('resultats/rattrapage/ordonnancement_fond.json'))
 
@@ -1077,7 +1087,7 @@ def main():
         state=inc.run(cache,max_minutes=restant,max_chevaux=args.max_chevaux,
                       publier=True,mode='rattrapage',nocturne=args.nocturne,
                       stop_requested=controle_fond,
-                      creneau_reserve=lambda: inc.lire(Path('resultats/rattrapage/ordonnancement_fond.json')).get('creneau_reserve'))
+                      creneau_reserve=None if args.manuel else lambda: inc.lire(Path('resultats/rattrapage/ordonnancement_fond.json')).get('creneau_reserve'))
         if args.nocturne:
             suivre(state, state['motif_fin_passage'])
             persister_etat(cache, state)
