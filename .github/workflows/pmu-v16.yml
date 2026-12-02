@@ -99,7 +99,7 @@ jobs:
     needs: controle-echeances
     if: always() && !cancelled() && (github.event_name != 'schedule' || needs.controle-echeances.outputs.executer == 'true' || needs.controle-echeances.result == 'failure')
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     concurrency:
       group: pmu-donnees-production
       cancel-in-progress: false
@@ -279,7 +279,7 @@ jobs:
           # Même chemin que le worker permanent, aucune ancienne collecte par lots.
           python -m pip install -q google-auth==2.43.0 requests
           python -m pmu_geny.historiques_incrementaux --cache cache_pmu \
-            --max-minutes 15 --publier
+            --max-minutes 25 --publier
       - name: Verifier les non-partants d'apres une consultation confirmee de PMU
         if: steps.plan.outputs.executer == 'true' && (inputs.mode == 'controle_np')
         shell: bash
