@@ -66874,7 +66874,19 @@
         "nom_pmu": "LORD DES SOURCES"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-02T21:30:02.030345+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-02T15:30:02.030359+00:00",
+        "statut": "DONNEES_INCOHERENTES",
+        "motifs": [
+          "LIGNES_IDENTIQUES_REPETEES:1"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/contexte_99dba2f28c0ee16ac9b6b2e6/1796225395641712705/resultat.json"
+      }
     },
     "contexte:4d05da78095ab2a687bb146c": {
       "nom": "LORD MIL",
@@ -84310,14 +84322,14 @@
     "identites_a_verifier": 0,
     "synchronisations_en_attente": 0,
     "ajouts_confirmes": 10875,
-    "tentatives_collecte": 14,
+    "tentatives_collecte": 15,
     "captures_validees": 14,
     "captures_partielles": 0,
-    "collectes_rejetees": 0
+    "collectes_rejetees": 1
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T15:19:29.673794+00:00",
-  "maj_utc": "2026-12-02T15:29:52.916276+00:00",
+  "maj_utc": "2026-12-02T15:30:02.052809+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 14,
@@ -86423,27 +86435,27 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T15:19:29.673794+00:00",
-    "controle_utc": "2026-12-02T15:29:52.916276+00:00",
+    "controle_utc": "2026-12-02T15:30:02.052809+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 14,
     "chevaux_confirmes_sheets": 14,
     "performances_ajoutees_et_confirmees_sheets": 478,
-    "requetes_http_geny": 130,
+    "requetes_http_geny": 135,
     "requetes_geny_par_ressource": {
-      "document": 14,
+      "document": 15,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 28,
-      "image": 31
+      "fetch": 30,
+      "image": 33
     },
-    "ressources_geny_servies_du_cache_http": 742,
+    "ressources_geny_servies_du_cache_http": 799,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 84.98,
+    "duree_acces_geny_secondes": 91.36,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 80.87,
-    "carrieres_publiees_par_heure_cycle": 80.87,
+    "carrieres_validees_par_heure_cycle": 79.7,
+    "carrieres_publiees_par_heure_cycle": 79.7,
     "refus_geny": {
       "403": 0,
       "429": 0
