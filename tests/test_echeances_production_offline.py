@@ -56,9 +56,10 @@ class EcheancesTests(unittest.TestCase):
                 'numeros': [h['numero'] for h in document['top3']]}
         return e.enregistrer_publication(self.cache, now, plan, True, sheets=proof)
 
-    def test_tick_leger_puis_cycle_global_par_demi_heure(self):
+    def test_tick_leger_puis_cycle_global_par_45_minutes(self):
         self.assertEqual(e.planifier(self.cache,self.now)['mode'],'ATTENTE')
         self.assertEqual(e.planifier(self.cache,self.now,force=True)['mode'],'GLOBAL')
+        self.assertFalse(e.planifier(self.cache,self.now+timedelta(minutes=29))['global_du'])
         self.assertTrue(e.planifier(self.cache,self.now+timedelta(minutes=30))['global_du'])
         self.assertEqual(e.planifier(self.cache,self.now+timedelta(hours=1))['mode'],'JALONS')
 
@@ -188,7 +189,7 @@ class EcheancesTests(unittest.TestCase):
             'publication_complete': True, 'streamlit': True,
         })
         e.sauver(self.cache / 'sources_pmu/programme_2026-11-17.json', {'programme': []})
-        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 20)
+        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 30)
         e.sauver(self.cache / 'sources_pmu/programme_2026-11-17.json', {'programme': [{
             'code': 'R1C1', 'depart': (now - timedelta(minutes=18)).isoformat(),
         }]})
@@ -201,7 +202,7 @@ class EcheancesTests(unittest.TestCase):
         self.mark_preparation(now)
         plan = e.planifier(self.cache, now)
         self.assertEqual(plan['mode'], 'BILAN')
-        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 20)
+        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 30)
         collecte = e.plan_collecte(self.cache, now, nocturne=True, independante=True)
         self.assertTrue(collecte['geny'])
         self.assertTrue(collecte['secours_pmu'])
@@ -223,7 +224,7 @@ class EcheancesTests(unittest.TestCase):
         })
         self.assertEqual(e.planifier(self.cache, now)['rapprochements_dus'][0]['reunion'], key)
         self.assertFalse(e.protection_jalons(self.cache, now))
-        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 20)
+        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 30)
 
     def test_relecture_sheets_justifie_la_version_avant_depart(self):
         now = self.now + timedelta(minutes=60)
