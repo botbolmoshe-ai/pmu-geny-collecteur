@@ -59,8 +59,8 @@ class EcheancesTests(unittest.TestCase):
     def test_tick_leger_puis_cycle_global_par_45_minutes(self):
         self.assertEqual(e.planifier(self.cache,self.now)['mode'],'ATTENTE')
         self.assertEqual(e.planifier(self.cache,self.now,force=True)['mode'],'GLOBAL')
-        self.assertFalse(e.planifier(self.cache,self.now+timedelta(minutes=29))['global_du'])
-        self.assertTrue(e.planifier(self.cache,self.now+timedelta(minutes=30))['global_du'])
+        self.assertFalse(e.planifier(self.cache,self.now+timedelta(minutes=44))['global_du'])
+        self.assertTrue(e.planifier(self.cache,self.now+timedelta(minutes=45))['global_du'])
         self.assertEqual(e.planifier(self.cache,self.now+timedelta(hours=1))['mode'],'JALONS')
 
     def test_programme_de_jour_actualise_sans_recalculer_ni_prioriser_le_secours_trop_tot(self):
