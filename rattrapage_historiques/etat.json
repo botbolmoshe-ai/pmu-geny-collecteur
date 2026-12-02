@@ -40589,9 +40589,9 @@
       "course_url": "https://www.geny.com/course/1698672/partants-pronostics",
       "numero": "17",
       "engagement": "2026-11-15_R3C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C7",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2020,
@@ -40610,7 +40610,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:94dcc7416791951825eeb23b",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:94dcc7416791951825eeb23b"
+      "autre_contexte_meme_nom": "contexte:94dcc7416791951825eeb23b",
+      "rattrapage_complet_au_utc": "2026-12-02T11:38:19.779570+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:38:19.779570+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:2ae32cc4dffb670cd099d1ac": {
       "nom": "OFORTUNA",
@@ -57055,7 +57059,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C7",
@@ -57085,7 +57089,32 @@
       "nombre_performances": 35,
       "nombre_annonce_geny": 35,
       "erreur": "",
-      "derniere_performance_date": "2026-11-27"
+      "derniere_performance_date": "2026-11-27",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 35,
+          "cellules_actualisees": 0,
+          "lignes_source": 35,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 35,
+            "lignes_avant": 54400,
+            "cles_avant": 54400,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5440,
+            "import_initial_explicite": false,
+            "lignes_attendues": 54435,
+            "lignes_apres": 54435,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:38:43.519150+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:38:19.779570+00:00",
+      "ajouts_confirmes": 35
     },
     "contexte:2c26b020653d0b63db890e8e": {
       "nom": "OFORTUNA",
@@ -83178,12 +83207,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1512,
-    "cibles_restantes": 1072,
+    "cibles_completees": 1514,
+    "cibles_restantes": 1070,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1194,
+    "travaux_distincts_restants": 1193,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 766,
+    "carrieres_distinctes_a_completer": 765,
     "identifiants_sans_carriere_complete": 94,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -83191,8 +83220,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 9583,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 9618,
     "tentatives_collecte": 6,
     "captures_validees": 6,
     "captures_partielles": 0,
@@ -83200,7 +83229,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:34:51.499139+00:00",
-  "maj_utc": "2026-12-02T11:38:20.310454+00:00",
+  "maj_utc": "2026-12-02T11:38:43.537725+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -85322,11 +85351,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:34:51.499139+00:00",
-    "controle_utc": "2026-12-02T11:38:20.310454+00:00",
+    "controle_utc": "2026-12-02T11:38:43.537725+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
-    "chevaux_confirmes_sheets": 5,
-    "performances_ajoutees_et_confirmees_sheets": 210,
+    "chevaux_confirmes_sheets": 6,
+    "performances_ajoutees_et_confirmees_sheets": 245,
     "requetes_http_geny": 91,
     "requetes_geny_par_ressource": {
       "document": 6,
@@ -85341,8 +85370,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 34.03,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 103.44,
-    "carrieres_publiees_par_heure_cycle": 86.2,
+    "carrieres_validees_par_heure_cycle": 93.09,
+    "carrieres_publiees_par_heure_cycle": 93.09,
     "refus_geny": {
       "403": 0,
       "429": 0
