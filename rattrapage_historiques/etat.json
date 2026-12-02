@@ -41474,7 +41474,7 @@
       "course_url": "https://www.geny.com/course/1698677/partants-pronostics",
       "numero": "8",
       "engagement": "2026-11-15_R4C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C3",
@@ -41500,7 +41500,32 @@
       "nombre_performances": 58,
       "nombre_annonce_geny": 58,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 58,
+          "cellules_actualisees": 0,
+          "lignes_source": 58,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 58,
+            "lignes_avant": 54917,
+            "cles_avant": 54917,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5492,
+            "import_initial_explicite": false,
+            "lignes_attendues": 54975,
+            "lignes_apres": 54975,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:46:51.768789+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:46:27.590054+00:00",
+      "ajouts_confirmes": 58
     },
     "contexte:0cdeaf469b8b075513f47e76": {
       "nom": "KADOR DES TITHAIS",
@@ -58259,9 +58284,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C3",
       "numero": "8",
       "numero_reconcilie_depuis_snapshot": true,
@@ -58284,7 +58309,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:5d711db2677dde7b4afb4b24",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:5d711db2677dde7b4afb4b24"
+      "autre_contexte_meme_nom": "contexte:5d711db2677dde7b4afb4b24",
+      "rattrapage_complet_au_utc": "2026-12-02T11:46:27.590054+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:46:27.590054+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:df271c7afdb03f17649e9965": {
       "nom": "KADOR DES TITHAIS",
@@ -83646,12 +83675,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1538,
-    "cibles_restantes": 1046,
+    "cibles_completees": 1540,
+    "cibles_restantes": 1044,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1181,
+    "travaux_distincts_restants": 1180,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 753,
+    "carrieres_distinctes_a_completer": 752,
     "identifiants_sans_carriere_complete": 81,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -83659,8 +83688,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 10100,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 10158,
     "tentatives_collecte": 19,
     "captures_validees": 19,
     "captures_partielles": 0,
@@ -83668,7 +83697,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:34:51.499139+00:00",
-  "maj_utc": "2026-12-02T11:46:28.322627+00:00",
+  "maj_utc": "2026-12-02T11:46:51.788540+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -85790,11 +85819,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:34:51.499139+00:00",
-    "controle_utc": "2026-12-02T11:46:28.322627+00:00",
+    "controle_utc": "2026-12-02T11:46:51.788540+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 19,
-    "chevaux_confirmes_sheets": 18,
-    "performances_ajoutees_et_confirmees_sheets": 727,
+    "chevaux_confirmes_sheets": 19,
+    "performances_ajoutees_et_confirmees_sheets": 785,
     "requetes_http_geny": 165,
     "requetes_geny_par_ressource": {
       "document": 19,
@@ -85809,8 +85838,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 103.1,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 98.16,
-    "carrieres_publiees_par_heure_cycle": 92.99,
+    "carrieres_validees_par_heure_cycle": 94.96,
+    "carrieres_publiees_par_heure_cycle": 94.96,
     "refus_geny": {
       "403": 0,
       "429": 0
