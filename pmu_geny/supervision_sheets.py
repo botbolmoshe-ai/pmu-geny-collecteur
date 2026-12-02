@@ -250,6 +250,27 @@ def lignes_supervision(cache, now):
         CONTROLE, 'Anomalies détectées lors du dernier contrôle de production.',
         last=report.get('controle_utc'), mesure=sum(status.values()),
         motif=' · '.join(f'{motif} ({n})' for motif, n in sorted(status.items())))
+    journal = fichier(local_day)
+    cycles = lire(cache / journal).get('cycles', {})
+    if cycles:
+        run, cycle = max(cycles.items(), key=lambda item: item[1]['fin_utc'])
+        debut = instant(cycle.get('debut_job_utc'))
+        plan_utc = instant(cycle['plan_utc'])
+        lecture = instant(cycle.get('lecture_sheets_utc'))
+        certification = instant(cycle.get('certification_utc'))
+        fin = instant(cycle['fin_utc'])
+        attente = cycle.get('attente_job_secondes')
+        durees = (
+            ('file Actions', attente),
+            ('job jusqu’au bilan', (fin - debut).total_seconds() if debut else None),
+            ('plan jusqu’à relecture', (lecture - plan_utc).total_seconds() if lecture and plan_utc else None),
+            ('relecture jusqu’à certification', (certification - lecture).total_seconds() if lecture and certification else None),
+        )
+        mesures = ' · '.join(f'{label} {valeur:.0f} s' for label, valeur in durees if valeur is not None and valeur >= 0)
+        if mesures:
+            add('Supervision', 'Temps du dernier cycle PMU', cycle['mode'], str(journal),
+                'Temps observés depuis la création Actions, le démarrage du job et les preuves Sheets.',
+                last=fin, mesure=mesures, motif=f'Exécution {run.split(".", 1)[0]}')
     veille = fichier(local_day - timedelta(days=1))
     retrospect = lire(cache/veille)
     if retrospect.get('cloture_utc'):

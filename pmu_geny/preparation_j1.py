@@ -85,6 +85,7 @@ def controler(cache, obligation, now, preuve, *, streamlit=None):
         motifs['STREAMLIT_NON_VERIFIE'] += 1
     return {
         'date': date, 'creneau': obligation['creneau'], 'controle_utc': now.isoformat(),
+        'lecture_sheets_utc': preuve.get('lecture_utc') if publication_complete else None,
         'publication_complete': publication_complete, 'pret': not motifs, 'motifs': dict(motifs),
         'courses_attendues': len(courses), 'partants_attendus': attendus, 'partants_pmu': captures,
         'courses_pmu_a_reprendre': manquants, 'historiques': couverture,
@@ -106,8 +107,8 @@ def main():
     ancien = lire(path)
     if ancienne_publication := ancien.get('premiere_publication_utc'):
         report['premiere_publication_utc'] = ancienne_publication
-    elif report['publication_complete']:
-        report['premiere_publication_utc'] = report['controle_utc']
+    elif report['lecture_sheets_utc']:
+        report['premiere_publication_utc'] = report['lecture_sheets_utc']
     precedent = ancien.get('controle_21h')
     if precedent or obligation['controle_21h']:
         report['controle_21h'] = precedent or dict(report)

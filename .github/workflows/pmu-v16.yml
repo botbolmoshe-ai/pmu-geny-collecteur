@@ -429,7 +429,11 @@ jobs:
           PMU_BILAN_PUBLICATION: ${{ steps.publication.conclusion }}
           PMU_BILAN_CERTIFICATION: ${{ steps.certification.conclusion }}
           PMU_BILAN_PERSISTANCE: ${{ steps.persistance_preuves.conclusion }}
-        run: python -m pmu_geny.retrospective_production
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export PMU_CREATION_RUN="$(timeout 8s gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)" || true
+          export PMU_DEBUT_JOB="$(timeout 8s gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" --jq '.jobs[] | select(.name == "traiter-course") | .started_at')" || true
+          python -m pmu_geny.retrospective_production
       - name: Conserver les preuves meme si le controle fonctionnel echoue
         id: persistance_finale
         if: always() && steps.plan.outputs.executer == 'true'

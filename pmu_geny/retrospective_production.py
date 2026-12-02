@@ -4,7 +4,7 @@ from datetime import date, datetime, timedelta, timezone
 import os
 from pathlib import Path
 
-from .echeances_production import PERIODE_CONTROLE, PHASES, instant, lire, reunions_du_jour, sauver
+from .echeances_production import PARIS, PERIODE_CONTROLE, PHASES, fichier_j1, instant, lire, reunions_du_jour, sauver
 from .rapprochement_reunions import rapprochement_termine, suivi_reunion
 
 DOSSIER = Path('qualite/retrospectives')
@@ -52,7 +52,7 @@ def enregistrer_courses_relues(cache, identifiant, record, run_id):
         sauver(path, {**bilan, 'courses': {**courses, **updates}})
 
 
-def enregistrer_cycle(cache, plan, now, *, run_id, tentative, source, etapes):
+def enregistrer_cycle(cache, plan, now, *, run_id, tentative, source, etapes, horodatages=None):
     jour = plan['date']
     rapport = lire(cache/'qualite/dernier_controle_production.json')
     if rapport.get('plan', {}).get('plan_utc') != plan.get('plan_utc'):
@@ -72,6 +72,8 @@ def enregistrer_cycle(cache, plan, now, *, run_id, tentative, source, etapes):
         'rapprochements_reportes': [r['reunion'] for r in plan.get('rapprochements_differes', [])],
         'rapprochements': rapport.get('rapprochements', []),
         'publication_reussie': rapport.get('publication_reussie'),
+        'certification_utc': rapport.get('controle_utc'),
+        'preparation_j1': None,
         'erreurs': dict(Counter(e['motif'] for e in rapport.get('erreurs', []))),
         'etapes': etapes,
     }
@@ -79,6 +81,9 @@ def enregistrer_cycle(cache, plan, now, *, run_id, tentative, source, etapes):
     if preparation:
         diagnostic = lire(cache/'sources_pmu'/f'diagnostic_{preparation}.json')
         cycle['preparation'] = {champ: diagnostic.get(champ) for champ in ('date', 'statut', 'horodatage_utc')}
+    if plan['mode'] == 'PREPARATION_J1':
+        cycle['preparation_j1'] = lire(cache / fichier_j1(plan['preparation_j1']['date']))
+    cycle.update(horodatages or {})
     registre = lire(cache/fichier(jour))
     registre.setdefault('cycles', {})[f'{run_id}.{tentative}'] = cycle
     sauver(cache/fichier(jour), registre)
@@ -136,6 +141,20 @@ def cloturer(cache, jour, now):
     globaux = [c for c in cycles.values() if c['global'].get('statut') == 'PUBLIE']
     if not globaux:
         alertes.append('GLOBAL_J_J1_NON_PROUVE')
+    if any('preparation_j1' in cycle for cycle in cycles.values()):
+        lendemain = date.fromisoformat(jour) + timedelta(days=1)
+        echeance = datetime.fromisoformat(f'{jour}T21:00:00').replace(tzinfo=PARIS)
+        j1 = lire(cache / fichier_j1(lendemain))
+        controle = j1.get('controle_21h', {})
+        premiere = instant(j1.get('premiere_publication_utc'))
+        if not (premiere and premiere <= echeance):
+            alertes.append('J1_NON_PROUVE_AVANT_21H')
+        if not (controle.get('publication_complete') and controle.get('streamlit')):
+            alertes.append('CONTROLE_J1_21H_NON_PROUVE')
+        bilan['preparation_j1'] = {
+            'date': lendemain.isoformat(), 'premiere_publication_utc': j1.get('premiere_publication_utc'),
+            'controle_21h': controle,
+        }
     echecs = {key: cycle['erreurs'] for key, cycle in cycles.items() if cycle['erreurs']}
     preuve_vues = bilan.get('verification_vues', {})
     if (not all(preuve_vues.get(champ) for champ in ('sheets', 'streamlit', 'integrite'))
@@ -172,8 +191,18 @@ def main():
            (event == 'workflow_dispatch' and os.environ['GITHUB_ACTOR'] == 'github-actions[bot]'))
     source = 'AUTOMATIQUE' if auto else 'MANUEL_OU_NON_ATTESTE'
     if plan['mode'] != 'BILAN':
+        creation = instant(os.getenv('PMU_CREATION_RUN'))
+        debut = instant(os.getenv('PMU_DEBUT_JOB'))
+        preuves = lire('resultats/synchronisation/preuves_top3.json')
+        lecture = instant(preuves.get('lecture_utc'))
+        horodatages = {
+            'creation_run_utc': creation.isoformat() if creation else None,
+            'debut_job_utc': debut.isoformat() if debut else None,
+            'attente_job_secondes': (debut - creation).total_seconds() if creation and debut and debut >= creation else None,
+            'lecture_sheets_utc': lecture.isoformat() if lecture else None,
+        }
         enregistrer_cycle(cache, plan, now, run_id=os.environ['GITHUB_RUN_ID'],
-                          tentative=tentative, source=source,
+                          tentative=tentative, source=source, horodatages=horodatages,
                           etapes={champ: os.environ[f'PMU_BILAN_{champ.upper()}'] for champ in
                                   ('cycle', 'publication', 'certification', 'persistance')})
     if jour_bilan := plan.get('date_bilan'):
