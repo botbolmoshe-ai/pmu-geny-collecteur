@@ -74,14 +74,14 @@ class RecensementTests(unittest.TestCase):
                     patch.object(inc, 'run', return_value={'bilan': {},
                                      'motif_fin_passage': 'ECHEANCE_PMU_PRIORITAIRE'}):
                 horloge.now.return_value = maintenant
-                for age, secours in ((31, 'true'), (4, 'false')):
+                for age, secours in ((46, 'true'), (31, 'false'), (4, 'false')):
                     with self.subTest(age=age):
                         inc.ecrire(cache/'orchestration/production_etat.json', {
                             'dernier_global_publie_utc': (maintenant-timedelta(minutes=age)).isoformat()})
                         inc.ecrire(cache/'sources_pmu/programme_2026-11-28.json', {
                             'date_controle_utc': maintenant.isoformat()})
                         self.assertEqual(echeances.besoin_pmu(cache, maintenant),
-                                         'ECHEANCE_PMU_PRIORITAIRE' if age == 31 else None)
+                                         'ECHEANCE_PMU_PRIORITAIRE' if secours == 'true' else None)
                         sortie.write_text('')
                         inc.main()
                         self.assertIn(f'secours_pmu={secours}\n', sortie.read_text())

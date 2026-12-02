@@ -190,7 +190,8 @@ def main():
     event = os.environ['GITHUB_EVENT_NAME']
     tentative = os.environ['GITHUB_RUN_ATTEMPT']
     auto = tentative == '1' and (event == 'schedule' or
-           (event == 'workflow_dispatch' and os.environ['GITHUB_ACTOR'] == 'github-actions[bot]'))
+           (event == 'workflow_dispatch' and (os.environ['GITHUB_ACTOR'] == 'github-actions[bot]' or
+            os.getenv('PMU_MINUTEUR_EXTERNE') == 'true')))
     source = 'AUTOMATIQUE' if auto else 'MANUEL_OU_NON_ATTESTE'
     if plan['mode'] != 'BILAN':
         creation = instant(os.getenv('PMU_CREATION_RUN'))
@@ -198,6 +199,7 @@ def main():
         preuves = lire('resultats/synchronisation/preuves_top3.json')
         lecture = instant(preuves.get('lecture_utc'))
         horodatages = {
+            'origine_declenchement': ('EXTERNE_DECLARE' if event == 'workflow_dispatch' and os.getenv('PMU_MINUTEUR_EXTERNE') == 'true' else event),
             'creation_run_utc': creation.isoformat() if creation else None,
             'debut_job_utc': debut.isoformat() if debut else None,
             'attente_job_secondes': (debut - creation).total_seconds() if creation and debut and debut >= creation else None,
