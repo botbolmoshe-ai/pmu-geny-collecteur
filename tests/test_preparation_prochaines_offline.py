@@ -104,9 +104,9 @@ class PreparationTests(unittest.TestCase):
         premiere, seconde = [appel.kwargs for appel in collecter.call_args_list]
         self.assertTrue(premiere['manquants_seulement'])
         self.assertTrue(premiere['prochains_depart'])
-        self.assertEqual(premiere['max_minutes'], 15)
+        self.assertEqual(premiere['max_minutes'], 20)
         self.assertEqual(seconde['mode'], 'rattrapage')
-        self.assertEqual(seconde['max_minutes'], 5)
+        self.assertEqual(seconde['max_minutes'], 10)
 
     def test_course_deja_partie_exclue_meme_si_jour_identique(self):
         e,k=self.course('R1C1','2026-11-16T12:00:00+01:00');s=self.state(e,k)

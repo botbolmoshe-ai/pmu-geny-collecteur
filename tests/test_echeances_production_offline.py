@@ -188,7 +188,7 @@ class EcheancesTests(unittest.TestCase):
             'publication_complete': True, 'streamlit': True,
         })
         e.sauver(self.cache / 'sources_pmu/programme_2026-11-17.json', {'programme': []})
-        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 15)
+        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 20)
         e.sauver(self.cache / 'sources_pmu/programme_2026-11-17.json', {'programme': [{
             'code': 'R1C1', 'depart': (now - timedelta(minutes=18)).isoformat(),
         }]})
@@ -201,7 +201,7 @@ class EcheancesTests(unittest.TestCase):
         self.mark_preparation(now)
         plan = e.planifier(self.cache, now)
         self.assertEqual(plan['mode'], 'BILAN')
-        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 15)
+        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 20)
         collecte = e.plan_collecte(self.cache, now, nocturne=True, independante=True)
         self.assertTrue(collecte['geny'])
         self.assertTrue(collecte['secours_pmu'])
@@ -223,7 +223,7 @@ class EcheancesTests(unittest.TestCase):
         })
         self.assertEqual(e.planifier(self.cache, now)['rapprochements_dus'][0]['reunion'], key)
         self.assertFalse(e.protection_jalons(self.cache, now))
-        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 15)
+        self.assertEqual(e.budget_collecte_nocturne(self.cache, now), 20)
 
     def test_relecture_sheets_justifie_la_version_avant_depart(self):
         now = self.now + timedelta(minutes=60)
