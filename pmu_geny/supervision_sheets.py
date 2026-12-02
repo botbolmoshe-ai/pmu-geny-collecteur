@@ -12,7 +12,7 @@ from .perimetre_production import perimetre_du_jour
 from .echeances_production import (
     PERIODE_CONTROLE, PHASES, creneau_nocturne, etat_cooldown_geny, fichier_j1, instant, jalons_du_jour, lire, planifier, reunions_du_jour,
 )
-from .retrospective_production import DOSSIER, fichier
+from .retrospective_production import SUIVI_RECETTE, fichier
 from .rapprochement_reunions import ATTENTES, hippodrome_concordant, rapprochement_termine, suivi_reunion
 
 SUPERVISION = 'PMU_DATA'
@@ -279,12 +279,12 @@ def lignes_supervision(cache, now):
             'Obligations, relectures, écarts et reprises documentés par exécution.',
             last=retrospect['cloture_utc'], mesure=len(retrospect.get('courses', {})),
             motif=' · '.join(retrospect.get('alertes', [])))
-    suivi = DOSSIER/'recette.json'
-    recette = lire(cache/suivi)
+    recette = lire(cache / SUIVI_RECETTE)
     if recette:
-        add('Supervision', 'Recette réelle de sept journées', recette['statut'], str(suivi),
-            'Journées conformes avec preuves GitHub, relecture Sheets et contrôle Streamlit.',
-            mesure=f"{recette['conformes']} / {recette['attendus']}")
+        arret = recette.get('statut') == 'ARRETEE'
+        add('Supervision', 'Recette réelle de sept journées', 'Arrêtée' if arret else recette['statut'],
+            str(SUIVI_RECETTE), 'Bilan de la fenêtre de recette du 1er au 7 décembre 2026.',
+            last=recette.get('arret_utc'), mesure='' if arret else f"{recette['conformes']} / {recette['attendus']}")
     incident = cooldown.get('dernier_incident') or {}
     add('Geny', 'Accès à la source', 'En pause' if cooldown['actif'] else 'Disponible pour la reprise',
         'etat_persistant.json', 'Dernier refus observé et fin du délai commun de suspension.',

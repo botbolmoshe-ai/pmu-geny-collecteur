@@ -194,3 +194,8 @@ Les deux échecs de certification étaient des retards avec publication Sheets r
 La [PR #171](https://github.com/botbolmoshe-ai/pmu-geny-collecteur/pull/171) fournit la préparation et la relecture J+1, y compris le parcours Streamlit daté. Le présent changement conserve cette base, aligne le global de WF01 sur les créneaux de demi-heure et conserve son contrôle léger toutes les cinq minutes pour les jalons. WF02 opère en journée à :05 et :35. WF03 reprend les créneaux nocturnes avec un premier lot à 21 h 10, après la fenêtre du contrôle J+1. Leur groupe de concurrence commun est acquis par l'ensemble du workflow, publication comprise. Les deux workflows Geny ne se déclenchent plus mutuellement. Si le contrôle J+1 a été manqué ou a échoué, sa reprise peut utiliser le même dossier après minuit jusqu’à 7 h. Le secours WF02 vers WF01 reste réservé à une obligation PMU effectivement due.
 
 Un retard attesté produit une annotation et reste dans la rétrospective. Une publication incomplète continue de faire échouer la certification. Le bilan approfondi s'exécute à la clôture prévue avec ses dépendances et exige la relecture de toutes les réunions attendues. L'apprentissage ML reprend après un rapprochement nocturne publié, en utilisant les contrôles de maturité et de promotion existants.
+
+
+### Arrêt de la recette le 2 décembre
+
+Le propriétaire a arrêté la recette de sept jours après le bilan du 1er décembre. Le compteur est figé au statut `ARRETEE`. Les rétrospectives quotidiennes et les preuves déjà collectées restent accessibles dans PMU_DATA. La supervision poursuit ses contrôles habituels.
