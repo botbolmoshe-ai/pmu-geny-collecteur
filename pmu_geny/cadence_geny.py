@@ -1,6 +1,7 @@
 """Cadence durable des deux files historiques, sous leur verrou de production."""
 from datetime import timedelta, timezone
 from email.utils import parsedate_to_datetime
+import os
 
 from .echeances_production import instant, lire, sauver
 
@@ -26,6 +27,7 @@ def reprise_serveur(value, now):
 
 class CadenceGeny:
     def __init__(self, cache):
+        self.intervalle_normal = int(os.getenv('GENY_INTERVALLE_NORMAL_SECONDES', INTERVALLE_NORMAL))
         self.journal = cache / 'etat_persistant.json'
         journal = lire(self.journal)
         self.etat = journal.get('cadence_historiques', {})
@@ -35,7 +37,7 @@ class CadenceGeny:
 
     @property
     def intervalle(self):
-        return INTERVALLE_REPRISE if self.etat.get('reprise') else INTERVALLE_NORMAL
+        return INTERVALLE_REPRISE if self.etat.get('reprise') else self.intervalle_normal
 
     def delai(self, now):
         dates = (instant(self.etat.get(cle)) for cle in ('prochain_cheval_utc', 'reservation_expire_utc'))

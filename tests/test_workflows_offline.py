@@ -62,12 +62,14 @@ class WorkflowSyntaxTests(unittest.TestCase):
 
         workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
         diurne, nocturne = [], []
-        for numero, fichier, job, budget in (
-                ('02', 'historiques-incrementaux.yml', 'historiques', '15'),
-                ('03', 'rattrapage-historiques.yml', 'rattrapage', '20')):
+        for numero, fichier, job, budget, timeout in (
+                ('02', 'historiques-incrementaux.yml', 'historiques', '25', '45'),
+                ('03', 'rattrapage-historiques.yml', 'rattrapage', '20', '35')):
             config = yaml.load((workflows / fichier).read_text(), Loader=yaml.BaseLoader)
             self.assertEqual(config['on']['workflow_dispatch']['inputs']['max_minutes']['default'], budget)
-            self.assertEqual(config['jobs'][job]['timeout-minutes'], '35')
+            self.assertEqual(config['jobs'][job]['timeout-minutes'], timeout)
+            self.assertEqual(config['env'].get('GENY_INTERVALLE_NORMAL_SECONDES'),
+                             '20' if numero == '02' else None)
             for schedule in config['on']['schedule']:
                 self.assertEqual(schedule['timezone'], 'Europe/Paris')
                 minutes, heures, jour, mois, semaine = schedule['cron'].split()
