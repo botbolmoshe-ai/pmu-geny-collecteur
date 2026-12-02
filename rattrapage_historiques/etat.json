@@ -41658,7 +41658,7 @@
       "course_url": "https://www.geny.com/course/1698677/partants-pronostics",
       "numero": "13",
       "engagement": "2026-11-15_R4C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C3",
@@ -41684,7 +41684,32 @@
       "nombre_performances": 30,
       "nombre_annonce_geny": 30,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 30,
+          "cellules_actualisees": 0,
+          "lignes_source": 30,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 30,
+            "lignes_avant": 54718,
+            "cles_avant": 54718,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5472,
+            "import_initial_explicite": false,
+            "lignes_attendues": 54748,
+            "lignes_apres": 54748,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:43:43.645571+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:43:19.271634+00:00",
+      "ajouts_confirmes": 30
     },
     "contexte:53151f70175897c46f303ec5": {
       "nom": "KANTARO DU TRESOR",
@@ -58294,9 +58319,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C3",
       "numero": "13",
       "numero_reconcilie_depuis_snapshot": true,
@@ -58319,7 +58344,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:337aad2a046fb0ba7eb69e26",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:337aad2a046fb0ba7eb69e26"
+      "autre_contexte_meme_nom": "contexte:337aad2a046fb0ba7eb69e26",
+      "rattrapage_complet_au_utc": "2026-12-02T11:43:19.271634+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:43:19.271634+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:aa8cc8e6250e25f2f6d40b64": {
       "nom": "KANTARO DU TRESOR",
@@ -83466,12 +83495,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1528,
-    "cibles_restantes": 1056,
+    "cibles_completees": 1530,
+    "cibles_restantes": 1054,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1186,
+    "travaux_distincts_restants": 1185,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 758,
+    "carrieres_distinctes_a_completer": 757,
     "identifiants_sans_carriere_complete": 86,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -83479,8 +83508,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 9901,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 9931,
     "tentatives_collecte": 14,
     "captures_validees": 14,
     "captures_partielles": 0,
@@ -83488,7 +83517,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:34:51.499139+00:00",
-  "maj_utc": "2026-12-02T11:43:19.799914+00:00",
+  "maj_utc": "2026-12-02T11:43:43.665975+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -85610,11 +85639,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:34:51.499139+00:00",
-    "controle_utc": "2026-12-02T11:43:19.799914+00:00",
+    "controle_utc": "2026-12-02T11:43:43.665975+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 14,
-    "chevaux_confirmes_sheets": 13,
-    "performances_ajoutees_et_confirmees_sheets": 528,
+    "chevaux_confirmes_sheets": 14,
+    "performances_ajoutees_et_confirmees_sheets": 558,
     "requetes_http_geny": 139,
     "requetes_geny_par_ressource": {
       "document": 14,
@@ -85629,8 +85658,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 76.0,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 99.15,
-    "carrieres_publiees_par_heure_cycle": 92.07,
+    "carrieres_validees_par_heure_cycle": 94.71,
+    "carrieres_publiees_par_heure_cycle": 94.71,
     "refus_geny": {
       "403": 0,
       "429": 0
