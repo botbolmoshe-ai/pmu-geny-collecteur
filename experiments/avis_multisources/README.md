@@ -26,3 +26,55 @@ Proposer schéma Google Sheets minimal (avis Geny/ZEturf, provenance, date, indi
 
 ## Statut initial
 Cadrage uniquement; collecteurs, accès réels, couverture, tests et valeur prédictive à démontrer.
+
+## Exécution manuelle
+
+Depuis la racine du dépôt, avec les dépendances Python de `requirements.txt`.
+Préparer une copie locale en lecture seule des fichiers suivants de `pmu-data`
+à la même révision. Mettre son SHA dans `revision.txt` à la racine de la copie.
+
+- `sources_pmu/programme_<date>.json` et `partants_actuels/<date>_R<n>C<n>.json` pour le programme et la base de partants.
+- `avis_experts/<date>_R<n>C<n>.json` pour la référence éditoriale PMU.
+- `sources_geny/index_<date>.json`, ainsi que `sources_geny/liens/<date>_R<n>C<n>.json` lorsqu'ils existent.
+- `etat_persistant.json`, `collecte_incrementale/etat.json` et `rattrapage_historiques/etat.json` pour les pauses et la cadence Geny.
+
+```bash
+python -m experiments.avis_multisources.collecter \
+  --cache /chemin/prive/cache-pmu --sortie /chemin/prive/avis/c1.json \
+  --date 2026-12-03 --reunion 1 --courses 1
+
+python -m experiments.avis_multisources.collecter \
+  --cache /chemin/prive/cache-pmu --sortie /chemin/prive/avis/c2-c8.json \
+  --date 2026-12-03 --reunion 1 --courses 2 3 4 5 6 7 8
+```
+
+Le JSON contient le détail par partant, les empreintes des commentaires,
+les signaux et le journal HTTP. Le CSV reprend les métriques par course et
+source. Les pages sont traitées en mémoire. La couverture est vide lorsqu'une
+source n'a pas pu être évaluée. Les accès HTTP sont plafonnés à 18 par
+exécution, avec un budget de 390 secondes, sans relance ni suivi de redirection.
+
+Geny est désactivé par défaut. Utiliser `--geny-creneau-exclusif` uniquement
+après réservation effective d'un créneau sans déclenchement externe, avec
+`gh` authentifié en lecture. Le collecteur refuse l'accès si l'état de
+production est périmé, si la vérification GitHub échoue, si W02/W03 est actif
+ou en attente, ou si une pause ou une réservation de cadence est détectée.
+Croiser le créneau avec le planificateur externe car le contrôle GitHub
+observe l'état courant sans réserver le verrou distant. Le client espace les
+requêtes Geny d'au moins 60 secondes avec le même répertoire privé de sortie. Un refus 403/429
+bloque la source pour le passage et inscrit une pause Geny locale d'au moins
+30 minutes, prolongée selon `Retry-After`. Conserver le même répertoire
+privé de sortie pour les passages successifs. Le budget peut imposer
+plusieurs lots pour une réunion Geny complète.
+
+`signaux_candidats_nouveaux` compare des catégories lexicales aux avis PMU
+disponibles et à la ferrure déclarée. Confirmer l'apport sémantique à la
+lecture. Les doublons sont calculés par empreinte normalisée, et le contrôle
+automatique des contradictions porte sur la ferrure explicitement décrite.
+L'attribution des fragments ZEturf privilégie les mentions nominatives.
+Le parseur Geny utilise le bloc structuré de la course, avec des champs
+d'avis candidats à valider sur une page autorisée.
+
+Tests hors ligne avec `python -m pytest -q experiments/avis_multisources/test_collecter.py`.
+
+[Bilan du pilote Vincennes du 3 décembre 2026](bilan-vincennes-2026-12-03.md)
