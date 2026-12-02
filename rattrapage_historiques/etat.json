@@ -41788,7 +41788,7 @@
       "course_url": "https://www.geny.com/course/1698677/partants-pronostics",
       "numero": "14",
       "engagement": "2026-11-15_R4C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C3",
@@ -41814,7 +41814,32 @@
       "nombre_performances": 35,
       "nombre_annonce_geny": 35,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 35,
+          "cellules_actualisees": 0,
+          "lignes_source": 35,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 35,
+            "lignes_avant": 54882,
+            "cles_avant": 54882,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5489,
+            "import_initial_explicite": false,
+            "lignes_attendues": 54917,
+            "lignes_apres": 54917,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:46:15.138481+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:45:50.082696+00:00",
+      "ajouts_confirmes": 35
     },
     "contexte:044981e2d847deedf44bd268": {
       "nom": "KENTUCKY VALLEY",
@@ -58471,9 +58496,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C3",
       "numero": "14",
       "numero_reconcilie_depuis_snapshot": true,
@@ -58496,7 +58521,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:53151f70175897c46f303ec5",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:53151f70175897c46f303ec5"
+      "autre_contexte_meme_nom": "contexte:53151f70175897c46f303ec5",
+      "rattrapage_complet_au_utc": "2026-12-02T11:45:50.082696+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:45:50.082696+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:b0ba6bb6f28eae6b34746e9b": {
       "nom": "KENTUCKY VALLEY",
@@ -83610,12 +83639,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1536,
-    "cibles_restantes": 1048,
+    "cibles_completees": 1538,
+    "cibles_restantes": 1046,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1182,
+    "travaux_distincts_restants": 1181,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 754,
+    "carrieres_distinctes_a_completer": 753,
     "identifiants_sans_carriere_complete": 82,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -83623,8 +83652,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 10065,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 10100,
     "tentatives_collecte": 18,
     "captures_validees": 18,
     "captures_partielles": 0,
@@ -83632,7 +83661,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:34:51.499139+00:00",
-  "maj_utc": "2026-12-02T11:45:50.623070+00:00",
+  "maj_utc": "2026-12-02T11:46:15.158607+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -85754,11 +85783,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:34:51.499139+00:00",
-    "controle_utc": "2026-12-02T11:45:50.623070+00:00",
+    "controle_utc": "2026-12-02T11:46:15.158607+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 18,
-    "chevaux_confirmes_sheets": 17,
-    "performances_ajoutees_et_confirmees_sheets": 692,
+    "chevaux_confirmes_sheets": 18,
+    "performances_ajoutees_et_confirmees_sheets": 727,
     "requetes_http_geny": 160,
     "requetes_geny_par_ressource": {
       "document": 18,
@@ -85773,8 +85802,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 97.57,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 98.31,
-    "carrieres_publiees_par_heure_cycle": 92.85,
+    "carrieres_validees_par_heure_cycle": 94.78,
+    "carrieres_publiees_par_heure_cycle": 94.78,
     "refus_geny": {
       "403": 0,
       "429": 0
