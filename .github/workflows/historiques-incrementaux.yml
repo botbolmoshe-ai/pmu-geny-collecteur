@@ -5,6 +5,10 @@ on:
       timezone: Europe/Paris
   workflow_dispatch:
     inputs:
+      minuteur_externe:
+        description: 'Déclenchement automatique par le minuteur externe'
+        type: boolean
+        default: false
       max_minutes:
         description: 'Duree bornee du passage (1 a 30 minutes)'
         type: number
@@ -52,15 +56,15 @@ jobs:
     permissions:
       contents: write
       actions: write
-    if: inputs.date_courses == '' && inputs.hippodrome == '' && !inputs.publication_seule
+    if: (github.event_name != 'schedule' || vars.PMU_W02_MINUTEUR_EXTERNE != 'true') && inputs.date_courses == '' && inputs.hippodrome == '' && !inputs.publication_seule
     runs-on: ubuntu-latest
     timeout-minutes: 45
     concurrency:
-      group: ${{ (inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && github.event.schedule == '5,35 7-20 * * *')) && format('geny-lecture-{0}', github.run_id) || 'pmu-donnees-production' }}
+      group: ${{ (inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && (github.event_name == 'schedule' || inputs.minuteur_externe))) && format('geny-lecture-{0}', github.run_id) || 'pmu-donnees-production' }}
       cancel-in-progress: false
       queue: max
     env:
-      ACQUISITION_INDEPENDANTE: ${{ inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && github.event.schedule == '5,35 7-20 * * *') }}
+      ACQUISITION_INDEPENDANTE: ${{ inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && (github.event_name == 'schedule' || inputs.minuteur_externe)) }}
     outputs:
       publication_independante: ${{ steps.plan.outputs.publication_independante }}
       recensement_date: ${{ steps.reprise.outputs.date_courses }}
@@ -82,7 +86,7 @@ jobs:
           python -m pmu_geny.persistance_production --restaurer
       - name: Sélectionner un recensement arrivé à échéance
         id: reprise
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.minuteur_externe
         run: |
           python - <<'PY'
           from datetime import datetime, timezone
@@ -236,7 +240,7 @@ jobs:
           PY
       - name: Réévaluer les échéances PMU après l’acquisition indépendante
         continue-on-error: true
-        if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'schedule' || inputs.minuteur_externe) && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
