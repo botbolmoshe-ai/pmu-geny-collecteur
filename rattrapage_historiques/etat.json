@@ -27966,7 +27966,7 @@
         "PMU:2026-11-14_R3C1"
       ],
       "engagement": "2026-11-14_R3C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "numero": "4",
@@ -27995,7 +27995,32 @@
       "nombre_performances": 32,
       "nombre_annonce_geny": 32,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 32,
+          "cellules_actualisees": 0,
+          "lignes_source": 32,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 32,
+            "lignes_avant": 53214,
+            "cles_avant": 53214,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5322,
+            "import_initial_explicite": false,
+            "lignes_attendues": 53246,
+            "lignes_apres": 53246,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-02T11:04:44.754367+00:00",
+      "rattrapage_complet_au_utc": "2026-12-02T11:04:25.743791+00:00",
+      "ajouts_confirmes": 32
     },
     "contexte:c27657140ced37eec434cd1c": {
       "nom": "LEOPOLD",
@@ -43300,9 +43325,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C1",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C1",
       "numero": "4",
       "numero_reconcilie_depuis_snapshot": true,
@@ -43325,7 +43350,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:09b89518c2162e41c2369029",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:09b89518c2162e41c2369029"
+      "autre_contexte_meme_nom": "contexte:09b89518c2162e41c2369029",
+      "rattrapage_complet_au_utc": "2026-12-02T11:04:25.743791+00:00",
+      "historique_complet_au_utc": "2026-12-02T11:04:25.743791+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:b1b2e154732cda67f449fe10": {
       "nom": "LEOPOLD",
@@ -82170,12 +82199,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1456,
-    "cibles_restantes": 1128,
+    "cibles_completees": 1458,
+    "cibles_restantes": 1126,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1222,
+    "travaux_distincts_restants": 1221,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 794,
+    "carrieres_distinctes_a_completer": 793,
     "identifiants_sans_carriere_complete": 122,
     "contextes_distincts_sans_identifiant": 670,
     "noms_distincts_sans_identifiant": 666,
@@ -82183,8 +82212,8 @@
     "identites_non_resolues": 955,
     "liens_a_resoudre": 72,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 8397,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 8429,
     "tentatives_collecte": 2,
     "captures_validees": 2,
     "captures_partielles": 0,
@@ -82192,7 +82221,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-02T11:03:30.666232+00:00",
-  "maj_utc": "2026-12-02T11:04:26.270973+00:00",
+  "maj_utc": "2026-12-02T11:04:44.773507+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 13,
@@ -84314,11 +84343,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-02T11:03:30.666232+00:00",
-    "controle_utc": "2026-12-02T11:04:26.270973+00:00",
+    "controle_utc": "2026-12-02T11:04:44.773507+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
-    "chevaux_confirmes_sheets": 1,
-    "performances_ajoutees_et_confirmees_sheets": 31,
+    "chevaux_confirmes_sheets": 2,
+    "performances_ajoutees_et_confirmees_sheets": 63,
     "requetes_http_geny": 68,
     "requetes_geny_par_ressource": {
       "document": 2,
@@ -84333,8 +84362,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 11.62,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 129.49,
-    "carrieres_publiees_par_heure_cycle": 64.74,
+    "carrieres_validees_par_heure_cycle": 97.16,
+    "carrieres_publiees_par_heure_cycle": 97.16,
     "refus_geny": {
       "403": 0,
       "429": 0
