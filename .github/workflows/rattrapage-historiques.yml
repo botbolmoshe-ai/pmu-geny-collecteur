@@ -92,7 +92,7 @@ jobs:
           import json, os
           from datetime import datetime, timezone
           from pathlib import Path
-          from pmu_geny.echeances_production import budget_collecte_nocturne, creneau_nocturne, besoin_pmu
+          from pmu_geny.echeances_production import budget_collecte_nocturne
           path=Path('cache_pmu/rattrapage_historiques/etat.json')
           state=json.loads(path.read_text()) if path.exists() else {}
           done=(state.get('statut')=='TERMINE' and 'historiques_ferrures_a_completer' in state.get('bilan',{})
@@ -104,8 +104,9 @@ jobs:
               assert state['bilan']['cibles_completees']==len(state['chevaux'])
               print('RATTRAPAGE_DEJA_TERMINE',json.dumps(state['bilan']))
           now = datetime.now(timezone.utc)
-          manuel_jour = os.environ.get('WF03_MANUEL') == 'true' and not creneau_nocturne(now)
-          budget = min(int(os.environ['MAX_MINUTES']), (0 if besoin_pmu('cache_pmu', now) else 15) if manuel_jour else budget_collecte_nocturne('cache_pmu', now))
+          manuel = os.environ.get('WF03_MANUEL') == 'true'
+          budget = min(int(os.environ['MAX_MINUTES']), 15 if manuel else budget_collecte_nocturne('cache_pmu', now))
+          print(f'RATTRAPAGE_PREFLIGHT manuel={manuel} budget={budget} lot_termine={done}')
           if not budget:
               print('RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
@@ -135,8 +136,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           args=(--dedie)
-          if [ "$WF03_MANUEL" = 'true' ] && [ "$(date +%H)" -ge 7 ] && [ "$(date +%H)" -lt 21 ]; then
-            budget=$(python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import besoin_pmu; print(0 if besoin_pmu("cache_pmu", datetime.now(timezone.utc)) else 15)')
+          if [ "$WF03_MANUEL" = 'true' ]; then
+            args+=(--manuel)
+            budget=15
           else
             args+=(--nocturne)
             budget=$(python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import budget_collecte_nocturne; print(budget_collecte_nocturne("cache_pmu", datetime.now(timezone.utc)))')
@@ -158,12 +160,8 @@ jobs:
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
           PMU_SUPERVISION_ONLY: 'referentiel'
         run: |
-          if [ "$WF03_MANUEL" = 'true' ] && [ "$(date +%H)" -ge 7 ] && [ "$(date +%H)" -lt 21 ]; then
-            if python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import besoin_pmu; raise SystemExit(bool(besoin_pmu("cache_pmu", datetime.now(timezone.utc))))'; then
-              python -m pmu_geny.sync_google_sheets
-            else
-              echo 'RATTRAPAGE_DIFFERE_ECHEANCE_PMU'
-            fi
+          if [ "$WF03_MANUEL" = 'true' ]; then
+            python -m pmu_geny.sync_google_sheets
           else
             case "$(date +%H)" in
               2[1-3]|0[0-6]) python -m pmu_geny.sync_google_sheets ;;
