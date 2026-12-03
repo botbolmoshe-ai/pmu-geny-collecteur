@@ -12,6 +12,7 @@ from trot_analytics.correspondance_geny import COLONNE as COLONNE_GENY, STATUTS 
 from trot_analytics.performance import performance_rows, render_performance
 from trot_analytics.couverture_historique import lire_couverture, lire_serie, render_couverture
 from trot_analytics.observations import tableau_geny, tableau_observations
+from trot_analytics.avis_pmu import relever_mentions
 from trot_analytics.usages import GENY_HISTORIQUE, IPR
 from trot_analytics.profils import (
     AUCUN_PROFIL, COLONNE_INDICES, COLONNE_PROFIL, NON_EVALUABLE, PALETTE,
@@ -361,6 +362,15 @@ elif page=="Courses":
                 else:
                     st.text(SEPARATEUR_PROFILS.join(libelles) or "Non-partant")
                 st.text(str(row.get(COLONNE_INDICES) or "Aucun indice archivé pour cette fiche."))
+                if avis := row.get("Avis expert PMU"):
+                    st.markdown("#### Avis expert PMU")
+                    st.text(avis)
+                    if source := row.get("Source PMU · URL et collecte UTC"):
+                        st.caption(source)
+                    if mentions := relever_mentions(avis):
+                        st.caption("Repères textuels expérimentaux · hors prédictions")
+                        for libelle, extrait in mentions.items():
+                            st.markdown(f"*{libelle} · « {extrait} »*")
 elif page=="Résultats":
     st.caption("Matching en % · uniquement sur preuves disponibles. Absence ≠ 0 %. ML non évaluable sans preuve enregistrée.")
     table=[]
