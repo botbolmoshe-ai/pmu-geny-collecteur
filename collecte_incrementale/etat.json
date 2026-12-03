@@ -143708,7 +143708,24 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-12-04T17:05:00+00:00",
       "premier_depart_reunion_utc": "2026-12-04T14:45:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-10T06:08:32.291159+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-03T06:08:32.291191+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-04_R5C5_10/1796278112291004575/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-03T06:08:32.153249+00:00",
+        "reprise_utc": "2026-12-10T06:08:32.291159+00:00"
+      }
     },
     "2026-12-04_R5C5_11": {
       "nom": "MARIO TREMBLADAIS",
@@ -144191,13 +144208,13 @@
     }
   },
   "passage_utc": "2026-12-03T06:06:40.175833+00:00",
-  "maj_utc": "2026-12-03T06:08:29.347665+00:00",
+  "maj_utc": "2026-12-03T06:08:32.291221+00:00",
   "bilan": {
     "chevaux_suivis": 4380,
-    "tentatives_collecte": 41,
+    "tentatives_collecte": 42,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 41,
+    "collectes_rejetees": 42,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3910
   },
@@ -145281,7 +145298,7 @@
   "sync_kpi_utc": "2026-12-03T04:14:07.858676+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-03T06:06:40.175833+00:00",
-    "controle_utc": "2026-12-03T06:08:29.347665+00:00",
+    "controle_utc": "2026-12-03T06:08:32.291221+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
