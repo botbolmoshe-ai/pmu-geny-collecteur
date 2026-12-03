@@ -43306,7 +43306,7 @@
       "course_url": "https://www.geny.com/course/1698680/partants-pronostics",
       "numero": "9",
       "engagement": "2026-11-15_R4C4",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C4",
@@ -43332,7 +43332,32 @@
       "nombre_performances": 29,
       "nombre_annonce_geny": 29,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 29,
+          "cellules_actualisees": 0,
+          "lignes_source": 29,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 29,
+            "lignes_avant": 59860,
+            "cles_avant": 59860,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5986,
+            "import_initial_explicite": false,
+            "lignes_attendues": 59889,
+            "lignes_apres": 59889,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T02:45:14.575951+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T02:44:44.146155+00:00",
+      "ajouts_confirmes": 29
     },
     "contexte:d3d582f1905756614152a4d4": {
       "nom": "L'AMIRAL DIGEO",
@@ -60925,9 +60950,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C4",
       "numero": "9",
       "numero_reconcilie_depuis_snapshot": true,
@@ -60950,7 +60975,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:085d8e448f49c8199a0d20d2",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:085d8e448f49c8199a0d20d2"
+      "autre_contexte_meme_nom": "contexte:085d8e448f49c8199a0d20d2",
+      "rattrapage_complet_au_utc": "2026-12-03T02:44:44.146155+00:00",
+      "historique_complet_au_utc": "2026-12-03T02:44:44.146155+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:7133caba41fd14e32374f3e2": {
       "nom": "L'AMIRAL DIGEO",
@@ -87147,12 +87176,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1639,
-    "cibles_restantes": 945,
+    "cibles_completees": 1641,
+    "cibles_restantes": 943,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1104,
+    "travaux_distincts_restants": 1103,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 676,
+    "carrieres_distinctes_a_completer": 675,
     "identifiants_sans_carriere_complete": 49,
     "contextes_distincts_sans_identifiant": 625,
     "noms_distincts_sans_identifiant": 621,
@@ -87160,8 +87189,8 @@
     "identites_non_resolues": 878,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 12176,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 12205,
     "tentatives_collecte": 1,
     "captures_validees": 1,
     "captures_partielles": 0,
@@ -87169,7 +87198,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T02:44:10.271708+00:00",
-  "maj_utc": "2026-12-03T02:44:44.758063+00:00",
+  "maj_utc": "2026-12-03T02:45:14.598644+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 30,
@@ -89179,11 +89208,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T02:44:10.271708+00:00",
-    "controle_utc": "2026-12-03T02:44:44.758063+00:00",
+    "controle_utc": "2026-12-03T02:45:14.598644+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
-    "chevaux_confirmes_sheets": 0,
-    "performances_ajoutees_et_confirmees_sheets": 0,
+    "chevaux_confirmes_sheets": 1,
+    "performances_ajoutees_et_confirmees_sheets": 29,
     "requetes_http_geny": 62,
     "requetes_geny_par_ressource": {
       "document": 1,
@@ -89198,8 +89227,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 6.13,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 104.39,
-    "carrieres_publiees_par_heure_cycle": 0.0,
+    "carrieres_validees_par_heure_cycle": 55.96,
+    "carrieres_publiees_par_heure_cycle": 55.96,
     "refus_geny": {
       "403": 0,
       "429": 0
