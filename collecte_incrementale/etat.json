@@ -148120,17 +148120,30 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-12-04T18:15:00+00:00",
       "premier_depart_reunion_utc": "2026-12-04T14:45:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-03T23:36:48.475401+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-03T17:36:48.475413+00:00",
+        "statut": "DONNEES_INCOHERENTES",
+        "motifs": [
+          "LIGNES_IDENTIQUES_REPETEES:1"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2894197/1796319402089708532/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702520/partants-pronostics"
+      }
     }
   },
   "passage_utc": "2026-12-03T17:36:34.645878+00:00",
-  "maj_utc": "2026-12-03T17:36:39.612479+00:00",
+  "maj_utc": "2026-12-03T17:36:48.500830+00:00",
   "bilan": {
     "chevaux_suivis": 4521,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 30,
     "actualisations_en_attente": 3897
   },
@@ -148546,17 +148559,24 @@
   "sync_kpi_utc": "2026-12-03T17:12:05.242529+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-03T17:36:34.645878+00:00",
-    "controle_utc": "2026-12-03T17:36:39.612479+00:00",
+    "controle_utc": "2026-12-03T17:36:48.500830+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 62,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "stylesheet": 2,
+      "script": 52,
+      "font": 3,
+      "fetch": 2,
+      "image": 2
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 6.38,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
@@ -148569,7 +148589,7 @@
       "429": 0
     },
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AUCUNE_TENTATIVE",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
