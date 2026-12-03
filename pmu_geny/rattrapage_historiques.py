@@ -920,7 +920,7 @@ def main():
         def controle_fond():
             if args.manuel and not args.pilote_ferrures:
                 return 'COOLDOWN_GENY_GLOBAL' if pause_geny_active(cache, datetime.now(inc.UTC)) else None
-            return controle_pmu() or autoriser_fond(cache,datetime.now(inc.UTC), reserve=not args.nocturne,
+            return controle_pmu() or autoriser_fond(cache,datetime.now(inc.UTC), reserve=not (args.nocturne or args.pilote_ferrures),
                 nocturne=args.nocturne, diagnostic=Path('resultats/rattrapage/ordonnancement_fond.json'))
 
         debut = datetime.now(inc.UTC)
