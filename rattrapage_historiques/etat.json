@@ -36662,9 +36662,9 @@
       "course_url": "https://www.geny.com/course/1698225/partants-pronostics",
       "numero": "5",
       "engagement": "2026-11-14_R8C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C2",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2023,
@@ -36684,7 +36684,11 @@
         "preuve_course_utc": "2026-12-03T05:45:26.153511+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-03T05:46:21.156767+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:46:21.156767+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:f1ace634773815d422f1d1fc": {
       "nom": "NAILA MUSIC",
@@ -56584,7 +56588,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C2",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C2",
@@ -56615,7 +56619,32 @@
       "nombre_performances": 5,
       "nombre_annonce_geny": 5,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 5,
+          "cellules_actualisees": 0,
+          "lignes_source": 5,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 5,
+            "lignes_avant": 66713,
+            "cles_avant": 66713,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6672,
+            "import_initial_explicite": false,
+            "lignes_attendues": 66718,
+            "lignes_apres": 66718,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:46:54.761549+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:46:21.156767+00:00",
+      "ajouts_confirmes": 5
     },
     "contexte:8701b23a7d4d8b332453c00f": {
       "nom": "NAILA MUSIC",
@@ -97651,12 +97680,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1966,
-    "cibles_restantes": 618,
+    "cibles_completees": 1968,
+    "cibles_restantes": 616,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 876,
+    "travaux_distincts_restants": 875,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 448,
+    "carrieres_distinctes_a_completer": 447,
     "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 437,
     "noms_distincts_sans_identifiant": 436,
@@ -97664,8 +97693,8 @@
     "identites_non_resolues": 603,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 18917,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 18922,
     "tentatives_collecte": 40,
     "captures_validees": 40,
     "captures_partielles": 0,
@@ -97673,7 +97702,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T05:19:05.870376+00:00",
-  "maj_utc": "2026-12-03T05:46:21.518863+00:00",
+  "maj_utc": "2026-12-03T05:46:54.781876+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 23,
@@ -99572,11 +99601,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T05:19:05.870376+00:00",
-    "controle_utc": "2026-12-03T05:46:21.518863+00:00",
+    "controle_utc": "2026-12-03T05:46:54.781876+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 40,
-    "chevaux_confirmes_sheets": 39,
-    "performances_ajoutees_et_confirmees_sheets": 1745,
+    "chevaux_confirmes_sheets": 40,
+    "performances_ajoutees_et_confirmees_sheets": 1750,
     "requetes_http_geny": 309,
     "requetes_geny_par_ressource": {
       "document": 46,
@@ -99591,8 +99620,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 228.3,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 88.04,
-    "carrieres_publiees_par_heure_cycle": 85.84,
+    "carrieres_validees_par_heure_cycle": 86.28,
+    "carrieres_publiees_par_heure_cycle": 86.28,
     "refus_geny": {
       "403": 0,
       "429": 0
