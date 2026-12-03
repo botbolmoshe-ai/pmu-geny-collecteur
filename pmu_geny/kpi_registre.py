@@ -243,7 +243,7 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
     if backfill:
         from .echeances_production import etat_cooldown_geny
         from .rattrapage_historiques import (
-            actualiser_cohortes, bilan_lot_96, bornes_cohortes, derniere_acquisition_validee,
+            actualiser_cohortes, bornes_cohortes, derniere_acquisition_validee,
         )
         cooldown = etat_cooldown_geny(cache, now)
         incident = cooldown['dernier_incident'] or {}
@@ -285,10 +285,8 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
         if back_state.get('chevaux'):
             actualiser_cohortes(cache, back_state)
             cohorts = bornes_cohortes(back_state)
-            lot = bilan_lot_96(back_state)
-            if lot:
-                cohorts['lot de 96'] = lot
-        for cohort, data in cohorts.items():
+        for cohort in ('initiale', 'extensions'):
+            data = cohorts.get(cohort, {})
             for label, value in data.items():
                 operational.append(metric(f'Rattrapage · {cohort} · {label}', value,
                                           'Cibles du lot suivies par leur clé d’inventaire.'))
@@ -510,7 +508,7 @@ def totaux_reference(metrics):
             if auto is not None:
                 totals[prefix + 'Positions autostart renseignées'] = auto
                 totals[prefix + 'Lignes autostart renseignées'] = auto
-    for cohort in ('initiale', 'extensions', 'lot de 96'):
+    for cohort in ('initiale', 'extensions'):
         prefix = f'Rattrapage · {cohort} · '
         total = value(prefix + 'cibles')
         if total is not None:
@@ -544,7 +542,8 @@ def plan_kpi(values, metrics):
         return next((name for prefix, name in DIMENSIONS_KPI.items() if label.startswith(prefix)), None)
 
     for number,row in enumerate(values[1:],start=2):
-        if len(row)>1 and row[1] in ('Avis Equidia renseignés','Avis ZEturf renseignés'):
+        if len(row) > 1 and (row[1] in ('Avis Equidia renseignés', 'Avis ZEturf renseignés')
+                             or cle_indicateur(row[1]).startswith('Rattrapage · lot de 96 · ')):
             updates.append({'range':f"'{KPI_TAB}'!A{number}:E{number}",'values':[['','','','','']]})
             continue
         if not any(str(value or '').strip() for value in row[:4]) and len(row)>4 and row[4]!='':
