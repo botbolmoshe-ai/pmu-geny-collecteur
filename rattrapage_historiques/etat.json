@@ -35189,7 +35189,7 @@
       "course_url": "https://www.geny.com/course/1698474/partants-pronostics",
       "numero": "6",
       "engagement": "2026-11-14_R3C8",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R3C8",
@@ -35216,7 +35216,32 @@
       "nombre_performances": 47,
       "nombre_annonce_geny": 47,
       "erreur": "",
-      "derniere_performance_date": "2026-11-27"
+      "derniere_performance_date": "2026-11-27",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 47,
+          "cellules_actualisees": 0,
+          "lignes_source": 47,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 47,
+            "lignes_avant": 66363,
+            "cles_avant": 66363,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6637,
+            "import_initial_explicite": false,
+            "lignes_attendues": 66410,
+            "lignes_apres": 66410,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:41:36.695972+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:41:09.502717+00:00",
+      "ajouts_confirmes": 47
     },
     "contexte:0f227643d93807b65d5ad5ae": {
       "nom": "JACQUOT DU DOME",
@@ -54941,9 +54966,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C8",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C8",
       "numero": "6",
       "numero_reconcilie_depuis_snapshot": true,
@@ -54967,7 +54992,11 @@
         "preuve_course_utc": "2026-12-03T05:36:24.140718+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-03T05:41:09.502717+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:41:09.502717+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:ec434b3938b7dd58dfdb2885": {
       "nom": "JACQUOT DU DOME",
@@ -97247,12 +97276,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1952,
-    "cibles_restantes": 632,
+    "cibles_completees": 1954,
+    "cibles_restantes": 630,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 883,
+    "travaux_distincts_restants": 882,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 455,
+    "carrieres_distinctes_a_completer": 454,
     "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 444,
     "noms_distincts_sans_identifiant": 443,
@@ -97260,8 +97289,8 @@
     "identites_non_resolues": 617,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 18567,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 18614,
     "tentatives_collecte": 33,
     "captures_validees": 33,
     "captures_partielles": 0,
@@ -97269,7 +97298,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T05:19:05.870376+00:00",
-  "maj_utc": "2026-12-03T05:41:10.213468+00:00",
+  "maj_utc": "2026-12-03T05:41:36.716446+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 23,
@@ -99168,11 +99197,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T05:19:05.870376+00:00",
-    "controle_utc": "2026-12-03T05:41:10.213468+00:00",
+    "controle_utc": "2026-12-03T05:41:36.716446+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 33,
-    "chevaux_confirmes_sheets": 32,
-    "performances_ajoutees_et_confirmees_sheets": 1395,
+    "chevaux_confirmes_sheets": 33,
+    "performances_ajoutees_et_confirmees_sheets": 1442,
     "requetes_http_geny": 261,
     "requetes_geny_par_ressource": {
       "document": 37,
@@ -99187,8 +99216,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 188.45,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 89.7,
-    "carrieres_publiees_par_heure_cycle": 86.99,
+    "carrieres_validees_par_heure_cycle": 87.94,
+    "carrieres_publiees_par_heure_cycle": 87.94,
     "refus_geny": {
       "403": 0,
       "429": 0
