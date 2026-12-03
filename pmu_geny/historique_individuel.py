@@ -383,7 +383,7 @@ def collecter(horse, out, *, profil=None):
                     and source_identifiant(geny['id'], fiche_finale) == 'geny')
         if not identity and status not in ('ACCES_REFUSE_403', 'ACCES_LIMITE_429'):
             reasons.append('NOM_OU_IDENTIFIANT_FICHE_GENY_NON_CONFIRME')
-        report.update(geny=geny, statut=status, motifs=reasons,
+        report.update(geny=geny, url_fiche=fiche_finale, statut=status, motifs=reasons,
                       identite_verifiee=identity, complet=status == 'COMPLET' and identity,
                       nombre_annonce_geny=result.get('nombre_annonce_geny'), dossier=str(folder))
     except Exception as exc:

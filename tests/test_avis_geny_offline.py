@@ -1,0 +1,63 @@
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+from pmu_geny.avis_geny import capturer, champs_sheet, extraire
+from pmu_geny.sync_google_sheets import canonical_headers, plan_sheet
+
+
+HTML = """
+<h1>8. Cheval Exemple</h1>
+<div>
+  <div><div dir="auto">04/12/26</div><div dir="auto">R1C1</div><div dir="auto">Vincennes</div></div>
+  <div>
+    <div><div dir="auto">Favori</div></div>
+    <div><div dir="auto" style="-webkit-line-clamp:3">Apte à ce parcours.</div></div>
+  </div>
+</div>
+"""
+CONTEXTE = dict(jour='2026-12-04', code='R1C1', hippodrome='HIPPODROME DE PARIS-VINCENNES',
+                numero='8', nom='Cheval Exemple')
+AVIS = {'statut_geny_avis': 'Favori', 'avis_geny_synthetise': 'Apte à ce parcours.'}
+
+
+class AvisGenyTests(unittest.TestCase):
+    def test_cartouche_de_la_course_et_du_cheval(self):
+        self.assertEqual(extraire(HTML, **CONTEXTE), AVIS)
+        for modification in ({'jour': '2026-12-05'}, {'code': 'R1C2'}, {'hippodrome': 'Cabourg'},
+                             {'numero': '7'}, {'nom': 'Autre cheval'}):
+            with self.subTest(modification=modification):
+                self.assertEqual(extraire(HTML, **(CONTEXTE | modification)), {})
+        self.assertEqual(extraire(HTML.replace('Favori', 'Libellé inconnu'), **CONTEXTE), {})
+
+    def test_capture_avant_depart_sur_fiche_generale_et_relecture(self):
+        with tempfile.TemporaryDirectory() as dossier:
+            cache = Path(dossier)
+            (cache / 'diagnostic_geny.html').write_text(HTML, encoding='utf-8')
+            partant = {'engagement': '2026-12-04_R1C1', 'numero': '8', 'nom': 'Cheval Exemple', 'id_pmu': 'pmu8'}
+            rapport = {'identite_verifiee': True, 'geny': {'id': '12345', 'nom': 'Cheval Exemple'},
+                       'dossier': dossier, 'url_fiche': 'https://www.geny.com/cheval/12345-cheval-exemple',
+                       'fin_utc': '2026-12-03T17:00:00+00:00'}
+            course = {'depart': '2026-12-04T17:23:00+00:00', 'hippodrome': CONTEXTE['hippodrome']}
+            depart = datetime.fromisoformat(course['depart'])
+            contexte = (cache, partant['engagement'], '8')
+            with patch('pmu_geny.sync_google_sheets.course_info', return_value=course), \
+                 patch('pmu_geny.avis_geny.datetime') as horloge:
+                horloge.now.return_value = datetime(2026, 12, 3, 18, tzinfo=timezone.utc)
+                self.assertTrue(capturer(cache, partant, rapport))
+                self.assertFalse(capturer(cache, partant, rapport))
+                self.assertFalse(capturer(cache, partant, rapport | {'url_fiche': rapport['url_fiche'] + '/course/123456'}))
+                self.assertFalse(capturer(cache, partant, rapport | {'fin_utc': course['depart']}))
+                self.assertEqual(champs_sheet(*contexte, partant, depart, horloge.now.return_value), AVIS)
+                self.assertEqual(champs_sheet(*contexte, partant | {'id_pmu': 'autre'}, depart,
+                                              horloge.now.return_value), {})
+
+    def test_publication_par_entete_deplace(self):
+        entetes = canonical_headers(['Avis synthétisé', 'Clé course (technique)', 'Statut Geny', 'N°'])
+        ligne = {'course_key': '2026-12-04|VINCENNES|R1C1', 'numero': '8'}
+        _, modifications, nouvelles = plan_sheet(entetes, [ligne], {'ligne': {**ligne, **AVIS}},
+                                                 'Courses & Prévisions')
+        self.assertEqual(set(modifications), {(2, 1, 'Apte à ce parcours.'), (2, 3, 'Favori')})
+        self.assertFalse(nouvelles)

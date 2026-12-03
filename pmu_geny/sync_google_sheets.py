@@ -37,7 +37,8 @@ SHEET_HEADER_LABELS = {
         'couverture_experts':'PMU · Disponibilité avis/pronostic'},
     'Historique chevaux':{'extraction_utc':'Capture historique · UTC'},
 }
-EDITORIAL_COLUMNS = ('avis_24h_trot', 'source_24h_trot')
+AVIS_GENY_COLUMNS = ('statut_geny_avis', 'avis_geny_synthetise')
+EDITORIAL_COLUMNS = ('avis_24h_trot', 'source_24h_trot') + AVIS_GENY_COLUMNS
 EXPERT_COLUMNS = ('avis_pmu','prono_pmu','source_pmu','couverture_experts',
                   'conditions_course','age_ans','sexe','gains_euros')
 PROFILE_COLUMNS = ('profil_partant', 'profil_partant_indices')
@@ -178,6 +179,8 @@ DISPLAY_NAMES = {
     'avis_24h_trot':'24H au Trot · Article avant course',
     'source_24h_trot':'24H au Trot · Source et lecture UTC',
     'avis_pmu':'Avis expert PMU',
+    'statut_geny_avis':'Statut Geny',
+    'avis_geny_synthetise':'Avis synthétisé',
     'avis_equidia':'Avis expert Equidia',
     'avis_zeturf':'Avis expert ZEturf',
     'prono_pmu':'Pronostic PMU · Ordre publié',
@@ -413,6 +416,7 @@ def source_rows(cache, *, now=None):
     import unicodedata
     from .sources_experts_v23 import champs_sheet
     from .avis_24h_trot import champs_sheet as champs_24h
+    from .avis_geny import champs_sheet as champs_avis_geny
     def normalize_horse_name(value):
         s=unicodedata.normalize('NFKD',str(value or '').casefold())
         return ''.join(c for c in s if c.isalnum() and not unicodedata.combining(c))
@@ -611,6 +615,7 @@ def source_rows(cache, *, now=None):
             current={
                 **champs_sheet(avis_experts,n,act.get('nom','')),
                 **(champs_24h(avis_24h, n, act.get('nom', ''), depart, now) if statut_np == 'PARTANT' else {}),
+                **(champs_avis_geny(cache, f'{date}_{code}', n, act, depart, now) if statut_np == 'PARTANT' else {}),
                 **criteres,
                 'meteo_resume':meteo_resume,
                 'meteo_statut':meteo_statut,
@@ -1015,7 +1020,7 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
             old = existing_rows[row_number - 2]
             # writes only values actually present/nonempty; leaves other cells untouched.
             for name,val in item.items():
-                if k in ambiguous and name in IPR.libelles:
+                if k in ambiguous and (name in IPR.libelles or name in AVIS_GENY_COLUMNS):
                     continue
                 column = columns.get(name)
                 if column is None:
