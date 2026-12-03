@@ -63,8 +63,8 @@ class WorkflowSyntaxTests(unittest.TestCase):
         workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
         diurne, nocturne = [], []
         for numero, fichier, job, budget, timeout in (
-                ('02', 'historiques-incrementaux.yml', 'historiques', '30', '45'),
-                ('03', 'rattrapage-historiques.yml', 'rattrapage', '30', '45')):
+                ('02', 'historiques-incrementaux.yml', 'historiques', '25', '45'),
+                ('03', 'rattrapage-historiques.yml', 'rattrapage', '20', '45')):
             config = yaml.load((workflows / fichier).read_text(), Loader=yaml.BaseLoader)
             self.assertEqual(config['on']['workflow_dispatch']['inputs']['max_minutes']['default'], budget)
             self.assertEqual(config['jobs'][job]['timeout-minutes'], timeout)
@@ -179,7 +179,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / '.github/workflows/rattrapage-historiques.yml'
         steps = yaml.safe_load(path.read_text())['jobs']['rattrapage']['steps']
         check = steps[0]['run']
-        for value, expected in (('1', 0), ('15', 0), ('20', 0), ('30', 0), ('0', 2), ('31', 2), ('2.5', 2)):
+        for value, expected in (('1', 0), ('15', 0), ('20', 0), ('21', 2), ('30', 2), ('0', 2), ('31', 2), ('2.5', 2)):
             with self.subTest(budget=value):
                 result = subprocess.run(['bash', '-e', '-c', check], text=True, capture_output=True,
                                         env={**os.environ, 'MAX_MINUTES': value})
