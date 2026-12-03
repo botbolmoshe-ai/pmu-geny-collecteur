@@ -37322,7 +37322,7 @@
       "course_url": "https://www.geny.com/course/1698229/partants-pronostics",
       "numero": "7",
       "engagement": "2026-11-14_R8C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C3",
@@ -37348,7 +37348,32 @@
       "nombre_performances": 7,
       "nombre_annonce_geny": 7,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 7,
+          "cellules_actualisees": 0,
+          "lignes_source": 7,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 7,
+            "lignes_avant": 71390,
+            "cles_avant": 71390,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7139,
+            "import_initial_explicite": false,
+            "lignes_attendues": 71397,
+            "lignes_apres": 71397,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T23:30:06.574942+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T23:29:35.641402+00:00",
+      "ajouts_confirmes": 7
     },
     "contexte:6989e39a394b59c9c86e3713": {
       "nom": "NALIUS",
@@ -57814,9 +57839,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C3",
       "numero": "7",
       "numero_reconcilie_depuis_snapshot": true,
@@ -57839,7 +57864,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:08149bf4a218344c2c3a9184",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:08149bf4a218344c2c3a9184"
+      "autre_contexte_meme_nom": "contexte:08149bf4a218344c2c3a9184",
+      "rattrapage_complet_au_utc": "2026-12-03T23:29:35.641402+00:00",
+      "historique_complet_au_utc": "2026-12-03T23:29:35.641402+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:884adcb4f5059e0f2a72b088": {
       "nom": "NALIUS",
@@ -99116,12 +99145,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2006,
-    "cibles_restantes": 578,
+    "cibles_completees": 2008,
+    "cibles_restantes": 576,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 832,
+    "travaux_distincts_restants": 831,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 423,
+    "carrieres_distinctes_a_completer": 422,
     "identifiants_sans_carriere_complete": 35,
     "contextes_distincts_sans_identifiant": 387,
     "noms_distincts_sans_identifiant": 386,
@@ -99129,8 +99158,8 @@
     "identites_non_resolues": 527,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 19007,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 19014,
     "tentatives_collecte": 15,
     "captures_validees": 9,
     "captures_partielles": 1,
@@ -99138,7 +99167,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T23:12:32.202153+00:00",
-  "maj_utc": "2026-12-03T23:29:36.049407+00:00",
+  "maj_utc": "2026-12-03T23:30:06.601685+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -101222,11 +101251,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T23:12:32.202153+00:00",
-    "controle_utc": "2026-12-03T23:29:36.049407+00:00",
+    "controle_utc": "2026-12-03T23:30:06.601685+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 9,
-    "chevaux_confirmes_sheets": 9,
-    "performances_ajoutees_et_confirmees_sheets": 55,
+    "chevaux_confirmes_sheets": 10,
+    "performances_ajoutees_et_confirmees_sheets": 62,
     "requetes_http_geny": 134,
     "requetes_geny_par_ressource": {
       "document": 15,
@@ -101241,8 +101270,8 @@
     "intervalle_inter_chevaux_secondes": 60,
     "duree_acces_geny_secondes": 75.25,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 31.65,
-    "carrieres_publiees_par_heure_cycle": 31.65,
+    "carrieres_validees_par_heure_cycle": 30.73,
+    "carrieres_publiees_par_heure_cycle": 34.14,
     "refus_geny": {
       "403": 0,
       "429": 0
