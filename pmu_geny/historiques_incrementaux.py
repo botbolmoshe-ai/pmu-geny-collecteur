@@ -605,10 +605,11 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         state = reprise.preparer(cache,now) if reprise else alimenter(cache, now)
     inclure_avis = (prochains_depart and not reprise and not nocturne and not perimetre
                     and max_chevaux != 0 and collect is None)
+    options_avis = {'inclure_avis': True} if inclure_avis else {}
     if not publication_seule:
         if prochains_depart and not reprise:
             from .preparation_prochaines import appliquer
-            appliquer(cache,state,now,nocturne=nocturne,inclure_avis=inclure_avis)
+            appliquer(cache,state,now,nocturne=nocturne,**options_avis)
         elif not reprise:
             state.pop('politique_collecte', None)
         state['passage_utc'] = now.isoformat()
@@ -794,10 +795,10 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             key, action = reprise.prochaine_tache(state, datetime.now(UTC), attempts, ferrures_seules=ferrures_seules)
         elif phase:
             key, action = prochaine_tache(state, datetime.now(UTC), attempts, phase=phase,
-                                           manquants_seulement=manquants_seulement, inclure_avis=inclure_avis)
+                                           manquants_seulement=manquants_seulement, **options_avis)
         else:
             key, action = prochaine_tache(state, datetime.now(UTC), attempts,
-                                           manquants_seulement=manquants_seulement, inclure_avis=inclure_avis)
+                                           manquants_seulement=manquants_seulement, **options_avis)
         if key is None:
             motif = action
             if not publication_seule:
@@ -1109,7 +1110,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         suivi['reprise_utc'] = recensement.date_reprise(suivi, datetime.now(UTC))
     if prochains_depart and not reprise:
         from .preparation_prochaines import appliquer
-        appliquer(cache,state,datetime.now(UTC),nocturne=nocturne,inclure_avis=inclure_avis)
+        appliquer(cache,state,datetime.now(UTC),nocturne=nocturne,**options_avis)
     if not publication_seule:
         state['bilan'] = {'chevaux_suivis': len(state['chevaux']), 'tentatives_collecte': count,
                           'captures_validees': accepted, 'captures_partielles': partials,
@@ -1137,7 +1138,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 sheets_engine.synchroniser_correspondances()
                 state['sync_kpi_details'] = sheets_engine.synchroniser_kpi()
             else:
-                controle = sheets_engine.synchroniser_correspondances(include_kpi=True, reprises=True, avis_geny=True)
+                options = {'avis_geny': True} if (cache / 'avis_geny').is_dir() else {}
+                controle = sheets_engine.synchroniser_correspondances(include_kpi=True, reprises=True, **options)
                 reinscrire_publications(cache, state, controle.pop('publications_a_reprendre', []))
                 controle.pop('Courses & Prévisions', None)
                 state['sync_kpi_details'] = controle
