@@ -142774,7 +142774,24 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-12-04T15:55:00+00:00",
       "premier_depart_reunion_utc": "2026-12-04T14:45:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-10T06:07:42.959634+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-03T06:07:42.959654+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-04_R5C3_9/1796278062959427642/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-03T06:07:42.816628+00:00",
+        "reprise_utc": "2026-12-10T06:07:42.959634+00:00"
+      }
     },
     "2026-12-04_R5C3_10": {
       "nom": "JAGUAR DE LAUMAC",
@@ -143868,13 +143885,13 @@
     }
   },
   "passage_utc": "2026-12-03T06:06:40.175833+00:00",
-  "maj_utc": "2026-12-03T06:07:40.491937+00:00",
+  "maj_utc": "2026-12-03T06:07:42.959684+00:00",
   "bilan": {
     "chevaux_suivis": 4380,
-    "tentatives_collecte": 22,
+    "tentatives_collecte": 23,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 22,
+    "collectes_rejetees": 23,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3910
   },
@@ -144958,7 +144975,7 @@
   "sync_kpi_utc": "2026-12-03T04:14:07.858676+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-03T06:06:40.175833+00:00",
-    "controle_utc": "2026-12-03T06:07:40.491937+00:00",
+    "controle_utc": "2026-12-03T06:07:42.959684+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
