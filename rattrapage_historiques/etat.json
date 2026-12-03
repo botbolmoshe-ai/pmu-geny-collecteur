@@ -40540,9 +40540,9 @@
       "course_url": "https://www.geny.com/course/1698675/partants-pronostics",
       "numero": "8",
       "engagement": "2026-11-15_R3C6",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C6",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2020,
@@ -40561,7 +40561,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:5e01706295d5a655b6561555",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:5e01706295d5a655b6561555"
+      "autre_contexte_meme_nom": "contexte:5e01706295d5a655b6561555",
+      "rattrapage_complet_au_utc": "2026-12-03T02:31:43.194970+00:00",
+      "historique_complet_au_utc": "2026-12-03T02:31:43.194970+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:b72d5849488a79392e3b9fc6": {
       "nom": "KAILY DUEM",
@@ -57803,7 +57807,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C6",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C6",
@@ -57833,7 +57837,32 @@
       "nombre_performances": 29,
       "nombre_annonce_geny": 29,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 29,
+          "cellules_actualisees": 0,
+          "lignes_source": 29,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 29,
+            "lignes_avant": 59337,
+            "cles_avant": 59337,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5934,
+            "import_initial_explicite": false,
+            "lignes_attendues": 59366,
+            "lignes_apres": 59366,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T02:32:13.845103+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T02:31:43.194970+00:00",
+      "ajouts_confirmes": 29
     },
     "contexte:2f58d9f1b1264e9c7ccdd2cc": {
       "nom": "KAILY DUEM",
@@ -86395,12 +86424,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1617,
-    "cibles_restantes": 967,
+    "cibles_completees": 1619,
+    "cibles_restantes": 965,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1117,
+    "travaux_distincts_restants": 1116,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 689,
+    "carrieres_distinctes_a_completer": 688,
     "identifiants_sans_carriere_complete": 47,
     "contextes_distincts_sans_identifiant": 640,
     "noms_distincts_sans_identifiant": 636,
@@ -86408,8 +86437,8 @@
     "identites_non_resolues": 908,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 11653,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 11682,
     "tentatives_collecte": 21,
     "captures_validees": 21,
     "captures_partielles": 0,
@@ -86417,7 +86446,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T02:12:19.908941+00:00",
-  "maj_utc": "2026-12-03T02:31:44.005989+00:00",
+  "maj_utc": "2026-12-03T02:32:13.876768+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 8,
@@ -88427,11 +88456,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T02:12:19.908941+00:00",
-    "controle_utc": "2026-12-03T02:31:44.005989+00:00",
+    "controle_utc": "2026-12-03T02:32:13.876768+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 21,
-    "chevaux_confirmes_sheets": 20,
-    "performances_ajoutees_et_confirmees_sheets": 639,
+    "chevaux_confirmes_sheets": 21,
+    "performances_ajoutees_et_confirmees_sheets": 668,
     "requetes_http_geny": 177,
     "requetes_geny_par_ressource": {
       "document": 32,
@@ -88446,8 +88475,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 130.26,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 64.94,
-    "carrieres_publiees_par_heure_cycle": 61.85,
+    "carrieres_validees_par_heure_cycle": 63.32,
+    "carrieres_publiees_par_heure_cycle": 63.32,
     "refus_geny": {
       "403": 0,
       "429": 0
