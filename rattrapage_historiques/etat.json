@@ -27234,7 +27234,19 @@
         "preuve": "LIENS_COURSE_GENY"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-03T09:53:13.373662+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-03T03:53:13.373675+00:00",
+        "statut": "DONNEES_INCOHERENTES",
+        "motifs": [
+          "LIGNES_IDENTIQUES_REPETEES:1"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/contexte_aac6e1ae6f8d57872840a3c0/1796269987929377350/resultat.json"
+      }
     },
     "contexte:82d7703c8eed6f7ca938ab02": {
       "nom": "NARLHEY DU RIB",
@@ -90886,14 +90898,14 @@
     "identites_a_verifier": 0,
     "synchronisations_en_attente": 0,
     "ajouts_confirmes": 13964,
-    "tentatives_collecte": 6,
+    "tentatives_collecte": 7,
     "captures_validees": 6,
     "captures_partielles": 0,
-    "collectes_rejetees": 0
+    "collectes_rejetees": 1
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T03:48:36.067203+00:00",
-  "maj_utc": "2026-12-03T03:53:05.808087+00:00",
+  "maj_utc": "2026-12-03T03:53:13.402354+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 22,
@@ -92792,27 +92804,27 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T03:48:36.067203+00:00",
-    "controle_utc": "2026-12-03T03:53:05.808087+00:00",
+    "controle_utc": "2026-12-03T03:53:13.402354+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 6,
     "performances_ajoutees_et_confirmees_sheets": 33,
-    "requetes_http_geny": 89,
+    "requetes_http_geny": 94,
     "requetes_geny_par_ressource": {
-      "document": 6,
+      "document": 7,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 12,
-      "image": 14
+      "fetch": 14,
+      "image": 16
     },
-    "ressources_geny_servies_du_cache_http": 285,
+    "ressources_geny_servies_du_cache_http": 342,
     "attente_inter_chevaux_secondes": 4.76,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 32.1,
+    "duree_acces_geny_secondes": 37.54,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 80.08,
-    "carrieres_publiees_par_heure_cycle": 80.08,
+    "carrieres_validees_par_heure_cycle": 77.88,
+    "carrieres_publiees_par_heure_cycle": 77.88,
     "refus_geny": {
       "403": 0,
       "429": 0
