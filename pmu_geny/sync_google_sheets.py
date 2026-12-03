@@ -270,7 +270,9 @@ def course_info(cache,code,date):
 
 def champs_course_pmu(info):
     params = info.get('parametres_pmu') or {}
-    conditions = params.get('conditions') or ''
+    conditions = params.get('conditions')
+    if not isinstance(conditions, str):
+        conditions = ''
     category = re.search(r'\b(?:Groupe [IVX]+|Course [A-Z])\b', conditions, re.IGNORECASE)
     ages = re.search(
         r'\bPour\b[^,.;]{0,100}?\b(\d{1,2}(?:(?:\s*(?:à|et)\s*|\s*,\s*)\d{1,2})*)\s+ans\b',
@@ -279,6 +281,7 @@ def champs_course_pmu(info):
     mode, _ = mode_pmu(info)
     return {
         'course_nom_pmu': info.get('nom') or '',
+        **({'conditions_course': conditions} if conditions.strip() else {}),
         'course_categorie_pmu': category.group() if category else '',
         'course_ages_admis': f'{ages.group(1)} ans' if ages else '',
         'course_allocation_eur': info.get('allocation_eur') or params.get('montantPrix'),

@@ -13,6 +13,7 @@ from trot_analytics.performance import performance_rows, render_performance
 from trot_analytics.couverture_historique import lire_couverture, lire_serie, render_couverture
 from trot_analytics.observations import tableau_geny, tableau_observations
 from trot_analytics.avis_pmu import relever_mentions
+from trot_analytics.engagement import ecart_plafond
 from trot_analytics.usages import GENY_HISTORIQUE, IPR
 from trot_analytics.profils import (
     AUCUN_PROFIL, COLONNE_INDICES, COLONNE_PROFIL, NON_EVALUABLE, PALETTE,
@@ -362,6 +363,14 @@ elif page=="Courses":
                 else:
                     st.text(SEPARATEUR_PROFILS.join(libelles) or "Non-partant")
                 st.text(str(row.get(COLONNE_INDICES) or "Aucun indice archivé pour cette fiche."))
+                if row.get("Non-partant (NP)") == "PARTANT":
+                    engagement = ecart_plafond(row.get("Conditions de course"), row.get("Gains carrière (€)"))
+                    if engagement:
+                        plafond, gains, ecart = engagement
+                        format_euros = lambda valeur: f"{valeur:,.2f}".replace(",", " ").replace(".", ",") + " €"
+                        st.markdown(f"*Engagement PMU · {format_euros(gains)} de gains carrière, "
+                                    f"{format_euros(ecart)} sous le plafond de {format_euros(plafond)}*")
+                        st.caption("Programme et gains PMU · hors prédictions")
                 if avis := row.get("Avis expert PMU"):
                     st.markdown("#### Avis expert PMU")
                     st.text(avis)
