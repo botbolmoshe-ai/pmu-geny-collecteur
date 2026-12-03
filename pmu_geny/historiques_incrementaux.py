@@ -521,7 +521,7 @@ def reinscrire_publications(cache, state, identifiants):
 def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         collect=None, checkpoint=None, sync=None, mode='production', stop_requested=None,
         prochains_depart=False, creneau_reserve=None, nocturne=False, perimetre=None, archive_recensement=None,
-        cadence_geny=None, phase=None, archive_execution=None, manquants_seulement=False):
+        cadence_geny=None, phase=None, archive_execution=None, manquants_seulement=False, ferrures_seules=False):
     cache = Path(cache)
     now = datetime.now(UTC)
     reprise=None
@@ -761,7 +761,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             if pause:
                 state['prochain_acces_geny_utc'] = pause.isoformat()
         elif reprise:
-            key, action = reprise.prochaine_tache(state, datetime.now(UTC), attempts)
+            key, action = reprise.prochaine_tache(state, datetime.now(UTC), attempts, ferrures_seules=ferrures_seules)
         elif phase:
             key, action = prochaine_tache(state, datetime.now(UTC), attempts, phase=phase,
                                            manquants_seulement=manquants_seulement)

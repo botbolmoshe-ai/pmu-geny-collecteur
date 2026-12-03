@@ -21,6 +21,10 @@ on:
         type: number
         default: 20
         required: true
+      pilote_ferrures:
+        description: 'Vérifier une carrière avec ferrures manquantes (budget de 1 à 4 minutes)'
+        type: boolean
+        default: false
       actualiser_inventaire:
         description: 'Inclure explicitement les chevaux rencontrés depuis le début du lot'
         type: boolean
@@ -60,7 +64,11 @@ jobs:
       - name: Valider le budget avant de charger la collecte
         env:
           MAX_MINUTES: ${{ (!inputs.minuteur_externe && inputs.max_minutes) || 20 }}
+          PILOTE_FERRURES: ${{ inputs.pilote_ferrures || false }}
         run: |
+          if [ "$PILOTE_FERRURES" = 'true' ]; then
+            [[ "$WF03_MANUEL" = 'true' && "$MAX_MINUTES" =~ ^[1-4]$ ]] || exit 2
+          fi
           case "$MAX_MINUTES" in
             [1-9]|1[0-9]|20) ;;
             *)
@@ -141,8 +149,10 @@ jobs:
           ACTUALISER_INVENTAIRE: ${{ inputs.actualiser_inventaire || false }}
           RECONCILIER_IDENTITES: ${{ inputs.reconcilier_identites || false }}
           GH_TOKEN: ${{ github.token }}
+          PILOTE_FERRURES: ${{ inputs.pilote_ferrures || false }}
         run: |
           args=(--dedie)
+          if [ "$PILOTE_FERRURES" = 'true' ]; then args+=(--pilote-ferrures); fi
           if [ "$WF03_MANUEL" = 'true' ]; then
             args+=(--manuel)
           else

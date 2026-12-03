@@ -102,6 +102,10 @@ class RepriseTests(unittest.TestCase):
             with self.subTest(hour=hour):
                 self.assertEqual(back.prochaine_tache(state,self.now.replace(hour=hour),{}),('absent','COLLECTE'))
         self.assertEqual(back.prochaine_tache(state,self.now,{('COLLECTE','absent'):1}),('ferrures','COLLECTE'))
+        self.assertEqual(back.prochaine_tache(state, self.now, {}, ferrures_seules=True), ('ferrures', 'COLLECTE'))
+        state['chevaux']['absent']['sync'] = 'A_FAIRE'
+        self.assertEqual(back.prochaine_tache(state, self.now, {}, ferrures_seules=True), ('absent', 'SYNC'))
+
 
     def test_ancienne_priorite_du_lot_n_affecte_plus_le_stock(self):
         absent = {'collecte': 'A_REPRENDRE', 'motif_actualisation': 'HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE'}
