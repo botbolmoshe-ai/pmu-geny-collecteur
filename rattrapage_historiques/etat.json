@@ -34133,9 +34133,9 @@
       "course_url": "https://www.geny.com/course/1698476/partants-pronostics",
       "numero": "14",
       "engagement": "2026-11-14_R3C6",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "A_FAIRE",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R3C6",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2021,
@@ -34151,7 +34151,16 @@
         "source_lien": "GENY_QUERY_PARTANTS",
         "preuve_course_utc": "2026-12-03T05:09:04.746724+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
-      }
+      },
+      "id": "2812238",
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "historique_complet_au_utc": "2026-12-03T05:10:31.617862+00:00",
+      "derniere_verification_utc": "2026-12-03T05:10:31.617862+00:00",
+      "prochaine_verification_utc": "2026-12-04T05:10:31.617862+00:00",
+      "nombre_performances": 29,
+      "nombre_annonce_geny": 29,
+      "erreur": "",
+      "derniere_performance_date": "2026-11-14"
     },
     "contexte:e0d82cef8dc4b8941bd9734c": {
       "nom": "LYS DU CAIEU",
@@ -53109,7 +53118,18 @@
       "course_geny_deja_lue": false,
       "cible_equivalente_a": "contexte:0abd3d6652ebf9d4c89f2456",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:0abd3d6652ebf9d4c89f2456"
+      "autre_contexte_meme_nom": "contexte:0abd3d6652ebf9d4c89f2456",
+      "id": "2812238",
+      "geny": {
+        "id": "2812238",
+        "nom": "Label du Mont",
+        "url_geny": "https://www.geny.com/cheval/2812238-label-du-mont/course/1698476",
+        "nationalite_geny": null,
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve_course_utc": "2026-12-03T05:09:04.746724+00:00",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "preuve_identite": "COURSE_GENY_VERIFIEE"
     },
     "contexte:655cba0c35ffd92ace2478ce": {
       "nom": "LYS DU CAIEU",
@@ -95081,22 +95101,22 @@
     "historiques_ferrures_a_completer": 428,
     "carrieres_distinctes_a_completer": 497,
     "identifiants_sans_carriere_complete": 10,
-    "contextes_distincts_sans_identifiant": 487,
-    "noms_distincts_sans_identifiant": 485,
-    "identifiants_geny_distincts": 1420,
-    "identites_non_resolues": 688,
+    "contextes_distincts_sans_identifiant": 486,
+    "noms_distincts_sans_identifiant": 484,
+    "identifiants_geny_distincts": 1421,
+    "identites_non_resolues": 686,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 16928,
-    "tentatives_collecte": 33,
-    "captures_validees": 31,
+    "tentatives_collecte": 34,
+    "captures_validees": 32,
     "captures_partielles": 0,
     "collectes_rejetees": 2
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T05:10:23.872535+00:00",
+  "maj_utc": "2026-12-03T05:10:32.380533+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -96976,7 +96996,7 @@
   "controle_ordonnancement_utc": "2026-12-03T04:44:43.974408+00:00",
   "sync_kpi_utc": "2026-12-03T04:44:41.290424+00:00",
   "causes_contextes_sans_geny": {
-    "AUCUNE_PREUVE_LOCALE_AVEC_COURSE": 446,
+    "AUCUNE_PREUVE_LOCALE_AVEC_COURSE": 445,
     "AUCUNE_PREUVE_LOCALE_SANS_COURSE": 41
   },
   "motif_ordonnancement": "BUDGET_TEMPS_ATTEINT",
@@ -96995,27 +97015,27 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T05:10:23.872535+00:00",
+    "controle_utc": "2026-12-03T05:10:32.380533+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 31,
+    "carrieres_completes_distinctes": 32,
     "chevaux_confirmes_sheets": 31,
     "performances_ajoutees_et_confirmees_sheets": 1148,
-    "requetes_http_geny": 287,
+    "requetes_http_geny": 292,
     "requetes_geny_par_ressource": {
-      "document": 42,
+      "document": 43,
       "stylesheet": 2,
       "script": 65,
       "font": 3,
-      "fetch": 105,
-      "image": 70
+      "fetch": 107,
+      "image": 72
     },
-    "ressources_geny_servies_du_cache_http": 2064,
+    "ressources_geny_servies_du_cache_http": 2121,
     "attente_inter_chevaux_secondes": 49.33,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 198.98,
+    "duree_acces_geny_secondes": 204.82,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 80.25,
-    "carrieres_publiees_par_heure_cycle": 80.25,
+    "carrieres_validees_par_heure_cycle": 82.34,
+    "carrieres_publiees_par_heure_cycle": 79.76,
     "refus_geny": {
       "403": 0,
       "429": 0
@@ -97026,5 +97046,5 @@
     },
     "prochain_acces_geny_utc": null
   },
-  "derniere_acquisition_validee_utc": "2026-12-03T05:09:50.066257+00:00"
+  "derniere_acquisition_validee_utc": "2026-12-03T05:10:31.617862+00:00"
 }
