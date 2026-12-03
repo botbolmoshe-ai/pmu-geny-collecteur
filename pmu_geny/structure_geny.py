@@ -44,7 +44,7 @@ def structurer(texte):
     for field, pattern in (
         ('piste_geny', r'GP|PP|GPP'), ('corde_geny', r'G|D'),
         ('depart_geny', r'Auto'), ('terrain_geny', r'Dur|Herbe'),
-        ('categorie_geny', r'Crse\s+([A-H])'), ('groupe_geny', r'Gr\.\s+(III|II|I)'),
+        ('categorie_geny', r'Crse\s+([A-HR])'), ('groupe_geny', r'Gr\.\s+(III|II|I)'),
     ):
         context_patterns.append(pattern)
         matches = [re.fullmatch(pattern, p, re.I) for p in context]
@@ -61,8 +61,15 @@ def structurer(texte):
     ])
     if len(money) == 1:
         tail = [p for p in body[limit + 1:] if p and p != '-']
-        if tail and re.fullmatch(r"[^\W\d_][\w .’'\-]*", tail[0]) and re.search(r'\.\s*[^\W\d_]', tail[0]):
-            result['driver_geny'] = tail.pop(0)
+        if tail:
+            nom = tail[0]
+            avec_initiale_point = (re.fullmatch(r"[^\W\d_][\w .’'\-]*", nom)
+                                   and re.search(r'\.\s*[^\W\d_]', nom))
+            initiale_sans_point = re.fullmatch(r"[^\W\d_]\s+[^\W\d_][\w’'\-]+", nom)
+            statut_titulaire = nom.endswith(' (T)') and re.fullmatch(
+                r"[^\W\d_]\.\s+[^\W\d_][\w’'\-]+", nom[:-4])
+            if avec_initiale_point or initiale_sans_point or statut_titulaire:
+                result['driver_geny'] = tail.pop(0)
         if tail and chrono.fullmatch(tail[0]):
             tail.pop(0)
         if len(tail) >= 3 and tail[-2] == '/' and all(

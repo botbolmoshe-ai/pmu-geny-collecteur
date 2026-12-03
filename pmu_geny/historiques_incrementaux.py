@@ -693,6 +693,9 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 'debut_utc': now.isoformat(), 'controle_utc': state['maj_utc'],
                 'carrieres_completes': sorted(captures_completes),
                 'lignes_relues': ajouts_sheets_confirmes, 'motif': state.get('motif_fin_passage', motif),
+                'chevaux_relus': sorted(sync_confirmees),
+                'requetes_http_geny': requetes_geny,
+                'duree_acces_geny_secondes': round(duree_geny, 2),
             }
             ecrire(path, passages)
         if reprise:

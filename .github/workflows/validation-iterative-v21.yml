@@ -17,6 +17,11 @@ on:
         type: choice
         options: [aucun, audit, appliquer]
         default: aucun
+      structure_geny:
+        description: 'Inventorier ou compléter les champs historiques Geny depuis les archives'
+        type: choice
+        options: [aucun, audit, appliquer]
+        default: aucun
       dates_registre:
         description: 'Audit ou migration des dates du registre'
         type: choice
@@ -34,6 +39,7 @@ env:
 
 jobs:
   validation:
+    if: github.event_name != 'workflow_dispatch' || inputs.structure_geny == 'aucun'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -206,3 +212,46 @@ jobs:
           name: audit-historiques-${{ github.run_id }}
           path: resultats/historiques/diagnostic.json
           if-no-files-found: ignore
+
+  structure-geny:
+    if: github.event_name == 'workflow_dispatch' && inputs.structure_geny != 'aucun'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: pmu-donnees-production
+      cancel-in-progress: false
+      queue: max
+    env:
+      GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: pmu-data
+          path: reference_pmu
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install google-auth==2.43.0 requests cryptography beautifulsoup4==4.14.3
+      - name: Inventorier et sauvegarder le registre historique
+        env:
+          GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
+        run: |
+          git -C reference_pmu rev-parse HEAD
+          python -m scripts.migrer_structure_geny --archive reference_pmu --sauvegarde sauvegarde-geny
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sauvegarde-geny-${{ github.run_id }}
+          path: sauvegarde-geny/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Compléter les cellules vides et relire le registre
+        if: inputs.structure_geny == 'appliquer'
+        env:
+          GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
+        run: |
+          [[ "$GITHUB_REF" == "refs/heads/main" ]]
+          python -m scripts.migrer_structure_geny --archive reference_pmu --sauvegarde sauvegarde-geny --appliquer

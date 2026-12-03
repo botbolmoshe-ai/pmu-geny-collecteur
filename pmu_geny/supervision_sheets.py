@@ -324,17 +324,27 @@ def lignes_supervision(cache, now):
             'Requêtes réseau Geny observées lors du dernier passage, hors réponses servies du cache HTTP.',
             last=cycle.get('controle_utc'), mesure=cycle.get('requetes_http_geny', ''))
     nuit_jour = local_day - timedelta(days=now.astimezone(PARIS).hour < 21)
-    for periode, date in (('jour', local_day), ('nuit', nuit_jour)):
-        chemins = (f'collecte_incrementale/passages/{date}.json', f'rattrapage_historiques/passages/{date}.json')
-        passages = [p for chemin in chemins for p in lire(cache / chemin).values() if p['periode'] == periode]
-        if passages:
-            ids = {ident for passage in passages for ident in passage['carrieres_completes']}
-            lignes = sum(p['lignes_relues'] for p in passages)
-            dernier = max(passages, key=lambda p: p['controle_utc'])
-            add('Geny', f'Progression {periode} · {date}', 'Progression' if ids or lignes else 'Aucune progression',
-                chemins[0] if (cache / chemins[0]).exists() else chemins[1],
-                'Carrières complètes distinctes sauvegardées et nouvelles lignes effectivement confirmées.',
-                last=dernier['controle_utc'], mesure=f'{len(ids)} carrières / {lignes} lignes', motif=dernier['motif'])
+    for offset in range(3):
+        for periode, reference_date in (('jour', local_day), ('nuit', nuit_jour)):
+            date = reference_date - timedelta(days=offset)
+            chemins = (f'collecte_incrementale/passages/{date}.json', f'rattrapage_historiques/passages/{date}.json')
+            passages = [p for chemin in chemins for p in lire(cache / chemin).values() if p['periode'] == periode]
+            if passages:
+                ids = {ident for passage in passages for ident in passage['carrieres_completes']}
+                lignes = sum(p['lignes_relues'] for p in passages)
+                dernier = max(passages, key=lambda p: p['controle_utc'])
+                mesure = f'{len(ids)} carrières / {lignes} lignes'
+                if all('requetes_http_geny' in p and 'duree_acces_geny_secondes' in p
+                       and 'chevaux_relus' in p for p in passages):
+                    relus = {ident for passage in passages for ident in passage['chevaux_relus']}
+                    requetes = sum(p['requetes_http_geny'] for p in passages)
+                    duree = sum(p['duree_acces_geny_secondes'] for p in passages)
+                    mesure += f' · {len(relus)} chevaux relus / {requetes} requêtes / {duree:.1f} s Geny'
+                add('Geny', f'Progression {periode} · {date}', 'Progression' if ids or lignes else 'Aucune progression',
+                    chemins[0] if (cache / chemins[0]).exists() else chemins[1],
+                    'Carrières distinctes sauvegardées et nouvelles lignes relues. Coût affiché si tous les passages '
+                    'documentent les requêtes observées et la durée d’accès Geny.',
+                    last=dernier['controle_utc'], mesure=mesure, motif=dernier['motif'])
     for date, couverture in increment.get('preparation_prochaines_courses', {}).get('couverture_par_jour', {}).items():
         if date not in {str(local_day), str(demain)}:
             continue
@@ -343,15 +353,11 @@ def lignes_supervision(cache, now):
             last=increment['preparation_prochaines_courses'].get('controle_utc'),
             mesure=f"{couverture['historiques_complets']} / {couverture['partants']}")
     bilan = backlog.get('bilan') or {}
-    lot = backlog.get('lot_96') or {}
     total = bilan.get('cibles_inventoriees')
     add('Geny rattrapage', 'Inventaire global', backlog.get('phase_reprise', 'Non observé'), RATTRAPAGE,
         'Cibles complétées / cibles de l’inventaire. Plusieurs contextes peuvent désigner un même cheval.',
         last=backlog.get('maj_utc'), mesure=f"{bilan['cibles_completees']} / {total}" if total else '',
         motif=backlog.get('motif_fin_passage', ''))
-    add('Geny rattrapage', 'Lot de référence', 'Suivi' if lot else 'Non observé', RATTRAPAGE,
-        'Cibles dont la publication est attestée / taille du lot de référence.',
-        last=backlog.get('maj_utc'), mesure=f"{lot['publiees']} / {lot['cibles']}" if lot else '')
     return rows
 
 

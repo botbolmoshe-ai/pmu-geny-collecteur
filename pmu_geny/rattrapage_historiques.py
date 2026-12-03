@@ -486,13 +486,8 @@ def preparer(cache,now):
                 if not h.get('lien_candidat'):h['collecte']='LIEN_GENY_A_RESOUDRE'
         if h['ferrures_manquantes']:
             h['motif_actualisation']='FERRURES_HISTORIQUES_A_COMPLETER'
-    reference_lot = inc.lire(Path(__file__).with_name('rattrapage_lot_96.json'))
-    lot = set(reference_lot['identifiants_origine']) if reference_lot.get('inventaire_id') == state['inventaire_id'] else set()
-    for key, h in state['chevaux'].items():
-        if key in lot or h.get('id') in lot:
-            h['priorite_lot_96'] = True
-        else:
-            h.pop('priorite_lot_96', None)
+    for h in state['chevaux'].values():
+        h.pop('priorite_lot_96', None)
     deadlines = {}
     for h in state['chevaux'].values():
         task = cle_travail_geny(h)
@@ -574,7 +569,7 @@ def prochaine_tache(state,now,attempts):
         corrected=bool(h.get('priorite_identite_corrigee') and not h.get('historique_complet_au_utc'))
         # Le besoin J+1 doit primer sur une identite corrigee ancienne pendant la nuit.
         if state.get('priorite_collecte') == 'STOCK_NOCTURNE':
-            order = (enrichment, unidentified, not h.get('priorite_lot_96'), priority, night,
+            order = (enrichment, unidentified, priority, night,
                      h.get('engagement',''), key)
         else:
             order = (enrichment, night, not h.get('partant_course_passee'), not corrected,
@@ -680,34 +675,6 @@ def bornes_cohortes(state):
     return result
 
 
-def bilan_lot_96(state):
-    reference = inc.lire(Path(__file__).with_name('rattrapage_lot_96.json'))
-    if reference.get('inventaire_id') != state.get('inventaire_id'):
-        return None
-    identities = reference['identifiants_origine']
-    by_id = {}
-    for horse in state['chevaux'].values():
-        by_id.setdefault(horse.get('id'), []).append(horse)
-    published = complete = partial = unresolved = 0
-    for ident in identities:
-        original = state['chevaux'].get(ident, {})
-        actual = original.get('id')
-        reconciliation = original.get('reconciliation_identite') or {}
-        source_ids = reconciliation.get('identifiants') or {}
-        if (actual and actual != ident and source_ids.get('geny') == actual
-                and ident in source_ids.values() and reconciliation.get('verification_utc')):
-            ident = actual
-        rows = by_id.get(ident, [])
-        published += any(h.get('rattrapage_complet_au_utc') and h.get('sync') == 'OK' for h in rows)
-        complete += any(h.get('historique_complet_au_utc') for h in rows)
-        partial += any(h.get('collecte') == 'PARTIEL_HISTORIQUE' for h in rows) and not any(
-            h.get('historique_complet_au_utc') for h in rows)
-        unresolved += not rows
-    return {'checkpoint': reference['checkpoint'], 'cibles': len(identities), 'completes': complete,
-            'partielles': partial, 'publiees': published, 'restantes': len(identities) - published,
-            'sans_correspondance': unresolved}
-
-
 def persister_etat(cache, state):
     inc.ecrire(cache / QUEUE, state)
     inc.ecrire(cache / QUEUE.parent / 'bilan.json', rapport(state, cache=cache))
@@ -782,9 +749,6 @@ def rapport(state, *, cache=None):
           'termine_utc','sync_kpi','bilan','collecte_cycle','motif_fin_passage','lignes_historique_initiales','dernier_controle_inventaire','courses_passees_par_nom')
     report={k:state[k] for k in keys if k in state}
     report['cohortes'] = bornes_cohortes(state)
-    lot = bilan_lot_96(state)
-    if lot:
-        report['lot_96'] = lot
     for key in ('collecte_tentee_utc', 'derniere_acquisition_validee_utc',
                 'controle_ordonnancement_utc', 'motif_ordonnancement', 'sync_kpi_utc',
                 'dernier_creneau_reserve_utc', 'creneau_reserve', 'dernier_controle_nocturne'):
