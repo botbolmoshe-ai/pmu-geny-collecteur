@@ -81,7 +81,7 @@ Les workflows 02 et 03 alternent toutes les 40 minutes à partir de 21 h,
 heure de Paris. Le premier créneau 03 est à 21 h 40, le dernier à 5 h 40.
 Les deux workflows partagent le verrou d’accès Geny et le verrou de production
 sérialise les publications Sheets. Le workflow 03 vérifie les obligations PMU
-et réduit au besoin son budget de collecte, fixé par défaut à 15 minutes.
+et réduit au besoin son budget de collecte, fixé par défaut à 30 minutes.
 Le lancement manuel applique les mêmes gardes métier.
 
 Entre deux chevaux, le rattrapage vérifie si un cycle PMU ou le collecteur courant
