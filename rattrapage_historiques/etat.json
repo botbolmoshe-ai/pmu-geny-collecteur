@@ -36938,9 +36938,9 @@
       "course_url": "https://www.geny.com/course/1698225/partants-pronostics",
       "numero": "11",
       "engagement": "2026-11-14_R8C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C2",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2023,
@@ -36957,7 +36957,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:fbca3dd478899daf6bd7d95a",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:fbca3dd478899daf6bd7d95a"
+      "autre_contexte_meme_nom": "contexte:fbca3dd478899daf6bd7d95a",
+      "rattrapage_complet_au_utc": "2026-12-03T23:27:18.327195+00:00",
+      "historique_complet_au_utc": "2026-12-03T23:27:18.327195+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:999b32aae591a384af52ee95": {
       "nom": "NOUBA DE PADD",
@@ -57349,7 +57353,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C2",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C2",
@@ -57377,7 +57381,32 @@
       "nombre_performances": 13,
       "nombre_annonce_geny": 13,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 13,
+          "cellules_actualisees": 0,
+          "lignes_source": 13,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 13,
+            "lignes_avant": 71374,
+            "cles_avant": 71374,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7138,
+            "import_initial_explicite": false,
+            "lignes_attendues": 71387,
+            "lignes_apres": 71387,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T23:27:50.212560+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T23:27:18.327195+00:00",
+      "ajouts_confirmes": 13
     },
     "contexte:b56ac2eb05a05e17a544cef7": {
       "nom": "NOUBA DE PADD",
@@ -99044,12 +99073,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2002,
-    "cibles_restantes": 582,
+    "cibles_completees": 2004,
+    "cibles_restantes": 580,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 834,
+    "travaux_distincts_restants": 833,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 425,
+    "carrieres_distinctes_a_completer": 424,
     "identifiants_sans_carriere_complete": 37,
     "contextes_distincts_sans_identifiant": 387,
     "noms_distincts_sans_identifiant": 386,
@@ -99057,8 +99086,8 @@
     "identites_non_resolues": 527,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 18991,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 19004,
     "tentatives_collecte": 13,
     "captures_validees": 7,
     "captures_partielles": 1,
@@ -99066,7 +99095,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T23:12:32.202153+00:00",
-  "maj_utc": "2026-12-03T23:27:18.761659+00:00",
+  "maj_utc": "2026-12-03T23:27:50.237781+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -101150,11 +101179,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T23:12:32.202153+00:00",
-    "controle_utc": "2026-12-03T23:27:18.761659+00:00",
+    "controle_utc": "2026-12-03T23:27:50.237781+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
-    "chevaux_confirmes_sheets": 7,
-    "performances_ajoutees_et_confirmees_sheets": 39,
+    "chevaux_confirmes_sheets": 8,
+    "performances_ajoutees_et_confirmees_sheets": 52,
     "requetes_http_geny": 122,
     "requetes_geny_par_ressource": {
       "document": 13,
@@ -101169,8 +101198,8 @@
     "intervalle_inter_chevaux_secondes": 60,
     "duree_acces_geny_secondes": 65.54,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 28.42,
-    "carrieres_publiees_par_heure_cycle": 28.42,
+    "carrieres_validees_par_heure_cycle": 27.45,
+    "carrieres_publiees_par_heure_cycle": 31.37,
     "refus_geny": {
       "403": 0,
       "429": 0
