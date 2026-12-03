@@ -33,9 +33,12 @@ class AvisGenyWorkflowTests(unittest.TestCase):
         avis = {'course_key': '2026-12-04|VINCENNES|R1C4', 'numero': '14',
                 'statut_geny_avis': 'Outsider', 'avis_geny_synthetise': 'Un avis'}
         engine.source.return_value = {tab: {'valide': avis | {'ml_rang': 1},
-                                           'absent': dict(avis, avis_geny_synthetise='')}}
+                                           'partiel': dict(avis, numero='15', avis_geny_synthetise=''),
+                                           'absent': dict(avis, statut_geny_avis='', avis_geny_synthetise='')}}
         SynchroniseurSheets.synchroniser_correspondances(engine, include_kpi=True,
                                                           reprises=True, avis_geny=True)
         args, kwargs = engine.synchroniser_tables.call_args
-        self.assertEqual(args[0], {tab: {'valide': avis}})
+        partiel = {field: value for field, value in (avis | {'numero': '15'}).items()
+                   if field != 'avis_geny_synthetise'}
+        self.assertEqual(args[0], {tab: {'valide': avis, 'partiel': partiel}})
         self.assertTrue(kwargs['reconcilier'])

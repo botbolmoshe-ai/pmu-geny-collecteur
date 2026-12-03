@@ -14,6 +14,13 @@ from .selection_metier_v20_4 import normaliser_hippodrome
 COLONNES = ('statut_geny_avis', 'avis_geny_synthetise')
 STATUTS = frozenset({'Favori', 'Opposant', 'Outsider', 'Délaissé'})
 DOSSIER = 'avis_geny'
+# Libellés éditoriaux attestés pour le même hippodrome.
+ALIAS_HIPPODROMES = {'rouen mauquenchy': 'mauquenchy'}
+
+
+def hippodrome_geny(nom):
+    normalise = normaliser_hippodrome(nom)
+    return ALIAS_HIPPODROMES.get(normalise, normalise)
 
 
 def extraire(html, *, jour, code, hippodrome, numero, nom):
@@ -27,13 +34,13 @@ def extraire(html, *, jour, code, hippodrome, numero, nom):
         return {}
 
     dates = {date.fromisoformat(jour).strftime(format_date) for format_date in ('%d/%m/%y', '%d/%m/%Y')}
-    hip = normaliser_hippodrome(hippodrome)
+    hip = hippodrome_geny(hippodrome)
     if not hip:
         return {}
     avis = set()
     for texte in page.select('div[style*="-webkit-line-clamp"]'):
         texte_avis = texte.get_text(' ', strip=True)
-        if not texte_avis or len(texte_avis) > 400:
+        if len(texte_avis) > 400:
             continue
         parents = texte.find_parents('div', limit=3)
         if len(parents) != 3:
@@ -48,13 +55,20 @@ def extraire(html, *, jour, code, hippodrome, numero, nom):
             parties = [enfant.get_text(' ', strip=True)
                        for enfant in element.parent.find_all('div', recursive=False)]
             if (any(re.sub(r'\s+', '', partie).upper() == code for partie in parties)
-                    and any(hip == normaliser_hippodrome(partie) for partie in parties)):
+                    and any(hip == hippodrome_geny(partie) for partie in parties)):
                 avis.add((next(iter(etiquette)), texte_avis))
                 break
-    return dict(zip(COLONNES, avis.pop())) if len(avis) == 1 else {}
+    statuts = {statut for statut, _ in avis}
+    textes = {texte for _, texte in avis if texte}
+    if len(statuts) != 1 or len(textes) > 1:
+        return {}
+    resultat = {COLONNES[0]: statuts.pop()}
+    if textes:
+        resultat[COLONNES[1]] = textes.pop()
+    return resultat
 
 
-def capturer(cache, horse, rapport):
+def capturer(cache, horse, rapport, *, html=None):
     """Réutiliser le HTML local et enregistrer uniquement un avis pré-départ vérifié."""
     engagement = str(horse.get('engagement', ''))
     match = re.fullmatch(r'(\d{4}-\d{2}-\d{2})_(R\d+C\d+)', engagement)
@@ -76,15 +90,17 @@ def capturer(cache, horse, rapport):
     if not depart or not capture < depart or capture > datetime.now(timezone.utc):
         return False
 
-    diagnostic = Path(rapport['dossier']) / 'diagnostic_geny.html'
-    html = diagnostic.read_text(encoding='utf-8')
+    if html is None:
+        diagnostic = Path(rapport['dossier']) / 'diagnostic_geny.html'
+        html = diagnostic.read_text(encoding='utf-8')
     avis = extraire(html, jour=jour, code=code, hippodrome=course.get('hippodrome'),
                     numero=numero, nom=geny['nom'])
     if not avis:
         return False
     path = cache / DOSSIER / f'{engagement}_{numero}.json'
-    precedente = instant(lire(path).get('capture_utc'))
-    if precedente and precedente >= capture:
+    enregistre = lire(path)
+    precedente = instant(enregistre.get('capture_utc'))
+    if (precedente and precedente >= capture) or (enregistre.get(COLONNES[1]) and COLONNES[1] not in avis):
         return False
     sauver(path, {**avis, 'cheval': horse['nom'], 'id_pmu': horse.get('id_pmu'),
                   'source_url': source, 'capture_utc': capture.isoformat()})
@@ -101,4 +117,9 @@ def champs_sheet(cache, engagement, numero, partant, depart, maintenant):
     if doc.get('id_pmu') and partant.get('id_pmu') and doc['id_pmu'] != partant['id_pmu']:
         return {}
     statut, avis = (doc.get(colonne) for colonne in COLONNES)
-    return dict(zip(COLONNES, (statut, avis))) if statut in STATUTS and isinstance(avis, str) and avis else {}
+    if statut not in STATUTS:
+        return {}
+    resultat = {COLONNES[0]: statut}
+    if isinstance(avis, str) and avis.strip():
+        resultat[COLONNES[1]] = avis
+    return resultat

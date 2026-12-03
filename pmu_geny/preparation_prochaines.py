@@ -114,12 +114,14 @@ def appliquer(cache,state,now,*,nocturne=False,inclure_avis=False):
 
             depart = inc.instant(row['depart_utc'])
             avis = champs_sheet(cache, row['engagement'], row['numero'], h, depart, now)
-            stats = avis_couverture.setdefault(row['engagement'], {'partants': 0, 'avis': 0})
+            stats = avis_couverture.setdefault(row['engagement'], {'partants': 0, 'statuts': 0, 'avis': 0})
             stats['partants'] += 1
-            stats['avis'] += bool(avis)
+            stats['statuts'] += bool(avis)
+            avis_complet = 'avis_geny_synthetise' in avis
+            stats['avis'] += avis_complet
             dernier = h.get('dernier_avis_geny') or {}
             essai = inc.instant(dernier.get('utc'))
-            if not avis and (dernier.get('engagement') != row['engagement']
+            if not avis_complet and (dernier.get('engagement') != row['engagement']
                              or not essai or now - essai >= timedelta(hours=2)):
                 h['avis_geny_a_collecter'] = True
     if inclure_avis:

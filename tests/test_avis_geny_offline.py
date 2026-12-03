@@ -1,11 +1,14 @@
+import json
 import tempfile
 import unittest
+from zipfile import ZipFile
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
 from pmu_geny.avis_geny import capturer, champs_sheet, extraire
 from pmu_geny.sync_google_sheets import canonical_headers, plan_sheet
+from pmu_geny.rejouer_avis_geny import rejouer
 
 
 HTML = """
@@ -32,6 +35,12 @@ class AvisGenyTests(unittest.TestCase):
                 self.assertEqual(extraire(HTML, **(CONTEXTE | modification)), {})
         self.assertEqual(extraire(HTML.replace('Favori', 'Libellé inconnu'), **CONTEXTE), {})
 
+    def test_statut_seul_et_alias_hippodrome(self):
+        html = HTML.replace('Vincennes', 'Rouen-Mauquenchy').replace('Apte à ce parcours.', '')
+        self.assertEqual(extraire(html, **(CONTEXTE | {'hippodrome': 'HIPPODROME DE MAUQUENCHY'})),
+                         {'statut_geny_avis': 'Favori'})
+        self.assertEqual(extraire(html, **(CONTEXTE | {'hippodrome': 'Rouen'})), {})
+
     def test_capture_avant_depart_sur_fiche_generale_et_relecture(self):
         with tempfile.TemporaryDirectory() as dossier:
             cache = Path(dossier)
@@ -53,6 +62,34 @@ class AvisGenyTests(unittest.TestCase):
                 self.assertEqual(champs_sheet(*contexte, partant, depart, horloge.now.return_value), AVIS)
                 self.assertEqual(champs_sheet(*contexte, partant | {'id_pmu': 'autre'}, depart,
                                               horloge.now.return_value), {})
+
+    def test_rejeu_archive_par_partant_sans_requete(self):
+        with tempfile.TemporaryDirectory() as dossier:
+            cache = Path(dossier)
+            (cache / 'partants_actuels').mkdir()
+            (cache / 'partants_actuels' / '2026-12-04_R1C1.json').write_text(
+                json.dumps({'chevaux': {'8': {'nom': 'Cheval Exemple', 'statut_np': 'PARTANT'}}}),
+                encoding='utf-8')
+            chemin = cache / 'archive.zip'
+            prefixe = 'resultats/incremental/cheval/123456789'
+            rapport = {'identite_verifiee': True, 'geny': {'id': '12345', 'nom': 'Cheval Exemple'},
+                       'dossier': f'{prefixe}/12345', 'fin_utc': '2026-12-03T17:00:00+00:00'}
+            with ZipFile(chemin, 'w') as archive:
+                archive.writestr(f'{prefixe}/tache.json', json.dumps(
+                    {'engagement': '2026-12-04_R1C1', 'numero': '8', 'nom': 'Cheval Exemple'}))
+                archive.writestr(f'{prefixe}/resultat.json', json.dumps(rapport))
+                archive.writestr(f'{prefixe}/12345/historique_geny.json', json.dumps(
+                    {'source_url': 'https://www.geny.com/cheval/12345-cheval-exemple'}))
+                archive.writestr(f'{prefixe}/12345/diagnostic_geny.html', HTML)
+            course = {'depart': '2026-12-04T17:23:00+00:00', 'hippodrome': CONTEXTE['hippodrome']}
+            with patch('pmu_geny.sync_google_sheets.course_info', return_value=course), \
+                 patch('pmu_geny.avis_geny.datetime') as horloge:
+                horloge.now.return_value = datetime(2026, 12, 3, 18, tzinfo=timezone.utc)
+                self.assertEqual(rejouer(cache, [chemin], '2026-12-05'), {})
+                self.assertEqual(rejouer(cache, [chemin], '2026-12-04'),
+                                 {'avis_ou_statuts_recuperes': 1})
+                self.assertEqual(rejouer(cache, [chemin], '2026-12-04'),
+                                 {'avis_absents_invalides_ou_deja_recuperes': 1})
 
     def test_publication_par_entete_deplace(self):
         entetes = canonical_headers(['Avis synthétisé', 'Clé course (technique)', 'Statut Geny', 'N°'])

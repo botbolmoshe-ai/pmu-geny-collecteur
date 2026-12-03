@@ -899,9 +899,9 @@ class SynchroniseurSheets:
         source = self.source() if include_kpi or avis_geny else {}
         tab = 'Courses & Prévisions'
         champs = ('course_key', 'numero', *AVIS_GENY_COLUMNS)
-        avis = {key: {champ: row[champ] for champ in champs}
+        avis = {key: {champ: row[champ] for champ in champs if row.get(champ)}
                 for key, row in source.get(tab, {}).items()
-                if avis_geny and all(row.get(champ) for champ in champs)}
+                if avis_geny and row.get('course_key') and row.get('numero') and row.get(AVIS_GENY_COLUMNS[0])}
         return self.synchroniser_tables({tab: avis}, scope='CORRESPONDANCES_GENY',
             reconcilier=True, reprises=reprises, kpi_source=source if include_kpi else None)
 
