@@ -43534,7 +43534,7 @@
       "course_url": "https://www.geny.com/course/1698680/partants-pronostics",
       "numero": "15",
       "engagement": "2026-11-15_R4C4",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C4",
@@ -43560,7 +43560,32 @@
       "nombre_performances": 17,
       "nombre_annonce_geny": 17,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 17,
+          "cellules_actualisees": 0,
+          "lignes_source": 17,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 17,
+            "lignes_avant": 59951,
+            "cles_avant": 59951,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5996,
+            "import_initial_explicite": false,
+            "lignes_attendues": 59968,
+            "lignes_apres": 59968,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T02:47:50.259722+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T02:47:21.994201+00:00",
+      "ajouts_confirmes": 17
     },
     "contexte:5cf68b9d8a2ae33d49888d33": {
       "nom": "MIYA DE JOUDES",
@@ -61263,9 +61288,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C4",
       "numero": "15",
       "numero_reconcilie_depuis_snapshot": true,
@@ -61288,7 +61313,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:4768249613c2ee1e5810384e",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:4768249613c2ee1e5810384e"
+      "autre_contexte_meme_nom": "contexte:4768249613c2ee1e5810384e",
+      "rattrapage_complet_au_utc": "2026-12-03T02:47:21.994201+00:00",
+      "historique_complet_au_utc": "2026-12-03T02:47:21.994201+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:f7d6234c20ec1b318e29022f": {
       "nom": "MIYA DE JOUDES",
@@ -87291,12 +87320,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1647,
-    "cibles_restantes": 937,
+    "cibles_completees": 1649,
+    "cibles_restantes": 935,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1100,
+    "travaux_distincts_restants": 1099,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 672,
+    "carrieres_distinctes_a_completer": 671,
     "identifiants_sans_carriere_complete": 45,
     "contextes_distincts_sans_identifiant": 625,
     "noms_distincts_sans_identifiant": 621,
@@ -87304,8 +87333,8 @@
     "identites_non_resolues": 878,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 12267,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 12284,
     "tentatives_collecte": 5,
     "captures_validees": 5,
     "captures_partielles": 0,
@@ -87313,7 +87342,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T02:44:10.271708+00:00",
-  "maj_utc": "2026-12-03T02:47:22.474322+00:00",
+  "maj_utc": "2026-12-03T02:47:50.283594+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 30,
@@ -89323,11 +89352,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T02:44:10.271708+00:00",
-    "controle_utc": "2026-12-03T02:47:22.474322+00:00",
+    "controle_utc": "2026-12-03T02:47:50.283594+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
-    "chevaux_confirmes_sheets": 4,
-    "performances_ajoutees_et_confirmees_sheets": 91,
+    "chevaux_confirmes_sheets": 5,
+    "performances_ajoutees_et_confirmees_sheets": 108,
     "requetes_http_geny": 84,
     "requetes_geny_par_ressource": {
       "document": 5,
@@ -89342,8 +89371,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 26.6,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 93.65,
-    "carrieres_publiees_par_heure_cycle": 74.92,
+    "carrieres_validees_par_heure_cycle": 81.81,
+    "carrieres_publiees_par_heure_cycle": 81.81,
     "refus_geny": {
       "403": 0,
       "429": 0
