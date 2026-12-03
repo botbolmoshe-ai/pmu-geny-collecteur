@@ -34826,7 +34826,7 @@
       "course_url": "https://www.geny.com/course/1698472/partants-pronostics",
       "numero": "7",
       "engagement": "2026-11-14_R3C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R3C7",
@@ -34853,7 +34853,32 @@
       "nombre_performances": 76,
       "nombre_annonce_geny": 76,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 76,
+          "cellules_actualisees": 0,
+          "lignes_source": 76,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 76,
+            "lignes_avant": 65797,
+            "cles_avant": 65797,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6580,
+            "import_initial_explicite": false,
+            "lignes_attendues": 65873,
+            "lignes_apres": 65873,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:35:35.252193+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:35:06.498495+00:00",
+      "ajouts_confirmes": 76
     },
     "contexte:9709d5fc9b01022ba9c32587": {
       "nom": "GAETAN",
@@ -54269,9 +54294,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C7",
       "numero": "7",
       "numero_reconcilie_depuis_snapshot": true,
@@ -54295,7 +54320,11 @@
         "preuve_course_utc": "2026-12-03T05:29:54.803812+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-03T05:35:06.498495+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:35:06.498495+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:5c75f1f2abe3914c506aba50": {
       "nom": "GAETAN",
@@ -96727,12 +96756,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1934,
-    "cibles_restantes": 650,
+    "cibles_completees": 1936,
+    "cibles_restantes": 648,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 892,
+    "travaux_distincts_restants": 891,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 464,
+    "carrieres_distinctes_a_completer": 463,
     "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 453,
     "noms_distincts_sans_identifiant": 452,
@@ -96740,8 +96769,8 @@
     "identites_non_resolues": 635,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 18001,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 18077,
     "tentatives_collecte": 24,
     "captures_validees": 24,
     "captures_partielles": 0,
@@ -96749,7 +96778,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T05:19:05.870376+00:00",
-  "maj_utc": "2026-12-03T05:35:07.493828+00:00",
+  "maj_utc": "2026-12-03T05:35:35.274135+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 23,
@@ -98648,11 +98677,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T05:19:05.870376+00:00",
-    "controle_utc": "2026-12-03T05:35:07.493828+00:00",
+    "controle_utc": "2026-12-03T05:35:35.274135+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 24,
-    "chevaux_confirmes_sheets": 23,
-    "performances_ajoutees_et_confirmees_sheets": 829,
+    "chevaux_confirmes_sheets": 24,
+    "performances_ajoutees_et_confirmees_sheets": 905,
     "requetes_http_geny": 202,
     "requetes_geny_par_ressource": {
       "document": 26,
@@ -98667,8 +98696,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 134.48,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 89.85,
-    "carrieres_publiees_par_heure_cycle": 86.1,
+    "carrieres_validees_par_heure_cycle": 87.33,
+    "carrieres_publiees_par_heure_cycle": 87.33,
     "refus_geny": {
       "403": 0,
       "429": 0
