@@ -40312,7 +40312,7 @@
       "course_url": "https://www.geny.com/course/1698675/partants-pronostics",
       "numero": "3",
       "engagement": "2026-11-15_R3C6",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C6",
@@ -40338,7 +40338,32 @@
       "nombre_performances": 61,
       "nombre_annonce_geny": 61,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 61,
+          "cellules_actualisees": 0,
+          "lignes_source": 61,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 61,
+            "lignes_avant": 59121,
+            "cles_avant": 59121,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5913,
+            "import_initial_explicite": false,
+            "lignes_attendues": 59182,
+            "lignes_apres": 59182,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T02:28:40.632805+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T02:28:09.542535+00:00",
+      "ajouts_confirmes": 61
     },
     "contexte:76bf352eb336c5516ed53a62": {
       "nom": "KILDALONE CREEK",
@@ -57503,9 +57528,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C6",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C6",
       "numero": "3",
       "numero_reconcilie_depuis_snapshot": true,
@@ -57528,7 +57553,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:2b65c8535d4760d140f6574f",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:2b65c8535d4760d140f6574f"
+      "autre_contexte_meme_nom": "contexte:2b65c8535d4760d140f6574f",
+      "rattrapage_complet_au_utc": "2026-12-03T02:28:09.542535+00:00",
+      "historique_complet_au_utc": "2026-12-03T02:28:09.542535+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:48801dbac8eeb799dcbb368d": {
       "nom": "KILDALONE CREEK",
@@ -86215,12 +86244,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1607,
-    "cibles_restantes": 977,
+    "cibles_completees": 1609,
+    "cibles_restantes": 975,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1122,
+    "travaux_distincts_restants": 1121,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 694,
+    "carrieres_distinctes_a_completer": 693,
     "identifiants_sans_carriere_complete": 52,
     "contextes_distincts_sans_identifiant": 640,
     "noms_distincts_sans_identifiant": 636,
@@ -86228,8 +86257,8 @@
     "identites_non_resolues": 908,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 11437,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 11498,
     "tentatives_collecte": 16,
     "captures_validees": 16,
     "captures_partielles": 0,
@@ -86237,7 +86266,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T02:12:19.908941+00:00",
-  "maj_utc": "2026-12-03T02:28:10.677208+00:00",
+  "maj_utc": "2026-12-03T02:28:40.663230+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 8,
@@ -88247,11 +88276,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T02:12:19.908941+00:00",
-    "controle_utc": "2026-12-03T02:28:10.677208+00:00",
+    "controle_utc": "2026-12-03T02:28:40.663230+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 16,
-    "chevaux_confirmes_sheets": 15,
-    "performances_ajoutees_et_confirmees_sheets": 423,
+    "chevaux_confirmes_sheets": 16,
+    "performances_ajoutees_et_confirmees_sheets": 484,
     "requetes_http_geny": 150,
     "requetes_geny_par_ressource": {
       "document": 27,
@@ -88266,8 +88295,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 100.65,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 60.58,
-    "carrieres_publiees_par_heure_cycle": 56.8,
+    "carrieres_validees_par_heure_cycle": 58.73,
+    "carrieres_publiees_par_heure_cycle": 58.73,
     "refus_geny": {
       "403": 0,
       "429": 0
