@@ -141256,7 +141256,24 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-12-04T17:23:00+00:00",
       "premier_depart_reunion_utc": "2026-12-04T17:23:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-10T06:10:36.650502+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-03T06:10:36.650521+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-04_R1C1_9/1796278236650291313/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-03T06:10:36.512251+00:00",
+        "reprise_utc": "2026-12-10T06:10:36.650502+00:00"
+      }
     },
     "2026-12-04_R1C1_11": {
       "nom": "MILANO DARLING",
@@ -144930,13 +144947,13 @@
     }
   },
   "passage_utc": "2026-12-03T06:06:40.175833+00:00",
-  "maj_utc": "2026-12-03T06:10:33.277966+00:00",
+  "maj_utc": "2026-12-03T06:10:36.650547+00:00",
   "bilan": {
     "chevaux_suivis": 4380,
-    "tentatives_collecte": 85,
+    "tentatives_collecte": 86,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "collectes_rejetees": 84,
+    "collectes_rejetees": 85,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3910
   },
@@ -146020,7 +146037,7 @@
   "sync_kpi_utc": "2026-12-03T04:14:07.858676+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-03T06:06:40.175833+00:00",
-    "controle_utc": "2026-12-03T06:10:33.277966+00:00",
+    "controle_utc": "2026-12-03T06:10:36.650547+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
@@ -146039,7 +146056,7 @@
     "intervalle_inter_chevaux_secondes": 20,
     "duree_acces_geny_secondes": 5.88,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 15.44,
+    "carrieres_validees_par_heure_cycle": 15.22,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
