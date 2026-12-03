@@ -82,6 +82,7 @@ class LiensTests(unittest.TestCase):
         page = Mock()
         with patch('pmu_geny.historique_individuel.ouvrir_source',
                    side_effect=LookupError('FICHE_EXACTE_NON_IDENTIFIEE')), \
+                patch('pmu_geny.historique_individuel.recherche_autorisee', return_value=True), \
                 patch('pmu_geny.historique_individuel.time.sleep') as pause, \
                 patch('pmu_geny.historique_individuel.rechercher', return_value={'id': '2895699'}) as search:
             self.assertEqual(resolve(self.horse, self.out, page)['id'], '2895699')
@@ -92,6 +93,34 @@ class LiensTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, '429'):
                 resolve(self.horse, self.out, page)
             search.assert_not_called()
+
+    def test_lien_course_absent_garde_son_motif_si_recherche_interdite(self):
+        from unittest.mock import Mock, patch
+        from pmu_geny.historique_individuel import resolve
+
+        with patch('pmu_geny.historique_individuel.ouvrir_source',
+                   side_effect=LookupError('FICHE_EXACTE_NON_IDENTIFIEE')), \
+                patch('pmu_geny.historique_individuel.recherche_autorisee', return_value=False), \
+                patch('pmu_geny.historique_individuel.rechercher') as search:
+            with self.assertRaisesRegex(LookupError, 'FICHE_EXACTE_NON_IDENTIFIEE'):
+                resolve(self.horse, self.out, Mock())
+            search.assert_not_called()
+
+    def test_nouvelle_page_course_reactive_un_partant_avant_son_depart(self):
+        horse = {**self.horse, 'vu_utc': self.now.isoformat(), 'preparation_pmu_ok': True,
+                 'depart_a_venir_utc': (self.now + timedelta(hours=2)).isoformat(),
+                 'prochain_essai_utc': (self.now + timedelta(days=7)).isoformat(),
+                 'motif_actualisation': 'HISTORIQUE_ABSENT_OU_NON_DATE',
+                 'dernier_echec_collecte': {'statut': 'RECHERCHE_GENY_NON_AUTORISEE'}}
+        state = {'chevaux': {'partant': horse}, 'passage_utc': self.now.isoformat(),
+                 'politique_collecte': 'PROCHAINS_DEPARTS_SEULEMENT'}
+        self.assertEqual(inc.prochaine_tache(state, self.now, {}, phase='acquisition'), ('partant', 'COLLECTE'))
+
+        state['prochain_acces_geny_utc'] = (self.now + timedelta(minutes=30)).isoformat()
+        self.assertEqual(inc.prochaine_tache(state, self.now, {}, phase='acquisition'), (None, 'COOLDOWN'))
+        state.pop('prochain_acces_geny_utc')
+        horse['dernier_echec_collecte']['course_url_essayee'] = self.url
+        self.assertEqual(inc.prochaine_tache(state, self.now, {}, phase='acquisition'), (None, 'TERMINE'))
 
     def test_nom_numero_course_et_fraicheur_obligatoires_pour_reutiliser(self):
         self.memoriser(self.extraire())
