@@ -40804,7 +40804,7 @@
       "course_url": "https://www.geny.com/course/1698675/partants-pronostics",
       "numero": "14",
       "engagement": "2026-11-15_R3C6",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C6",
@@ -40830,7 +40830,32 @@
       "nombre_performances": 51,
       "nombre_annonce_geny": 51,
       "erreur": "",
-      "derniere_performance_date": "2026-11-29"
+      "derniere_performance_date": "2026-11-29",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 51,
+          "cellules_actualisees": 0,
+          "lignes_source": 51,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 51,
+            "lignes_avant": 59483,
+            "cles_avant": 59483,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5949,
+            "import_initial_explicite": false,
+            "lignes_attendues": 59534,
+            "lignes_apres": 59534,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T02:35:03.219733+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T02:34:31.357676+00:00",
+      "ajouts_confirmes": 51
     },
     "contexte:968e86b77aae6cfdc33b9c7f": {
       "nom": "KOUBA BLUE",
@@ -58176,9 +58201,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C6",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C6",
       "numero": "14",
       "numero_reconcilie_depuis_snapshot": true,
@@ -58201,7 +58226,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:75234a4e44d527d3bd5eb55e",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:75234a4e44d527d3bd5eb55e"
+      "autre_contexte_meme_nom": "contexte:75234a4e44d527d3bd5eb55e",
+      "rattrapage_complet_au_utc": "2026-12-03T02:34:31.357676+00:00",
+      "historique_complet_au_utc": "2026-12-03T02:34:31.357676+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:d572724ddd91bfbe962be713": {
       "nom": "KOUBA BLUE",
@@ -86539,12 +86568,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1625,
-    "cibles_restantes": 959,
+    "cibles_completees": 1627,
+    "cibles_restantes": 957,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1113,
+    "travaux_distincts_restants": 1112,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 685,
+    "carrieres_distinctes_a_completer": 684,
     "identifiants_sans_carriere_complete": 43,
     "contextes_distincts_sans_identifiant": 640,
     "noms_distincts_sans_identifiant": 636,
@@ -86552,8 +86581,8 @@
     "identites_non_resolues": 908,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 11799,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 11850,
     "tentatives_collecte": 25,
     "captures_validees": 25,
     "captures_partielles": 0,
@@ -86561,7 +86590,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T02:12:19.908941+00:00",
-  "maj_utc": "2026-12-03T02:34:32.426919+00:00",
+  "maj_utc": "2026-12-03T02:35:03.249253+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 8,
@@ -88571,11 +88600,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T02:12:19.908941+00:00",
-    "controle_utc": "2026-12-03T02:34:32.426919+00:00",
+    "controle_utc": "2026-12-03T02:35:03.249253+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 25,
-    "chevaux_confirmes_sheets": 24,
-    "performances_ajoutees_et_confirmees_sheets": 785,
+    "chevaux_confirmes_sheets": 25,
+    "performances_ajoutees_et_confirmees_sheets": 836,
     "requetes_http_geny": 198,
     "requetes_geny_par_ressource": {
       "document": 36,
@@ -88590,8 +88619,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 154.34,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 67.54,
-    "carrieres_publiees_par_heure_cycle": 64.84,
+    "carrieres_validees_par_heure_cycle": 66.01,
+    "carrieres_publiees_par_heure_cycle": 66.01,
     "refus_geny": {
       "403": 0,
       "429": 0
