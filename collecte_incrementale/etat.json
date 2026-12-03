@@ -144596,7 +144596,24 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-12-04T18:50:00+00:00",
       "premier_depart_reunion_utc": "2026-12-04T14:45:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-10T06:09:38.166952+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-03T06:09:38.166971+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-04_R5C8_15/1796278178166760256/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-03T06:09:38.026889+00:00",
+        "reprise_utc": "2026-12-10T06:09:38.166952+00:00"
+      }
     },
     "2026-12-04_R5C8_16": {
       "nom": "KOUROUKA BLUE",
@@ -144616,13 +144633,13 @@
     }
   },
   "passage_utc": "2026-12-03T06:06:40.175833+00:00",
-  "maj_utc": "2026-12-03T06:09:35.267585+00:00",
+  "maj_utc": "2026-12-03T06:09:38.166998+00:00",
   "bilan": {
     "chevaux_suivis": 4380,
-    "tentatives_collecte": 66,
+    "tentatives_collecte": 67,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 66,
+    "collectes_rejetees": 67,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3910
   },
@@ -145706,7 +145723,7 @@
   "sync_kpi_utc": "2026-12-03T04:14:07.858676+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-03T06:06:40.175833+00:00",
-    "controle_utc": "2026-12-03T06:09:35.267585+00:00",
+    "controle_utc": "2026-12-03T06:09:38.166998+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
