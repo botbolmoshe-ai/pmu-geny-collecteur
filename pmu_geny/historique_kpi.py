@@ -5,13 +5,13 @@ from urllib.parse import quote
 
 from dashboard.trot_analytics.dates import PARIS, cle_indicateur, depuis_nombre, indicateur_horodate, vers_nombre
 from dashboard.trot_analytics.quality import est_jalon_archive
+from dashboard.trot_analytics.quality_schema import SOURCE_HEADERS
 
 TAB='Historique qualité'
-SOURCE_HEADERS=['Dimension','Indicateur','Valeur (automatique)','Définition / réserve','Total de référence (automatique)']
 HEADERS=['Clé du relevé','Date du relevé','Relevé UTC',*SOURCE_HEADERS]
 
 
-def planifier(source,existing,now):
+def planifier(source,existing,now,*,seulement_changements=False):
     if now.tzinfo is None:raise ValueError('Releve sans fuseau')
     if not source or source[0][:5]!=SOURCE_HEADERS:raise ValueError('SCHEMA_KPI_INCOMPATIBLE')
     if not any(any(v not in ('',None) for v in row) for row in existing):existing=[]
@@ -45,13 +45,26 @@ def planifier(source,existing,now):
             n,old=positions[key]
             stamp=datetime.fromisoformat(old[2])
             if stamp.tzinfo is None or stamp>now:raise ValueError('RELEVE_PLUS_RECENT_QUE_CAPTURE')
+            if seulement_changements and (old + [''] * len(HEADERS))[:len(HEADERS)][3:] == record[3:]:
+                continue
         else:last+=1;n=last
         if key not in positions or positions[key][1]!=record:
             updates.append({'range':f"'{TAB}'!A{n}:H{n}",'values':[record]})
     return updates,max(last,1)
 
 
-def enregistrer(engine,tables,now=None,*,source=None):
+def lire_grille(engine, tables):
+    from .lectures_sheets import get_lecture
+    from .sync_google_sheets import colname
+
+    properties = tables[TAB]['gridProperties']
+    width, count = properties['columnCount'], properties['rowCount']
+    path = quote(f"'{TAB}'!A1:{colname(width)}{count}", safe="!:'")
+    return engine.check(get_lecture(engine.session, engine.base+'/values/'+path,
+        params={'valueRenderOption':'UNFORMATTED_VALUE'},timeout=30)).get('values', [])
+
+
+def enregistrer(engine,tables,now=None,*,source=None,grid=None,seulement_changements=False):
     from .lectures_sheets import get_lecture
     if source is None:
         source_path=quote("'Data Quality & KPI'!A:E",safe="!:'")
@@ -66,10 +79,8 @@ def enregistrer(engine,tables,now=None,*,source=None):
     from .dates_registre import libelle_paris, nombre_kpi, projection
     from .migration_dates_sheets import format_cell
     from .sync_google_sheets import colname
-    width = properties['gridProperties']['columnCount']
-    path = quote(f"'{TAB}'!A1:{colname(width)}{count}", safe="!:'")
-    grid = engine.check(get_lecture(engine.session, engine.base+'/values/'+path,
-        params={'valueRenderOption':'UNFORMATTED_VALUE'},timeout=30)).get('values', [])
+    if grid is None:
+        grid = lire_grille(engine, tables)
     existing = [row[:len(HEADERS)] for row in grid]
     label = libelle_paris(HEADERS[2], HEADERS[2])
     capture_paris = colname(grid[0].index(label) + 1) if grid and label in grid[0] else None
@@ -78,7 +89,7 @@ def enregistrer(engine,tables,now=None,*,source=None):
         for col in (1, 2):
             if col < len(row):
                 row[col] = depuis_nombre(HEADERS[col], row[col])
-    updates,last=planifier(source,normalise,now)
+    updates,last=planifier(source,normalise,now,seulement_changements=seulement_changements)
     replaced = {int(entry['range'].split('!A')[1].split(':')[0]) for entry in updates}
     for index, row in enumerate(normalise[1:], 2):
         if index in replaced or len(row) < 3:

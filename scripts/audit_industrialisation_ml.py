@@ -1,5 +1,6 @@
 """Comparer les preuves PMU et les candidats ML sans écrire dans le cache source."""
 import argparse
+from datetime import date
 from pathlib import Path
 
 from pmu_geny.audit_ml import audit, audit_captures
@@ -21,6 +22,7 @@ def main():
     parser.add_argument('--diagnostiquer-archives', action='store_true',
                         help='Comparer les parseurs sur les documents PMU et Geny locaux')
     parser.add_argument('--ranker', action='append', choices=('catboost', 'lightgbm'), default=[])
+    parser.add_argument('--debut-test-final', type=date.fromisoformat)
     args = parser.parse_args()
     refs = (args.cache_reference, args.revision_reference, args.arrete_reference)
     if not args.arrete or (any(refs) and not all(refs)):
@@ -39,7 +41,8 @@ def main():
     if args.diagnostiquer_archives:
         from pmu_geny.diagnostic_criteres_ml import diagnostic
         rapport['diagnostic_parseurs'] = diagnostic(args.cache, args.arrete)
-    rapport['rejeu'] = rejeu(args.cache, args.arrete, rapport['publications'], rankers=args.ranker)
+    rapport['rejeu'] = rejeu(args.cache, args.arrete, rapport['publications'], rankers=args.ranker,
+                            debut_test_final=args.debut_test_final.isoformat() if args.debut_test_final else None)
     save(args.sortie, rapport)
 
 

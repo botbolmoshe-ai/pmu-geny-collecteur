@@ -5,7 +5,7 @@ from statistics import median
 
 from .cotes_v19 import cote_valide
 from .echeances_production import PHASES_LECTURE, STATUTS_PUBLIES, identite_course, instant
-from .experience_ml import paired_interval, summary
+from .statistiques_predictions import paired_interval, summary
 from .liaison_chevaux_v22 import nom_normalise
 from .maturite_ml import CANDIDATE, CRITERIA, candidate_path, comparisons, coverage, prospective, thresholds
 from .ml_v19 import ACTIVE_FEATURES, dataset, load, numeric
@@ -99,7 +99,7 @@ def qualite_ml(ml, observation):
                'historique_sans_preuve_temporelle', 'ferrure_courante', 'ferrure_historique', 'tandem')}}
 
 
-def audit_publications(cache, arrete):
+def audit_publications(cache, arrete, *, detail=True):
     @lru_cache(maxsize=None)
     def programme(jour):
         doc = load(cache / 'sources_pmu' / f'programme_{jour}.json', {})
@@ -182,18 +182,27 @@ def audit_publications(cache, arrete):
                     raise ValueError('CLASSEMENT_INCOHERENT')
                 if set(rangs['ml']) != numeros:
                     raise ValueError('LISTES_CLASSEES_DIFFERENTES')
+                noms_direct = {int(h['numero']): nom_normalise(h.get('nom') or '')
+                               for h in left['classement_complet']}
+                noms_ml = {int(h['numero']): nom_normalise(h.get('nom') or '')
+                           for h in right['classement_complet']}
+                if noms_direct != noms_ml:
+                    raise ValueError('IDENTITES_PARTANTS_DISCORDANTES')
                 if not set(podium) <= numeros:
                     raise ValueError('PODIUM_HORS_LISTE_CLASSEE')
             except (KeyError, TypeError, ValueError) as exc:
                 rejets[cle] = str(exc)
                 continue
-            marche_rangs = marche(cache, cle, observation, numeros)
+            marche_rangs = marche(cache, cle, observation, numeros) if detail else []
             noms = {m: {int(h['numero']): h.get('nom') for h in d['classement_complet']}
                     for m, d in docs.items()}
             paires.append({
                 'course': cle, 'observation_utc': observation.isoformat(),
                 'hippodrome': course.get('hippodrome'), 'discipline': course.get('discipline'),
                 'podium': podium, **rangs, 'marche': marche_rangs,
+                'scores_direct': {int(h['numero']): numeric(h.get('score_direct'))
+                                  for h in left['classement_complet']},
+                'noms_direct': noms['direct'],
                 'noms_podium': {n: noms['direct'][n] for n in podium},
                 'noms_direct_ml_discordants': {n: [noms['direct'][n], noms['ml'][n]] for n in sorted(numeros)
                                               if nom_normalise(noms['direct'][n]) != nom_normalise(noms['ml'][n])},
@@ -206,6 +215,9 @@ def audit_publications(cache, arrete):
                     and instant(h.get('calcule_sur_releve_utc')) == observation
                 } for f in SIGNAUX_PROFILS},
             })
+        if not detail:
+            rapports[phase] = {'bilan': bilan_paires(paires), 'paires': paires}
+            continue
         segments = {}
         for critere in ('hippodrome', 'discipline', 'historique_complet',
                         'historique_partiel', 'ferrure_courante', 'ferrure_historique', 'tandem'):
@@ -242,6 +254,14 @@ def audit_publications(cache, arrete):
         rapports[phase] = {
             'certificats': len(certificats), 'bilan': bilan_paires(paires), 'segments': segments,
             'rejets': dict(Counter(rejets.values())), 'courses_rejetees': rejets,
+            'erreurs': {
+                m: [{'course': p['course'],
+                     'podium_manque': [n for n in p['podium'] if n not in p[m][:3]],
+                     'selection_hors_podium': [n for n in p[m][:3] if n not in p['podium']],
+                     'outsiders_podium': p['outsiders_podium'],
+                     'qualite': p['qualite']} for p in paires]
+                for m in ('direct', 'ml')
+            },
             'marche': {m: bilan_paires(marche_complet, m, 'marche') for m in ('direct', 'ml')},
             'profils': profils, 'ipr': {v: {m: bilan_paires(c, m, 'ipr') for m in ('direct', 'ml')}
                                        for v, c in cohortes_ipr.items()},

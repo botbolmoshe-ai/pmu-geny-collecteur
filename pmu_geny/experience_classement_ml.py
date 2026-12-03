@@ -12,6 +12,7 @@ from .cycle_ml_actif import modele_actif
 from .criteres_ml import CANDIDATS
 from .echeances_production import PARIS, instant
 from .experience_ml import evaluate, evaluate_hybrid, matrix, paired_interval, summary
+from .liaison_chevaux_v22 import nom_normalise
 from .ml_v19 import ACTIVE_FEATURES, CHRONO_RESEARCH, FERRURE_RESEARCH, dataset, load, numeric
 from .profils_partants import SIGNAUX_PROFILS
 from .rapprochement_reunions import podium_officiel
@@ -160,7 +161,38 @@ def calibration(probabilites, etiquettes):
     }
 
 
-def rejeu(cache, arrete, publications, rankers=()):
+def reclasser_direct(paire, lignes, famille):
+    """Corrections bornées sur les mêmes partants et à partir du score Direct figé."""
+    score = paire.get('scores_direct', {})
+    ordre = {n: i for i, n in enumerate(paire['direct'])}
+    if set(score) != ordre.keys() or any(v is None or not 0 <= v <= 5 for v in score.values()):
+        return None, 0
+    valeurs = {r['numero']: r['features'] for r in lignes}
+    if valeurs.keys() != ordre.keys():
+        return None, 0
+    corrections = {}
+    for n, champs in valeurs.items():
+        corrections[n] = {}
+        courses = numeric(champs.get('tandem_courses')) or 0
+        taux = numeric(champs.get('tandem_podium_lisse'))
+        driver = numeric(champs.get('driver_score'))
+        if courses >= 3 and taux is not None and driver is not None and 0 <= taux <= 1 and 0 <= driver <= 1:
+            corrections[n]['tandem'] = .35 * (taux - driver)
+        courses = numeric(champs.get('ferrures_historiques_comparees')) or 0
+        neutre = numeric(champs.get('forme_ferrure_neutre'))
+        actuelle = numeric(champs.get('forme_ferrure_actuelle'))
+        if courses >= 3 and neutre is not None and actuelle is not None:
+            corrections[n]['ferrure'] = max(-.4, min(.4, actuelle - neutre))
+    def correction(n):
+        return sum(v for nom, v in corrections[n].items() if famille in (nom, 'combine'))
+    couverture = sum(any(famille in (nom, 'combine') for nom in champs) for champs in corrections.values())
+    if not couverture:
+        return None, 0
+    ranked = sorted(ordre, key=lambda n: (-min(5, max(0, score[n] + correction(n))), ordre[n]))
+    return ranked[:3], couverture
+
+
+def rejeu(cache, arrete, publications, rankers=(), *, debut_test_final=None):
     courses, rejets = cohortes(cache, arrete)
     modele = load(cache / 'ml/modele_experimental_actif.json', {}).get('modele')
     if modele not in ('gradient_boosting', 'regression_logistique'):
@@ -168,6 +200,13 @@ def rejeu(cache, arrete, publications, rankers=()):
     variantes = {**VARIANTES, **{nom: ENRICHIES for nom in rankers}}
     evaluations, calibrations = defaultdict(dict), defaultdict(lambda: ([], []))
     blocs, couverture_variantes = [], defaultdict(list)
+    direct_couverture = defaultdict(dict)
+    test_final = set()
+    calibrations_finales = defaultdict(lambda: ([], []))
+    blocs_disponibles = list(decoupage(courses))
+    reserve = next((bloc for bloc in blocs_disponibles if bloc[0] == debut_test_final), None)
+    if debut_test_final and reserve is None:
+        raise ValueError('Début du test final hors des blocs admissibles')
     champs_qualifies = {f for champs in CANDIDATS.values() for f in champs}
     publiees = defaultdict(list)
     for phase, rapport in publications.items():
@@ -177,7 +216,13 @@ def rejeu(cache, arrete, publications, rankers=()):
     def lignes(bloc):
         return [r for c in sorted(bloc, key=lambda x: x['lignes'][0]['course']) for r in c['lignes']]
 
-    for jour, jour_validation, train, validation, test in decoupage(courses):
+    for jour, jour_validation, train, validation, test in blocs_disponibles:
+        if reserve and jour >= debut_test_final:
+            # Figer entraînement et calibration à l’entrée dans la réserve.
+            test_final.update(c['lignes'][0]['course'] for c in test)
+            _, jour_validation, train, validation, _ = reserve
+            if max(c['label'] for c in validation) >= min(c['observation'] for c in test):
+                raise ValueError('Calibration postérieure au test final')
         a, v, t = map(lignes, (train, validation, test))
         blocs.append({'test': jour, 'validation': jour_validation, 'train_courses': len(train),
                       'validation_courses': len(validation), 'test_courses': len(test),
@@ -191,7 +236,10 @@ def rejeu(cache, arrete, publications, rankers=()):
         for cle, rows in groupes(t).items():
             for phase, p in publiees[cle]:
                 if (p['observation_utc'] == courses[cle]['observation'].isoformat()
-                        and set(p['direct']) == {r['numero'] for r in rows}):
+                        and set(p['direct']) == {r['numero'] for r in rows}
+                        and all(r.get('nom') and p['noms_direct'].get(r['numero'])
+                                and nom_normalise(r['nom']) == nom_normalise(p['noms_direct'][r['numero']])
+                                for r in rows)):
                     direct[cle] = (phase, p)
                     break
         for nom, champs in variantes.items():
@@ -211,6 +259,9 @@ def rejeu(cache, arrete, publications, rankers=()):
                 p = calibrateur.predict_proba(scores.reshape(-1, 1))[:, 1]
                 calibrations[nom][0].extend(p.tolist())
                 calibrations[nom][1].extend(r['y'] for r in t)
+                if reserve and jour >= debut_test_final:
+                    calibrations_finales[nom][0].extend(p.tolist())
+                    calibrations_finales[nom][1].extend(r['y'] for r in t)
             if nom == 'actif_reentraine':
                 indices = [(i, r) for i, r in enumerate(t) if r['course'] in forme_disponible]
                 if indices:
@@ -225,6 +276,12 @@ def rejeu(cache, arrete, publications, rankers=()):
                     evaluations['hybride_direct_publie'].update(
                         evaluate_hybrid(rows, valeurs, scores[list(ix)])['selections'])
         for cle, (_, p) in direct.items():
+            for famille in ('tandem', 'ferrure', 'combine'):
+                selection, couverts = reclasser_direct(p, courses[cle]['lignes'], famille)
+                if selection is not None:
+                    nom = f'direct_{famille}'
+                    evaluations[nom][cle] = selection
+                    direct_couverture[nom][cle] = couverts
             evaluations['direct_publie'][cle] = p['direct'][:3]
             evaluations['ml_publie'][cle] = p['ml'][:3]
 
@@ -244,7 +301,13 @@ def rejeu(cache, arrete, publications, rankers=()):
                     label = 'AUCUN' if not label else 'TOUS' if label == len(c['lignes']) else 'PARTIEL'
                 tranches[label][cle] = nombre
             seg[critere] = {k: summary(v) for k, v in tranches.items()}
+        final = {cle: count for cle, count in valeurs.items() if cle in test_final}
         resultats[nom] = {
+            'test_final': {**summary(final),
+                           'calibration': calibration(*calibrations_finales[nom]),
+                           'ecart_reference': paired_interval(final, hits(evaluations['logistique_reference'])),
+                           'ecart_direct_publie': paired_interval(final, hits(evaluations.get('direct_publie', {})))} if final else None,
+            'observations_direct_eligible': sum(direct_couverture[nom].values()) if nom in direct_couverture else None,
             **summary(valeurs),
             'gagnant_dans_top3': sum(courses[c]['podium'][0] in s for c, s in selections.items()),
             'gagnant_en_tete': sum(courses[c]['podium'][0] == s[0] for c, s in selections.items()),
@@ -256,6 +319,7 @@ def rejeu(cache, arrete, publications, rankers=()):
         }
     return {
         'nature': 'REJEU_HORS_ECHANTILLON_SANS_PROMOTION',
+        'debut_test_final': debut_test_final,
         'courses_admissibles': len(courses), 'rejets_additionnels': rejets,
         'modele_actif_reentraine': modele, 'blocs': blocs,
         'dependances': {nom: version(nom) for nom in ('numpy', 'scikit-learn', *rankers)},
