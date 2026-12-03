@@ -43358,9 +43358,9 @@
       "course_url": "https://www.geny.com/course/1698680/partants-pronostics",
       "numero": "8",
       "engagement": "2026-11-15_R4C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C4",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2021,
@@ -43379,7 +43379,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:d327e996ac6ad549f3f0c218",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:d327e996ac6ad549f3f0c218"
+      "autre_contexte_meme_nom": "contexte:d327e996ac6ad549f3f0c218",
+      "rattrapage_complet_au_utc": "2026-12-03T02:53:44.967600+00:00",
+      "historique_complet_au_utc": "2026-12-03T02:53:44.967600+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:085d8e448f49c8199a0d20d2": {
       "nom": "LOTI SOLO",
@@ -61307,7 +61311,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C4",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C4",
@@ -61337,7 +61341,32 @@
       "nombre_performances": 39,
       "nombre_annonce_geny": 39,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 39,
+          "cellules_actualisees": 0,
+          "lignes_source": 39,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 39,
+            "lignes_avant": 60266,
+            "cles_avant": 60266,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6027,
+            "import_initial_explicite": false,
+            "lignes_attendues": 60305,
+            "lignes_apres": 60305,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T02:54:13.007311+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T02:53:44.967600+00:00",
+      "ajouts_confirmes": 39
     },
     "contexte:160d2e4d29e066865914d403": {
       "nom": "LOTI SOLO",
@@ -87651,12 +87680,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1667,
-    "cibles_restantes": 917,
+    "cibles_completees": 1669,
+    "cibles_restantes": 915,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1090,
+    "travaux_distincts_restants": 1089,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 662,
+    "carrieres_distinctes_a_completer": 661,
     "identifiants_sans_carriere_complete": 35,
     "contextes_distincts_sans_identifiant": 625,
     "noms_distincts_sans_identifiant": 621,
@@ -87664,8 +87693,8 @@
     "identites_non_resolues": 878,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 12582,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 12621,
     "tentatives_collecte": 15,
     "captures_validees": 15,
     "captures_partielles": 0,
@@ -87673,7 +87702,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T02:44:10.271708+00:00",
-  "maj_utc": "2026-12-03T02:53:45.582751+00:00",
+  "maj_utc": "2026-12-03T02:54:13.030105+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 30,
@@ -89683,11 +89712,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T02:44:10.271708+00:00",
-    "controle_utc": "2026-12-03T02:53:45.582751+00:00",
+    "controle_utc": "2026-12-03T02:54:13.030105+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 15,
-    "chevaux_confirmes_sheets": 14,
-    "performances_ajoutees_et_confirmees_sheets": 406,
+    "chevaux_confirmes_sheets": 15,
+    "performances_ajoutees_et_confirmees_sheets": 445,
     "requetes_http_geny": 132,
     "requetes_geny_par_ressource": {
       "document": 15,
@@ -89702,8 +89731,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 79.55,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 93.86,
-    "carrieres_publiees_par_heure_cycle": 87.6,
+    "carrieres_validees_par_heure_cycle": 89.59,
+    "carrieres_publiees_par_heure_cycle": 89.59,
     "refus_geny": {
       "403": 0,
       "429": 0
