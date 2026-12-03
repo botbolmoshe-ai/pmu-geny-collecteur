@@ -27019,7 +27019,29 @@
       "rapprochement_geny": "NON_ASSOCIE",
       "recherche_geny_par_nom": true,
       "course_geny_deja_lue": false,
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "geny": {
+        "id": "2899334",
+        "nom": "Never Surrender",
+        "url_geny": "https://www.geny.com/cheval/2899334-never-surrender/course/1697688",
+        "nationalite_geny": null,
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "id": "2899334",
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-03T09:43:54.009228+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-03T03:43:54.009242+00:00",
+        "statut": "DONNEES_INCOHERENTES",
+        "motifs": [
+          "LIGNES_IDENTIQUES_REPETEES:1"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/contexte_0fc9de7078e490b2d2d6b3b4/1796269427963514814/resultat.json"
+      }
     },
     "contexte:2586af8c33e728ddb79f8af2": {
       "nom": "NOROIT DU RIB",
@@ -90200,23 +90222,23 @@
     "travaux_distincts_restants": 1021,
     "historiques_ferrures_a_completer": 428,
     "carrieres_distinctes_a_completer": 593,
-    "identifiants_sans_carriere_complete": 3,
-    "contextes_distincts_sans_identifiant": 590,
-    "noms_distincts_sans_identifiant": 587,
-    "identifiants_geny_distincts": 1318,
-    "identites_non_resolues": 843,
+    "identifiants_sans_carriere_complete": 4,
+    "contextes_distincts_sans_identifiant": 589,
+    "noms_distincts_sans_identifiant": 586,
+    "identifiants_geny_distincts": 1319,
+    "identites_non_resolues": 842,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
     "synchronisations_en_attente": 0,
     "ajouts_confirmes": 13916,
-    "tentatives_collecte": 38,
+    "tentatives_collecte": 39,
     "captures_validees": 36,
     "captures_partielles": 0,
-    "collectes_rejetees": 2
+    "collectes_rejetees": 3
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T03:16:14.571416+00:00",
-  "maj_utc": "2026-12-03T03:43:45.744138+00:00",
+  "maj_utc": "2026-12-03T03:43:54.036876+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 20,
@@ -92207,7 +92229,7 @@
   "controle_ordonnancement_utc": "2026-12-03T03:14:06.798812+00:00",
   "sync_kpi_utc": "2026-12-03T03:14:04.759754+00:00",
   "causes_contextes_sans_geny": {
-    "AUCUNE_PREUVE_LOCALE_AVEC_COURSE": 549,
+    "AUCUNE_PREUVE_LOCALE_AVEC_COURSE": 548,
     "AUCUNE_PREUVE_LOCALE_SANS_COURSE": 41
   },
   "motif_ordonnancement": "BUDGET_TEMPS_ATTEINT",
@@ -92226,27 +92248,27 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T03:16:14.571416+00:00",
-    "controle_utc": "2026-12-03T03:43:45.744138+00:00",
+    "controle_utc": "2026-12-03T03:43:54.036876+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 36,
     "chevaux_confirmes_sheets": 36,
     "performances_ajoutees_et_confirmees_sheets": 465,
-    "requetes_http_geny": 289,
+    "requetes_http_geny": 304,
     "requetes_geny_par_ressource": {
-      "document": 42,
+      "document": 45,
       "stylesheet": 2,
       "script": 66,
       "font": 3,
-      "fetch": 93,
-      "image": 83
+      "fetch": 103,
+      "image": 85
     },
-    "ressources_geny_servies_du_cache_http": 2218,
+    "ressources_geny_servies_du_cache_http": 2337,
     "attente_inter_chevaux_secondes": 49.26,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 205.24,
+    "duree_acces_geny_secondes": 211.28,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 78.49,
-    "carrieres_publiees_par_heure_cycle": 78.49,
+    "carrieres_validees_par_heure_cycle": 78.1,
+    "carrieres_publiees_par_heure_cycle": 78.1,
     "refus_geny": {
       "403": 0,
       "429": 0
