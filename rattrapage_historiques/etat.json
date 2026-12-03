@@ -35292,9 +35292,9 @@
       "course_url": "https://www.geny.com/course/1698474/partants-pronostics",
       "numero": "13",
       "engagement": "2026-11-14_R3C8",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R3C8",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2019,
@@ -35314,7 +35314,11 @@
         "preuve_course_utc": "2026-12-03T05:36:24.140718+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-03T05:37:07.480456+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:37:07.480456+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:0bfa53b4efab14df1d0bf849": {
       "nom": "MARCO DU VERGER",
@@ -54872,7 +54876,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C8",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C8",
@@ -54903,7 +54907,32 @@
       "nombre_performances": 69,
       "nombre_annonce_geny": 69,
       "erreur": "",
-      "derniere_performance_date": "2026-11-27"
+      "derniere_performance_date": "2026-11-27",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 69,
+          "cellules_actualisees": 0,
+          "lignes_source": 69,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 69,
+            "lignes_avant": 65966,
+            "cles_avant": 65966,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6597,
+            "import_initial_explicite": false,
+            "lignes_attendues": 66035,
+            "lignes_apres": 66035,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:37:37.422235+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:37:07.480456+00:00",
+      "ajouts_confirmes": 69
     },
     "contexte:2ad8c2d10521cbc519ef0a97": {
       "nom": "MARCO DU VERGER",
@@ -96899,12 +96928,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1940,
-    "cibles_restantes": 644,
+    "cibles_completees": 1942,
+    "cibles_restantes": 642,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 889,
+    "travaux_distincts_restants": 888,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 461,
+    "carrieres_distinctes_a_completer": 460,
     "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 450,
     "noms_distincts_sans_identifiant": 449,
@@ -96912,8 +96941,8 @@
     "identites_non_resolues": 629,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 18170,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 18239,
     "tentatives_collecte": 27,
     "captures_validees": 27,
     "captures_partielles": 0,
@@ -96921,7 +96950,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T05:19:05.870376+00:00",
-  "maj_utc": "2026-12-03T05:37:08.417533+00:00",
+  "maj_utc": "2026-12-03T05:37:37.443706+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 23,
@@ -98820,11 +98849,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T05:19:05.870376+00:00",
-    "controle_utc": "2026-12-03T05:37:08.417533+00:00",
+    "controle_utc": "2026-12-03T05:37:37.443706+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 27,
-    "chevaux_confirmes_sheets": 26,
-    "performances_ajoutees_et_confirmees_sheets": 998,
+    "chevaux_confirmes_sheets": 27,
+    "performances_ajoutees_et_confirmees_sheets": 1067,
     "requetes_http_geny": 230,
     "requetes_geny_par_ressource": {
       "document": 31,
@@ -98839,8 +98868,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 152.88,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 89.79,
-    "carrieres_publiees_par_heure_cycle": 86.46,
+    "carrieres_validees_par_heure_cycle": 87.44,
+    "carrieres_publiees_par_heure_cycle": 87.44,
     "refus_geny": {
       "403": 0,
       "429": 0
