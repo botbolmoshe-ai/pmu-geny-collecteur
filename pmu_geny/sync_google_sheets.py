@@ -26,7 +26,8 @@ RETIRED_EXPERT_COLUMNS = frozenset({'avis_equidia','avis_zeturf','prono_equidia'
                                    'source_equidia','source_zeturf'})
 RETIRED_SHEET_COLUMNS = {
     'Courses & Prévisions':RETIRED_EXPERT_COLUMNS | frozenset({
-        'ml_proba_podium','synthese_actualite','divergences_sources'}),
+        'ml_proba_podium','synthese_actualite','divergences_sources',
+        'avis_24h_trot','source_24h_trot','Paris · 24H au Trot · Source et lecture'}),
     'Historique chevaux':frozenset({'rncn','nombre_partants','gains_course_eur',
         'driver_jockey','entraineur','date_source'}),
     'Résultats & Analyse':frozenset({'top3_cotes_numeros','score_cotes',
@@ -38,7 +39,6 @@ SHEET_HEADER_LABELS = {
     'Historique chevaux':{'extraction_utc':'Capture historique · UTC'},
 }
 AVIS_GENY_COLUMNS = ('statut_geny_avis', 'avis_geny_synthetise')
-EDITORIAL_COLUMNS = ('avis_24h_trot', 'source_24h_trot') + AVIS_GENY_COLUMNS
 EXPERT_COLUMNS = ('avis_pmu','prono_pmu','source_pmu','couverture_experts',
                   'conditions_course','age_ans','sexe','gains_euros')
 PROFILE_COLUMNS = ('profil_partant', 'profil_partant_indices')
@@ -56,7 +56,7 @@ WINNER_REPORT_COLUMNS = tuple(
 )
 COTES_COLUMNS = ('top3_cotes_valeur', 'cote_releve_utc', 'cote_rapport_utc',
                  'top3_cotes_top3', 'top3_cotes_rang', 'top3_cotes_statut', 'top3_cotes_utc')
-COMPARE_COLUMNS = PROFILE_COLUMNS + EXPERT_COLUMNS + EDITORIAL_COLUMNS + ('ml_modele_statut','top3_direct_rang','top3_direct_score','top3_direct_top3','top3_direct_statut','ml_score_non_calibre','top3_direct_utc','version_ml_utc','ml_rang','ml_top3','arrivee_rang','meteo_resume','meteo_statut') + COURSE_PMU_COLUMNS + WINNER_SELECTION_COLUMNS + COTES_COLUMNS + DEPART_COLUMNS + (STATUT_GENY,)
+COMPARE_COLUMNS = PROFILE_COLUMNS + EXPERT_COLUMNS + AVIS_GENY_COLUMNS + ('ml_modele_statut','top3_direct_rang','top3_direct_score','top3_direct_top3','top3_direct_statut','ml_score_non_calibre','top3_direct_utc','version_ml_utc','ml_rang','ml_top3','arrivee_rang','meteo_resume','meteo_statut') + COURSE_PMU_COLUMNS + WINNER_SELECTION_COLUMNS + COTES_COLUMNS + DEPART_COLUMNS + (STATUT_GENY,)
 SCORE_JALON_COLUMNS = tuple(
     f'score_{phase}_{kind}' for phase in ('h3', 'h2', 'h1') for kind in ('direct', 'ml'))
 ETAT_JALON_COLUMNS = tuple(
@@ -415,7 +415,6 @@ def source_rows(cache, *, now=None):
         return 'ML_NON_ENTRAINE'
     import unicodedata
     from .sources_experts_v23 import champs_sheet
-    from .avis_24h_trot import champs_sheet as champs_24h
     from .avis_geny import champs_sheet as champs_avis_geny
     def normalize_horse_name(value):
         s=unicodedata.normalize('NFKD',str(value or '').casefold())
@@ -536,7 +535,6 @@ def source_rows(cache, *, now=None):
             'DONNEES_INSUFFISANTES' if marche or cotes_source else 'PAS_DE_RELEVE')
         ml=load_json(cache/'pronostics'/f'{date}_{code}_ml_latest.json')
         avis_experts=load_json(cache/'avis_experts'/f'{date}_{code}.json')
-        avis_24h = load_json(cache/'avis_editoriaux'/f'{date}_{code}.json')
         contexte=load_json(cache/'contextes'/f'{date}_{code}.json')
         observations={x.get('champ'):x.get('valeur') for x in contexte.get('observations',[])
                       if isinstance(x,dict) and x.get('champ','').startswith('meteo_')}
@@ -614,7 +612,6 @@ def source_rows(cache, *, now=None):
                 else 'HISTO_NON_COLLECTE')
             current={
                 **champs_sheet(avis_experts,n,act.get('nom','')),
-                **(champs_24h(avis_24h, n, act.get('nom', ''), depart, now) if statut_np == 'PARTANT' else {}),
                 **(champs_avis_geny(cache, f'{date}_{code}', n, act, depart, now) if statut_np == 'PARTANT' else {}),
                 **criteres,
                 'meteo_resume':meteo_resume,

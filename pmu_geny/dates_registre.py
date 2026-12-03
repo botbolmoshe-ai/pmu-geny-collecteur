@@ -6,7 +6,6 @@ from dashboard.trot_analytics.dates import (
 
 SOURCES = {
     'source_pmu': 'Source PMU · URL et collecte',
-    'source_24h_trot': '24H au Trot · Source et lecture',
 }
 
 
