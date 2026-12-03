@@ -39276,9 +39276,9 @@
       "course_url": "https://www.geny.com/course/1698224/partants-pronostics",
       "numero": "10",
       "engagement": "2026-11-14_R8C9",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C9",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2020,
@@ -39295,7 +39295,11 @@
         "nom_pmu": "KABOTIN CHENEVIERE"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "cible_equivalente_a": "contexte:2a68e57b6ae233f4ee684213"
+      "cible_equivalente_a": "contexte:2a68e57b6ae233f4ee684213",
+      "rattrapage_complet_au_utc": "2026-12-03T04:56:41.597400+00:00",
+      "historique_complet_au_utc": "2026-12-03T04:56:41.597400+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:d7a6a58e18b483c2cc51ba56": {
       "nom": "KAMTCHATKA",
@@ -57656,7 +57660,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C9",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C9",
@@ -57685,7 +57689,32 @@
       "nombre_performances": 47,
       "nombre_annonce_geny": 47,
       "erreur": "",
-      "derniere_performance_date": "2026-10-17"
+      "derniere_performance_date": "2026-10-17",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 47,
+          "cellules_actualisees": 0,
+          "lignes_source": 47,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 47,
+            "lignes_avant": 63922,
+            "cles_avant": 63922,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6393,
+            "import_initial_explicite": false,
+            "lignes_attendues": 63969,
+            "lignes_apres": 63969,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T04:57:09.786119+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T04:56:41.597400+00:00",
+      "ajouts_confirmes": 47
     },
     "contexte:87597456d12c4d90b851c557": {
       "nom": "KAMTCHATKA",
@@ -94160,12 +94189,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1845,
-    "cibles_restantes": 739,
+    "cibles_completees": 1847,
+    "cibles_restantes": 737,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 944,
+    "travaux_distincts_restants": 943,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 516,
+    "carrieres_distinctes_a_completer": 515,
     "identifiants_sans_carriere_complete": 18,
     "contextes_distincts_sans_identifiant": 497,
     "noms_distincts_sans_identifiant": 495,
@@ -94173,8 +94202,8 @@
     "identites_non_resolues": 708,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 16126,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 16173,
     "tentatives_collecte": 14,
     "captures_validees": 13,
     "captures_partielles": 0,
@@ -94182,7 +94211,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T04:56:42.480518+00:00",
+  "maj_utc": "2026-12-03T04:57:09.815947+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -96081,11 +96110,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T04:56:42.480518+00:00",
+    "controle_utc": "2026-12-03T04:57:09.815947+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 13,
-    "chevaux_confirmes_sheets": 12,
-    "performances_ajoutees_et_confirmees_sheets": 346,
+    "chevaux_confirmes_sheets": 13,
+    "performances_ajoutees_et_confirmees_sheets": 393,
     "requetes_http_geny": 128,
     "requetes_geny_par_ressource": {
       "document": 14,
@@ -96100,8 +96129,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 84.14,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 82.22,
-    "carrieres_publiees_par_heure_cycle": 75.89,
+    "carrieres_validees_par_heure_cycle": 78.45,
+    "carrieres_publiees_par_heure_cycle": 78.45,
     "refus_geny": {
       "403": 0,
       "429": 0
