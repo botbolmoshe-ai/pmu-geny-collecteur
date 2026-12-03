@@ -2685,7 +2685,46 @@
     "2026-11-15_R3C4": {
       "id": "1698676",
       "cibles": 15,
-      "tentatives": 0
+      "tentatives": 1,
+      "statut": "DIFFERE_REFUS_GENY",
+      "lecture_utc": "2026-12-03T01:12:04.226929+00:00",
+      "http_geny": {
+        "requetes": 2,
+        "reponses_refusees": {
+          "403": 0,
+          "429": 0
+        },
+        "par_ressource": {
+          "document": 1,
+          "script": 1
+        },
+        "details": [
+          {
+            "url": "https://www.geny.com/course/1698676/partants-pronostics",
+            "type": "document",
+            "methode": "GET",
+            "occurrence": 1,
+            "origine": "navigateur",
+            "etape": "course",
+            "statut": 200,
+            "duree_ms": 807,
+            "service_worker": false
+          },
+          {
+            "url": "https://www.geny.com/metrics/",
+            "type": "script",
+            "methode": "GET",
+            "occurrence": 1,
+            "origine": "navigateur",
+            "etape": "ressource",
+            "statut": 200,
+            "duree_ms": 168,
+            "service_worker": false
+          }
+        ]
+      },
+      "dernier_refus": "ACCES_REFUSE_403",
+      "reprise_utc": "2026-12-03T01:42:04.226929+00:00"
     },
     "2026-11-15_R3C6": {
       "id": "1698675",
@@ -3005,7 +3044,7 @@
   },
   "statut": "EN_COURS",
   "exclusions_inventaire": {
-    "COURSE_GENY_A_RAPPROCHER": 46
+    "COURSE_GENY_A_RAPPROCHER": 41
   },
   "identites_confirmees": 179,
   "conflits": 0,
