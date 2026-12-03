@@ -50241,7 +50241,23 @@
       "rapprochement_geny": "NON_ASSOCIE",
       "recherche_geny_par_nom": true,
       "course_geny_deja_lue": false,
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-03T11:04:16.991162+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-03T05:04:16.991183+00:00",
+        "statut": "NOM_FICHE_GENY_NON_CONCORDANT",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/contexte_6290b4b34497a2a82ec65954/1796274254967653793/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "CORRESPONDANCE_AMBIGUE",
+        "motif": "NOM_FICHE_GENY_NON_CONCORDANT",
+        "utc": "2026-12-03T05:04:12.405170+00:00",
+        "reprise_utc": "2026-12-03T11:04:16.991162+00:00"
+      }
     },
     "contexte:243cd0989413cab0d3c16d9f": {
       "nom": "JADE DE NAVARY",
@@ -94604,14 +94620,14 @@
     "identites_a_verifier": 0,
     "synchronisations_en_attente": 0,
     "ajouts_confirmes": 16605,
-    "tentatives_collecte": 24,
+    "tentatives_collecte": 25,
     "captures_validees": 23,
     "captures_partielles": 0,
-    "collectes_rejetees": 1
+    "collectes_rejetees": 2
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T05:04:12.430253+00:00",
+  "maj_utc": "2026-12-03T05:04:17.017729+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -96510,27 +96526,27 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T05:04:12.430253+00:00",
+    "controle_utc": "2026-12-03T05:04:17.017729+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 23,
     "chevaux_confirmes_sheets": 23,
     "performances_ajoutees_et_confirmees_sheets": 825,
-    "requetes_http_geny": 209,
+    "requetes_http_geny": 222,
     "requetes_geny_par_ressource": {
-      "document": 28,
+      "document": 30,
       "stylesheet": 2,
       "script": 65,
       "font": 3,
-      "fetch": 58,
+      "fetch": 69,
       "image": 53
     },
-    "ressources_geny_servies_du_cache_http": 1421,
+    "ressources_geny_servies_du_cache_http": 1481,
     "attente_inter_chevaux_secondes": 26.8,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 146.86,
+    "duree_acces_geny_secondes": 148.89,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 81.24,
-    "carrieres_publiees_par_heure_cycle": 81.24,
+    "carrieres_validees_par_heure_cycle": 80.88,
+    "carrieres_publiees_par_heure_cycle": 80.88,
     "refus_geny": {
       "403": 0,
       "429": 0
