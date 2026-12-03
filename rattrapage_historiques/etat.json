@@ -39086,7 +39086,7 @@
       "course_url": "https://www.geny.com/course/1698224/partants-pronostics",
       "numero": "7",
       "engagement": "2026-11-14_R8C9",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C9",
@@ -39112,7 +39112,32 @@
       "nombre_performances": 35,
       "nombre_annonce_geny": 35,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 35,
+          "cellules_actualisees": 0,
+          "lignes_source": 35,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 35,
+            "lignes_avant": 63732,
+            "cles_avant": 63732,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6374,
+            "import_initial_explicite": false,
+            "lignes_attendues": 63767,
+            "lignes_apres": 63767,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T04:54:23.405686+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T04:53:53.415630+00:00",
+      "ajouts_confirmes": 35
     },
     "contexte:48dc237b96a38445b102240e": {
       "nom": "KANELLE D'OUVILLE",
@@ -57420,9 +57445,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C9",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C9",
       "numero": "7",
       "numero_reconcilie_depuis_snapshot": true,
@@ -57445,7 +57470,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:0a2c54c9ffc952e14d483d42",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:0a2c54c9ffc952e14d483d42"
+      "autre_contexte_meme_nom": "contexte:0a2c54c9ffc952e14d483d42",
+      "rattrapage_complet_au_utc": "2026-12-03T04:53:53.415630+00:00",
+      "historique_complet_au_utc": "2026-12-03T04:53:53.415630+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:b360f3f9ed0ff8fa33016806": {
       "nom": "KANELLE D'OUVILLE",
@@ -94016,12 +94045,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1837,
-    "cibles_restantes": 747,
+    "cibles_completees": 1839,
+    "cibles_restantes": 745,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 948,
+    "travaux_distincts_restants": 947,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 520,
+    "carrieres_distinctes_a_completer": 519,
     "identifiants_sans_carriere_complete": 22,
     "contextes_distincts_sans_identifiant": 497,
     "noms_distincts_sans_identifiant": 495,
@@ -94029,8 +94058,8 @@
     "identites_non_resolues": 708,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 15936,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 15971,
     "tentatives_collecte": 10,
     "captures_validees": 9,
     "captures_partielles": 0,
@@ -94038,7 +94067,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T04:53:54.206960+00:00",
+  "maj_utc": "2026-12-03T04:54:23.433103+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -95937,11 +95966,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T04:53:54.206960+00:00",
+    "controle_utc": "2026-12-03T04:54:23.433103+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 9,
-    "chevaux_confirmes_sheets": 8,
-    "performances_ajoutees_et_confirmees_sheets": 156,
+    "chevaux_confirmes_sheets": 9,
+    "performances_ajoutees_et_confirmees_sheets": 191,
     "requetes_http_geny": 108,
     "requetes_geny_par_ressource": {
       "document": 10,
@@ -95956,8 +95985,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 58.7,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 80.81,
-    "carrieres_publiees_par_heure_cycle": 71.83,
+    "carrieres_validees_par_heure_cycle": 75.32,
+    "carrieres_publiees_par_heure_cycle": 75.32,
     "refus_geny": {
       "403": 0,
       "429": 0
