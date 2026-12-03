@@ -38,6 +38,17 @@ class StructureGeny(unittest.TestCase):
         self.assertEqual(structurer('Qualification | ' + text)['geny_parsing_motifs'], 'qualification')
         self.assertEqual(structurer(URL), {})
 
+    def test_categories_et_conducteurs_presents_dans_le_checkpoint(self):
+        for conducteur in ('A Tintillier', 'A. Leduc (T)', 'Mlle C. Da Costa', 'Y.-A. Briand'):
+            with self.subTest(conducteur=conducteur):
+                raw = ENGHIEN.replace('Crse F', 'Crse R').replace('J-M. Lesne', conducteur)
+                parsed = structurer(raw)
+                self.assertEqual(parsed['categorie_geny'], 'R')
+                self.assertEqual(parsed['driver_geny'], conducteur)
+                self.assertEqual(parsed['cote_geny_historique'], 6.6)
+                self.assertEqual(parsed['geny_parsing_motifs'], 'OK')
+        self.assertNotIn('driver_geny', structurer(ENGHIEN.replace('J-M. Lesne | ', '')))
+
     def test_collection_keeps_raw(self):
         row, = parse_career('CARRIÈRE\n' + ENGHIEN, [ENGHIEN])['performances']
         self.assertEqual(row['texte_source'], ENGHIEN)
