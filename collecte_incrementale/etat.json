@@ -146233,14 +146233,14 @@
     }
   },
   "passage_utc": "2026-12-03T11:36:24.980989+00:00",
-  "maj_utc": "2026-12-03T11:36:38.460518+00:00",
+  "maj_utc": "2026-12-03T11:36:40.791924+00:00",
   "bilan": {
     "chevaux_suivis": 4521,
     "tentatives_collecte": 1,
     "captures_validees": 1,
     "captures_partielles": 0,
     "collectes_rejetees": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "actualisations_en_attente": 3978
   },
   "statut": "PARTIEL_REPRENABLE",
@@ -146253,15 +146253,15 @@
   },
   "priorite_collecte": "ENGAGEMENTS_JOUR",
   "preparation_prochaines_courses": {
-    "controle_utc": "2026-12-03T11:36:24.980989+00:00",
+    "controle_utc": "2026-12-03T11:36:40.680818+00:00",
     "pret": false,
     "partants_a_venir": 292,
     "couverture_par_jour": {
       "2026-12-03": {
         "partants": 108,
-        "historiques_complets": 106,
-        "sans_historique_complet": 2,
-        "historiques_a_actualiser": 3
+        "historiques_complets": 107,
+        "sans_historique_complet": 1,
+        "historiques_a_actualiser": 2
       },
       "2026-12-04": {
         "partants": 184,
@@ -146283,8 +146283,11 @@
       },
       {
         "course": "2026-12-03_R1C6",
-        "numero": "6",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
+      },
+      {
+        "course": "2026-12-03_R1C6",
+        "motif": "PREVISION_A_ACTUALISER_APRES_HISTORIQUE"
       },
       {
         "course": "2026-12-04_R5C2",
@@ -146961,7 +146964,7 @@
   "sync_kpi_utc": "2026-12-03T11:08:27.266449+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-03T11:36:24.980989+00:00",
-    "controle_utc": "2026-12-03T11:36:38.460518+00:00",
+    "controle_utc": "2026-12-03T11:36:40.791924+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
@@ -146980,7 +146983,7 @@
     "intervalle_inter_chevaux_secondes": 20,
     "duree_acces_geny_secondes": 6.59,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 267.07,
+    "carrieres_validees_par_heure_cycle": 227.69,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -147009,5 +147012,6 @@
     "statut_reconciliation": "OK"
   },
   "derniere_acquisition_validee_utc": "2026-12-03T11:36:37.859960+00:00",
-  "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT"
+  "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
+  "motif_fin_passage": "TERMINE"
 }
