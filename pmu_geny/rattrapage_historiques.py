@@ -1045,6 +1045,11 @@ def main():
                             state = inc.run(cache, max_minutes=restant, max_chevaux=0,
                                         publier=True, mode='rattrapage', nocturne=args.nocturne,
                                         stop_requested=lambda: budget_epuise() or controle_pmu())
+                            print('RATTRAPAGE_SYNCHRONISATION_SEULE ' + json.dumps({
+                                'motif_report_collecte': reason,
+                                'motif_fin_passage': state['motif_fin_passage'],
+                                **state['collecte_cycle'],
+                            }), flush=True)
             differer(reason, state)
             return
         engine = SynchroniseurSheets(cache, os.environ['GOOGLE_SHEETS_ID'])

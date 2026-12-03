@@ -242,6 +242,20 @@ class RepriseTests(unittest.TestCase):
         second=inc.run(self.cache,mode='rattrapage',max_chevaux=0,collect=collect,sync=lambda h:{})
         collect.assert_not_called();self.assertEqual(second['chevaux']['123456']['sync'],'OK')
 
+    def test_synchronisation_seule_ne_signale_pas_un_plafond_de_chevaux(self):
+        self.seed(complete=True)
+        snapshot = inc.lire(self.cache / back.INVENTAIRE)
+        snapshot['chevaux'] = [{'id': '999999', 'nom': 'Autre', 'origine': 'SHEETS:Historique chevaux'}]
+        inc.ecrire(self.cache / back.INVENTAIRE, snapshot)
+        collect = Mock(side_effect=AssertionError('Aucune acquisition en passage local'))
+        sync = Mock(return_value={})
+        state = inc.run(self.cache, mode='rattrapage', max_chevaux=0, collect=collect, sync=sync)
+        collect.assert_not_called()
+        sync.assert_called_once()
+        self.assertEqual(state['chevaux']['123456']['sync'], 'OK')
+        self.assertEqual(state['motif_fin_passage'], 'SYNCHRONISATION_SEULE')
+        self.assertEqual(state['collecte_cycle']['requetes_http_geny'], 0)
+
     def test_blocage_403_partage_avec_production_sans_contournement(self):
         self.seed()
         collect=Mock(return_value={'statut':'ACCES_REFUSE_403'})

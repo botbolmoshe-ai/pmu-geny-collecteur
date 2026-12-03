@@ -770,7 +770,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 state['motif_fin_passage'] = action
             break
         if action == 'COLLECTE' and max_chevaux is not None and count >= max_chevaux:
-            state['motif_fin_passage']='MAX_CHEVAUX_ATTEINT'
+            state['motif_fin_passage'] = ('SYNCHRONISATION_SEULE' if max_chevaux == 0
+                                         else 'MAX_CHEVAUX_ATTEINT')
             break
         horse = state['chevaux'][key]
         if (perimetre and action == 'COLLECTE' and not archive_recensement and horse.get('id')

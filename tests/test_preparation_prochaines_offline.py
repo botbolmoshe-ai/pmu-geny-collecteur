@@ -277,6 +277,8 @@ class PreparationTests(unittest.TestCase):
         import os
 
         state = {'chevaux': {'old': {'nom': 'Ancien', 'sync': 'A_FAIRE'}}}
+        resultat_local = {**state, 'motif_fin_passage': 'SYNCHRONISATION_SEULE',
+                          'collecte_cycle': {'requetes_http_geny': 0}}
         inc.ecrire(self.cache / back.QUEUE, state)
         inc.ecrire(self.cache / back.INVENTAIRE, {'instantane': True})
         with patch('sys.argv', ['rattrapage', '--cache', str(self.cache), '--publier']), \
@@ -286,12 +288,15 @@ class PreparationTests(unittest.TestCase):
              patch('pmu_geny.echeances_production.besoin_pmu', return_value=None), \
              patch('pmu_geny.preparation_prochaines.autoriser_fond', return_value='COOLDOWN_GENY_GLOBAL'), \
              patch.object(inc, 'checkpoint_distant'), \
-             patch.object(inc, 'run', return_value=state) as run:
+             patch.object(inc, 'run', return_value=resultat_local) as run:
             back.main()
         run.assert_called_once()
         self.assertEqual(run.call_args.kwargs['max_chevaux'], 0)
         self.assertTrue(run.call_args.kwargs['publier'])
         self.assertIn('stop_requested', run.call_args.kwargs)
+        persisted = inc.lire(self.cache / back.QUEUE)
+        self.assertEqual(persisted['motif_fin_passage'], 'SYNCHRONISATION_SEULE')
+        self.assertEqual(persisted['motif_ordonnancement'], 'COOLDOWN_GENY_GLOBAL')
 
 
     def test_alerte_consecutive_ignore_priorite_pmu_pause_et_double_creneau(self):
