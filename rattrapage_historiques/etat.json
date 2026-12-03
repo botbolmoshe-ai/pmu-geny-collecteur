@@ -57910,7 +57910,20 @@
         "nom_pmu": "NARANJA D'AVRAN"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-04T05:34:09.529822+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-03T23:34:09.529839+00:00",
+        "statut": "DONNEES_INCOHERENTES",
+        "motifs": [
+          "LIGNES_IDENTIQUES_REPETEES:1"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/contexte_66f6d863c6d8491d4ddde1b3/1796340844646745400/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698229/partants-pronostics"
+      }
     },
     "contexte:fb1e3375d8ad1ae17b67cc64": {
       "nom": "NERISSA MESLOISE",
@@ -99340,14 +99353,14 @@
     "identites_a_verifier": 0,
     "synchronisations_en_attente": 0,
     "ajouts_confirmes": 19050,
-    "tentatives_collecte": 20,
+    "tentatives_collecte": 21,
     "captures_validees": 14,
     "captures_partielles": 1,
-    "collectes_rejetees": 5
+    "collectes_rejetees": 6
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T23:12:32.202153+00:00",
-  "maj_utc": "2026-12-03T23:34:02.507249+00:00",
+  "maj_utc": "2026-12-03T23:34:09.560783+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -101431,27 +101444,27 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T23:12:32.202153+00:00",
-    "controle_utc": "2026-12-03T23:34:02.507249+00:00",
+    "controle_utc": "2026-12-03T23:34:09.560783+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 14,
     "chevaux_confirmes_sheets": 15,
     "performances_ajoutees_et_confirmees_sheets": 98,
-    "requetes_http_geny": 161,
+    "requetes_http_geny": 167,
     "requetes_geny_par_ressource": {
-      "document": 20,
+      "document": 21,
       "stylesheet": 2,
       "script": 54,
       "font": 3,
-      "fetch": 40,
-      "image": 42
+      "fetch": 42,
+      "image": 45
     },
-    "ressources_geny_servies_du_cache_http": 1079,
+    "ressources_geny_servies_du_cache_http": 1136,
     "attente_inter_chevaux_secondes": 511.94,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 99.85,
+    "duree_acces_geny_secondes": 104.73,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 39.06,
-    "carrieres_publiees_par_heure_cycle": 41.85,
+    "carrieres_validees_par_heure_cycle": 38.85,
+    "carrieres_publiees_par_heure_cycle": 41.62,
     "refus_geny": {
       "403": 0,
       "429": 0
