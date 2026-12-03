@@ -37260,9 +37260,9 @@
       "course_url": "https://www.geny.com/course/1698229/partants-pronostics",
       "numero": "4",
       "engagement": "2026-11-14_R8C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C3",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2023,
@@ -37281,7 +37281,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:13ce96a3ef465f298cdbcf57",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:13ce96a3ef465f298cdbcf57"
+      "autre_contexte_meme_nom": "contexte:13ce96a3ef465f298cdbcf57",
+      "rattrapage_complet_au_utc": "2026-12-03T23:31:23.080733+00:00",
+      "historique_complet_au_utc": "2026-12-03T23:31:23.080733+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:9346620e6d739e38e7ba9d08": {
       "nom": "NARANJA D'AVRAN",
@@ -57780,7 +57784,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C3",
@@ -57810,7 +57814,32 @@
       "nombre_performances": 11,
       "nombre_annonce_geny": 11,
       "erreur": "",
-      "derniere_performance_date": "2026-11-25"
+      "derniere_performance_date": "2026-11-25",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 11,
+          "cellules_actualisees": 0,
+          "lignes_source": 11,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 11,
+            "lignes_avant": 71405,
+            "cles_avant": 71405,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7141,
+            "import_initial_explicite": false,
+            "lignes_attendues": 71416,
+            "lignes_apres": 71416,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T23:31:53.736220+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T23:31:23.080733+00:00",
+      "ajouts_confirmes": 11
     },
     "contexte:66f6d863c6d8491d4ddde1b3": {
       "nom": "NARANJA D'AVRAN",
@@ -99188,12 +99217,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2010,
-    "cibles_restantes": 574,
+    "cibles_completees": 2012,
+    "cibles_restantes": 572,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 830,
+    "travaux_distincts_restants": 829,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 421,
+    "carrieres_distinctes_a_completer": 420,
     "identifiants_sans_carriere_complete": 33,
     "contextes_distincts_sans_identifiant": 387,
     "noms_distincts_sans_identifiant": 386,
@@ -99201,8 +99230,8 @@
     "identites_non_resolues": 527,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 19022,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 19033,
     "tentatives_collecte": 17,
     "captures_validees": 11,
     "captures_partielles": 1,
@@ -99210,7 +99239,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T23:12:32.202153+00:00",
-  "maj_utc": "2026-12-03T23:31:23.519982+00:00",
+  "maj_utc": "2026-12-03T23:31:53.762031+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -101294,11 +101323,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T23:12:32.202153+00:00",
-    "controle_utc": "2026-12-03T23:31:23.519982+00:00",
+    "controle_utc": "2026-12-03T23:31:53.762031+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 11,
-    "chevaux_confirmes_sheets": 11,
-    "performances_ajoutees_et_confirmees_sheets": 70,
+    "chevaux_confirmes_sheets": 12,
+    "performances_ajoutees_et_confirmees_sheets": 81,
     "requetes_http_geny": 145,
     "requetes_geny_par_ressource": {
       "document": 17,
@@ -101313,8 +101342,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 85.01,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 35.0,
-    "carrieres_publiees_par_heure_cycle": 35.0,
+    "carrieres_validees_par_heure_cycle": 34.09,
+    "carrieres_publiees_par_heure_cycle": 37.19,
     "refus_geny": {
       "403": 0,
       "429": 0
