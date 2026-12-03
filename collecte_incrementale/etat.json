@@ -93198,7 +93198,7 @@
     },
     "2807976": {
       "nom": "LUXUEUSE DANICA",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "14",
       "engagement": "2026-12-04_R5C8",
       "vu_utc": "2026-12-03T06:06:40.175833+00:00",
@@ -93211,16 +93211,24 @@
         "preuve": "LIENS_COURSE_GENY"
       },
       "id": "2807976",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "rapprochement_geny": "NOM_EXACT_UNIQUE",
       "annee_naissance_pmu": 2021,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "depart_a_venir_utc": "2026-12-04T18:50:00+00:00",
       "derniere_course_officielle_utc": "2026-11-26T15:15:00+00:00",
       "id_pmu": "LUXUEUSE DANICA-CALINE DE CHAHAINS-SCIPION DU GOUTIER",
       "premier_depart_reunion_utc": "2026-12-04T14:45:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "historique_complet_au_utc": "2026-12-03T06:10:09.145103+00:00",
+      "derniere_verification_utc": "2026-12-03T06:10:09.145103+00:00",
+      "prochaine_verification_utc": "2026-12-04T06:10:09.145103+00:00",
+      "nombre_performances": 24,
+      "nombre_annonce_geny": 24,
+      "erreur": "",
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-11-26"
     },
     "2793720": {
       "nom": "LOUVE DE BAIS",
@@ -144769,11 +144777,11 @@
     }
   },
   "passage_utc": "2026-12-03T06:06:40.175833+00:00",
-  "maj_utc": "2026-12-03T06:10:01.406103+00:00",
+  "maj_utc": "2026-12-03T06:10:09.751407+00:00",
   "bilan": {
     "chevaux_suivis": 4380,
-    "tentatives_collecte": 75,
-    "captures_validees": 0,
+    "tentatives_collecte": 76,
+    "captures_validees": 1,
     "captures_partielles": 0,
     "collectes_rejetees": 75,
     "synchronisations_en_attente": 0,
@@ -145859,19 +145867,26 @@
   "sync_kpi_utc": "2026-12-03T04:14:07.858676+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-03T06:06:40.175833+00:00",
-    "controle_utc": "2026-12-03T06:10:01.406103+00:00",
+    "controle_utc": "2026-12-03T06:10:09.751407+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 0,
+    "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 62,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "stylesheet": 2,
+      "script": 52,
+      "font": 3,
+      "fetch": 2,
+      "image": 2
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 5.88,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 0.0,
+    "carrieres_validees_par_heure_cycle": 17.18,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -145884,7 +145899,7 @@
     "prochain_acces_geny_utc": null,
     "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
-    "statut_publication": "HORS_PHASE"
+    "statut_publication": "EN_ATTENTE"
   },
   "publication_cycle": {
     "debut_utc": "2026-12-02T08:22:46.235521+00:00",
@@ -145899,6 +145914,6 @@
     "synchronisations_en_attente": 0,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-02T23:41:21.608243+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-03T06:10:09.145103+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT"
 }
