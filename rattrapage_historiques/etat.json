@@ -31456,9 +31456,9 @@
       "course_url": "https://www.geny.com/course/1698470/partants-pronostics",
       "numero": "1",
       "engagement": "2026-11-14_R3C5",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R3C5",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2017,
@@ -31477,7 +31477,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:0fde4438c4b8cd9d2b501297",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:0fde4438c4b8cd9d2b501297"
+      "autre_contexte_meme_nom": "contexte:0fde4438c4b8cd9d2b501297",
+      "rattrapage_complet_au_utc": "2026-12-03T03:57:21.287614+00:00",
+      "historique_complet_au_utc": "2026-12-03T03:57:21.287614+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:0c9165a7eca047564adb5a3b": {
       "nom": "JASMIN BLEU",
@@ -48882,7 +48886,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C5",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C5",
@@ -48912,7 +48916,32 @@
       "nombre_performances": 75,
       "nombre_annonce_geny": 75,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 75,
+          "cellules_actualisees": 0,
+          "lignes_source": 75,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 75,
+            "lignes_avant": 61841,
+            "cles_avant": 61841,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6185,
+            "import_initial_explicite": false,
+            "lignes_attendues": 61916,
+            "lignes_apres": 61916,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T03:57:53.695643+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T03:57:21.287614+00:00",
+      "ajouts_confirmes": 75
     },
     "contexte:43db1715a17a155ccdbade3a": {
       "nom": "JASMIN BLEU",
@@ -91062,12 +91091,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1754,
-    "cibles_restantes": 830,
+    "cibles_completees": 1756,
+    "cibles_restantes": 828,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1008,
+    "travaux_distincts_restants": 1007,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 580,
+    "carrieres_distinctes_a_completer": 579,
     "identifiants_sans_carriere_complete": 17,
     "contextes_distincts_sans_identifiant": 561,
     "noms_distincts_sans_identifiant": 559,
@@ -91075,8 +91104,8 @@
     "identites_non_resolues": 800,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 14157,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 14232,
     "tentatives_collecte": 13,
     "captures_validees": 12,
     "captures_partielles": 0,
@@ -91084,7 +91113,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T03:48:36.067203+00:00",
-  "maj_utc": "2026-12-03T03:57:22.660686+00:00",
+  "maj_utc": "2026-12-03T03:57:53.727125+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 22,
@@ -92983,11 +93012,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T03:48:36.067203+00:00",
-    "controle_utc": "2026-12-03T03:57:22.660686+00:00",
+    "controle_utc": "2026-12-03T03:57:53.727125+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 12,
-    "chevaux_confirmes_sheets": 11,
-    "performances_ajoutees_et_confirmees_sheets": 226,
+    "chevaux_confirmes_sheets": 12,
+    "performances_ajoutees_et_confirmees_sheets": 301,
     "requetes_http_geny": 128,
     "requetes_geny_par_ressource": {
       "document": 13,
@@ -93002,8 +93031,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 74.24,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 82.04,
-    "carrieres_publiees_par_heure_cycle": 75.2,
+    "carrieres_validees_par_heure_cycle": 77.47,
+    "carrieres_publiees_par_heure_cycle": 77.47,
     "refus_geny": {
       "403": 0,
       "429": 0
