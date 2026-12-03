@@ -25535,7 +25535,7 @@
       "course_url": "https://www.geny.com/course/1697682/partants-pronostics",
       "numero": "8",
       "engagement": "2026-11-11_R10C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-11_R10C3",
@@ -25562,7 +25562,32 @@
       "nombre_performances": 12,
       "nombre_annonce_geny": 12,
       "erreur": "",
-      "derniere_performance_date": "2026-11-16"
+      "derniere_performance_date": "2026-11-16",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 12,
+          "cellules_actualisees": 0,
+          "lignes_source": 12,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 12,
+            "lignes_avant": 61588,
+            "cles_avant": 61588,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6159,
+            "import_initial_explicite": false,
+            "lignes_attendues": 61600,
+            "lignes_apres": 61600,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T03:43:41.635085+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T03:43:10.532594+00:00",
+      "ajouts_confirmes": 12
     },
     "contexte:28883083649322fd607c45c8": {
       "nom": "NASH DELAROUE",
@@ -67484,11 +67509,11 @@
       "numero": "15",
       "course_url": "https://www.geny.com/course/1698708/partants-pronostics",
       "engagement": "2026-11-16_R1C3",
-      "sync": "SANS_MODIFICATION",
+      "sync": "OK",
       "ferrures_manquantes": 0,
       "engagement_prioritaire": "2026-11-16_R1C3",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "annee_naissance_pmu": 2023,
       "rapprochement_geny": "NON_ASSOCIE",
       "recherche_geny_par_nom": true,
@@ -67505,7 +67530,11 @@
         "preuve_course_utc": "2026-12-03T03:35:16.241502+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-03T03:43:10.532594+00:00",
+      "historique_complet_au_utc": "2026-12-03T03:43:10.532594+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:53c091eefc48746b0bbbe01e": {
       "nom": "MEGANE DE CERISY",
@@ -90165,12 +90194,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1736,
-    "cibles_restantes": 848,
+    "cibles_completees": 1738,
+    "cibles_restantes": 846,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1023,
+    "travaux_distincts_restants": 1021,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 595,
+    "carrieres_distinctes_a_completer": 593,
     "identifiants_sans_carriere_complete": 3,
     "contextes_distincts_sans_identifiant": 590,
     "noms_distincts_sans_identifiant": 587,
@@ -90178,8 +90207,8 @@
     "identites_non_resolues": 843,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 13904,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 13916,
     "tentatives_collecte": 38,
     "captures_validees": 36,
     "captures_partielles": 0,
@@ -90187,7 +90216,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T03:16:14.571416+00:00",
-  "maj_utc": "2026-12-03T03:43:11.069204+00:00",
+  "maj_utc": "2026-12-03T03:43:41.666383+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 20,
@@ -92197,11 +92226,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T03:16:14.571416+00:00",
-    "controle_utc": "2026-12-03T03:43:11.069204+00:00",
+    "controle_utc": "2026-12-03T03:43:41.666383+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 36,
-    "chevaux_confirmes_sheets": 35,
-    "performances_ajoutees_et_confirmees_sheets": 453,
+    "chevaux_confirmes_sheets": 36,
+    "performances_ajoutees_et_confirmees_sheets": 465,
     "requetes_http_geny": 289,
     "requetes_geny_par_ressource": {
       "document": 42,
@@ -92216,8 +92245,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 205.24,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 80.17,
-    "carrieres_publiees_par_heure_cycle": 77.95,
+    "carrieres_validees_par_heure_cycle": 78.68,
+    "carrieres_publiees_par_heure_cycle": 78.68,
     "refus_geny": {
       "403": 0,
       "429": 0
