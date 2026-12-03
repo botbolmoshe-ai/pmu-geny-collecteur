@@ -29534,7 +29534,19 @@
         "preuve": "LIENS_COURSE_GENY"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-03T10:49:52.261707+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-03T04:49:52.261720+00:00",
+        "statut": "DONNEES_INCOHERENTES",
+        "motifs": [
+          "LIGNES_IDENTIQUES_REPETEES:1"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/contexte_a3b52a8a306bc9a7d9d826f1/1796273386472534996/resultat.json"
+      }
     },
     "contexte:6f705d0ba41b67446a4d09c1": {
       "nom": "MYRIO PLENNERIE",
@@ -93848,14 +93860,14 @@
     "identites_a_verifier": 0,
     "synchronisations_en_attente": 0,
     "ajouts_confirmes": 15831,
-    "tentatives_collecte": 3,
+    "tentatives_collecte": 4,
     "captures_validees": 3,
     "captures_partielles": 0,
-    "collectes_rejetees": 0
+    "collectes_rejetees": 1
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T04:49:43.713887+00:00",
+  "maj_utc": "2026-12-03T04:49:52.286965+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -95754,27 +95766,27 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T04:49:43.713887+00:00",
+    "controle_utc": "2026-12-03T04:49:52.286965+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "chevaux_confirmes_sheets": 3,
     "performances_ajoutees_et_confirmees_sheets": 51,
-    "requetes_http_geny": 72,
+    "requetes_http_geny": 77,
     "requetes_geny_par_ressource": {
-      "document": 3,
+      "document": 4,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 6,
-      "image": 6
+      "fetch": 8,
+      "image": 8
     },
-    "ressources_geny_servies_du_cache_http": 114,
+    "ressources_geny_servies_du_cache_http": 171,
     "attente_inter_chevaux_secondes": 4.2,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 18.66,
+    "duree_acces_geny_secondes": 24.44,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 71.78,
-    "carrieres_publiees_par_heure_cycle": 71.78,
+    "carrieres_validees_par_heure_cycle": 67.91,
+    "carrieres_publiees_par_heure_cycle": 67.91,
     "refus_geny": {
       "403": 0,
       "429": 0
