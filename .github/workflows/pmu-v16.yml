@@ -377,10 +377,6 @@ jobs:
         if: always() && steps.perimetre.outputs.mode == 'GLOBAL' && steps.persistance_preuves.conclusion == 'success'
         continue-on-error: true
         run: python -m pmu_geny.couverture_historique
-      - name: Relever les articles 24H au Trot avant les prochaines courses
-        if: always() && steps.publication.conclusion == 'success' && (steps.perimetre.outputs.mode == 'GLOBAL' || steps.perimetre.outputs.mode == 'RAPPROCHEMENT')
-        continue-on-error: true
-        run: timeout 45s python -m pmu_geny.avis_24h_trot --cache cache_pmu
       - name: Réparer les ferrures courantes après la publication globale
         if: always() && steps.perimetre.outputs.mode == 'GLOBAL' && steps.publication.conclusion == 'success'
         run: |

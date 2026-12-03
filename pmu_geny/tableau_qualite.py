@@ -117,10 +117,10 @@ def tableau(cache, source, now, history=(), *, sheets_courses=None):
     experiment("Direct · tandem, ferrure et DAI", 2 if n else 1,
                "Ticket #130. Des observations existent pour le tandem et les ferrures.",
                "Couverture faible et preuves de gain absentes.", "Tester les ablations sur les mêmes prévisions figées.")
-    experiment("Avis PMU / Geny / ZEturf / 24H au Trot", 2,
-               "Pilote du 3 décembre, branche experiment/avis-geny-zeturf. ZEturf +9 partants sur 110.",
-               "Une réunion. Contenu Geny et qualité multisources insuffisamment mesurés.",
-               "Annoter les faits et les doublons sur plusieurs journées horodatées.")
+    experiment("Avis PMU / Geny", 2,
+               "Avis PMU et Geny disponibles dans le registre. Signaux Geny préparés pour les essais Direct et ML.",
+               "Apport prédictif hors échantillon à démontrer.",
+               "Comparer le statut et les avis Geny aux références sur les mêmes courses et relevés avant départ.")
     experiment("ML Gradient Boosting", 3 if active.get("evaluation") else 1,
                "Candidat entraîné en parallèle et suivi à empreinte de données constante.",
                "Calibration indépendante et gain prospectif à établir.",

@@ -41,7 +41,7 @@ class MoteurTests(unittest.TestCase):
                 {'nom':'Test','geny':{'id':'123456'}})
         self.assertEqual(full.tables['Historique chevaux'],scoped.tables['Historique chevaux'])
 
-    def test_suppression_equidia_puis_actualisation_de_la_voisine_sans_decalage(self):
+    def test_retrait_anciennes_sources_preserve_les_avis_pmu_et_geny(self):
         class Colonnes(SessionTracee):
             def post(self,url,**kwargs):
                 if 'requests' in kwargs['json']:
@@ -56,16 +56,21 @@ class MoteurTests(unittest.TestCase):
         session=Colonnes();session.tables['Courses & Prévisions']=[
             ['course_key','numero','Avis expert Equidia','Avis expert PMU',
              'Avis expert ZEturf','Pronostic Equidia · Ordre publié','Pronostic ZEturf · Ordre publié',
-             'Source Equidia · URL et collecte UTC','Source ZEturf · URL et collecte UTC'],
-            ['k','1','ancien avis','PMU ancien','avis ZEturf','1,2,3','1,2,3','source E','source Z']]
+             'Source Equidia · URL et collecte UTC','Source ZEturf · URL et collecte UTC',
+             '24H au Trot · Article avant course','Statut Geny','24H au Trot · Source et lecture UTC',
+             'Avis synthétisé','Paris · 24H au Trot · Source et lecture'],
+            ['k','1','ancien avis','PMU ancien','avis ZEturf','1,2,3','1,2,3','source E','source Z',
+             'ancien article','Favori','source 24H','Avis Geny conservé','provenance Paris']]
         engine=SynchroniseurSheets(self.cache,'fake',session=session)
         source={'Courses & Prévisions':{'k':{'course_key':'k','numero':'1','avis_pmu':'PMU actualisé'}}}
         first=engine.synchroniser_tables(source,scope='CYCLE_PMU',allow_structure=True)
         second=engine.synchroniser_tables(source,scope='CYCLE_PMU',allow_structure=True)
-        self.assertNotIn('Avis expert Equidia',session.tables['Courses & Prévisions'][0])
-        self.assertFalse(any('equidia' in h.lower() or 'zeturf' in h.lower()
-                             for h in session.tables['Courses & Prévisions'][0]))
-        self.assertEqual(session.tables['Courses & Prévisions'][1][2],'PMU actualisé')
+        headers, row = session.tables['Courses & Prévisions'][:2]
+        self.assertEqual(headers[:5],
+                         ['course_key','numero','Avis expert PMU','Statut Geny','Avis synthétisé'])
+        self.assertFalse(any(source in name.lower() for name in headers
+                             for source in ('equidia', 'zeturf', '24h au trot')))
+        self.assertEqual(row[:5], ['k','1','PMU actualisé','Favori','Avis Geny conservé'])
         self.assertEqual(second['Courses & Prévisions']['cellules_actualisees'],0)
 
     def test_verrou_local_refuse_un_second_ecrivain_avant_toute_requete(self):
