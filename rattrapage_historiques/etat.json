@@ -36560,7 +36560,7 @@
       "course_url": "https://www.geny.com/course/1698227/partants-pronostics",
       "numero": "6",
       "engagement": "2026-11-14_R8C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C7",
@@ -36586,7 +36586,32 @@
       "nombre_performances": 16,
       "nombre_annonce_geny": 16,
       "erreur": "",
-      "derniere_performance_date": "2026-11-24"
+      "derniere_performance_date": "2026-11-24",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 16,
+          "cellules_actualisees": 0,
+          "lignes_source": 16,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 16,
+            "lignes_avant": 62738,
+            "cles_avant": 62738,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6274,
+            "import_initial_explicite": false,
+            "lignes_attendues": 62754,
+            "lignes_apres": 62754,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T04:21:18.161684+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T04:20:41.395067+00:00",
+      "ajouts_confirmes": 16
     },
     "contexte:d7ce25ae70c51c390710705f": {
       "nom": "MYSTERE NONANTAIS",
@@ -54379,9 +54404,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C7",
       "numero": "6",
       "numero_reconcilie_depuis_snapshot": true,
@@ -54404,7 +54429,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:0f9cb55c180a97e74faae98f",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:0f9cb55c180a97e74faae98f"
+      "autre_contexte_meme_nom": "contexte:0f9cb55c180a97e74faae98f",
+      "rattrapage_complet_au_utc": "2026-12-03T04:20:41.395067+00:00",
+      "historique_complet_au_utc": "2026-12-03T04:20:41.395067+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:e65a6393b54459e5b9b9e5c8": {
       "nom": "MYSTERE NONANTAIS",
@@ -92269,12 +92298,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1788,
-    "cibles_restantes": 796,
+    "cibles_completees": 1790,
+    "cibles_restantes": 794,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 984,
+    "travaux_distincts_restants": 983,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 556,
+    "carrieres_distinctes_a_completer": 555,
     "identifiants_sans_carriere_complete": 20,
     "contextes_distincts_sans_identifiant": 535,
     "noms_distincts_sans_identifiant": 533,
@@ -92282,8 +92311,8 @@
     "identites_non_resolues": 760,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 14942,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 14958,
     "tentatives_collecte": 7,
     "captures_validees": 7,
     "captures_partielles": 0,
@@ -92291,7 +92320,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:15:09.783860+00:00",
-  "maj_utc": "2026-12-03T04:20:42.032705+00:00",
+  "maj_utc": "2026-12-03T04:21:18.192162+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 29,
@@ -94190,11 +94219,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:15:09.783860+00:00",
-    "controle_utc": "2026-12-03T04:20:42.032705+00:00",
+    "controle_utc": "2026-12-03T04:21:18.192162+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
-    "chevaux_confirmes_sheets": 6,
-    "performances_ajoutees_et_confirmees_sheets": 47,
+    "chevaux_confirmes_sheets": 7,
+    "performances_ajoutees_et_confirmees_sheets": 63,
     "requetes_http_geny": 94,
     "requetes_geny_par_ressource": {
       "document": 7,
@@ -94209,8 +94238,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 39.0,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 75.85,
-    "carrieres_publiees_par_heure_cycle": 65.01,
+    "carrieres_validees_par_heure_cycle": 68.4,
+    "carrieres_publiees_par_heure_cycle": 68.4,
     "refus_geny": {
       "403": 0,
       "429": 0
