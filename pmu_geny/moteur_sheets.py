@@ -660,7 +660,7 @@ class SynchroniseurSheets:
         if relire_courses:
             print('KPI_COHORTES_SHEETS ' + json.dumps({
                 key: value for key, (value, *_) in metrics.items()
-                if key.startswith(('J · ', 'J+1 · ', 'Rattrapage · lot de 96 · '))},
+                if key.startswith(('J · ', 'J+1 · '))},
                 ensure_ascii=False), flush=True)
         print(f'SYNC_GOOGLE_SHEETS onglet={KPI_TAB} indicateurs_actualises={len(updates)}',flush=True)
         if os.getenv('PMU_KPI_HISTORY')=='true':

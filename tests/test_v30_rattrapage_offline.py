@@ -89,21 +89,6 @@ class RepriseTests(unittest.TestCase):
         self.assertEqual(again['extensions_inventaire'],revised['extensions_inventaire'])
         self.assertEqual(again['phase_reprise'],'CARRIERES_MANQUANTES')
 
-    def test_lot_96_suit_une_reconciliation_prouvee_sans_changer_de_denominateur(self):
-        reference = inc.lire(Path(back.__file__).with_name('rattrapage_lot_96.json'))
-        self.assertEqual(len(set(reference['identifiants_origine'])), 96)
-        original = reference['identifiants_origine'][0]
-        horse = {'id': '987654321', 'collecte': 'COMPLET', 'sync': 'OK',
-                 'historique_complet_au_utc':self.now.isoformat(),
-                 'rattrapage_complet_au_utc':self.now.isoformat()}
-        state = {'inventaire_id': reference['inventaire_id'], 'chevaux': {original: horse}}
-        self.assertEqual(back.bilan_lot_96(state)['publiees'], 0)
-        horse['reconciliation_identite'] = {
-            'verification_utc': self.now.isoformat(), 'identifiants': {'geny':horse['id'], 'zone_turf':original},
-        }
-        lot = back.bilan_lot_96(state)
-        self.assertEqual((lot['cibles'], lot['publiees'], lot['restantes']), (96,1,95))
-
     def test_carriere_absente_ancienne_avant_enrichissement_ferrure_deja_lie(self):
         state={'chevaux':{
             'ferrures':{'nom':'Complet','geny':{'id':'123456'},'engagement':'2099-01-01_R1C1',
@@ -118,16 +103,16 @@ class RepriseTests(unittest.TestCase):
                 self.assertEqual(back.prochaine_tache(state,self.now.replace(hour=hour),{}),('absent','COLLECTE'))
         self.assertEqual(back.prochaine_tache(state,self.now,{('COLLECTE','absent'):1}),('ferrures','COLLECTE'))
 
-    def test_lot_fixe_reste_prioritaire_dans_les_carrieres_du_stock(self):
+    def test_ancienne_priorite_du_lot_n_affecte_plus_le_stock(self):
         absent = {'collecte': 'A_REPRENDRE', 'motif_actualisation': 'HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE'}
         state = {'priorite_collecte': 'STOCK_NOCTURNE', 'chevaux': {
             'direct': {**absent, 'id': '123456', 'nom': 'Fiche connue', 'geny': {'id': '123456'}},
             'lot': {**absent, 'id': '987654', 'nom': 'Cible du lot', 'priorite_lot_96': True,
                     'lien_candidat': 'https://www.geny.com/cheval/987654'},
         }}
-        self.assertEqual(back.prochaine_tache(state, self.now, {}), ('lot', 'COLLECTE'))
-        state['noms_partants_proteges'] = [back.nom_normalise('Cible du lot')]
         self.assertEqual(back.prochaine_tache(state, self.now, {}), ('direct', 'COLLECTE'))
+        state['noms_partants_proteges'] = [back.nom_normalise('Fiche connue')]
+        self.assertEqual(back.prochaine_tache(state, self.now, {}), ('lot', 'COLLECTE'))
 
     def test_identifiant_connu_avant_contexte_a_resoudre_sans_sauter_la_validation(self):
         now=self.now.replace(hour=12)
