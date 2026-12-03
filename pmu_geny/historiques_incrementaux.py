@@ -500,7 +500,7 @@ def checkpoint_distant(cache, *, queue=QUEUE, root=None):
     paths = (queue, queue.parent / 'recensements', queue.parent / 'passages') if queue == QUEUE else (queue.parent,)
     return publier(cache, root, chemins=(*paths, 'historiques', 'historiques_partiels',
                                   'historiques_versions', 'manifestes', 'sources_geny/liens',
-                                  'sources_geny/identites', 'etat_persistant.json'),
+                                  'sources_geny/identites', 'avis_geny', 'etat_persistant.json'),
                    message='PMU : checkpoint collecte incrementale')
 
 
@@ -879,6 +879,13 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 if refus:
                     raise PermissionError(report['statut'])
                 memoriser_resolution(horse,report,out,cache=cache)
+                if prochains_depart and not reprise and not perimetre and executor_reel and not capture_archivee:
+                    from .avis_geny import capturer
+
+                    try:
+                        capturer(cache, horse, report)
+                    except OSError as exc:
+                        print(f'::warning::Avis Geny non enregistré ({type(exc).__name__})', flush=True)
                 if reprise and horse.get('preuve_identite'):
                     reprise.propager_identite(state,horse)
                 if report.get('complet'):
