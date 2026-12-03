@@ -39298,7 +39298,7 @@
       "course_url": "https://www.geny.com/course/1698224/partants-pronostics",
       "numero": "14",
       "engagement": "2026-11-14_R8C9",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C9",
@@ -39324,7 +39324,32 @@
       "nombre_performances": 35,
       "nombre_annonce_geny": 35,
       "erreur": "",
-      "derniere_performance_date": "2026-11-21"
+      "derniere_performance_date": "2026-11-21",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 35,
+          "cellules_actualisees": 0,
+          "lignes_source": 35,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 35,
+            "lignes_avant": 63697,
+            "cles_avant": 63697,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6370,
+            "import_initial_explicite": false,
+            "lignes_attendues": 63732,
+            "lignes_apres": 63732,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T04:53:41.620136+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T04:53:10.832545+00:00",
+      "ajouts_confirmes": 35
     },
     "contexte:b4a0318fa53e2eb95b28884c": {
       "nom": "LANTANA DE HOUELLE",
@@ -57614,9 +57639,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C9",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C9",
       "numero": "14",
       "numero_reconcilie_depuis_snapshot": true,
@@ -57639,7 +57664,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:09173985b792c3d0e427be79",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:09173985b792c3d0e427be79"
+      "autre_contexte_meme_nom": "contexte:09173985b792c3d0e427be79",
+      "rattrapage_complet_au_utc": "2026-12-03T04:53:10.832545+00:00",
+      "historique_complet_au_utc": "2026-12-03T04:53:10.832545+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:ba29365a52a16793c0fc1644": {
       "nom": "LANTANA DE HOUELLE",
@@ -93980,12 +94009,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1835,
-    "cibles_restantes": 749,
+    "cibles_completees": 1837,
+    "cibles_restantes": 747,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 949,
+    "travaux_distincts_restants": 948,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 521,
+    "carrieres_distinctes_a_completer": 520,
     "identifiants_sans_carriere_complete": 23,
     "contextes_distincts_sans_identifiant": 497,
     "noms_distincts_sans_identifiant": 495,
@@ -93993,8 +94022,8 @@
     "identites_non_resolues": 708,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 15901,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 15936,
     "tentatives_collecte": 9,
     "captures_validees": 8,
     "captures_partielles": 0,
@@ -94002,7 +94031,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T04:53:11.613255+00:00",
+  "maj_utc": "2026-12-03T04:53:41.648062+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -95901,11 +95930,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T04:53:11.613255+00:00",
+    "controle_utc": "2026-12-03T04:53:41.648062+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 8,
-    "chevaux_confirmes_sheets": 7,
-    "performances_ajoutees_et_confirmees_sheets": 121,
+    "chevaux_confirmes_sheets": 8,
+    "performances_ajoutees_et_confirmees_sheets": 156,
     "requetes_http_geny": 103,
     "requetes_geny_par_ressource": {
       "document": 9,
@@ -95920,8 +95949,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 52.81,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 80.37,
-    "carrieres_publiees_par_heure_cycle": 70.32,
+    "carrieres_validees_par_heure_cycle": 74.15,
+    "carrieres_publiees_par_heure_cycle": 74.15,
     "refus_geny": {
       "403": 0,
       "429": 0
