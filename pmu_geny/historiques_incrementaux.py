@@ -269,6 +269,15 @@ def materialiser_manifestes(cache, state):
                 'nombre_partants_attendu': len(horses), 'partants': horses}]})
 
 
+def nouvelle_source_course_apres_recherche_bloquee(horse):
+    """Le délai de recherche nominative ne s'applique pas à une page de course vérifiée."""
+    echec = horse.get('dernier_echec_collecte') or {}
+    url = horse.get('course_url')
+    return bool(echec.get('statut') == 'RECHERCHE_GENY_NON_AUTORISEE'
+                and url and horse.get('numero') and not horse.get('course_geny_deja_lue')
+                and url != echec.get('course_url_essayee'))
+
+
 def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=False):
     if phase != 'acquisition':
         # Les synchronisations échouées sont reprises depuis leurs captures.
@@ -296,7 +305,12 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
         if h.get('vu_utc') != state.get('passage_utc'):
             continue
         retry = instant(h.get('prochain_essai_utc'))
-        if attempts.get(('COLLECTE', key), 0) >= 1 or retry and now < retry:
+        if attempts.get(('COLLECTE', key), 0) >= 1:
+            continue
+        if retry and now < retry and not (
+            missing and state.get('politique_collecte') == 'PROCHAINS_DEPARTS_SEULEMENT'
+            and nouvelle_source_course_apres_recherche_bloquee(h)
+        ):
             continue
         if not (h.get('geny') or h.get('course_url') or h.get('recherche_geny_par_nom')):
             h['collecte'] = 'LIEN_GENY_A_RESOUDRE'
@@ -915,6 +929,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     'motifs':report.get('motifs',[]),'erreur':str(exc),
                     'identite_verifiee':report.get('identite_verifiee'),
                     'diagnostic':str(out/'resultat.json')}
+                if requete_reelle and horse.get('course_url') and horse.get('numero'):
+                    horse['dernier_echec_collecte']['course_url_essayee'] = horse['course_url']
                 if refus:
                     refus_geny[refus] += 1
                     suspendre_geny(cache, state, fin_requete, refus, mesure.get('reprise_au_plus_tot_utc') if requete_reelle else None)
@@ -1162,6 +1178,9 @@ def main():
             champs = ('chevaux_suivis', 'synchronisations_en_attente', 'actualisations_en_attente')
             bilan = {champ: bilan[champ] for champ in champs if champ in bilan}
             bilan.update(tentatives_collecte=0, requetes_http_geny=0)
+        if args.acquisition_seule:
+            bilan = {**bilan, 'motif_fin_passage': state['motif_fin_passage'],
+                     'couverture_par_jour': state['preparation_prochaines_courses']['couverture_par_jour']}
         print('BILAN_INCREMENTAL ' + json.dumps({'phase': phase, **bilan, **state.get(cycle, {})}), flush=True)
         if args.acquisition_seule and args.nocturne and state['motif_fin_passage'] == 'TERMINE':
             if output := os.getenv('GITHUB_OUTPUT'):
