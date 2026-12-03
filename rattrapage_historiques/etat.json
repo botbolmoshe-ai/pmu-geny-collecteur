@@ -34313,9 +34313,9 @@
       "course_url": "https://www.geny.com/course/1698476/partants-pronostics",
       "numero": "13",
       "engagement": "2026-11-14_R3C6",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R3C6",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2021,
@@ -34335,7 +34335,11 @@
         "preuve_course_utc": "2026-12-03T05:09:04.746724+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-03T05:15:59.466581+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:15:59.466581+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:0abd3d6652ebf9d4c89f2456": {
       "nom": "LABEL DU MONT",
@@ -53481,7 +53485,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C6",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C6",
@@ -53512,7 +53516,32 @@
       "nombre_performances": 35,
       "nombre_annonce_geny": 35,
       "erreur": "",
-      "derniere_performance_date": "2026-11-22"
+      "derniere_performance_date": "2026-11-22",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 35,
+          "cellules_actualisees": 0,
+          "lignes_source": 35,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 35,
+            "lignes_avant": 64933,
+            "cles_avant": 64933,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6494,
+            "import_initial_explicite": false,
+            "lignes_attendues": 64968,
+            "lignes_apres": 64968,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:16:31.838323+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:15:59.466581+00:00",
+      "ajouts_confirmes": 35
     },
     "contexte:9acdcf695e1ca92bf2fe92ad": {
       "nom": "LABEL DU MONT",
@@ -95558,12 +95587,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1899,
-    "cibles_restantes": 685,
+    "cibles_completees": 1901,
+    "cibles_restantes": 683,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 917,
+    "travaux_distincts_restants": 916,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 489,
+    "carrieres_distinctes_a_completer": 488,
     "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 478,
     "noms_distincts_sans_identifiant": 476,
@@ -95571,8 +95600,8 @@
     "identites_non_resolues": 670,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 17137,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 17172,
     "tentatives_collecte": 42,
     "captures_validees": 40,
     "captures_partielles": 0,
@@ -95580,7 +95609,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T05:16:00.225546+00:00",
+  "maj_utc": "2026-12-03T05:16:31.866486+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -97479,11 +97508,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T05:16:00.225546+00:00",
+    "controle_utc": "2026-12-03T05:16:31.866486+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 40,
-    "chevaux_confirmes_sheets": 39,
-    "performances_ajoutees_et_confirmees_sheets": 1357,
+    "chevaux_confirmes_sheets": 40,
+    "performances_ajoutees_et_confirmees_sheets": 1392,
     "requetes_http_geny": 327,
     "requetes_geny_par_ressource": {
       "document": 51,
@@ -97498,8 +97527,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 250.54,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 83.38,
-    "carrieres_publiees_par_heure_cycle": 81.3,
+    "carrieres_validees_par_heure_cycle": 81.88,
+    "carrieres_publiees_par_heure_cycle": 81.88,
     "refus_geny": {
       "403": 0,
       "429": 0
