@@ -138588,7 +138588,7 @@
     "2909936": {
       "nom": "OTTAWA DU PLESSIS",
       "sync": "SANS_MODIFICATION",
-      "prochain_essai_utc": "2026-12-03T10:13:30.244664+00:00",
+      "prochain_essai_utc": "2026-12-03T16:36:40.601319+00:00",
       "numero": "1",
       "engagement": "2026-12-03_R1C4",
       "vu_utc": "2026-12-03T10:36:28.266957+00:00",
@@ -138612,14 +138612,14 @@
       "preparation_pmu_ok": true,
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
       "dernier_echec_collecte": {
-        "utc": "2026-12-03T04:13:30.244679+00:00",
+        "utc": "2026-12-03T10:36:40.601332+00:00",
         "statut": "PARTIEL_HISTORIQUE",
         "motifs": [
           "NB_COURSES_NON_VERIFIABLE"
         ],
         "erreur": "HISTORIQUE_NON_VALIDE",
         "identite_verifiee": true,
-        "diagnostic": "resultats/incremental/2909936/1796271201849000512/resultat.json"
+        "diagnostic": "resultats/incremental/2909936/1796294195371216167/resultat.json"
       }
     },
     "2875490": {
@@ -146280,18 +146280,18 @@
     }
   },
   "passage_utc": "2026-12-03T10:36:28.266957+00:00",
-  "maj_utc": "2026-12-03T10:36:32.869074+00:00",
+  "maj_utc": "2026-12-03T10:36:40.624410+00:00",
   "bilan": {
     "chevaux_suivis": 4521,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3978
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 6,
@@ -147008,17 +147008,23 @@
   "sync_kpi_utc": "2026-12-03T10:08:45.772257+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-03T10:36:28.266957+00:00",
-    "controle_utc": "2026-12-03T10:36:32.869074+00:00",
+    "controle_utc": "2026-12-03T10:36:40.624410+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 59,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "stylesheet": 2,
+      "script": 51,
+      "font": 3,
+      "fetch": 2
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 5.23,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
@@ -147031,7 +147037,7 @@
       "429": 0
     },
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AUCUNE_TENTATIVE",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "HORS_PHASE"
   },
