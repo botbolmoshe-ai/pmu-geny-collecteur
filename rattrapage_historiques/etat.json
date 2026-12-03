@@ -24086,9 +24086,9 @@
       "origines": [
         "SHEETS:Historique chevaux"
       ],
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "A_FAIRE",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "lien_candidat": "https://www.geny.com/cheval/2797755",
       "ferrures_manquantes": 0,
       "identifiants_sources": {
@@ -24097,7 +24097,21 @@
       "course_url": "",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "priorite_lot_96": true
+      "priorite_lot_96": true,
+      "geny": {
+        "id": "2797755",
+        "nom": "LYNX DU SAPTEL",
+        "url_geny": "https://www.geny.com/cheval/2797755-lynx-du-saptel",
+        "preuve": "FICHE_GENY_VERIFIEE"
+      },
+      "preuve_identite": "FICHE_GENY_VERIFIEE",
+      "historique_complet_au_utc": "2026-12-03T02:13:22.779984+00:00",
+      "derniere_verification_utc": "2026-12-03T02:13:22.779984+00:00",
+      "prochaine_verification_utc": "2026-12-04T02:13:22.779984+00:00",
+      "nombre_performances": 26,
+      "nombre_annonce_geny": 26,
+      "erreur": "",
+      "derniere_performance_date": "2026-11-08"
     },
     "2832947": {
       "id": "2832947",
@@ -85641,23 +85655,23 @@
     "travaux_distincts_restants": 1137,
     "historiques_ferrures_a_completer": 428,
     "carrieres_distinctes_a_completer": 709,
-    "identifiants_sans_carriere_complete": 68,
+    "identifiants_sans_carriere_complete": 67,
     "contextes_distincts_sans_identifiant": 640,
     "noms_distincts_sans_identifiant": 636,
     "identifiants_geny_distincts": 1269,
     "identites_non_resolues": 908,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 11014,
-    "tentatives_collecte": 0,
-    "captures_validees": 0,
+    "tentatives_collecte": 1,
+    "captures_validees": 1,
     "captures_partielles": 0,
     "collectes_rejetees": 0
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T02:12:19.908941+00:00",
-  "maj_utc": "2026-12-03T02:13:13.701862+00:00",
+  "maj_utc": "2026-12-03T02:13:23.358137+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 8,
@@ -87667,19 +87681,26 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T02:12:19.908941+00:00",
-    "controle_utc": "2026-12-03T02:13:13.701862+00:00",
+    "controle_utc": "2026-12-03T02:13:23.358137+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 0,
+    "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 63,
+    "requetes_geny_par_ressource": {
+      "document": 2,
+      "stylesheet": 2,
+      "script": 52,
+      "font": 3,
+      "fetch": 2,
+      "image": 2
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 30.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 2,
-    "carrieres_validees_par_heure_cycle": 0.0,
+    "duree_acces_geny_secondes": 7.03,
+    "refus_sans_validation": 0,
+    "carrieres_validees_par_heure_cycle": 56.74,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -87691,5 +87712,5 @@
     },
     "prochain_acces_geny_utc": null
   },
-  "derniere_acquisition_validee_utc": "2026-12-02T15:34:17.795283+00:00"
+  "derniere_acquisition_validee_utc": "2026-12-03T02:13:22.779984+00:00"
 }
