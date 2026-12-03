@@ -49843,7 +49843,7 @@
       "course_url": "https://www.geny.com/course/1698062/partants-pronostics",
       "numero": "2",
       "engagement": "2026-11-12_R1C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-12_R1C3",
@@ -49868,7 +49868,32 @@
       "nombre_performances": 11,
       "nombre_annonce_geny": 11,
       "erreur": "",
-      "derniere_performance_date": "2026-10-23"
+      "derniere_performance_date": "2026-10-23",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 11,
+          "cellules_actualisees": 0,
+          "lignes_source": 11,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 11,
+            "lignes_avant": 64383,
+            "cles_avant": 64383,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6439,
+            "import_initial_explicite": false,
+            "lignes_attendues": 64394,
+            "lignes_apres": 64394,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:03:27.686326+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:02:59.630238+00:00",
+      "ajouts_confirmes": 11
     },
     "contexte:6835d752cec03011b3a16a23": {
       "nom": "MATISSE DU PONT",
@@ -50058,9 +50083,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-12_R1C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-12|VINCENNES|R1C3",
       "numero": "2",
       "numero_reconcilie_depuis_snapshot": true,
@@ -50081,7 +50106,11 @@
         "source_lien": "GENY_QUERY_PARTANTS",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-03T05:02:59.630238+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:02:59.630238+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:09ce9764c0bd376a8d2c8348": {
       "nom": "MATISSE DU PONT",
@@ -94504,12 +94533,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1863,
-    "cibles_restantes": 721,
+    "cibles_completees": 1865,
+    "cibles_restantes": 719,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 935,
+    "travaux_distincts_restants": 934,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 507,
+    "carrieres_distinctes_a_completer": 506,
     "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 496,
     "noms_distincts_sans_identifiant": 494,
@@ -94517,8 +94546,8 @@
     "identites_non_resolues": 706,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 16587,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 16598,
     "tentatives_collecte": 23,
     "captures_validees": 22,
     "captures_partielles": 0,
@@ -94526,7 +94555,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T05:03:00.149517+00:00",
+  "maj_utc": "2026-12-03T05:03:27.711644+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -96425,11 +96454,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T05:03:00.149517+00:00",
+    "controle_utc": "2026-12-03T05:03:27.711644+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 22,
-    "chevaux_confirmes_sheets": 21,
-    "performances_ajoutees_et_confirmees_sheets": 807,
+    "chevaux_confirmes_sheets": 22,
+    "performances_ajoutees_et_confirmees_sheets": 818,
     "requetes_http_geny": 192,
     "requetes_geny_par_ressource": {
       "document": 25,
@@ -96444,8 +96473,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 140.52,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 83.64,
-    "carrieres_publiees_par_heure_cycle": 79.84,
+    "carrieres_validees_par_heure_cycle": 81.28,
+    "carrieres_publiees_par_heure_cycle": 81.28,
     "refus_geny": {
       "403": 0,
       "429": 0
