@@ -178,6 +178,9 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     from .profils_partants import evaluer_profils
     from .signaux_geny import signaux
     from .criteres_ml import programme_qualifie, relever
+    from .avis_geny import champs_sheet as champs_avis_geny
+    from .echeances_production import instant
+    from .signaux_avis_geny import variables as variables_avis_geny
     cache=Path(cache)
     participants=_list(raw,'participants','partants')
     if len(participants)<3:return 'PARTANTS_INSUFFISANTS',[],{}
@@ -292,6 +295,11 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
         if not legacy:
             candidates, etats = relever(course, preuve_programme, item, profil, link, now, champs=research)
             research.update(candidates)
+            depart = instant(course.get('depart'))
+            if depart and course.get('date') and course.get('code'):
+                engagement = f"{course['date']}_{course['code']}"
+                research.update(variables_avis_geny(champs_avis_geny(
+                    cache, engagement, numero, profil, depart, now)))
             qualification = {'qualite_criteres': etats}
         rows.append({'numero':numero,'cheval_id':ident,'nom':horse_name, **qualification,
                      'historique_ok':bool(histo),'historique_complet':bool(histo) and histo.get('statut')=='COMPLET',

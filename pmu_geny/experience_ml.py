@@ -133,7 +133,11 @@ def tester_profils_direct(cache, test):
     from .liaison_chevaux_v22 import nom_normalise
     from .performance_prospective import prevision_publiee
     from .profils_partants import SIGNAUX_PROFILS
+    from .avis_geny import champs_sheet as champs_avis_geny
+    from .signaux_avis_geny import priorite_direct, variables as variables_avis_geny
 
+    with_geny, reference_geny = {}, {}
+    observations_geny = selections_geny_differentes = 0
     fields = {'sans': (), **{champ: (champ,) for champ in SIGNAUX_PROFILS},
               'avec_les_deux': SIGNAUX_PROFILS}
     hits = {nom: {} for nom in fields}
@@ -183,6 +187,21 @@ def tester_profils_direct(cache, test):
                 evaluations[nom] = {h['numero'] for h in sorted(classement, key=ordre)[:3]}
             if evaluations['avec_les_deux'] != top3_publie:
                 continue
+            avis = {h['numero']: variables_avis_geny(champs_avis_geny(
+                cache, course, h['numero'], h, depart, observation)) for h in classement}
+            avec_avis = sum(bool(note) for note in avis.values())
+            if avec_avis:
+                def ordre_geny(h):
+                    n = h['numero']
+                    profils = etiquettes[n]
+                    poids_profil = 2 if 'est_crack' in profils else int(bool(profils))
+                    return -h['score_direct'], -poids_profil, -priorite_direct(avis[n]), n
+
+                variante = {h['numero'] for h in sorted(classement, key=ordre_geny)[:3]}
+                with_geny[course] = len(variante & podium)
+                reference_geny[course] = len(top3_publie & podium)
+                observations_geny += avec_avis
+                selections_geny_differentes += variante != top3_publie
         except (KeyError, TypeError, ValueError):
             continue
         couverture.update(champ for valeurs in etiquettes.values() for champ in valeurs)
@@ -197,7 +216,12 @@ def tester_profils_direct(cache, test):
             nom: {**summary(hits[nom]), 'selections_modifiees': selections_modifiees[nom],
                   'ecart': paired_interval(hits[nom], hits['sans'])}
             for nom in fields if nom != 'sans'}
-    resultats['statut'] = 'EVALUE' if any(couverture.values()) else 'DONNEES_INSUFFISANTES'
+    resultats['avis_geny'] = (
+        {**summary(with_geny), 'observations': observations_geny,
+         'selections_modifiees': selections_geny_differentes,
+         'ecart_avec_direct_publie': paired_interval(with_geny, reference_geny)}
+        if with_geny else {'etat': 'DONNEES_INSUFFISANTES', 'courses': 0})
+    resultats['statut'] = 'EVALUE' if any(couverture.values()) or with_geny else 'DONNEES_INSUFFISANTES'
     return resultats
 
 
@@ -263,6 +287,7 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
     from sklearn.base import clone
     from .maturite_ml import CRITERIA, coverage
     from .ml_v19 import DEPART_RESEARCH, FERRURE_RESEARCH
+    from .signaux_avis_geny import AVIS_FEATURES, STATUT_FEATURES
     report['ablation_validation'] = {}
     ablations = {**CRITERIA,
         'Historique comparable': ('forme_geny_comparable', 'courses_30j', 'courses_60j', 'courses_120j',
@@ -294,6 +319,9 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
         'Ferrure · coefficients actuels': (FERRURE_RESEARCH[2],),
         'Tandem cheval-driver': ('tandem_podium_lisse', 'tandem_courses'),
         'Avis PMU structuré': ('avis_pmu_structure',),
+        'Statut Geny': STATUT_FEATURES,
+        'Mentions de l’avis Geny': AVIS_FEATURES,
+        'Statut et avis Geny': STATUT_FEATURES + AVIS_FEATURES,
         **DEPART_RESEARCH,
     }
     report['variantes_validation'] = {}
