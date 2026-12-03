@@ -32742,9 +32742,9 @@
       "course_url": "https://www.geny.com/course/1698477/partants-pronostics",
       "numero": "9",
       "engagement": "2026-11-14_R3C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R3C4",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2020,
@@ -32764,7 +32764,11 @@
         "preuve_course_utc": "2026-12-03T05:04:53.194205+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-03T05:05:42.447704+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:05:42.447704+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:74a9b92a838e1a09e26f1aca": {
       "nom": "JASMINE WINNER",
@@ -51448,7 +51452,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C4",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C4",
@@ -51479,7 +51483,32 @@
       "nombre_performances": 43,
       "nombre_annonce_geny": 43,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 43,
+          "cellules_actualisees": 0,
+          "lignes_source": 43,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 43,
+            "lignes_avant": 64465,
+            "cles_avant": 64465,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6447,
+            "import_initial_explicite": false,
+            "lignes_attendues": 64508,
+            "lignes_apres": 64508,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:06:11.425346+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:05:42.447704+00:00",
+      "ajouts_confirmes": 43
     },
     "contexte:51327c01f12730c4d95773d2": {
       "nom": "JASMINE WINNER",
@@ -94690,12 +94719,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1869,
-    "cibles_restantes": 715,
+    "cibles_completees": 1871,
+    "cibles_restantes": 713,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 932,
+    "travaux_distincts_restants": 931,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 504,
+    "carrieres_distinctes_a_completer": 503,
     "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 493,
     "noms_distincts_sans_identifiant": 491,
@@ -94703,8 +94732,8 @@
     "identites_non_resolues": 700,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 16669,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 16712,
     "tentatives_collecte": 27,
     "captures_validees": 25,
     "captures_partielles": 0,
@@ -94712,7 +94741,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T05:05:43.320009+00:00",
+  "maj_utc": "2026-12-03T05:06:11.451606+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -96611,11 +96640,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T05:05:43.320009+00:00",
+    "controle_utc": "2026-12-03T05:06:11.451606+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 25,
-    "chevaux_confirmes_sheets": 24,
-    "performances_ajoutees_et_confirmees_sheets": 889,
+    "chevaux_confirmes_sheets": 25,
+    "performances_ajoutees_et_confirmees_sheets": 932,
     "requetes_http_geny": 246,
     "requetes_geny_par_ressource": {
       "document": 34,
@@ -96630,8 +96659,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 162.67,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 81.08,
-    "carrieres_publiees_par_heure_cycle": 77.83,
+    "carrieres_validees_par_heure_cycle": 79.07,
+    "carrieres_publiees_par_heure_cycle": 79.07,
     "refus_geny": {
       "403": 0,
       "429": 0
