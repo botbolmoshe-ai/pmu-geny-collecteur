@@ -143704,14 +143704,17 @@
       "preparation_pmu_ok": true,
       "collecte": "A_REPRENDRE",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-10T06:09:22.799830+00:00",
+      "prochain_essai_utc": "2026-12-03T23:17:38.252704+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-03T06:09:22.799848+00:00",
-        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
-        "motifs": [],
+        "utc": "2026-12-03T17:17:38.252733+00:00",
+        "statut": "DONNEES_INCOHERENTES",
+        "motifs": [
+          "LIGNES_IDENTIQUES_REPETEES:1"
+        ],
         "erreur": "HISTORIQUE_NON_VALIDE",
-        "identite_verifiee": null,
-        "diagnostic": "resultats/incremental/2026-12-04_R5C7_5/1796278162799679463/resultat.json"
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2026-12-04_R5C7_5/1796318253272572254/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702520/partants-pronostics"
       },
       "recherche_identite_geny": {
         "statut": "RECHERCHE_BLOQUEE",
@@ -143728,7 +143731,9 @@
         "source_lien": "GENY_QUERY_PARTANTS",
         "preuve_course_utc": "2026-12-03T17:15:41.304016+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
-      }
+      },
+      "id": "2894197",
+      "preuve_identite": "COURSE_GENY_VERIFIEE"
     },
     "2026-12-04_R5C7_6": {
       "nom": "NADIA DES ARRIS",
@@ -147940,13 +147945,13 @@
     }
   },
   "passage_utc": "2026-12-03T17:13:35.719872+00:00",
-  "maj_utc": "2026-12-03T17:17:29.740359+00:00",
+  "maj_utc": "2026-12-03T17:17:38.273630+00:00",
   "bilan": {
     "chevaux_suivis": 4522,
-    "tentatives_collecte": 8,
+    "tentatives_collecte": 9,
     "captures_validees": 7,
     "captures_partielles": 1,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3927
   },
@@ -148387,26 +148392,26 @@
   "sync_kpi_utc": "2026-12-03T17:12:05.242529+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-03T17:13:35.719872+00:00",
-    "controle_utc": "2026-12-03T17:17:29.740359+00:00",
+    "controle_utc": "2026-12-03T17:17:38.273630+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 113,
+    "requetes_http_geny": 119,
     "requetes_geny_par_ressource": {
-      "document": 10,
+      "document": 11,
       "stylesheet": 2,
       "script": 63,
       "font": 3,
-      "fetch": 16,
-      "image": 19
+      "fetch": 18,
+      "image": 22
     },
-    "ressources_geny_servies_du_cache_http": 447,
+    "ressources_geny_servies_du_cache_http": 504,
     "attente_inter_chevaux_secondes": 137.87,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 46.7,
+    "duree_acces_geny_secondes": 51.68,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 107.68,
+    "carrieres_validees_par_heure_cycle": 103.89,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -148417,7 +148422,7 @@
       "429": 0
     },
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "VALIDEE",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
