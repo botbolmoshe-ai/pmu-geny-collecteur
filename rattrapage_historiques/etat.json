@@ -43901,7 +43901,7 @@
       "course_url": "https://www.geny.com/course/1698536/partants-pronostics",
       "numero": "9",
       "engagement": "2026-11-15_R11C8",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R11C8",
@@ -43920,7 +43920,33 @@
       "preuve_identite": "CAPTURE_GENY",
       "nombre_performances": 33,
       "historique_complet_au_utc": "2026-12-03T17:39:40.388469+00:00",
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 0,
+          "cellules_actualisees": 0,
+          "lignes_source": 33,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 0,
+            "lignes_avant": 71335,
+            "cles_avant": 71335,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7134,
+            "import_initial_explicite": false,
+            "lignes_attendues": 71335,
+            "lignes_apres": 71335,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T20:13:14.753863+00:00",
+      "erreur": "",
+      "rattrapage_complet_au_utc": "2026-12-03T17:39:40.388469+00:00",
+      "ajouts_confirmes": 0
     },
     "contexte:3791078bf2c87d11619db0fc": {
       "nom": "KARLA JALLERIE",
@@ -64205,7 +64231,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R11C8",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|CHARTRES|R11C8",
@@ -64218,7 +64244,6 @@
       "rapprochement_geny": "NOM_EXACT_UNIQUE",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "prochain_essai_utc": "2026-12-10T06:10:48.084034+00:00",
       "id": "2773965",
       "geny": {
         "id": "2773965",
@@ -64230,7 +64255,10 @@
       "historique_complet_au_utc": "2026-12-03T17:39:40.388469+00:00",
       "cible_equivalente_a": "contexte:3e84c72744b981e3cc333f28",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:3e84c72744b981e3cc333f28"
+      "autre_contexte_meme_nom": "contexte:3e84c72744b981e3cc333f28",
+      "rattrapage_complet_au_utc": "2026-12-03T17:39:40.388469+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:08360e795bc8391323c703af": {
       "nom": "KARLA JALLERIE",
@@ -98252,12 +98280,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1976,
-    "cibles_restantes": 608,
+    "cibles_completees": 1978,
+    "cibles_restantes": 606,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 852,
+    "travaux_distincts_restants": 851,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 443,
+    "carrieres_distinctes_a_completer": 442,
     "identifiants_sans_carriere_complete": 31,
     "contextes_distincts_sans_identifiant": 400,
     "noms_distincts_sans_identifiant": 399,
@@ -98265,7 +98293,7 @@
     "identites_non_resolues": 553,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 14,
+    "synchronisations_en_attente": 12,
     "ajouts_confirmes": 18952,
     "tentatives_collecte": 0,
     "captures_validees": 0,
@@ -98274,7 +98302,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T20:12:39.186131+00:00",
-  "maj_utc": "2026-12-03T20:12:51.018385+00:00",
+  "maj_utc": "2026-12-03T20:13:14.773444+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 19,
@@ -100359,10 +100387,10 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T20:12:39.186131+00:00",
-    "controle_utc": "2026-12-03T20:12:51.018385+00:00",
+    "controle_utc": "2026-12-03T20:13:14.773444+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
-    "chevaux_confirmes_sheets": 0,
+    "chevaux_confirmes_sheets": 1,
     "performances_ajoutees_et_confirmees_sheets": 0,
     "requetes_http_geny": 0,
     "requetes_geny_par_ressource": {},
@@ -100372,7 +100400,7 @@
     "duree_acces_geny_secondes": 0.0,
     "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
-    "carrieres_publiees_par_heure_cycle": 0.0,
+    "carrieres_publiees_par_heure_cycle": 101.16,
     "refus_geny": {
       "403": 0,
       "429": 0
