@@ -32033,7 +32033,7 @@
       "course_url": "https://www.geny.com/course/1698470/partants-pronostics",
       "numero": "15",
       "engagement": "2026-11-14_R3C5",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R3C5",
@@ -32059,7 +32059,32 @@
       "nombre_performances": 117,
       "nombre_annonce_geny": 117,
       "erreur": "",
-      "derniere_performance_date": "2026-11-29"
+      "derniere_performance_date": "2026-11-29",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 117,
+          "cellules_actualisees": 0,
+          "lignes_source": 117,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 117,
+            "lignes_avant": 62132,
+            "cles_avant": 62132,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6214,
+            "import_initial_explicite": false,
+            "lignes_attendues": 62249,
+            "lignes_apres": 62249,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T04:00:58.302103+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T04:00:16.164303+00:00",
+      "ajouts_confirmes": 117
     },
     "contexte:294a2113f09afc55cce6f6dd": {
       "nom": "L'HEBUS",
@@ -49547,9 +49572,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C5",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C5",
       "numero": "15",
       "numero_reconcilie_depuis_snapshot": true,
@@ -49572,7 +49597,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:2eecd953ca6bc14fac12e690",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:2eecd953ca6bc14fac12e690"
+      "autre_contexte_meme_nom": "contexte:2eecd953ca6bc14fac12e690",
+      "rattrapage_complet_au_utc": "2026-12-03T04:00:16.164303+00:00",
+      "historique_complet_au_utc": "2026-12-03T04:00:16.164303+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:ae5448b3c88c9060a2a2be3e": {
       "nom": "L'HEBUS",
@@ -91206,12 +91235,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1762,
-    "cibles_restantes": 822,
+    "cibles_completees": 1764,
+    "cibles_restantes": 820,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1004,
+    "travaux_distincts_restants": 1003,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 576,
+    "carrieres_distinctes_a_completer": 575,
     "identifiants_sans_carriere_complete": 13,
     "contextes_distincts_sans_identifiant": 561,
     "noms_distincts_sans_identifiant": 559,
@@ -91219,8 +91248,8 @@
     "identites_non_resolues": 800,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 14448,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 14565,
     "tentatives_collecte": 17,
     "captures_validees": 16,
     "captures_partielles": 0,
@@ -91228,7 +91257,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T03:48:36.067203+00:00",
-  "maj_utc": "2026-12-03T04:00:18.243996+00:00",
+  "maj_utc": "2026-12-03T04:00:58.332174+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 22,
@@ -93127,11 +93156,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T03:48:36.067203+00:00",
-    "controle_utc": "2026-12-03T04:00:18.243996+00:00",
+    "controle_utc": "2026-12-03T04:00:58.332174+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 16,
-    "chevaux_confirmes_sheets": 15,
-    "performances_ajoutees_et_confirmees_sheets": 517,
+    "chevaux_confirmes_sheets": 16,
+    "performances_ajoutees_et_confirmees_sheets": 634,
     "requetes_http_geny": 148,
     "requetes_geny_par_ressource": {
       "document": 17,
@@ -93146,8 +93175,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 103.09,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 82.03,
-    "carrieres_publiees_par_heure_cycle": 76.9,
+    "carrieres_validees_par_heure_cycle": 77.6,
+    "carrieres_publiees_par_heure_cycle": 77.6,
     "refus_geny": {
       "403": 0,
       "429": 0
