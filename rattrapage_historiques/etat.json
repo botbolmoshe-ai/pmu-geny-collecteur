@@ -24035,9 +24035,9 @@
       "origines": [
         "SHEETS:Historique chevaux"
       ],
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "A_FAIRE",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "lien_candidat": "https://www.geny.com/cheval/2802941",
       "ferrures_manquantes": 0,
       "identifiants_sources": {
@@ -24046,7 +24046,21 @@
       "course_url": "",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "priorite_lot_96": true
+      "priorite_lot_96": true,
+      "geny": {
+        "id": "2802941",
+        "nom": "LOCKI DU FER",
+        "url_geny": "https://www.geny.com/cheval/2802941-locki-du-fer",
+        "preuve": "FICHE_GENY_VERIFIEE"
+      },
+      "preuve_identite": "FICHE_GENY_VERIFIEE",
+      "historique_complet_au_utc": "2026-12-03T02:18:02.071762+00:00",
+      "derniere_verification_utc": "2026-12-03T02:18:02.071762+00:00",
+      "prochaine_verification_utc": "2026-12-04T02:18:02.071762+00:00",
+      "nombre_performances": 20,
+      "nombre_annonce_geny": 20,
+      "erreur": "",
+      "derniere_performance_date": "2026-11-08"
     },
     "2801673": {
       "id": "2801673",
@@ -85797,23 +85811,23 @@
     "travaux_distincts_restants": 1133,
     "historiques_ferrures_a_completer": 428,
     "carrieres_distinctes_a_completer": 705,
-    "identifiants_sans_carriere_complete": 64,
+    "identifiants_sans_carriere_complete": 63,
     "contextes_distincts_sans_identifiant": 640,
     "noms_distincts_sans_identifiant": 636,
     "identifiants_geny_distincts": 1269,
     "identites_non_resolues": 908,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 11115,
-    "tentatives_collecte": 4,
-    "captures_validees": 4,
+    "tentatives_collecte": 5,
+    "captures_validees": 5,
     "captures_partielles": 0,
     "collectes_rejetees": 0
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T02:12:19.908941+00:00",
-  "maj_utc": "2026-12-03T02:17:54.081981+00:00",
+  "maj_utc": "2026-12-03T02:18:02.616118+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 8,
@@ -87823,27 +87837,27 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T02:12:19.908941+00:00",
-    "controle_utc": "2026-12-03T02:17:54.081981+00:00",
+    "controle_utc": "2026-12-03T02:18:02.616118+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 4,
+    "carrieres_completes_distinctes": 5,
     "chevaux_confirmes_sheets": 4,
     "performances_ajoutees_et_confirmees_sheets": 101,
-    "requetes_http_geny": 83,
+    "requetes_http_geny": 89,
     "requetes_geny_par_ressource": {
-      "document": 8,
+      "document": 10,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 8,
-      "image": 10
+      "fetch": 10,
+      "image": 12
     },
-    "ressources_geny_servies_du_cache_http": 172,
+    "ressources_geny_servies_du_cache_http": 230,
     "attente_inter_chevaux_secondes": 112.22,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 26.24,
+    "duree_acces_geny_secondes": 32.18,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 43.09,
-    "carrieres_publiees_par_heure_cycle": 43.09,
+    "carrieres_validees_par_heure_cycle": 52.52,
+    "carrieres_publiees_par_heure_cycle": 42.02,
     "refus_geny": {
       "403": 0,
       "429": 0
@@ -87854,5 +87868,5 @@
     },
     "prochain_acces_geny_utc": null
   },
-  "derniere_acquisition_validee_utc": "2026-12-03T02:16:51.670488+00:00"
+  "derniere_acquisition_validee_utc": "2026-12-03T02:18:02.071762+00:00"
 }
