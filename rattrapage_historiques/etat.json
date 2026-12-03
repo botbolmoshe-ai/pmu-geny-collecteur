@@ -33808,9 +33808,9 @@
       "course_url": "https://www.geny.com/course/1698476/partants-pronostics",
       "numero": "2",
       "engagement": "2026-11-14_R3C6",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R3C6",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2021,
@@ -33830,7 +33830,11 @@
         "preuve_course_utc": "2026-12-03T05:09:04.746724+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-03T05:09:50.066257+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:09:50.066257+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:3964d991ff64c9ee6ce0fd72": {
       "nom": "LE TAJ MAHAL",
@@ -52745,7 +52749,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C6",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C6",
@@ -52776,7 +52780,32 @@
       "nombre_performances": 37,
       "nombre_annonce_geny": 37,
       "erreur": "",
-      "derniere_performance_date": "2026-11-27"
+      "derniere_performance_date": "2026-11-27",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 37,
+          "cellules_actualisees": 0,
+          "lignes_source": 37,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 37,
+            "lignes_avant": 64687,
+            "cles_avant": 64687,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6469,
+            "import_initial_explicite": false,
+            "lignes_attendues": 64724,
+            "lignes_apres": 64724,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:10:19.650039+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:09:50.066257+00:00",
+      "ajouts_confirmes": 37
     },
     "contexte:c24b9adda305a9a6731914cd": {
       "nom": "LE TAJ MAHAL",
@@ -95036,12 +95065,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1881,
-    "cibles_restantes": 703,
+    "cibles_completees": 1883,
+    "cibles_restantes": 701,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 926,
+    "travaux_distincts_restants": 925,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 498,
+    "carrieres_distinctes_a_completer": 497,
     "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 487,
     "noms_distincts_sans_identifiant": 485,
@@ -95049,8 +95078,8 @@
     "identites_non_resolues": 688,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 16891,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 16928,
     "tentatives_collecte": 33,
     "captures_validees": 31,
     "captures_partielles": 0,
@@ -95058,7 +95087,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T05:09:50.861132+00:00",
+  "maj_utc": "2026-12-03T05:10:19.678015+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -96957,11 +96986,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T05:09:50.861132+00:00",
+    "controle_utc": "2026-12-03T05:10:19.678015+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 31,
-    "chevaux_confirmes_sheets": 30,
-    "performances_ajoutees_et_confirmees_sheets": 1111,
+    "chevaux_confirmes_sheets": 31,
+    "performances_ajoutees_et_confirmees_sheets": 1148,
     "requetes_http_geny": 287,
     "requetes_geny_par_ressource": {
       "document": 42,
@@ -96976,8 +97005,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 198.98,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 82.2,
-    "carrieres_publiees_par_heure_cycle": 79.55,
+    "carrieres_validees_par_heure_cycle": 80.49,
+    "carrieres_publiees_par_heure_cycle": 80.49,
     "refus_geny": {
       "403": 0,
       "429": 0
