@@ -142417,7 +142417,24 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-12-04T19:15:00+00:00",
       "premier_depart_reunion_utc": "2026-12-04T17:23:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-10T06:11:58.301485+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-03T06:11:58.301504+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-04_R1C4_10/1796278318301246431/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-03T06:11:58.163941+00:00",
+        "reprise_utc": "2026-12-10T06:11:58.301485+00:00"
+      }
     },
     "2026-12-04_R1C4_11": {
       "nom": "JIQUEL",
@@ -145305,13 +145322,13 @@
     }
   },
   "passage_utc": "2026-12-03T06:06:40.175833+00:00",
-  "maj_utc": "2026-12-03T06:11:55.475375+00:00",
+  "maj_utc": "2026-12-03T06:11:58.301533+00:00",
   "bilan": {
     "chevaux_suivis": 4380,
-    "tentatives_collecte": 111,
+    "tentatives_collecte": 112,
     "captures_validees": 2,
     "captures_partielles": 0,
-    "collectes_rejetees": 109,
+    "collectes_rejetees": 110,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3910
   },
@@ -146395,7 +146412,7 @@
   "sync_kpi_utc": "2026-12-03T04:14:07.858676+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-03T06:06:40.175833+00:00",
-    "controle_utc": "2026-12-03T06:11:55.475375+00:00",
+    "controle_utc": "2026-12-03T06:11:58.301533+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "chevaux_confirmes_sheets": 0,
@@ -146414,7 +146431,7 @@
     "intervalle_inter_chevaux_secondes": 20,
     "duree_acces_geny_secondes": 11.56,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 22.84,
+    "carrieres_validees_par_heure_cycle": 22.63,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
