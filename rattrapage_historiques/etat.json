@@ -37230,7 +37230,7 @@
       "course_url": "https://www.geny.com/course/1698229/partants-pronostics",
       "numero": "3",
       "engagement": "2026-11-14_R8C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C3",
@@ -37256,7 +37256,32 @@
       "nombre_performances": 6,
       "nombre_annonce_geny": 6,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 6,
+          "cellules_actualisees": 0,
+          "lignes_source": 6,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 6,
+            "lignes_avant": 71448,
+            "cles_avant": 71448,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7145,
+            "import_initial_explicite": false,
+            "lignes_attendues": 71454,
+            "lignes_apres": 71454,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T23:37:20.381265+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T23:36:50.842779+00:00",
+      "ajouts_confirmes": 6
     },
     "contexte:3b918b9ed8cefced5bb0427f": {
       "nom": "NARCISSE DE BLAY",
@@ -57894,9 +57919,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C3",
       "numero": "3",
       "numero_reconcilie_depuis_snapshot": true,
@@ -57919,7 +57944,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:b5ca38dbb5be21c0518b1056",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:b5ca38dbb5be21c0518b1056"
+      "autre_contexte_meme_nom": "contexte:b5ca38dbb5be21c0518b1056",
+      "rattrapage_complet_au_utc": "2026-12-03T23:36:50.842779+00:00",
+      "historique_complet_au_utc": "2026-12-03T23:36:50.842779+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:13ce96a3ef465f298cdbcf57": {
       "nom": "NARCISSE DE BLAY",
@@ -99453,12 +99482,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2024,
-    "cibles_restantes": 560,
+    "cibles_completees": 2026,
+    "cibles_restantes": 558,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 823,
+    "travaux_distincts_restants": 822,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 414,
+    "carrieres_distinctes_a_completer": 413,
     "identifiants_sans_carriere_complete": 26,
     "contextes_distincts_sans_identifiant": 387,
     "noms_distincts_sans_identifiant": 386,
@@ -99466,8 +99495,8 @@
     "identites_non_resolues": 527,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 19065,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 19071,
     "tentatives_collecte": 25,
     "captures_validees": 18,
     "captures_partielles": 1,
@@ -99475,7 +99504,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T23:12:32.202153+00:00",
-  "maj_utc": "2026-12-03T23:36:51.228547+00:00",
+  "maj_utc": "2026-12-03T23:37:20.404937+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -101559,11 +101588,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T23:12:32.202153+00:00",
-    "controle_utc": "2026-12-03T23:36:51.228547+00:00",
+    "controle_utc": "2026-12-03T23:37:20.404937+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 18,
-    "chevaux_confirmes_sheets": 18,
-    "performances_ajoutees_et_confirmees_sheets": 113,
+    "chevaux_confirmes_sheets": 19,
+    "performances_ajoutees_et_confirmees_sheets": 119,
     "requetes_http_geny": 188,
     "requetes_geny_par_ressource": {
       "document": 25,
@@ -101578,8 +101607,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 124.39,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 44.41,
-    "carrieres_publiees_par_heure_cycle": 44.41,
+    "carrieres_validees_par_heure_cycle": 43.54,
+    "carrieres_publiees_par_heure_cycle": 45.96,
     "refus_geny": {
       "403": 0,
       "429": 0
