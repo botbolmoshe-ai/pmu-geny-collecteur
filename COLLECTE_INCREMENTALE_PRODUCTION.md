@@ -11,8 +11,8 @@ et vaut 8 par défaut.
 Le workflow `historiques-incrementaux.yml` est planifié aux minutes 05 et 35
 de 7 h à 20 h, heure de Paris. La nuit, les workflows 02 et 03 alternent toutes
 les 40 minutes, de 21 h (02) à 6 h 20 (02). Un passage planifié 02 qui démarre
-dans l'autre plage horaire est ignoré. Le budget de collecte par défaut est de
-15 minutes, avec un plafond manuel de 20 minutes pour le workflow 02.
+dans l'autre plage horaire est ignoré. Le budget de collecte par défaut et le
+plafond manuel du workflow 02 sont de 30 minutes.
 L’entrée manuelle `publication_seule` rejoue les écritures Sheets depuis Git.
 Les recensements ciblés gardent leur échéance dans leur checkpoint et reprennent
 au premier passage planifié éligible, après les traitements prioritaires.
@@ -25,8 +25,13 @@ Le workflow 03 exécute le rattrapage global sur son propre créneau nocturne.
 
 Le cycle global PMU est dû toutes les heures en journée. Les jalons H-3 et H-2,
 les arrivées et les acquisitions J/J+1 gardent leurs preuves propres. Le secours
-réévalue les tâches dues. Le relais de jour vers Geny vérifie qu’aucun passage
-n’est déjà en file avant de déclencher le workflow 02 avec un budget de 15 minutes.
+réévalue les tâches dues.
+
+Les budgets de production de référence sont ceux du 2 décembre 2026 au soir.
+W01 dispose de 25 minutes de collecte et de 35 minutes au maximum pour le job
+principal. W02 et W03 disposent chacun de 30 minutes de collecte par défaut.
+Toute modification de ces budgets requiert une nouvelle demande explicite du
+propriétaire.
 
 Comparer la couverture du même jour dans la file incrémentale, les preuves
 des jalons H-3/H-2 et les publications effectivement relues dans Sheets.
