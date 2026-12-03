@@ -36772,9 +36772,9 @@
       "course_url": "https://www.geny.com/course/1698227/partants-pronostics",
       "numero": "13",
       "engagement": "2026-11-14_R8C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C7",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2022,
@@ -36793,7 +36793,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:04ff417e02a07d94c92e2933",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:04ff417e02a07d94c92e2933"
+      "autre_contexte_meme_nom": "contexte:04ff417e02a07d94c92e2933",
+      "rattrapage_complet_au_utc": "2026-12-03T04:19:54.610198+00:00",
+      "historique_complet_au_utc": "2026-12-03T04:19:54.610198+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:b4f3c9a5c09e2258df306bec": {
       "nom": "MEKONG",
@@ -54597,7 +54601,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C7",
@@ -54627,7 +54631,32 @@
       "nombre_performances": 19,
       "nombre_annonce_geny": 19,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 19,
+          "cellules_actualisees": 0,
+          "lignes_source": 19,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 19,
+            "lignes_avant": 62719,
+            "cles_avant": 62719,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6272,
+            "import_initial_explicite": false,
+            "lignes_attendues": 62738,
+            "lignes_apres": 62738,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T04:20:29.402154+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T04:19:54.610198+00:00",
+      "ajouts_confirmes": 19
     },
     "contexte:4b16c0c31cdca82ab4d122a2": {
       "nom": "MEKONG",
@@ -92233,12 +92262,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1786,
-    "cibles_restantes": 798,
+    "cibles_completees": 1788,
+    "cibles_restantes": 796,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 985,
+    "travaux_distincts_restants": 984,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 557,
+    "carrieres_distinctes_a_completer": 556,
     "identifiants_sans_carriere_complete": 21,
     "contextes_distincts_sans_identifiant": 535,
     "noms_distincts_sans_identifiant": 533,
@@ -92246,8 +92275,8 @@
     "identites_non_resolues": 760,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 14923,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 14942,
     "tentatives_collecte": 6,
     "captures_validees": 6,
     "captures_partielles": 0,
@@ -92255,7 +92284,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:15:09.783860+00:00",
-  "maj_utc": "2026-12-03T04:19:55.264847+00:00",
+  "maj_utc": "2026-12-03T04:20:29.432385+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 29,
@@ -94154,11 +94183,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:15:09.783860+00:00",
-    "controle_utc": "2026-12-03T04:19:55.264847+00:00",
+    "controle_utc": "2026-12-03T04:20:29.432385+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
-    "chevaux_confirmes_sheets": 5,
-    "performances_ajoutees_et_confirmees_sheets": 28,
+    "chevaux_confirmes_sheets": 6,
+    "performances_ajoutees_et_confirmees_sheets": 47,
     "requetes_http_geny": 88,
     "requetes_geny_par_ressource": {
       "document": 6,
@@ -94173,8 +94202,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 33.37,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 75.66,
-    "carrieres_publiees_par_heure_cycle": 63.05,
+    "carrieres_validees_par_heure_cycle": 67.57,
+    "carrieres_publiees_par_heure_cycle": 67.57,
     "refus_geny": {
       "403": 0,
       "429": 0
