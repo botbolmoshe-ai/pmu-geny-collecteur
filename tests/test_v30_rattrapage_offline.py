@@ -102,6 +102,10 @@ class RepriseTests(unittest.TestCase):
             with self.subTest(hour=hour):
                 self.assertEqual(back.prochaine_tache(state,self.now.replace(hour=hour),{}),('absent','COLLECTE'))
         self.assertEqual(back.prochaine_tache(state,self.now,{('COLLECTE','absent'):1}),('ferrures','COLLECTE'))
+        self.assertEqual(back.prochaine_tache(state, self.now, {}, ferrures_seules=True), ('ferrures', 'COLLECTE'))
+        state['chevaux']['absent']['sync'] = 'A_FAIRE'
+        self.assertEqual(back.prochaine_tache(state, self.now, {}, ferrures_seules=True), ('absent', 'SYNC'))
+
 
     def test_ancienne_priorite_du_lot_n_affecte_plus_le_stock(self):
         absent = {'collecte': 'A_REPRENDRE', 'motif_actualisation': 'HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE'}
@@ -226,6 +230,20 @@ class RepriseTests(unittest.TestCase):
         collect=Mock(side_effect=AssertionError('Ne pas recollecter'))
         second=inc.run(self.cache,mode='rattrapage',max_chevaux=0,collect=collect,sync=lambda h:{})
         collect.assert_not_called();self.assertEqual(second['chevaux']['123456']['sync'],'OK')
+
+    def test_synchronisation_seule_ne_signale_pas_un_plafond_de_chevaux(self):
+        self.seed(complete=True)
+        snapshot = inc.lire(self.cache / back.INVENTAIRE)
+        snapshot['chevaux'] = [{'id': '999999', 'nom': 'Autre', 'origine': 'SHEETS:Historique chevaux'}]
+        inc.ecrire(self.cache / back.INVENTAIRE, snapshot)
+        collect = Mock(side_effect=AssertionError('Aucune acquisition en passage local'))
+        sync = Mock(return_value={})
+        state = inc.run(self.cache, mode='rattrapage', max_chevaux=0, collect=collect, sync=sync)
+        collect.assert_not_called()
+        sync.assert_called_once()
+        self.assertEqual(state['chevaux']['123456']['sync'], 'OK')
+        self.assertEqual(state['motif_fin_passage'], 'SYNCHRONISATION_SEULE')
+        self.assertEqual(state['collecte_cycle']['requetes_http_geny'], 0)
 
     def test_blocage_403_partage_avec_production_sans_contournement(self):
         self.seed()

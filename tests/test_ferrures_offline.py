@@ -13,7 +13,8 @@ from pmu_geny import ferrures_geny as fg
 from pmu_geny import historiques_incrementaux as inc
 from pmu_geny import rattrapage_historiques as back
 from pmu_geny.partants_actuels_v21 import extraire_partants,enregistrer,ferrure_historique_explicite
-from pmu_geny.sync_google_sheets import plan_sheet
+from pmu_geny.sync_google_sheets import plan_sheet, source_rows
+from scripts.auditer_ferrures_w03 import auditer
 from pmu_geny.reparer_ferrures import reparer,reparer_partants
 from pmu_geny.moteur_sheets import SynchroniseurSheets
 from test_v26_incremental_offline import doc
@@ -161,11 +162,38 @@ class FerruresTests(unittest.TestCase):
         (folder/'diagnostic_geny.html').write_text(html([participation('FF')]))
         inc.ecrire(folder/'historique_geny.json',original)
         frozen=self.cache/'pronostics/fige.json';inc.ecrire(frozen,{'preuve':'figee'});before=frozen.read_bytes()
-        first=reparer(self.cache);second=reparer(self.cache)
-        self.assertEqual(first['ferrures_ajoutees'],1);self.assertEqual(second['ferrures_ajoutees'],0)
+        inc.ecrire(self.cache / back.QUEUE, {'chevaux': {'123456': {'id': '123456', 'ferrures_manquantes': 1}}})
+        profil = auditer(self.cache)
+        self.assertEqual(profil['ventilations']['cause'], {'PREUVE_LOCALE_A_CONTROLER': 1})
+        session = SheetsSession()
+        key, row = next(iter(source_rows(self.cache)['Historique chevaux'].items()))
+        headers = ['cle_performance', 'identifiant_cheval', 'cheval', 'classement', 'ferrure']
+        session.tables['Historique chevaux'] = [headers, [row.get(k, '') for k in headers]]
+
+        first = reparer(self.cache, remettre_en_file=True)
+        second = reparer(self.cache, remettre_en_file=True)
+        self.assertEqual(first['ferrures_ajoutees'], 1)
+        self.assertEqual(first['historiques_remis_en_file'], 1)
+        self.assertEqual(second['ferrures_ajoutees'], 0)
+        self.assertEqual(auditer(self.cache)['lignes_manquantes'], 0)
         saved=inc.lire(self.cache/'historiques/123456/historique_geny.json')
         self.assertEqual(saved['extrait_utc'],original['extrait_utc'])
+        self.assertEqual(saved['performances'][0]['ferrure_source']['code_brut'], 'FF')
+        version, = (self.cache / 'historiques_versions/123456').glob('*.json')
+        self.assertEqual(inc.lire(version), original)
         self.assertEqual(frozen.read_bytes(),before)
+
+        horse = inc.lire(self.cache / inc.QUEUE)['chevaux']['123456']
+        with patch.dict(os.environ, {'PMU_SHEETS_LOCK_DIR': str(self.cache),
+                                     'PMU_SHEETS_CONTROLES': str(self.cache / 'controle.jsonl')}):
+            engine = SynchroniseurSheets(self.cache, 'fake', session=session)
+            publication = engine.synchroniser_lot([horse])['123456']['Historique chevaux']
+            reprise = engine.synchroniser_lot([horse])['123456']['Historique chevaux']
+        self.assertEqual(publication['controle']['statut'], 'VALIDE')
+        self.assertEqual(publication['lignes_ajoutees'], 0)
+        self.assertEqual(publication['cellules_actualisees'], 1)
+        self.assertEqual(reprise['cellules_actualisees'], 0)
+        self.assertEqual(session.tables['Historique chevaux'][1], [key, '123456', 'Test', '3', 'F'])
 
     def test_reparation_pmu_ne_modifie_que_le_champ_ferrure_de_la_bonne_identite(self):
         path=self.cache/'partants_actuels/2026-11-15_R4C1.json'

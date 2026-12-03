@@ -538,7 +538,7 @@ def cle_travail_geny(horse):
     return ('NOM', name)
 
 
-def prochaine_tache(state,now,attempts):
+def prochaine_tache(state, now, attempts, *, ferrures_seules=False):
     # Une publication en échec est reprise sans nouvelle consultation Geny.
     for key,h in state['chevaux'].items():
         if h.get('cible_equivalente_a') or h.get('autre_contexte_meme_nom') or h.get('nom_passe_en_conflit'):continue
@@ -563,6 +563,8 @@ def prochaine_tache(state,now,attempts):
         # Une carrière absente/partielle passe avant une carrière déjà complète
         # à enrichir, même si cette dernière dispose d'un lien déjà vérifié.
         enrichment=h.get('motif_actualisation')=='FERRURES_HISTORIQUES_A_COMPLETER'
+        if ferrures_seules and not (enrichment and h.get('geny') and h.get('historique_complet_au_utc')):
+            continue
         # À urgence égale, terminer les carrières des identifiants connus avant
         # la résolution des seuls noms/contextes. Le candidat reste à vérifier.
         unidentified=not bool(h.get('id'))
@@ -575,7 +577,9 @@ def prochaine_tache(state,now,attempts):
             order = (enrichment, night, not h.get('partant_course_passee'), not corrected,
                      unidentified, priority, h.get('engagement',''), key)
         candidates.append((order,key))
-    return (min(candidates)[1],'COLLECTE') if candidates else (None,'TERMINE_PASSAGE')
+    if candidates:
+        return min(candidates)[1], 'COLLECTE'
+    return None, 'AUCUNE_FERRURE_ELIGIBLE' if ferrures_seules else 'TERMINE_PASSAGE'
 
 
 def valider_sync(state,horse):
@@ -873,11 +877,18 @@ def main():
     parser.add_argument('--actualiser-inventaire',action='store_true')
     parser.add_argument('--archives-diagnostics',default='')
     parser.add_argument('--reconcilier-identites',action='store_true')
+    parser.add_argument('--pilote-ferrures', action='store_true',
+                        help='Tester une carrière déjà identifiée et validée sous le verrou W03.')
     args=parser.parse_args()
     if not 1 <= args.max_minutes <= BUDGET_MAX_RATTRAPAGE_MINUTES:
         parser.error(f'Le budget doit être compris entre 1 et {BUDGET_MAX_RATTRAPAGE_MINUTES} minutes')
     if args.max_chevaux is not None and args.max_chevaux < 1:
         parser.error('Le nombre maximal de chevaux doit être positif')
+    if args.pilote_ferrures and not (
+            args.publier and args.manuel and args.dedie and args.max_minutes <= 4
+            and not (args.local or args.nocturne or args.actualiser_inventaire
+                     or args.archives_diagnostics or args.reconcilier_identites)):
+        parser.error('Le pilote ferrures utilise W03 manuel, seul, durant quatre minutes au maximum.')
     cache=Path(args.cache)
     if args.publier:
         if not all(os.environ.get(k) for k in ('GOOGLE_SHEETS_ID','GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON')):
@@ -895,9 +906,11 @@ def main():
             raise SystemExit('Mode manuel réservé au workflow dédié sous verrou GitHub')
         verifier_echeances = motif_pause_collecte_nocturne if args.nocturne else besoin_pmu
         def controle_pmu():
-            if args.manuel:
+            if args.manuel and not args.pilote_ferrures:
                 return None  # Les verrous de workflow et de publication sont déjà détenus.
             now = datetime.now(inc.UTC)
+            if args.pilote_ferrures:
+                return besoin_pmu(cache, now)
             if not inc.nuit_collecte(now):
                 return verifier_echeances(cache, now) or priorite_production()
             # 02 et 03 partagent déjà le verrou d'accès Geny. Un run 02 en
@@ -905,9 +918,9 @@ def main():
             return verifier_echeances(cache, now)
 
         def controle_fond():
-            if args.manuel:
+            if args.manuel and not args.pilote_ferrures:
                 return 'COOLDOWN_GENY_GLOBAL' if pause_geny_active(cache, datetime.now(inc.UTC)) else None
-            return controle_pmu() or autoriser_fond(cache,datetime.now(inc.UTC), reserve=not args.nocturne,
+            return controle_pmu() or autoriser_fond(cache,datetime.now(inc.UTC), reserve=not (args.nocturne or args.pilote_ferrures),
                 nocturne=args.nocturne, diagnostic=Path('resultats/rattrapage/ordonnancement_fond.json'))
 
         debut = datetime.now(inc.UTC)
@@ -1009,6 +1022,11 @@ def main():
                             state = inc.run(cache, max_minutes=restant, max_chevaux=0,
                                         publier=True, mode='rattrapage', nocturne=args.nocturne,
                                         stop_requested=lambda: budget_epuise() or controle_pmu())
+                            print('RATTRAPAGE_SYNCHRONISATION_SEULE ' + json.dumps({
+                                'motif_report_collecte': reason,
+                                'motif_fin_passage': state['motif_fin_passage'],
+                                **state['collecte_cycle'],
+                            }), flush=True)
             differer(reason, state)
             return
         engine = SynchroniseurSheets(cache, os.environ['GOOGLE_SHEETS_ID'])
@@ -1052,10 +1070,17 @@ def main():
         if restant <= 0:
             differer('BUDGET_TEMPS_ATTEINT', inc.lire(cache / QUEUE))
             return
-        state=inc.run(cache,max_minutes=restant,max_chevaux=args.max_chevaux,
-                      publier=True,mode='rattrapage',nocturne=args.nocturne,
+        state=inc.run(cache,max_minutes=restant,max_chevaux=1 if args.pilote_ferrures else args.max_chevaux,
+                      publier=True,mode='rattrapage',nocturne=args.nocturne, ferrures_seules=args.pilote_ferrures,
                       stop_requested=controle_fond,
                       creneau_reserve=None if args.manuel else lambda: inc.lire(Path('resultats/rattrapage/ordonnancement_fond.json')).get('creneau_reserve'))
+        if args.pilote_ferrures:
+            from .preparation_prochaines import evaluer
+            print('PILOTE_FERRURES ' + json.dumps({
+                'historiques_a_completer_avant': avant[2],
+                'historiques_a_completer_apres': progression_locale(state)[2],
+                'couverture_j_j1': evaluer(cache, datetime.now(inc.UTC))['couverture_par_jour'],
+            }, ensure_ascii=False), flush=True)
         if args.nocturne:
             suivre(state, state['motif_fin_passage'])
             persister_etat(cache, state)
