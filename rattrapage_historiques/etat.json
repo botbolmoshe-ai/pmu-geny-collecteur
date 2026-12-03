@@ -43484,7 +43484,7 @@
       "course_url": "https://www.geny.com/course/1698680/partants-pronostics",
       "numero": "11",
       "engagement": "2026-11-15_R4C4",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C4",
@@ -43510,7 +43510,32 @@
       "nombre_performances": 18,
       "nombre_annonce_geny": 18,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 18,
+          "cellules_actualisees": 0,
+          "lignes_source": 18,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 18,
+            "lignes_avant": 60191,
+            "cles_avant": 60191,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6020,
+            "import_initial_explicite": false,
+            "lignes_attendues": 60209,
+            "lignes_apres": 60209,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T02:52:19.700276+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T02:51:51.751548+00:00",
+      "ajouts_confirmes": 18
     },
     "contexte:cb1edbcab09f4c9c8affb52e": {
       "nom": "LUMIERE DE BAILLE",
@@ -61345,9 +61370,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C4",
       "numero": "11",
       "numero_reconcilie_depuis_snapshot": true,
@@ -61370,7 +61395,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:b40c689d44b74d673acec925",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:b40c689d44b74d673acec925"
+      "autre_contexte_meme_nom": "contexte:b40c689d44b74d673acec925",
+      "rattrapage_complet_au_utc": "2026-12-03T02:51:51.751548+00:00",
+      "historique_complet_au_utc": "2026-12-03T02:51:51.751548+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:0bed1270748df276c71b7ec2": {
       "nom": "LUMIERE DE BAILLE",
@@ -87543,12 +87572,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1661,
-    "cibles_restantes": 923,
+    "cibles_completees": 1663,
+    "cibles_restantes": 921,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1093,
+    "travaux_distincts_restants": 1092,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 665,
+    "carrieres_distinctes_a_completer": 664,
     "identifiants_sans_carriere_complete": 38,
     "contextes_distincts_sans_identifiant": 625,
     "noms_distincts_sans_identifiant": 621,
@@ -87556,8 +87585,8 @@
     "identites_non_resolues": 878,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 12507,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 12525,
     "tentatives_collecte": 12,
     "captures_validees": 12,
     "captures_partielles": 0,
@@ -87565,7 +87594,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T02:44:10.271708+00:00",
-  "maj_utc": "2026-12-03T02:51:52.256479+00:00",
+  "maj_utc": "2026-12-03T02:52:19.725190+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 30,
@@ -89575,11 +89604,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T02:44:10.271708+00:00",
-    "controle_utc": "2026-12-03T02:51:52.256479+00:00",
+    "controle_utc": "2026-12-03T02:52:19.725190+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 12,
-    "chevaux_confirmes_sheets": 11,
-    "performances_ajoutees_et_confirmees_sheets": 331,
+    "chevaux_confirmes_sheets": 12,
+    "performances_ajoutees_et_confirmees_sheets": 349,
     "requetes_http_geny": 121,
     "requetes_geny_par_ressource": {
       "document": 12,
@@ -89594,8 +89623,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 63.66,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 93.51,
-    "carrieres_publiees_par_heure_cycle": 85.72,
+    "carrieres_validees_par_heure_cycle": 88.26,
+    "carrieres_publiees_par_heure_cycle": 88.26,
     "refus_geny": {
       "403": 0,
       "429": 0
