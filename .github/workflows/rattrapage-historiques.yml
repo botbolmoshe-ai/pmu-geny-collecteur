@@ -151,6 +151,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PILOTE_FERRURES: ${{ inputs.pilote_ferrures || false }}
           PMU_LOG_COLLECTE: '1'
+          PYTHONUNBUFFERED: '1'
         run: |
           set -o pipefail
           args=(--dedie)
@@ -170,7 +171,7 @@ jobs:
           if [ "$ACTUALISER_INVENTAIRE" = 'true' ]; then args+=(--actualiser-inventaire); fi
           if [ -n "$ARCHIVES_DIAGNOSTICS" ]; then args+=(--archives-diagnostics "$ARCHIVES_DIAGNOSTICS"); fi
           if [ "$RECONCILIER_IDENTITES" = 'true' ]; then args+=(--reconcilier-identites); fi
-          python -u -m pmu_geny.rattrapage_historiques --cache cache_pmu --max-minutes "$MAX_MINUTES" --publier "${args[@]}" |
+          python -m pmu_geny.rattrapage_historiques --cache cache_pmu --max-minutes "$MAX_MINUTES" --publier "${args[@]}" |
             while IFS= read -r line; do
               case "$line" in
                 'ORDONNANCEMENT_FOND '*|'CONTROLE_RATTRAPAGE '*|'BILAN_RATTRAPAGE '*|\
