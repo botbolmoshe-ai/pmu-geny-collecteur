@@ -41034,7 +41034,7 @@
       "course_url": "https://www.geny.com/course/1698672/partants-pronostics",
       "numero": "3",
       "engagement": "2026-11-15_R3C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C7",
@@ -41059,7 +41059,32 @@
       "nombre_performances": 43,
       "nombre_annonce_geny": 43,
       "erreur": "",
-      "derniere_performance_date": "2026-10-04"
+      "derniere_performance_date": "2026-10-04",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 43,
+          "cellules_actualisees": 0,
+          "lignes_source": 43,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 43,
+            "lignes_avant": 59658,
+            "cles_avant": 59658,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5966,
+            "import_initial_explicite": false,
+            "lignes_attendues": 59701,
+            "lignes_apres": 59701,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T02:37:58.622331+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T02:37:27.787299+00:00",
+      "ajouts_confirmes": 43
     },
     "contexte:4200e9f4026c64d98f0df1b8": {
       "nom": "KIRIKOU DU JAYLE",
@@ -58486,9 +58511,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C7",
       "numero": "3",
       "numero_reconcilie_depuis_snapshot": true,
@@ -58509,7 +58534,11 @@
         "nom_pmu": "KINGPIN"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "cible_equivalente_a": "contexte:552d4ca6cacfb8888266e38e"
+      "cible_equivalente_a": "contexte:552d4ca6cacfb8888266e38e",
+      "rattrapage_complet_au_utc": "2026-12-03T02:37:27.787299+00:00",
+      "historique_complet_au_utc": "2026-12-03T02:37:27.787299+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:bfef15a38c85a511ff0ebf11": {
       "nom": "KIRIKOU DU JAYLE",
@@ -86683,12 +86712,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1633,
-    "cibles_restantes": 951,
+    "cibles_completees": 1635,
+    "cibles_restantes": 949,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1109,
+    "travaux_distincts_restants": 1108,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 681,
+    "carrieres_distinctes_a_completer": 680,
     "identifiants_sans_carriere_complete": 39,
     "contextes_distincts_sans_identifiant": 640,
     "noms_distincts_sans_identifiant": 636,
@@ -86696,8 +86725,8 @@
     "identites_non_resolues": 908,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 11974,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 12017,
     "tentatives_collecte": 29,
     "captures_validees": 29,
     "captures_partielles": 0,
@@ -86705,7 +86734,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T02:12:19.908941+00:00",
-  "maj_utc": "2026-12-03T02:37:28.702305+00:00",
+  "maj_utc": "2026-12-03T02:37:58.650519+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 8,
@@ -88715,11 +88744,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T02:12:19.908941+00:00",
-    "controle_utc": "2026-12-03T02:37:28.702305+00:00",
+    "controle_utc": "2026-12-03T02:37:58.650519+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 29,
-    "chevaux_confirmes_sheets": 28,
-    "performances_ajoutees_et_confirmees_sheets": 960,
+    "chevaux_confirmes_sheets": 29,
+    "performances_ajoutees_et_confirmees_sheets": 1003,
     "requetes_http_geny": 216,
     "requetes_geny_par_ressource": {
       "document": 40,
@@ -88734,8 +88763,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 178.68,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 69.19,
-    "carrieres_publiees_par_heure_cycle": 66.81,
+    "carrieres_validees_par_heure_cycle": 67.85,
+    "carrieres_publiees_par_heure_cycle": 67.85,
     "refus_geny": {
       "403": 0,
       "429": 0
