@@ -54535,7 +54535,19 @@
         "nom_pmu": "MISTER LANDEMER"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-03T10:26:14.691931+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-03T04:26:14.691946+00:00",
+        "statut": "DONNEES_INCOHERENTES",
+        "motifs": [
+          "LIGNES_IDENTIQUES_REPETEES:1"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/contexte_82c9a053e806c5e7e57c1c20/1796271969352867203/resultat.json"
+      }
     },
     "contexte:f8982d738a48f0bda8059ef8": {
       "nom": "MISTRAL DU REGENCY",
@@ -92529,14 +92541,14 @@
     "identites_a_verifier": 0,
     "synchronisations_en_attente": 0,
     "ajouts_confirmes": 15080,
-    "tentatives_collecte": 13,
+    "tentatives_collecte": 14,
     "captures_validees": 13,
     "captures_partielles": 0,
-    "collectes_rejetees": 0
+    "collectes_rejetees": 1
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:15:09.783860+00:00",
-  "maj_utc": "2026-12-03T04:26:06.820876+00:00",
+  "maj_utc": "2026-12-03T04:26:14.718061+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 29,
@@ -94435,27 +94447,27 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:15:09.783860+00:00",
-    "controle_utc": "2026-12-03T04:26:06.820876+00:00",
+    "controle_utc": "2026-12-03T04:26:14.718061+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 13,
     "chevaux_confirmes_sheets": 13,
     "performances_ajoutees_et_confirmees_sheets": 185,
-    "requetes_http_geny": 124,
+    "requetes_http_geny": 129,
     "requetes_geny_par_ressource": {
-      "document": 13,
+      "document": 14,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 26,
-      "image": 28
+      "fetch": 28,
+      "image": 30
     },
-    "ressources_geny_servies_du_cache_http": 685,
+    "ressources_geny_servies_du_cache_http": 742,
     "attente_inter_chevaux_secondes": 2.23,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 72.09,
+    "duree_acces_geny_secondes": 77.42,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 71.23,
-    "carrieres_publiees_par_heure_cycle": 71.23,
+    "carrieres_validees_par_heure_cycle": 70.38,
+    "carrieres_publiees_par_heure_cycle": 70.38,
     "refus_geny": {
       "403": 0,
       "429": 0
