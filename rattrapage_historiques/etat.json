@@ -39378,9 +39378,9 @@
       "course_url": "https://www.geny.com/course/1698224/partants-pronostics",
       "numero": "11",
       "engagement": "2026-11-14_R8C9",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C9",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2020,
@@ -39399,7 +39399,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:87597456d12c4d90b851c557",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:87597456d12c4d90b851c557"
+      "autre_contexte_meme_nom": "contexte:87597456d12c4d90b851c557",
+      "rattrapage_complet_au_utc": "2026-12-03T05:00:54.795831+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:00:54.795831+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:a1d4978e9888abdf07179cd3": {
       "nom": "KITY DE LA MORTRIE",
@@ -57898,7 +57902,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C9",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C9",
@@ -57928,7 +57932,32 @@
       "nombre_performances": 56,
       "nombre_annonce_geny": 56,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 56,
+          "cellules_actualisees": 0,
+          "lignes_source": 56,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 56,
+            "lignes_avant": 64263,
+            "cles_avant": 64263,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6427,
+            "import_initial_explicite": false,
+            "lignes_attendues": 64319,
+            "lignes_apres": 64319,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:01:24.700675+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:00:54.795831+00:00",
+      "ajouts_confirmes": 56
     },
     "contexte:d0ec57a34d2097b9d1635568": {
       "nom": "KITY DE LA MORTRIE",
@@ -94376,12 +94405,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1857,
-    "cibles_restantes": 727,
+    "cibles_completees": 1859,
+    "cibles_restantes": 725,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 938,
+    "travaux_distincts_restants": 937,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 510,
+    "carrieres_distinctes_a_completer": 509,
     "identifiants_sans_carriere_complete": 12,
     "contextes_distincts_sans_identifiant": 497,
     "noms_distincts_sans_identifiant": 495,
@@ -94389,8 +94418,8 @@
     "identites_non_resolues": 708,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 16467,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 16523,
     "tentatives_collecte": 20,
     "captures_validees": 19,
     "captures_partielles": 0,
@@ -94398,7 +94427,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T05:00:55.809642+00:00",
+  "maj_utc": "2026-12-03T05:01:24.727852+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -96297,11 +96326,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T05:00:55.809642+00:00",
+    "controle_utc": "2026-12-03T05:01:24.727852+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 19,
-    "chevaux_confirmes_sheets": 18,
-    "performances_ajoutees_et_confirmees_sheets": 687,
+    "chevaux_confirmes_sheets": 19,
+    "performances_ajoutees_et_confirmees_sheets": 743,
     "requetes_http_geny": 161,
     "requetes_geny_par_ressource": {
       "document": 20,
@@ -96316,8 +96345,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 122.52,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 83.15,
-    "carrieres_publiees_par_heure_cycle": 78.78,
+    "carrieres_validees_par_heure_cycle": 80.33,
+    "carrieres_publiees_par_heure_cycle": 80.33,
     "refus_geny": {
       "403": 0,
       "429": 0
