@@ -43444,9 +43444,9 @@
       "course_url": "https://www.geny.com/course/1698680/partants-pronostics",
       "numero": "10",
       "engagement": "2026-11-15_R4C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C4",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2021,
@@ -43465,7 +43465,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:7133caba41fd14e32374f3e2",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:7133caba41fd14e32374f3e2"
+      "autre_contexte_meme_nom": "contexte:7133caba41fd14e32374f3e2",
+      "rattrapage_complet_au_utc": "2026-12-03T02:50:33.884116+00:00",
+      "historique_complet_au_utc": "2026-12-03T02:50:33.884116+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:b40c689d44b74d673acec925": {
       "nom": "L'AS DE SAINT JEAN",
@@ -61235,7 +61239,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C4",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C4",
@@ -61265,7 +61269,32 @@
       "nombre_performances": 38,
       "nombre_annonce_geny": 38,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 38,
+          "cellules_actualisees": 0,
+          "lignes_source": 38,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 38,
+            "lignes_avant": 60121,
+            "cles_avant": 60121,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6013,
+            "import_initial_explicite": false,
+            "lignes_attendues": 60159,
+            "lignes_apres": 60159,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T02:51:03.166265+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T02:50:33.884116+00:00",
+      "ajouts_confirmes": 38
     },
     "contexte:f9b5713b49a1d495db61624b": {
       "nom": "L'AS DE SAINT JEAN",
@@ -87471,12 +87500,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1657,
-    "cibles_restantes": 927,
+    "cibles_completees": 1659,
+    "cibles_restantes": 925,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1095,
+    "travaux_distincts_restants": 1094,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 667,
+    "carrieres_distinctes_a_completer": 666,
     "identifiants_sans_carriere_complete": 40,
     "contextes_distincts_sans_identifiant": 625,
     "noms_distincts_sans_identifiant": 621,
@@ -87484,8 +87513,8 @@
     "identites_non_resolues": 878,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 12437,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 12475,
     "tentatives_collecte": 10,
     "captures_validees": 10,
     "captures_partielles": 0,
@@ -87493,7 +87522,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T02:44:10.271708+00:00",
-  "maj_utc": "2026-12-03T02:50:34.578407+00:00",
+  "maj_utc": "2026-12-03T02:51:03.190658+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 30,
@@ -89503,11 +89532,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T02:44:10.271708+00:00",
-    "controle_utc": "2026-12-03T02:50:34.578407+00:00",
+    "controle_utc": "2026-12-03T02:51:03.190658+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 10,
-    "chevaux_confirmes_sheets": 9,
-    "performances_ajoutees_et_confirmees_sheets": 261,
+    "chevaux_confirmes_sheets": 10,
+    "performances_ajoutees_et_confirmees_sheets": 299,
     "requetes_http_geny": 110,
     "requetes_geny_par_ressource": {
       "document": 10,
@@ -89522,8 +89551,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 53.36,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 93.68,
-    "carrieres_publiees_par_heure_cycle": 84.31,
+    "carrieres_validees_par_heure_cycle": 87.18,
+    "carrieres_publiees_par_heure_cycle": 87.18,
     "refus_geny": {
       "403": 0,
       "429": 0
