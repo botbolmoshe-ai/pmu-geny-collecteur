@@ -356,6 +356,17 @@ def collecter(horse, out, *, profil=None):
                 resolution.replace(out/'resolution_geny.json')
                 from .liens_geny_course import url_fiche_canonique
                 url_fiche = url_fiche_canonique(geny['url_geny'])
+                if horse.get('avis_geny_seul'):
+                    response = page.goto(url_fiche, wait_until='domcontentloaded', timeout=20000)
+                    html = page.content()
+                    texte = page.locator('body').inner_text(timeout=8000)
+                    statut = diagnostic_acces(response.status if response else None, page.title(), texte, html)
+                    (out/'diagnostic_geny.html').write_text(html, encoding='utf-8')
+                    report.update(statut=statut, url_fiche=page.url, dossier=str(out),
+                                  identite_verifiee=bool(response and response.status == 200 and page.url == url_fiche
+                                                         and nom_geny_concordant(horse['nom'], geny)),
+                                  fin_utc=datetime.now(timezone.utc).isoformat())
+                    return report
                 loaded = page.url == url_fiche
                 result=extraire_cheval(url_fiche,geny['id'],out,
                     page=page,page_chargee=loaded,

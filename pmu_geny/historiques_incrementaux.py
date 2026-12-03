@@ -278,7 +278,7 @@ def nouvelle_source_course_apres_recherche_bloquee(horse):
                 and url != echec.get('course_url_essayee'))
 
 
-def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=False):
+def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=False, inclure_avis=False):
     if phase != 'acquisition':
         # Les synchronisations échouées sont reprises depuis leurs captures.
         for key, h in state['chevaux'].items():
@@ -323,6 +323,17 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
         else:
             order = (enrichment, priorite_engagement(h, now, manquant=missing), h['engagement'], key)
         candidates.append((order,key))
+    if candidates:
+        ordre, cle = min(candidates)
+        if not inclure_avis or state['chevaux'][cle]['motif_actualisation'] == 'HISTORIQUE_ABSENT_OU_NON_DATE':
+            return cle, 'COLLECTE'
+    if inclure_avis:
+        avis = [(h['depart_a_venir_utc'], cle) for cle, h in state['chevaux'].items()
+                if h.get('avis_geny_a_collecter') and h.get('geny')
+                and (depart := instant(h.get('depart_a_venir_utc'))) and depart > now
+                and not attempts.get(('AVIS', cle)) and not attempts.get(('COLLECTE', cle))]
+        if avis:
+            return min(avis)[1], 'AVIS'
     if candidates:
         return min(candidates)[1], 'COLLECTE'
     return None, 'TERMINE'
@@ -592,10 +603,13 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             state['sync_kpi'] = 'A_REPRENDRE'
     else:
         state = reprise.preparer(cache,now) if reprise else alimenter(cache, now)
+    inclure_avis = (prochains_depart and not reprise and not nocturne and not perimetre
+                    and max_chevaux != 0 and collect is None)
+    options_avis = {'inclure_avis': True} if inclure_avis else {}
     if not publication_seule:
         if prochains_depart and not reprise:
             from .preparation_prochaines import appliquer
-            appliquer(cache,state,now,nocturne=nocturne)
+            appliquer(cache,state,now,nocturne=nocturne,**options_avis)
         elif not reprise:
             state.pop('politique_collecte', None)
         state['passage_utc'] = now.isoformat()
@@ -615,6 +629,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         journal_metier = JournalCollecte(cache, state, now, phase=phase, suivi=suivi,
                                         associations=associations, rattrapage=bool(reprise))
     attempts, count, accepted, partials = {}, 0, 0, 0
+    avis_tentes = avis_collectes = 0
     sheets_engine = None
     publie_par_lot = publier and sync is None and not reprise
     taille_lot = int(os.getenv('PMU_SHEETS_TAILLE_LOT', '8')) if publie_par_lot else 1
@@ -684,6 +699,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 'carrieres_validees_par_heure_cycle': round(len(captures_completes) / heures, 2),
                 'carrieres_publiees_par_heure_cycle': round(len(sync_confirmees) / heures, 2),
                 'refus_geny': refus_geny, 'reponses_http_refusees_geny': refus_http,
+                'avis_geny_tentes': avis_tentes, 'avis_geny_collectes': avis_collectes,
                 'prochain_acces_geny_utc': state.get('prochain_acces_geny_utc'),
             }
             if acquisition_seule:
@@ -779,15 +795,16 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             key, action = reprise.prochaine_tache(state, datetime.now(UTC), attempts, ferrures_seules=ferrures_seules)
         elif phase:
             key, action = prochaine_tache(state, datetime.now(UTC), attempts, phase=phase,
-                                           manquants_seulement=manquants_seulement)
+                                           manquants_seulement=manquants_seulement, **options_avis)
         else:
-            key, action = prochaine_tache(state, datetime.now(UTC), attempts, manquants_seulement=manquants_seulement)
+            key, action = prochaine_tache(state, datetime.now(UTC), attempts,
+                                           manquants_seulement=manquants_seulement, **options_avis)
         if key is None:
             motif = action
             if not publication_seule:
                 state['motif_fin_passage'] = action
             break
-        if action == 'COLLECTE' and max_chevaux is not None and count >= max_chevaux:
+        if action in ('COLLECTE', 'AVIS') and max_chevaux is not None and count + avis_tentes >= max_chevaux:
             state['motif_fin_passage'] = ('SYNCHRONISATION_SEULE' if max_chevaux == 0
                                          else 'MAX_CHEVAUX_ATTEINT')
             break
@@ -805,7 +822,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             continue
         recherche_bloquee = (action == 'COLLECTE' and executor_reel and not capture_archivee
                              and recherche_bloquee_avant_navigation(horse))
-        if action == 'COLLECTE' and cadence and not capture_archivee and not recherche_bloquee:
+        if action in ('COLLECTE', 'AVIS') and cadence and not capture_archivee and not recherche_bloquee:
             delai = cadence.delai(datetime.now(UTC))
             if delai:
                 if delai > INTERVALLE_REPRISE or (deadline is not None and time.monotonic() + delai >= deadline):
@@ -819,7 +836,10 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 attente_geny += time.monotonic() - debut_attente
                 continue
         attempts[(action, key)] = attempts.get((action, key), 0)+1
-        if action == 'COLLECTE':
+        if action in ('COLLECTE', 'AVIS'):
+            avis_seul = action == 'AVIS'
+            if avis_seul:
+                avis_tentes += 1
             statut_initial = 'ECHEC_COLLECTE' if capture_archivee else 'A_EXAMINER'
             lignes = recensement.lignes_associees(suivi, associations, key, statut_initial) if perimetre else ()
             debut_tentative = datetime.now(UTC).isoformat()
@@ -840,7 +860,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             if cadence and requete_reelle:
                 cadence.reserver(datetime.now(UTC))
                 save()  # Réserver avant de lancer le processus réseau.
-            horse['collecte'] = 'EN_COURS'
+            if not avis_seul:
+                horse['collecte'] = 'EN_COURS'
             # Le checkpoint précédent permet de reprendre une capture interrompue.
             save(distant=bool(reprise) and not cadence)
             # Une clé de contexte peut contenir « : », interdit dans un artefact Actions.
@@ -857,7 +878,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     elif executor_reel:
                         if profil is None:
                             profil = tempfile.TemporaryDirectory(prefix='pmu-geny-session-')
-                        report = collect(horse, out, profil=profil.name)
+                        tache = {**horse, 'avis_geny_seul': True} if avis_seul else horse
+                        report = collect(tache, out, profil=profil.name)
                     else:
                         report = collect(horse, out)
                 finally:
@@ -878,14 +900,17 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     report['statut'] = next(statut for statut, code in REFUS.items() if code == refus)
                 if refus:
                     raise PermissionError(report['statut'])
-                memoriser_resolution(horse,report,out,cache=cache)
+                if not avis_seul:
+                    memoriser_resolution(horse,report,out,cache=cache)
                 if prochains_depart and not reprise and not perimetre and executor_reel and not capture_archivee:
                     from .avis_geny import capturer
 
                     try:
-                        capturer(cache, horse, report)
+                        avis_collectes += int(capturer(cache, horse, report))
                     except OSError as exc:
                         print(f'::warning::Avis Geny non enregistré ({type(exc).__name__})', flush=True)
+                if avis_seul:
+                    continue
                 if reprise and horse.get('preuve_identite'):
                     reprise.propager_identite(state,horse)
                 if report.get('complet'):
@@ -929,6 +954,12 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 if isinstance(exc, subprocess.TimeoutExpired) and profil:
                     profil.cleanup()
                     profil = None
+                if avis_seul:
+                    if refus:
+                        refus_geny[refus] += 1
+                        suspendre_geny(cache, state, fin_requete, refus, mesure.get('reprise_au_plus_tot_utc'))
+                    print(f'::warning::Avis Geny différé ({type(exc).__name__})', flush=True)
+                    continue
                 horse.update(collecte='A_REPRENDRE', erreur=f'{type(exc).__name__}: {exc}',
                              prochain_essai_utc=(datetime.now(UTC)+timedelta(hours=168 if
                                  report.get('statut') == 'RECHERCHE_GENY_NON_AUTORISEE' else 6)).isoformat())
@@ -951,10 +982,15 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 if requete_reelle or recherche_bloquee:
                     state['sync_kpi'] = 'A_REPRENDRE'
                     from .identites_chevaux import memoriser_tentative
-                    memoriser_tentative(horse, report, debut_tentative,
-                                        acces=bool(mesure), refus=refus)
+                    if not avis_seul:
+                        memoriser_tentative(horse, report, debut_tentative,
+                                            acces=bool(mesure), refus=refus)
                 if cadence and requete_reelle:
-                    cadence.terminer(fin_requete, valide=valide, refus=bool(refus))
+                    cadence.terminer(fin_requete, valide=None if avis_seul else valide, refus=bool(refus))
+                if avis_seul:
+                    horse['dernier_avis_geny'] = {'engagement': horse['engagement'],
+                                                 'utc': datetime.now(UTC).isoformat()}
+                    save()
             if reprise:
                 attempts[reprise.cle_travail_geny(horse)] = 1
             count += 1
@@ -1074,7 +1110,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         suivi['reprise_utc'] = recensement.date_reprise(suivi, datetime.now(UTC))
     if prochains_depart and not reprise:
         from .preparation_prochaines import appliquer
-        appliquer(cache,state,datetime.now(UTC),nocturne=nocturne)
+        appliquer(cache,state,datetime.now(UTC),nocturne=nocturne,**options_avis)
     if not publication_seule:
         state['bilan'] = {'chevaux_suivis': len(state['chevaux']), 'tentatives_collecte': count,
                           'captures_validees': accepted, 'captures_partielles': partials,
@@ -1102,7 +1138,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 sheets_engine.synchroniser_correspondances()
                 state['sync_kpi_details'] = sheets_engine.synchroniser_kpi()
             else:
-                controle = sheets_engine.synchroniser_correspondances(include_kpi=True, reprises=True)
+                options = {'avis_geny': True} if (cache / 'avis_geny').is_dir() else {}
+                controle = sheets_engine.synchroniser_correspondances(include_kpi=True, reprises=True, **options)
                 reinscrire_publications(cache, state, controle.pop('publications_a_reprendre', []))
                 controle.pop('Courses & Prévisions', None)
                 state['sync_kpi_details'] = controle
@@ -1188,7 +1225,8 @@ def main():
             bilan.update(tentatives_collecte=0, requetes_http_geny=0)
         if args.acquisition_seule:
             bilan = {**bilan, 'motif_fin_passage': state['motif_fin_passage'],
-                     'couverture_par_jour': state['preparation_prochaines_courses']['couverture_par_jour']}
+                     'couverture_par_jour': state['preparation_prochaines_courses']['couverture_par_jour'],
+                     'couverture_avis_geny': state['preparation_prochaines_courses'].get('couverture_avis_geny', {})}
         print('BILAN_INCREMENTAL ' + json.dumps({'phase': phase, **bilan, **state.get(cycle, {})}), flush=True)
         if args.acquisition_seule and args.nocturne and state['motif_fin_passage'] == 'TERMINE':
             if output := os.getenv('GITHUB_OUTPUT'):

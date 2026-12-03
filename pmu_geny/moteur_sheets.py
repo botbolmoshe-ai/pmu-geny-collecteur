@@ -353,7 +353,7 @@ class SynchroniseurSheets:
             from .sync_google_sheets import stabiliser_cles_courses
             incoming = stabiliser_cles_courses(existing, incoming, participations=tab == 'Courses & Prévisions')
         statut_seul = tab == 'Courses & Prévisions' and not allow_structure and any(CHAMP in row for row in incoming.values())
-        if statut_seul:
+        if statut_seul or (tab == 'Courses & Prévisions' and reconciliation is not None and not allow_structure):
             deja_publies = {f"{row.get('course_key')}|{row.get('numero')}" for row in existing}
             incoming = {key: row for key, row in incoming.items() if key in deja_publies}
         diagnostics, anomalies = {}, {}
@@ -892,10 +892,18 @@ class SynchroniseurSheets:
                 'ids_couverts':[ident for ident,wanted in expected.items() if wanted<=keys],
                 'lignes_historique':len(rows),'controle':control}
 
-    def synchroniser_correspondances(self, *, include_kpi=False, reprises=False):
+    def synchroniser_correspondances(self, *, include_kpi=False, reprises=False, avis_geny=False):
         """Actualiser les diagnostics courants sur les lignes déjà publiées."""
-        return self.synchroniser_tables({'Courses & Prévisions': {}}, scope='CORRESPONDANCES_GENY',
-            reconcilier=True, reprises=reprises, kpi_source=self.source() if include_kpi else None)
+        from .sync_google_sheets import AVIS_GENY_COLUMNS
+
+        source = self.source() if include_kpi or avis_geny else {}
+        tab = 'Courses & Prévisions'
+        champs = ('course_key', 'numero', *AVIS_GENY_COLUMNS)
+        avis = {key: {champ: row[champ] for champ in champs}
+                for key, row in source.get(tab, {}).items()
+                if avis_geny and all(row.get(champ) for champ in champs)}
+        return self.synchroniser_tables({tab: avis}, scope='CORRESPONDANCES_GENY',
+            reconcilier=True, reprises=reprises, kpi_source=source if include_kpi else None)
 
     def synchroniser_kpi(self):
         with verrou_local(self.spreadsheet):return self._synchroniser_kpi(self.metadata(),self.source(),relire_courses=True)

@@ -95,9 +95,12 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
             'couverture_par_jour':by_day,'blocages':issues,'engagements':engagements}
 
 
-def appliquer(cache,state,now,*,nocturne=False):
+def appliquer(cache,state,now,*,nocturne=False,inclure_avis=False):
     report=evaluer(cache,now,state,nocturne=nocturne)
-    for h in state['chevaux'].values():h['depart_a_venir_utc']=None
+    for h in state['chevaux'].values():
+        h['depart_a_venir_utc'] = None
+        h.pop('avis_geny_a_collecter', None)
+    avis_couverture = {}
     for row in sorted(report['engagements'], key=lambda r: (r['premier_depart_utc'], r['depart_utc'])):
         h=state['chevaux'].get(row['cle_file'])
         if h is None or h.get('depart_a_venir_utc'):continue
@@ -106,6 +109,21 @@ def appliquer(cache,state,now,*,nocturne=False):
                  preparation_pmu_ok=row['preparation_pmu_ok'],
                  motif_actualisation=row['motif_actualisation'])
         if row['course_url']:h['course_url']=row['course_url']
+        if inclure_avis and row['preparation_pmu_ok']:
+            from .avis_geny import champs_sheet
+
+            depart = inc.instant(row['depart_utc'])
+            avis = champs_sheet(cache, row['engagement'], row['numero'], h, depart, now)
+            stats = avis_couverture.setdefault(row['engagement'], {'partants': 0, 'avis': 0})
+            stats['partants'] += 1
+            stats['avis'] += bool(avis)
+            dernier = h.get('dernier_avis_geny') or {}
+            essai = inc.instant(dernier.get('utc'))
+            if not avis and (dernier.get('engagement') != row['engagement']
+                             or not essai or now - essai >= timedelta(hours=2)):
+                h['avis_geny_a_collecter'] = True
+    if inclure_avis:
+        report['couverture_avis_geny'] = avis_couverture
     state['politique_collecte']='PROCHAINS_DEPARTS_SEULEMENT'
     state['preparation_prochaines_courses']={k:v for k,v in report.items() if k!='engagements'}
     return state
