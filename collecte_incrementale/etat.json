@@ -142121,7 +142121,24 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-12-04T18:33:00+00:00",
       "premier_depart_reunion_utc": "2026-12-04T17:23:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-10T06:11:18.885661+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-03T06:11:18.885681+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-04_R1C3_15/1796278278885466228/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-03T06:11:18.746829+00:00",
+        "reprise_utc": "2026-12-10T06:11:18.885661+00:00"
+      }
     },
     "2026-12-04_R1C3_16": {
       "nom": "LEOPOLD DU BANNEY",
@@ -145185,13 +145202,13 @@
     }
   },
   "passage_utc": "2026-12-03T06:06:40.175833+00:00",
-  "maj_utc": "2026-12-03T06:11:16.121152+00:00",
+  "maj_utc": "2026-12-03T06:11:18.885709+00:00",
   "bilan": {
     "chevaux_suivis": 4380,
-    "tentatives_collecte": 100,
+    "tentatives_collecte": 101,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "collectes_rejetees": 99,
+    "collectes_rejetees": 100,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3910
   },
@@ -146275,7 +146292,7 @@
   "sync_kpi_utc": "2026-12-03T04:14:07.858676+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-03T06:06:40.175833+00:00",
-    "controle_utc": "2026-12-03T06:11:16.121152+00:00",
+    "controle_utc": "2026-12-03T06:11:18.885709+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
@@ -146294,7 +146311,7 @@
     "intervalle_inter_chevaux_secondes": 20,
     "duree_acces_geny_secondes": 5.88,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 13.05,
+    "carrieres_validees_par_heure_cycle": 12.92,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
