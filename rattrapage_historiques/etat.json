@@ -35166,7 +35166,7 @@
       "course_url": "https://www.geny.com/course/1698474/partants-pronostics",
       "numero": "7",
       "engagement": "2026-11-14_R3C8",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R3C8",
@@ -35193,7 +35193,32 @@
       "nombre_performances": 64,
       "nombre_annonce_geny": 64,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 64,
+          "cellules_actualisees": 0,
+          "lignes_source": 64,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 64,
+            "lignes_avant": 66081,
+            "cles_avant": 66081,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6609,
+            "import_initial_explicite": false,
+            "lignes_attendues": 66145,
+            "lignes_apres": 66145,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:38:56.737624+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:38:28.596425+00:00",
+      "ajouts_confirmes": 64
     },
     "contexte:c81d90489de9282d12e27b87": {
       "nom": "JOLIE MOME CHIC",
@@ -54805,9 +54830,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C8",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C8",
       "numero": "7",
       "numero_reconcilie_depuis_snapshot": true,
@@ -54831,7 +54856,11 @@
         "preuve_course_utc": "2026-12-03T05:36:24.140718+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-03T05:38:28.596425+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:38:28.596425+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:255442605ca561e7d037213c": {
       "nom": "JOLIE MOME CHIC",
@@ -97015,12 +97044,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1944,
-    "cibles_restantes": 640,
+    "cibles_completees": 1946,
+    "cibles_restantes": 638,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 887,
+    "travaux_distincts_restants": 886,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 459,
+    "carrieres_distinctes_a_completer": 458,
     "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 448,
     "noms_distincts_sans_identifiant": 447,
@@ -97028,8 +97057,8 @@
     "identites_non_resolues": 625,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 18285,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 18349,
     "tentatives_collecte": 29,
     "captures_validees": 29,
     "captures_partielles": 0,
@@ -97037,7 +97066,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T05:19:05.870376+00:00",
-  "maj_utc": "2026-12-03T05:38:29.464422+00:00",
+  "maj_utc": "2026-12-03T05:38:56.759532+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 23,
@@ -98936,11 +98965,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T05:19:05.870376+00:00",
-    "controle_utc": "2026-12-03T05:38:29.464422+00:00",
+    "controle_utc": "2026-12-03T05:38:56.759532+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 29,
-    "chevaux_confirmes_sheets": 28,
-    "performances_ajoutees_et_confirmees_sheets": 1113,
+    "chevaux_confirmes_sheets": 29,
+    "performances_ajoutees_et_confirmees_sheets": 1177,
     "requetes_http_geny": 241,
     "requetes_geny_par_ressource": {
       "document": 33,
@@ -98955,8 +98984,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 164.39,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 89.72,
-    "carrieres_publiees_par_heure_cycle": 86.63,
+    "carrieres_validees_par_heure_cycle": 87.67,
+    "carrieres_publiees_par_heure_cycle": 87.67,
     "refus_geny": {
       "403": 0,
       "429": 0
