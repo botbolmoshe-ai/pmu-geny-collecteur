@@ -8,7 +8,7 @@ import tempfile
 import time
 from datetime import datetime, timezone
 from contextlib import contextmanager
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import quote
 
@@ -556,6 +556,80 @@ class SynchroniseurSheets:
         print(f'SYNC_GOOGLE_SHEETS onglet={tab} lignes_source={len(incoming)} '
               f'cellules_mises_a_jour={len(updates)} lignes_ajoutees={len(appends)}',flush=True)
         return result
+
+    def migrer_structure_geny(self, sauvegarde, *, appliquer=False):
+        """Sauvegarder ou appliquer le même instantané sous le verrou du registre."""
+        from .migration_geny import plages_migration, planifier, verifier
+        from .structure_geny import couverture
+        from .sync_google_sheets import canonical_headers, colname, lire_feuille_complete, reconcilier_cles_historiques
+        from dashboard.trot_analytics.usages import GENY_HISTORIQUE
+
+        with verrou_local(self.spreadsheet):
+            props = self.metadata()[HISTORY]
+            raw = lire_feuille_complete(self.session, self.base, HISTORY, props, raw_dates=True, render_option='FORMULA')
+            if not raw:
+                raise ErreurSynchronisation('Historique vide')
+            headers = canonical_headers(raw[0])
+            if any(len(row) > len(headers) for row in raw[1:]):
+                raise ErreurSynchronisation('Données présentes au-delà des en-têtes historiques')
+            rows = [dict(zip(headers, row)) for row in raw[1:]]
+            independent = lire_cles_independantes(self.session, self.base, HISTORY, props, headers)
+            keys = [str(row.get('cle_performance', '')).strip() for row in rows]
+            if independent != Counter(filter(None, keys)):
+                raise ErreurSynchronisation('Inventaire indépendant des clés incohérent')
+            normalized = [{field: depuis_nombre(field, value) for field, value in row.items()} for row in rows]
+            archives = reconcilier_cles_historiques(normalized, self.source()[HISTORY])
+            columns, updates, conflicts, duplicates = planifier(headers, rows, archives)
+            sauvegarde(raw)
+
+            def couverture_par_hippodrome(lignes):
+                hippodromes = defaultdict(list)
+                for ligne in lignes:
+                    lieu = str(ligne.get('hippodrome') or '').strip().casefold()
+                    if any(nom in lieu for nom in ('vincennes', 'enghien', 'nantes', 'marseille')):
+                        hippodromes[lieu].append(ligne)
+                return {**couverture(lignes), 'hippodromes': {
+                    nom: couverture(lignes) for nom, lignes in sorted(hippodromes.items())}}
+
+            summary = {'lignes': len(rows), 'doublons': duplicates, 'conflits': conflicts,
+                       'cellules_planifiees': len(updates), 'colonnes_ajoutees': len(columns) - len(headers),
+                       'couverture_avant': couverture_par_hippodrome(rows),
+                       'ajouts_par_champ': dict(Counter(columns[col - 1] for _, col, _ in updates))}
+            if not appliquer:
+                return summary
+            sheet_id = props['sheetId']
+            width = props['gridProperties']['columnCount']
+            if len(columns) > width:
+                self.check(self.session.post(self.base + ':batchUpdate', json={'requests': [
+                    {'appendDimension': {'sheetId': sheet_id, 'dimension': 'COLUMNS',
+                                         'length': len(columns) - width}},
+                ]}, timeout=30))
+            visible = raw[0] + [GENY_HISTORIQUE.libelles[field] for field in columns[len(headers):]]
+            cells = plages_migration(HISTORY, updates)
+            if columns != headers:
+                cells.insert(0, {'range': f"'{HISTORY}'!{colname(len(headers) + 1)}1:{colname(len(columns))}1",
+                                 'values': [visible[len(headers):]]})
+            for start in range(0, len(cells), 8):
+                payload = {'valueInputOption': 'RAW', 'data': cells[start:start + 8]}
+                response = self.session.post(self.base + '/values:batchUpdate', json=payload, timeout=90)
+                if response.status_code == 429:
+                    time.sleep(60)
+                    response = self.session.post(self.base + '/values:batchUpdate', json=payload, timeout=90)
+                self.check(response)
+            if cells:
+                self._formater_observations(HISTORY, sheet_id, columns, GENY_HISTORIQUE)
+            fresh = self.metadata()[HISTORY]
+            after = lire_feuille_complete(self.session, self.base, HISTORY, fresh, raw_dates=True, render_option='FORMULA')
+            verifier(raw, after, headers, visible, updates)
+            after_keys = lire_cles_independantes(self.session, self.base, HISTORY, fresh, columns)
+            if independent != after_keys:
+                raise ErreurSynchronisation('Clés historiques modifiées')
+            after_rows = [dict(zip(columns, row)) for row in after[1:]]
+            summary['couverture_apres'] = couverture_par_hippodrome(after_rows)
+            summary['cellules_restantes'] = len(planifier(columns, after_rows, archives)[1])
+            if summary['cellules_restantes']:
+                raise ErreurSynchronisation('Migration Geny non idempotente')
+            return summary
 
     def lire_courses(self, tables):
         from .sync_google_sheets import canonical_headers, lire_feuille_complete

@@ -8,9 +8,10 @@ libellés de terrain sont conservés tels qu'observés. Un tiret laisse le mode 
 départ vide. Les cotes sont informatives. Les champs structurés sont affichés en
 italique dans Sheets et Streamlit.
 
-Le workflow manuel « Geny - migration historique du registre » utilise le
-verrou `pmu-donnees-production`. Par défaut, il inventorie les cellules et
-archive un instantané chiffré. Avec `appliquer=true`, il relit l'instantané avant
+Le workflow « 04 — Validation moteur PMU » utilise le verrou
+`pmu-donnees-production` pour `structure_geny=audit` et
+`structure_geny=appliquer`. Ces modes inventorient les cellules et archivent
+un instantané chiffré. En mode `appliquer` sur `main`, il relit l’instantané avant
 écriture, complète les seules cellules vides des nouvelles colonnes, puis
 vérifie les valeurs et les clés par deux lectures. Les clés répétées sont
 ignorées et comptabilisées. Un second passage sur les mêmes données doit
