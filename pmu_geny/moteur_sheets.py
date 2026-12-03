@@ -648,7 +648,10 @@ class SynchroniseurSheets:
         )
         if KPI_TAB not in tables:
             raise ErreurSynchronisation('Onglet absent : ' + KPI_TAB)
-        path=quote("'"+KPI_TAB+"'!A:E",safe="!:'")
+        from dashboard.trot_analytics.quality_schema import HEADERS, SOURCE_HEADERS
+        from .sync_google_sheets import colname
+        width = tables[KPI_TAB]['gridProperties']['columnCount']
+        path=quote(f"'{KPI_TAB}'!A:{colname(width)}",safe="!:'")
         values=self.check(get_lecture(self.session,self.base+'/values/'+path,
             params={'valueRenderOption':'UNFORMATTED_VALUE'},timeout=30)).get('values',[])
         sheets_courses = self.lire_courses(tables) if relire_courses else courses_verifiees
@@ -669,6 +672,11 @@ class SynchroniseurSheets:
                     verified.add(key)
             print(f'COTES_SHEETS_VERIFIEES {len(verified)} cotes sur '
                   f'{len({key for key, _ in verified})} courses', flush=True)
+        if values and values[0][:len(SOURCE_HEADERS)] == SOURCE_HEADERS:
+            migration = values[0] != HEADERS
+            if migration and (values[0] != SOURCE_HEADERS or 'Sauvegarde KPI avant refonte' in tables):
+                raise ErreurSynchronisation('Schéma ou sauvegarde KPI inattendus')
+            return self._publier_tableau_qualite(tables, source, values, path, sheets_courses, migration=migration)
         metrics = calculer_kpi(self.cache, source, sheets_courses=sheets_courses)
         from .dates_registre import nombre_kpi
         from .migration_dates_sheets import format_cell
@@ -741,6 +749,37 @@ class SynchroniseurSheets:
             from .historique_kpi import enregistrer
             enregistrer(self,tables,source=values)
         return {KPI_TAB:{'indicateurs_actualises':len(updates), 'indicateurs_verifies':len(managed)}}
+
+    def _publier_tableau_qualite(self, tables, source, values, path, sheets_courses, *, migration):
+        from .historique_kpi import TAB, enregistrer, lire_grille
+        from .kpi_registre import KPI_TAB
+        from .tableau_qualite import meme_grille, remplacement, tableau
+        from .sync_google_sheets import colname
+
+        now = datetime.now(timezone.utc)
+        previous = lire_grille(self, tables) if TAB in tables else []
+        desired = tableau(self.cache, source, now, previous, sheets_courses=sheets_courses)
+        changed = not meme_grille(values, desired)
+        if changed:
+            props = tables[KPI_TAB]
+            backup_id = max(prop['sheetId'] for prop in tables.values()) + 1 if migration else None
+            self.check(self.session.post(self.base + ':batchUpdate',
+                json={'requests': remplacement(props, desired, backup_id=backup_id)}, timeout=45))
+            width = max(props['gridProperties']['columnCount'], len(desired[0]))
+            path = quote(f"'{KPI_TAB}'!A:{colname(width)}", safe="!:'")
+            actual = self.check(get_lecture(self.session, self.base+'/values/'+path,
+                params={'valueRenderOption':'UNFORMATTED_VALUE'}, timeout=30)).get('values', [])
+            if not meme_grille(actual, desired):
+                raise ErreurSynchronisation('Vérification du nouveau tableau KPI échouée')
+        # Un relevé journalier réutilise la même lecture que les deltas.
+        if TAB in tables and os.getenv('PMU_KPI_HISTORY') == 'true':
+            try:
+                enregistrer(self, tables, now, source=desired, grid=previous, seulement_changements=True)
+            except ValueError as exc:
+                print(f'HISTORIQUE_KPI_INCOHERENT {exc}', flush=True)
+        count = len(desired) - 1
+        print(f'KPI_SHEETS_VERIFIES={count}', flush=True)
+        return {KPI_TAB: {'indicateurs_actualises': count if changed else 0, 'indicateurs_verifies': count}}
 
     def _lire_historique_courant(self, properties):
         from .sync_google_sheets import canonical_headers, lire_feuille_complete

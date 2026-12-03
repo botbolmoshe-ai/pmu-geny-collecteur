@@ -21,6 +21,7 @@ from sklearn.metrics import brier_score_loss, log_loss
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from .statistiques_predictions import paired_interval, summary
 from .ml_v19 import FEATURES, MODEL_SCHEMA, dataset, numeric, save
 
 
@@ -56,15 +57,6 @@ def matrix(rows, fields=FEATURES):
                         else np.nan for k in fields] for r in rows])
 
 
-def summary(hits):
-    values = list(hits.values())
-    return {'courses': len(values), 'chevaux_retrouves': sum(values),
-            'moyenne': float(np.mean(values)),
-            'au_moins_2_sur_3': sum(v >= 2 for v in values),
-            'exact_3_sur_3': values.count(3),
-            'distribution': dict(sorted(Counter(values).items()))}
-
-
 def evaluate(rows, scores):
     grouped = defaultdict(list)
     for row, score in zip(rows, scores):
@@ -90,18 +82,6 @@ def evaluate_hybrid(rows, direct_scores, ml_scores):
             for rank, index in enumerate(ranked):
                 combined[index] -= rank
     return evaluate(rows, combined)
-
-
-def paired_interval(left, right):
-    common = sorted(set(left) & set(right))
-    if not common:
-        return None
-    delta = np.asarray([left[k] - right[k] for k in common])
-    rng = np.random.default_rng(42)
-    boot = np.concatenate([rng.choice(delta, size=(250, len(delta)), replace=True).mean(axis=1)
-                           for _ in range(40)])
-    return {'courses': len(common), 'ecart_moyen': float(delta.mean()),
-            'ic95_bootstrap_par_course': np.quantile(boot, [0.025, 0.975]).tolist()}
 
 
 def modeles():

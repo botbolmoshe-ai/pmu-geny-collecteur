@@ -77,11 +77,83 @@ def quality_sections(kpis, query=""):
     return sections
 
 
+def render_decisions(kpis, history):
+    import pandas as pd
+    import streamlit as st
+    from .quality_schema import AXES, DELTAS, PROGRESS, SOURCE_HEADERS
+
+    selection = st.selectbox("Axe", ["Tous les axes", *AXES], key="quality_axis")
+    st.caption("Écarts et évolutions en points pour les pourcentages. — indique une mesure indisponible.")
+    for axis in AXES:
+        if selection not in ("Tous les axes", axis):
+            continue
+        rows = [r for r in kpis if r["Dimension"] == axis]
+        if not rows:
+            continue
+        table = []
+        for r in rows:
+            rate = r.get("Unité") == "%"
+            def delta(key):
+                value = number(r.get(key))
+                if value is None:
+                    return "—"
+                return f"{value * 100:+.1f} pts" if rate else f"{value:+.3g}"
+            table.append({
+                "Indicateur": r["Indicateur"],
+                "Valeur": display_value(r.get(SOURCE_HEADERS[2]), rate=rate),
+                "Cible": display_value(r.get("Cible"), rate=rate),
+                "Population": display_value(r.get(SOURCE_HEADERS[4])),
+                "Écart": delta("Écart à la cible"),
+                "Complétude": display_value(r.get("Complétude"), rate=True),
+                **{name.removeprefix("Évolution "): delta(name) for name in DELTAS},
+                "Tendance": r.get("Tendance", ""),
+                PROGRESS: number(r.get(PROGRESS)),
+                "Définition": r.get(SOURCE_HEADERS[3], ""),
+                "Blocage": r.get("Blocage", ""),
+                "Prochaine étape": r.get("Prochaine étape", ""),
+            })
+        frame = pd.DataFrame(table)
+        frame = frame.drop(columns=[key for key in frame if key != "Indicateur"
+                                    and all(pd.isna(v) or v in ("", "—") for v in frame[key])])
+        st.subheader(axis)
+        st.dataframe(frame, hide_index=True, width="stretch", column_config={
+            PROGRESS: st.column_config.ProgressColumn(PROGRESS, min_value=0, max_value=1, format="percent"),
+            "Indicateur": st.column_config.TextColumn(pinned=True),
+        })
+    if history:
+        with st.expander("Relevés conservés dans Historique qualité"):
+            from .quality_dates import history_series
+            from datetime import date
+            try:
+                series = history_series(history, date.min, date.max)
+            except ValueError:
+                st.info("Certains relevés ne peuvent pas être rapprochés.")
+                return
+            definitions = {r["Indicateur"]: r.get(SOURCE_HEADERS[3]) for r in kpis
+                           if (selection == "Tous les axes" or r["Dimension"] == selection)}
+            series = [r for r in series if r["Indicateur"] in definitions
+                      and r.get(SOURCE_HEADERS[3]) == definitions[r["Indicateur"]]
+                      and number(r.get(SOURCE_HEADERS[2])) is not None]
+            if not series:
+                st.info("Aucun relevé comparable pour les indicateurs affichés.")
+                return
+            indicator = st.selectbox("Indicateur à suivre", sorted({r["Indicateur"] for r in series}),
+                                     key="quality_decision_trend")
+            points = [r for r in series if r["Indicateur"] == indicator]
+            st.line_chart(pd.DataFrame({"Date": [p["Date"] for p in points],
+                                        "Valeur": [number(p[SOURCE_HEADERS[2]]) for p in points]}), x="Date")
+
+
 def render_quality(kpis, courses=None, history=None):
     import pandas as pd
     import streamlit as st
     from datetime import datetime
     from .quality_dates import cohort_metrics, daily_series, history_series, latest_history, date_rows
+    from .quality_schema import PROGRESS
+
+    if any(PROGRESS in row or "Unité" in row for row in kpis):
+        render_decisions(kpis, history)
+        return
 
     modes=["Courses de la période", "Relevés historiques", "Registre actuel"] if courses is not None else ["Registre actuel"]
     controls=st.columns(2)

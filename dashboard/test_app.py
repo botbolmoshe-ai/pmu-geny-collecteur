@@ -84,6 +84,22 @@ class AppTests(unittest.TestCase):
         self.api.spreadsheets().get().execute.return_value={'sheets':[{'properties':{'title':'Historique qualité'}}] if history else []}
         self.api.spreadsheets().values().batchGet().execute.return_value={'valueRanges':data}
 
+    def test_refonte_affiche_les_axes_et_le_jalon_experimentation(self):
+        from trot_analytics.quality_schema import AXES, HEADERS, SOURCE_HEADERS
+        self.source(history=False)
+        response = self.api.spreadsheets().values().batchGet().execute.return_value
+        values = {SOURCE_HEADERS[0]: AXES[2], SOURCE_HEADERS[1]: "IPR",
+                  SOURCE_HEADERS[2]: .6, "Unité": "%", "Cible": 1,
+                  "Avancement": .6, "Blocage": "Gain à démontrer"}
+        response['valueRanges'][2] = {'values': [HEADERS, [values.get(h, "") for h in HEADERS]]}
+        self.app.session_state.authenticated = True
+        self.app.run()
+        self.app.radio[0].set_value('Qualité').run()
+        self.assertEqual(len(self.app.exception), 0)
+        self.assertIn("Expérimentations", [item.value for item in self.app.subheader])
+        table = next(item.value for item in self.app.dataframe if 'Avancement' in item.value)
+        self.assertEqual(table['Avancement'].tolist(), [.6])
+
     def test_authentication_blocks_reads_until_login(self):
         self.app.run()
         self.assertEqual(len(self.app.exception),0)
