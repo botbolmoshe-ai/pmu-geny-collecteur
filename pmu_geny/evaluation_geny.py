@@ -67,7 +67,7 @@ def reconstruire(cache, rows):
     return groups
 
 
-def rejouer_classements(cache, groups, mode):
+def rejouer_classements(cache, groups, mode, champs=FIELDS):
     hits = {}
     for key, rows in groups.items():
         if mode == 'direct':
@@ -109,12 +109,14 @@ def rejouer_classements(cache, groups, mode):
             frozen = doc.get('candidat_geny') or {}
             selected = frozen.get('top3', [])
             ranked_numbers = {number for number, _ in ranking}
-            if not (frozen.get('version') == 'geny-contexte-v1'
+            if not (champs == FIELDS and frozen.get('version') == 'geny-contexte-v1'
                     and len(selected) == len(set(selected)) == 3 and set(selected) <= ranked_numbers):
-                if not any(by_number[n]['geny'] for n, _ in ranking):
+                variables = {n: {champ: by_number[n]['geny'][champ] for champ in champs
+                                 if champ in by_number[n]['geny']} for n, _ in ranking}
+                if not any(variables.values()):
                     continue
                 trial = sorted(ranking, key=lambda item: -(
-                    item[1] + ajustement(by_number[item[0]]['geny'], item[1])))
+                    item[1] + ajustement(variables[item[0]], item[1])))
                 selected = [n for n, _ in trial[:3]]
             hits[key] = [sum(by_number[n]['y'] for n in baseline),
                          sum(by_number[n]['y'] for n in selected)]
@@ -122,7 +124,7 @@ def rejouer_classements(cache, groups, mode):
     return hits
 
 
-def rejouer_ml(rows):
+def rejouer_ml(rows, champs=FIELDS):
     by_day = defaultdict(list)
     for row in rows:
         by_day[row['course'][:10]].append(row)
@@ -133,15 +135,15 @@ def rejouer_ml(rows):
         train = [r for r in rows if r['course'][:10] < day and instant(r['verifie_utc']) < cutoff]
         if len({r['course'] for r in train}) < 20:
             continue
-        fields = tuple(f for f in FIELDS if len({r['geny'][f] for r in train if f in r['geny']}) >= 2)
+        fields = tuple(f for f in champs if len({r['geny'][f] for r in train if f in r['geny']}) >= 2)
         if not fields:
             continue
         supported = {r['course'] for r in group if any(f in r['geny'] for f in fields)}
         test = [r for r in group if r['course'] in supported]
         if not test:
             continue
-        for r in train + test:
-            r['features'] = {**r['features'], **r['geny']}
+        train = [{**r, 'features': {**r['features'], **r['geny']}} for r in train]
+        test = [{**r, 'features': {**r['features'], **r['geny']}} for r in test]
         scores = []
         for spec in (baseline, baseline + fields):
             model = modele_actif('regression_logistique')
@@ -151,31 +153,62 @@ def rejouer_ml(rows):
     return hits
 
 
-def bilan(cache, now):
+def resumer_appariement(resultats, total):
+    reference = {cle: hits[0] for cle, hits in resultats.items()}
+    candidat = {cle: hits[1] for cle, hits in resultats.items()}
+    n = len(resultats)
+    taux = {}
+    for nom, scores in (('reference', reference), ('candidat', candidat)):
+        valeurs = list(scores.values())
+        taux[nom] = {str(hits): valeurs.count(hits) / n if n else None for hits in range(4)}
+    return {'courses': n, 'couverture': n / total if total else None,
+            'podiums_reference': sum(reference.values()), 'podiums_candidat': sum(candidat.values()),
+            'moyenne_reference': sum(reference.values()) / n if n else None,
+            'moyenne_candidat': sum(candidat.values()) / n if n else None,
+            'taux_par_nombre_retrouve': taux, 'appariement': paired_interval(candidat, reference)}
+
+
+def bilan(cache, now, *, ablations=False):
     rows, _ = dataset(cache, now)
     rows = [r for r in rows if r['capture_qualifiante']]
     groups = reconstruire(cache, rows)
     measures = {mode: rejouer_classements(cache, groups, mode) for mode in ('direct', 'ipr')}
     measures['ml'] = rejouer_ml(rows)
     common = set.intersection(*(set(results) for results in measures.values()))
+    total = len(groups)
 
-    def summary(results):
-        reference = {k: value[0] for k, value in results.items()}
-        candidate = {k: value[1] for k, value in results.items()}
-        return {'courses': len(results), 'podiums_reference': sum(reference.values()),
-                'podiums_candidat': sum(candidate.values()), 'appariement': paired_interval(candidate, reference)}
-
-    return {'courses_admissibles': len(groups), 'partants_admissibles': len(rows),
-            'observations_par_variable': {
-                field: sum(field in row['geny'] for row in rows) for field in FIELDS},
-            'par_mode': {mode: summary(result) for mode, result in measures.items()},
-            'courses_communes': len(common),
-            'comparaison_commune': {mode: summary({k: result[k] for k in common}) for mode, result in measures.items()}}
+    rapport = {'courses_admissibles': total, 'partants_admissibles': len(rows),
+               'observations_par_variable': {
+                   field: sum(field in row['geny'] for row in rows) for field in FIELDS},
+               'par_mode': {mode: resumer_appariement(result, total) for mode, result in measures.items()},
+               'courses_communes': len(common),
+               'comparaison_commune': {mode: resumer_appariement({k: result[k] for k in common}, total)
+                                       for mode, result in measures.items()}}
+    if ablations:
+        rapport['ablations'] = {}
+        for label, champs in (
+                ('parcours_et_chrono', ('geny_forme_parcours', 'geny_chrono_parcours')),
+                ('autostart', ('geny_forme_autostart',)),
+                ('tandem', ('geny_forme_tandem',)),
+                ('niveau', ('geny_forme_niveau',))):
+            direct = rejouer_classements(cache, groups, 'direct', champs)
+            ml = rejouer_ml(rows, champs)
+            commun = direct.keys() & ml.keys()
+            rapport['ablations'][label] = {
+                'direct': resumer_appariement(direct, total),
+                'ml': resumer_appariement(ml, total),
+                'courses_communes': len(commun),
+                'comparaison_commune': {
+                    mode: resumer_appariement({cle: resultat[cle] for cle in commun}, total)
+                    for mode, resultat in (('direct', direct), ('ml', ml))},
+            }
+    return rapport
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cache', type=Path, required=True)
     parser.add_argument('--coupure', type=instant, default=datetime.now(timezone.utc))
+    parser.add_argument('--ablations', action='store_true')
     args = parser.parse_args()
-    print(json.dumps(bilan(args.cache, args.coupure), ensure_ascii=False, indent=2))
+    print(json.dumps(bilan(args.cache, args.coupure, ablations=args.ablations), ensure_ascii=False, indent=2))
