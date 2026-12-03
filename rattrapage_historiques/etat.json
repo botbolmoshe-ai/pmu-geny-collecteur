@@ -39128,7 +39128,7 @@
       "course_url": "https://www.geny.com/course/1698224/partants-pronostics",
       "numero": "6",
       "engagement": "2026-11-14_R8C9",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C9",
@@ -39154,7 +39154,32 @@
       "nombre_performances": 38,
       "nombre_annonce_geny": 38,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 38,
+          "cellules_actualisees": 0,
+          "lignes_source": 38,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 38,
+            "lignes_avant": 64319,
+            "cles_avant": 64319,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6432,
+            "import_initial_explicite": false,
+            "lignes_attendues": 64357,
+            "lignes_apres": 64357,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:02:05.815546+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:01:36.455404+00:00",
+      "ajouts_confirmes": 38
     },
     "contexte:0a2c54c9ffc952e14d483d42": {
       "nom": "KABIR BEDI",
@@ -57703,9 +57728,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C9",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C9",
       "numero": "6",
       "numero_reconcilie_depuis_snapshot": true,
@@ -57728,7 +57753,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:9f2be244b22ee2085fb52c80",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:9f2be244b22ee2085fb52c80"
+      "autre_contexte_meme_nom": "contexte:9f2be244b22ee2085fb52c80",
+      "rattrapage_complet_au_utc": "2026-12-03T05:01:36.455404+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:01:36.455404+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:f027d3efd9ba34824264d1ad": {
       "nom": "KABIR BEDI",
@@ -94412,12 +94441,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1859,
-    "cibles_restantes": 725,
+    "cibles_completees": 1861,
+    "cibles_restantes": 723,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 937,
+    "travaux_distincts_restants": 936,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 509,
+    "carrieres_distinctes_a_completer": 508,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 497,
     "noms_distincts_sans_identifiant": 495,
@@ -94425,8 +94454,8 @@
     "identites_non_resolues": 708,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 16523,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 16561,
     "tentatives_collecte": 21,
     "captures_validees": 20,
     "captures_partielles": 0,
@@ -94434,7 +94463,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T05:01:37.249464+00:00",
+  "maj_utc": "2026-12-03T05:02:05.844306+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -96333,11 +96362,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T05:01:37.249464+00:00",
+    "controle_utc": "2026-12-03T05:02:05.844306+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 20,
-    "chevaux_confirmes_sheets": 19,
-    "performances_ajoutees_et_confirmees_sheets": 743,
+    "chevaux_confirmes_sheets": 20,
+    "performances_ajoutees_et_confirmees_sheets": 781,
     "requetes_http_geny": 167,
     "requetes_geny_par_ressource": {
       "document": 21,
@@ -96352,8 +96381,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 128.55,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 83.33,
-    "carrieres_publiees_par_heure_cycle": 79.17,
+    "carrieres_validees_par_heure_cycle": 80.66,
+    "carrieres_publiees_par_heure_cycle": 80.66,
     "refus_geny": {
       "403": 0,
       "429": 0
