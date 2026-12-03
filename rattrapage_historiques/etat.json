@@ -43184,9 +43184,9 @@
       "course_url": "https://www.geny.com/course/1698680/partants-pronostics",
       "numero": "5",
       "engagement": "2026-11-15_R4C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C4",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2021,
@@ -43205,7 +43205,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:344f4188ef618f74526d7ff3",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:344f4188ef618f74526d7ff3"
+      "autre_contexte_meme_nom": "contexte:344f4188ef618f74526d7ff3",
+      "rattrapage_complet_au_utc": "2026-12-03T02:46:43.568706+00:00",
+      "historique_complet_au_utc": "2026-12-03T02:46:43.568706+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:54a16f53bf632f31f58f38a8": {
       "nom": "LAPS GEDE",
@@ -60864,7 +60868,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C4",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C4",
@@ -60894,7 +60898,32 @@
       "nombre_performances": 20,
       "nombre_annonce_geny": 20,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 20,
+          "cellules_actualisees": 0,
+          "lignes_source": 20,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 20,
+            "lignes_avant": 59931,
+            "cles_avant": 59931,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 5994,
+            "import_initial_explicite": false,
+            "lignes_attendues": 59951,
+            "lignes_apres": 59951,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T02:47:10.636606+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T02:46:43.568706+00:00",
+      "ajouts_confirmes": 20
     },
     "contexte:d03f31fd7c037837587690b6": {
       "nom": "LAPS GEDE",
@@ -87255,12 +87284,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1645,
-    "cibles_restantes": 939,
+    "cibles_completees": 1647,
+    "cibles_restantes": 937,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 1101,
+    "travaux_distincts_restants": 1100,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 673,
+    "carrieres_distinctes_a_completer": 672,
     "identifiants_sans_carriere_complete": 46,
     "contextes_distincts_sans_identifiant": 625,
     "noms_distincts_sans_identifiant": 621,
@@ -87268,8 +87297,8 @@
     "identites_non_resolues": 878,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 12247,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 12267,
     "tentatives_collecte": 4,
     "captures_validees": 4,
     "captures_partielles": 0,
@@ -87277,7 +87306,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T02:44:10.271708+00:00",
-  "maj_utc": "2026-12-03T02:46:44.108096+00:00",
+  "maj_utc": "2026-12-03T02:47:10.660649+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 30,
@@ -89287,11 +89316,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T02:44:10.271708+00:00",
-    "controle_utc": "2026-12-03T02:46:44.108096+00:00",
+    "controle_utc": "2026-12-03T02:47:10.660649+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
-    "chevaux_confirmes_sheets": 3,
-    "performances_ajoutees_et_confirmees_sheets": 71,
+    "chevaux_confirmes_sheets": 4,
+    "performances_ajoutees_et_confirmees_sheets": 91,
     "requetes_http_geny": 79,
     "requetes_geny_par_ressource": {
       "document": 4,
@@ -89306,8 +89335,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 21.57,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 93.61,
-    "carrieres_publiees_par_heure_cycle": 70.2,
+    "carrieres_validees_par_heure_cycle": 79.83,
+    "carrieres_publiees_par_heure_cycle": 79.83,
     "refus_geny": {
       "403": 0,
       "429": 0
