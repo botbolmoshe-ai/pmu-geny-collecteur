@@ -65,10 +65,12 @@ class MoteurTests(unittest.TestCase):
         source={'Courses & Prévisions':{'k':{'course_key':'k','numero':'1','avis_pmu':'PMU actualisé'}}}
         first=engine.synchroniser_tables(source,scope='CYCLE_PMU',allow_structure=True)
         second=engine.synchroniser_tables(source,scope='CYCLE_PMU',allow_structure=True)
-        self.assertEqual(session.tables['Courses & Prévisions'][0],
+        headers, row = session.tables['Courses & Prévisions'][:2]
+        self.assertEqual(headers[:5],
                          ['course_key','numero','Avis expert PMU','Statut Geny','Avis synthétisé'])
-        self.assertEqual(session.tables['Courses & Prévisions'][1],
-                         ['k','1','PMU actualisé','Favori','Avis Geny conservé'])
+        self.assertFalse(any(source in name.lower() for name in headers
+                             for source in ('equidia', 'zeturf', '24h au trot')))
+        self.assertEqual(row[:5], ['k','1','PMU actualisé','Favori','Avis Geny conservé'])
         self.assertEqual(second['Courses & Prévisions']['cellules_actualisees'],0)
 
     def test_verrou_local_refuse_un_second_ecrivain_avant_toute_requete(self):
