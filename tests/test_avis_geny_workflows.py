@@ -1,0 +1,41 @@
+from datetime import datetime, timezone
+import unittest
+from unittest.mock import Mock
+
+from pmu_geny.historiques_incrementaux import prochaine_tache
+from pmu_geny.moteur_sheets import SynchroniseurSheets
+
+
+class AvisGenyWorkflowTests(unittest.TestCase):
+    def test_avis_eligible_meme_si_carriere_complete(self):
+        now = datetime(2026, 12, 3, 18, tzinfo=timezone.utc)
+        common = dict(engagement='2026-12-04_R1C1', vu_utc=now.isoformat(),
+                      depart_a_venir_utc='2026-12-04T17:23:00+00:00',
+                      preparation_pmu_ok=True, geny={'id': '12345'})
+        history = common | {'motif_actualisation': 'HISTORIQUE_ABSENT_OU_NON_DATE'}
+        state = {'passage_utc': now.isoformat(), 'politique_collecte': 'PROCHAINS_DEPARTS_SEULEMENT',
+                 'chevaux': {'avis': common | {'avis_geny_a_collecter': True}, 'histo': history}}
+        self.assertEqual(prochaine_tache(state, now, {}, phase='acquisition', inclure_avis=True),
+                         ('histo', 'COLLECTE'))
+        del state['chevaux']['histo']
+        self.assertEqual(prochaine_tache(state, now, {}, phase='acquisition', inclure_avis=True),
+                         ('avis', 'AVIS'))
+        self.assertEqual(prochaine_tache(state, now, {}, phase='acquisition'), (None, 'TERMINE'))
+        self.assertEqual(prochaine_tache(state, now, {('COLLECTE', 'avis'): 1},
+                                         phase='acquisition', inclure_avis=True), (None, 'TERMINE'))
+        state['prochain_acces_geny_utc'] = '2026-12-03T19:00:00+00:00'
+        self.assertEqual(prochaine_tache(state, now, {}, phase='acquisition', inclure_avis=True),
+                         (None, 'COOLDOWN'))
+
+    def test_w02_transmet_uniquement_identite_et_avis_valides(self):
+        engine = Mock()
+        tab = 'Courses & Prévisions'
+        avis = {'course_key': '2026-12-04|VINCENNES|R1C4', 'numero': '14',
+                'statut_geny_avis': 'Outsider', 'avis_geny_synthetise': 'Un avis'}
+        engine.source.return_value = {tab: {'valide': avis | {'ml_rang': 1},
+                                           'absent': dict(avis, avis_geny_synthetise='')}}
+        SynchroniseurSheets.synchroniser_correspondances(engine, include_kpi=True,
+                                                          reprises=True, avis_geny=True)
+        args, kwargs = engine.synchroniser_tables.call_args
+        self.assertEqual(args[0], {tab: {'valide': avis}})
+        self.assertTrue(kwargs['reconcilier'])
