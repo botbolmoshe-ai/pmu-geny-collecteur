@@ -612,7 +612,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             state.pop('prochain_acces_geny_utc', None)
     if os.getenv('PMU_LOG_COLLECTE'):
         from .journal_collecte import JournalCollecte
-        journal_metier = JournalCollecte(cache, state, now, phase=phase, suivi=suivi, associations=associations)
+        journal_metier = JournalCollecte(cache, state, now, phase=phase, suivi=suivi,
+                                        associations=associations, rattrapage=bool(reprise))
     attempts, count, accepted, partials = {}, 0, 0, 0
     sheets_engine = None
     publie_par_lot = publier and sync is None and not reprise

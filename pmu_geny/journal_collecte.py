@@ -1,4 +1,4 @@
-"""Restitution métier du workflow Geny incrémental."""
+"""Restitution métier des collectes et publications Geny."""
 from collections import Counter, defaultdict
 from datetime import date
 import os
@@ -7,7 +7,7 @@ from dashboard.trot_analytics.dates import afficher_instant
 
 
 class JournalCollecte:
-    def __init__(self, cache, state, now, *, phase, suivi=None, associations=None):
+    def __init__(self, cache, state, now, *, phase, suivi=None, associations=None, rattrapage=False):
         from .historiques_incrementaux import instant, lire
         from dashboard.trot_analytics.dates import PARIS
 
@@ -20,6 +20,7 @@ class JournalCollecte:
         self.declencheur = os.getenv('GITHUB_EVENT_NAME', 'commande locale')
         self.debut = now
         self.phase = phase
+        self.rattrapage = rattrapage
         self.instant = instant
         chevaux = state['chevaux']
         if suivi:
@@ -28,6 +29,14 @@ class JournalCollecte:
                 cle = associations.get(contexte, contexte)
                 self.cibles.setdefault(cle, {
                     **chevaux.get(cle, {}), **ligne, 'engagement': contexte.rsplit('_', 1)[0]})
+        elif rattrapage:
+            motif = 'rattrapage global des historiques'
+            self.cibles = {
+                cle: horse.copy() for cle, horse in chevaux.items()
+                if not horse.get('cible_equivalente_a')
+                and (horse.get('sync') == 'A_FAIRE' or not horse.get('rattrapage_complet_au_utc')
+                     or horse.get('ferrures_manquantes'))
+            }
         else:
             motif = 'publication de captures Git' if phase == 'publication' else 'priorité aux échéances J/J+1'
             self.cibles = {cle: horse.copy() for cle, horse in chevaux.items()
@@ -45,7 +54,7 @@ class JournalCollecte:
                 if f"{jour}_{course['code']}" in courses and course.get('hippodrome'):
                     lieux.add(course['hippodrome'])
         dates = ', '.join(date.fromisoformat(jour).strftime('%d/%m/%Y') for jour in jours)
-        if any(jour < now.astimezone(PARIS).date().isoformat() for jour in jours):
+        if not rattrapage and any(jour < now.astimezone(PARIS).date().isoformat() for jour in jours):
             motif += ' · dates passées pour rattrapage ou republication'
         avant = Counter(h.get('collecte') for h in self.cibles.values() if h.get('statut') != 'NON_PARTANT')
         complets, partiels = avant['COMPLET'], avant['PARTIEL_HISTORIQUE']
@@ -64,7 +73,7 @@ class JournalCollecte:
             return
         self.traites.add(cle)
         cible = self.cibles[cle]
-        course = cible.get('engagement', '').rsplit('_', 1)[-1] or '—'
+        course = (cible.get('engagement') or '').rsplit('_', 1)[-1] or '—'
         nombre = horse.get('nombre_performances_partielles') if horse.get('collecte') == 'PARTIEL_HISTORIQUE' else horse.get('nombre_performances')
         attendu = horse.get('nombre_annonce_geny', nombre if horse.get('collecte') == 'COMPLET' else None)
         compteur = f"{nombre}/{attendu if attendu is not None else '?'} performances" if nombre is not None else ''
@@ -111,6 +120,16 @@ class JournalCollecte:
         print(ligne, flush=True)
 
     def terminer(self, etat, *, fin, sheets, motif):
+        if self.rattrapage:
+            bilan = etat.get('bilan', {})
+            cycle = etat.get('collecte_cycle', {})
+            print(f"Bilan W03 | {len(self.traites)} chevaux traités | "
+                  f"{bilan.get('captures_validees', 0)} carrières complètes, "
+                  f"{bilan.get('captures_partielles', 0)} partielles | "
+                  f"{cycle.get('chevaux_confirmes_sheets', 0)} publications vérifiées, "
+                  f"{bilan.get('synchronisations_en_attente', 0)} en attente | "
+                  f"{bilan.get('travaux_distincts_restants', 0)} dossiers distincts à reprendre | Fin {motif}",
+                  flush=True)
         summary = os.getenv('GITHUB_STEP_SUMMARY')
         if not summary:
             return
@@ -132,7 +151,8 @@ class JournalCollecte:
         cycle = etat.get('publication_cycle' if self.phase == 'publication' else 'collecte_cycle', {})
         collecte = {} if self.phase == 'publication' else etat.get('bilan', {})
         with open(summary, 'a', encoding='utf-8') as out:
-            print(f"\n### Collecte Geny · {afficher_instant(self.debut)}\n", file=out)
+            titre = 'Rattrapage global Geny' if self.rattrapage else 'Collecte Geny'
+            print(f"\n### {titre} · {afficher_instant(self.debut)}\n", file=out)
             print(f"- {len(self.cibles)} ciblés, {len(self.traites)} traités, "
                   f"{cumul['EN ATTENTE DE TRAITEMENT']} restant à traiter. Fin `{motif}`.", file=out)
             print(f"- {collecte.get('captures_validees', 0)} captures complètes et "
@@ -146,7 +166,10 @@ class JournalCollecte:
             print(f"- Durée {duree:.0f} s, {debit:.1f} chevaux traités/h, "
                   f"{(cycle or {}).get('requetes_http_geny', 0)} requêtes Geny et "
                   f"{sheets[0]} lectures / {sheets[1]} écritures Sheets.", file=out)
-            for course, compte in sorted(regroupement.items()):
+            if self.rattrapage:
+                print(f"- {collecte.get('travaux_distincts_restants', 0)} dossiers distincts à reprendre dans le lot.",
+                      file=out)
+            for course, compte in sorted(regroupement.items()) if not self.rattrapage else ():
                 jour, _, code = course.partition('_')
                 label = date.fromisoformat(jour).strftime('%d/%m/%Y') + ' ' + code if code else course
                 print(f"- {label} · " + ', '.join(f"{n} {statut.lower()}" for statut, n in compte.items()), file=out)
