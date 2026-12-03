@@ -35272,9 +35272,9 @@
       "course_url": "https://www.geny.com/course/1698474/partants-pronostics",
       "numero": "8",
       "engagement": "2026-11-14_R3C8",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R3C8",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2019,
@@ -35294,7 +35294,11 @@
         "preuve_course_utc": "2026-12-03T05:36:24.140718+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-03T05:40:30.016044+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:40:30.016044+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:0d70994ae899ada0b7e1d89b": {
       "nom": "JAZZY JOSSELYN",
@@ -54980,7 +54984,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C8",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C8",
@@ -55011,7 +55015,32 @@
       "nombre_performances": 87,
       "nombre_annonce_geny": 87,
       "erreur": "",
-      "derniere_performance_date": "2026-11-29"
+      "derniere_performance_date": "2026-11-29",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 87,
+          "cellules_actualisees": 0,
+          "lignes_source": 87,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 87,
+            "lignes_avant": 66276,
+            "cles_avant": 66276,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6628,
+            "import_initial_explicite": false,
+            "lignes_attendues": 66363,
+            "lignes_apres": 66363,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:40:58.456940+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:40:30.016044+00:00",
+      "ajouts_confirmes": 87
     },
     "contexte:ce83f436e4cc5c16d5b3781e": {
       "nom": "JAZZY JOSSELYN",
@@ -97189,12 +97218,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1950,
-    "cibles_restantes": 634,
+    "cibles_completees": 1952,
+    "cibles_restantes": 632,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 884,
+    "travaux_distincts_restants": 883,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 456,
+    "carrieres_distinctes_a_completer": 455,
     "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 445,
     "noms_distincts_sans_identifiant": 444,
@@ -97202,8 +97231,8 @@
     "identites_non_resolues": 619,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 18480,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 18567,
     "tentatives_collecte": 32,
     "captures_validees": 32,
     "captures_partielles": 0,
@@ -97211,7 +97240,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T05:19:05.870376+00:00",
-  "maj_utc": "2026-12-03T05:40:31.075441+00:00",
+  "maj_utc": "2026-12-03T05:40:58.478627+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 23,
@@ -99110,11 +99139,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T05:19:05.870376+00:00",
-    "controle_utc": "2026-12-03T05:40:31.075441+00:00",
+    "controle_utc": "2026-12-03T05:40:58.478627+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 32,
-    "chevaux_confirmes_sheets": 31,
-    "performances_ajoutees_et_confirmees_sheets": 1308,
+    "chevaux_confirmes_sheets": 32,
+    "performances_ajoutees_et_confirmees_sheets": 1395,
     "requetes_http_geny": 256,
     "requetes_geny_par_ressource": {
       "document": 36,
@@ -99129,8 +99158,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 182.97,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 89.64,
-    "carrieres_publiees_par_heure_cycle": 86.83,
+    "carrieres_validees_par_heure_cycle": 87.76,
+    "carrieres_publiees_par_heure_cycle": 87.76,
     "refus_geny": {
       "403": 0,
       "429": 0
