@@ -124,7 +124,7 @@ def resolve(horse, out, page=None, *, arreter=None):
         try:
             return ouvrir_source(horse, out, page)
         except LookupError:
-            if horse.get('id') or arreter and arreter():
+            if horse.get('id') or not recherche_autorisee() or arreter and arreter():
                 raise
     if not horse.get('id') and horse.get('nom'):
         return rechercher({**horse, 'course_url': ''}, page)
@@ -391,7 +391,7 @@ def collecter(horse, out, *, profil=None):
         reason_codes = {'ACCES_LIMITE_429', 'ACCES_REFUSE_403', 'RECHERCHE_GENY_NON_INTERPRETABLE',
                         'RECHERCHE_GENY_SANS_NOM_EXACT', 'RECHERCHE_GENY_NOM_AMBIGU',
                         'RECHERCHE_GENY_INDISPONIBLE', 'FICHE_EXACTE_NON_IDENTIFIEE',
-                        'NOM_FICHE_GENY_NON_CONCORDANT', RECHERCHE_NON_AUTORISEE}
+                        'NOM_FICHE_GENY_NON_CONCORDANT', 'COURSE_GENY_NON_CONFIRMEE', RECHERCHE_NON_AUTORISEE}
         status = reason if reason in reason_codes else 'ERREUR'
         report.update(statut=status, erreur=f'{type(exc).__name__}: {exc}')
     report['fin_utc'] = datetime.now(timezone.utc).isoformat()
