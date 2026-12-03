@@ -37328,7 +37328,7 @@
       "course_url": "https://www.geny.com/course/1698229/partants-pronostics",
       "numero": "6",
       "engagement": "2026-11-14_R8C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C3",
@@ -37354,7 +37354,32 @@
       "nombre_performances": 8,
       "nombre_annonce_geny": 8,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 8,
+          "cellules_actualisees": 0,
+          "lignes_source": 8,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 8,
+            "lignes_avant": 71435,
+            "cles_avant": 71435,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7144,
+            "import_initial_explicite": false,
+            "lignes_attendues": 71443,
+            "lignes_apres": 71443,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T23:36:00.607121+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T23:35:28.097415+00:00",
+      "ajouts_confirmes": 8
     },
     "contexte:08149bf4a218344c2c3a9184": {
       "nom": "NARCOS DES EPINES",
@@ -57970,9 +57995,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C3",
       "numero": "6",
       "numero_reconcilie_depuis_snapshot": true,
@@ -57995,7 +58020,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:74f7669e3afd24b4d3f08326",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:74f7669e3afd24b4d3f08326"
+      "autre_contexte_meme_nom": "contexte:74f7669e3afd24b4d3f08326",
+      "rattrapage_complet_au_utc": "2026-12-03T23:35:28.097415+00:00",
+      "historique_complet_au_utc": "2026-12-03T23:35:28.097415+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:29ebb614154728db350adf4a": {
       "nom": "NARCOS DES EPINES",
@@ -99381,12 +99410,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2020,
-    "cibles_restantes": 564,
+    "cibles_completees": 2022,
+    "cibles_restantes": 562,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 825,
+    "travaux_distincts_restants": 824,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 416,
+    "carrieres_distinctes_a_completer": 415,
     "identifiants_sans_carriere_complete": 28,
     "contextes_distincts_sans_identifiant": 387,
     "noms_distincts_sans_identifiant": 386,
@@ -99394,8 +99423,8 @@
     "identites_non_resolues": 527,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 19052,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 19060,
     "tentatives_collecte": 23,
     "captures_validees": 16,
     "captures_partielles": 1,
@@ -99403,7 +99432,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T23:12:32.202153+00:00",
-  "maj_utc": "2026-12-03T23:35:28.487167+00:00",
+  "maj_utc": "2026-12-03T23:36:00.632281+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -101487,11 +101516,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T23:12:32.202153+00:00",
-    "controle_utc": "2026-12-03T23:35:28.487167+00:00",
+    "controle_utc": "2026-12-03T23:36:00.632281+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 16,
-    "chevaux_confirmes_sheets": 16,
-    "performances_ajoutees_et_confirmees_sheets": 100,
+    "chevaux_confirmes_sheets": 17,
+    "performances_ajoutees_et_confirmees_sheets": 108,
     "requetes_http_geny": 178,
     "requetes_geny_par_ressource": {
       "document": 23,
@@ -101506,8 +101535,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 114.43,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 41.85,
-    "carrieres_publiees_par_heure_cycle": 41.85,
+    "carrieres_validees_par_heure_cycle": 40.9,
+    "carrieres_publiees_par_heure_cycle": 43.45,
     "refus_geny": {
       "403": 0,
       "429": 0
