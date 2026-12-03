@@ -33788,7 +33788,7 @@
       "course_url": "https://www.geny.com/course/1698476/partants-pronostics",
       "numero": "1",
       "engagement": "2026-11-14_R3C6",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R3C6",
@@ -33815,7 +33815,32 @@
       "nombre_performances": 24,
       "nombre_annonce_geny": 24,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 24,
+          "cellules_actualisees": 0,
+          "lignes_source": 24,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 24,
+            "lignes_avant": 64770,
+            "cles_avant": 64770,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6477,
+            "import_initial_explicite": false,
+            "lignes_attendues": 64794,
+            "lignes_apres": 64794,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:12:21.924360+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:11:52.778878+00:00",
+      "ajouts_confirmes": 24
     },
     "contexte:992f2a6a9b8998448fbeb0cf": {
       "nom": "LUTECE SMART",
@@ -52830,9 +52855,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C6",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C6",
       "numero": "1",
       "numero_reconcilie_depuis_snapshot": true,
@@ -52856,7 +52881,11 @@
         "preuve_course_utc": "2026-12-03T05:09:04.746724+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-03T05:11:52.778878+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:11:52.778878+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:07ad0d9d1f93d307987f2769": {
       "nom": "LUTECE SMART",
@@ -95210,12 +95239,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1887,
-    "cibles_restantes": 697,
+    "cibles_completees": 1889,
+    "cibles_restantes": 695,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 923,
+    "travaux_distincts_restants": 922,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 495,
+    "carrieres_distinctes_a_completer": 494,
     "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 484,
     "noms_distincts_sans_identifiant": 482,
@@ -95223,8 +95252,8 @@
     "identites_non_resolues": 682,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 16974,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 16998,
     "tentatives_collecte": 36,
     "captures_validees": 34,
     "captures_partielles": 0,
@@ -95232,7 +95261,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T05:11:53.445175+00:00",
+  "maj_utc": "2026-12-03T05:12:21.950529+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -97131,11 +97160,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T05:11:53.445175+00:00",
+    "controle_utc": "2026-12-03T05:12:21.950529+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 34,
-    "chevaux_confirmes_sheets": 33,
-    "performances_ajoutees_et_confirmees_sheets": 1194,
+    "chevaux_confirmes_sheets": 34,
+    "performances_ajoutees_et_confirmees_sheets": 1218,
     "requetes_http_geny": 302,
     "requetes_geny_par_ressource": {
       "document": 45,
@@ -97150,8 +97179,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 215.94,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 82.69,
-    "carrieres_publiees_par_heure_cycle": 80.26,
+    "carrieres_validees_par_heure_cycle": 81.13,
+    "carrieres_publiees_par_heure_cycle": 81.13,
     "refus_geny": {
       "403": 0,
       "429": 0
