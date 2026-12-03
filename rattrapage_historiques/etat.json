@@ -33865,7 +33865,7 @@
       "course_url": "https://www.geny.com/course/1698476/partants-pronostics",
       "numero": "4",
       "engagement": "2026-11-14_R3C6",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R3C6",
@@ -33892,7 +33892,32 @@
       "nombre_performances": 17,
       "nombre_annonce_geny": 17,
       "erreur": "",
-      "derniere_performance_date": "2026-11-24"
+      "derniere_performance_date": "2026-11-24",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 17,
+          "cellules_actualisees": 0,
+          "lignes_source": 17,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 17,
+            "lignes_avant": 64753,
+            "cles_avant": 64753,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6476,
+            "import_initial_explicite": false,
+            "lignes_attendues": 64770,
+            "lignes_apres": 64770,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T05:11:41.130418+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T05:11:12.260239+00:00",
+      "ajouts_confirmes": 17
     },
     "contexte:0343a8b690dd87d20d9bfdf1": {
       "nom": "LOTTA SUEDOISE",
@@ -52897,9 +52922,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C6",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C6",
       "numero": "4",
       "numero_reconcilie_depuis_snapshot": true,
@@ -52923,7 +52948,11 @@
         "preuve_course_utc": "2026-12-03T05:09:04.746724+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-03T05:11:12.260239+00:00",
+      "historique_complet_au_utc": "2026-12-03T05:11:12.260239+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:857935970c0caabc2ea0fcc5": {
       "nom": "LOTTA SUEDOISE",
@@ -95152,12 +95181,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1885,
-    "cibles_restantes": 699,
+    "cibles_completees": 1887,
+    "cibles_restantes": 697,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 924,
+    "travaux_distincts_restants": 923,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 496,
+    "carrieres_distinctes_a_completer": 495,
     "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 485,
     "noms_distincts_sans_identifiant": 483,
@@ -95165,8 +95194,8 @@
     "identites_non_resolues": 684,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 16957,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 16974,
     "tentatives_collecte": 35,
     "captures_validees": 33,
     "captures_partielles": 0,
@@ -95174,7 +95203,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:47:13.249318+00:00",
-  "maj_utc": "2026-12-03T05:11:12.873951+00:00",
+  "maj_utc": "2026-12-03T05:11:41.160268+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 21,
@@ -97073,11 +97102,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:47:13.249318+00:00",
-    "controle_utc": "2026-12-03T05:11:12.873951+00:00",
+    "controle_utc": "2026-12-03T05:11:41.160268+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 33,
-    "chevaux_confirmes_sheets": 32,
-    "performances_ajoutees_et_confirmees_sheets": 1177,
+    "chevaux_confirmes_sheets": 33,
+    "performances_ajoutees_et_confirmees_sheets": 1194,
     "requetes_http_geny": 297,
     "requetes_geny_par_ressource": {
       "document": 44,
@@ -97092,8 +97121,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 210.31,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 82.52,
-    "carrieres_publiees_par_heure_cycle": 80.02,
+    "carrieres_validees_par_heure_cycle": 80.93,
+    "carrieres_publiees_par_heure_cycle": 80.93,
     "refus_geny": {
       "403": 0,
       "429": 0
