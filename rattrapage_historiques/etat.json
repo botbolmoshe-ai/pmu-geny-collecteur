@@ -36710,9 +36710,9 @@
       "course_url": "https://www.geny.com/course/1698225/partants-pronostics",
       "numero": "6",
       "engagement": "2026-11-14_R8C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C2",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2023,
@@ -36729,7 +36729,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:8701b23a7d4d8b332453c00f",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:8701b23a7d4d8b332453c00f"
+      "autre_contexte_meme_nom": "contexte:8701b23a7d4d8b332453c00f",
+      "rattrapage_complet_au_utc": "2026-12-03T23:22:43.918213+00:00",
+      "historique_complet_au_utc": "2026-12-03T23:22:43.918213+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:fb1e603e33dac88ad7409235": {
       "nom": "NEWJOY REVERIE",
@@ -56999,7 +57003,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C2",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C2",
@@ -57027,7 +57031,32 @@
       "nombre_performances": 4,
       "nombre_annonce_geny": 4,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 4,
+          "cellules_actualisees": 0,
+          "lignes_source": 4,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 4,
+            "lignes_avant": 71356,
+            "cles_avant": 71356,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7136,
+            "import_initial_explicite": false,
+            "lignes_attendues": 71360,
+            "lignes_apres": 71360,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T23:23:14.104562+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T23:22:43.918213+00:00",
+      "ajouts_confirmes": 4
     },
     "contexte:e2b0c00804974d22b4a4b184": {
       "nom": "NEWJOY REVERIE",
@@ -98900,12 +98929,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1994,
-    "cibles_restantes": 590,
+    "cibles_completees": 1996,
+    "cibles_restantes": 588,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 838,
+    "travaux_distincts_restants": 837,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 429,
+    "carrieres_distinctes_a_completer": 428,
     "identifiants_sans_carriere_complete": 41,
     "contextes_distincts_sans_identifiant": 387,
     "noms_distincts_sans_identifiant": 386,
@@ -98913,8 +98942,8 @@
     "identites_non_resolues": 527,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 18973,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 18977,
     "tentatives_collecte": 9,
     "captures_validees": 3,
     "captures_partielles": 1,
@@ -98922,7 +98951,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T23:12:32.202153+00:00",
-  "maj_utc": "2026-12-03T23:22:44.320882+00:00",
+  "maj_utc": "2026-12-03T23:23:14.129152+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -101006,11 +101035,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T23:12:32.202153+00:00",
-    "controle_utc": "2026-12-03T23:22:44.320882+00:00",
+    "controle_utc": "2026-12-03T23:23:14.129152+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
-    "chevaux_confirmes_sheets": 3,
-    "performances_ajoutees_et_confirmees_sheets": 21,
+    "chevaux_confirmes_sheets": 4,
+    "performances_ajoutees_et_confirmees_sheets": 25,
     "requetes_http_geny": 101,
     "requetes_geny_par_ressource": {
       "document": 9,
@@ -101025,8 +101054,8 @@
     "intervalle_inter_chevaux_secondes": 60,
     "duree_acces_geny_secondes": 45.92,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 17.64,
-    "carrieres_publiees_par_heure_cycle": 17.64,
+    "carrieres_validees_par_heure_cycle": 16.82,
+    "carrieres_publiees_par_heure_cycle": 22.43,
     "refus_geny": {
       "403": 0,
       "429": 0
