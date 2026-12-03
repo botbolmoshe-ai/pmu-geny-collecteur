@@ -36504,7 +36504,7 @@
       "course_url": "https://www.geny.com/course/1698227/partants-pronostics",
       "numero": "3",
       "engagement": "2026-11-14_R8C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C7",
@@ -36530,7 +36530,32 @@
       "nombre_performances": 33,
       "nombre_annonce_geny": 33,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 33,
+          "cellules_actualisees": 0,
+          "lignes_source": 33,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 33,
+            "lignes_avant": 62922,
+            "cles_avant": 62922,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 6293,
+            "import_initial_explicite": false,
+            "lignes_attendues": 62955,
+            "lignes_apres": 62955,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-03T04:29:50.611393+00:00",
+      "rattrapage_complet_au_utc": "2026-12-03T04:29:14.477057+00:00",
+      "ajouts_confirmes": 33
     },
     "contexte:9cf3f661727884f9cfc89c36": {
       "nom": "MISTER LANDEMER",
@@ -54554,9 +54579,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C7",
       "numero": "3",
       "numero_reconcilie_depuis_snapshot": true,
@@ -54579,7 +54604,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:d18fac9c93d3dcab1581f230",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:d18fac9c93d3dcab1581f230"
+      "autre_contexte_meme_nom": "contexte:d18fac9c93d3dcab1581f230",
+      "rattrapage_complet_au_utc": "2026-12-03T04:29:14.477057+00:00",
+      "historique_complet_au_utc": "2026-12-03T04:29:14.477057+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:82c9a053e806c5e7e57c1c20": {
       "nom": "MISTER LANDEMER",
@@ -92641,12 +92670,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 1808,
-    "cibles_restantes": 776,
+    "cibles_completees": 1810,
+    "cibles_restantes": 774,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 974,
+    "travaux_distincts_restants": 973,
     "historiques_ferrures_a_completer": 428,
-    "carrieres_distinctes_a_completer": 546,
+    "carrieres_distinctes_a_completer": 545,
     "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 535,
     "noms_distincts_sans_identifiant": 533,
@@ -92654,8 +92683,8 @@
     "identites_non_resolues": 760,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 15126,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 15159,
     "tentatives_collecte": 18,
     "captures_validees": 17,
     "captures_partielles": 0,
@@ -92663,7 +92692,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T04:15:09.783860+00:00",
-  "maj_utc": "2026-12-03T04:29:15.268031+00:00",
+  "maj_utc": "2026-12-03T04:29:50.643057+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 29,
@@ -94562,11 +94591,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T04:15:09.783860+00:00",
-    "controle_utc": "2026-12-03T04:29:15.268031+00:00",
+    "controle_utc": "2026-12-03T04:29:50.643057+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 17,
-    "chevaux_confirmes_sheets": 16,
-    "performances_ajoutees_et_confirmees_sheets": 231,
+    "chevaux_confirmes_sheets": 17,
+    "performances_ajoutees_et_confirmees_sheets": 264,
     "requetes_http_geny": 150,
     "requetes_geny_par_ressource": {
       "document": 18,
@@ -94581,8 +94610,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 99.9,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 72.38,
-    "carrieres_publiees_par_heure_cycle": 68.13,
+    "carrieres_validees_par_heure_cycle": 69.48,
+    "carrieres_publiees_par_heure_cycle": 69.48,
     "refus_geny": {
       "403": 0,
       "429": 0
