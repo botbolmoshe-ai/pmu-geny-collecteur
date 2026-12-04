@@ -47095,9 +47095,9 @@
       "course_url": "https://www.geny.com/course/1698676/partants-pronostics",
       "numero": "16",
       "engagement": "2026-11-15_R3C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C4",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2019,
@@ -47110,7 +47110,6 @@
         "utc": "2026-12-03T01:12:04.226929+00:00",
         "reprise_utc": "2026-12-03T01:42:04.226929+00:00"
       },
-      "prochain_essai_utc": "2026-12-03T01:42:04.226929+00:00",
       "cible_equivalente_a": "contexte:20f955548e8d544eede5444c",
       "partant_course_passee": true,
       "autre_contexte_meme_nom": "contexte:20f955548e8d544eede5444c",
@@ -47124,7 +47123,11 @@
         "preuve_course_utc": "2026-12-04T01:15:05.138562+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T01:17:56.485181+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:17:56.485181+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:5394eb72ba5c53789a3850d3": {
       "nom": "IBIS QUICK",
@@ -69865,7 +69868,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C4",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C4",
@@ -69902,7 +69905,32 @@
       "nombre_performances": 66,
       "nombre_annonce_geny": 66,
       "erreur": "",
-      "derniere_performance_date": "2026-11-22"
+      "derniere_performance_date": "2026-11-22",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 66,
+          "cellules_actualisees": 0,
+          "lignes_source": 66,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 66,
+            "lignes_avant": 74670,
+            "cles_avant": 74670,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7467,
+            "import_initial_explicite": false,
+            "lignes_attendues": 74736,
+            "lignes_apres": 74736,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:18:27.512122+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:17:56.485181+00:00",
+      "ajouts_confirmes": 66
     },
     "contexte:96a612e197c759dcee1b2522": {
       "nom": "IBIS QUICK",
@@ -104538,12 +104566,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2190,
-    "cibles_restantes": 394,
+    "cibles_completees": 2192,
+    "cibles_restantes": 392,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 720,
+    "travaux_distincts_restants": 719,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 311,
+    "carrieres_distinctes_a_completer": 310,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 299,
     "noms_distincts_sans_identifiant": 298,
@@ -104551,8 +104579,8 @@
     "identites_non_resolues": 377,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 22287,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 22353,
     "tentatives_collecte": 27,
     "captures_validees": 27,
     "captures_partielles": 0,
@@ -104560,7 +104588,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T01:17:57.392714+00:00",
+  "maj_utc": "2026-12-04T01:18:27.537725+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -106644,11 +106672,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T01:17:57.392714+00:00",
+    "controle_utc": "2026-12-04T01:18:27.537725+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 27,
-    "chevaux_confirmes_sheets": 26,
-    "performances_ajoutees_et_confirmees_sheets": 1077,
+    "chevaux_confirmes_sheets": 27,
+    "performances_ajoutees_et_confirmees_sheets": 1143,
     "requetes_http_geny": 227,
     "requetes_geny_par_ressource": {
       "document": 31,
@@ -106663,8 +106691,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 151.81,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 84.66,
-    "carrieres_publiees_par_heure_cycle": 81.52,
+    "carrieres_validees_par_heure_cycle": 82.49,
+    "carrieres_publiees_par_heure_cycle": 82.49,
     "refus_geny": {
       "403": 0,
       "429": 0
