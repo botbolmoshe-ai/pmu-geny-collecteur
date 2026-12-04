@@ -181,11 +181,13 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     from .avis_geny import champs_sheet as champs_avis_geny
     from .echeances_production import instant
     from .signaux_avis_geny import variables as variables_avis_geny
+    from .engagement_ml import calculer as calculer_engagement
     cache=Path(cache)
     participants=_list(raw,'participants','partants')
     if len(participants)<3:return 'PARTANTS_INSUFFISANTS',[],{}
     from .liaison_chevaux_v22 import etablir, nom_normalise
     profils=extraire_partants(raw, course=course if not legacy else None)
+    engagement_ml = calculer_engagement(course, profils, now) if not legacy else {}
     identites = [
         {'numero': numero, **({'nom': profil['nom']} if legacy else profil)}
         for numero, profil in profils.items() if profil.get('nom')
@@ -295,6 +297,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
         if not legacy:
             candidates, etats = relever(course, preuve_programme, item, profil, link, now, champs=research)
             research.update(candidates)
+            research.update(engagement_ml.get(numero, {}))
             depart = instant(course.get('depart'))
             if depart and course.get('date') and course.get('code'):
                 engagement = f"{course['date']}_{course['code']}"

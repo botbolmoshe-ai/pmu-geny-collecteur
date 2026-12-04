@@ -17,6 +17,7 @@ from dashboard.trot_analytics.correspondance_geny import CHAMP as STATUT_GENY, C
 from dashboard.trot_analytics.dates import date_kind, depuis_nombre, instant_iso, meme_date_sheets
 from dashboard.trot_analytics.usages import GENY_HISTORIQUE, IPR
 from .structure_geny import FIELDS, PROVENANCE, est_url, structurer
+from .engagement_ml import LIBELLES as ENGAGEMENT_ML
 
 SHEET_TABS = ('Courses & Prévisions', 'Historique chevaux', 'Résultats & Analyse')
 # Nouvelle base visuelle : ne pas republier les anciennes courses apres le nettoyage.
@@ -56,7 +57,7 @@ WINNER_REPORT_COLUMNS = tuple(
 )
 COTES_COLUMNS = ('top3_cotes_valeur', 'cote_releve_utc', 'cote_rapport_utc',
                  'top3_cotes_top3', 'top3_cotes_rang', 'top3_cotes_statut', 'top3_cotes_utc')
-COMPARE_COLUMNS = PROFILE_COLUMNS + EXPERT_COLUMNS + AVIS_GENY_COLUMNS + ('ml_modele_statut','top3_direct_rang','top3_direct_score','top3_direct_top3','top3_direct_statut','ml_score_non_calibre','top3_direct_utc','version_ml_utc','ml_rang','ml_top3','arrivee_rang','meteo_resume','meteo_statut') + COURSE_PMU_COLUMNS + WINNER_SELECTION_COLUMNS + COTES_COLUMNS + DEPART_COLUMNS + (STATUT_GENY,)
+COMPARE_COLUMNS = PROFILE_COLUMNS + EXPERT_COLUMNS + AVIS_GENY_COLUMNS + ('ml_modele_statut','top3_direct_rang','top3_direct_score','top3_direct_top3','top3_direct_statut','ml_score_non_calibre','top3_direct_utc','version_ml_utc','ml_rang','ml_top3','arrivee_rang','meteo_resume','meteo_statut') + COURSE_PMU_COLUMNS + WINNER_SELECTION_COLUMNS + COTES_COLUMNS + DEPART_COLUMNS + tuple(ENGAGEMENT_ML) + (STATUT_GENY,)
 SCORE_JALON_COLUMNS = tuple(
     f'score_{phase}_{kind}' for phase in ('h3', 'h2', 'h1') for kind in ('direct', 'ml'))
 ETAT_JALON_COLUMNS = tuple(
@@ -76,7 +77,7 @@ REPORT_PUBLICATION_COLUMNS = tuple(field for field in REPORT_COLUMNS if field no
 NUMERIC_SCORES = frozenset({'score_direct','score_cotes','score_ml','score_sur_3',
                             'score_baseline','score_baseline_final', *SCORE_JALON_COLUMNS})
 MATCHING_COLUMNS = frozenset({'matching_direct_pct','matching_ml_pct'})
-CLEARABLE_COLUMNS = frozenset(PROFILE_COLUMNS + DEPART_COLUMNS) | MATCHING_COLUMNS | frozenset(EXPERT_COLUMNS) | frozenset({
+CLEARABLE_COLUMNS = frozenset(PROFILE_COLUMNS + DEPART_COLUMNS + tuple(ENGAGEMENT_ML)) | MATCHING_COLUMNS | frozenset(EXPERT_COLUMNS) | frozenset({
     *RETIRED_EXPERT_COLUMNS,  # Lecture/nettoyage des anciens formats uniquement.
     'top3_direct_rang','top3_direct_score','top3_direct_top3',
     *COTES_COLUMNS,'ml_rang','ml_top3',
@@ -89,7 +90,7 @@ IPR_NUMERIC = frozenset({'ipr_score', 'ipr_rang_shadow', 'ipr_n_historiques_comp
 
 def sheet_value(field, value):
     if value is None:return ''
-    if field in IPR_NUMERIC:
+    if field in IPR_NUMERIC or field in ENGAGEMENT_ML:
         return value if type(value) in (int, float) else ''
     if field == 'top3_cotes_valeur':
         from .cotes_v19 import cote_valide
@@ -234,6 +235,7 @@ DISPLAY_NAMES.update({
        for phase in ('h3', 'h2') for field, label in (
            ('statut', 'État'), ('echeance_utc', 'Échéance UTC'), ('publication_utc', 'Publication UTC'))},
 })
+DISPLAY_NAMES.update(ENGAGEMENT_ML)
 DISPLAY_NAMES.update(IPR.libelles)
 DISPLAY_NAMES.update(GENY_HISTORIQUE.libelles)
 INVERSE_NAMES = {label:key for key,label in DISPLAY_NAMES.items()}
@@ -562,6 +564,12 @@ def source_rows(cache, *, now=None):
         from .profils_partants import afficher_profils
         calcul = instant(direct.get('calcul_utc'))
         depart = instant(info.get('depart'))
+        from .engagement_ml import calculer as calculer_engagement
+        observe = instant(participant.get('capture_utc'))
+        pmu_atteste = (participant.get('source') == 'PMU_API_PARTICIPANTS' and observe and observe <= now
+                       and depart and observe < depart
+                       and (participant.get('date'), participant.get('course')) == (date, code))
+        engagement_ml = calculer_engagement(info, participant.get('chevaux') or {}, observe) if pmu_atteste else {}
         leaders = {}
         ipr = load_json(cache/'ipr'/filename) if publier_ipr else {}
         stamp_ipr = instant(ipr.get('calcul_utc'))
@@ -614,6 +622,8 @@ def source_rows(cache, *, now=None):
                 **champs_sheet(avis_experts,n,act.get('nom','')),
                 **(champs_avis_geny(cache, f'{date}_{code}', n, act, depart, now) if statut_np == 'PARTANT' else {}),
                 **criteres,
+                **({champ: engagement_ml.get(n, {}).get(champ, '') if statut_np == 'PARTANT' else ''
+                    for champ in ENGAGEMENT_ML} if pmu_atteste else {}),
                 'meteo_resume':meteo_resume,
                 'meteo_statut':meteo_statut,
                 'historique_statut':hist_status,
@@ -1045,7 +1055,7 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
                     differs = ''.join(str(before).split()) != str(value)
                     if not value:
                         continue
-                if name in IPR_NUMERIC:
+                if name in IPR_NUMERIC or name in ENGAGEMENT_ML:
                     differs = before != value or type(before) is bool
                 # Nettoyage ciblé de l'ancien scan texte : PP de petite piste,
                 # DA du nom Da Costa. Une vraie ferrure sourcée reste prioritaire.
