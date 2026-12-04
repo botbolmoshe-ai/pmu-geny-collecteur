@@ -130,9 +130,12 @@ def appliquer(cache,state,now,*,nocturne=False,inclure_avis=False):
             stats['avis'] += avis_complet
             dernier = h.get('dernier_avis_geny') or {}
             essai = inc.instant(dernier.get('utc'))
-            if not avis_complet and (dernier.get('engagement') != row['engagement']
-                             or not essai or now - essai >= timedelta(hours=2)):
-                h['avis_geny_a_collecter'] = True
+            deja_tente = bool(essai and dernier.get('engagement') == row['engagement'])
+            if not avis_complet and (not deja_tente or now - essai >= timedelta(hours=2)):
+                h['avis_geny_a_collecter'] = (
+                    'COMMENTAIRE_MANQUANT' if avis else
+                    'STATUT_A_REVERIFIER' if deja_tente else 'STATUT_A_LIRE'
+                )
     if inclure_avis:
         report['couverture_avis_geny'] = avis_couverture
     state['politique_collecte']='PROCHAINS_DEPARTS_SEULEMENT'
