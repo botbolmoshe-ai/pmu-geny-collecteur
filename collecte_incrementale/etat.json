@@ -152627,14 +152627,17 @@
       "preparation_pmu_ok": true,
       "collecte": "A_REPRENDRE",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-11T06:11:32.661911+00:00",
+      "prochain_essai_utc": "2026-12-04T13:22:18.347863+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-04T06:11:32.661931+00:00",
-        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
-        "motifs": [],
+        "utc": "2026-12-04T07:22:18.347881+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
         "erreur": "HISTORIQUE_NON_VALIDE",
-        "identite_verifiee": null,
-        "diagnostic": "resultats/incremental/2026-12-05_R6C1_6/1796364692661675303/resultat.json"
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2026-12-05_R6C1_6/1796368933762639648/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702558/partants-pronostics"
       },
       "recherche_identite_geny": {
         "statut": "RECHERCHE_BLOQUEE",
@@ -152652,7 +152655,9 @@
         "source_lien": "GENY_QUERY_PARTANTS",
         "preuve_course_utc": "2026-12-04T07:19:30.560514+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
-      }
+      },
+      "id": "2910346",
+      "preuve_identite": "COURSE_GENY_VERIFIEE"
     },
     "2026-12-05_R6C1_7": {
       "nom": "OSCAR DE PERVENCHE",
@@ -159350,13 +159355,13 @@
     }
   },
   "passage_utc": "2026-12-04T07:18:22.591570+00:00",
-  "maj_utc": "2026-12-04T07:22:11.424708+00:00",
+  "maj_utc": "2026-12-04T07:22:18.370830+00:00",
   "bilan": {
     "chevaux_suivis": 4741,
-    "tentatives_collecte": 8,
+    "tentatives_collecte": 9,
     "captures_validees": 3,
     "captures_partielles": 0,
-    "collectes_rejetees": 5,
+    "collectes_rejetees": 6,
     "synchronisations_en_attente": 14,
     "actualisations_en_attente": 4139
   },
@@ -160634,26 +160639,26 @@
   "sync_kpi_utc": "2026-12-04T07:16:55.820071+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T07:18:22.591570+00:00",
-    "controle_utc": "2026-12-04T07:22:11.424708+00:00",
+    "controle_utc": "2026-12-04T07:22:18.370830+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 101,
+    "requetes_http_geny": 104,
     "requetes_geny_par_ressource": {
-      "document": 10,
+      "document": 11,
       "stylesheet": 2,
       "script": 63,
       "font": 3,
-      "fetch": 16,
+      "fetch": 18,
       "image": 7
     },
-    "ressources_geny_servies_du_cache_http": 442,
+    "ressources_geny_servies_du_cache_http": 498,
     "attente_inter_chevaux_secondes": 141.51,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 43.8,
+    "duree_acces_geny_secondes": 48.38,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 47.2,
+    "carrieres_validees_par_heure_cycle": 45.81,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
