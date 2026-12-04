@@ -159923,7 +159923,20 @@
       "depart_a_venir_utc": "2026-12-05T13:05:00+00:00",
       "premier_depart_reunion_utc": "2026-12-05T12:30:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": true
+      "avis_geny_a_collecter": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-04T14:01:45.830552+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-04T08:01:45.830566+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2910357/1796371301143328037/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702551/partants-pronostics"
+      }
     },
     "2849295": {
       "nom": "MONT SAINT ELOI",
@@ -160213,13 +160226,13 @@
     }
   },
   "passage_utc": "2026-12-04T07:55:12.806665+00:00",
-  "maj_utc": "2026-12-04T08:01:38.824725+00:00",
+  "maj_utc": "2026-12-04T08:01:45.856158+00:00",
   "bilan": {
     "chevaux_suivis": 4740,
-    "tentatives_collecte": 14,
+    "tentatives_collecte": 15,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "collectes_rejetees": 13,
+    "collectes_rejetees": 14,
     "synchronisations_en_attente": 30,
     "actualisations_en_attente": 4092
   },
@@ -161331,26 +161344,26 @@
   "sync_kpi_utc": "2026-12-04T07:53:41.908478+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T07:55:12.806665+00:00",
-    "controle_utc": "2026-12-04T08:01:38.824725+00:00",
+    "controle_utc": "2026-12-04T08:01:45.856158+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 102,
+    "requetes_http_geny": 105,
     "requetes_geny_par_ressource": {
-      "document": 14,
+      "document": 15,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 28,
+      "fetch": 30,
       "image": 3
     },
-    "ressources_geny_servies_du_cache_http": 728,
+    "ressources_geny_servies_du_cache_http": 784,
     "attente_inter_chevaux_secondes": 248.42,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 67.71,
+    "duree_acces_geny_secondes": 72.39,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 9.33,
+    "carrieres_validees_par_heure_cycle": 9.16,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
