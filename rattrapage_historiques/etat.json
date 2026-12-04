@@ -46272,9 +46272,9 @@
       "course_url": "https://www.geny.com/course/1698673/partants-pronostics",
       "numero": "7",
       "engagement": "2026-11-15_R3C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C3",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2021,
@@ -46294,7 +46294,11 @@
         "preuve_course_utc": "2026-12-04T01:09:35.450964+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T01:11:43.354491+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:11:43.354491+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:ea78057422e4c8c533bc68a4": {
       "nom": "LUMIERE DU CHENE",
@@ -68706,7 +68710,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C3",
@@ -68737,7 +68741,32 @@
       "nombre_performances": 30,
       "nombre_annonce_geny": 30,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 30,
+          "cellules_actualisees": 0,
+          "lignes_source": 30,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 30,
+            "lignes_avant": 74292,
+            "cles_avant": 74292,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7430,
+            "import_initial_explicite": false,
+            "lignes_attendues": 74322,
+            "lignes_apres": 74322,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:12:14.498227+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:11:43.354491+00:00",
+      "ajouts_confirmes": 30
     },
     "contexte:421798f9f14faedf51adfdcd": {
       "nom": "LUMIERE DU CHENE",
@@ -104027,12 +104056,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2172,
-    "cibles_restantes": 412,
+    "cibles_completees": 2174,
+    "cibles_restantes": 410,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 729,
+    "travaux_distincts_restants": 728,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 320,
+    "carrieres_distinctes_a_completer": 319,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 308,
     "noms_distincts_sans_identifiant": 307,
@@ -104040,8 +104069,8 @@
     "identites_non_resolues": 395,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 21909,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 21939,
     "tentatives_collecte": 18,
     "captures_validees": 18,
     "captures_partielles": 0,
@@ -104049,7 +104078,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T01:11:43.926799+00:00",
+  "maj_utc": "2026-12-04T01:12:14.522765+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -106133,11 +106162,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T01:11:43.926799+00:00",
+    "controle_utc": "2026-12-04T01:12:14.522765+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 18,
-    "chevaux_confirmes_sheets": 17,
-    "performances_ajoutees_et_confirmees_sheets": 699,
+    "chevaux_confirmes_sheets": 18,
+    "performances_ajoutees_et_confirmees_sheets": 729,
     "requetes_http_geny": 167,
     "requetes_geny_par_ressource": {
       "document": 20,
@@ -106152,8 +106181,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 100.37,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 83.64,
-    "carrieres_publiees_par_heure_cycle": 79.0,
+    "carrieres_validees_par_heure_cycle": 80.47,
+    "carrieres_publiees_par_heure_cycle": 80.47,
     "refus_geny": {
       "403": 0,
       "429": 0
