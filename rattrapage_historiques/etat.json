@@ -50034,9 +50034,9 @@
       "course_url": "https://www.geny.com/course/1698682/partants-pronostics",
       "numero": "10",
       "engagement": "2026-11-15_R4C1",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C1",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2024,
@@ -50053,7 +50053,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:cc85d19984f8229a26628871",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:cc85d19984f8229a26628871"
+      "autre_contexte_meme_nom": "contexte:cc85d19984f8229a26628871",
+      "rattrapage_complet_au_utc": "2026-12-04T01:36:20.079758+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:36:20.079758+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:01b6494cd6968f2bdc5d7495": {
       "nom": "OREGON TRAIL",
@@ -73529,7 +73533,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C1",
@@ -73557,7 +73561,32 @@
       "nombre_performances": 2,
       "nombre_annonce_geny": 2,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 2,
+          "cellules_actualisees": 0,
+          "lignes_source": 2,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 2,
+            "lignes_avant": 75473,
+            "cles_avant": 75473,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7548,
+            "import_initial_explicite": false,
+            "lignes_attendues": 75475,
+            "lignes_apres": 75475,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:36:56.535440+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:36:20.079758+00:00",
+      "ajouts_confirmes": 2
     },
     "contexte:207cb0b7a4e6e4c2d5390a71": {
       "nom": "OREGON TRAIL",
@@ -105733,12 +105762,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2228,
-    "cibles_restantes": 356,
+    "cibles_completees": 2230,
+    "cibles_restantes": 354,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 701,
+    "travaux_distincts_restants": 700,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 292,
+    "carrieres_distinctes_a_completer": 291,
     "identifiants_sans_carriere_complete": 24,
     "contextes_distincts_sans_identifiant": 266,
     "noms_distincts_sans_identifiant": 266,
@@ -105746,8 +105775,8 @@
     "identites_non_resolues": 324,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 23090,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 23092,
     "tentatives_collecte": 5,
     "captures_validees": 5,
     "captures_partielles": 0,
@@ -105755,7 +105784,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T01:32:43.801746+00:00",
-  "maj_utc": "2026-12-04T01:36:20.541788+00:00",
+  "maj_utc": "2026-12-04T01:36:56.564334+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -107839,11 +107868,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T01:32:43.801746+00:00",
-    "controle_utc": "2026-12-04T01:36:20.541788+00:00",
+    "controle_utc": "2026-12-04T01:36:56.564334+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
-    "chevaux_confirmes_sheets": 4,
-    "performances_ajoutees_et_confirmees_sheets": 12,
+    "chevaux_confirmes_sheets": 5,
+    "performances_ajoutees_et_confirmees_sheets": 14,
     "requetes_http_geny": 84,
     "requetes_geny_par_ressource": {
       "document": 5,
@@ -107858,8 +107887,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 26.3,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 83.05,
-    "carrieres_publiees_par_heure_cycle": 66.44,
+    "carrieres_validees_par_heure_cycle": 71.21,
+    "carrieres_publiees_par_heure_cycle": 71.21,
     "refus_geny": {
       "403": 0,
       "429": 0
