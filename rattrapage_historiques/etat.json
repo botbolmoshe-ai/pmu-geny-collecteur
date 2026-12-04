@@ -44890,7 +44890,7 @@
       "course_url": "https://www.geny.com/course/1698536/partants-pronostics",
       "numero": "8",
       "engagement": "2026-11-15_R11C8",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R11C8",
@@ -44917,7 +44917,32 @@
       "nombre_performances": 57,
       "nombre_annonce_geny": 57,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 57,
+          "cellules_actualisees": 0,
+          "lignes_source": 57,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 57,
+            "lignes_avant": 73322,
+            "cles_avant": 73322,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7333,
+            "import_initial_explicite": false,
+            "lignes_attendues": 73379,
+            "lignes_apres": 73379,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T00:32:28.836748+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T00:31:49.328134+00:00",
+      "ajouts_confirmes": 57
     },
     "contexte:3e84c72744b981e3cc333f28": {
       "nom": "KALINE DE COSSE",
@@ -66316,9 +66341,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R11C8",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|CHARTRES|R11C8",
       "numero": "8",
       "numero_reconcilie_depuis_snapshot": true,
@@ -66342,7 +66367,11 @@
         "preuve_course_utc": "2026-12-04T00:30:53.791403+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T00:31:49.328134+00:00",
+      "historique_complet_au_utc": "2026-12-04T00:31:49.328134+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:9af22b5c45d0339081d5c62d": {
       "nom": "KALINE DE COSSE",
@@ -102215,12 +102244,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2108,
-    "cibles_restantes": 476,
+    "cibles_completees": 2110,
+    "cibles_restantes": 474,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 761,
+    "travaux_distincts_restants": 760,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 352,
+    "carrieres_distinctes_a_completer": 351,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 340,
     "noms_distincts_sans_identifiant": 339,
@@ -102228,8 +102257,8 @@
     "identites_non_resolues": 459,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 20939,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 20996,
     "tentatives_collecte": 20,
     "captures_validees": 20,
     "captures_partielles": 0,
@@ -102237,7 +102266,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:14:53.169824+00:00",
-  "maj_utc": "2026-12-04T00:31:50.446621+00:00",
+  "maj_utc": "2026-12-04T00:32:28.864025+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -104321,11 +104350,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:14:53.169824+00:00",
-    "controle_utc": "2026-12-04T00:31:50.446621+00:00",
+    "controle_utc": "2026-12-04T00:32:28.864025+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 20,
-    "chevaux_confirmes_sheets": 19,
-    "performances_ajoutees_et_confirmees_sheets": 803,
+    "chevaux_confirmes_sheets": 20,
+    "performances_ajoutees_et_confirmees_sheets": 860,
     "requetes_http_geny": 176,
     "requetes_geny_par_ressource": {
       "document": 22,
@@ -104340,8 +104369,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 124.29,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 70.78,
-    "carrieres_publiees_par_heure_cycle": 67.24,
+    "carrieres_validees_par_heure_cycle": 68.2,
+    "carrieres_publiees_par_heure_cycle": 68.2,
     "refus_geny": {
       "403": 0,
       "429": 0
