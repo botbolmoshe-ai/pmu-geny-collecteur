@@ -27,6 +27,26 @@ class AvisGenyWorkflowTests(unittest.TestCase):
         self.assertEqual(prochaine_tache(state, now, {}, phase='acquisition', inclure_avis=True),
                          (None, 'COOLDOWN'))
 
+    def test_w02_visite_les_fiches_inconnues_avant_de_relire_les_avis_du_meme_jour(self):
+        now = datetime(2026, 12, 4, 15, tzinfo=timezone.utc)
+        common = {'geny': {'id': '12345'}}
+        state = {'chevaux': {
+            'commentaire_j': common | {'avis_geny_a_collecter': 'COMMENTAIRE_MANQUANT',
+                                       'depart_a_venir_utc': '2026-12-04T20:00:00+00:00'},
+            'commentaire': common | {'avis_geny_a_collecter': 'COMMENTAIRE_MANQUANT',
+                                     'depart_a_venir_utc': '2026-12-05T12:23:00+00:00'},
+            'statut_a_revoir': common | {'avis_geny_a_collecter': 'STATUT_A_REVERIFIER',
+                                         'depart_a_venir_utc': '2026-12-05T12:30:00+00:00'},
+            'premiere_lecture': common | {'avis_geny_a_collecter': 'STATUT_A_LIRE',
+                                           'depart_a_venir_utc': '2026-12-05T15:00:00+00:00'},
+        }}
+        tentatives = {}
+        for cle in ('commentaire_j', 'premiere_lecture', 'statut_a_revoir', 'commentaire'):
+            with self.subTest(cle=cle):
+                self.assertEqual(prochaine_tache(state, now, tentatives, phase='acquisition',
+                                                  inclure_avis=True), (cle, 'AVIS'))
+                tentatives['AVIS', cle] = 1
+
     def test_w02_transmet_uniquement_identite_et_avis_valides(self):
         engine = Mock()
         tab = 'Courses & Prévisions'

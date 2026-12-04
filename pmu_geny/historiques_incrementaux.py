@@ -328,12 +328,14 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
         if not inclure_avis or state['chevaux'][cle]['motif_actualisation'] == 'HISTORIQUE_ABSENT_OU_NON_DATE':
             return cle, 'COLLECTE'
     if inclure_avis:
-        avis = [(h['depart_a_venir_utc'], cle) for cle, h in state['chevaux'].items()
-                if h.get('avis_geny_a_collecter') and h.get('geny')
+        priorites_avis = {'STATUT_A_LIRE': 0, 'STATUT_A_REVERIFIER': 1, 'COMMENTAIRE_MANQUANT': 2}
+        avis = [(depart.astimezone(PARIS).date(), priorites_avis.get(motif, 0), depart, cle)
+                for cle, h in state['chevaux'].items()
+                if (motif := h.get('avis_geny_a_collecter')) and h.get('geny')
                 and (depart := instant(h.get('depart_a_venir_utc'))) and depart > now
                 and not attempts.get(('AVIS', cle)) and not attempts.get(('COLLECTE', cle))]
         if avis:
-            return min(avis)[1], 'AVIS'
+            return min(avis)[-1], 'AVIS'
     if candidates:
         return min(candidates)[1], 'COLLECTE'
     return None, 'TERMINE'
