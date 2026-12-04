@@ -53878,9 +53878,9 @@
       "course_url": "https://www.geny.com/course/1698683/partants-pronostics",
       "numero": "7",
       "engagement": "2026-11-15_R4C8",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C8",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2022,
@@ -53899,7 +53899,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:1d88c03c27164ba37a47e9ac",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:1d88c03c27164ba37a47e9ac"
+      "autre_contexte_meme_nom": "contexte:1d88c03c27164ba37a47e9ac",
+      "rattrapage_complet_au_utc": "2026-12-04T02:10:39.447696+00:00",
+      "historique_complet_au_utc": "2026-12-04T02:10:39.447696+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:38321054a07840b9762ac4cc": {
       "nom": "MISTRAL D'HERMES",
@@ -78382,7 +78386,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C8",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C8",
@@ -78412,7 +78416,32 @@
       "nombre_performances": 13,
       "nombre_annonce_geny": 13,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 13,
+          "cellules_actualisees": 0,
+          "lignes_source": 13,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 13,
+            "lignes_avant": 76281,
+            "cles_avant": 76281,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7629,
+            "import_initial_explicite": false,
+            "lignes_attendues": 76294,
+            "lignes_apres": 76294,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T02:11:09.654367+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T02:10:39.447696+00:00",
+      "ajouts_confirmes": 13
     },
     "contexte:55befe3c04aff27e93ecbe30": {
       "nom": "MISTRAL D'HERMES",
@@ -107655,12 +107684,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2291,
-    "cibles_restantes": 293,
+    "cibles_completees": 2293,
+    "cibles_restantes": 291,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 663,
+    "travaux_distincts_restants": 662,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 254,
+    "carrieres_distinctes_a_completer": 253,
     "identifiants_sans_carriere_complete": 17,
     "contextes_distincts_sans_identifiant": 236,
     "noms_distincts_sans_identifiant": 236,
@@ -107668,8 +107697,8 @@
     "identites_non_resolues": 264,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 23898,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 23911,
     "tentatives_collecte": 5,
     "captures_validees": 5,
     "captures_partielles": 0,
@@ -107677,7 +107706,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T02:07:27.695044+00:00",
-  "maj_utc": "2026-12-04T02:10:39.849026+00:00",
+  "maj_utc": "2026-12-04T02:11:09.672736+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -109576,11 +109605,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T02:07:27.695044+00:00",
-    "controle_utc": "2026-12-04T02:10:39.849026+00:00",
+    "controle_utc": "2026-12-04T02:11:09.672736+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
-    "chevaux_confirmes_sheets": 4,
-    "performances_ajoutees_et_confirmees_sheets": 70,
+    "chevaux_confirmes_sheets": 5,
+    "performances_ajoutees_et_confirmees_sheets": 83,
     "requetes_http_geny": 84,
     "requetes_geny_par_ressource": {
       "document": 5,
@@ -109595,8 +109624,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 25.08,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 93.67,
-    "carrieres_publiees_par_heure_cycle": 74.94,
+    "carrieres_validees_par_heure_cycle": 81.09,
+    "carrieres_publiees_par_heure_cycle": 81.09,
     "refus_geny": {
       "403": 0,
       "429": 0
