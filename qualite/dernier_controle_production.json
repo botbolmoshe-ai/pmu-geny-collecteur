@@ -1,19 +1,15 @@
 {
-  "controle_utc": "2026-12-04T20:03:14.518258+00:00",
+  "controle_utc": "2026-12-04T21:47:24.671315+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-04T20:02:33.211402+00:00",
+    "plan_utc": "2026-12-04T21:47:02.418850+00:00",
     "date": "2026-12-04",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "PREPARATION_J1",
+    "mode": "RAPPROCHEMENT",
     "date_preparation": null,
-    "preparation_j1": {
-      "date": "2026-12-05",
-      "creneau": "2026-12-04T21:00:00+01:00",
-      "controle_21h": true
-    },
+    "preparation_j1": null,
     "date_bilan": null,
     "global_du": false,
     "secours_pmu": true,
@@ -21,13 +17,26 @@
     "selection": [],
     "prochain_jalon_utc": null,
     "jalons_dus": [],
-    "rapprochements_dus": [],
-    "prochain_rapprochement_utc": "2026-12-04T21:46:00+00:00",
-    "prochain_besoin_utc": "2026-12-04T21:46:00+00:00"
+    "rapprochements_dus": [
+      {
+        "reunion": "2026-12-04_R1",
+        "date": "2026-12-04",
+        "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+        "echeance": "2026-12-04T21:46:00+00:00"
+      }
+    ],
+    "prochain_rapprochement_utc": "2026-12-05T16:45:00+00:00",
+    "prochain_besoin_utc": "2026-12-05T16:45:00+00:00"
   },
   "courses": [],
   "erreurs": [],
-  "rapprochements": [],
+  "rapprochements": [
+    {
+      "reunion": "2026-12-04_R1",
+      "statut": "DIFFERE_DEPART_REPORTE",
+      "prochaine_echeance_utc": "2026-12-04T21:48:00+00:00"
+    }
+  ],
   "jalons_quotidiens": {
     "date": "2026-12-04",
     "version_jalons": "H3_H2_QUOTIDIENS",
@@ -123,6 +132,5 @@
     },
     "reference_utc": "2026-12-04T15:20:00+00:00"
   },
-  "ipr_jalons_figes": {},
   "ipr_controle": "INDISPONIBLE"
 }
