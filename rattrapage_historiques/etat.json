@@ -50454,9 +50454,9 @@
       "course_url": "https://www.geny.com/course/1698681/partants-pronostics",
       "numero": "10",
       "engagement": "2026-11-15_R4C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C2",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2020,
@@ -50476,7 +50476,11 @@
         "preuve_course_utc": "2026-12-04T01:47:09.201050+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T01:52:01.530634+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:52:01.530634+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:66920a543411c40af3d1e9cc": {
       "nom": "KOALA DES ARCS",
@@ -74221,7 +74225,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C2",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C2",
@@ -74252,7 +74256,32 @@
       "nombre_performances": 34,
       "nombre_annonce_geny": 34,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 34,
+          "cellules_actualisees": 0,
+          "lignes_source": 34,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 34,
+            "lignes_avant": 75972,
+            "cles_avant": 75972,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7598,
+            "import_initial_explicite": false,
+            "lignes_attendues": 76006,
+            "lignes_apres": 76006,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:52:38.475546+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:52:01.530634+00:00",
+      "ajouts_confirmes": 34
     },
     "contexte:54f2dfc47590312445e582c6": {
       "nom": "KOALA DES ARCS",
@@ -106561,12 +106590,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2257,
-    "cibles_restantes": 327,
+    "cibles_completees": 2259,
+    "cibles_restantes": 325,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 680,
+    "travaux_distincts_restants": 679,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 271,
+    "carrieres_distinctes_a_completer": 270,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 259,
     "noms_distincts_sans_identifiant": 259,
@@ -106574,8 +106603,8 @@
     "identites_non_resolues": 310,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 23589,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 23623,
     "tentatives_collecte": 25,
     "captures_validees": 25,
     "captures_partielles": 0,
@@ -106583,7 +106612,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T01:32:43.801746+00:00",
-  "maj_utc": "2026-12-04T01:52:02.361778+00:00",
+  "maj_utc": "2026-12-04T01:52:38.506692+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -108667,11 +108696,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T01:32:43.801746+00:00",
-    "controle_utc": "2026-12-04T01:52:02.361778+00:00",
+    "controle_utc": "2026-12-04T01:52:38.506692+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 25,
-    "chevaux_confirmes_sheets": 24,
-    "performances_ajoutees_et_confirmees_sheets": 511,
+    "chevaux_confirmes_sheets": 25,
+    "performances_ajoutees_et_confirmees_sheets": 545,
     "requetes_http_geny": 214,
     "requetes_geny_par_ressource": {
       "document": 27,
@@ -108686,8 +108715,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 139.54,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 77.68,
-    "carrieres_publiees_par_heure_cycle": 74.58,
+    "carrieres_validees_par_heure_cycle": 75.33,
+    "carrieres_publiees_par_heure_cycle": 75.33,
     "refus_geny": {
       "403": 0,
       "429": 0
