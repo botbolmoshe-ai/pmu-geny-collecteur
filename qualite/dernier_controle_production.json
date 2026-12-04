@@ -1,52 +1,33 @@
 {
-  "controle_utc": "2026-12-04T19:24:56.982195+00:00",
+  "controle_utc": "2026-12-04T19:34:06.019747+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-04T19:24:00.016712+00:00",
+    "plan_utc": "2026-12-04T19:33:32.123252+00:00",
     "date": "2026-12-04",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "RAPPROCHEMENT",
-    "date_preparation": "2026-12-04",
-    "preparation_j1": null,
+    "mode": "PREPARATION_J1",
+    "date_preparation": null,
+    "preparation_j1": {
+      "date": "2026-12-05",
+      "creneau": "2026-12-04T20:30:00+01:00",
+      "controle_21h": false
+    },
     "date_bilan": null,
-    "global_du": false,
+    "global_du": true,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-04T15:20:00+00:00",
     "selection": [],
     "prochain_jalon_utc": null,
     "jalons_dus": [],
-    "rapprochements_dus": [
-      {
-        "reunion": "2026-12-04_R5",
-        "date": "2026-12-04",
-        "hippodrome": "HIPPODROME DE MAUQUENCHY",
-        "echeance": "2026-12-04T19:24:00+00:00"
-      }
-    ],
+    "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2026-12-04T21:46:00+00:00",
-    "prochain_besoin_utc": "2026-12-04T19:30:00+00:00"
+    "prochain_besoin_utc": "2026-12-04T20:15:00+00:00"
   },
   "courses": [],
   "erreurs": [],
-  "rapprochements": [
-    {
-      "lecture_confirmee": true,
-      "reunion": "2026-12-04_R5",
-      "echeance": "2026-12-04T19:24:00+00:00",
-      "declenchement_utc": "2026-12-04T19:24:01.925189+00:00",
-      "statut": "COMPLET",
-      "arrivees_a_reprendre": [],
-      "publication_sheets_utc": "2026-12-04T19:24:56.877050+00:00",
-      "premiere_lecture_sheets_utc": "2026-12-04T19:24:56.877050+00:00",
-      "hippodrome": "HIPPODROME DE MAUQUENCHY",
-      "fin_utc": "2026-12-04T19:24:07.584402+00:00",
-      "dernier_demarrage_utc": "2026-12-04T19:24:01.925189+00:00",
-      "retard_declenchement_secondes": 1.925189,
-      "prochaine_reprise_utc": null
-    }
-  ],
+  "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-04",
     "version_jalons": "H3_H2_QUOTIDIENS",
@@ -142,5 +123,6 @@
     },
     "reference_utc": "2026-12-04T15:20:00+00:00"
   },
+  "ipr_jalons_figes": {},
   "ipr_controle": "INDISPONIBLE"
 }
