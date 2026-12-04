@@ -6171,7 +6171,7 @@
       "historique_complet_au_utc": "2026-11-13T09:15:05.513015+00:00",
       "derniere_performance_date": "2026-11-12",
       "nombre_performances": 14,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2845424",
         "nom": "MUZE MAKER",
@@ -6192,6 +6192,17 @@
       "dernier_avis_geny": {
         "engagement": "2026-12-05_R1C6",
         "utc": "2026-12-04T16:21:28.997441+00:00"
+      },
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-05T01:44:48.491932+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-04T19:44:48.491943+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2845424/1796413483562366431/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702731/partants-pronostics"
       }
     },
     "2846221": {
@@ -163813,13 +163824,13 @@
     }
   },
   "passage_utc": "2026-12-04T19:33:45.580037+00:00",
-  "maj_utc": "2026-12-04T19:44:41.124287+00:00",
+  "maj_utc": "2026-12-04T19:44:48.514741+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 20,
+    "tentatives_collecte": 21,
     "captures_validees": 20,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4056
   },
@@ -164416,26 +164427,26 @@
   "sync_kpi_utc": "2026-12-04T19:31:38.205057+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T19:33:45.580037+00:00",
-    "controle_utc": "2026-12-04T19:44:41.124287+00:00",
+    "controle_utc": "2026-12-04T19:44:48.514741+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 20,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 369,
+    "requetes_http_geny": 374,
     "requetes_geny_par_ressource": {
-      "document": 24,
+      "document": 25,
       "stylesheet": 2,
       "script": 245,
       "font": 15,
-      "fetch": 40,
-      "image": 43
+      "fetch": 42,
+      "image": 45
     },
-    "ressources_geny_servies_du_cache_http": 1095,
+    "ressources_geny_servies_du_cache_http": 1152,
     "attente_inter_chevaux_secondes": 423.82,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 106.13,
+    "duree_acces_geny_secondes": 111.01,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 109.83,
+    "carrieres_validees_par_heure_cycle": 108.61,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -164446,9 +164457,9 @@
       "429": 0
     },
     "avis_geny_tentes": 4,
-    "avis_geny_collectes": 20,
+    "avis_geny_collectes": 21,
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "VALIDEE",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
