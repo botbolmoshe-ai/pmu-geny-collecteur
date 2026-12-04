@@ -45691,7 +45691,7 @@
       "course_url": "https://www.geny.com/course/1698674/partants-pronostics",
       "numero": "1",
       "engagement": "2026-11-15_R3C2",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C2",
@@ -45718,7 +45718,32 @@
       "nombre_performances": 8,
       "nombre_annonce_geny": 8,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 8,
+          "cellules_actualisees": 0,
+          "lignes_source": 8,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 8,
+            "lignes_avant": 73551,
+            "cles_avant": 73551,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7356,
+            "import_initial_explicite": false,
+            "lignes_attendues": 73559,
+            "lignes_apres": 73559,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T00:42:15.660739+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T00:41:37.343571+00:00",
+      "ajouts_confirmes": 8
     },
     "contexte:ef20c47463456fd13ff63eab": {
       "nom": "NEW D'ARAC",
@@ -67364,9 +67389,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C2",
       "numero": "1",
       "numero_reconcilie_depuis_snapshot": true,
@@ -67390,7 +67415,11 @@
         "preuve_course_utc": "2026-12-04T00:38:51.120959+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T00:41:37.343571+00:00",
+      "historique_complet_au_utc": "2026-12-04T00:41:37.343571+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:adf63fff039112a0c70893b7": {
       "nom": "NEW D'ARAC",
@@ -102849,12 +102878,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2130,
-    "cibles_restantes": 454,
+    "cibles_completees": 2132,
+    "cibles_restantes": 452,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 750,
+    "travaux_distincts_restants": 749,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 341,
+    "carrieres_distinctes_a_completer": 340,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 329,
     "noms_distincts_sans_identifiant": 328,
@@ -102862,8 +102891,8 @@
     "identites_non_resolues": 437,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 21168,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 21176,
     "tentatives_collecte": 31,
     "captures_validees": 31,
     "captures_partielles": 0,
@@ -102871,7 +102900,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:14:53.169824+00:00",
-  "maj_utc": "2026-12-04T00:41:37.885440+00:00",
+  "maj_utc": "2026-12-04T00:42:15.692463+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -104955,11 +104984,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:14:53.169824+00:00",
-    "controle_utc": "2026-12-04T00:41:37.885440+00:00",
+    "controle_utc": "2026-12-04T00:42:15.692463+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 31,
-    "chevaux_confirmes_sheets": 30,
-    "performances_ajoutees_et_confirmees_sheets": 1032,
+    "chevaux_confirmes_sheets": 31,
+    "performances_ajoutees_et_confirmees_sheets": 1040,
     "requetes_http_geny": 250,
     "requetes_geny_par_ressource": {
       "document": 37,
@@ -104974,8 +105003,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 186.41,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 69.55,
-    "carrieres_publiees_par_heure_cycle": 67.3,
+    "carrieres_validees_par_heure_cycle": 67.94,
+    "carrieres_publiees_par_heure_cycle": 67.94,
     "refus_geny": {
       "403": 0,
       "429": 0
