@@ -53746,9 +53746,9 @@
       "course_url": "https://www.geny.com/course/1698683/partants-pronostics",
       "numero": "4",
       "engagement": "2026-11-15_R4C8",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C8",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2022,
@@ -53767,7 +53767,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:0dd404906790c72f4b8baea0",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:0dd404906790c72f4b8baea0"
+      "autre_contexte_meme_nom": "contexte:0dd404906790c72f4b8baea0",
+      "rattrapage_complet_au_utc": "2026-12-04T02:10:01.352147+00:00",
+      "historique_complet_au_utc": "2026-12-04T02:10:01.352147+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:d89eb1e163c319b184a610f2": {
       "nom": "MARQUISE DARLING",
@@ -78222,7 +78226,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C8",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C8",
@@ -78252,7 +78256,32 @@
       "nombre_performances": 23,
       "nombre_annonce_geny": 23,
       "erreur": "",
-      "derniere_performance_date": "2026-11-25"
+      "derniere_performance_date": "2026-11-25",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 23,
+          "cellules_actualisees": 0,
+          "lignes_source": 23,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 23,
+            "lignes_avant": 76258,
+            "cles_avant": 76258,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7626,
+            "import_initial_explicite": false,
+            "lignes_attendues": 76281,
+            "lignes_apres": 76281,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T02:10:29.494632+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T02:10:01.352147+00:00",
+      "ajouts_confirmes": 23
     },
     "contexte:a0d96851b9fd8205ff7f8b17": {
       "nom": "MARQUISE DARLING",
@@ -107619,12 +107648,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2289,
-    "cibles_restantes": 295,
+    "cibles_completees": 2291,
+    "cibles_restantes": 293,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 664,
+    "travaux_distincts_restants": 663,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 255,
+    "carrieres_distinctes_a_completer": 254,
     "identifiants_sans_carriere_complete": 18,
     "contextes_distincts_sans_identifiant": 236,
     "noms_distincts_sans_identifiant": 236,
@@ -107632,8 +107661,8 @@
     "identites_non_resolues": 264,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 23875,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 23898,
     "tentatives_collecte": 4,
     "captures_validees": 4,
     "captures_partielles": 0,
@@ -107641,7 +107670,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T02:07:27.695044+00:00",
-  "maj_utc": "2026-12-04T02:10:01.799933+00:00",
+  "maj_utc": "2026-12-04T02:10:29.512707+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -109540,11 +109569,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T02:07:27.695044+00:00",
-    "controle_utc": "2026-12-04T02:10:01.799933+00:00",
+    "controle_utc": "2026-12-04T02:10:29.512707+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
-    "chevaux_confirmes_sheets": 3,
-    "performances_ajoutees_et_confirmees_sheets": 47,
+    "chevaux_confirmes_sheets": 4,
+    "performances_ajoutees_et_confirmees_sheets": 70,
     "requetes_http_geny": 79,
     "requetes_geny_par_ressource": {
       "document": 4,
@@ -109559,8 +109588,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 20.1,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 93.44,
-    "carrieres_publiees_par_heure_cycle": 70.08,
+    "carrieres_validees_par_heure_cycle": 79.2,
+    "carrieres_publiees_par_heure_cycle": 79.2,
     "refus_geny": {
       "403": 0,
       "429": 0
