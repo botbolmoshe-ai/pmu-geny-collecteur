@@ -32487,7 +32487,7 @@
       ],
       "engagement": "2026-11-14_R3C3",
       "sync": "SANS_MODIFICATION",
-      "collecte": "LIEN_GENY_A_RESOUDRE",
+      "collecte": "A_REPRENDRE",
       "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
       "numero": "7",
       "numero_reconcilie_depuis_snapshot": true,
@@ -32498,7 +32498,23 @@
       "course_url": "",
       "recherche_geny_par_nom": true,
       "course_geny_deja_lue": false,
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-11T23:47:06.104941+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-04T23:47:06.104957+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/contexte_3787e7b092ca851cf35a2057/1796428026104766170/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-04T23:47:05.926415+00:00",
+        "reprise_utc": "2026-12-11T23:47:06.104941+00:00"
+      }
     },
     "contexte:b7c87057948267253730b008": {
       "nom": "MATIGNON",
@@ -116165,18 +116181,18 @@
     "noms_distincts_sans_identifiant": 39,
     "identifiants_geny_distincts": 1866,
     "identites_non_resolues": 65,
-    "liens_a_resoudre": 51,
+    "liens_a_resoudre": 50,
     "identites_a_verifier": 0,
     "synchronisations_en_attente": 0,
     "ajouts_confirmes": 29468,
-    "tentatives_collecte": 22,
+    "tentatives_collecte": 23,
     "captures_validees": 10,
     "captures_partielles": 0,
-    "collectes_rejetees": 12
+    "collectes_rejetees": 13
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T23:36:55.754499+00:00",
-  "maj_utc": "2026-12-04T23:47:01.010894+00:00",
+  "maj_utc": "2026-12-04T23:47:06.105002+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -118271,7 +118287,7 @@
     "contexte:ff71c25bacaddae94155e27e",
     "contexte:ff93bab408c2aad3bdd343f5"
   ],
-  "collecte_tentee_utc": "2026-12-04T23:47:00.826311+00:00",
+  "collecte_tentee_utc": "2026-12-04T23:47:05.926421+00:00",
   "dernier_creneau_reserve_utc": "2026-11-19T20:07:22.244110+00:00",
   "controle_ordonnancement_utc": "2026-12-04T23:26:57.843698+00:00",
   "sync_kpi_utc": "2026-12-04T23:26:55.305697+00:00",
@@ -118295,7 +118311,7 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T23:36:55.754499+00:00",
-    "controle_utc": "2026-12-04T23:47:01.010894+00:00",
+    "controle_utc": "2026-12-04T23:47:06.105002+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 10,
     "chevaux_confirmes_sheets": 10,
@@ -118314,8 +118330,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 56.15,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 59.48,
-    "carrieres_publiees_par_heure_cycle": 59.48,
+    "carrieres_validees_par_heure_cycle": 58.98,
+    "carrieres_publiees_par_heure_cycle": 58.98,
     "refus_geny": {
       "403": 0,
       "429": 0
