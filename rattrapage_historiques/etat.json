@@ -49680,7 +49680,7 @@
       "course_url": "https://www.geny.com/course/1698682/partants-pronostics",
       "numero": "2",
       "engagement": "2026-11-15_R4C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C1",
@@ -49707,7 +49707,32 @@
       "nombre_performances": 3,
       "nombre_annonce_geny": 3,
       "erreur": "",
-      "derniere_performance_date": "2026-11-25"
+      "derniere_performance_date": "2026-11-25",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 3,
+          "cellules_actualisees": 0,
+          "lignes_source": 3,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 3,
+            "lignes_avant": 75458,
+            "cles_avant": 75458,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7546,
+            "import_initial_explicite": false,
+            "lignes_attendues": 75461,
+            "lignes_apres": 75461,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:28:26.516103+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:27:56.599720+00:00",
+      "ajouts_confirmes": 3
     },
     "contexte:d76b2338717061168c62cbb7": {
       "nom": "OLYMPE ETOILEE",
@@ -72998,9 +73023,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C1",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C1",
       "numero": "2",
       "numero_reconcilie_depuis_snapshot": true,
@@ -73024,7 +73049,11 @@
         "preuve_course_utc": "2026-12-04T01:25:44.920457+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T01:27:56.599720+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:27:56.599720+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:b8bfde067ed330c1c222f25a": {
       "nom": "OLYMPE ETOILEE",
@@ -105327,12 +105356,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2218,
-    "cibles_restantes": 366,
+    "cibles_completees": 2220,
+    "cibles_restantes": 364,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 706,
+    "travaux_distincts_restants": 705,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 297,
+    "carrieres_distinctes_a_completer": 296,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 285,
     "noms_distincts_sans_identifiant": 284,
@@ -105340,8 +105369,8 @@
     "identites_non_resolues": 349,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 23075,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 23078,
     "tentatives_collecte": 41,
     "captures_validees": 41,
     "captures_partielles": 0,
@@ -105349,7 +105378,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T01:27:57.018380+00:00",
+  "maj_utc": "2026-12-04T01:28:26.541991+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -107433,11 +107462,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T01:27:57.018380+00:00",
+    "controle_utc": "2026-12-04T01:28:26.541991+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 41,
-    "chevaux_confirmes_sheets": 40,
-    "performances_ajoutees_et_confirmees_sheets": 1865,
+    "chevaux_confirmes_sheets": 41,
+    "performances_ajoutees_et_confirmees_sheets": 1868,
     "requetes_http_geny": 315,
     "requetes_geny_par_ressource": {
       "document": 47,
@@ -107452,8 +107481,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 232.42,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 84.45,
-    "carrieres_publiees_par_heure_cycle": 82.39,
+    "carrieres_validees_par_heure_cycle": 83.05,
+    "carrieres_publiees_par_heure_cycle": 83.05,
     "refus_geny": {
       "403": 0,
       "429": 0
