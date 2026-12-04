@@ -33613,16 +33613,15 @@
       "course_url": "https://www.geny.com/course/1698470/partants-pronostics",
       "numero": "14",
       "engagement": "2026-11-14_R3C5",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-27_R5C3",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2016,
       "rapprochement_geny": "NOM_EXACT_ET_ID_GENY_CONFIRME",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": true,
-      "prochain_essai_utc": "2026-12-04T00:51:29.051867+00:00",
       "id": "2581659",
       "geny": {
         "id": "2581659",
@@ -33635,7 +33634,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:182c1c833aa54d3e528521ef",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:182c1c833aa54d3e528521ef"
+      "autre_contexte_meme_nom": "contexte:182c1c833aa54d3e528521ef",
+      "rattrapage_complet_au_utc": "2026-12-04T00:59:23.409240+00:00",
+      "historique_complet_au_utc": "2026-12-04T00:59:23.409240+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:2eecd953ca6bc14fac12e690": {
       "nom": "GEANT SARTHOIS",
@@ -55400,7 +55403,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C5",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C5",
@@ -55430,7 +55433,32 @@
       "nombre_performances": 100,
       "nombre_annonce_geny": 100,
       "erreur": "",
-      "derniere_performance_date": "2026-11-27"
+      "derniere_performance_date": "2026-11-27",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 100,
+          "cellules_actualisees": 0,
+          "lignes_source": 100,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 100,
+            "lignes_avant": 73593,
+            "cles_avant": 73593,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7360,
+            "import_initial_explicite": false,
+            "lignes_attendues": 73693,
+            "lignes_apres": 73693,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:00:02.471148+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T00:59:23.409240+00:00",
+      "ajouts_confirmes": 100
     },
     "contexte:ea140df2372207c120358a8a": {
       "nom": "GEANT SARTHOIS",
@@ -103330,12 +103358,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2138,
-    "cibles_restantes": 446,
+    "cibles_completees": 2140,
+    "cibles_restantes": 444,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 746,
+    "travaux_distincts_restants": 745,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 337,
+    "carrieres_distinctes_a_completer": 336,
     "identifiants_sans_carriere_complete": 24,
     "contextes_distincts_sans_identifiant": 312,
     "noms_distincts_sans_identifiant": 311,
@@ -103343,8 +103371,8 @@
     "identites_non_resolues": 403,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 21210,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 21310,
     "tentatives_collecte": 1,
     "captures_validees": 1,
     "captures_partielles": 0,
@@ -103352,7 +103380,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T00:59:24.686119+00:00",
+  "maj_utc": "2026-12-04T01:00:02.495720+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -105436,11 +105464,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T00:59:24.686119+00:00",
+    "controle_utc": "2026-12-04T01:00:02.495720+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
-    "chevaux_confirmes_sheets": 0,
-    "performances_ajoutees_et_confirmees_sheets": 0,
+    "chevaux_confirmes_sheets": 1,
+    "performances_ajoutees_et_confirmees_sheets": 100,
     "requetes_http_geny": 63,
     "requetes_geny_par_ressource": {
       "document": 1,
@@ -105455,8 +105483,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 7.03,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 101.52,
-    "carrieres_publiees_par_heure_cycle": 0.0,
+    "carrieres_validees_par_heure_cycle": 49.13,
+    "carrieres_publiees_par_heure_cycle": 49.13,
     "refus_geny": {
       "403": 0,
       "429": 0
