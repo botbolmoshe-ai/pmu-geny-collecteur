@@ -159585,7 +159585,20 @@
       "depart_a_venir_utc": "2026-12-05T12:30:00+00:00",
       "premier_depart_reunion_utc": "2026-12-05T12:30:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": true
+      "avis_geny_a_collecter": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-04T13:58:09.756156+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-04T07:58:09.756171+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2910346/1796371084967953135/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702558/partants-pronostics"
+      }
     },
     "2910349": {
       "nom": "OSCAR DE PERVENCHE",
@@ -160109,13 +160122,13 @@
     }
   },
   "passage_utc": "2026-12-04T07:55:12.806665+00:00",
-  "maj_utc": "2026-12-04T07:58:02.612288+00:00",
+  "maj_utc": "2026-12-04T07:58:09.783606+00:00",
   "bilan": {
     "chevaux_suivis": 4740,
-    "tentatives_collecte": 6,
+    "tentatives_collecte": 7,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "collectes_rejetees": 5,
+    "collectes_rejetees": 6,
     "synchronisations_en_attente": 30,
     "actualisations_en_attente": 4092
   },
@@ -161227,26 +161240,26 @@
   "sync_kpi_utc": "2026-12-04T07:53:41.908478+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T07:55:12.806665+00:00",
-    "controle_utc": "2026-12-04T07:58:02.612288+00:00",
+    "controle_utc": "2026-12-04T07:58:09.783606+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 78,
+    "requetes_http_geny": 81,
     "requetes_geny_par_ressource": {
-      "document": 6,
+      "document": 7,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 12,
+      "fetch": 14,
       "image": 3
     },
-    "ressources_geny_servies_du_cache_http": 280,
+    "ressources_geny_servies_du_cache_http": 336,
     "attente_inter_chevaux_secondes": 106.32,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 30.53,
+    "duree_acces_geny_secondes": 35.31,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 21.2,
+    "carrieres_validees_par_heure_cycle": 20.34,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
