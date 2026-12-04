@@ -38082,7 +38082,18 @@
       "course_geny_deja_lue": false,
       "cible_equivalente_a": "contexte:631b228699c442a17d99d3ba",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:631b228699c442a17d99d3ba"
+      "autre_contexte_meme_nom": "contexte:631b228699c442a17d99d3ba",
+      "id": "2845428",
+      "geny": {
+        "id": "2845428",
+        "nom": "Marata",
+        "url_geny": "https://www.geny.com/cheval/2845428-marata/course/1698230",
+        "nationalite_geny": "FR",
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve_course_utc": "2026-12-04T00:02:50.377244+00:00",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "preuve_identite": "COURSE_GENY_VERIFIEE"
     },
     "contexte:e9bf734c8c338cbfa59e26cc": {
       "nom": "MAYA NAY",
@@ -58855,9 +58866,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "A_FAIRE",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C4",
       "numero": "6",
       "numero_reconcilie_depuis_snapshot": true,
@@ -58877,7 +58888,16 @@
         "source_lien": "GENY_QUERY_PARTANTS",
         "preuve_course_utc": "2026-12-04T00:02:50.377244+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
-      }
+      },
+      "id": "2845428",
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "historique_complet_au_utc": "2026-12-04T00:05:26.180967+00:00",
+      "derniere_verification_utc": "2026-12-04T00:05:26.180967+00:00",
+      "prochaine_verification_utc": "2026-12-05T00:05:26.180967+00:00",
+      "nombre_performances": 25,
+      "nombre_annonce_geny": 25,
+      "erreur": "",
+      "derniere_performance_date": "2026-11-14"
     },
     "contexte:3c72e5388026a8452a942a7e": {
       "nom": "MAYA NAY",
@@ -100762,22 +100782,22 @@
     "historiques_ferrures_a_completer": 409,
     "carrieres_distinctes_a_completer": 381,
     "identifiants_sans_carriere_complete": 11,
-    "contextes_distincts_sans_identifiant": 370,
-    "noms_distincts_sans_identifiant": 369,
-    "identifiants_geny_distincts": 1536,
-    "identites_non_resolues": 506,
+    "contextes_distincts_sans_identifiant": 369,
+    "noms_distincts_sans_identifiant": 368,
+    "identifiants_geny_distincts": 1537,
+    "identites_non_resolues": 504,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 19943,
-    "tentatives_collecte": 35,
-    "captures_validees": 32,
+    "tentatives_collecte": 36,
+    "captures_validees": 33,
     "captures_partielles": 0,
     "collectes_rejetees": 3
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T23:42:37.749145+00:00",
-  "maj_utc": "2026-12-04T00:05:19.832761+00:00",
+  "maj_utc": "2026-12-04T00:05:26.602418+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -102842,7 +102862,7 @@
   "controle_ordonnancement_utc": "2026-12-03T23:37:56.613259+00:00",
   "sync_kpi_utc": "2026-12-03T23:37:54.550613+00:00",
   "causes_contextes_sans_geny": {
-    "AUCUNE_PREUVE_LOCALE_AVEC_COURSE": 329,
+    "AUCUNE_PREUVE_LOCALE_AVEC_COURSE": 328,
     "AUCUNE_PREUVE_LOCALE_SANS_COURSE": 41
   },
   "motif_ordonnancement": "HISTORIQUE_PARTANT_MANQUANT",
@@ -102861,27 +102881,27 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T23:42:37.749145+00:00",
-    "controle_utc": "2026-12-04T00:05:19.832761+00:00",
+    "controle_utc": "2026-12-04T00:05:26.602418+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 32,
+    "carrieres_completes_distinctes": 33,
     "chevaux_confirmes_sheets": 32,
     "performances_ajoutees_et_confirmees_sheets": 872,
-    "requetes_http_geny": 260,
+    "requetes_http_geny": 265,
     "requetes_geny_par_ressource": {
-      "document": 38,
+      "document": 39,
       "stylesheet": 2,
       "script": 70,
       "font": 3,
-      "fetch": 68,
-      "image": 79
+      "fetch": 70,
+      "image": 81
     },
-    "ressources_geny_servies_du_cache_http": 1981,
+    "ressources_geny_servies_du_cache_http": 2038,
     "attente_inter_chevaux_secondes": 113.05,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 170.68,
+    "duree_acces_geny_secondes": 175.41,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 84.58,
-    "carrieres_publiees_par_heure_cycle": 84.58,
+    "carrieres_validees_par_heure_cycle": 86.79,
+    "carrieres_publiees_par_heure_cycle": 84.16,
     "refus_geny": {
       "403": 0,
       "429": 0
@@ -102894,5 +102914,5 @@
     "avis_geny_collectes": 0,
     "prochain_acces_geny_utc": null
   },
-  "derniere_acquisition_validee_utc": "2026-12-04T00:04:48.431111+00:00"
+  "derniere_acquisition_validee_utc": "2026-12-04T00:05:26.180967+00:00"
 }
