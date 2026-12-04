@@ -159975,7 +159975,20 @@
       "depart_a_venir_utc": "2026-12-05T13:35:00+00:00",
       "premier_depart_reunion_utc": "2026-12-05T12:30:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": true
+      "avis_geny_a_collecter": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-04T14:02:40.226155+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-04T08:02:40.226169+00:00",
+        "statut": "DONNEES_INCOHERENTES",
+        "motifs": [
+          "LIGNES_IDENTIQUES_REPETEES:1"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2849295/1796371355249452076/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702557/partants-pronostics"
+      }
     },
     "2895497": {
       "nom": "NISABEL DIANA",
@@ -160239,13 +160252,13 @@
     }
   },
   "passage_utc": "2026-12-04T07:55:12.806665+00:00",
-  "maj_utc": "2026-12-04T08:02:32.884907+00:00",
+  "maj_utc": "2026-12-04T08:02:40.249618+00:00",
   "bilan": {
     "chevaux_suivis": 4740,
-    "tentatives_collecte": 16,
+    "tentatives_collecte": 17,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "collectes_rejetees": 15,
+    "collectes_rejetees": 16,
     "synchronisations_en_attente": 30,
     "actualisations_en_attente": 4092
   },
@@ -161357,26 +161370,26 @@
   "sync_kpi_utc": "2026-12-04T07:53:41.908478+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T07:55:12.806665+00:00",
-    "controle_utc": "2026-12-04T08:02:32.884907+00:00",
+    "controle_utc": "2026-12-04T08:02:40.249618+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 108,
+    "requetes_http_geny": 113,
     "requetes_geny_par_ressource": {
-      "document": 16,
+      "document": 17,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 32,
-      "image": 3
+      "fetch": 34,
+      "image": 5
     },
-    "ressources_geny_servies_du_cache_http": 840,
+    "ressources_geny_servies_du_cache_http": 897,
     "attente_inter_chevaux_secondes": 284.12,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 77.06,
+    "duree_acces_geny_secondes": 81.99,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 8.18,
+    "carrieres_validees_par_heure_cycle": 8.05,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
