@@ -16,10 +16,10 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from .audit_ml import groupes
-from .echeances_production import instant, lire, sauver
+from .echeances_production import PARIS, instant, lire, sauver
 from .experience_ml import matrix
 from .liaison_chevaux_v22 import nom_normalise
-from .ml_v19 import dataset, numeric
+from .ml_v19 import MODEL_SCHEMA, dataset, numeric
 from .performance_prospective import prevision_publiee
 from .rapprochement_reunions import podium_officiel
 from .statistiques_predictions import paired_interval, summary
@@ -57,7 +57,7 @@ def corpus(source, arrete):
     return admises, dict(rejets)
 
 
-def direct_apparie(source, cle, rows):
+def direct_apparie(source, cle, rows, *, disponible_au=None):
     dep = instant(rows[0]['depart'])
     releve = instant(rows[0]['observation_utc'])
     identites = {r['numero']: nom_normalise(r.get('nom') or '') for r in rows}
@@ -67,6 +67,7 @@ def direct_apparie(source, cle, rows):
         preuve = cert.get('versions', {}).get('direct', {})
         calc, publication = (instant(preuve.get(k)) for k in ('calcul_utc', 'publication_utc'))
         if not (calc and publication and releve <= calc <= publication < dep
+                and (disponible_au is None or publication <= disponible_au)
                 and instant(preuve.get('lecture_sheets_utc')) == publication
                 and instant(preuve.get('capture_partants_utc')) == releve):
             continue
@@ -111,6 +112,18 @@ def top3_hybride(ordre_direct, ordre_ml):
                                   key=lambda item: item[0] + rang_ml[item[1]])[:3]]
 
 
+def charger_modeles(modeles, sortie):
+    estimateurs = {}
+    for role, item in modeles.items():
+        fichier = sortie / item['fichier']
+        if (fichier.resolve().parent != sortie or item['schema'] != SCHEMA
+                or item['champs'] != list(CHAMPS) or empreinte(fichier) != item['modele_sha256']
+                or not instant(item['dernier_label_utc']) <= instant(item['fige_utc'])):
+            raise ValueError(f'Intégrité du modèle {role} non vérifiée')
+        estimateurs[role] = joblib.load(fichier)
+    return estimateurs
+
+
 def evaluer(source, admises, modeles, sortie, hybride_fige=None):
     archives = {}
     for cle, (rows, statuts_finaux) in admises.items():
@@ -134,14 +147,7 @@ def evaluer(source, admises, modeles, sortie, hybride_fige=None):
         }
         archives[cle] = (rows, disponibles, podium, datum, ordre_direct, releve)
 
-    estimateurs = {}
-    for role, item in modeles.items():
-        fichier = sortie / item['fichier']
-        if (fichier.resolve().parent != sortie or item['schema'] != SCHEMA
-                or item['champs'] != list(CHAMPS) or empreinte(fichier) != item['modele_sha256']
-                or not instant(item['dernier_label_utc']) <= instant(item['fige_utc'])):
-            raise ValueError(f'Intégrité du modèle {role} non vérifiée')
-        estimateurs[role] = joblib.load(fichier)
+    estimateurs = charger_modeles(modeles, sortie)
 
     details = {}
     for cle, (rows, disponibles, podium, datum, ordre_direct, releve) in archives.items():
@@ -180,6 +186,55 @@ def bilan(details):
                 ) if role == 'candidat' else None,
             }
     return mesures
+
+
+def prevoir_a_venir(source, sortie, modeles, arrete, hybride_fige):
+    """Archiver les prévisions qui peuvent être calculées avant départ."""
+    reference = modeles.get('reference')
+    if not reference:
+        return {}
+    modele_fige = instant(reference['fige_utc'])
+    jour = arrete.astimezone(PARIS).date().isoformat()
+    estimateur = None
+    previsions = {}
+    for path in sorted((source / 'ml' / 'instantanes').glob('*.json')):
+        if path.stem[:10] < jour:
+            continue
+        doc = lire(path)
+        depart, capture = instant(doc.get('depart')), instant(doc.get('capture_utc'))
+        observation = instant(doc.get('observation_utc') or doc.get('capture_utc'))
+        if not (depart and capture and observation and max(modele_fige, hybride_fige) < observation
+                <= capture <= arrete < depart and doc.get('features_schema') == MODEL_SCHEMA
+                and doc.get('source') == 'PMU_API_PARTICIPANTS' and not doc.get('np_non_verifies')
+                and f"{doc.get('date')}_{doc.get('code')}" == path.stem):
+            continue
+        chevaux = doc.get('chevaux') or []
+        if (len(chevaux) < 3 or any(not isinstance(h.get('numero'), int) or h['numero'] <= 0
+                or not isinstance(h.get('features'), dict)
+                or numeric(h['features'].get('discipline_montee')) != 0 for h in chevaux)
+                or len({h['numero'] for h in chevaux}) != len(chevaux)
+                or sum(numeric(h['features'].get(CHAMPS[0])) is not None for h in chevaux) < 3):
+            continue
+        rows = [{**h, 'depart': doc['depart'], 'observation_utc': observation.isoformat()} for h in chevaux]
+        direct = direct_apparie(source, path.stem, rows, disponible_au=arrete)
+        if not direct:
+            continue
+        phase, ordre_direct, preuve, hippodrome = direct
+        if estimateur is None:
+            estimateur = charger_modeles({'reference': reference}, sortie)['reference']
+        scores = estimateur.predict_proba(matrix(rows, CHAMPS))[:, 1]
+        ordre_ml = [n for _, n in sorted(zip(scores, (r['numero'] for r in rows)),
+                                         key=lambda p: (-p[0], p[1]))]
+        calcul = datetime.now(timezone.utc)
+        if calcul < depart:
+            previsions[path.stem] = {
+                'calcul_utc': calcul.isoformat(), 'observation_utc': observation.isoformat(),
+                'depart': doc['depart'], 'phase': phase, 'hippodrome': hippodrome,
+                'direct_sha256': preuve, 'reference_sha256': reference['modele_sha256'],
+                'hybride_version': VERSION_HYBRIDE, 'top3_direct': ordre_direct[:3],
+                'top3_ml': ordre_ml[:3], 'top3_hybride': top3_hybride(ordre_direct, ordre_ml),
+            }
+    return previsions
 
 
 def bilan_hybride(details, fige):
@@ -241,6 +296,8 @@ def executer(source, sortie, revision):
             modeles[role] = entrainer(lignes, identifiant, sortie, role)
             decision = f'{role.upper()}_FIGE'
     hybride = bilan_hybride(details, hybride_fige)
+    previsions = prevoir_a_venir(source, sortie, modeles, arrete, hybride_fige)
+    sauver(sortie / 'previsions_avant_depart.json', {'revision_pmu_data': revision, 'courses': previsions})
     sauver(sortie / 'etat.json', {'schema': SCHEMA, 'modeles': modeles,
                                 'hybride': {'version': VERSION_HYBRIDE, 'fige_utc': hybride['fige_utc']}})
     sauver(sortie / 'bilan.json', {
@@ -249,7 +306,7 @@ def executer(source, sortie, revision):
         'corpus': {'courses': len(admises), 'observations': len(lignes),
                    'courses_statuts_finaux': sum(st for _, st in admises.values()), 'rejets': rejets},
         'cohorte_minimale': TAILLE_COHORTE, 'mesures': mesures, 'courses': details,
-        'validation_hybride': hybride,
+        'validation_hybride': hybride, 'previsions_avant_depart': len(previsions),
         'candidat_remplace': precedent,
     })
     if precedent:

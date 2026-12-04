@@ -1,4 +1,5 @@
 from datetime import datetime
+from unittest.mock import patch
 import hashlib
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -6,7 +7,8 @@ import unittest
 
 from pmu_geny.echeances_production import sauver
 from pmu_geny.validation_ml_attele import (
-    CHAMPS, TAILLE_COHORTE, bilan_hybride, corpus, direct_apparie, entrainer, evaluer, top3_hybride,
+    CHAMPS, TAILLE_COHORTE, bilan_hybride, corpus, direct_apparie, entrainer, evaluer,
+    prevoir_a_venir, top3_hybride,
 )
 
 
@@ -62,6 +64,12 @@ class ValidationMLAtteleTest(unittest.TestCase):
             self.assertNotIn('top3_hybride', non_eligible)
             self.assertEqual(mesure['direct'], 3)
             self.assertEqual(mesure['reference_sha256'], modele['modele_sha256'])
+            avant_depart = datetime.fromisoformat('2026-12-01T11:00:00+00:00')
+            with patch('pmu_geny.validation_ml_attele.datetime') as horloge:
+                horloge.now.return_value = avant_depart
+                obtenu = prevoir_a_venir(source, sortie, {'reference': modele}, avant_depart, fige)
+            self.assertEqual(obtenu[cle]['top3_hybride'], mesure['top3_hybride'])
+            self.assertNotIn(cle, prevoir_a_venir(source, sortie, {'reference': modele}, now, fige))
             modele['fige_utc'] = observation
             self.assertEqual(evaluer(source, admises, {'reference': modele}, sortie), {})
 
