@@ -54017,9 +54017,9 @@
       "course_url": "https://www.geny.com/course/1698683/partants-pronostics",
       "numero": "11",
       "engagement": "2026-11-15_R4C8",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C8",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2022,
@@ -54038,7 +54038,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:5cbe678075b4cca14a86195f",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:5cbe678075b4cca14a86195f"
+      "autre_contexte_meme_nom": "contexte:5cbe678075b4cca14a86195f",
+      "rattrapage_complet_au_utc": "2026-12-04T02:17:23.759080+00:00",
+      "historique_complet_au_utc": "2026-12-04T02:17:23.759080+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:d4f4fc183f6f8c80fd99a6b4": {
       "nom": "MONEY DU CORTA",
@@ -78621,7 +78625,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C8",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C8",
@@ -78651,7 +78655,32 @@
       "nombre_performances": 19,
       "nombre_annonce_geny": 19,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 19,
+          "cellules_actualisees": 0,
+          "lignes_source": 19,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 19,
+            "lignes_avant": 76337,
+            "cles_avant": 76337,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7634,
+            "import_initial_explicite": false,
+            "lignes_attendues": 76356,
+            "lignes_apres": 76356,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T02:17:54.691419+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T02:17:23.759080+00:00",
+      "ajouts_confirmes": 19
     },
     "contexte:b6f8d547fc2aa0c27e26d0a2": {
       "nom": "MONEY DU CORTA",
@@ -107873,12 +107902,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2297,
-    "cibles_restantes": 287,
+    "cibles_completees": 2299,
+    "cibles_restantes": 285,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 660,
+    "travaux_distincts_restants": 659,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 251,
+    "carrieres_distinctes_a_completer": 250,
     "identifiants_sans_carriere_complete": 25,
     "contextes_distincts_sans_identifiant": 225,
     "noms_distincts_sans_identifiant": 225,
@@ -107886,8 +107915,8 @@
     "identites_non_resolues": 253,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 23954,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 23973,
     "tentatives_collecte": 2,
     "captures_validees": 2,
     "captures_partielles": 0,
@@ -107895,7 +107924,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T02:16:05.046837+00:00",
-  "maj_utc": "2026-12-04T02:17:24.239185+00:00",
+  "maj_utc": "2026-12-04T02:17:54.716379+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -109794,11 +109823,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T02:16:05.046837+00:00",
-    "controle_utc": "2026-12-04T02:17:24.239185+00:00",
+    "controle_utc": "2026-12-04T02:17:54.716379+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
-    "chevaux_confirmes_sheets": 1,
-    "performances_ajoutees_et_confirmees_sheets": 22,
+    "chevaux_confirmes_sheets": 2,
+    "performances_ajoutees_et_confirmees_sheets": 41,
     "requetes_http_geny": 68,
     "requetes_geny_par_ressource": {
       "document": 2,
@@ -109813,8 +109842,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 11.26,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 90.92,
-    "carrieres_publiees_par_heure_cycle": 45.46,
+    "carrieres_validees_par_heure_cycle": 65.65,
+    "carrieres_publiees_par_heure_cycle": 65.65,
     "refus_geny": {
       "403": 0,
       "429": 0
