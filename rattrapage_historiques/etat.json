@@ -47052,9 +47052,9 @@
       "course_url": "https://www.geny.com/course/1698676/partants-pronostics",
       "numero": "14",
       "engagement": "2026-11-15_R3C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C4",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2019,
@@ -47067,7 +47067,6 @@
         "utc": "2026-12-03T01:12:04.226929+00:00",
         "reprise_utc": "2026-12-03T01:42:04.226929+00:00"
       },
-      "prochain_essai_utc": "2026-12-03T01:42:04.226929+00:00",
       "cible_equivalente_a": "contexte:200de5069fe7d9b872b48c61",
       "partant_course_passee": true,
       "autre_contexte_meme_nom": "contexte:200de5069fe7d9b872b48c61",
@@ -47081,7 +47080,11 @@
         "preuve_course_utc": "2026-12-04T01:15:05.138562+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T01:17:14.435652+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:17:14.435652+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:cf04a58afe7a71af84af539e": {
       "nom": "JOURNEE A LA GRAVE",
@@ -69781,7 +69784,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C4",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C4",
@@ -69818,7 +69821,32 @@
       "nombre_performances": 49,
       "nombre_annonce_geny": 49,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 49,
+          "cellules_actualisees": 0,
+          "lignes_source": 49,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 49,
+            "lignes_avant": 74621,
+            "cles_avant": 74621,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7463,
+            "import_initial_explicite": false,
+            "lignes_attendues": 74670,
+            "lignes_apres": 74670,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:17:45.555362+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:17:14.435652+00:00",
+      "ajouts_confirmes": 49
     },
     "contexte:20f955548e8d544eede5444c": {
       "nom": "JOURNEE A LA GRAVE",
@@ -104482,12 +104510,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2188,
-    "cibles_restantes": 396,
+    "cibles_completees": 2190,
+    "cibles_restantes": 394,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 721,
+    "travaux_distincts_restants": 720,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 312,
+    "carrieres_distinctes_a_completer": 311,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 300,
     "noms_distincts_sans_identifiant": 299,
@@ -104495,8 +104523,8 @@
     "identites_non_resolues": 379,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 22238,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 22287,
     "tentatives_collecte": 26,
     "captures_validees": 26,
     "captures_partielles": 0,
@@ -104504,7 +104532,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T01:17:15.151456+00:00",
+  "maj_utc": "2026-12-04T01:17:45.580102+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -106588,11 +106616,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T01:17:15.151456+00:00",
+    "controle_utc": "2026-12-04T01:17:45.580102+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 26,
-    "chevaux_confirmes_sheets": 25,
-    "performances_ajoutees_et_confirmees_sheets": 1028,
+    "chevaux_confirmes_sheets": 26,
+    "performances_ajoutees_et_confirmees_sheets": 1077,
     "requetes_http_geny": 222,
     "requetes_geny_par_ressource": {
       "document": 30,
@@ -106607,8 +106635,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 145.87,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 84.63,
-    "carrieres_publiees_par_heure_cycle": 81.38,
+    "carrieres_validees_par_heure_cycle": 82.37,
+    "carrieres_publiees_par_heure_cycle": 82.37,
     "refus_geny": {
       "403": 0,
       "429": 0
