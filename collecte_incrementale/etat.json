@@ -154288,7 +154288,24 @@
       "depart_a_venir_utc": "2026-12-05T12:30:00+00:00",
       "premier_depart_reunion_utc": "2026-12-05T12:30:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": true
+      "avis_geny_a_collecter": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-11T06:11:22.366236+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-04T06:11:22.366255+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-05_R6C1_2/1796364682366022587/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-04T06:11:22.194962+00:00",
+        "reprise_utc": "2026-12-11T06:11:22.366236+00:00"
+      }
     },
     "2026-12-05_R6C1_3": {
       "nom": "OMEGALO",
@@ -155891,13 +155908,13 @@
     }
   },
   "passage_utc": "2026-12-04T06:06:56.743964+00:00",
-  "maj_utc": "2026-12-04T06:11:19.752001+00:00",
+  "maj_utc": "2026-12-04T06:11:22.366288+00:00",
   "bilan": {
     "chevaux_suivis": 4521,
-    "tentatives_collecte": 68,
+    "tentatives_collecte": 69,
     "captures_validees": 4,
     "captures_partielles": 0,
-    "collectes_rejetees": 64,
+    "collectes_rejetees": 65,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3942
   },
@@ -157224,7 +157241,7 @@
   "sync_kpi_utc": "2026-12-04T05:43:04.177857+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T06:06:56.743964+00:00",
-    "controle_utc": "2026-12-04T06:11:19.752001+00:00",
+    "controle_utc": "2026-12-04T06:11:22.366288+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
     "chevaux_confirmes_sheets": 0,
@@ -157243,7 +157260,7 @@
     "intervalle_inter_chevaux_secondes": 20,
     "duree_acces_geny_secondes": 25.0,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 54.75,
+    "carrieres_validees_par_heure_cycle": 54.21,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
