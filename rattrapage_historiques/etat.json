@@ -37839,16 +37839,33 @@
       "course_url": "https://www.geny.com/course/1698230/partants-pronostics",
       "numero": "1",
       "engagement": "2026-11-14_R8C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "A_FAIRE",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C4",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2022,
       "rapprochement_geny": "NON_ASSOCIE",
       "recherche_geny_par_nom": true,
       "course_geny_deja_lue": false,
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "geny": {
+        "id": "2827408",
+        "nom": "Megane de Valmont",
+        "url_geny": "https://www.geny.com/cheval/2827408-megane-de-valmont/course/1698230",
+        "nationalite_geny": "FR",
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "id": "2827408",
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "historique_complet_au_utc": "2026-12-04T00:02:54.310184+00:00",
+      "derniere_verification_utc": "2026-12-04T00:02:54.310184+00:00",
+      "prochaine_verification_utc": "2026-12-05T00:02:54.310184+00:00",
+      "nombre_performances": 17,
+      "nombre_annonce_geny": 17,
+      "erreur": "",
+      "derniere_performance_date": "2026-11-14"
     },
     "contexte:e40cefded533949d33cf14fe": {
       "nom": "MOLLY DEL GREEN",
@@ -58516,7 +58533,17 @@
       "course_geny_deja_lue": false,
       "cible_equivalente_a": "contexte:3127a59a4323657854fcd90c",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:3127a59a4323657854fcd90c"
+      "autre_contexte_meme_nom": "contexte:3127a59a4323657854fcd90c",
+      "id": "2827408",
+      "geny": {
+        "id": "2827408",
+        "nom": "Megane de Valmont",
+        "url_geny": "https://www.geny.com/cheval/2827408-megane-de-valmont/course/1698230",
+        "nationalite_geny": "FR",
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "preuve_identite": "COURSE_GENY_VERIFIEE"
     },
     "contexte:417c3ee83d04694b65712469": {
       "nom": "MOLLY DEL GREEN",
@@ -100523,22 +100550,22 @@
     "historiques_ferrures_a_completer": 409,
     "carrieres_distinctes_a_completer": 385,
     "identifiants_sans_carriere_complete": 11,
-    "contextes_distincts_sans_identifiant": 374,
-    "noms_distincts_sans_identifiant": 373,
-    "identifiants_geny_distincts": 1532,
-    "identites_non_resolues": 514,
+    "contextes_distincts_sans_identifiant": 373,
+    "noms_distincts_sans_identifiant": 372,
+    "identifiants_geny_distincts": 1533,
+    "identites_non_resolues": 512,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 19861,
-    "tentatives_collecte": 31,
-    "captures_validees": 28,
+    "tentatives_collecte": 32,
+    "captures_validees": 29,
     "captures_partielles": 0,
     "collectes_rejetees": 3
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T23:42:37.749145+00:00",
-  "maj_utc": "2026-12-04T00:02:47.244705+00:00",
+  "maj_utc": "2026-12-04T00:02:54.695489+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -102603,7 +102630,7 @@
   "controle_ordonnancement_utc": "2026-12-03T23:37:56.613259+00:00",
   "sync_kpi_utc": "2026-12-03T23:37:54.550613+00:00",
   "causes_contextes_sans_geny": {
-    "AUCUNE_PREUVE_LOCALE_AVEC_COURSE": 333,
+    "AUCUNE_PREUVE_LOCALE_AVEC_COURSE": 332,
     "AUCUNE_PREUVE_LOCALE_SANS_COURSE": 41
   },
   "motif_ordonnancement": "HISTORIQUE_PARTANT_MANQUANT",
@@ -102622,27 +102649,27 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T23:42:37.749145+00:00",
-    "controle_utc": "2026-12-04T00:02:47.244705+00:00",
+    "controle_utc": "2026-12-04T00:02:54.695489+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 28,
+    "carrieres_completes_distinctes": 29,
     "chevaux_confirmes_sheets": 28,
     "performances_ajoutees_et_confirmees_sheets": 790,
-    "requetes_http_geny": 229,
+    "requetes_http_geny": 243,
     "requetes_geny_par_ressource": {
-      "document": 32,
+      "document": 35,
       "stylesheet": 2,
-      "script": 65,
+      "script": 70,
       "font": 3,
-      "fetch": 60,
-      "image": 67
+      "fetch": 62,
+      "image": 71
     },
-    "ressources_geny_servies_du_cache_http": 1699,
+    "ressources_geny_servies_du_cache_http": 1810,
     "attente_inter_chevaux_secondes": 109.67,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 151.12,
+    "duree_acces_geny_secondes": 156.35,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 83.34,
-    "carrieres_publiees_par_heure_cycle": 83.34,
+    "carrieres_validees_par_heure_cycle": 85.79,
+    "carrieres_publiees_par_heure_cycle": 82.83,
     "refus_geny": {
       "403": 0,
       "429": 0
@@ -102655,5 +102682,5 @@
     "avis_geny_collectes": 0,
     "prochain_acces_geny_utc": null
   },
-  "derniere_acquisition_validee_utc": "2026-12-04T00:01:41.423928+00:00"
+  "derniere_acquisition_validee_utc": "2026-12-04T00:02:54.310184+00:00"
 }
