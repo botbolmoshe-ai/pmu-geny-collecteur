@@ -49780,9 +49780,9 @@
       "course_url": "https://www.geny.com/course/1698682/partants-pronostics",
       "numero": "6",
       "engagement": "2026-11-15_R4C1",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C1",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2024,
@@ -49802,7 +49802,11 @@
         "preuve_course_utc": "2026-12-04T01:25:44.920457+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T01:27:12.288321+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:27:12.288321+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:714cab107e8348a489ea3f49": {
       "nom": "OTTAWA DES RIOULTS",
@@ -73104,7 +73108,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C1",
@@ -73135,7 +73139,32 @@
       "nombre_performances": 5,
       "nombre_annonce_geny": 5,
       "erreur": "",
-      "derniere_performance_date": "2026-12-02"
+      "derniere_performance_date": "2026-12-02",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 5,
+          "cellules_actualisees": 0,
+          "lignes_source": 5,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 5,
+            "lignes_avant": 75453,
+            "cles_avant": 75453,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7546,
+            "import_initial_explicite": false,
+            "lignes_attendues": 75458,
+            "lignes_apres": 75458,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:27:46.211080+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:27:12.288321+00:00",
+      "ajouts_confirmes": 5
     },
     "contexte:bd80152c99beff33a6eff97a": {
       "nom": "OTTAWA DES RIOULTS",
@@ -105269,12 +105298,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2216,
-    "cibles_restantes": 368,
+    "cibles_completees": 2218,
+    "cibles_restantes": 366,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 707,
+    "travaux_distincts_restants": 706,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 298,
+    "carrieres_distinctes_a_completer": 297,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 286,
     "noms_distincts_sans_identifiant": 285,
@@ -105282,8 +105311,8 @@
     "identites_non_resolues": 351,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 23070,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 23075,
     "tentatives_collecte": 40,
     "captures_validees": 40,
     "captures_partielles": 0,
@@ -105291,7 +105320,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T01:27:12.681860+00:00",
+  "maj_utc": "2026-12-04T01:27:46.237140+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -107375,11 +107404,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T01:27:12.681860+00:00",
+    "controle_utc": "2026-12-04T01:27:46.237140+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 40,
-    "chevaux_confirmes_sheets": 39,
-    "performances_ajoutees_et_confirmees_sheets": 1860,
+    "chevaux_confirmes_sheets": 40,
+    "performances_ajoutees_et_confirmees_sheets": 1865,
     "requetes_http_geny": 310,
     "requetes_geny_par_ressource": {
       "document": 46,
@@ -107394,8 +107423,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 227.54,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 84.53,
-    "carrieres_publiees_par_heure_cycle": 82.42,
+    "carrieres_validees_par_heure_cycle": 82.9,
+    "carrieres_publiees_par_heure_cycle": 82.9,
     "refus_geny": {
       "403": 0,
       "429": 0
