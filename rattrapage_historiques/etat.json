@@ -52030,7 +52030,7 @@
       "course_url": "https://www.geny.com/course/1698684/partants-pronostics",
       "numero": "11",
       "engagement": "2026-11-15_R4C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C7",
@@ -52056,7 +52056,32 @@
       "nombre_performances": 31,
       "nombre_annonce_geny": 31,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 31,
+          "cellules_actualisees": 0,
+          "lignes_source": 31,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 31,
+            "lignes_avant": 73726,
+            "cles_avant": 73726,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7373,
+            "import_initial_explicite": false,
+            "lignes_attendues": 73757,
+            "lignes_apres": 73757,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:02:20.054334+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:01:44.829021+00:00",
+      "ajouts_confirmes": 31
     },
     "contexte:3d203e3b5a43f8e769e58c1b": {
       "nom": "KAISER",
@@ -74399,9 +74424,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C7",
       "numero": "11",
       "numero_reconcilie_depuis_snapshot": true,
@@ -74424,7 +74449,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:19503a4f6adf7a13b37d4008",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:19503a4f6adf7a13b37d4008"
+      "autre_contexte_meme_nom": "contexte:19503a4f6adf7a13b37d4008",
+      "rattrapage_complet_au_utc": "2026-12-04T01:01:44.829021+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:01:44.829021+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:e72ac87a84fa36eed98aed62": {
       "nom": "KAISER",
@@ -103437,12 +103466,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2144,
-    "cibles_restantes": 440,
+    "cibles_completees": 2146,
+    "cibles_restantes": 438,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 743,
+    "travaux_distincts_restants": 742,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 334,
+    "carrieres_distinctes_a_completer": 333,
     "identifiants_sans_carriere_complete": 21,
     "contextes_distincts_sans_identifiant": 312,
     "noms_distincts_sans_identifiant": 311,
@@ -103450,8 +103479,8 @@
     "identites_non_resolues": 403,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 21343,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 21374,
     "tentatives_collecte": 4,
     "captures_validees": 4,
     "captures_partielles": 0,
@@ -103459,7 +103488,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T01:01:45.420796+00:00",
+  "maj_utc": "2026-12-04T01:02:20.078205+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -105543,11 +105572,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T01:01:45.420796+00:00",
+    "controle_utc": "2026-12-04T01:02:20.078205+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
-    "chevaux_confirmes_sheets": 3,
-    "performances_ajoutees_et_confirmees_sheets": 133,
+    "chevaux_confirmes_sheets": 4,
+    "performances_ajoutees_et_confirmees_sheets": 164,
     "requetes_http_geny": 78,
     "requetes_geny_par_ressource": {
       "document": 4,
@@ -105562,8 +105591,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 22.53,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 81.73,
-    "carrieres_publiees_par_heure_cycle": 61.29,
+    "carrieres_validees_par_heure_cycle": 68.29,
+    "carrieres_publiees_par_heure_cycle": 68.29,
     "refus_geny": {
       "403": 0,
       "429": 0
