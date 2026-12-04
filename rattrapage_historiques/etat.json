@@ -52156,7 +52156,7 @@
       "course_url": "https://www.geny.com/course/1698684/partants-pronostics",
       "numero": "14",
       "engagement": "2026-11-15_R4C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C7",
@@ -52182,7 +52182,32 @@
       "nombre_performances": 60,
       "nombre_annonce_geny": 60,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 60,
+          "cellules_actualisees": 0,
+          "lignes_source": 60,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 60,
+            "lignes_avant": 73757,
+            "cles_avant": 73757,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7376,
+            "import_initial_explicite": false,
+            "lignes_attendues": 73817,
+            "lignes_apres": 73817,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:03:05.538299+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:02:30.660595+00:00",
+      "ajouts_confirmes": 60
     },
     "contexte:1f916bdc6506d53f50d291ef": {
       "nom": "INITIALE HERAULT",
@@ -74557,9 +74582,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C7",
       "numero": "14",
       "numero_reconcilie_depuis_snapshot": true,
@@ -74582,7 +74607,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:1e7e96aee21d9e508a282190",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:1e7e96aee21d9e508a282190"
+      "autre_contexte_meme_nom": "contexte:1e7e96aee21d9e508a282190",
+      "rattrapage_complet_au_utc": "2026-12-04T01:02:30.660595+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:02:30.660595+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:1e96340e4b55d2f08338feee": {
       "nom": "INITIALE HERAULT",
@@ -103473,12 +103502,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2146,
-    "cibles_restantes": 438,
+    "cibles_completees": 2148,
+    "cibles_restantes": 436,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 742,
+    "travaux_distincts_restants": 741,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 333,
+    "carrieres_distinctes_a_completer": 332,
     "identifiants_sans_carriere_complete": 20,
     "contextes_distincts_sans_identifiant": 312,
     "noms_distincts_sans_identifiant": 311,
@@ -103486,8 +103515,8 @@
     "identites_non_resolues": 403,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 21374,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 21434,
     "tentatives_collecte": 5,
     "captures_validees": 5,
     "captures_partielles": 0,
@@ -103495,7 +103524,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T01:02:31.519551+00:00",
+  "maj_utc": "2026-12-04T01:03:05.562458+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -105579,11 +105608,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T01:02:31.519551+00:00",
+    "controle_utc": "2026-12-04T01:03:05.562458+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
-    "chevaux_confirmes_sheets": 4,
-    "performances_ajoutees_et_confirmees_sheets": 164,
+    "chevaux_confirmes_sheets": 5,
+    "performances_ajoutees_et_confirmees_sheets": 224,
     "requetes_http_geny": 83,
     "requetes_geny_par_ressource": {
       "document": 5,
@@ -105598,8 +105627,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 28.21,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 80.97,
-    "carrieres_publiees_par_heure_cycle": 64.78,
+    "carrieres_validees_par_heure_cycle": 70.22,
+    "carrieres_publiees_par_heure_cycle": 70.22,
     "refus_geny": {
       "403": 0,
       "429": 0
