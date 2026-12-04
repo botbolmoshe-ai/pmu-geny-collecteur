@@ -6,11 +6,12 @@ from statistics import median
 from .departs_trot import mode_pmu
 from .echeances_production import PARIS, instant
 from .formes_contextuelles_v32 import _classement, _discipline, _distance_factor
-from .liaison_chevaux_v22 import nom_normalise
+from .identite_driver import identite_driver
 from .profils_partants import LIENS_VERIFIES
 from .selection_metier_v20_4 import normaliser, normaliser_hippodrome
 from .structure_geny import structurer
 
+VERSION_CANDIDAT = 'geny-contexte-v2'
 FIELDS = (
     'geny_forme_parcours', 'geny_forme_autostart', 'geny_forme_tandem',
     'geny_chrono_parcours', 'geny_forme_niveau',
@@ -33,7 +34,7 @@ def signaux(course, profil, lien, observation):
     params = course.get('parametres_pmu') or {}
     target_track = {'gp': 'GP', 'grande piste': 'GP', 'pp': 'PP', 'petite piste': 'PP'}.get(
         normaliser(params.get('parcours') or params.get('typePiste')))
-    driver = nom_normalise(profil.get('driver_jockey'))
+    driver = identite_driver(profil.get('driver_jockey'))
     allocation = course.get('allocation_eur')
     target_auto = mode_pmu(course)[0] == 'Autostart'
     rows = []
@@ -66,7 +67,8 @@ def signaux(course, profil, lien, observation):
                 values['geny_chrono_parcours'].append(seconds)
         if target_auto and parsed.get('depart_geny') == 'Auto':
             values['geny_forme_autostart'].append(points)
-        if driver and driver == nom_normalise(parsed.get('driver_geny')):
+        driver_historique = row.get('driver_geny') or parsed.get('driver_geny')
+        if driver and driver == identite_driver(driver_historique):
             values['geny_forme_tandem'].append(points)
         previous = parsed.get('allocation_geny_eur')
         if isinstance(allocation, (int, float)) and allocation > 0 and previous and .67 <= previous / allocation <= 1.5:
@@ -88,5 +90,5 @@ def candidat_classement(ranking, features):
             ajustement(features.get(number, {}), score) for number, score in ranking):
         return None
     ordered = sorted(ranking, key=lambda row: -(row[1] + ajustement(features.get(row[0], {}), row[1])))
-    return {'version': 'geny-contexte-v1', 'top3': [number for number, _ in ordered[:3]],
+    return {'version': VERSION_CANDIDAT, 'top3': [number for number, _ in ordered[:3]],
             'partants_avec_signaux': sum(bool(features.get(number)) for number, _ in ranking)}

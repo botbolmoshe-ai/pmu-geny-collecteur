@@ -10,7 +10,7 @@ from .experience_ml import evaluate, matrix, paired_interval
 from .ml_v19 import ACTIVE_FEATURES, dataset
 from .cycle_ml_actif import modele_actif
 from .liaison_chevaux_v22 import nom_normalise
-from .signaux_geny import FIELDS, ajustement, signaux
+from .signaux_geny import FIELDS, VERSION_CANDIDAT, ajustement, signaux
 
 
 def indexer_captures(cache, ids):
@@ -61,7 +61,7 @@ def reconstruire(cache, rows):
                 info['discipline'] = 'm' if features['discipline_montee'] else 'a'
             if features.get('depart_autostart') == 1:
                 info['parametres_pmu'] = {**info.get('parametres_pmu', {}), 'typeDepart': 'Auto'}
-            row['geny'] = signaux(info, {'driver_jockey': row['intervenants_pmu'].get('driver_score')},
+            row['geny'] = signaux(info, {'driver_jockey': h.get('driver_pmu_libelle')},
                                   {'historique': hist, 'cheval_id': row['cheval_id'],
                                    'methode': h.get('methode_liaison')}, observation)
     return groups
@@ -109,7 +109,7 @@ def rejouer_classements(cache, groups, mode, champs=FIELDS):
             frozen = doc.get('candidat_geny') or {}
             selected = frozen.get('top3', [])
             ranked_numbers = {number for number, _ in ranking}
-            if not (champs == FIELDS and frozen.get('version') == 'geny-contexte-v1'
+            if not (champs == FIELDS and frozen.get('version') in ('geny-contexte-v1', VERSION_CANDIDAT)
                     and len(selected) == len(set(selected)) == 3 and set(selected) <= ranked_numbers):
                 variables = {n: {champ: by_number[n]['geny'][champ] for champ in champs
                                  if champ in by_number[n]['geny']} for n, _ in ranking}

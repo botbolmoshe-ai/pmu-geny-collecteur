@@ -307,6 +307,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
                      'source_historique':histo.get('source_url'),
                      'historique_extrait_utc':histo.get('extrait_utc'),
                      'intervenants_pmu':intervenants,
+                     'driver_pmu_libelle':profil.get('driver_jockey'),
                      'score_direct_pmu':direct,
                      'features':{**features_values, **research}})
     if len(rows)<3:return 'PARTANTS_INSUFFISANTS',[],{}
