@@ -89,6 +89,20 @@ def tableau(cache, source, now, history=(), *, sheets_courses=None):
         add(1, label, value, total=applicable, unit="%", completeness=value,
             note="Captures PMU du schéma courant avant départ. Dénominateur hors cas non applicables.",
             blocker=details)
+    from dashboard.trot_analytics.engagement import plafond_gains
+    from .engagement_ml import LIBELLES as ENGAGEMENT_ML
+
+    publiees = sheets_courses if sheets_courses is not None else source['Courses & Prévisions'].values()
+    vincennes = [r for r in publiees if r.get('non_partant') == 'PARTANT'
+                 and r.get('discipline') == 'TROT_ATTELE' and '|VINCENNES|' in str(r.get('course_key'))
+                 and (day - timedelta(days=6)).isoformat() <= str(r['course_key'])[:10] <= day.isoformat()]
+    for champ, label in ENGAGEMENT_ML.items():
+        marge = champ == 'marge_plafond_gains_eur'
+        eligibles = [r for r in vincennes if not marge or plafond_gains(r.get('conditions_course'))]
+        count = sum(_nombre(r.get(champ)) is not None for r in eligibles)
+        perimetre = 'Uniquement les courses avec un plafond simple attesté.' if marge else 'Tous les partants confirmés.'
+        add(1, label, count, total=len(eligibles), completeness=ratio(count, len(eligibles)),
+            note=f'Vincennes attelé sur sept jours. {perimetre} Valeurs PMU avant départ.')
     for phase in ("H3", "H2"):
         pairs = publications.get(phase, {}).get("paires", [])
         line = [p["qualite"] for p in pairs if p["qualite"]]
