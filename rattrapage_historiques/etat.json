@@ -46995,9 +46995,9 @@
       "course_url": "https://www.geny.com/course/1698676/partants-pronostics",
       "numero": "13",
       "engagement": "2026-11-15_R3C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C4",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2019,
@@ -47010,7 +47010,6 @@
         "utc": "2026-12-03T01:12:04.226929+00:00",
         "reprise_utc": "2026-12-03T01:42:04.226929+00:00"
       },
-      "prochain_essai_utc": "2026-12-03T01:42:04.226929+00:00",
       "cible_equivalente_a": "contexte:0524d4f2de4fcc3b2b6d6115",
       "partant_course_passee": true,
       "autre_contexte_meme_nom": "contexte:0524d4f2de4fcc3b2b6d6115",
@@ -47024,7 +47023,11 @@
         "preuve_course_utc": "2026-12-04T01:15:05.138562+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T01:15:51.498885+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:15:51.498885+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:77668d4a04a1dbf125b7c2b4": {
       "nom": "JEUNE PRODIGE",
@@ -69641,7 +69644,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C4",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C4",
@@ -69678,7 +69681,32 @@
       "nombre_performances": 52,
       "nombre_annonce_geny": 52,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 52,
+          "cellules_actualisees": 0,
+          "lignes_source": 52,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 52,
+            "lignes_avant": 74528,
+            "cles_avant": 74528,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7453,
+            "import_initial_explicite": false,
+            "lignes_attendues": 74580,
+            "lignes_apres": 74580,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:16:22.976475+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:15:51.498885+00:00",
+      "ajouts_confirmes": 52
     },
     "contexte:200de5069fe7d9b872b48c61": {
       "nom": "JEUNE PRODIGE",
@@ -104370,12 +104398,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2184,
-    "cibles_restantes": 400,
+    "cibles_completees": 2186,
+    "cibles_restantes": 398,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 723,
+    "travaux_distincts_restants": 722,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 314,
+    "carrieres_distinctes_a_completer": 313,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 302,
     "noms_distincts_sans_identifiant": 301,
@@ -104383,8 +104411,8 @@
     "identites_non_resolues": 383,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 22145,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 22197,
     "tentatives_collecte": 24,
     "captures_validees": 24,
     "captures_partielles": 0,
@@ -104392,7 +104420,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T01:15:52.259609+00:00",
+  "maj_utc": "2026-12-04T01:16:23.002055+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -106476,11 +106504,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T01:15:52.259609+00:00",
+    "controle_utc": "2026-12-04T01:16:23.002055+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 24,
-    "chevaux_confirmes_sheets": 23,
-    "performances_ajoutees_et_confirmees_sheets": 935,
+    "chevaux_confirmes_sheets": 24,
+    "performances_ajoutees_et_confirmees_sheets": 987,
     "requetes_http_geny": 212,
     "requetes_geny_par_ressource": {
       "document": 28,
@@ -106495,8 +106523,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 135.01,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 84.45,
-    "carrieres_publiees_par_heure_cycle": 80.94,
+    "carrieres_validees_par_heure_cycle": 81.99,
+    "carrieres_publiees_par_heure_cycle": 81.99,
     "refus_geny": {
       "403": 0,
       "429": 0
