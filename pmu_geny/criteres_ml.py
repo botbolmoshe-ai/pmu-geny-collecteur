@@ -3,6 +3,8 @@ from collections import defaultdict
 from datetime import date
 import re
 
+from .engagement_ml import LIBELLES as ENGAGEMENT_ML
+
 QUALIFIE = 'QUALIFIE'
 NON_APPLICABLE = 'NON_APPLICABLE'
 INEXISTANT = 'INEXISTANT'
@@ -12,6 +14,7 @@ NON_VERIFIE = 'NON_VERIFIE'
 ETATS = (QUALIFIE, NON_APPLICABLE, INEXISTANT, NON_COLLECTE, INVALIDE, NON_VERIFIE)
 
 CANDIDATS = {
+    'engagement_relatif': tuple(ENGAGEMENT_ML),
     'hippodrome': ('aptitude_hippodrome_normalisee',),
     'disqualifications': ('disqualifications_120j_documentees',),
     'niveau_course': ('groupe_pmu_1', 'groupe_pmu_2', 'groupe_pmu_3',
