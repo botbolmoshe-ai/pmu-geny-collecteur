@@ -38752,9 +38752,9 @@
       "course_url": "https://www.geny.com/course/1698231/partants-pronostics",
       "numero": "12",
       "engagement": "2026-11-14_R8C5",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C5",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2022,
@@ -38771,7 +38771,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:2df1bd2c211002058af3aee1",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:2df1bd2c211002058af3aee1"
+      "autre_contexte_meme_nom": "contexte:2df1bd2c211002058af3aee1",
+      "rattrapage_complet_au_utc": "2026-12-04T00:15:27.507882+00:00",
+      "historique_complet_au_utc": "2026-12-04T00:15:27.507882+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:37b8c2e721220babd131ed11": {
       "nom": "LIOR DE SASSY",
@@ -59973,7 +59977,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C5",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C5",
@@ -60001,7 +60005,32 @@
       "nombre_performances": 25,
       "nombre_annonce_geny": 25,
       "erreur": "",
-      "derniere_performance_date": "2026-11-25"
+      "derniere_performance_date": "2026-11-25",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 25,
+          "cellules_actualisees": 0,
+          "lignes_source": 25,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 25,
+            "lignes_avant": 72519,
+            "cles_avant": 72519,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7252,
+            "import_initial_explicite": false,
+            "lignes_attendues": 72544,
+            "lignes_apres": 72544,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T00:16:07.362852+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T00:15:27.507882+00:00",
+      "ajouts_confirmes": 25
     },
     "contexte:1faf3484801a741d72b7a6ec": {
       "nom": "LIOR DE SASSY",
@@ -101541,12 +101570,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2083,
-    "cibles_restantes": 501,
+    "cibles_completees": 2085,
+    "cibles_restantes": 499,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 780,
+    "travaux_distincts_restants": 779,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 371,
+    "carrieres_distinctes_a_completer": 370,
     "identifiants_sans_carriere_complete": 28,
     "contextes_distincts_sans_identifiant": 342,
     "noms_distincts_sans_identifiant": 341,
@@ -101554,8 +101583,8 @@
     "identites_non_resolues": 463,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 20136,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 20161,
     "tentatives_collecte": 1,
     "captures_validees": 1,
     "captures_partielles": 0,
@@ -101563,7 +101592,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:14:53.169824+00:00",
-  "maj_utc": "2026-12-04T00:15:28.244415+00:00",
+  "maj_utc": "2026-12-04T00:16:07.391588+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -103647,11 +103676,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:14:53.169824+00:00",
-    "controle_utc": "2026-12-04T00:15:28.244415+00:00",
+    "controle_utc": "2026-12-04T00:16:07.391588+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
-    "chevaux_confirmes_sheets": 0,
-    "performances_ajoutees_et_confirmees_sheets": 0,
+    "chevaux_confirmes_sheets": 1,
+    "performances_ajoutees_et_confirmees_sheets": 25,
     "requetes_http_geny": 62,
     "requetes_geny_par_ressource": {
       "document": 1,
@@ -103666,8 +103695,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 6.79,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 102.64,
-    "carrieres_publiees_par_heure_cycle": 0.0,
+    "carrieres_validees_par_heure_cycle": 48.5,
+    "carrieres_publiees_par_heure_cycle": 48.5,
     "refus_geny": {
       "403": 0,
       "429": 0
