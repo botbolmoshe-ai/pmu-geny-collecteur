@@ -87,12 +87,12 @@ class WorkflowSyntaxTests(unittest.TestCase):
         self.assertEqual(TICKS_GENY_02, set(diurne))
         self.assertEqual(TICKS_GENY_03, {(21 * 60 + m) % (24 * 60) for m, n in nocturne if n == '03'})
 
-    def test_cinq_workflows_publics_et_fuseau_paris(self):
+    def test_workflows_publics_et_fuseau_paris(self):
         workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
         configs = [yaml.load(path.read_text(), Loader=yaml.BaseLoader) for path in workflows.glob('*.yml')]
         self.assertEqual({config['name'] for config in configs}, {
             '01 — PMU Production', '02 — Geny Collecte incrémentale', '03 — Geny Rattrapage global',
-            '04 — Validation moteur PMU', '05 — Validation TROT Analytics',
+            '04 — Validation moteur PMU', '05 — Validation TROT Analytics', 'Validation ML trot attelé',
         })
         for config in configs:
             self.assertEqual(config['env']['TZ'], 'Europe/Paris')

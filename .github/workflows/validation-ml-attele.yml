@@ -1,0 +1,65 @@
+name: Validation ML trot attelé
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * 2'
+      timezone: Europe/Paris
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: validation-ml-attele-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TZ: Europe/Paris
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: pmu-data
+          path: reference_pmu
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-ml.txt
+      - name: Restaurer la dernière version de validation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          precedent=$(gh api --method GET "repos/${GITHUB_REPOSITORY}/actions/workflows/validation-ml-attele.yml/runs" \
+            -f status=success -f branch="$GITHUB_REF_NAME" -F per_page=1 --jq '.workflow_runs[0].id // empty')
+          if [[ -n "$precedent" ]]; then
+            gh run download "$precedent" --repo "$GITHUB_REPOSITORY" \
+              --name validation-ml-attele --dir resultats/validation-ml-attele
+            test -s resultats/validation-ml-attele/etat.json
+          fi
+      - name: Installer les dépendances de validation
+        run: python -m pip install -r requirements-ml.txt
+      - name: Évaluer les versions figées et entraîner si nécessaire
+        run: |
+          python -m pmu_geny.validation_ml_attele --source reference_pmu \
+            --sortie resultats/validation-ml-attele --revision "$(git -C reference_pmu rev-parse HEAD)"
+      - name: Archiver les modèles et les comparaisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-ml-attele
+          path: resultats/validation-ml-attele
+          if-no-files-found: error
+          retention-days: 30

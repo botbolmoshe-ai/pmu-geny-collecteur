@@ -185,3 +185,27 @@ départ et relues dans Sheets, avec arrivées admissibles. Les captures ML
 enregistrent ces états pour la recherche. Les signaux absents ou non
 évaluables restent manquants. La commande de rejeu et les effectifs sont
 documentés dans [l'audit du ticket 98](docs/audit-ticket-98.md).
+
+## Validation indépendante du trot attelé
+
+Le workflow « Validation ML trot attelé » s'exécute le mardi à 6 h 23,
+heure de Paris, et à la demande. Il lit `pmu-data` et garde ses modèles
+et son état dans l'artefact Actions `validation-ml-attele`. Le premier
+modèle logistique est figé. Les nouveaux labels admissibles alimentent un
+candidat distinct dès qu'une place est disponible. Un candidat reste
+figé jusqu'à 100 comparaisons appariées. Chaque nouvel entraînement exige
+un changement d'empreinte du corpus. Les modèles et publications de la
+chaîne PMU suivent toujours leurs procédures existantes.
+
+Le fichier `bilan.json` compare le Direct, la référence et le candidat sur
+des captures horodatées postérieures au figement de chaque modèle, avec les
+mêmes partants au même relevé et un podium PMU définitif. Les résultats
+de Vincennes figurent dans le bilan. Les sélections ML sont calculées
+après course à partir de ces captures et ne constituent pas une
+publication pré-départ. Les anciennes archives avec podium définitif
+peuvent servir à l'entraînement. Les comparaisons exigent aussi les statuts
+finaux des partants. La promotion relève du processus de production.
+
+La dernière exécution réussie fournit l'état à reprendre. En cas d'artefact
+expiré ou introuvable, l'exécution signale l'échec de restauration pour
+éviter de recommencer silencieusement une cohorte.
