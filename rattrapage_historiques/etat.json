@@ -52878,9 +52878,9 @@
       "course_url": "https://www.geny.com/course/1698679/partants-pronostics",
       "numero": "8",
       "engagement": "2026-11-15_R4C6",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C6",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2023,
@@ -52900,7 +52900,11 @@
         "preuve_course_utc": "2026-12-04T01:55:07.649490+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T02:01:30.042589+00:00",
+      "historique_complet_au_utc": "2026-12-04T02:01:30.042589+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:5d5b7d722d97bf2ee9495a1c": {
       "nom": "NIKO DE TIMBOEUF",
@@ -76988,7 +76992,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C6",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C6",
@@ -77019,7 +77023,32 @@
       "nombre_performances": 8,
       "nombre_annonce_geny": 8,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 8,
+          "cellules_actualisees": 0,
+          "lignes_source": 8,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 8,
+            "lignes_avant": 76203,
+            "cles_avant": 76203,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7621,
+            "import_initial_explicite": false,
+            "lignes_attendues": 76211,
+            "lignes_apres": 76211,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T02:02:05.825557+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T02:01:30.042589+00:00",
+      "ajouts_confirmes": 8
     },
     "contexte:2af445e6baff8f2baf3660be": {
       "nom": "NIKO DE TIMBOEUF",
@@ -107255,12 +107284,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2281,
-    "cibles_restantes": 303,
+    "cibles_completees": 2283,
+    "cibles_restantes": 301,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 668,
+    "travaux_distincts_restants": 667,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 259,
+    "carrieres_distinctes_a_completer": 258,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 247,
     "noms_distincts_sans_identifiant": 247,
@@ -107268,8 +107297,8 @@
     "identites_non_resolues": 286,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 23820,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 23828,
     "tentatives_collecte": 37,
     "captures_validees": 37,
     "captures_partielles": 0,
@@ -107277,7 +107306,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T01:32:43.801746+00:00",
-  "maj_utc": "2026-12-04T02:01:30.558825+00:00",
+  "maj_utc": "2026-12-04T02:02:05.854988+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -109361,11 +109390,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T01:32:43.801746+00:00",
-    "controle_utc": "2026-12-04T02:01:30.558825+00:00",
+    "controle_utc": "2026-12-04T02:02:05.854988+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 37,
-    "chevaux_confirmes_sheets": 36,
-    "performances_ajoutees_et_confirmees_sheets": 742,
+    "chevaux_confirmes_sheets": 37,
+    "performances_ajoutees_et_confirmees_sheets": 750,
     "requetes_http_geny": 289,
     "requetes_geny_par_ressource": {
       "document": 41,
@@ -109380,8 +109409,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 205.93,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 77.14,
-    "carrieres_publiees_par_heure_cycle": 75.05,
+    "carrieres_validees_par_heure_cycle": 75.59,
+    "carrieres_publiees_par_heure_cycle": 75.59,
     "refus_geny": {
       "403": 0,
       "429": 0
