@@ -46309,9 +46309,9 @@
       "course_url": "https://www.geny.com/course/1698673/partants-pronostics",
       "numero": "8",
       "engagement": "2026-11-15_R3C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C3",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2021,
@@ -46331,7 +46331,11 @@
         "preuve_course_utc": "2026-12-04T01:09:35.450964+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T01:12:24.989354+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:12:24.989354+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:fd1d35f846b555652bc64871": {
       "nom": "LUKE SKYWALKER",
@@ -68785,7 +68789,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C3",
@@ -68816,7 +68820,32 @@
       "nombre_performances": 37,
       "nombre_annonce_geny": 37,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 37,
+          "cellules_actualisees": 0,
+          "lignes_source": 37,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 37,
+            "lignes_avant": 74322,
+            "cles_avant": 74322,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7433,
+            "import_initial_explicite": false,
+            "lignes_attendues": 74359,
+            "lignes_apres": 74359,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:12:54.802864+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:12:24.989354+00:00",
+      "ajouts_confirmes": 37
     },
     "contexte:e40ad61d498f28a47c3aa9b3": {
       "nom": "LUKE SKYWALKER",
@@ -104085,12 +104114,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2174,
-    "cibles_restantes": 410,
+    "cibles_completees": 2176,
+    "cibles_restantes": 408,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 728,
+    "travaux_distincts_restants": 727,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 319,
+    "carrieres_distinctes_a_completer": 318,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 307,
     "noms_distincts_sans_identifiant": 306,
@@ -104098,8 +104127,8 @@
     "identites_non_resolues": 393,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 21939,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 21976,
     "tentatives_collecte": 19,
     "captures_validees": 19,
     "captures_partielles": 0,
@@ -104107,7 +104136,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T01:12:25.636770+00:00",
+  "maj_utc": "2026-12-04T01:12:54.829923+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -106191,11 +106220,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T01:12:25.636770+00:00",
+    "controle_utc": "2026-12-04T01:12:54.829923+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 19,
-    "chevaux_confirmes_sheets": 18,
-    "performances_ajoutees_et_confirmees_sheets": 729,
+    "chevaux_confirmes_sheets": 19,
+    "performances_ajoutees_et_confirmees_sheets": 766,
     "requetes_http_geny": 173,
     "requetes_geny_par_ressource": {
       "document": 21,
@@ -106210,8 +106239,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 105.7,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 83.78,
-    "carrieres_publiees_par_heure_cycle": 79.37,
+    "carrieres_validees_par_heure_cycle": 80.89,
+    "carrieres_publiees_par_heure_cycle": 80.89,
     "refus_geny": {
       "403": 0,
       "429": 0
