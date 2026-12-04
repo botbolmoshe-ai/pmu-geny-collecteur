@@ -151629,7 +151629,24 @@
       "depart_a_venir_utc": "2026-12-05T12:23:00+00:00",
       "premier_depart_reunion_utc": "2026-12-05T12:23:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": true
+      "avis_geny_a_collecter": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-11T06:07:16.470874+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-04T06:07:16.470907+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-05_R1C1_11/1796364436469240804/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-04T06:07:16.306817+00:00",
+        "reprise_utc": "2026-12-11T06:07:16.470874+00:00"
+      }
     },
     "2802386": {
       "nom": "LYRIC",
@@ -154779,13 +154796,13 @@
     }
   },
   "passage_utc": "2026-12-04T06:06:56.743964+00:00",
-  "maj_utc": "2026-12-04T06:07:13.734086+00:00",
+  "maj_utc": "2026-12-04T06:07:16.470955+00:00",
   "bilan": {
     "chevaux_suivis": 4521,
-    "tentatives_collecte": 1,
+    "tentatives_collecte": 2,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3942
   },
@@ -156112,7 +156129,7 @@
   "sync_kpi_utc": "2026-12-04T05:43:04.177857+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T06:06:56.743964+00:00",
-    "controle_utc": "2026-12-04T06:07:13.734086+00:00",
+    "controle_utc": "2026-12-04T06:07:16.470955+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
@@ -156131,7 +156148,7 @@
     "intervalle_inter_chevaux_secondes": 20,
     "duree_acces_geny_secondes": 7.29,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 211.89,
+    "carrieres_validees_par_heure_cycle": 182.49,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -156144,7 +156161,7 @@
     "avis_geny_tentes": 0,
     "avis_geny_collectes": 1,
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "VALIDEE",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
