@@ -45872,9 +45872,9 @@
       "course_url": "https://www.geny.com/course/1698674/partants-pronostics",
       "numero": "8",
       "engagement": "2026-11-15_R3C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C2",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2023,
@@ -45894,7 +45894,11 @@
         "preuve_course_utc": "2026-12-04T00:38:51.120959+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T00:40:40.655978+00:00",
+      "historique_complet_au_utc": "2026-12-04T00:40:40.655978+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:d40eb90834de0508aca4c4f5": {
       "nom": "NANO UP STAR",
@@ -67576,7 +67580,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C2",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C2",
@@ -67607,7 +67611,32 @@
       "nombre_performances": 22,
       "nombre_annonce_geny": 22,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 22,
+          "cellules_actualisees": 0,
+          "lignes_source": 22,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 22,
+            "lignes_avant": 73529,
+            "cles_avant": 73529,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7353,
+            "import_initial_explicite": false,
+            "lignes_attendues": 73551,
+            "lignes_apres": 73551,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T00:41:24.839269+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T00:40:40.655978+00:00",
+      "ajouts_confirmes": 22
     },
     "contexte:8b8a2d069c3ea8c578122a38": {
       "nom": "NANO UP STAR",
@@ -102791,12 +102820,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2128,
-    "cibles_restantes": 456,
+    "cibles_completees": 2130,
+    "cibles_restantes": 454,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 751,
+    "travaux_distincts_restants": 750,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 342,
+    "carrieres_distinctes_a_completer": 341,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 330,
     "noms_distincts_sans_identifiant": 329,
@@ -102804,8 +102833,8 @@
     "identites_non_resolues": 439,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 21146,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 21168,
     "tentatives_collecte": 30,
     "captures_validees": 30,
     "captures_partielles": 0,
@@ -102813,7 +102842,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:14:53.169824+00:00",
-  "maj_utc": "2026-12-04T00:40:41.363936+00:00",
+  "maj_utc": "2026-12-04T00:41:24.868514+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -104897,11 +104926,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:14:53.169824+00:00",
-    "controle_utc": "2026-12-04T00:40:41.363936+00:00",
+    "controle_utc": "2026-12-04T00:41:24.868514+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 30,
-    "chevaux_confirmes_sheets": 29,
-    "performances_ajoutees_et_confirmees_sheets": 1010,
+    "chevaux_confirmes_sheets": 30,
+    "performances_ajoutees_et_confirmees_sheets": 1032,
     "requetes_http_geny": 245,
     "requetes_geny_par_ressource": {
       "document": 36,
@@ -104916,8 +104945,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 181.03,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 69.76,
-    "carrieres_publiees_par_heure_cycle": 67.43,
+    "carrieres_validees_par_heure_cycle": 67.85,
+    "carrieres_publiees_par_heure_cycle": 67.85,
     "refus_geny": {
       "403": 0,
       "429": 0
