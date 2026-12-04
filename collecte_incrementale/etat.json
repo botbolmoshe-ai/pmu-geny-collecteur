@@ -160053,7 +160053,20 @@
       "depart_a_venir_utc": "2026-12-05T15:15:00+00:00",
       "premier_depart_reunion_utc": "2026-12-05T12:30:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": true
+      "avis_geny_a_collecter": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-04T14:07:13.770934+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-04T08:07:13.770949+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2910340/1796371628731533963/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702552/partants-pronostics"
+      }
     },
     "2892356": {
       "nom": "NATURE DE VITRAY",
@@ -160329,13 +160342,13 @@
     }
   },
   "passage_utc": "2026-12-04T07:55:12.806665+00:00",
-  "maj_utc": "2026-12-04T08:07:05.815031+00:00",
+  "maj_utc": "2026-12-04T08:07:13.799326+00:00",
   "bilan": {
     "chevaux_suivis": 4740,
-    "tentatives_collecte": 26,
+    "tentatives_collecte": 27,
     "captures_validees": 9,
     "captures_partielles": 0,
-    "collectes_rejetees": 17,
+    "collectes_rejetees": 18,
     "synchronisations_en_attente": 30,
     "actualisations_en_attente": 4092
   },
@@ -161447,26 +161460,26 @@
   "sync_kpi_utc": "2026-12-04T07:53:41.908478+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T07:55:12.806665+00:00",
-    "controle_utc": "2026-12-04T08:07:05.815031+00:00",
+    "controle_utc": "2026-12-04T08:07:13.799326+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 9,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 161,
+    "requetes_http_geny": 164,
     "requetes_geny_par_ressource": {
-      "document": 26,
+      "document": 27,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 52,
+      "fetch": 54,
       "image": 26
     },
-    "ressources_geny_servies_du_cache_http": 1412,
+    "ressources_geny_servies_du_cache_http": 1468,
     "attente_inter_chevaux_secondes": 459.99,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 125.71,
+    "duree_acces_geny_secondes": 130.74,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 45.44,
+    "carrieres_validees_par_heure_cycle": 44.94,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
