@@ -83192,7 +83192,7 @@
       "numero": "4",
       "course_url": "https://www.geny.com/course/1698728/partants-pronostics",
       "engagement": "2026-11-16_R6C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "ferrures_manquantes": 0,
       "engagement_prioritaire": "2026-11-16_R6C1",
       "collecte": "COMPLET",
@@ -83218,7 +83218,32 @@
       "nombre_performances": 11,
       "nombre_annonce_geny": 11,
       "erreur": "",
-      "derniere_performance_date": "2026-11-16"
+      "derniere_performance_date": "2026-11-16",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 11,
+          "cellules_actualisees": 0,
+          "lignes_source": 11,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 11,
+            "lignes_avant": 75520,
+            "cles_avant": 75520,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7552,
+            "import_initial_explicite": false,
+            "lignes_attendues": 75531,
+            "lignes_apres": 75531,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:40:02.389172+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:39:28.053399+00:00",
+      "ajouts_confirmes": 11
     },
     "contexte:3908d84608e2cae8b517f9c1": {
       "nom": "MALOU DIESCHOOT",
@@ -97541,11 +97566,11 @@
       "numero": "1",
       "course_url": "https://www.geny.com/course/1699046/partants-pronostics",
       "engagement": "2026-11-19_R3C2",
-      "sync": "SANS_MODIFICATION",
+      "sync": "OK",
       "ferrures_manquantes": 0,
       "engagement_prioritaire": "2026-11-19_R3C2",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "annee_naissance_pmu": 2022,
       "rapprochement_geny": "NOM_EXACT_UNIQUE",
       "recherche_geny_par_nom": false,
@@ -97561,7 +97586,11 @@
       },
       "preuve_identite": "LIENS_COURSE_GENY",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:12ad64b5649534ac34911c45"
+      "autre_contexte_meme_nom": "contexte:12ad64b5649534ac34911c45",
+      "rattrapage_complet_au_utc": "2026-12-04T01:39:28.053399+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:39:28.053399+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:a28e114b0ef14d863a7f1330": {
       "nom": "MALIZIOSA",
@@ -105869,12 +105898,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2234,
-    "cibles_restantes": 350,
+    "cibles_completees": 2236,
+    "cibles_restantes": 348,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 697,
+    "travaux_distincts_restants": 695,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 288,
+    "carrieres_distinctes_a_completer": 286,
     "identifiants_sans_carriere_complete": 20,
     "contextes_distincts_sans_identifiant": 266,
     "noms_distincts_sans_identifiant": 266,
@@ -105882,8 +105911,8 @@
     "identites_non_resolues": 324,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 23137,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 23148,
     "tentatives_collecte": 9,
     "captures_validees": 9,
     "captures_partielles": 0,
@@ -105891,7 +105920,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T01:32:43.801746+00:00",
-  "maj_utc": "2026-12-04T01:39:28.616316+00:00",
+  "maj_utc": "2026-12-04T01:40:02.418724+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -107975,11 +108004,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T01:32:43.801746+00:00",
-    "controle_utc": "2026-12-04T01:39:28.616316+00:00",
+    "controle_utc": "2026-12-04T01:40:02.418724+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 9,
-    "chevaux_confirmes_sheets": 8,
-    "performances_ajoutees_et_confirmees_sheets": 59,
+    "chevaux_confirmes_sheets": 9,
+    "performances_ajoutees_et_confirmees_sheets": 70,
     "requetes_http_geny": 109,
     "requetes_geny_par_ressource": {
       "document": 9,
@@ -107994,8 +108023,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 47.63,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 80.04,
-    "carrieres_publiees_par_heure_cycle": 71.14,
+    "carrieres_validees_par_heure_cycle": 73.87,
+    "carrieres_publiees_par_heure_cycle": 73.87,
     "refus_geny": {
       "403": 0,
       "429": 0
