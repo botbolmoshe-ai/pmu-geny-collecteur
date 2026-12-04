@@ -49680,9 +49680,9 @@
       "course_url": "https://www.geny.com/course/1698682/partants-pronostics",
       "numero": "2",
       "engagement": "2026-11-15_R4C1",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "A_FAIRE",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C1",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2024,
@@ -49698,7 +49698,16 @@
         "source_lien": "GENY_QUERY_PARTANTS",
         "preuve_course_utc": "2026-12-04T01:25:44.920457+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
-      }
+      },
+      "id": "2905299",
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "historique_complet_au_utc": "2026-12-04T01:27:56.599720+00:00",
+      "derniere_verification_utc": "2026-12-04T01:27:56.599720+00:00",
+      "prochaine_verification_utc": "2026-12-05T01:27:56.599720+00:00",
+      "nombre_performances": 3,
+      "nombre_annonce_geny": 3,
+      "erreur": "",
+      "derniere_performance_date": "2026-11-25"
     },
     "contexte:d76b2338717061168c62cbb7": {
       "nom": "OLYMPE ETOILEE",
@@ -73004,7 +73013,18 @@
       "course_geny_deja_lue": false,
       "cible_equivalente_a": "contexte:56b17b3a6840ad8160a51059",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:56b17b3a6840ad8160a51059"
+      "autre_contexte_meme_nom": "contexte:56b17b3a6840ad8160a51059",
+      "id": "2905299",
+      "geny": {
+        "id": "2905299",
+        "nom": "Onthetop de Cahot",
+        "url_geny": "https://www.geny.com/cheval/2905299-onthetop-de-cahot/course/1698682",
+        "nationalite_geny": null,
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve_course_utc": "2026-12-04T01:25:44.920457+00:00",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "preuve_identite": "COURSE_GENY_VERIFIEE"
     },
     "contexte:b8bfde067ed330c1c222f25a": {
       "nom": "OLYMPE ETOILEE",
@@ -105314,22 +105334,22 @@
     "historiques_ferrures_a_completer": 409,
     "carrieres_distinctes_a_completer": 297,
     "identifiants_sans_carriere_complete": 11,
-    "contextes_distincts_sans_identifiant": 286,
-    "noms_distincts_sans_identifiant": 285,
-    "identifiants_geny_distincts": 1620,
-    "identites_non_resolues": 351,
+    "contextes_distincts_sans_identifiant": 285,
+    "noms_distincts_sans_identifiant": 284,
+    "identifiants_geny_distincts": 1621,
+    "identites_non_resolues": 349,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 23075,
-    "tentatives_collecte": 40,
-    "captures_validees": 40,
+    "tentatives_collecte": 41,
+    "captures_validees": 41,
     "captures_partielles": 0,
     "collectes_rejetees": 0
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T01:27:49.938542+00:00",
+  "maj_utc": "2026-12-04T01:27:57.018380+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -107394,7 +107414,7 @@
   "controle_ordonnancement_utc": "2026-12-04T00:45:32.515963+00:00",
   "sync_kpi_utc": "2026-12-04T00:45:29.719349+00:00",
   "causes_contextes_sans_geny": {
-    "AUCUNE_PREUVE_LOCALE_AVEC_COURSE": 245,
+    "AUCUNE_PREUVE_LOCALE_AVEC_COURSE": 244,
     "AUCUNE_PREUVE_LOCALE_SANS_COURSE": 41
   },
   "motif_ordonnancement": "BUDGET_TEMPS_ATTEINT",
@@ -107413,27 +107433,27 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T01:27:49.938542+00:00",
+    "controle_utc": "2026-12-04T01:27:57.018380+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 40,
+    "carrieres_completes_distinctes": 41,
     "chevaux_confirmes_sheets": 40,
     "performances_ajoutees_et_confirmees_sheets": 1865,
-    "requetes_http_geny": 310,
+    "requetes_http_geny": 315,
     "requetes_geny_par_ressource": {
-      "document": 46,
+      "document": 47,
       "stylesheet": 2,
       "script": 65,
       "font": 3,
-      "fetch": 104,
-      "image": 90
+      "fetch": 106,
+      "image": 92
     },
-    "ressources_geny_servies_du_cache_http": 2408,
+    "ressources_geny_servies_du_cache_http": 2465,
     "attente_inter_chevaux_secondes": 5.03,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 227.54,
+    "duree_acces_geny_secondes": 232.42,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 82.72,
-    "carrieres_publiees_par_heure_cycle": 82.72,
+    "carrieres_validees_par_heure_cycle": 84.45,
+    "carrieres_publiees_par_heure_cycle": 82.39,
     "refus_geny": {
       "403": 0,
       "429": 0
@@ -107446,5 +107466,5 @@
     "avis_geny_collectes": 0,
     "prochain_acces_geny_utc": null
   },
-  "derniere_acquisition_validee_utc": "2026-12-04T01:27:12.288321+00:00"
+  "derniere_acquisition_validee_utc": "2026-12-04T01:27:56.599720+00:00"
 }
