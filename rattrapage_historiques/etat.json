@@ -38205,9 +38205,9 @@
       "course_url": "https://www.geny.com/course/1698230/partants-pronostics",
       "numero": "10",
       "engagement": "2026-11-14_R8C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C4",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2022,
@@ -38227,7 +38227,11 @@
         "preuve_course_utc": "2026-12-04T00:02:50.377244+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T00:07:18.895325+00:00",
+      "historique_complet_au_utc": "2026-12-04T00:07:18.895325+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:0d8af08deb59e1b18bdbaf37": {
       "nom": "MIBORA BUISSONAY",
@@ -59166,7 +59170,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C4",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C4",
@@ -59197,7 +59201,32 @@
       "nombre_performances": 15,
       "nombre_annonce_geny": 15,
       "erreur": "",
-      "derniere_performance_date": "2026-11-14"
+      "derniere_performance_date": "2026-11-14",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 15,
+          "cellules_actualisees": 0,
+          "lignes_source": 15,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 15,
+            "lignes_avant": 72391,
+            "cles_avant": 72391,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7240,
+            "import_initial_explicite": false,
+            "lignes_attendues": 72406,
+            "lignes_apres": 72406,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T00:07:46.045421+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T00:07:18.895325+00:00",
+      "ajouts_confirmes": 15
     },
     "contexte:1dc60816e8281b0795924bb0": {
       "nom": "MIBORA BUISSONAY",
@@ -100949,12 +100978,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2069,
-    "cibles_restantes": 515,
+    "cibles_completees": 2071,
+    "cibles_restantes": 513,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 787,
+    "travaux_distincts_restants": 786,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 378,
+    "carrieres_distinctes_a_completer": 377,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 366,
     "noms_distincts_sans_identifiant": 365,
@@ -100962,8 +100991,8 @@
     "identites_non_resolues": 498,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 20008,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 20023,
     "tentatives_collecte": 39,
     "captures_validees": 36,
     "captures_partielles": 0,
@@ -100971,7 +101000,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-03T23:42:37.749145+00:00",
-  "maj_utc": "2026-12-04T00:07:19.277549+00:00",
+  "maj_utc": "2026-12-04T00:07:46.064768+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -103055,11 +103084,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-03T23:42:37.749145+00:00",
-    "controle_utc": "2026-12-04T00:07:19.277549+00:00",
+    "controle_utc": "2026-12-04T00:07:46.064768+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 36,
-    "chevaux_confirmes_sheets": 35,
-    "performances_ajoutees_et_confirmees_sheets": 937,
+    "chevaux_confirmes_sheets": 36,
+    "performances_ajoutees_et_confirmees_sheets": 952,
     "requetes_http_geny": 280,
     "requetes_geny_par_ressource": {
       "document": 42,
@@ -103074,8 +103103,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 189.84,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 87.48,
-    "carrieres_publiees_par_heure_cycle": 85.05,
+    "carrieres_validees_par_heure_cycle": 85.92,
+    "carrieres_publiees_par_heure_cycle": 85.92,
     "refus_geny": {
       "403": 0,
       "429": 0
