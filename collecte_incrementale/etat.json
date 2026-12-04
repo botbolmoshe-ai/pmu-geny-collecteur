@@ -159650,7 +159650,20 @@
       "depart_a_venir_utc": "2026-12-05T12:30:00+00:00",
       "premier_depart_reunion_utc": "2026-12-05T12:30:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": true
+      "avis_geny_a_collecter": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-04T13:58:36.782015+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-04T07:58:36.782028+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2910347/1796371112145764031/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702558/partants-pronostics"
+      }
     },
     "2910348": {
       "nom": "OUESTERN DU DAIN",
@@ -160122,13 +160135,13 @@
     }
   },
   "passage_utc": "2026-12-04T07:55:12.806665+00:00",
-  "maj_utc": "2026-12-04T07:58:29.779960+00:00",
+  "maj_utc": "2026-12-04T07:58:36.806750+00:00",
   "bilan": {
     "chevaux_suivis": 4740,
-    "tentatives_collecte": 7,
+    "tentatives_collecte": 8,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "collectes_rejetees": 6,
+    "collectes_rejetees": 7,
     "synchronisations_en_attente": 30,
     "actualisations_en_attente": 4092
   },
@@ -161240,26 +161253,26 @@
   "sync_kpi_utc": "2026-12-04T07:53:41.908478+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T07:55:12.806665+00:00",
-    "controle_utc": "2026-12-04T07:58:29.779960+00:00",
+    "controle_utc": "2026-12-04T07:58:36.806750+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 81,
+    "requetes_http_geny": 84,
     "requetes_geny_par_ressource": {
-      "document": 7,
+      "document": 8,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 14,
+      "fetch": 16,
       "image": 3
     },
-    "ressources_geny_servies_du_cache_http": 336,
+    "ressources_geny_servies_du_cache_http": 392,
     "attente_inter_chevaux_secondes": 124.03,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 35.31,
+    "duree_acces_geny_secondes": 39.93,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 18.28,
+    "carrieres_validees_par_heure_cycle": 17.65,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
