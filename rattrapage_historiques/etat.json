@@ -46647,9 +46647,9 @@
       "course_url": "https://www.geny.com/course/1698676/partants-pronostics",
       "numero": "2",
       "engagement": "2026-11-15_R3C4",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C4",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2019,
@@ -46662,7 +46662,6 @@
         "utc": "2026-12-03T01:12:04.226929+00:00",
         "reprise_utc": "2026-12-03T01:42:04.226929+00:00"
       },
-      "prochain_essai_utc": "2026-12-03T01:42:04.226929+00:00",
       "cible_equivalente_a": "contexte:17d0a641d12158ec4aa1a1c3",
       "partant_course_passee": true,
       "autre_contexte_meme_nom": "contexte:17d0a641d12158ec4aa1a1c3",
@@ -46676,7 +46675,11 @@
         "preuve_course_utc": "2026-12-04T01:15:05.138562+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T01:16:33.469265+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:16:33.469265+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:41e3bda33d0512d26f527ecd": {
       "nom": "JEDEO DES VAUX",
@@ -69322,7 +69325,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C4",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C4",
@@ -69359,7 +69362,32 @@
       "nombre_performances": 41,
       "nombre_annonce_geny": 41,
       "erreur": "",
-      "derniere_performance_date": "2026-11-27"
+      "derniere_performance_date": "2026-11-27",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 41,
+          "cellules_actualisees": 0,
+          "lignes_source": 41,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 41,
+            "lignes_avant": 74580,
+            "cles_avant": 74580,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7458,
+            "import_initial_explicite": false,
+            "lignes_attendues": 74621,
+            "lignes_apres": 74621,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:17:03.870568+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:16:33.469265+00:00",
+      "ajouts_confirmes": 41
     },
     "contexte:5e88d73b2c41c4109ed7077e": {
       "nom": "JEDEO DES VAUX",
@@ -104426,12 +104454,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2186,
-    "cibles_restantes": 398,
+    "cibles_completees": 2188,
+    "cibles_restantes": 396,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 722,
+    "travaux_distincts_restants": 721,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 313,
+    "carrieres_distinctes_a_completer": 312,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 301,
     "noms_distincts_sans_identifiant": 300,
@@ -104439,8 +104467,8 @@
     "identites_non_resolues": 381,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 22197,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 22238,
     "tentatives_collecte": 25,
     "captures_validees": 25,
     "captures_partielles": 0,
@@ -104448,7 +104476,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T01:16:34.143025+00:00",
+  "maj_utc": "2026-12-04T01:17:03.894319+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -106532,11 +106560,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T01:16:34.143025+00:00",
+    "controle_utc": "2026-12-04T01:17:03.894319+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 25,
-    "chevaux_confirmes_sheets": 24,
-    "performances_ajoutees_et_confirmees_sheets": 987,
+    "chevaux_confirmes_sheets": 25,
+    "performances_ajoutees_et_confirmees_sheets": 1028,
     "requetes_http_geny": 217,
     "requetes_geny_par_ressource": {
       "document": 29,
@@ -106551,8 +106579,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 140.39,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 84.51,
-    "carrieres_publiees_par_heure_cycle": 81.13,
+    "carrieres_validees_par_heure_cycle": 82.22,
+    "carrieres_publiees_par_heure_cycle": 82.22,
     "refus_geny": {
       "403": 0,
       "429": 0
