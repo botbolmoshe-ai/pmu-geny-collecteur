@@ -159741,7 +159741,20 @@
       "depart_a_venir_utc": "2026-12-05T13:05:00+00:00",
       "premier_depart_reunion_utc": "2026-12-05T12:30:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": true
+      "avis_geny_a_collecter": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-04T13:59:57.515171+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-04T07:59:57.515184+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2905289/1796371192927765860/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702551/partants-pronostics"
+      }
     },
     "2910355": {
       "nom": "OMAHA BOND",
@@ -160161,13 +160174,13 @@
     }
   },
   "passage_utc": "2026-12-04T07:55:12.806665+00:00",
-  "maj_utc": "2026-12-04T07:59:50.646053+00:00",
+  "maj_utc": "2026-12-04T07:59:57.540052+00:00",
   "bilan": {
     "chevaux_suivis": 4740,
-    "tentatives_collecte": 10,
+    "tentatives_collecte": 11,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "collectes_rejetees": 9,
+    "collectes_rejetees": 10,
     "synchronisations_en_attente": 30,
     "actualisations_en_attente": 4092
   },
@@ -161279,26 +161292,26 @@
   "sync_kpi_utc": "2026-12-04T07:53:41.908478+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T07:55:12.806665+00:00",
-    "controle_utc": "2026-12-04T07:59:50.646053+00:00",
+    "controle_utc": "2026-12-04T07:59:57.540052+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 90,
+    "requetes_http_geny": 93,
     "requetes_geny_par_ressource": {
-      "document": 10,
+      "document": 11,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 20,
+      "fetch": 22,
       "image": 3
     },
-    "ressources_geny_servies_du_cache_http": 504,
+    "ressources_geny_servies_du_cache_http": 560,
     "attente_inter_chevaux_secondes": 177.31,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 49.14,
+    "duree_acces_geny_secondes": 53.71,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 12.96,
+    "carrieres_validees_par_heure_cycle": 12.64,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
