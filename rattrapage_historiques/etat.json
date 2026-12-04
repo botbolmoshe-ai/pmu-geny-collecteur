@@ -78370,9 +78370,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C8",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "A_FAIRE",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C8",
       "numero": "10",
       "numero_reconcilie_depuis_snapshot": true,
@@ -78393,7 +78393,14 @@
         "nom_pmu": "MITRI SALIBA"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "historique_complet_au_utc": "2026-12-04T02:08:00.676558+00:00",
+      "derniere_verification_utc": "2026-12-04T02:08:00.676558+00:00",
+      "prochaine_verification_utc": "2026-12-05T02:08:00.676558+00:00",
+      "nombre_performances": 11,
+      "nombre_annonce_geny": 11,
+      "erreur": "",
+      "derniere_performance_date": "2026-11-15"
     },
     "contexte:5cbe678075b4cca14a86195f": {
       "nom": "MALICIO ATALANTE",
@@ -107510,23 +107517,23 @@
     "travaux_distincts_restants": 667,
     "historiques_ferrures_a_completer": 409,
     "carrieres_distinctes_a_completer": 258,
-    "identifiants_sans_carriere_complete": 22,
+    "identifiants_sans_carriere_complete": 21,
     "contextes_distincts_sans_identifiant": 236,
     "noms_distincts_sans_identifiant": 236,
     "identifiants_geny_distincts": 1669,
     "identites_non_resolues": 264,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 23828,
-    "tentatives_collecte": 0,
-    "captures_validees": 0,
+    "tentatives_collecte": 1,
+    "captures_validees": 1,
     "captures_partielles": 0,
     "collectes_rejetees": 0
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T02:07:27.695044+00:00",
-  "maj_utc": "2026-12-04T02:07:53.655052+00:00",
+  "maj_utc": "2026-12-04T02:08:01.029473+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -109425,19 +109432,26 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T02:07:27.695044+00:00",
-    "controle_utc": "2026-12-04T02:07:53.655052+00:00",
+    "controle_utc": "2026-12-04T02:08:01.029473+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 0,
+    "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 63,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "stylesheet": 2,
+      "script": 52,
+      "font": 3,
+      "fetch": 2,
+      "image": 3
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 7.64,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 5.28,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 0.0,
+    "carrieres_validees_par_heure_cycle": 108.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -109451,5 +109465,5 @@
     "avis_geny_collectes": 0,
     "prochain_acces_geny_utc": null
   },
-  "derniere_acquisition_validee_utc": "2026-12-04T02:01:30.042589+00:00"
+  "derniere_acquisition_validee_utc": "2026-12-04T02:08:00.676558+00:00"
 }
