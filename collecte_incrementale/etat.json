@@ -153276,14 +153276,17 @@
       "preparation_pmu_ok": true,
       "collecte": "A_REPRENDRE",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-11T06:13:57.556600+00:00",
+      "prochain_essai_utc": "2026-12-04T13:47:55.668298+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-04T06:13:57.556620+00:00",
-        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
-        "motifs": [],
+        "utc": "2026-12-04T07:47:55.668317+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
         "erreur": "HISTORIQUE_NON_VALIDE",
-        "identite_verifiee": null,
-        "diagnostic": "resultats/incremental/2026-12-05_R6C6_1/1796364837556400993/resultat.json"
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2026-12-05_R6C6_1/1796370470173443047/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702552/partants-pronostics"
       },
       "recherche_identite_geny": {
         "statut": "RECHERCHE_BLOQUEE",
@@ -153292,7 +153295,17 @@
         "reprise_utc": "2026-12-11T06:13:57.556600+00:00"
       },
       "course_url": "https://www.geny.com/course/1702552/partants-pronostics",
-      "avis_geny_a_collecter": true
+      "avis_geny_a_collecter": true,
+      "geny": {
+        "id": "2910340",
+        "nom": "No Limit Senoville",
+        "url_geny": "https://www.geny.com/cheval/2910340-no-limit-senoville/course/1702552",
+        "nationalite_geny": null,
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "id": "2910340",
+      "preuve_identite": "COURSE_GENY_VERIFIEE"
     },
     "2026-12-05_R6C6_2": {
       "nom": "NATURE DE VITRAY",
@@ -160252,13 +160265,13 @@
     }
   },
   "passage_utc": "2026-12-04T07:18:22.591570+00:00",
-  "maj_utc": "2026-12-04T07:47:47.878147+00:00",
+  "maj_utc": "2026-12-04T07:47:55.697236+00:00",
   "bilan": {
     "chevaux_suivis": 4741,
-    "tentatives_collecte": 64,
+    "tentatives_collecte": 65,
     "captures_validees": 46,
     "captures_partielles": 1,
-    "collectes_rejetees": 17,
+    "collectes_rejetees": 18,
     "synchronisations_en_attente": 14,
     "actualisations_en_attente": 4139
   },
@@ -161536,26 +161549,26 @@
   "sync_kpi_utc": "2026-12-04T07:16:55.820071+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T07:18:22.591570+00:00",
-    "controle_utc": "2026-12-04T07:47:47.878147+00:00",
+    "controle_utc": "2026-12-04T07:47:55.697236+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 46,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 408,
+    "requetes_http_geny": 421,
     "requetes_geny_par_ressource": {
-      "document": 74,
+      "document": 77,
       "stylesheet": 2,
       "script": 70,
       "font": 3,
-      "fetch": 152,
+      "fetch": 162,
       "image": 107
     },
-    "ressources_geny_servies_du_cache_http": 3870,
+    "ressources_geny_servies_du_cache_http": 3987,
     "attente_inter_chevaux_secondes": 1128.35,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 325.52,
+    "duree_acces_geny_secondes": 330.96,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 93.81,
+    "carrieres_validees_par_heure_cycle": 93.4,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
