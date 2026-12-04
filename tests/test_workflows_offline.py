@@ -82,8 +82,10 @@ class WorkflowSyntaxTests(unittest.TestCase):
                 else:
                     nocturne.extend((((int(h) - 21) % 24) * 60 + int(minutes), numero)
                                     for h in heures.split(','))
-        self.assertEqual(sorted(diurne), list(range(7 * 60 + 5, 21 * 60, 30)))
-        self.assertEqual(sorted(nocturne), [(10, '03')] + [(i * 40, '03') for i in range(1, 15)])
+        self.assertEqual(sorted(diurne), list(range(7 * 60 + 5, 23 * 60, 30)))
+        self.assertEqual(sorted(nocturne), [(140, '03')] + [(200 + i * 40, '03') for i in range(10)])
+        self.assertGreaterEqual(21 * 60 + min(t for t, _ in nocturne) - max(diurne), 40)
+        self.assertGreaterEqual(min(diurne) - max(TICKS_GENY_03 - {23 * 60 + 20}), 40)
         self.assertEqual(TICKS_GENY_02, set(diurne))
         self.assertEqual(TICKS_GENY_03, {(21 * 60 + m) % (24 * 60) for m, n in nocturne if n == '03'})
 
@@ -147,7 +149,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
         self.assertEqual(recensement['needs'], ['historiques', 'publication'])
         self.assertIn('inputs.publication_seule', publier['if'])
         self.assertNotIn('reprendre_recensement', historique['jobs'])
-        self.assertIn({'cron': '5,35 7-20 * * *', 'timezone': 'Europe/Paris'},
+        self.assertIn({'cron': '5,35 7-22 * * *', 'timezone': 'Europe/Paris'},
                       historique.get('on', historique.get(True))['schedule'])
         script_secours = Path(__file__).resolve().parents[1] / secours['run'].removeprefix('bash ')
         for config in (historique, fond, pmu):
@@ -172,13 +174,13 @@ class WorkflowSyntaxTests(unittest.TestCase):
         steps = yaml.safe_load(path.read_text())['jobs']['historiques']['steps']
         script = next(step['run'] for step in steps if step.get('id') == 'plan')
         commandes = 'date() { echo "$HEURE_PARIS"; }\npython() { echo "$*"; }\n'
-        for heure, execute in (('06', False), ('07', True), ('20', True), ('21', False)):
+        for heure, execute in (('06', False), ('07', True), ('21', True), ('22', True), ('23', False)):
             with self.subTest(heure=heure):
                 stdout = subprocess.check_output(
                     ['bash', '-e', '-c', commandes + script], text=True,
                     env={**os.environ, 'HEURE_PARIS': heure, 'ACQUISITION_INDEPENDANTE': 'false'})
                 self.assertEqual('--collecte' in stdout, execute)
-                self.assertEqual('WF02_HORS_CRENEAU_07H_21H' in stdout, not execute)
+                self.assertEqual('WF02_HORS_CRENEAU_07H_23H' in stdout, not execute)
 
     def test_rattrapage_dedie_valide_budget_et_selectionne_le_mode_selon_paris(self):
         path = Path(__file__).resolve().parents[1] / '.github/workflows/rattrapage-historiques.yml'
@@ -191,7 +193,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
                 self.assertEqual(result.returncode, expected)
         script = next(step['run'] for step in steps if step.get('name', '').startswith('Inventorier'))
         mock = 'python() { if [[ "$1" == "-c" ]]; then echo "$PMU_BUDGET"; else echo "$*"; fi; }\n'
-        for heure, nocturne in (('06', True), ('07', False), ('20', False), ('21', True)):
+        for heure, nocturne in (('06', True), ('07', False), ('22', False), ('23', True)):
             with self.subTest(heure=heure):
                 output = subprocess.check_output(
                     ['bash', '-e', '-c', mock + script], text=True,

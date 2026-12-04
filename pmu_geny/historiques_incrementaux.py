@@ -21,7 +21,7 @@ from dashboard.trot_analytics.dates import PARIS
 
 from .cadence_geny import CadenceGeny, INTERVALLE_REPRISE, REFUS, TIMEOUT_COLLECTE
 from .controle_historique import classifier
-from .echeances_production import creneau_nocturne as nuit_collecte
+from .echeances_production import creneau_nocturne_geny as nuit_collecte
 from .liaison_chevaux_v22 import nom_geny_concordant, nom_normalise
 
 UTC = timezone.utc
@@ -85,7 +85,7 @@ def priorite_engagement(horse,now,*,manquant):
     day=engagement[:10] if re.fullmatch(r'\d{4}-\d{2}-\d{2}_R\d+C\d+',engagement) else ''
     future=bool(day and day>=now.astimezone(PARIS).date().isoformat())
     if nuit_collecte(now):
-        # Apres 21 h, J+1 passe avant les courses du jour deja disputees.
+        # Pendant la collecte nocturne, J+1 passe avant les courses du jour deja disputees.
         tomorrow=(now.astimezone(PARIS).date()+timedelta(days=1)).isoformat()
         if manquant and day==tomorrow:return 0
         if manquant and future:return 1
@@ -1219,6 +1219,8 @@ def main():
             maintenant = datetime.now(UTC)
             if args.nocturne:
                 return motif_pause_collecte_nocturne(args.cache, maintenant)
+            if args.acquisition_seule and nuit_collecte(maintenant):
+                return 'WF02_HORS_CRENEAU_07H_23H'
             return 'ECHEANCE_PMU_PRIORITAIRE' if protection_jalons(args.cache, maintenant) else None
 
         erreur = None
@@ -1286,7 +1288,9 @@ def main():
     verifier_echeances = motif_pause_collecte_nocturne if args.nocturne else besoin_pmu
     state = run(cache, max_minutes=args.max_minutes, max_chevaux=0 if args.local else args.max_chevaux, publier=True,
                 prochains_depart=True, nocturne=args.nocturne,
-                stop_requested=lambda:(verifier_echeances(cache, datetime.now(UTC))
+                stop_requested=lambda:(('WF02_HORS_CRENEAU_07H_23H'
+                    if not args.nocturne and nuit_collecte(datetime.now(UTC)) else None)
+                    or verifier_echeances(cache, datetime.now(UTC))
                     or (not nuit_collecte(datetime.now(UTC))
                         and priorite_production({'.github/workflows/pmu-v16.yml'}))))
     print('BILAN_INCREMENTAL '+json.dumps({**state['bilan'],

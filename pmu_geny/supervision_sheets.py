@@ -10,7 +10,7 @@ from dashboard.trot_analytics.dates import (
 )
 from .perimetre_production import perimetre_du_jour
 from .echeances_production import (
-    PERIODE_CONTROLE, PHASES, creneau_nocturne, etat_cooldown_geny, fichier_j1, instant, jalons_du_jour, lire, planifier, reunions_du_jour,
+    FIN_COLLECTE_GENY_JOUR, PERIODE_CONTROLE, PHASES, creneau_nocturne, etat_cooldown_geny, fichier_j1, instant, jalons_du_jour, lire, planifier, reunions_du_jour,
 )
 from .retrospective_production import SUIVI_RECETTE, fichier
 from .rapprochement_reunions import ATTENTES, hippodrome_concordant, rapprochement_termine, suivi_reunion
@@ -26,9 +26,8 @@ MAPPING = 'orchestration/correspondances_geny.json'
 SUIVI_COURSES = 'rattrapage_historiques/resolution_identites_courses.json'
 TICKS_PMU = frozenset(range(0, 24 * 60, PERIODE_CONTROLE // timedelta(minutes=1)))
 TICKS_PMU_JOUR = frozenset(tick for tick in TICKS_PMU if 7 * 60 <= tick < 21 * 60)
-TICKS_GENY_02 = frozenset(range(7 * 60 + 5, 21 * 60, 30))
-TICKS_GENY_03 = frozenset([21 * 60 + 10] + [
-    tick % (24 * 60) for tick in range(21 * 60 + 40, (24 + 7) * 60, 40)])
+TICKS_GENY_02 = frozenset(range(7 * 60 + 5, FIN_COLLECTE_GENY_JOUR * 60, 30))
+TICKS_GENY_03 = frozenset([FIN_COLLECTE_GENY_JOUR * 60 + 20, *range(20, 7 * 60, 40)])
 
 SUPERVISION_HEADERS = (
     'Traitement', 'Indicateur', 'État', 'Dernière preuve (Paris)', 'Prochaine échéance (Paris)',
@@ -323,7 +322,7 @@ def lignes_supervision(cache, now):
         add(domain, 'Requêtes Geny', 'Mesuré' if 'requetes_http_geny' in cycle else 'Non mesuré', path,
             'Requêtes réseau Geny observées lors du dernier passage, hors réponses servies du cache HTTP.',
             last=cycle.get('controle_utc'), mesure=cycle.get('requetes_http_geny', ''))
-    nuit_jour = local_day - timedelta(days=now.astimezone(PARIS).hour < 21)
+    nuit_jour = local_day - timedelta(days=now.astimezone(PARIS).hour < FIN_COLLECTE_GENY_JOUR)
     for offset in range(3):
         for periode, reference_date in (('jour', local_day), ('nuit', nuit_jour)):
             date = reference_date - timedelta(days=offset)

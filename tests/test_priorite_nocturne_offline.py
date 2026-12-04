@@ -25,7 +25,7 @@ class NuitTests(unittest.TestCase):
 
     def test_nuit_paris_et_changements_d_heure(self):
         for day in ('2026-03-29','2026-10-25','2026-11-15'):
-            for hour,minute,expected in [(6,59,True),(7,0,False),(20,59,False),(21,0,True)]:
+            for hour,minute,expected in [(6,59,True),(7,0,False),(20,59,False),(21,0,False),(22,59,False),(23,0,True)]:
                 local=datetime.fromisoformat(f'{day}T{hour:02}:{minute:02}').replace(tzinfo=ZoneInfo('Europe/Paris'))
                 self.assertEqual(inc.nuit_collecte(local.astimezone(timezone.utc)),expected)
 
@@ -64,7 +64,7 @@ class NuitTests(unittest.TestCase):
         self.assertEqual(back.prochaine_tache(state,self.now.replace(hour=10),{}),('ancien','COLLECTE'))
 
     def test_nuit_j1_avant_j0_et_anciens_dans_les_deux_collecteurs(self):
-        now=datetime(2026,11,15,22,tzinfo=ZoneInfo('Europe/Paris'))
+        now=datetime(2026,11,15,23,tzinfo=ZoneInfo('Europe/Paris'))
         demain=self.horse('2026-11-16_R1C1')
         jour=self.horse('2026-11-15_R1C1',known=True)
         ancien=self.horse('2026-11-10_R1C1',known=True)
@@ -77,7 +77,7 @@ class NuitTests(unittest.TestCase):
         self.assertEqual(back.prochaine_tache(copy.deepcopy(state),now,{('COLLECTE','demain'):1})[0],'jour')
 
     def test_nuit_priorite_j1_ne_contourne_pas_cooldown(self):
-        now=datetime(2026,11,15,22,tzinfo=ZoneInfo('Europe/Paris'))
+        now=datetime(2026,11,15,23,tzinfo=ZoneInfo('Europe/Paris'))
         state={'passage_utc':now.isoformat(),'chevaux':{
             'demain':self.horse('2026-11-16_R1C1')},
             'prochain_acces_geny_utc':(now+timedelta(minutes=30)).isoformat()}

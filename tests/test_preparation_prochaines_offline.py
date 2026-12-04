@@ -42,6 +42,25 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(inc.prochaine_tache(s,self.now,{('COLLECTE',k):1}),(None,'TERMINE'))
         self.assertIsNotNone(autoriser_fond(self.cache,self.now))
 
+    def test_partants_tardifs_des_jalons_integrent_la_file_geny(self):
+        tardive, cle = self.course('R1C7', '2026-11-16T22:16:00+01:00')
+        self.course('R1C8', '2026-11-16T23:10:00+01:00', nom='Hors créneau')
+        self.course('R5C1', '2026-11-16T22:00:00+01:00', nom='Hors sélection')
+        path = self.cache / 'sources_pmu/programme_2026-11-16.json'
+        programme = inc.lire(path)
+        programme['courses_jalons'] = [
+            {**c, 'top3_attendu': True, 'priorite_metier': 'P1' if c['code'].startswith('R1') else None}
+            for c in programme['programme']
+        ]
+        programme['programme'] = []
+        inc.ecrire(path, programme)
+        state = inc.alimenter(self.cache, self.now, sauvegarder=False)
+        state['passage_utc'] = self.now.isoformat()
+        appliquer(self.cache, state, self.now, inclure_avis=True)
+        self.assertEqual(inc.prochaine_tache(state, self.now, {}), (cle, 'COLLECTE'))
+        self.assertTrue(state['chevaux'][cle]['avis_geny_a_collecter'])
+        self.assertEqual(set(state['preparation_prochaines_courses']['couverture_avis_geny']), {tardive})
+
     def test_nuit_historiques_manquants_j_puis_j_plus_un_avant_actualisation(self):
         self.now = self.now.replace(hour=1)
         for day in ('2026-11-16', '2026-11-17'):
