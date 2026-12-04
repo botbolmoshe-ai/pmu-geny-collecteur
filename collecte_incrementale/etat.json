@@ -145985,7 +145985,7 @@
       "sync_utc": "2026-12-03T18:04:42.567209+00:00",
       "dernier_avis_geny": {
         "engagement": "2026-12-04_R5C8",
-        "utc": "2026-12-04T08:22:29.984157+00:00"
+        "utc": "2026-12-04T11:13:33.591041+00:00"
       },
       "avis_geny_a_collecter": true
     },
@@ -161752,7 +161752,7 @@
     }
   },
   "passage_utc": "2026-12-04T11:13:22.244636+00:00",
-  "maj_utc": "2026-12-04T11:13:27.702942+00:00",
+  "maj_utc": "2026-12-04T11:13:33.591060+00:00",
   "bilan": {
     "chevaux_suivis": 4740,
     "tentatives_collecte": 0,
@@ -161763,7 +161763,7 @@
     "actualisations_en_attente": 4070
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -162640,17 +162640,22 @@
   "sync_kpi_utc": "2026-12-04T11:11:33.958332+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T11:13:22.244636+00:00",
-    "controle_utc": "2026-12-04T11:13:27.702942+00:00",
+    "controle_utc": "2026-12-04T11:13:33.591060+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 55,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "stylesheet": 2,
+      "script": 49,
+      "font": 3
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 3.12,
     "refus_sans_validation": 2,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
@@ -162663,7 +162668,7 @@
       "429": 0
     },
     "avis_geny_tentes": 1,
-    "avis_geny_collectes": 0,
+    "avis_geny_collectes": 1,
     "prochain_acces_geny_utc": null,
     "statut_acquisition": "AUCUNE_TENTATIVE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
