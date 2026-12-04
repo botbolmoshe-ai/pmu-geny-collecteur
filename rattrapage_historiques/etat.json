@@ -45757,9 +45757,9 @@
       "course_url": "https://www.geny.com/course/1698674/partants-pronostics",
       "numero": "2",
       "engagement": "2026-11-15_R3C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C2",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2023,
@@ -45776,7 +45776,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:adf63fff039112a0c70893b7",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:adf63fff039112a0c70893b7"
+      "autre_contexte_meme_nom": "contexte:adf63fff039112a0c70893b7",
+      "rattrapage_complet_au_utc": "2026-12-04T01:00:59.163464+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:00:59.163464+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:db08847d7450c23ffed6459c": {
       "nom": "NOUMEA D'AMOUR",
@@ -67646,7 +67650,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C2",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C2",
@@ -67674,7 +67678,32 @@
       "nombre_performances": 11,
       "nombre_annonce_geny": 11,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 11,
+          "cellules_actualisees": 0,
+          "lignes_source": 11,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 11,
+            "lignes_avant": 73715,
+            "cles_avant": 73715,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7372,
+            "import_initial_explicite": false,
+            "lignes_attendues": 73726,
+            "lignes_apres": 73726,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:01:34.408504+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:00:59.163464+00:00",
+      "ajouts_confirmes": 11
     },
     "contexte:27332940ca69c77c86910206": {
       "nom": "NOUMEA D'AMOUR",
@@ -103401,12 +103430,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2142,
-    "cibles_restantes": 442,
+    "cibles_completees": 2144,
+    "cibles_restantes": 440,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 744,
+    "travaux_distincts_restants": 743,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 335,
+    "carrieres_distinctes_a_completer": 334,
     "identifiants_sans_carriere_complete": 22,
     "contextes_distincts_sans_identifiant": 312,
     "noms_distincts_sans_identifiant": 311,
@@ -103414,8 +103443,8 @@
     "identites_non_resolues": 403,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 21332,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 21343,
     "tentatives_collecte": 3,
     "captures_validees": 3,
     "captures_partielles": 0,
@@ -103423,7 +103452,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T01:00:59.592935+00:00",
+  "maj_utc": "2026-12-04T01:01:34.432214+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -105507,11 +105536,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T01:00:59.592935+00:00",
+    "controle_utc": "2026-12-04T01:01:34.432214+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
-    "chevaux_confirmes_sheets": 2,
-    "performances_ajoutees_et_confirmees_sheets": 122,
+    "chevaux_confirmes_sheets": 3,
+    "performances_ajoutees_et_confirmees_sheets": 133,
     "requetes_http_geny": 73,
     "requetes_geny_par_ressource": {
       "document": 3,
@@ -105526,8 +105555,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 17.3,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 82.84,
-    "carrieres_publiees_par_heure_cycle": 55.23,
+    "carrieres_validees_par_heure_cycle": 65.37,
+    "carrieres_publiees_par_heure_cycle": 65.37,
     "refus_geny": {
       "403": 0,
       "429": 0
