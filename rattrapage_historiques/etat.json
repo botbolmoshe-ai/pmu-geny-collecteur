@@ -49936,7 +49936,7 @@
       "course_url": "https://www.geny.com/course/1698682/partants-pronostics",
       "numero": "8",
       "engagement": "2026-11-15_R4C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C1",
@@ -49960,7 +49960,32 @@
       "nombre_performances": 2,
       "nombre_annonce_geny": 2,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 2,
+          "cellules_actualisees": 0,
+          "lignes_source": 2,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 2,
+            "lignes_avant": 75464,
+            "cles_avant": 75464,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7547,
+            "import_initial_explicite": false,
+            "lignes_attendues": 75466,
+            "lignes_apres": 75466,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:34:36.930601+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:34:03.477834+00:00",
+      "ajouts_confirmes": 2
     },
     "contexte:d5db996457536fe9f3f65249": {
       "nom": "OLYMPIA KARWIN",
@@ -73368,9 +73393,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C1",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C1",
       "numero": "8",
       "numero_reconcilie_depuis_snapshot": true,
@@ -73391,7 +73416,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:aa4ea5cefbee3fd2e4ddf395",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:aa4ea5cefbee3fd2e4ddf395"
+      "autre_contexte_meme_nom": "contexte:aa4ea5cefbee3fd2e4ddf395",
+      "rattrapage_complet_au_utc": "2026-12-04T01:34:03.477834+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:34:03.477834+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:d369dea149a59cd153c8ebc9": {
       "nom": "OLYMPIA KARWIN",
@@ -105625,12 +105654,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2222,
-    "cibles_restantes": 362,
+    "cibles_completees": 2224,
+    "cibles_restantes": 360,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 704,
+    "travaux_distincts_restants": 703,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 295,
+    "carrieres_distinctes_a_completer": 294,
     "identifiants_sans_carriere_complete": 27,
     "contextes_distincts_sans_identifiant": 266,
     "noms_distincts_sans_identifiant": 266,
@@ -105638,8 +105667,8 @@
     "identites_non_resolues": 324,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 23081,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 23083,
     "tentatives_collecte": 2,
     "captures_validees": 2,
     "captures_partielles": 0,
@@ -105647,7 +105676,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T01:32:43.801746+00:00",
-  "maj_utc": "2026-12-04T01:34:03.940580+00:00",
+  "maj_utc": "2026-12-04T01:34:36.961624+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -107731,11 +107760,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T01:32:43.801746+00:00",
-    "controle_utc": "2026-12-04T01:34:03.940580+00:00",
+    "controle_utc": "2026-12-04T01:34:36.961624+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
-    "chevaux_confirmes_sheets": 1,
-    "performances_ajoutees_et_confirmees_sheets": 3,
+    "chevaux_confirmes_sheets": 2,
+    "performances_ajoutees_et_confirmees_sheets": 5,
     "requetes_http_geny": 68,
     "requetes_geny_par_ressource": {
       "document": 2,
@@ -107750,8 +107779,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 11.12,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 89.84,
-    "carrieres_publiees_par_heure_cycle": 44.92,
+    "carrieres_validees_par_heure_cycle": 63.63,
+    "carrieres_publiees_par_heure_cycle": 63.63,
     "refus_geny": {
       "403": 0,
       "429": 0
