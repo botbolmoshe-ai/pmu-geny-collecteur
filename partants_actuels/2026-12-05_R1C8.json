@@ -1,0 +1,403 @@
+{
+  "date": "2026-12-05",
+  "course": "R1C8",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "LOULOU DE MYE",
+      "deferre": "DEFERRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 33021000,
+        "gainsVictoires": 9810000,
+        "gainsPlace": 23211000,
+        "gainsAnneeEnCours": 255000,
+        "gainsAnneePrecedente": 4470000
+      }
+    },
+    {
+      "nom": "L'ECRIN D'OR",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 41208500,
+        "gainsVictoires": 26145000,
+        "gainsPlace": 15063500,
+        "gainsAnneeEnCours": 5040000,
+        "gainsAnneePrecedente": 31074000
+      }
+    },
+    {
+      "nom": "LEARN TO FLY",
+      "deferre": "PROTEGE_ANTERIEURS_DEFERRRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 43882500,
+        "gainsVictoires": 15345000,
+        "gainsPlace": 28537500,
+        "gainsAnneeEnCours": 11382000,
+        "gainsAnneePrecedente": 17570000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-04T06:04:00.915418+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "LOULOU DE MYE-ARISTA DE MYE-CLIF DU POMMEREUX",
+      "driver_jockey": "R.CH. LARUE",
+      "entraineur": "R.CH. LARUE",
+      "proprietaire": "Ecurie du MONT JOLY",
+      "ferrure": "DP",
+      "musique_pmu": "0a5aDmDa8a7a(25)8a6a5a",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 330210.0,
+      "nom": "LOULOU DE MYE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+        "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+          "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "L'ECRIN D'OR-QUELLE EMOTION-BIRD PARKER",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "L.CL. ABRIVARD",
+      "proprietaire": "R.W. DENECHERRE",
+      "musique_pmu": "0a0a3m3m0a(25)1m0a3m9a",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 412085.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+          "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+        }
+      },
+      "nom": "L'ECRIN D'OR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+        "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "LEARN TO FLY-SANTANNA GIRL-URIEL SPEED",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "F. SENET",
+      "proprietaire": "Mme M. STIHL",
+      "ferrure": "DP/PA",
+      "musique_pmu": "1a3a7a4a2aDa5a3a4a7a",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 438825.0,
+      "nom": "LEARN TO FLY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+        "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+          "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "LANCIER DU GOUTIER-ELISSI JAMES-READY CASH",
+      "driver_jockey": "THEO DUVALDESTIN",
+      "entraineur": "TH. DUVALDESTIN",
+      "proprietaire": "Ecurie SAINT MARTIN",
+      "ferrure": "D4",
+      "musique_pmu": "DaDaDaDa4a1aDa2a4a(25)",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 459350.0,
+      "nom": "LANCIER DU GOUTIER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+        "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+          "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "LIBERTE DE CHOISEL-RIVER LOVE-CAPTAIN SPARROW",
+      "driver_jockey": "A. BARRIER",
+      "entraineur": "S.G. DUPONT",
+      "proprietaire": "J.G. VIOL",
+      "ferrure": "D4",
+      "musique_pmu": "8a6a2a1a5a2a1a6a(25)1a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 478270.0,
+      "nom": "LIBERTE DE CHOISEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+        "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+          "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "L'AS DESBOIS-DORIA DESBOIS-BOOSTER WINNER",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "W. BIGEON",
+      "proprietaire": "J. SECHE",
+      "ferrure": "D4",
+      "musique_pmu": "0a3a3a3a0a2a3a2a1a(25)",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 498565.0,
+      "nom": "L'AS DESBOIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+        "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+          "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "FIRST OF MIND-PEACE OF MIND-FACE TIME BOURBON",
+      "driver_jockey": "A. GOCCIADORO",
+      "entraineur": "A. GOCCIADORO",
+      "proprietaire": "COMIANTALE SRL (ITY)",
+      "ferrure": "D4",
+      "musique_pmu": "2aDa1a1aAa7a",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 761731.0,
+      "nom": "FIRST OF MIND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+        "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+          "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "LIONHEART-DECADENCE-FALCAO DE LAURMA",
+      "driver_jockey": "N. BAZIRE",
+      "entraineur": "N. BAZIRE",
+      "proprietaire": "Ecurie de LORADOUR",
+      "ferrure": "DA",
+      "musique_pmu": "0a0a4a2a9a1m7a0a9a3m",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 780700.0,
+      "nom": "LIONHEART",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+        "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+          "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "LIZA JOSSELYN-BELINA JOSSELYN-READY CASH",
+      "driver_jockey": "J.M. BAZIRE",
+      "entraineur": "N. BAZIRE",
+      "proprietaire": "Ecurie BERNARD",
+      "ferrure": "DP",
+      "musique_pmu": "4a9a7a6a7a7a5a3a1a(25)",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 784700.0,
+      "nom": "LIZA JOSSELYN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+        "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+          "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "BULLET THE BLUESKY-BLEND OF GOLD-READLY EXPRESS",
+      "driver_jockey": "D. WAJERSTEN",
+      "entraineur": "Daniel WAJERSTEN",
+      "proprietaire": "Stall SOFO (SWE)",
+      "ferrure": "D4",
+      "musique_pmu": "7a2a4a3a0a4a",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 823785.0,
+      "nom": "BULLET THE BLUESKY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+        "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+          "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "DREAM MINE-YOUR DREAMGIRL-MAHARAJAH",
+      "driver_jockey": "MATS DJUSE",
+      "entraineur": "J. WESTHOLM",
+      "proprietaire": "MENHAMMAR STUTERI AB (SWE)",
+      "musique_pmu": "1a6a2a2a1a1a",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 1398473.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+          "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+        }
+      },
+      "nom": "DREAM MINE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C8/participants",
+        "capture_utc": "2026-12-04T06:04:00.915418+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    }
+  }
+}

@@ -1,0 +1,597 @@
+{
+  "date": "2026-12-04",
+  "course": "R1C7",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "dernierRapportDirect",
+    "driver",
+    "driverChange",
+    "ecurie",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "tauxReclamation",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "HELLO DE LIGNY",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 18952000,
+        "gainsVictoires": 13995000,
+        "gainsPlace": 4957000,
+        "gainsAnneeEnCours": 35000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "HARLEY DELTO",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 15534000,
+        "gainsVictoires": 2565000,
+        "gainsPlace": 12969000,
+        "gainsAnneeEnCours": 0,
+        "gainsAnneePrecedente": 4897000
+      }
+    },
+    {
+      "nom": "INCREDIBLE GO",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 16344500,
+        "gainsVictoires": 5490000,
+        "gainsPlace": 10854500,
+        "gainsAnneeEnCours": 2952000,
+        "gainsAnneePrecedente": 4264000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-04T06:02:26.315449+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "HELLO DE LIGNY-PAOLA DE LIGNY-ROLLING D'HERIPRE",
+      "driver_jockey": "Mme H. HUYGENS",
+      "entraineur": "St. PROVOOST",
+      "proprietaire": "Ecurie DANOVER",
+      "musique_pmu": "7m8m0m8mDaDmDa(24)5m9a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 189520.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "nom": "HELLO DE LIGNY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "HARLEY DELTO-SATALIE PIERJI-UN CHARME FOU",
+      "driver_jockey": "J. VELDMAN",
+      "entraineur": "A. THOMAS",
+      "proprietaire": "Ecurie DELTO",
+      "ferrure": "D4",
+      "musique_pmu": "9a(25)3m9a2m0m5m8m2a7a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 155340.0,
+      "nom": "HARLEY DELTO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "INCREDIBLE GO-URRACA-NI HO PED D'OMBREE",
+      "driver_jockey": "P. KANE JR",
+      "entraineur": "F. TERRY",
+      "proprietaire": "Philippe RENNESSON",
+      "ferrure": "D4",
+      "musique_pmu": "7aDa6a4a3aDa8a1a9a5a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 163445.0,
+      "nom": "INCREDIBLE GO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "HALTESS GRIFF-REINE GRIFF-ORLANDO VICI",
+      "driver_jockey": "R. WILSON",
+      "entraineur": "L. LERENARD",
+      "proprietaire": "Ecurie de BELGRAVE",
+      "ferrure": "D4",
+      "musique_pmu": "0aDa7a5m6aDa0a3aDm(25)",
+      "sexe": "Femelle",
+      "age_ans": 9,
+      "gains_euros": 169460.0,
+      "nom": "HALTESS GRIFF",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "HEROIC DES BOSC-BRUNA DES BOSC-UN MEC D'HERIPRE",
+      "driver_jockey": "S. BROSSEAU",
+      "entraineur": "Vitale CIOTOLA",
+      "proprietaire": "ASAP KB",
+      "ferrure": "D4",
+      "musique_pmu": "9a2aDaDa7a8a1a3a3a8a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 158176.0,
+      "nom": "HEROIC DES BOSC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "ICI PARIS EFJI-UNE CAENNAISE-VIVALDO BELLO",
+      "driver_jockey": "N. BALDACCHINO",
+      "entraineur": "St. PROVOOST",
+      "proprietaire": "Ecurie DANOVER",
+      "ferrure": "DA",
+      "musique_pmu": "8a4a4a8a5a0a0aAa(25)Da",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 170755.0,
+      "nom": "ICI PARIS EFJI",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "IQUITO PLANCHETTE-CHANCE UDE-RIESLING",
+      "driver_jockey": "G. HORVATH",
+      "entraineur": "F. BLANDIN",
+      "proprietaire": "Ecurie Franck BLANDIN",
+      "ferrure": "D4",
+      "musique_pmu": "0a2aDa2a0a0aDaDa0a0a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 198022.0,
+      "nom": "IQUITO PLANCHETTE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "IZIASLAV TEK-NERIDIA DU DONJON-JAM PRIDEM",
+      "driver_jockey": "A. GARRARD",
+      "entraineur": "PH. DAUGEARD",
+      "proprietaire": "Sébastien DEWULF",
+      "ferrure": "D4",
+      "musique_pmu": "0a6a7m2m9a9a5a0a2a0a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 171785.0,
+      "nom": "IZIASLAV TEK",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "KARMA QUICK-FABIOLA QUICK-UNIQUE QUICK",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "St. PROVOOST",
+      "proprietaire": "Ecurie DANOVER",
+      "ferrure": "DA",
+      "musique_pmu": "Da9aDa7a4a1a6a5aDaDa",
+      "sexe": "Mâle",
+      "age_ans": 6,
+      "gains_euros": 167360.0,
+      "nom": "KARMA QUICK",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "JAVA DE BOITRON-BAIE DE BOITRON-ROC MESLOIS",
+      "driver_jockey": "X. BOVAY",
+      "entraineur": "B. CARPENTIER",
+      "proprietaire": "B. CARPENTIER",
+      "ferrure": "P4",
+      "musique_pmu": "0a9m2m8a9m9a4a7a1aDa",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 147695.0,
+      "nom": "JAVA DE BOITRON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "KHARNAS-DEESSE DES HOUX-MEMPHIS DU RIB",
+      "driver_jockey": "B. STEINE",
+      "entraineur": "Sté. Ent. Grégory THOREL",
+      "proprietaire": "Sté. Ent. Grégory THOREL",
+      "ferrure": "D4",
+      "musique_pmu": "0a8a0a0a9a0aDa7a3a0a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 152170.0,
+      "nom": "KHARNAS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "IPSO D'AVIGNERE-UMA D'AVIGNERE-GANYMEDE",
+      "driver_jockey": "JAIME FLUXA GOMILA",
+      "entraineur": "PH. DAUGEARD",
+      "proprietaire": "G. LEVASSEUR",
+      "ferrure": "D4",
+      "musique_pmu": "0a7a0a0aDa6a7a4a5a6a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 151715.0,
+      "nom": "IPSO D'AVIGNERE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "HANUGAN-UGANDA-UN MEC D'HERIPRE",
+      "driver_jockey": "CH. SCHWARZ",
+      "entraineur": "St. PROVOOST",
+      "proprietaire": "Ecurie DANOVER",
+      "musique_pmu": "9a0aDaDa0aDa0a6a0a3a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 147860.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "nom": "HANUGAN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "JISMIE GRIFF-VIPSIE GRIFF-DJANGO RIFF",
+      "driver_jockey": "K. HOBART",
+      "entraineur": "F. TERRY",
+      "proprietaire": "Ecurie POLE POSITION",
+      "ferrure": "D4",
+      "musique_pmu": "0a6a5a8a0a8a0aDa1a(25)",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 141180.0,
+      "nom": "JISMIE GRIFF",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 14,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "IGNACE GUENESERIE-BOFORTAISE DE FEU-KENOR DE COSSE",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "CH.A. MARY",
+      "proprietaire": "Mlle Kassandra FRESNEAU",
+      "ferrure": "D4",
+      "musique_pmu": "6a9aDa7a0m7a8m3m6a7a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 147675.0,
+      "nom": "IGNACE GUENESERIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 15,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+        "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04122026/R1/C7/participants",
+          "capture_utc": "2026-12-04T06:02:26.315449+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

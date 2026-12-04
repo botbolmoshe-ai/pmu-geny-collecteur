@@ -1,0 +1,399 @@
+{
+  "date": "2026-12-05",
+  "course": "R1C6",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "MONACO",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 6804500,
+        "gainsVictoires": 2745000,
+        "gainsPlace": 4059500,
+        "gainsAnneeEnCours": 1541000,
+        "gainsAnneePrecedente": 5263500
+      }
+    },
+    {
+      "nom": "MADISON SEVEN",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 7514500,
+        "gainsVictoires": 5647500,
+        "gainsPlace": 1867000,
+        "gainsAnneeEnCours": 1560000,
+        "gainsAnneePrecedente": 5954500
+      }
+    },
+    {
+      "nom": "MORPHEUS DU LOISIR",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 8316000,
+        "gainsVictoires": 6435000,
+        "gainsPlace": 1881000,
+        "gainsAnneeEnCours": 0,
+        "gainsAnneePrecedente": 8316000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-04T06:03:55.871870+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "MONACO-COLOMBE ROYALE-HELGAFELL",
+      "driver_jockey": "A.A. BOULARD",
+      "entraineur": "R. DERIEUX",
+      "proprietaire": "D. HAMRI",
+      "musique_pmu": "Dm6m5m2mDm3m0a(25)1m4m",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 68045.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+          "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+        }
+      },
+      "nom": "MONACO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+        "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "MADISON SEVEN-VADAPOLINA-DAVIDSON DU PONT",
+      "driver_jockey": "J.M. BAZIRE",
+      "entraineur": "N. BAZIRE",
+      "proprietaire": "Ecurie Jean Michel BAZIRE",
+      "ferrure": "D4",
+      "musique_pmu": "2a3a0a9a(25)1a1a7a0a1a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 75145.0,
+      "nom": "MADISON SEVEN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+        "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+          "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "MORPHEUS DU LOISIR-FALTEA DU RIED-BILIBILI",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "L.CL. ABRIVARD",
+      "proprietaire": "J. COTTEL",
+      "ferrure": "PA",
+      "musique_pmu": "8aDa(25)4aDm9a1m1m1a3a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 83160.0,
+      "nom": "MORPHEUS DU LOISIR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+        "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+          "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "MON PLAISIR-ESTOLA-FACE TIME BOURBON",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "V. LEBARQUE",
+      "proprietaire": "Ecurie Comte P. de MONTESSON",
+      "ferrure": "PA",
+      "musique_pmu": "5aDa4a6aDa7a9aDa2a4a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 95130.0,
+      "nom": "MON PLAISIR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+        "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+          "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "MUZE MAKER-SALT LAKE CITY-FACE TIME BOURBON",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "S. GUARATO",
+      "proprietaire": "J. DE BRABANDER",
+      "ferrure": "D4",
+      "musique_pmu": "9m6a1a5a8a3a1a1a1a2a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 106585.0,
+      "nom": "MUZE MAKER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+        "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+          "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "MIRAKALU MANAZIF-AGATHIVA-DROLE DE JET",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "P.Y. ROCHARD",
+      "proprietaire": "Ecurie Loïc SARAUD",
+      "ferrure": "DP/PA",
+      "musique_pmu": "2a7a0aDa6a4a8a(25)2a2a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 111370.0,
+      "nom": "MIRAKALU MANAZIF",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+        "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+          "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "MEYDAN VOIRONS-CARAIBES VOIRONS-VULCAIN DE VANDEL",
+      "driver_jockey": "A. LAURENT",
+      "entraineur": "A. LAURENT",
+      "proprietaire": "Ecurie Alain LAURENT",
+      "ferrure": "D4",
+      "musique_pmu": "2a3a4a2a2a2a1a1aDa5a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 113200.0,
+      "nom": "MEYDAN VOIRONS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+        "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+          "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "MARQUETY DE BAILLY-QUOKINE DE CHAVOT-UNICLOVE",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "B. BOURGOIN",
+      "proprietaire": "Ecurie L.B. BOURGOIN",
+      "ferrure": "D4",
+      "musique_pmu": "Da0a3a6aDa4a3a5a5a6a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 119215.0,
+      "nom": "MARQUETY DE BAILLY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+        "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+          "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "MALMO DE PUCH-FELINE DE GUYSEJ-BOOSTER WINNER",
+      "driver_jockey": "A. GUARATO",
+      "entraineur": "S. GUARATO",
+      "proprietaire": "Michel CHATELAIN",
+      "ferrure": "D4",
+      "musique_pmu": "1a2a1a5a1a2aDa6a2a4a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 120220.0,
+      "nom": "MALMO DE PUCH",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+        "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+          "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "MOONWALK D'HERIPRE-HESTIA D'HERIPRE-FACE TIME BOURBON",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "J.PH. MONCLIN",
+      "proprietaire": "Mme P. PIETRI",
+      "ferrure": "DP/PA",
+      "musique_pmu": "0a8a1aDa9a2a7a2aDa(25)",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 121170.0,
+      "nom": "MOONWALK D'HERIPRE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+        "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+          "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "MISTER BARRA-DARLING D'ARDENNES-OLITRO",
+      "driver_jockey": "A. MUIDEBLED",
+      "entraineur": "A. MUIDEBLED",
+      "proprietaire": "César André DELEBARRE",
+      "ferrure": "D4",
+      "musique_pmu": "1a0a1a3a3a9a9a9a6a3a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 121585.0,
+      "nom": "MISTER BARRA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+        "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05122026/R1/C6/participants",
+          "capture_utc": "2026-12-04T06:03:55.871870+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
