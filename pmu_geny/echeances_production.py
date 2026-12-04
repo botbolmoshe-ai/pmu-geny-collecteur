@@ -87,6 +87,13 @@ def creneau_nocturne(now):
     return not 7 <= now.astimezone(PARIS).hour < 21
 
 
+FIN_COLLECTE_GENY_JOUR = 23
+
+
+def creneau_nocturne_geny(now):
+    return not 7 <= now.astimezone(PARIS).hour < FIN_COLLECTE_GENY_JOUR
+
+
 FRAICHEUR_PREPARATION_NOCTURNE = timedelta(hours=24)
 PERIODE_PROGRAMME_JOUR = timedelta(minutes=30)
 PERIODE_CYCLE_GLOBAL = timedelta(minutes=45)
@@ -299,7 +306,7 @@ def planifier(cache, now, force=False, date_j1=None):
 
 def besoin_pmu(cache, now):
     """Réserver le créneau avant une échéance, même si le cron est retardé."""
-    if creneau_nocturne(now):
+    if creneau_nocturne_geny(now):
         return motif_pause_collecte_nocturne(cache, now)
     plan = planifier(cache, now)
     if plan['secours_pmu'] or any(
@@ -328,9 +335,9 @@ def limite_collecte_nocturne(cache, now):
 
     cache = Path(cache)
     local = now.astimezone(PARIS)
-    if 7 <= local.hour < 21:
+    if not creneau_nocturne_geny(now):
         return timedelta(), 'HORS_CRENEAU_NOCTURNE'
-    date_fin = local.date() + timedelta(days=int(local.hour >= 21))
+    date_fin = local.date() + timedelta(days=int(local.hour >= FIN_COLLECTE_GENY_JOUR))
     fin = datetime.combine(date_fin, datetime.min.time(), PARIS).replace(hour=7)
     restant = fin.astimezone(timezone.utc) - now - MARGE_COLLECTE
     if restant <= timedelta():
@@ -762,7 +769,7 @@ def main():
     else:
         collecte = args.collecte or args.collecte_nocturne or args.collecte_selon_heure or args.collecte_independante
         nuit = creneau_nocturne(now)
-        nocturne = args.collecte_nocturne or (args.collecte_selon_heure and nuit)
+        nocturne = args.collecte_nocturne or (args.collecte_selon_heure and creneau_nocturne_geny(now))
         if collecte:
             result = plan_collecte(args.cache, now, nocturne=nocturne, independante=args.collecte_independante)
         else:

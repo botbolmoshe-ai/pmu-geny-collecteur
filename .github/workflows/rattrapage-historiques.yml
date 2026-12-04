@@ -1,14 +1,12 @@
 name: 03 — Geny Rattrapage global
 on:
   schedule:
-    # Laisser le contrôle PMU de 21 h passer avant le premier lot.
-    - cron: '10 21 * * *'
+    # Laisser 45 min depuis le dernier déclenchement de W02 à 22 h 35.
+    - cron: '40 1,3,5 * * *'
       timezone: Europe/Paris
-    - cron: '40 1,3,5,21,23 * * *'
+    - cron: '0 1,3,5 * * *'
       timezone: Europe/Paris
-    - cron: '0 1,3,5,23 * * *'
-      timezone: Europe/Paris
-    - cron: '20 0,2,4,6,22 * * *'
+    - cron: '20 0,2,4,6,23 * * *'
       timezone: Europe/Paris
   workflow_dispatch:
     inputs:
@@ -93,8 +91,8 @@ jobs:
         run: |
           if [ "$WF03_MANUEL" != 'true' ]; then
             case "$(date +%H)" in
-              2[1-3]|0[0-6]) ;;
-              *) echo 'WF03_HORS_CRENEAU_21H_07H'; exit 0 ;;
+              23|0[0-6]) ;;
+              *) echo 'WF03_HORS_CRENEAU_23H_07H'; exit 0 ;;
             esac
           fi
           git config user.name 'github-actions[bot]'
@@ -192,8 +190,8 @@ jobs:
             python -m pmu_geny.sync_google_sheets
           else
             case "$(date +%H)" in
-              2[1-3]|0[0-6]) python -m pmu_geny.sync_google_sheets ;;
-              *) echo 'WF03_HORS_CRENEAU_21H_07H' ;;
+              23|0[0-6]) python -m pmu_geny.sync_google_sheets ;;
+              *) echo 'WF03_HORS_CRENEAU_23H_07H' ;;
             esac
           fi
       - name: Archiver le bilan et les controles

@@ -151,7 +151,8 @@ class EcheancesTests(unittest.TestCase):
                          'controle_utc': now.isoformat(), 'publication_complete': True, 'streamlit': True})
                 self.assertIsNone(e.obligation_j1(self.cache, now + timedelta(minutes=5)))
             self.mark_preparation(now)
-            self.assertTrue(e.plan_collecte(self.cache, now, nocturne=True)['executer'])
+            self.assertFalse(e.plan_collecte(self.cache, now, nocturne=True)['executer'])
+            self.assertTrue(e.plan_collecte(self.cache, now + timedelta(hours=2), nocturne=True)['executer'])
             self.assertIsNone(e.obligation_j1(self.cache, now + timedelta(hours=5)))
 
     def test_preparation_j1_echec_repris_sans_boucle_immediate(self):
