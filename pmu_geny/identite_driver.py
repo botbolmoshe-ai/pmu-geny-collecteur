@@ -7,7 +7,7 @@ _LETTRE = r"[^\W\d_]"
 _MOT = rf"{_LETTRE}+(?:['’-]{_LETTRE}+)*"
 _NOM = rf"{_MOT}(?:\s+{_MOT})*"
 _INITIALISE = re.compile(
-    rf"(?P<prenom>{_LETTRE}(?:(?:\s*[-.]\s*|\s+){_LETTRE})*)"
+    rf"(?P<prenom>{_LETTRE}(?:(?:\s*[-.]+\s*|\s+){_LETTRE})*)"
     rf"(?:\.\s*|\s+)(?P<nom>{_NOM})"
 )
 _DEVELOPPE = re.compile(rf"(?P<prenom>{_MOT})\s+(?P<nom>{_NOM})")
