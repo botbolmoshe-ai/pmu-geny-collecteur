@@ -51877,9 +51877,9 @@
       "course_url": "https://www.geny.com/course/1698684/partants-pronostics",
       "numero": "6",
       "engagement": "2026-11-15_R4C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C7",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2019,
@@ -51898,7 +51898,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:3c17ad3528d49faa99471df9",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:3c17ad3528d49faa99471df9"
+      "autre_contexte_meme_nom": "contexte:3c17ad3528d49faa99471df9",
+      "rattrapage_complet_au_utc": "2026-12-04T01:06:17.183750+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:06:17.183750+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:3994be37ccca6079c6f5a316": {
       "nom": "KIVALA RENARDIER",
@@ -74372,7 +74376,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C7",
@@ -74402,7 +74406,32 @@
       "nombre_performances": 60,
       "nombre_annonce_geny": 60,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 60,
+          "cellules_actualisees": 0,
+          "lignes_source": 60,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 60,
+            "lignes_avant": 73974,
+            "cles_avant": 73974,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7398,
+            "import_initial_explicite": false,
+            "lignes_attendues": 74034,
+            "lignes_apres": 74034,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:06:46.898241+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:06:17.183750+00:00",
+      "ajouts_confirmes": 60
     },
     "contexte:5f6a371a49d5ef8da55cc177": {
       "nom": "KIVALA RENARDIER",
@@ -103653,12 +103682,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2156,
-    "cibles_restantes": 428,
+    "cibles_completees": 2158,
+    "cibles_restantes": 426,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 737,
+    "travaux_distincts_restants": 736,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 328,
+    "carrieres_distinctes_a_completer": 327,
     "identifiants_sans_carriere_complete": 15,
     "contextes_distincts_sans_identifiant": 312,
     "noms_distincts_sans_identifiant": 311,
@@ -103666,8 +103695,8 @@
     "identites_non_resolues": 403,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 21591,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 21651,
     "tentatives_collecte": 10,
     "captures_validees": 10,
     "captures_partielles": 0,
@@ -103675,7 +103704,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:58:49.223391+00:00",
-  "maj_utc": "2026-12-04T01:06:18.089960+00:00",
+  "maj_utc": "2026-12-04T01:06:46.923092+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -105759,11 +105788,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:58:49.223391+00:00",
-    "controle_utc": "2026-12-04T01:06:18.089960+00:00",
+    "controle_utc": "2026-12-04T01:06:46.923092+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 10,
-    "chevaux_confirmes_sheets": 9,
-    "performances_ajoutees_et_confirmees_sheets": 381,
+    "chevaux_confirmes_sheets": 10,
+    "performances_ajoutees_et_confirmees_sheets": 441,
     "requetes_http_geny": 110,
     "requetes_geny_par_ressource": {
       "document": 10,
@@ -105778,8 +105807,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 55.62,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 80.2,
-    "carrieres_publiees_par_heure_cycle": 72.18,
+    "carrieres_validees_par_heure_cycle": 75.36,
+    "carrieres_publiees_par_heure_cycle": 75.36,
     "refus_geny": {
       "403": 0,
       "429": 0
