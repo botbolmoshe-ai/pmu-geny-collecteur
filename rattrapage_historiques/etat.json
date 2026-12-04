@@ -45202,7 +45202,7 @@
       "course_url": "https://www.geny.com/course/1698670/partants-pronostics",
       "numero": "3",
       "engagement": "2026-11-15_R3C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C1",
@@ -45229,7 +45229,32 @@
       "nombre_performances": 17,
       "nombre_annonce_geny": 17,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 17,
+          "cellules_actualisees": 0,
+          "lignes_source": 17,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 17,
+            "lignes_avant": 73400,
+            "cles_avant": 73400,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7340,
+            "import_initial_explicite": false,
+            "lignes_attendues": 73417,
+            "lignes_apres": 73417,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T00:34:14.966147+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T00:33:33.155132+00:00",
+      "ajouts_confirmes": 17
     },
     "contexte:700ce53d3492c4f7fea00e65": {
       "nom": "MAGNUM DAIRPET",
@@ -66643,9 +66668,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C1",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C1",
       "numero": "3",
       "numero_reconcilie_depuis_snapshot": true,
@@ -66669,7 +66694,11 @@
         "preuve_course_utc": "2026-12-04T00:32:37.826351+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T00:33:33.155132+00:00",
+      "historique_complet_au_utc": "2026-12-04T00:33:33.155132+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:8917a03d9324eb07ade4a2e7": {
       "nom": "MAGNUM DAIRPET",
@@ -102329,12 +102358,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2112,
-    "cibles_restantes": 472,
+    "cibles_completees": 2114,
+    "cibles_restantes": 470,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 759,
+    "travaux_distincts_restants": 758,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 350,
+    "carrieres_distinctes_a_completer": 349,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 338,
     "noms_distincts_sans_identifiant": 337,
@@ -102342,8 +102371,8 @@
     "identites_non_resolues": 455,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 21017,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 21034,
     "tentatives_collecte": 22,
     "captures_validees": 22,
     "captures_partielles": 0,
@@ -102351,7 +102380,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:14:53.169824+00:00",
-  "maj_utc": "2026-12-04T00:33:33.754631+00:00",
+  "maj_utc": "2026-12-04T00:34:14.996901+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -104435,11 +104464,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:14:53.169824+00:00",
-    "controle_utc": "2026-12-04T00:33:33.754631+00:00",
+    "controle_utc": "2026-12-04T00:34:14.996901+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 22,
-    "chevaux_confirmes_sheets": 21,
-    "performances_ajoutees_et_confirmees_sheets": 881,
+    "chevaux_confirmes_sheets": 22,
+    "performances_ajoutees_et_confirmees_sheets": 898,
     "requetes_http_geny": 190,
     "requetes_geny_par_ressource": {
       "document": 26,
@@ -104454,8 +104483,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 136.15,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 70.68,
-    "carrieres_publiees_par_heure_cycle": 67.46,
+    "carrieres_validees_par_heure_cycle": 68.17,
+    "carrieres_publiees_par_heure_cycle": 68.17,
     "refus_geny": {
       "403": 0,
       "429": 0
