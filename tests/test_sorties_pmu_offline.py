@@ -1,0 +1,141 @@
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+from pmu_geny import historiques_incrementaux as inc
+from pmu_geny.moteur_sheets import SynchroniseurSheets
+from pmu_geny.resultats_v18 import enregistrer_resultats
+from pmu_geny.sorties_pmu import ATTENTE, CONFIRME, ECART, charger, chemin_preuve, projeter
+from pmu_geny.sync_google_sheets import SHEET_TABS, plan_sheet, reconcilier_cles_historiques, source_rows
+from test_v26_chaine_offline import Response, SheetsSession
+
+
+class SortiesPMU(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.cache = Path(temp.name)
+        self.day = '2026-12-03'
+        self.stamp = datetime(2026, 12, 3, 17, tzinfo=timezone.utc)
+        self.course = {'date': self.day, 'code': 'R1C3', 'hippodrome': 'PARIS VINCENNES',
+                       'depart': self.day + 'T13:00:00+00:00', 'distance_m': 2175,
+                       'discipline': 'TROT_MONTE', 'nombre_declares': 6,
+                       'podium_definitif_pmu': [1, 2, 3]}
+        self.race = self.day + '_R1C3'
+        self.geny = {'id': '123456', 'nom': 'Test', 'url_geny': 'https://www.geny.com/cheval/123456-test'}
+        self.doc = {'statut': 'COMPLET', 'identifiant_cheval': '123456', 'nom': 'Test',
+                    'source_url': self.geny['url_geny'], 'extrait_utc': '2026-12-02T18:00:00+00:00',
+                    'nombre_annonce_geny': 0, 'nombre_extrait': 0, 'performances': []}
+        self.carriere = self.cache / 'historiques/123456/historique_geny.json'
+        inc.ecrire(self.carriere, self.doc)
+        inc.ecrire(self.cache / 'etat_persistant.json', {'chevaux': {'123456': {
+            'id': '123456', 'nom': 'Test', 'statut': 'COMPLET'}}})
+        self.raw = {'participants': [
+            {'numPmu': n, 'nom': 'Test' if n == 1 else f'Cheval {n}',
+             'idCheval': f'PMU-{n}', 'statut': 'PARTANT', 'ordreArrivee': n}
+            for n in range(1, 4)
+        ] + [
+            {'numPmu': 4, 'nom': 'Test', 'idCheval': 'PMU-4', 'statut': 'NON_PARTANT'},
+            {'numPmu': 5, 'nom': 'Autre', 'idCheval': 'PMU-5', 'statut': 'PARTANT'},
+            {'numPmu': 6, 'nom': 'Dernier', 'idCheval': 'PMU-6', 'statut': 'PARTANT',
+             'incident': 'DISQUALIFIE_POUR_ALLURE_IRREGULIERE'},
+        ]}
+        journal = self.cache / 'etat_persistant.json'
+        state = inc.lire(journal)
+        for ident, nom in (('123457', 'Autre'), ('123458', 'Dernier')):
+            inc.ecrire(self.cache / 'historiques' / ident / 'historique_geny.json',
+                       {**self.doc, 'identifiant_cheval': ident, 'nom': nom,
+                        'source_url': f'https://www.geny.com/cheval/{ident}'})
+            state['chevaux'][ident] = {'id': ident, 'nom': nom, 'statut': 'COMPLET'}
+        inc.ecrire(journal, state)
+
+    def w01(self, stamp=None):
+        return enregistrer_resultats(self.cache, self.course, self.raw, observe=stamp or self.stamp)
+
+    def test_arrivee_definitive_et_rejeu(self):
+        self.assertEqual(self.w01(), 'ARRIVEE_ENREGISTREE')
+        path = self.cache / 'sorties_pmu' / f'{self.race}.json'
+        before = path.read_bytes()
+        self.assertEqual(self.w01(self.stamp.replace(hour=18)), 'ARRIVEE_DEJA_ENREGISTREE')
+        self.assertEqual(path.read_bytes(), before)
+        rows = list(charger(self.cache))
+        self.assertEqual([(r['numero'], r['rang'], r['statut']) for r in rows],
+                         [(1, 1, None), (5, None, None), (6, None, 'Dai')])
+        self.assertEqual({r['nombre_partants_effectifs'] for r in rows}, {5})
+        self.assertEqual(inc.lire(self.carriere), self.doc)
+        self.assertEqual({r['discipline'] for r in projeter(self.cache, rows).values()}, {'Monté'})
+
+    def test_preuve_podium_et_liste_incomplete(self):
+        self.course['podium_definitif_pmu'] = []
+        self.assertEqual(self.w01(), 'ARRIVEE_NON_VERIFIEE')
+        self.assertEqual(list(charger(self.cache)), [])
+        self.course['podium_definitif_pmu'] = [1, 2, 3]
+        self.raw['participants'].pop()
+        self.assertEqual(self.w01(), 'ARRIVEE_ENREGISTREE')
+        self.assertEqual({r['nombre_partants_effectifs'] for r in charger(self.cache)}, {None})
+
+    def test_lecture_existante_publie_sur_la_meme_cle_et_conserve_les_ecarts(self):
+        self.w01()
+        sortie = next(charger(self.cache))
+        key = sortie['cle']
+        pending = projeter(self.cache, [sortie])[key]
+        self.assertEqual(pending['statut_verification'], ATTENTE)
+        inc.ecrire(self.cache / 'partants_actuels' / f'{self.race}.json',
+                   {'chevaux': {'1': {'nom': 'Test', 'id_pmu': 'PMU-1', 'statut_np': 'PARTANT'}}})
+        perf = {'date': self.day, 'hippodrome': 'Vincennes', 'discipline': 'Monté',
+                'distance_m': '2175', 'classement': '2', 'chrono': "1'13''0"}
+
+        def lire_geny(row, stamp):
+            def collect(horse, out):
+                inc.ecrire(out / 'historique_geny.json', {**self.doc, 'performances': [row],
+                    'extrait_utc': stamp, 'nombre_annonce_geny': 2, 'nombre_extrait': 1})
+                return {'geny': self.geny, 'statut': 'PARTIEL_HISTORIQUE', 'identite_verifiee': True,
+                        'dossier': str(out)}
+
+            with patch.object(inc, 'prochaine_tache',
+                              side_effect=[('123456', 'COLLECTE'), (None, None)]):
+                inc.run(self.cache, collect=collect, max_chevaux=1)
+
+        lire_geny(perf, '2026-12-03T18:00:00+00:00')
+        tab = SHEET_TABS[1]
+        rows = source_rows(self.cache)[tab]
+        self.assertEqual(rows[key]['statut_verification'], ECART)
+        self.assertEqual(rows[key]['classement'], '1')
+        self.assertEqual(len([r for r in rows.values() if r['identifiant_cheval'] == '123456']), 1)
+
+        lire_geny({**perf, 'classement': '1'}, '2026-12-03T19:00:00+00:00')
+        rows = source_rows(self.cache)[tab]
+        self.assertEqual(rows[key]['statut_verification'], CONFIRME)
+        self.assertEqual(len([r for r in rows.values() if r['identifiant_cheval'] == '123456']), 1)
+        self.assertEqual(len(inc.lire(chemin_preuve(self.cache, sortie))['observations']), 2)
+        self.assertEqual(inc.lire(self.carriere), self.doc)
+
+        for prior in (pending, {**pending, 'cle_performance': 'ancienne', 'cle_sortie_pmu': ''}):
+            incoming = reconcilier_cles_historiques([prior], {key: rows[key]})
+            self.assertEqual(list(incoming), [prior['cle_performance']])
+            _, updates, appends = plan_sheet(list(prior), [prior], incoming, tab)
+            self.assertTrue(updates)
+            self.assertEqual(appends, [])
+
+        class RegistreLocal(SheetsSession):
+            def post(self, url, **kwargs):
+                requests = kwargs['json'].get('requests')
+                if requests and all('appendDimension' in r or 'repeatCell' in r for r in requests):
+                    return Response({})
+                return super().post(url, **kwargs)
+
+        session = RegistreLocal()
+        session.tables[tab] = [[name for name in pending if name not in (
+            'cle_sortie_pmu', 'statut_verification', 'source_sortie_pmu', 'sortie_geny_verifiee_utc')] + ['rncn']]
+        engine = SynchroniseurSheets(self.cache, 'recette-sorties-pmu', session=session)
+        with patch.dict('os.environ', {'PMU_SHEETS_LOCK_DIR': str(self.cache),
+                                       'PMU_SHEETS_CONTROLES': str(self.cache / 'controles.jsonl')}):
+            first = engine.synchroniser_tables({tab: {key: pending}}, scope='RAPPROCHEMENT', lot=True)
+            second = engine.synchroniser_tables({tab: {key: rows[key]}}, scope='LOT_GENY', lot=True)
+        headers, values = session.tables[tab]
+        self.assertIn('rncn', headers)
+        self.assertEqual(dict(zip(headers, values))['statut_verification'], CONFIRME)
+        self.assertEqual(first[tab]['lignes_ajoutees'], 1)
+        self.assertEqual(second[tab]['lignes_ajoutees'], 0)

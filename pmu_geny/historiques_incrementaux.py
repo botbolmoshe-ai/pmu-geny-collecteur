@@ -488,6 +488,7 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
         'prochaine_verification_utc': horse['prochaine_verification_utc'],
         'origine': origine}
     ecrire(cache/'etat_persistant.json', journal)
+    return doc
 
 
 def suspendre_geny(cache, state, stamp, code, reprise_serveur=None):
@@ -507,11 +508,12 @@ def suspendre_geny(cache, state, stamp, code, reprise_serveur=None):
 def checkpoint_distant(cache, *, queue=QUEUE, root=None):
     """Publier le delta de collecte et conserver les preuves des autres chaînes."""
     from .persistance_production import publier
+    from .sorties_pmu import PREUVES
 
     paths = (queue, queue.parent / 'recensements', queue.parent / 'passages') if queue == QUEUE else (queue.parent,)
     return publier(cache, root, chemins=(*paths, 'historiques', 'historiques_partiels',
                                   'historiques_versions', 'manifestes', 'sources_geny/liens',
-                                  'sources_geny/identites', 'avis_geny', 'etat_persistant.json'),
+                                  'sources_geny/identites', 'avis_geny', 'etat_persistant.json', PREUVES),
                    message='PMU : checkpoint collecte incrementale')
 
 
@@ -636,6 +638,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
     if taille_lot < 1:
         raise ValueError('Taille de lot Sheets positive requise')
     captures_du_passage = set()
+    sorties_par_cheval = None
     forcer_publication = False
     captures_completes = set()
     sync_confirmees = set()
@@ -917,7 +920,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     last = (reprise.derniere_acquisition_validee(cache, state) if reprise else
                             state.get('derniere_acquisition_validee_utc'))
                     origine = 'RATTRAPAGE_GLOBAL' if reprise else 'COLLECTE_INCREMENTALE_PRODUCTION'
-                    accepter(cache, horse, report, origine=origine)
+                    doc = accepter(cache, horse, report, origine=origine)
                     stamp = horse['historique_complet_au_utc']
                     state['derniere_acquisition_validee_utc'] = max(
                         (value for value in (last, stamp) if instant(value)), key=instant)
@@ -927,10 +930,18 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 else:
                     from .historiques_partiels import conserver
                     if not conserver(cache,horse,report):raise ValueError('HISTORIQUE_NON_VALIDE')
+                    doc = lire(cache/'historiques_partiels'/horse['id']/'historique_geny.json')
                     horse.update(nombre_annonce_geny=report.get('nombre_annonce_geny'),
                                  motifs_incompletude=report.get('motifs', []))
                     partials+=1
                 ident = horse['id']
+                if not reprise and doc:
+                    from .sorties_pmu import par_cheval, rapprocher_geny
+
+                    if sorties_par_cheval is None:
+                        sorties_par_cheval = par_cheval(cache)
+                    rapprocher_geny(cache, sorties_par_cheval.get(ident, ()), horse['geny'], doc,
+                                   id_pmu=horse.get('id_pmu'))
                 if not reprise and key != ident:
                     state['chevaux'][ident] = horse
                     del state['chevaux'][key]

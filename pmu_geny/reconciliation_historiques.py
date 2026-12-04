@@ -8,6 +8,7 @@ from dashboard.trot_analytics.correspondance_geny import AMBIGUE, CHAMP, CONFIRM
 from dashboard.trot_analytics.dates import afficher_instant, meme_date_sheets
 from .controle_historique import classifier
 from .controle_sync_sheets import cle_sportive
+from .sorties_pmu import CONFIRME
 from .historiques_incrementaux import course_geny_connue, instant, lire
 from .identites_chevaux import (IndexGeny, TentativesGeny, canoniser_ligne,
                                 champs_correspondance_geny, qualifier_observation,
@@ -31,6 +32,8 @@ class ReconciliationHistoriques:
         self.journal = lire(cache/'etat_persistant.json').get('chevaux', {})
         self.publications = defaultdict(set)
         for original in historique_publie:
+            if original.get('cle_sortie_pmu') and original.get('statut_verification') != CONFIRME:
+                continue
             row = canoniser_ligne(original)
             ident = str(row.get('identifiant_cheval') or '')
             nom = row.get('cheval')

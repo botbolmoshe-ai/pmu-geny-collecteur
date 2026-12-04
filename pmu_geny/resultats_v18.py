@@ -39,7 +39,7 @@ def podium_programme(course):
 
 
 def enregistrer_resultats(cache:Path,course:dict,participants:dict,*,observe=None):
-    from .auto_v18 import _list,_num,save
+    from .auto_v18 import BASE,_list,_num,save
     from .echeances_production import instant
     from .partants_actuels_v21 import statut_participation
     depart = instant(course.get('depart'))
@@ -51,6 +51,8 @@ def enregistrer_resultats(cache:Path,course:dict,participants:dict,*,observe=Non
     rows=[]
     statuts = {}
     for item in raw:
+        if not isinstance(item, dict):
+            return 'ARRIVEE_NON_VERIFIEE'
         n=_num(item,'numPmu','num','numero','numeroPmu')
         rank=_num(item,'ordreArrivee','rangArrivee','rang')
         if n is None:continue
@@ -62,6 +64,13 @@ def enregistrer_resultats(cache:Path,course:dict,participants:dict,*,observe=Non
     podium = classement_podium(rows)
     if not podium or podium != course.get('podium_definitif_pmu'):
         return 'ARRIVEE_NON_VERIFIEE'
+    liste_complete = (len(statuts) == len(raw) == course.get('nombre_declares')
+                      and all(statut in ('PARTANT', 'NON_PARTANT') for statut in statuts.values())
+                      and all(statuts[str(row['numero'])] == 'PARTANT' for row in rows))
+    from .sorties_pmu import enregistrer
+    jour = datetime.fromisoformat(course['date']).strftime('%d%m%Y')
+    url = BASE + jour + '/' + course['code'].replace('C', '/C', 1) + '/participants'
+    enregistrer(Path(cache), course, raw, rows, statuts, url, observe, liste_complete=liste_complete)
     file=Path(cache)/'arrivees'/f"{course['date']}_{course['code']}.json"
     if file.exists():return 'ARRIVEE_DEJA_ENREGISTREE'
     # Heure de lecture des rangs dans le flux PMU. L'heure de proclamation
@@ -70,9 +79,7 @@ def enregistrer_resultats(cache:Path,course:dict,participants:dict,*,observe=Non
                'verifie_utc':observe.astimezone(timezone.utc).isoformat(),
                'podium_definitif_pmu':podium,'arrivee':rows,
                **({'statuts_participation': statuts}
-                  if len(statuts) == course.get('nombre_declares')
-                  and all(statut in ('PARTANT', 'NON_PARTANT') for statut in statuts.values())
-                  and all(statuts[str(row['numero'])] == 'PARTANT' for row in rows) else {})})
+                  if liste_complete else {})})
     topfile=Path(cache)/'pronostics'/f"{course['date']}_{course['code']}_top3.json"
     if topfile.exists():
         top=json.loads(topfile.read_text(encoding='utf-8'))

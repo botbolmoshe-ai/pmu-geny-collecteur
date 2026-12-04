@@ -971,6 +971,9 @@ def source_rows(cache, *, now=None):
             doc['cle_performance']=k
             doc['statut_verification']=r.get('_statut_verification','EXTRACTION_GENY')
             history[k]=doc
+    from .sorties_pmu import charger, projeter
+    deltas = projeter(cache, charger(cache), history)
+    history.update(deltas)
     return {'Courses & Prévisions':courses,'Historique chevaux':history,'Résultats & Analyse':reports}
 
 
@@ -987,6 +990,9 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
           'Historique chevaux':('cle_performance',),
           'Résultats & Analyse':('course_key',)}[tab]
     additions=COMPARE_COLUMNS if tab=='Courses & Prévisions' else REPORT_PUBLICATION_COLUMNS if tab=='Résultats & Analyse' else ()
+    if tab == SHEET_TABS[1] and any(row.get('cle_sortie_pmu') for row in new_items.values()):
+        from .sorties_pmu import COLONNES
+        additions += COLONNES
     if tab == SHEET_TABS[0]:
         from .ipr import actif
         if actif():
@@ -1050,6 +1056,7 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
                         changes.append((row_number,column,''))
                         continue
                 if (val is not None and (str(val)!='' or name in CLEARABLE_COLUMNS or name in IPR.libelles
+                        or name == 'motif_verification_sortie' and item.get('cle_sortie_pmu')
                         or tab=='Courses & Prévisions' and name in PARTANT_PMU_COLUMNS)
                         and differs):
                     changes.append((row_number,column,value))
@@ -1067,6 +1074,16 @@ def reconcilier_cles_historiques(existing_rows, incoming):
     """
     from .controle_sync_sheets import cle_sportive
     from .identites_chevaux import canoniser_ligne,cle_inter_sources
+    from .sorties_pmu import conditions, contexte_sortie
+    pmu = {row['cle_sortie_pmu']: row['cle_performance'] for row in existing_rows
+           if row.get('cle_sortie_pmu')}
+    legacy = {}
+    if any(row.get('cle_sortie_pmu') for row in incoming.values()):
+        from collections import defaultdict
+        legacy = defaultdict(list)
+        for row in existing_rows:
+            if not row.get('cle_sortie_pmu'):
+                legacy[(str(row.get('identifiant_cheval')), contexte_sortie(row))].append(row)
     aliases=[(row,canoniser_ligne(row)) for row in existing_rows]
     aliases=[(old,new) for old,new in aliases if str(old.get('identifiant_cheval'))!=str(new.get('identifiant_cheval'))]
     incoming_ids={str(row.get('identifiant_cheval')) for row in incoming.values()}
@@ -1100,6 +1117,23 @@ def reconcilier_cles_historiques(existing_rows, incoming):
     for row in incoming.values():
         candidate=dict(row)
         identity=identity_for(candidate)
+        if stable := candidate.get('cle_sortie_pmu'):
+            key = pmu.get(stable) or (stable if stable in occupied else None)
+            if not key:
+                context = legacy.get((str(candidate['identifiant_cheval']), contexte_sortie(candidate)), [])
+                matches = [old for old in context if conditions(old) == conditions(candidate)]
+                if len(matches) == 1:
+                    key = matches[0]['cle_performance']
+                elif not matches and len(context) == 1 and candidate.get('motif_verification_sortie'):
+                    key = context[0]['cle_performance']
+            if key:
+                if key in output:
+                    raise ValueError('DOUBLON_CLE_APRES_RAPPROCHEMENT_HISTORIQUE: '+key)
+                candidate['cle_performance'] = key
+                output[key] = candidate
+                continue
+            unmatched.append(candidate)
+            continue
         if identity not in known:
             unmatched.append(candidate)
             continue
@@ -1198,7 +1232,7 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
     from .moteur_sheets import ErreurSynchronisation
 
     mode = plan.get('mode')
-    courses, _, resultats = SHEET_TABS
+    courses, historique, resultats = SHEET_TABS
     reunions = {row['reunion'] for row in plan.get('rapprochements_dus', [])}
     publie_partants = mode in ('JALONS', 'GLOBAL', 'PREPARATION_J1')
     source = engine.source() if reunions or publie_partants else {}
@@ -1249,10 +1283,19 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
         tables[resultats] = source[resultats]
     elif scope:
         tables[resultats] = scope
+    if mode in ('GLOBAL', 'RAPPROCHEMENT'):
+        courses_pmu = {f"{row['date_course']}_{row['rncn']}" for row in scope.values()}
+        jour_global = plan.get('date') if mode == 'GLOBAL' else None
+        deltas = {key: row for key, row in source.get(historique, {}).items()
+                  if (stable := row.get('cle_sortie_pmu'))
+                  and (stable.split('|', 2)[1] in courses_pmu or row['date_course_historique'] == jour_global)}
+        if deltas:
+            tables[historique] = deltas
     for tab, rows in tables.items():
         try:
             engine.synchroniser_tables({tab: rows}, scope='CYCLE_PMU' if mode == 'GLOBAL' else mode,
-                                       full_source=mode == 'GLOBAL', allow_structure=True)
+                                       full_source=mode == 'GLOBAL' and tab != historique,
+                                       allow_structure=tab != historique, **({'lot': True} if tab == historique else {}))
         except (ErreurSynchronisation, ValueError, RuntimeError, OSError) as exc:
             if publications is None:
                 raise
