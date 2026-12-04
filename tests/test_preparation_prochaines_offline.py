@@ -44,7 +44,7 @@ class PreparationTests(unittest.TestCase):
 
     def test_partants_tardifs_des_jalons_integrent_la_file_geny(self):
         tardive, cle = self.course('R1C7', '2026-11-16T22:16:00+01:00')
-        self.course('R1C8', '2026-11-16T23:10:00+01:00', nom='Hors créneau')
+        apres_23h, _ = self.course('R1C8', '2026-11-16T23:10:00+01:00', nom='Après le créneau de collecte')
         self.course('R5C1', '2026-11-16T22:00:00+01:00', nom='Hors sélection')
         path = self.cache / 'sources_pmu/programme_2026-11-16.json'
         programme = inc.lire(path)
@@ -59,7 +59,7 @@ class PreparationTests(unittest.TestCase):
         appliquer(self.cache, state, self.now, inclure_avis=True)
         self.assertEqual(inc.prochaine_tache(state, self.now, {}), (cle, 'COLLECTE'))
         self.assertTrue(state['chevaux'][cle]['avis_geny_a_collecter'])
-        self.assertEqual(set(state['preparation_prochaines_courses']['couverture_avis_geny']), {tardive})
+        self.assertEqual(set(state['preparation_prochaines_courses']['couverture_avis_geny']), {tardive, apres_23h})
 
     def test_nuit_historiques_manquants_j_puis_j_plus_un_avant_actualisation(self):
         self.now = self.now.replace(hour=1)

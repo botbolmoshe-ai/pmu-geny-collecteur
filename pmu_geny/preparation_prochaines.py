@@ -4,7 +4,7 @@ from pathlib import Path
 from dashboard.trot_analytics.dates import PARIS
 from . import historiques_incrementaux as inc
 from .echeances_production import (
-    FIN_COLLECTE_GENY_JOUR, FRAICHEUR_PREPARATION_NOCTURNE, course_annulee, pause_geny_active, reunions_du_jour,
+    FRAICHEUR_PREPARATION_NOCTURNE, course_annulee, pause_geny_active, reunions_du_jour,
 )
 from .liaison_chevaux_v22 import nom_normalise
 
@@ -34,7 +34,7 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
         courses = {course['code']: course for course in program.get('programme', [])}
         for course in program.get('courses_jalons', []):
             depart = inc.instant(course.get('depart'))
-            if (depart and 21 <= depart.astimezone(PARIS).hour < FIN_COLLECTE_GENY_JOUR
+            if (depart and depart.astimezone(PARIS).hour >= 21
                     and course.get('top3_attendu') and course.get('priorite_metier')
                     and not course_annulee(course)):
                 courses.setdefault(course['code'], course)
