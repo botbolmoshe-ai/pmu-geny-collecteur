@@ -156422,7 +156422,24 @@
       "depart_a_venir_utc": "2026-12-05T15:15:00+00:00",
       "premier_depart_reunion_utc": "2026-12-05T12:30:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": true
+      "avis_geny_a_collecter": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-11T06:13:57.556600+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-04T06:13:57.556620+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-05_R6C6_1/1796364837556400993/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-04T06:13:57.389153+00:00",
+        "reprise_utc": "2026-12-11T06:13:57.556600+00:00"
+      }
     },
     "2026-12-05_R6C6_2": {
       "nom": "NATURE DE VITRAY",
@@ -156911,13 +156928,13 @@
     }
   },
   "passage_utc": "2026-12-04T06:06:56.743964+00:00",
-  "maj_utc": "2026-12-04T06:13:54.925338+00:00",
+  "maj_utc": "2026-12-04T06:13:57.556654+00:00",
   "bilan": {
     "chevaux_suivis": 4521,
-    "tentatives_collecte": 128,
+    "tentatives_collecte": 129,
     "captures_validees": 4,
     "captures_partielles": 0,
-    "collectes_rejetees": 124,
+    "collectes_rejetees": 125,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3942
   },
@@ -158244,7 +158261,7 @@
   "sync_kpi_utc": "2026-12-04T05:43:04.177857+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T06:06:56.743964+00:00",
-    "controle_utc": "2026-12-04T06:13:54.925338+00:00",
+    "controle_utc": "2026-12-04T06:13:57.556654+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
     "chevaux_confirmes_sheets": 0,
@@ -158263,7 +158280,7 @@
     "intervalle_inter_chevaux_secondes": 20,
     "duree_acces_geny_secondes": 25.0,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 34.43,
+    "carrieres_validees_par_heure_cycle": 34.22,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
