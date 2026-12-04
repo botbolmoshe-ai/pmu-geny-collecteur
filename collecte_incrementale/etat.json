@@ -159624,7 +159624,20 @@
       "depart_a_venir_utc": "2026-12-05T12:30:00+00:00",
       "premier_depart_reunion_utc": "2026-12-05T12:30:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": true
+      "avis_geny_a_collecter": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-04T13:59:30.621600+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-04T07:59:30.621611+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2910349/1796371166037032953/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702558/partants-pronostics"
+      }
     },
     "2910347": {
       "nom": "OSS DE L'ORMERIE",
@@ -160148,13 +160161,13 @@
     }
   },
   "passage_utc": "2026-12-04T07:55:12.806665+00:00",
-  "maj_utc": "2026-12-04T07:59:23.765206+00:00",
+  "maj_utc": "2026-12-04T07:59:30.646038+00:00",
   "bilan": {
     "chevaux_suivis": 4740,
-    "tentatives_collecte": 9,
+    "tentatives_collecte": 10,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "collectes_rejetees": 8,
+    "collectes_rejetees": 9,
     "synchronisations_en_attente": 30,
     "actualisations_en_attente": 4092
   },
@@ -161266,26 +161279,26 @@
   "sync_kpi_utc": "2026-12-04T07:53:41.908478+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T07:55:12.806665+00:00",
-    "controle_utc": "2026-12-04T07:59:23.765206+00:00",
+    "controle_utc": "2026-12-04T07:59:30.646038+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 87,
+    "requetes_http_geny": 90,
     "requetes_geny_par_ressource": {
-      "document": 9,
+      "document": 10,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 18,
+      "fetch": 20,
       "image": 3
     },
-    "ressources_geny_servies_du_cache_http": 448,
+    "ressources_geny_servies_du_cache_http": 504,
     "attente_inter_chevaux_secondes": 159.49,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 44.56,
+    "duree_acces_geny_secondes": 49.14,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 14.34,
+    "carrieres_validees_par_heure_cycle": 13.96,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
