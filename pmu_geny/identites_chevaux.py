@@ -123,7 +123,7 @@ def cle_inter_sources(row):
 class IndexGeny:
     """Index des preuves d'identité, commun aux collecteurs et aux lecteurs."""
 
-    def __init__(self, cache, *, observations=None, observation=None):
+    def __init__(self, cache, *, observations=None, observation=None, lire_carrieres=True):
         from collections import defaultdict
         from .ml_v19 import load
 
@@ -146,7 +146,11 @@ class IndexGeny:
             record = qualifier_observation(record)
             self.ajouter(record.get('nom'), record.get('id'),
                          record.get('url_geny') or record.get('source_url'), 'SHEETS_SOURCE_GENY')
-        for folder in ('historiques', 'historiques_partiels'):
+        if not lire_carrieres:
+            for ident, meta in journal.items():
+                if meta.get('statut') == 'COMPLET':
+                    self.ajouter(meta.get('nom'), ident, 'https://www.geny.com/cheval/'+ident, 'JOURNAL_GENY')
+        for folder in ('historiques', 'historiques_partiels') if lire_carrieres else ():
             for path in (self.cache/folder).glob('*/historique_geny.json'):
                 doc = load(path, {}) or {}
                 ident = path.parent.name

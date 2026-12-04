@@ -376,6 +376,9 @@ class SynchroniseurSheets:
             incoming=reconcilier_cles_historiques(existing,incoming)
         all_headers,updates,appends=plan_sheet(headers,existing,incoming,tab)
         effective_headers = all_headers if allow_structure else headers
+        if not allow_structure and tab == HISTORY and any(row.get('cle_sortie_pmu') for row in incoming.values()):
+            from .sorties_pmu import COLONNES
+            effective_headers = [field for field in all_headers if field in headers or field in COLONNES]
         if statut_seul and CHAMP not in headers:
             effective_headers = [*headers, CHAMP]
         if not allow_structure:
