@@ -45195,9 +45195,9 @@
       "course_url": "https://www.geny.com/course/1698670/partants-pronostics",
       "numero": "2",
       "engagement": "2026-11-15_R3C1",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R3C1",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2022,
@@ -45217,7 +45217,11 @@
         "preuve_course_utc": "2026-12-04T00:32:37.826351+00:00",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T00:38:00.877960+00:00",
+      "historique_complet_au_utc": "2026-12-04T00:38:00.877960+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:203dcbb3f078434613a1129e": {
       "nom": "MISTER JENILOU",
@@ -66845,7 +66849,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R3C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|BEAUMONT DE LOMAGNE|R3C1",
@@ -66876,7 +66880,32 @@
       "nombre_performances": 16,
       "nombre_annonce_geny": 16,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 16,
+          "cellules_actualisees": 0,
+          "lignes_source": 16,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 16,
+            "lignes_avant": 73498,
+            "cles_avant": 73498,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7350,
+            "import_initial_explicite": false,
+            "lignes_attendues": 73514,
+            "lignes_apres": 73514,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T00:38:42.011011+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T00:38:00.877960+00:00",
+      "ajouts_confirmes": 16
     },
     "contexte:244ba8d44a79db38401e514e": {
       "nom": "MISTER JENILOU",
@@ -102619,12 +102648,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2122,
-    "cibles_restantes": 462,
+    "cibles_completees": 2124,
+    "cibles_restantes": 460,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 754,
+    "travaux_distincts_restants": 753,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 345,
+    "carrieres_distinctes_a_completer": 344,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 333,
     "noms_distincts_sans_identifiant": 332,
@@ -102632,8 +102661,8 @@
     "identites_non_resolues": 445,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 21115,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 21131,
     "tentatives_collecte": 27,
     "captures_validees": 27,
     "captures_partielles": 0,
@@ -102641,7 +102670,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T00:14:53.169824+00:00",
-  "maj_utc": "2026-12-04T00:38:01.501175+00:00",
+  "maj_utc": "2026-12-04T00:38:42.042515+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -104725,11 +104754,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T00:14:53.169824+00:00",
-    "controle_utc": "2026-12-04T00:38:01.501175+00:00",
+    "controle_utc": "2026-12-04T00:38:42.042515+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 27,
-    "chevaux_confirmes_sheets": 26,
-    "performances_ajoutees_et_confirmees_sheets": 979,
+    "chevaux_confirmes_sheets": 27,
+    "performances_ajoutees_et_confirmees_sheets": 995,
     "requetes_http_geny": 217,
     "requetes_geny_par_ressource": {
       "document": 31,
@@ -104744,8 +104773,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 163.71,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 70.01,
-    "carrieres_publiees_par_heure_cycle": 67.42,
+    "carrieres_validees_par_heure_cycle": 68.03,
+    "carrieres_publiees_par_heure_cycle": 68.03,
     "refus_geny": {
       "403": 0,
       "429": 0
