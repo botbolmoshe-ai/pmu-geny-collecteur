@@ -50205,9 +50205,9 @@
       "course_url": "https://www.geny.com/course/1698681/partants-pronostics",
       "numero": "5",
       "engagement": "2026-11-15_R4C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-15_R4C2",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2019,
@@ -50226,7 +50226,11 @@
         "source_lien": "GENY_QUERY_PARTANTS",
         "preuve": "COURSE_GENY_VERIFIEE"
       },
-      "preuve_identite": "COURSE_GENY_VERIFIEE"
+      "preuve_identite": "COURSE_GENY_VERIFIEE",
+      "rattrapage_complet_au_utc": "2026-12-04T01:47:13.532552+00:00",
+      "historique_complet_au_utc": "2026-12-04T01:47:13.532552+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:9faa594c404da3a83c522473": {
       "nom": "KENZO D'EVA",
@@ -73795,7 +73799,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C2",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C2",
@@ -73825,7 +73829,32 @@
       "nombre_performances": 36,
       "nombre_annonce_geny": 36,
       "erreur": "",
-      "derniere_performance_date": "2026-11-15"
+      "derniere_performance_date": "2026-11-15",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 36,
+          "cellules_actualisees": 0,
+          "lignes_source": 36,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 36,
+            "lignes_avant": 75651,
+            "cles_avant": 75651,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 7566,
+            "import_initial_explicite": false,
+            "lignes_attendues": 75687,
+            "lignes_apres": 75687,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-04T01:47:50.021238+00:00",
+      "rattrapage_complet_au_utc": "2026-12-04T01:47:13.532552+00:00",
+      "ajouts_confirmes": 36
     },
     "contexte:0929e736b28282378e9c851a": {
       "nom": "KENZO D'EVA",
@@ -106213,12 +106242,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2245,
-    "cibles_restantes": 339,
+    "cibles_completees": 2247,
+    "cibles_restantes": 337,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 686,
+    "travaux_distincts_restants": 685,
     "historiques_ferrures_a_completer": 409,
-    "carrieres_distinctes_a_completer": 277,
+    "carrieres_distinctes_a_completer": 276,
     "identifiants_sans_carriere_complete": 11,
     "contextes_distincts_sans_identifiant": 265,
     "noms_distincts_sans_identifiant": 265,
@@ -106226,8 +106255,8 @@
     "identites_non_resolues": 322,
     "liens_a_resoudre": 68,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 23268,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 23304,
     "tentatives_collecte": 19,
     "captures_validees": 19,
     "captures_partielles": 0,
@@ -106235,7 +106264,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-04T01:32:43.801746+00:00",
-  "maj_utc": "2026-12-04T01:47:14.375302+00:00",
+  "maj_utc": "2026-12-04T01:47:50.048422+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 53,
@@ -108319,11 +108348,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-04T01:32:43.801746+00:00",
-    "controle_utc": "2026-12-04T01:47:14.375302+00:00",
+    "controle_utc": "2026-12-04T01:47:50.048422+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 19,
-    "chevaux_confirmes_sheets": 18,
-    "performances_ajoutees_et_confirmees_sheets": 190,
+    "chevaux_confirmes_sheets": 19,
+    "performances_ajoutees_et_confirmees_sheets": 226,
     "requetes_http_geny": 181,
     "requetes_geny_par_ressource": {
       "document": 21,
@@ -108338,8 +108367,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 102.05,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 78.57,
-    "carrieres_publiees_par_heure_cycle": 74.43,
+    "carrieres_validees_par_heure_cycle": 75.48,
+    "carrieres_publiees_par_heure_cycle": 75.48,
     "refus_geny": {
       "403": 0,
       "429": 0
