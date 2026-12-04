@@ -155002,7 +155002,24 @@
       "depart_a_venir_utc": "2026-12-05T13:35:00+00:00",
       "premier_depart_reunion_utc": "2026-12-05T12:30:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": true
+      "avis_geny_a_collecter": true,
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-11T06:12:27.544040+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-04T06:12:27.544060+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-05_R6C3_3/1796364747543823820/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-04T06:12:27.375536+00:00",
+        "reprise_utc": "2026-12-11T06:12:27.544040+00:00"
+      }
     },
     "2026-12-05_R6C3_4": {
       "nom": "MAESTRO D'IDEE",
@@ -156316,13 +156333,13 @@
     }
   },
   "passage_utc": "2026-12-04T06:06:56.743964+00:00",
-  "maj_utc": "2026-12-04T06:12:24.968625+00:00",
+  "maj_utc": "2026-12-04T06:12:27.544093+00:00",
   "bilan": {
     "chevaux_suivis": 4521,
-    "tentatives_collecte": 93,
+    "tentatives_collecte": 94,
     "captures_validees": 4,
     "captures_partielles": 0,
-    "collectes_rejetees": 89,
+    "collectes_rejetees": 90,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 3942
   },
@@ -157649,7 +157666,7 @@
   "sync_kpi_utc": "2026-12-04T05:43:04.177857+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-04T06:06:56.743964+00:00",
-    "controle_utc": "2026-12-04T06:12:24.968625+00:00",
+    "controle_utc": "2026-12-04T06:12:27.544093+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
     "chevaux_confirmes_sheets": 0,
@@ -157668,7 +157685,7 @@
     "intervalle_inter_chevaux_secondes": 20,
     "duree_acces_geny_secondes": 25.0,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 43.87,
+    "carrieres_validees_par_heure_cycle": 43.53,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
