@@ -170170,14 +170170,17 @@
       "preparation_pmu_ok": true,
       "collecte": "A_REPRENDRE",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-12T06:14:53.553055+00:00",
+      "prochain_essai_utc": "2026-12-05T14:38:39.006019+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-05T06:14:53.553073+00:00",
-        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
-        "motifs": [],
+        "utc": "2026-12-05T08:38:39.006032+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
         "erreur": "HISTORIQUE_NON_VALIDE",
-        "identite_verifiee": null,
-        "diagnostic": "resultats/incremental/2026-12-06_R9C2_11/1796451293552889318/resultat.json"
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2026-12-06_R9C2_11/1796459913252335212/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702779/partants-pronostics"
       },
       "recherche_identite_geny": {
         "statut": "RECHERCHE_BLOQUEE",
@@ -170186,7 +170189,17 @@
         "reprise_utc": "2026-12-12T06:14:53.553055+00:00"
       },
       "course_url": "https://www.geny.com/course/1702779/partants-pronostics",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "geny": {
+        "id": "2910404",
+        "nom": "Ope d'Echal",
+        "url_geny": "https://www.geny.com/cheval/2910404-ope-d-echal/course/1702779",
+        "nationalite_geny": null,
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "id": "2910404",
+      "preuve_identite": "COURSE_GENY_VERIFIEE"
     },
     "2026-12-06_R9C2_12": {
       "nom": "OZEKIEL MATIDY",
@@ -183430,13 +183443,13 @@
     }
   },
   "passage_utc": "2026-12-05T08:34:39.486625+00:00",
-  "maj_utc": "2026-12-05T08:38:30.558928+00:00",
+  "maj_utc": "2026-12-05T08:38:39.039469+00:00",
   "bilan": {
     "chevaux_suivis": 5172,
-    "tentatives_collecte": 8,
+    "tentatives_collecte": 9,
     "captures_validees": 6,
     "captures_partielles": 0,
-    "collectes_rejetees": 2,
+    "collectes_rejetees": 3,
     "synchronisations_en_attente": 15,
     "actualisations_en_attente": 4521
   },
@@ -186214,26 +186227,26 @@
   "sync_kpi_utc": "2026-12-05T08:32:09.272110+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T08:34:39.486625+00:00",
-    "controle_utc": "2026-12-05T08:38:30.558928+00:00",
+    "controle_utc": "2026-12-05T08:38:39.039469+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 99,
+    "requetes_http_geny": 115,
     "requetes_geny_par_ressource": {
-      "document": 8,
+      "document": 11,
       "stylesheet": 2,
-      "script": 52,
+      "script": 63,
       "font": 3,
-      "fetch": 16,
+      "fetch": 18,
       "image": 18
     },
-    "ressources_geny_servies_du_cache_http": 397,
+    "ressources_geny_servies_du_cache_http": 501,
     "attente_inter_chevaux_secondes": 137.79,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 42.51,
+    "duree_acces_geny_secondes": 48.25,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 93.48,
+    "carrieres_validees_par_heure_cycle": 90.17,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
