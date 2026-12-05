@@ -9,6 +9,7 @@ VALUE='Valeur (automatique)'
 TOTAL='Total de référence (automatique)'
 OBSERVED='Date du relevé'
 FERRURES={'F','D4','DA','DP','P4','PA','PP','DP/PA','DA/PP'}
+STATUTS_AVIS_GENY = {'Favori', 'Opposant', 'Outsider', 'Délaissé'}
 
 
 def day(value):
@@ -35,6 +36,15 @@ def cohort_metrics(courses,start,end,now=None):
     add('Couverture','Partants confirmés',n,len(rows),'Statut PARTANT explicitement renseigné.')
     add('Couverture','Statuts de participation à confirmer',sum(r.get('Non-partant (NP)') not in ('PARTANT','NON_PARTANT') for r in rows),len(rows),'Ni PARTANT ni NON_PARTANT explicitement renseigné.')
     add('Couverture','Courses recensées',len(groups),len(groups),'Clés de course distinctes de la période.')
+    for libelle, nombre, definition in (
+        ('Statuts Geny', sum(r.get('Statut Geny') in STATUTS_AVIS_GENY for r in active),
+         'Partants confirmés avec une catégorie éditoriale Geny dans le registre.'),
+        ('Avis synthétisés', sum(bool(str(r.get('Avis synthétisé') or '').strip()) for r in active),
+         'Partants confirmés avec un avis synthétisé renseigné dans le registre.'),
+        ('Avis experts PMU', sum(bool(str(r.get('Avis expert PMU') or '').strip()) for r in active),
+         'Partants confirmés avec un avis expert PMU renseigné dans le registre.'),
+    ):
+        add('Avis', libelle, nombre, n, definition)
     available=sum((number(r.get('Historique · Nb performances récupérées')) or 0)>0 for r in active)
     add('Historique','Partants avec historique disponible',available,n,'Partants confirmés avec au moins une performance disponible aujourd’hui.')
     add('Historique','Taux de partants avec historique disponible',available/n if n else '',n,'Couverture actuelle des partants confirmés de la période ; pas une observation passée.')

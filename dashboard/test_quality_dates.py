@@ -38,6 +38,17 @@ class QualityDatesTests(unittest.TestCase):
                       if row['Indicateur'] == 'Cotes collectées')
         self.assertEqual((metric[VALUE], metric[TOTAL]), (1, 2))
 
+    def test_compteurs_avis_separes_hors_non_partants(self):
+        jour = date(2026, 12, 6)
+        lignes = [
+            self.row(jour.isoformat()) | {'Statut Geny': 'Favori', 'Avis expert PMU': 'Texte PMU'},
+            self.row(jour.isoformat(), 2) | {'Statut Geny': 'ABSENT_SOURCE', 'Avis synthétisé': 'Synthèse'},
+            self.row(jour.isoformat(), 3, np='NON_PARTANT') | {'Statut Geny': 'Outsider'},
+        ]
+        mesures = {m['Indicateur']: (m[VALUE], m[TOTAL]) for m in cohort_metrics(lignes, jour, jour)
+                   if m['Dimension'] == 'Avis'}
+        self.assertEqual(mesures, {'Statuts Geny': (1, 2), 'Avis synthétisés': (1, 2), 'Avis experts PMU': (1, 2)})
+
     def test_aucune_donnee_ne_devient_un_taux_zero(self):
         m={m['Indicateur']:m for m in cohort_metrics([],date(2026,11,17),date(2026,11,17))}
         self.assertEqual(m['Taux de ferrure reconnue'][VALUE],'')
