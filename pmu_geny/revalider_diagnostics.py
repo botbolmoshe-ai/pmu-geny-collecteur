@@ -5,6 +5,7 @@ import os
 import re
 import tempfile
 import zipfile
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path,PurePosixPath
 
@@ -89,18 +90,37 @@ def revalider(cache,archive):
     return report
 
 
-def revalider_artifacts(cache,identifiants):
-    """Télécharger uniquement les artefacts du dépôt courant, avec son jeton Actions."""
+@contextmanager
+def archives_diagnostics(identifiants):
+    """Télécharger les artefacts demandés du dépôt courant."""
+    if not identifiants:
+        yield []
+        return
     import requests
-    if not re.fullmatch(r'\d+(?:,\d+){0,4}',identifiants):raise ValueError('ARTEFACTS_INVALIDES')
-    repo=os.environ.get('GITHUB_REPOSITORY','');token=os.environ.get('GH_TOKEN','')
-    if not re.fullmatch(r'[\w.-]+/[\w.-]+',repo) or not token:raise ValueError('CONTEXTE_GITHUB_REQUIS')
-    for ident in identifiants.split(','):
-        response=requests.get(f'https://api.github.com/repos/{repo}/actions/artifacts/{ident}/zip',
-            headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'},timeout=60)
-        if response.status_code!=200:raise ValueError('ARTEFACT_INACCESSIBLE_HTTP_'+str(response.status_code))
-        if len(response.content)>32*1024*1024:raise ValueError('ARTEFACT_TROP_VOLUMINEUX')
-        with tempfile.TemporaryDirectory() as tmp:
-            archive=Path(tmp)/'diagnostics.zip';archive.write_bytes(response.content)
-            report=revalider(cache,archive)
-        print('REVALIDATION_DIAGNOSTICS '+json.dumps({'artefact':ident,**report}),flush=True)
+
+    if not re.fullmatch(r'\d+(?:,\d+){0,4}', identifiants):
+        raise ValueError('ARTEFACTS_INVALIDES')
+    repo = os.environ.get('GITHUB_REPOSITORY', '')
+    token = os.environ.get('GH_TOKEN', '')
+    if not re.fullmatch(r'[\w.-]+/[\w.-]+', repo) or not token:
+        raise ValueError('CONTEXTE_GITHUB_REQUIS')
+    with tempfile.TemporaryDirectory() as tmp:
+        archives = []
+        for ident in identifiants.split(','):
+            response = requests.get(f'https://api.github.com/repos/{repo}/actions/artifacts/{ident}/zip',
+                headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json'}, timeout=60)
+            if response.status_code != 200:
+                raise ValueError('ARTEFACT_INACCESSIBLE_HTTP_' + str(response.status_code))
+            if len(response.content) > 32 * 1024 * 1024:
+                raise ValueError('ARTEFACT_TROP_VOLUMINEUX')
+            archive = Path(tmp) / f'{ident}.zip'
+            archive.write_bytes(response.content)
+            archives.append(archive)
+        yield archives
+
+
+def revalider_artifacts(cache, identifiants):
+    with archives_diagnostics(identifiants) as archives:
+        for archive in archives:
+            report = revalider(cache, archive)
+            print('REVALIDATION_DIAGNOSTICS ' + json.dumps({'artefact': archive.stem, **report}), flush=True)

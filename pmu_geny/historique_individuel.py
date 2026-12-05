@@ -376,6 +376,11 @@ def collecter(horse, out, *, profil=None):
                 from .liens_geny_course import url_fiche_canonique
                 url_fiche = url_fiche_canonique(geny['url_geny'])
                 if horse.get('avis_geny_seul'):
+                    if horse.get('avis_geny_course_id'):
+                        course_id = str(horse['avis_geny_course_id'])
+                        if not re.fullmatch(r'\d+', course_id):
+                            raise ValueError('ID_COURSE_INVALIDE')
+                        url_fiche += f'/course/{course_id}'
                     response = page.goto(url_fiche, wait_until='domcontentloaded', timeout=20000)
                     html = page.content()
                     texte = page.locator('body').inner_text(timeout=8000)

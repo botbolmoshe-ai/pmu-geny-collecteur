@@ -37,7 +37,7 @@ def ouvrir_archive(chemin):
         yield set(archive.namelist()), contenu
 
 
-def rejouer(cache, chemins, jour=None):
+def rejouer(cache, chemins, jour=None, *, eligibles=None):
     bilan = Counter()
     for chemin in chemins:
         with ouvrir_archive(chemin) as (noms, contenu):
@@ -54,6 +54,8 @@ def rejouer(cache, chemins, jour=None):
                 if not date_course or (jour and jour != date_course[1]):
                     continue
                 numero = str(cheval.get('numero') or '')
+                if eligibles is not None and (engagement, numero) not in eligibles:
+                    continue
                 partant = lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {}).get(numero, {})
                 nom = nom_normalise(partant.get('nom'))
                 if (not nom or nom != nom_normalise(cheval.get('nom')) or partant.get('statut_np') == 'NON_PARTANT'

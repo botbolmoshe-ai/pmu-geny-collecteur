@@ -27,7 +27,17 @@ def positions_colonnes(entetes):
     return positions
 
 
-def planifier(positions, cellules, avis_geny):
+def valide(colonne, valeur):
+    from .avis_geny import STATUTS
+
+    if colonne == STATUT:
+        return isinstance(valeur, str) and valeur in STATUTS
+    return isinstance(valeur, str) and valeur.strip().casefold() not in {
+        '', '-', '—', 'n/a', 'null', 'non publié', 'indisponible', 'non disponible',
+    }
+
+
+def planifier(positions, cellules, avis_geny, *, complement=False):
     """Associer les lignes par clé de course, numéro et nom du cheval."""
     def lire(nom, index):
         colonne = cellules[nom]
@@ -49,6 +59,9 @@ def planifier(positions, cellules, avis_geny):
         ):
             raise ValueError(f'Partant absent, dupliqué ou non concordant : {cle}')
         for nom_colonne, champ in ((STATUT, 'statut_geny'), (AVIS, 'avis_synthetise')):
+            if complement:
+                if champ not in avis or valide(nom_colonne, lire(nom_colonne, index)):
+                    continue
             valeur = avis[champ]
             if not isinstance(valeur, str) or not valeur.strip():
                 raise ValueError(f'{nom_colonne} vide ou invalide : {cle}')
@@ -72,25 +85,29 @@ def lire_plages(engine, plages):
     return [plage.get('values', []) for plage in resultat]
 
 
-def publier(engine, avis):
-    if not avis:
-        return 0
+def lire_registre(engine):
     [header] = lire_plages(engine, [f"'{ONGLET}'!1:1"])
     positions = positions_colonnes(header[0] if header else [])
     plages = [f"'{ONGLET}'!{lettre}2:{lettre}" for lettre in positions.values()]
     colonnes = dict(zip(positions, lire_plages(engine, plages)))
-    changements = planifier(positions, colonnes, avis)
+    return positions, colonnes
+
+
+def publier(engine, avis, *, complement=False):
+    if not avis:
+        return 0
+    positions, colonnes = lire_registre(engine)
+    changements = planifier(positions, colonnes, avis, complement=complement)
     if changements:
         [nouveau] = lire_plages(engine, [f"'{ONGLET}'!1:1"])
         if not nouveau or positions_colonnes(nouveau[0]) != positions:
             raise ValueError('Colonnes déplacées pendant la lecture. Reprendre la publication.')
-        engine.check(engine.session.post(
-            engine.base + '/values:batchUpdate',
-            json={'valueInputOption': 'RAW', 'data': changements},
-            timeout=30,
-        ))
         for index in range(0, len(changements), 50):
             lot = changements[index:index + 50]
+            engine.check(engine.session.post(
+                engine.base + '/values:batchUpdate',
+                json={'valueInputOption': 'RAW', 'data': lot}, timeout=30,
+            ))
             controle = lire_plages(engine, [item['range'] for item in lot])
             if controle != [item['values'] for item in lot]:
                 raise RuntimeError('Publication des avis Geny non confirmée dans Sheets')
