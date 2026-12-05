@@ -165193,14 +165193,17 @@
       "preparation_pmu_ok": true,
       "collecte": "A_REPRENDRE",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-12T06:11:08.209678+00:00",
+      "prochain_essai_utc": "2026-12-05T13:29:38.993120+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-05T06:11:08.209696+00:00",
-        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
-        "motifs": [],
+        "utc": "2026-12-05T07:29:38.993132+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
         "erreur": "HISTORIQUE_NON_VALIDE",
-        "identite_verifiee": null,
-        "diagnostic": "resultats/incremental/2026-12-06_R10C2_1/1796451068209503246/resultat.json"
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2026-12-06_R10C2_1/1796455774109048410/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702773/partants-pronostics"
       },
       "recherche_identite_geny": {
         "statut": "RECHERCHE_BLOQUEE",
@@ -165209,7 +165212,17 @@
         "reprise_utc": "2026-12-12T06:11:08.209678+00:00"
       },
       "course_url": "https://www.geny.com/course/1702773/partants-pronostics",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "geny": {
+        "id": "2910396",
+        "nom": "Never Loser",
+        "url_geny": "https://www.geny.com/cheval/2910396-never-loser/course/1702773",
+        "nationalite_geny": null,
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "id": "2910396",
+      "preuve_identite": "COURSE_GENY_VERIFIEE"
     },
     "2026-12-06_R10C2_2": {
       "nom": "NICKEL DU LUPIN",
@@ -180816,13 +180829,13 @@
     }
   },
   "passage_utc": "2026-12-05T07:19:32.556278+00:00",
-  "maj_utc": "2026-12-05T07:29:31.951590+00:00",
+  "maj_utc": "2026-12-05T07:29:39.015829+00:00",
   "bilan": {
     "chevaux_suivis": 5173,
-    "tentatives_collecte": 22,
+    "tentatives_collecte": 23,
     "captures_validees": 10,
     "captures_partielles": 0,
-    "collectes_rejetees": 12,
+    "collectes_rejetees": 13,
     "synchronisations_en_attente": 18,
     "actualisations_en_attente": 4547
   },
@@ -183747,26 +183760,26 @@
   "sync_kpi_utc": "2026-12-05T07:17:21.853778+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T07:19:32.556278+00:00",
-    "controle_utc": "2026-12-05T07:29:31.951590+00:00",
+    "controle_utc": "2026-12-05T07:29:39.015829+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 10,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 157,
+    "requetes_http_geny": 165,
     "requetes_geny_par_ressource": {
-      "document": 24,
+      "document": 27,
       "stylesheet": 2,
-      "script": 63,
+      "script": 66,
       "font": 3,
-      "fetch": 44,
+      "fetch": 46,
       "image": 21
     },
-    "ressources_geny_servies_du_cache_http": 1240,
+    "ressources_geny_servies_du_cache_http": 1352,
     "attente_inter_chevaux_secondes": 392.78,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 106.24,
+    "duree_acces_geny_secondes": 111.12,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 60.06,
+    "carrieres_validees_par_heure_cycle": 59.36,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
