@@ -165426,7 +165426,24 @@
       "depart_a_venir_utc": "2026-12-06T11:55:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T11:25:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:11:24.181273+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:11:24.181291+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R10C2_4/1796451084181082514/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:11:24.067688+00:00",
+        "reprise_utc": "2026-12-12T06:11:24.181273+00:00"
+      }
     },
     "2026-12-06_R10C2_5": {
       "nom": "NUBUCK",
@@ -175012,13 +175029,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:11:21.880163+00:00",
+  "maj_utc": "2026-12-05T06:11:24.181313+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 113,
+    "tentatives_collecte": 114,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 113,
+    "collectes_rejetees": 114,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -177836,7 +177853,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:11:21.880163+00:00",
+    "controle_utc": "2026-12-05T06:11:24.181313+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
