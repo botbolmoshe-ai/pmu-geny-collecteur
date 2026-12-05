@@ -170253,14 +170253,17 @@
       "preparation_pmu_ok": true,
       "collecte": "A_REPRENDRE",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-12T06:15:17.993591+00:00",
+      "prochain_essai_utc": "2026-12-05T14:46:34.037108+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-05T06:15:17.993611+00:00",
-        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
-        "motifs": [],
+        "utc": "2026-12-05T08:46:34.037121+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
         "erreur": "HISTORIQUE_NON_VALIDE",
-        "identite_verifiee": null,
-        "diagnostic": "resultats/incremental/2026-12-06_R9C3_1/1796451317993399898/resultat.json"
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2026-12-06_R9C3_1/1796460388086756083/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702785/partants-pronostics"
       },
       "recherche_identite_geny": {
         "statut": "RECHERCHE_BLOQUEE",
@@ -170269,7 +170272,17 @@
         "reprise_utc": "2026-12-12T06:15:17.993591+00:00"
       },
       "course_url": "https://www.geny.com/course/1702785/partants-pronostics",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "geny": {
+        "id": "2910403",
+        "nom": "Narval d'Orgères",
+        "url_geny": "https://www.geny.com/cheval/2910403-narval-d-orgeres/course/1702785",
+        "nationalite_geny": null,
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "id": "2910403",
+      "preuve_identite": "COURSE_GENY_VERIFIEE"
     },
     "2026-12-06_R9C3_2": {
       "nom": "NIJINSKI DE VANDEL",
@@ -183581,13 +183594,13 @@
     }
   },
   "passage_utc": "2026-12-05T08:34:39.486625+00:00",
-  "maj_utc": "2026-12-05T08:46:25.503228+00:00",
+  "maj_utc": "2026-12-05T08:46:34.068950+00:00",
   "bilan": {
     "chevaux_suivis": 5172,
-    "tentatives_collecte": 25,
+    "tentatives_collecte": 26,
     "captures_validees": 10,
     "captures_partielles": 0,
-    "collectes_rejetees": 15,
+    "collectes_rejetees": 16,
     "synchronisations_en_attente": 15,
     "actualisations_en_attente": 4521
   },
@@ -186365,26 +186378,26 @@
   "sync_kpi_utc": "2026-12-05T08:32:09.272110+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T08:34:39.486625+00:00",
-    "controle_utc": "2026-12-05T08:46:25.503228+00:00",
+    "controle_utc": "2026-12-05T08:46:34.068950+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 10,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 177,
+    "requetes_http_geny": 190,
     "requetes_geny_par_ressource": {
-      "document": 27,
+      "document": 30,
       "stylesheet": 2,
       "script": 63,
       "font": 3,
-      "fetch": 50,
+      "fetch": 60,
       "image": 32
     },
-    "ressources_geny_servies_du_cache_http": 1403,
+    "ressources_geny_servies_du_cache_http": 1520,
     "attente_inter_chevaux_secondes": 432.93,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 129.79,
+    "duree_acces_geny_secondes": 135.73,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 50.99,
+    "carrieres_validees_par_heure_cycle": 50.38,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
