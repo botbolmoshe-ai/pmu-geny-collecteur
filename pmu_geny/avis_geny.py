@@ -171,6 +171,15 @@ def extraire_course_structuree(html, *, course_id, jour, hippodrome):
     return resultat
 
 
+def partants_engagement(cache, engagement):
+    fichier = f'{engagement}.json'
+    actifs = lire(cache / 'partants_actuels' / fichier).get('chevaux')
+    if actifs:
+        return actifs
+    archive = lire(cache / 'rattrapage_historiques' / 'partants_retrouves' / fichier)
+    return archive.get('chevaux', {}) if archive.get('source') == 'PMU_API_PARTICIPANTS' else {}
+
+
 def capturer_course(cache, travail, rapport, *, retrospectif=False):
     engagement = travail['engagement']
     source = travail['course_url']
@@ -188,7 +197,8 @@ def capturer_course(cache, travail, rapport, *, retrospectif=False):
     if avis is None:
         rapport['avis_geny_lu'] = 'COURSE_NON_INTERPRETABLE'
         return 0
-    partants = lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {})
+    partants = (partants_engagement(cache, engagement) if retrospectif else
+                lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {}))
     enregistres = lus = 0
     numeros = travail.get("numeros_eligibles")
     for numero, (cheval, champs) in avis.items():

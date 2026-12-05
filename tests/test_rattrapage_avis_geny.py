@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import tempfile
 import unittest
@@ -75,6 +75,20 @@ class RattrapageAvisTests(unittest.TestCase):
         self.assertEqual(stats[JOUR]['commentaire_absent_source'], 1)
         self.assertFalse(lignes)
         self.assertFalse(besoins)
+
+    def test_absence_avant_depart_n_est_pas_definitive_et_archive_pmu_est_admise(self):
+        (self.cache / 'partants_actuels' / f'{ENGAGEMENT}.json').unlink()
+        sauver(self.cache / 'rattrapage_historiques' / 'partants_retrouves' / f'{ENGAGEMENT}.json',
+               {'source': 'PMU_API_PARTICIPANTS', 'chevaux': {'8': PARTANT}})
+        cibles, _ = back.inventaire(self.cache, colonnes((CLE, '8', PARTANT['nom'], '', '')))
+        depart = datetime.fromisoformat(COURSE['depart'])
+        avis.enregistrer(self.cache, ENGAGEMENT, '8', PARTANT, {}, 'https://www.geny.com/cheval/12345',
+                         depart - timedelta(minutes=5), structure=True)
+        stats, _, besoins = back.bilan(self.cache, cibles, {}, depart - timedelta(minutes=1))
+        self.assertEqual(stats[JOUR]['commentaire_non_publie_a_la_lecture'], 1)
+        self.assertFalse(besoins)
+        _, _, besoins = back.bilan(self.cache, cibles, {}, depart + timedelta(minutes=1))
+        self.assertEqual(besoins[ENGAGEMENT, '8'], list(avis.COLONNES))
 
     def test_w03_lance_les_avis_apres_la_fin_des_historiques(self):
         from pmu_geny import rattrapage_historiques as histo

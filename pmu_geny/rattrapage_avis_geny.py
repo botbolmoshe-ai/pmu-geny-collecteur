@@ -32,7 +32,7 @@ def inventaire(cache, colonnes):
 
     @lru_cache(maxsize=None)
     def partants(engagement):
-        return lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {})
+        return avis.partants_engagement(cache, engagement)
 
     def cellule(colonne, index):
         lignes = colonnes[colonne]
@@ -84,7 +84,7 @@ def inventaire(cache, colonnes):
 def preuves(cache, cible, now):
     """Les observations post-course ne sont consultées que par W03."""
     engagement, numero = cible['engagement'], cible['numero']
-    valeurs, absences = {}, set()
+    valeurs, absences = {}, {}
     for dossier in (avis.DOSSIER, avis.DOSSIER_RETROSPECTIF):
         doc = lire(cache / dossier / f'{engagement}_{numero}.json')
         if nom_normalise(doc.get('cheval')) != nom_normalise(cible['nom']):
@@ -102,8 +102,10 @@ def preuves(cache, cible, now):
                     and sheets.valide(COLONNES_SHEETS[champ], valeur)):
                 valeurs.setdefault(champ, valeur)
             if stamp and stamp <= now and controle.get(controle_champ) == 'ABSENT_SOURCE':
-                if stamp >= depart or now - stamp < timedelta(hours=2):
-                    absences.add(champ)
+                if stamp >= depart:
+                    absences[champ] = 'absent_source'
+                elif now < depart and now - stamp < timedelta(hours=2):
+                    absences.setdefault(champ, 'non_publie_a_la_lecture')
     return valeurs, absences
 
 
@@ -121,7 +123,9 @@ def bilan(cache, cibles, tentatives, now):
         for champ, nom in zip(CHAMPS, ('statut', 'commentaire')):
             registre = sheets.valide(COLONNES_SHEETS[champ], cible['sheet'][champ])
             compte[nom + '_source'] += champ in valeurs
-            compte[nom + '_absent_source'] += champ in absences and champ not in valeurs
+            if champ not in valeurs:
+                compte[nom + '_absent_source'] += absences.get(champ) == 'absent_source'
+                compte[nom + '_non_publie_a_la_lecture'] += absences.get(champ) == 'non_publie_a_la_lecture'
             if registre:
                 compte['statut_sheets' if nom == 'statut' else 'synthese_sheets'] += 1
             elif champ in valeurs:
