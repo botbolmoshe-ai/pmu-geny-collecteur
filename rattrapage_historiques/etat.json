@@ -16988,7 +16988,7 @@
       "engagement_prioritaire": "2026-11-26_R1C4",
       "erreur": "",
       "recherche_geny_par_nom": false,
-      "course_geny_deja_lue": false,
+      "course_geny_deja_lue": true,
       "partant_course_passee": true
     },
     "2858224": {
@@ -17023,7 +17023,7 @@
       "engagement_prioritaire": "2026-11-14_R1C2",
       "erreur": "",
       "recherche_geny_par_nom": false,
-      "course_geny_deja_lue": false,
+      "course_geny_deja_lue": true,
       "partant_course_passee": true
     },
     "2872300": {
@@ -17093,7 +17093,7 @@
       "engagement_prioritaire": "2026-11-26_R1C4",
       "erreur": "",
       "recherche_geny_par_nom": false,
-      "course_geny_deja_lue": false,
+      "course_geny_deja_lue": true,
       "partant_course_passee": true
     },
     "2860296": {
@@ -17303,7 +17303,7 @@
       "engagement_prioritaire": "2026-11-26_R1C4",
       "erreur": "",
       "recherche_geny_par_nom": false,
-      "course_geny_deja_lue": false,
+      "course_geny_deja_lue": true,
       "partant_course_passee": true
     },
     "2867899": {
@@ -17373,7 +17373,7 @@
       "engagement_prioritaire": "2026-11-26_R1C4",
       "erreur": "",
       "recherche_geny_par_nom": false,
-      "course_geny_deja_lue": false,
+      "course_geny_deja_lue": true,
       "partant_course_passee": true
     },
     "2854280": {
@@ -17408,7 +17408,7 @@
       "engagement_prioritaire": "2026-11-14_R1C2",
       "erreur": "",
       "recherche_geny_par_nom": false,
-      "course_geny_deja_lue": false,
+      "course_geny_deja_lue": true,
       "partant_course_passee": true
     },
     "2867281": {
@@ -31698,18 +31698,18 @@
       "engagement_prioritaire": "2026-11-14_R1C2",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2023,
-      "rapprochement_geny": "NON_ASSOCIE",
+      "rapprochement_geny": "NOM_AMBIGU",
       "recherche_geny_par_nom": true,
-      "course_geny_deja_lue": false,
-      "cible_equivalente_a": "contexte:6290b4b34497a2a82ec65954",
-      "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:6290b4b34497a2a82ec65954",
+      "course_geny_deja_lue": true,
       "recherche_identite_geny": {
         "statut": "CORRESPONDANCE_AMBIGUE",
         "motif": "NOM_NUMERO_OU_IDENTIFIANT_NON_CONCORDANT",
         "utc": "2026-12-05T00:10:35.402740+00:00",
         "reprise_utc": null
-      }
+      },
+      "cible_equivalente_a": "contexte:6290b4b34497a2a82ec65954",
+      "partant_course_passee": true,
+      "autre_contexte_meme_nom": "contexte:6290b4b34497a2a82ec65954"
     },
     "contexte:7e75d199c56cf83c9f1d8acc": {
       "nom": "LILIBETH SMART",
@@ -55175,9 +55175,9 @@
       "engagement_prioritaire": "2026-11-14_R1C2",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2023,
-      "rapprochement_geny": "NON_ASSOCIE",
+      "rapprochement_geny": "NOM_AMBIGU",
       "recherche_geny_par_nom": true,
-      "course_geny_deja_lue": false,
+      "course_geny_deja_lue": true,
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
       "prochain_essai_utc": "2026-12-05T04:38:36.886914+00:00",
       "dernier_echec_collecte": {
@@ -116727,14 +116727,14 @@
     "identites_a_verifier": 0,
     "synchronisations_en_attente": 0,
     "ajouts_confirmes": 29487,
-    "tentatives_collecte": 66,
-    "captures_validees": 29,
+    "tentatives_collecte": 0,
+    "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 37
+    "collectes_rejetees": 0
   },
   "statut": "PARTIEL_REPRENABLE",
-  "passage_utc": "2026-12-04T23:36:55.754499+00:00",
-  "maj_utc": "2026-12-05T00:07:17.958641+00:00",
+  "passage_utc": "2026-12-05T00:10:42.226948+00:00",
+  "maj_utc": "2026-12-05T00:11:02.844259+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -117038,7 +117038,7 @@
       "LIEN_GENY_A_RESOUDRE": 38
     },
     "noms_distincts": 4174,
-    "controle_utc": "2026-12-05T00:10:05.371910+00:00"
+    "controle_utc": "2026-12-05T00:10:42.226948+00:00"
   },
   "cles_initiales": [
     "1717076",
@@ -118834,8 +118834,8 @@
   "controle_ordonnancement_utc": "2026-12-05T00:07:20.383462+00:00",
   "sync_kpi_utc": "2026-12-05T00:07:17.956586+00:00",
   "causes_contextes_sans_geny": {
-    "AUCUNE_PREUVE_LOCALE_AVEC_COURSE": 1,
-    "AUCUNE_PREUVE_LOCALE_SANS_COURSE": 38
+    "AUCUNE_PREUVE_LOCALE_SANS_COURSE": 38,
+    "NOM_AMBIGU": 1
   },
   "motif_ordonnancement": "BUDGET_TEMPS_ATTEINT",
   "dernier_controle_nocturne": {
@@ -118852,28 +118852,21 @@
     "nouvelle_alerte": false
   },
   "collecte_cycle": {
-    "debut_utc": "2026-12-04T23:36:55.754499+00:00",
-    "controle_utc": "2026-12-05T00:07:17.958641+00:00",
+    "debut_utc": "2026-12-05T00:10:42.226948+00:00",
+    "controle_utc": "2026-12-05T00:11:02.844259+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 29,
-    "chevaux_confirmes_sheets": 29,
-    "performances_ajoutees_et_confirmees_sheets": 222,
-    "requetes_http_geny": 209,
-    "requetes_geny_par_ressource": {
-      "document": 29,
-      "stylesheet": 2,
-      "script": 54,
-      "font": 3,
-      "fetch": 58,
-      "image": 63
-    },
-    "ressources_geny_servies_du_cache_http": 1599,
+    "carrieres_completes_distinctes": 0,
+    "chevaux_confirmes_sheets": 0,
+    "performances_ajoutees_et_confirmees_sheets": 0,
+    "requetes_http_geny": 0,
+    "requetes_geny_par_ressource": {},
+    "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 161.89,
+    "duree_acces_geny_secondes": 0.0,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 57.29,
-    "carrieres_publiees_par_heure_cycle": 57.29,
+    "carrieres_validees_par_heure_cycle": 0.0,
+    "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
       "429": 0
@@ -118886,6 +118879,5 @@
     "avis_geny_collectes": 0,
     "prochain_acces_geny_utc": null
   },
-  "derniere_acquisition_validee_utc": "2026-12-05T00:05:41.247805+00:00",
-  "motif_fin_passage": "BUDGET_TEMPS_ATTEINT"
+  "derniere_acquisition_validee_utc": "2026-12-05T00:05:41.247805+00:00"
 }
