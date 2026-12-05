@@ -341,6 +341,25 @@ def collecter(horse, out, *, profil=None):
                 def interrompre():
                     return bool(mesure_http.get('refus'))
 
+                if horse.get('avis_geny_course'):
+                    url = horse['course_url']
+                    ident = re.fullmatch(r'https://www\.geny\.com/course/(\d+)/partants-pronostics', url)
+                    if not ident:
+                        raise ValueError('URL_COURSE_INVALIDE')
+                    response = page.goto(url, wait_until='domcontentloaded', timeout=20000)
+                    html = page.content()
+                    statut = diagnostic_acces(response.status if response else None, page.title(),
+                                               page.locator('body').inner_text(timeout=8000), html)
+                    final = urlparse(page.url)
+                    verifiee = (response and response.status == 200 and final.scheme == 'https'
+                                and final.hostname in ('geny.com', 'www.geny.com')
+                                and re.fullmatch(r'/course/' + ident[1] + r'(?:-[^/]+)?/partants-pronostics/?',
+                                                 final.path))
+                    (out/'diagnostic_course_avis.html').write_text(html, encoding='utf-8')
+                    report.update(statut=statut, dossier=str(out), course_verifiee=bool(verifiee),
+                                  fin_utc=datetime.now(timezone.utc).isoformat())
+                    return report
+
                 geny=horse.get('geny') or resolve(horse,out,page,arreter=interrompre)
                 report['geny']=geny
                 if mesure_http.get('refus'):

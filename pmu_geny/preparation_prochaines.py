@@ -91,7 +91,8 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
                     'preparation_pmu_ok':pmu_ok and bool(name),
                     'depart_utc': depart.isoformat(), 'premier_depart_utc': premiers_departs.get(c['code'], depart).isoformat(),
                     'motif_actualisation':reason,
-                    'historique_complet':bool(doc),
+                    'historique_complet':bool(doc), 'hippodrome': c.get('hippodrome'),
+                    'priorite_metier': c.get('priorite_metier'),
                     'course_url':'https://www.geny.com/course/'+cid[5:]+'/partants-pronostics' if cid else ''})
     by_day={}
     for row in engagements:
@@ -105,12 +106,16 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
             'couverture_par_jour':by_day,'blocages':issues,'engagements':engagements}
 
 
-def appliquer(cache,state,now,*,nocturne=False,inclure_avis=False):
+def appliquer(cache,state,now,*,nocturne=False,inclure_avis=False, cible_avis=None):
     report=evaluer(cache,now,state,nocturne=nocturne)
     for h in state['chevaux'].values():
         h['depart_a_venir_utc'] = None
         h.pop('avis_geny_a_collecter', None)
+        h.pop('avis_geny_course_a_lire', None)
     avis_couverture = {}
+    if inclure_avis:
+        from .avis_geny import DOSSIER, champs_sheet, hippodrome_geny
+
     for row in sorted(report['engagements'], key=lambda r: (r['premier_depart_utc'], r['depart_utc'])):
         h=state['chevaux'].get(row['cle_file'])
         if h is None or h.get('depart_a_venir_utc'):continue
@@ -119,24 +124,46 @@ def appliquer(cache,state,now,*,nocturne=False,inclure_avis=False):
                  preparation_pmu_ok=row['preparation_pmu_ok'],
                  motif_actualisation=row['motif_actualisation'])
         if row['course_url']:h['course_url']=row['course_url']
-        if inclure_avis and row['preparation_pmu_ok']:
-            from .avis_geny import champs_sheet
-
+        if inclure_avis:
             depart = inc.instant(row['depart_utc'])
             avis = champs_sheet(cache, row['engagement'], row['numero'], h, depart, now)
-            stats = avis_couverture.setdefault(row['engagement'], {'partants': 0, 'statuts': 0, 'avis': 0})
+            stats = avis_couverture.setdefault(row['engagement'], {
+                'hippodrome': row['hippodrome'], 'priorite_metier': row['priorite_metier'],
+                'partants': 0, 'statuts': 0, 'avis': 0, 'statuts_absents_source': 0,
+                'commentaires_absents_source': 0, 'non_lus_ou_en_erreur': 0})
             stats['partants'] += 1
-            stats['statuts'] += bool(avis)
+            statut_present = 'statut_geny_avis' in avis
+            stats['statuts'] += statut_present
             avis_complet = 'avis_geny_synthetise' in avis
             stats['avis'] += avis_complet
+            doc = inc.lire(cache / DOSSIER / f"{row['engagement']}_{row['numero']}.json")
+            controle = (doc.get('controle') or {}) if nom_normalise(doc.get('cheval')) == nom_normalise(h['nom']) else {}
+            capture = inc.instant(controle.get('capture_utc'))
+            if not (capture and capture <= now and capture < depart):
+                controle = {}
+            stats['statuts_absents_source'] += not statut_present and controle.get('statut') == 'ABSENT_SOURCE'
+            stats['commentaires_absents_source'] += not avis_complet and controle.get('commentaire') == 'ABSENT_SOURCE'
+            stats['non_lus_ou_en_erreur'] += not bool(avis or controle)
+            if not row['preparation_pmu_ok'] or (cible_avis and (
+                    row['engagement'][:10] != cible_avis[0] or cible_avis[1] and
+                    hippodrome_geny(row['hippodrome']) != hippodrome_geny(cible_avis[1]))):
+                continue
+            if avis_complet and statut_present:
+                continue
             dernier = h.get('dernier_avis_geny') or {}
             essai = inc.instant(dernier.get('utc'))
             deja_tente = bool(essai and dernier.get('engagement') == row['engagement'])
-            if not avis_complet and (not deja_tente or now - essai >= timedelta(hours=2)):
+            absence_recente = bool(controle and capture and now - capture < timedelta(hours=2))
+            if not absence_recente and (not deja_tente or now - essai >= timedelta(hours=2)):
                 h['avis_geny_a_collecter'] = (
-                    'COMMENTAIRE_MANQUANT' if avis else
+                    'COMMENTAIRE_MANQUANT' if statut_present else
                     'STATUT_A_REVERIFIER' if deja_tente else 'STATUT_A_LIRE'
                 )
+                h['hippodrome_avis'] = row['hippodrome']
+                collective = state.get('dernieres_lectures_avis_courses', {}).get(row['engagement'], {})
+                derniere_course = inc.instant(collective.get('utc'))
+                if row['course_url'] and (not derniere_course or now - derniere_course >= timedelta(hours=2)):
+                    h['avis_geny_course_a_lire'] = row['course_url']
     if inclure_avis:
         report['couverture_avis_geny'] = avis_couverture
     state['politique_collecte']='PROCHAINS_DEPARTS_SEULEMENT'

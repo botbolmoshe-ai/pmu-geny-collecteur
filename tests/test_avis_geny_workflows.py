@@ -50,7 +50,7 @@ class AvisGenyWorkflowTests(unittest.TestCase):
     def test_w02_transmet_uniquement_identite_et_avis_valides(self):
         engine = Mock()
         tab = 'Courses & Prévisions'
-        avis = {'course_key': '2026-12-04|VINCENNES|R1C4', 'numero': '14',
+        avis = {'course_key': '2026-12-04|VINCENNES|R1C4', 'numero': '14', 'cheval': 'Exemple',
                 'statut_geny_avis': 'Outsider', 'avis_geny_synthetise': 'Un avis'}
         engine.source.return_value = {tab: {'valide': avis | {'ml_rang': 1},
                                            'partiel': dict(avis, numero='15', avis_geny_synthetise=''),
@@ -62,3 +62,15 @@ class AvisGenyWorkflowTests(unittest.TestCase):
                    if field != 'avis_geny_synthetise'}
         self.assertEqual(args[0], {tab: {'valide': avis, 'partiel': partiel}})
         self.assertTrue(kwargs['reconcilier'])
+
+    def test_passage_cible_mutualise_la_lecture_et_ensuite_fait_le_complement(self):
+        now = datetime(2026, 12, 5, 15, tzinfo=timezone.utc)
+        engagement = '2026-12-06_R1C1'
+        cheval = {'engagement': engagement, 'depart_a_venir_utc': '2026-12-06T14:00:00+00:00',
+                  'avis_geny_a_collecter': 'STATUT_A_LIRE',
+                  'avis_geny_course_a_lire': 'https://www.geny.com/course/1702994/partants-pronostics',
+                  'geny': {'id': '12345'}}
+        state = {'chevaux': {'a': cheval, 'b': cheval.copy()}}
+        options = dict(phase='acquisition', inclure_avis=True, cible_avis=('2026-12-06', 'Vincennes'))
+        self.assertEqual(prochaine_tache(state, now, {}, **options), ('a', 'AVIS_COURSE'))
+        self.assertEqual(prochaine_tache(state, now, {('AVIS_COURSE', engagement): 1}, **options), ('a', 'AVIS'))

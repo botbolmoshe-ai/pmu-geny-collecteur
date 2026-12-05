@@ -325,7 +325,7 @@ class SynchroniseurSheets:
 
     def _synchroniser_onglet(self,tab,incoming,properties,*,full_source,allow_structure,
                              reconciliation=None, lot=False):
-        from .sync_google_sheets import lire_feuille_complete,canonical_headers,plan_sheet,colname,DISPLAY_NAMES,reconcilier_cles_historiques,RETIRED_SHEET_COLUMNS,SHEET_HEADER_LABELS
+        from .sync_google_sheets import AVIS_GENY_COLUMNS,lire_feuille_complete,canonical_headers,plan_sheet,colname,DISPLAY_NAMES,reconcilier_cles_historiques,RETIRED_SHEET_COLUMNS,SHEET_HEADER_LABELS
         values=lire_feuille_complete(self.session,self.base,tab,properties,raw_dates=True)
         if not values:raise ErreurSynchronisation('Onglet sans en-tetes : '+tab)
         if allow_structure:
@@ -352,6 +352,26 @@ class SynchroniseurSheets:
         if tab != HISTORY:
             from .sync_google_sheets import stabiliser_cles_courses
             incoming = stabiliser_cles_courses(existing, incoming, participations=tab == 'Courses & Prévisions')
+        avis = {key: row for key, row in incoming.items()
+                if tab == 'Courses & Prévisions' and any(row.get(champ) for champ in AVIS_GENY_COLUMNS)}
+        avis_attendus = {}
+        if avis and not allow_structure:
+            from .liaison_chevaux_v22 import nom_normalise
+            cles = Counter(f"{row.get('course_key')}|{row.get('numero')}" for row in existing)
+            for index, row in enumerate(existing, start=2):
+                cle = f"{row.get('course_key')}|{row.get('numero')}"
+                attendu = avis.get(cle)
+                if (attendu and cles[cle] == 1
+                        and row.get('non_partant') != 'NON_PARTANT'
+                        and (nom := nom_normalise(row.get('cheval')))
+                        and nom == nom_normalise(attendu.get('cheval'))):
+                    avis_attendus[index] = attendu
+            avis_acceptes = {f"{row['course_key']}|{row['numero']}" for row in avis_attendus.values()}
+            for cle in avis.keys() - avis_acceptes:
+                # La publication d'avis seule ne crée aucune ligne manquante.
+                incoming.pop(cle)
+            if avis_attendus and not set(AVIS_GENY_COLUMNS) <= set(headers):
+                raise ErreurSynchronisation('Colonnes des avis Geny absentes du registre Sheets')
         statut_seul = tab == 'Courses & Prévisions' and not allow_structure and any(CHAMP in row for row in incoming.values())
         if statut_seul or (tab == 'Courses & Prévisions' and reconciliation is not None and not allow_structure):
             deja_publies = {f"{row.get('course_key')}|{row.get('numero')}" for row in existing}
@@ -491,6 +511,11 @@ class SynchroniseurSheets:
             if GENY_HISTORIQUE.libelles.keys() <= set(effective_headers):
                 self._formater_observations(tab, sheet_id, effective_headers, GENY_HISTORIQUE, appends=True)
         result={'lignes_ajoutees':len(appends),'cellules_actualisees':len(updates),'lignes_source':len(incoming)}
+        if avis and not allow_structure:
+            result['avis_geny'] = {
+                'partants_relus': self._relire_avis_geny(tab, headers, avis_attendus),
+                'partants_en_attente': len(avis) - len(avis_attendus),
+            }
         correspondances = {key: row for key, row in incoming.items() if CHAMP in row}
         if tab == 'Courses & Prévisions' and CHAMP in effective_headers and correspondances:
             formater = allow_structure or CHAMP in extra
@@ -644,6 +669,38 @@ class SynchroniseurSheets:
             raise ErreurSynchronisation('Onglet sans en-têtes : ' + tab)
         headers = canonical_headers(values[0])
         return [dict(zip(headers, row)) for row in values[1:] if row]
+
+    def _relire_avis_geny(self, tab, headers, attendus):
+        from .liaison_chevaux_v22 import nom_normalise
+        from .publier_avis_geny import lire_plages
+        from .sync_google_sheets import AVIS_GENY_COLUMNS, colname
+
+        if not attendus:
+            return 0
+        champs = ('course_key', 'numero', 'cheval', *AVIS_GENY_COLUMNS)
+        indices = sorted(attendus)
+        for debut in range(indices[0], indices[-1] + 1, 1000):
+            blocs = {i: attendus[i] for i in indices if debut <= i < debut + 1000}
+            if not blocs:
+                continue
+            fin = max(blocs)
+            colonnes = [colname(headers.index(champ) + 1) for champ in champs]
+            plages = [f"'{tab}'!{col}{debut}:{col}{fin}" for col in colonnes]
+            valeurs = dict(zip(champs, lire_plages(self, plages)))
+            for index, row in blocs.items():
+                position = index - debut
+                for champ, colonne in valeurs.items():
+                    if not row.get(champ):
+                        continue
+                    lu = colonne[position][0] if position < len(colonne) and colonne[position] else ''
+                    if champ == 'cheval':
+                        lu = nom_normalise(lu)
+                        attendu = nom_normalise(row[champ])
+                    else:
+                        attendu = str(row[champ])
+                    if str(lu) != attendu:
+                        raise ErreurSynchronisation(f'Avis Geny non confirmé dans Sheets : {row["course_key"]}, {row["numero"]}, {champ}')
+        return len(attendus)
 
     def _synchroniser_kpi(self,tables,source,*,relire_courses=False,courses_verifiees=None,verifier_cotes=False):
         from .kpi_registre import (
@@ -901,10 +958,11 @@ class SynchroniseurSheets:
 
         source = self.source() if include_kpi or avis_geny else {}
         tab = 'Courses & Prévisions'
-        champs = ('course_key', 'numero', *AVIS_GENY_COLUMNS)
+        champs = ('course_key', 'numero', 'cheval', *AVIS_GENY_COLUMNS)
         avis = {key: {champ: row[champ] for champ in champs if row.get(champ)}
                 for key, row in source.get(tab, {}).items()
-                if avis_geny and row.get('course_key') and row.get('numero') and row.get(AVIS_GENY_COLUMNS[0])}
+                if avis_geny and row.get('course_key') and row.get('numero')
+                and any(row.get(champ) for champ in AVIS_GENY_COLUMNS)}
         return self.synchroniser_tables({tab: avis}, scope='CORRESPONDANCES_GENY',
             reconcilier=True, reprises=reprises, kpi_source=source if include_kpi else None)
 

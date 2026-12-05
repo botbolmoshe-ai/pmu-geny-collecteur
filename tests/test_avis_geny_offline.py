@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from pmu_geny.avis_geny import capturer, champs_sheet, extraire
+from pmu_geny.avis_geny import COLONNES, capturer, champs_sheet, decoder_pronostic, extraire, extraire_fiche_structuree
 from pmu_geny.sync_google_sheets import canonical_headers, plan_sheet
 from pmu_geny.rejouer_avis_geny import rejouer
 
@@ -27,6 +27,30 @@ AVIS = {'statut_geny_avis': 'Favori', 'avis_geny_synthetise': 'Apte à ce parcou
 
 
 class AvisGenyTests(unittest.TestCase):
+    def test_structure_reelle_par_identifiant_course_et_partant(self):
+        fixtures = json.loads((Path(__file__).parent / 'fixtures' /
+                               'geny_avis_decembre_2026.json').read_text(encoding='utf-8'))
+        for hippodrome, statut in (('Cabourg', None), ('Vincennes', 'Délaissé'),
+                                   ('Laval', 'Opposant'), ('Nantes', 'Favori'), ('Vire', 'Favori')):
+            with self.subTest(hippodrome):
+                capture = fixtures[hippodrome]
+                part = capture['state']['data']['participation']
+                trame = '1:' + json.dumps(capture, ensure_ascii=False) + '\n'
+                html = '<script>self.__next_f.push(' + json.dumps([1, trame]) + ')</script>'
+                contexte = dict(identifiant=part['cheval']['id'], course_id=str(part['course']['id']),
+                                jour=capture['engagement_pmu'][:10], hippodrome=hippodrome,
+                                numero=str(part['numero']), nom=part['cheval']['nom'])
+                self.assertEqual(extraire_fiche_structuree(html, **contexte),
+                                 {COLONNES[0]: statut} if statut else {})
+                self.assertIsNone(extraire_fiche_structuree(html, **(contexte | {'course_id': '99999'})))
+
+    def test_commentaire_court_independant_du_statut_et_lie_au_partant(self):
+        texte = {'idParticipation': 101, 'bloc': [
+            {'id': 'crible_court', 'commentaire': 'Apte à ce parcours.'}]}
+        pronostic = {'texte': texte, 'typeSelection': None, 'idParticipationCourse': 101}
+        self.assertEqual(decoder_pronostic(pronostic, 101), {COLONNES[1]: 'Apte à ce parcours.'})
+        self.assertIsNone(decoder_pronostic(pronostic, 102))
+
     def test_cartouche_de_la_course_et_du_cheval(self):
         self.assertEqual(extraire(HTML, **CONTEXTE), AVIS)
         for modification in ({'jour': '2026-12-05'}, {'code': 'R1C2'}, {'hippodrome': 'Cabourg'},
