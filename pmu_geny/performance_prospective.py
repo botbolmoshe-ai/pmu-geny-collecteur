@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 import hashlib
 from pathlib import Path
 from .departs_trot import POIDS_FORME_MEME_DEPART
-from .echeances_production import lire, sauver, instant
+from .echeances_production import filtre_evaluation, lire, sauver, instant
 
 
 def retrouver(cache,key,kind,proof):
@@ -67,7 +67,10 @@ def mesurer(cache, now=None):
     publications = cache / 'publications'
     paired = {path.stem: path for path in publications.glob('*.json')}
     direct = {path.stem: path for path in (publications / 'direct').glob('*.json')}
+    admissible = filtre_evaluation(cache)
     for key in sorted(paired.keys() | direct.keys()):
+        if not admissible(key):
+            continue
         certificate = lire(paired[key]) if key in paired else {}
         direct_certificate = lire(direct[key]) if key in direct else certificate
         paired_departure = instant(certificate.get('depart'))

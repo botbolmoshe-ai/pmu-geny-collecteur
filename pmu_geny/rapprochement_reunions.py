@@ -285,6 +285,7 @@ def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
             reunion = current
             if started < current['dernier_depart'] + DELAI:
                 continue
+        attendues = {c['code'] for c in reunion['attendues']}
         rows = {}
         for course in reunion['courses']:
             code = course['code']
@@ -315,10 +316,10 @@ def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
                     pass
             certificate = lire(cache/'jalons'/f'{course_key}.json')
             rejets = {}
-            scores = comparer(cache, course_key, depart, podium, certificate, rejets=rejets, course=course) if podium else {}
+            scores = comparer(cache, course_key, depart, podium, certificate, rejets=rejets, course=course) if podium and code in attendues else {}
             rows[code] = {'statut': 'ARRIVEE_OFFICIELLE' if podium else status,
                           'rapproche_utc': clock().isoformat() if podium else None,
-                          'podium': podium, 'top3_attendu': course.get('top3_attendu', True),
+                          'podium': podium, 'top3_attendu': code in attendues,
                           'scores': scores, 'rejets': rejets}
         pending = sorted(code for code, row in rows.items()
                          if not row['podium'] and row['statut'] != 'COURSE_ANNULEE')
@@ -340,7 +341,7 @@ def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
                       'statut': 'INCOMPLET' if incomplete else 'COMPLET',
                       'arrivees_a_reprendre': pending,
                       'prochaine_reprise_utc': tick.isoformat() if incomplete else None,
-                      'courses': rows, 'performances': aggreger(rows.values())})
+                      'courses': rows, 'performances': aggreger(rows[c] for c in attendues if c in rows)})
 
 
 def aggreger(rows):

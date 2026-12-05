@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
-from .echeances_production import PHASES, STATUTS_PUBLIES, course_annulee, course_ouverte, instant, inventaire_pmu, jalons_du_jour, lire, reunions_du_jour
+from .echeances_production import PHASES, STATUTS_PUBLIES, course_annulee, course_ouverte, instant, inventaire_pmu, jalons_du_jour, lire, reunions_du_jour, selection_predictive, statut_selection
 from .rapprochement_reunions import DELAI, rapprochement_termine
 
 
@@ -12,10 +12,10 @@ def perimetre_du_jour(cache, day, now):
     programme = lire(cache/'sources_pmu'/f'programme_{day}.json')
     acquisition = instant(programme.get('date_controle_utc'))
     inventaire = inventaire_pmu(programme)
-    retenues = {c['code'] for c in programme.get('programme', [])}
+    retenues = selection_predictive(programme)
     orchestration = lire(cache/'orchestration'/f'{day}.json').get('courses', {})
     courses = {c['code']: c for c in inventaire}
-    reunions = {r['reunion']: r for r in reunions_du_jour(cache, day, inventaire=inventaire)}
+    reunions = {r['reunion']: r for r in reunions_du_jour(cache, day, programme=programme, inventaire=inventaire)}
 
     reference, _, _ = jalons_du_jour(cache, day, list(reunions.values()))
 
@@ -37,7 +37,7 @@ def perimetre_du_jour(cache, day, now):
         course = courses.get(code, {})
         depart = instant(course.get('depart'))
         last = reunion.get('dernier_depart')
-        attendue = bool(reunion and course.get('top3_attendu', True) and code in courses and not course_annulee(course))
+        attendue = bool(reunion and code in retenues and not course_annulee(course))
         profil = lire(cache/'partants_actuels'/f'{key}.json')
         preparation = horodatage(profil.get('capture_utc'), depart) if profil.get('chevaux') else None
         phases = lire(cache/'jalons'/f'{key}.json')
@@ -74,14 +74,20 @@ def perimetre_du_jour(cache, day, now):
                           else 'HORS_PERIMETRE_JALONS')
         if reunion and not reunion['coherente']:
             motifs.append('PROGRAMME_REUNION_INCOHERENT')
-        if attendue and code not in retenues:
-            motifs.append(course.get('motif_selection') or 'HORS_SELECTION_P1_P2')
         if attendue and not preparation:
             motifs.append('PARTANTS_AVANT_DEPART_NON_PROUVES')
         if attendue and not dates_publication:
             motifs.append('PUBLICATION_DIRECT_ML_NON_PROUVEE')
+        if attendue and depart and now >= depart and statut_selection(programme, code, depart) != 'EXIGIBLE':
+            motifs.append('ELIGIBILITE_ATTESTEE_APRES_DEPART')
+        exigibles = set()
         if attendue and reference:
             for phase, offset in PHASES.items():
+                statut = statut_selection(programme, code, reference - offset)
+                if statut != 'EXIGIBLE':
+                    motifs.append(f'{phase}_{statut}')
+                    continue
+                exigibles.add(phase)
                 if phase not in figes and now >= reference - offset:
                     ouvert = course_ouverte(cache, day, course, now)
                     motifs.append(f"{phase}_{'REPRISE_AVANT_DEPART' if ouvert else 'DEPART_PASSE'}")
@@ -93,6 +99,6 @@ def perimetre_du_jour(cache, day, now):
             'cle': key, 'course': course, 'capture': horodatage(acquisition),
             'decouverte': code in courses, 'retenue': code in retenues, 'attendue': attendue,
             'preparation': preparation, 'publication': max(dates_publication, default=None),
-            'figees': figes, 'resultat_relu': relu if row else None, 'evaluation': evalue,
+            'figees': figes, 'jalons_exigibles': exigibles, 'resultat_relu': relu if row else None, 'evaluation': evalue if attendue else '',
             'motifs': motifs,
         }

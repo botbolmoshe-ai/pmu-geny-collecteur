@@ -37,12 +37,13 @@ class CotesPMUTests(TestCase):
     def relever(self, rows, now=None):
         return collecter(self.cache, self.course, {'participants': rows}, now or self.now)
 
-    def test_cycle_global_prepare_toutes_les_courses_attendues_de_la_reunion(self):
-        extra = {**self.course, 'code': 'R3C2', 'depart': (self.depart + timedelta(minutes=30)).isoformat()}
+    def test_cycle_global_prepare_le_hors_selection_pour_la_collecte(self):
+        extra = {**self.course, 'code': 'R3C2', 'discipline': 'TROT_ATTELE',
+                 'priorite_metier': None, 'depart': (self.depart + timedelta(minutes=30)).isoformat()}
         participants = {'participants': [{**self.participant(n), 'musique': '1a2a3a'} for n in range(1, 6)]}
         with (
             patch('pmu_geny.auto_v18.programme_diagnostic', return_value=(
-                [self.course], {'courses_jalons': [self.course, extra]})),
+                [self.course], {'inventaire_reunions': [self.course, extra]})),
             patch('pmu_geny.auto_v18.get_json', side_effect=[{}, participants, participants]) as fetch,
             patch('pmu_geny.contexte_meteo_v20.collecter_meteo', return_value='TEST') as meteo,
             patch('pmu_geny.sources_experts_v23.collecter', return_value='TEST') as experts,

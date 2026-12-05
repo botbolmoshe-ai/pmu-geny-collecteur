@@ -21,29 +21,29 @@ class ProductionTests(unittest.TestCase):
         self.premier = datetime(2026, 11, 29, 12, 30, tzinfo=timezone.utc)
         self.plan = self.cache/'plan.json'
 
-    def creer_programme(self, *, append=()):
+    def creer_programme(self, *, append=(), deux_retenues=False):
         dernier = self.premier + timedelta(minutes=30)
         courses = [{'code': f'R16C{n}', 'depart': depart.isoformat(),
                     'top3_attendu': True, 'hippodrome': 'Reims'}
                    for n, depart in enumerate((self.premier, dernier), 1)]
         courses[1]['motif_selection'] = 'ALLOCATION_INFERIEURE_SEUIL_P2'
         prod.sauver(self.cache/'sources_pmu'/f'programme_{self.jour}.json', {
-            'programme': courses[:1], 'inventaire_reunions': [*courses, *append],
+            'programme': courses if deux_retenues else courses[:1], 'inventaire_reunions': [*courses, *append],
             'date_controle_utc': (self.premier-timedelta(hours=4)).isoformat(),
         })
 
-    def test_identite_et_motifs_des_perimetres_divergents(self):
+    def test_inventaire_plus_large_que_le_perimetre_predictif(self):
         self.creer_programme(append=[{'code': 'R1C3', 'top3_attendu': False}])
         rows = {row['cle']: row for row in perimetre_du_jour(
             self.cache, self.jour, self.premier-timedelta(minutes=1))}
         counts = Counter({stage: sum(bool(row[stage]) for row in rows.values())
                           for stage in ('decouverte', 'retenue', 'attendue', 'evaluation')})
-        self.assertEqual(counts, Counter(decouverte=3, retenue=1, attendue=2, evaluation=0))
-        self.assertIn('ALLOCATION_INFERIEURE_SEUIL_P2', rows[f'{self.jour}_R16C2']['motifs'])
+        self.assertEqual(counts, Counter(decouverte=3, retenue=1, attendue=1, evaluation=0))
+        self.assertIn('HORS_PERIMETRE_JALONS', rows[f'{self.jour}_R16C2']['motifs'])
         self.assertEqual(rows[f'{self.jour}_R1C3']['motifs'], ['HORS_PERIMETRE_JALONS'])
 
     def test_h2_repris_avant_depart_puis_ferme_sans_modifier_h3(self):
-        self.creer_programme()
+        self.creer_programme(deux_retenues=True)
         h3 = {'statut': 'PUBLIE_A_TEMPS', 'reference_utc': self.premier.isoformat(),
               'publication_utc': (self.premier-timedelta(hours=3, minutes=5)).isoformat()}
         path = self.cache/'jalons'/f'{self.jour}_R16C1.json'
@@ -60,7 +60,7 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(path.read_bytes(), archive)
 
     def test_reprise_partielle_ne_recalcule_pas_une_course_deja_figee(self):
-        self.creer_programme()
+        self.creer_programme(deux_retenues=True)
         now = self.premier - timedelta(hours=2)
         path = self.cache/'jalons'/f'{self.jour}_R16C1.json'
         prod.sauver(path, {'H2': {'statut': 'PUBLIE_A_TEMPS',
@@ -75,7 +75,7 @@ class ProductionTests(unittest.TestCase):
 
         def acquisition(cache, day, selection, *args, **kwargs):
             if kwargs.get('preparation_seule'):
-                self.creer_programme()
+                self.creer_programme(deux_retenues=True)
                 return {'statut': 'COURSES_DISPONIBLES', 'partants_a_reprendre': []}
             self.assertEqual(kwargs['actualiser_plan'](), ['R16C1', 'R16C2'])
             return {}

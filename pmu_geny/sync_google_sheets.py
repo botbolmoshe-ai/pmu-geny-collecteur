@@ -801,7 +801,10 @@ def source_rows(cache, *, now=None):
                 prefix + 'verdict': 'Trouvé' if ranks == [1] else 'Non trouvé',
             })
     from .echeances_production import instant
+    from .echeances_production import filtre_evaluation
     from .rapprochement_reunions import comparer, podium_officiel
+
+    admissible = filtre_evaluation(cache)
 
     for file in sorted((cache/'rapprochements').glob('????-??-??_R*.json')):
         report = load_json(file)
@@ -817,6 +820,8 @@ def source_rows(cache, *, now=None):
             report_row.update(reunion_pmu=report['reunion'], rapprochement_statut=report['statut'],
                               rapprochement_arrivee_statut=row['statut'],
                               rapprochement_declenchement_utc=report['declenchement_utc'])
+            if not admissible(f'{date}_{code}'):
+                continue
             archived = row['scores']
             departure = instant(info.get('depart'))
             archive_key = f'{date}_{code}'
@@ -878,6 +883,10 @@ def source_rows(cache, *, now=None):
     from .echeances_production import PHASES
     for report_row in reports.values():
         key = f"{report_row['date_course']}_{report_row['rncn']}"
+        if not admissible(key):
+            report_row.update(dict.fromkeys(NUMERIC_SCORES | MATCHING_COLUMNS, ''))
+            report_row.update(statut_evaluation='HORS_PERIMETRE_P1_P2', conclusion='', jalon_compare='')
+            continue
         certificate = load_json(cache/'jalons'/f'{key}.json')
         for phase in PHASES:
             if proof := certificate.get(phase):
@@ -1067,6 +1076,8 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
                         continue
                 if (val is not None and (str(val)!='' or name in CLEARABLE_COLUMNS or name in IPR.libelles
                         or name == 'motif_verification_sortie' and item.get('cle_sortie_pmu')
+                        or tab == SHEET_TABS[2] and item.get('statut_evaluation') == 'HORS_PERIMETRE_P1_P2'
+                        and name in NUMERIC_SCORES | MATCHING_COLUMNS | {'conclusion', 'jalon_compare'}
                         or tab=='Courses & Prévisions' and name in PARTANT_PMU_COLUMNS)
                         and differs):
                     changes.append((row_number,column,value))

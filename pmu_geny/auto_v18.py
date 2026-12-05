@@ -82,7 +82,6 @@ def programme_diagnostic(doc, date):
           'exclusions':{},'pays_observes':{},'exemples_reunions':[]}
     output=[]
     inventory=[]
-    courses_jalons=[]
     decision_courses=[]
     from .selection_metier_v20_4 import discipline_course, niveau
     from .resultats_v18 import podium_programme
@@ -107,8 +106,6 @@ def programme_diagnostic(doc, date):
         numero_reunion=_num(r,'numOfficiel','numeroReunion','numReunion')
         hip=r.get('hippodrome') or {}
         hp=_str(hip,'libelleLong','libelleCourt','nom') if isinstance(hip,dict) else str(hip)
-        candidats_reunion = []
-        reunion_suivie = False
         for c in entries:
             if not isinstance(c,dict):exclusion('course_non_dict');continue
             no=_num(c,'numOrdre','numeroCourse','numCourse')
@@ -128,8 +125,6 @@ def programme_diagnostic(doc, date):
                 exclusion('date_incoherente');continue
             course_inventaire = inventory[-1]
             in_scope = discipline_course(c, r).startswith('TROT_')
-            if in_scope:
-                candidats_reunion.append(course_inventaire)
             plage = (7 <= instant.hour < 21 or
                      (instant.hour == 21 and not (instant.minute or instant.second or instant.microsecond)))
             nb = _num(c, 'nombreDeclaresPartants', 'nombrePartants', 'nbPartants')
@@ -161,19 +156,15 @@ def programme_diagnostic(doc, date):
             elif tier is None:
                 exclusion('metier_'+motif.lower())
             else:
-                reunion_suivie = True
+                course['top3_attendu'] = True
+                course_inventaire['top3_attendu'] = True
                 output.append(course)
-        if reunion_suivie:
-            for course in candidats_reunion:
-                course['top3_attendu'] = not course_annulee(course)
-                if course.get('nombre_declares'):
-                    courses_jalons.append(course)
     diag['courses_retenues']=len(output)
     diag['courses_p1']=sum(c['priorite_metier']=='P1' for c in output)
     diag['courses_p2']=sum(c['priorite_metier']=='P2' for c in output)
     diag['decisions_metier']=decision_courses
     diag['inventaire_reunions']=inventory
-    diag['courses_jalons']=courses_jalons
+    diag['courses_jalons']=output
     return sorted(output,key=lambda x:x['depart']),diag
 
 
@@ -240,9 +231,10 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
             state['alertes'].append('PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu')
         else:
             controle['statut']='COURSES_DISPONIBLES'
-        save(cache/'sources_pmu'/f'programme_{date}.json',
-             {'date_controle_utc':controle['horodatage_utc'],'programme':courses, 'inventaire_reunions':stats.get('inventaire_reunions', courses),
-              'courses_jalons':stats.get('courses_jalons', courses)})
+        from .echeances_production import document_programme
+        programme_path = cache/'sources_pmu'/f'programme_{date}.json'
+        save(programme_path, document_programme(load(programme_path, {}) or {}, courses,
+                                                 stats.get('inventaire_reunions', courses), controle['horodatage_utc']))
         state['source_programme']='PMU_API'
         state['dernier_controle_pmu']=controle['horodatage_utc']
     except Exception as exc:
@@ -263,11 +255,8 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
             prioritaire = True
         if prioritaire:
             selection = [code for code in priorites if code not in reprises_jalons]
-    codes_metier = {c['code'] for c in courses}
-    if prioritaire or (production and date == now.astimezone(PARIS).date().isoformat()):
-        # La certification du jour couvre toutes les courses attendues de la réunion.
-        programme_cache = load(cache/'sources_pmu'/f'programme_{date}.json', {}) or {}
-        courses = programme_cache.get('courses_jalons', courses)
+    from .echeances_production import selection_predictive
+    courses = list(selection_predictive({'programme': courses}).values())
     # Une course déjà partie n'entre JAMAIS en prédiction/collecte.
     # Les courses récentes peuvent seulement passer par la phase arrivées/audit.
     # Le lendemain est prepare des publication du programme PMU, sans limitation a 18h.
@@ -306,11 +295,16 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         return participants_by_course[code]
 
     if preparation_seule:
-        from .echeances_production import course_annulee, profil_preparation_disponible
+        from .echeances_production import course_annulee, inventaire_pmu, profil_preparation_disponible
         from .partants_actuels_v21 import enregistrer, extraire_partants
 
         erreurs_partants = []
-        for course in courses:
+        programme = load(cache/'sources_pmu'/f'programme_{date}.json', {}) or {}
+        codes = {c['code'] for c in courses}
+        tardives = [c for c in inventaire_pmu(programme) if c['code'] not in codes
+                    and c.get('priorite_metier') in {'P1', 'P2'} and c.get('depart')
+                    and datetime.fromisoformat(c['depart']).astimezone(PARIS).hour >= 21]
+        for course in (*courses, *tardives):
             if course_annulee(course) or not avant_depart(course, clock()):
                 continue
             profil_ok = profil_preparation_disponible(cache, date, course, clock())
@@ -337,6 +331,22 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         controle['partants_a_reprendre'] = erreurs_partants
         save(cache/'sources_pmu'/f'diagnostic_{date}.json', controle)
         return controle
+
+    if production and not prioritaire and date == now.astimezone(PARIS).date().isoformat():
+        from .echeances_production import profil_preparation_disponible, reunions_du_jour
+        from .partants_actuels_v21 import enregistrer
+
+        codes_metier = {c['code'] for c in courses}
+        for reunion in reunions_du_jour(cache, date):
+            for course in reunion['courses']:
+                code = course['code']
+                if (code in codes_metier or not course.get('discipline', '').startswith('TROT_')
+                        or not course.get('nombre_declares') or not avant_depart(course, clock())
+                        or profil_preparation_disponible(cache, date, course, clock())):
+                    continue
+                raw, observed, error = charger_participants(code)
+                if not error:
+                    enregistrer(cache, course, raw, observe=observed)
 
     # Enregistrer le marché avant les enrichissements et partager une requête
     # par course entre collecte, modèles, contrôle des NP et résultats.
@@ -419,7 +429,7 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         else:
             entry['traitement']='PREPARATION_AVANT_DEPART'
         # Météo sourcée indépendante de Geny et des statuts NP : même sans manifeste.
-        cycle_leger = prioritaire or key in order or key not in codes_metier
+        cycle_leger = prioritaire or key in order
         if not est_partie and not cycle_leger:
             try:
                 from .contexte_meteo_v20 import collecter_meteo

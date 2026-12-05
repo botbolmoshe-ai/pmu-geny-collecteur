@@ -138,8 +138,6 @@ def lignes_supervision(cache, now):
     day = local_day.isoformat()
     perimetre = list(perimetre_du_jour(cache, day, now))
     attendues = [row for row in perimetre if row['attendue']]
-    motifs_selection = Counter(row['course'].get('motif_selection') or 'HORS_SELECTION_P1_P2'
-                               for row in attendues if not row['retenue'])
     source = f'sources_pmu/programme_{day}.json'
     acquired = max((row['capture'] for row in perimetre if row['capture']), default=None)
     if acquired:
@@ -147,9 +145,8 @@ def lignes_supervision(cache, now):
             'Courses du programme PMU, toutes disciplines et réunions confondues.',
             last=acquired, mesure=sum(row['decouverte'] for row in perimetre))
         add('PMU', 'Courses attendues aux jalons J', 'Périmètre réconcilié', source,
-            'Courses de trot attendues dans les réunions suivies, y compris hors sélection P1/P2.',
-            last=acquired, mesure=len(attendues),
-            motif=' · '.join(f'{motif} ({n})' for motif, n in sorted(motifs_selection.items())))
+            'Courses P1/P2 issues du programme métier PMU.',
+            last=acquired, mesure=len(attendues))
         for label, field, path, definition in (
             ('Courses préparées J', 'preparation', 'partants_actuels/',
              'Partants PMU observés avant le départ sur le périmètre attendu.'),
@@ -163,19 +160,22 @@ def lignes_supervision(cache, now):
             add('PMU', label, 'Complet' if len(evaluees) == len(attendues) else 'Partiel', path,
                 definition, last=max(dates, default=None), mesure=f'{len(evaluees)} / {len(attendues)}')
         for phase in ('H3', 'H2'):
-            preuves = [row for row in attendues if phase in row['figees']]
+            exigibles = [row for row in attendues if phase in row['jalons_exigibles']]
+            preuves = [row for row in exigibles if phase in row['figees']]
             manques = Counter(motif for row in attendues for motif in row['motifs']
                               if motif.startswith(phase + '_'))
             add('Prévisions', f'Courses figées H-{phase[1:]} J',
-                'Complet' if len(preuves) == len(attendues) else 'Partiel', 'jalons/',
+                'Complet' if len(preuves) == len(exigibles) else 'Partiel', 'jalons/',
                 'Courses avec une paire de prévisions figée et attestée pour ce jalon.',
                 last=max((row['figees'][phase] for row in preuves), default=None),
-                mesure=f'{len(preuves)} / {len(attendues)}',
+                mesure=f'{len(preuves)} / {len(exigibles)}',
                 motif=' · '.join(f'{motif} ({n})' for motif, n in sorted(manques.items())))
     reference, courses, archive = jalons_du_jour(cache, day)
     for phase, offset in PHASES.items():
         deadline = reference - offset if reference and courses else None
         preuve = archive.get('jalons', {}).get(phase, {})
+        exigences = [row for row in attendues if phase in row['jalons_exigibles']]
+        certifiees = sum(phase in row['figees'] for row in exigences)
         statut = {'PUBLIE_A_TEMPS': 'Relu dans les 5 min', 'PUBLIE_EN_RETARD': 'Relu en retard',
                   'MANQUE': 'Manqué', 'INCOMPLET': 'Partiel'}.get(preuve.get('statut'))
         if not statut:
@@ -184,7 +184,7 @@ def lignes_supervision(cache, now):
         add('Prévisions', f'Jalon quotidien H-{phase[1:]}', statut, f'jalons/jours/{day}.json',
             'Échéance déterminée par le premier départ P1/P2 de la journée de Paris. Paires relues dans Sheets.',
             last=preuve.get('publication_utc'), next_at=deadline,
-            mesure=f"{len(preuve.get('courses_certifiees', []))} / {len(courses)}")
+            mesure=f"{certifiees} / {len(exigences)}")
     rapprochements = plan['rapprochements_dus']
     rapprochement = (state.get('dernier_rapprochement_publie_utc'), CHECKPOINT)
     arrivee = (state.get('derniere_arrivee_verifiee_utc'), CHECKPOINT)

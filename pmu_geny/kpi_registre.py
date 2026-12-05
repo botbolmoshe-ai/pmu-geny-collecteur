@@ -37,10 +37,19 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
     from .liaison_chevaux_v22 import nom_normalise
     from .partants_actuels_v21 import ferrure_normalisee
     from .qualite_criteres_ml import kpi_criteres
+    from .echeances_production import filtre_evaluation
     cache=Path(cache);now=now or datetime.now(timezone.utc)
     source=source if source is not None else limiter_cours_registre(source_rows(cache))
     participants=list(source['Courses & Prévisions'].values())
     reports=list(source['Résultats & Analyse'].values())
+    admissible = filtre_evaluation(cache)
+
+    def dans_perimetre(row):
+        return admissible(f"{row.get('date_course', '')}_{row.get('rncn', '')}")
+
+    participants_predictifs = [row for row in participants if dans_perimetre(row)]
+    courses_predictives = {row['course_key'] for row in participants_predictifs}
+
     courses_previsions = {row['course_key'] for row in participants}
     courses_resultats = {row['course_key'] for row in reports}
     count=len(participants)
@@ -63,10 +72,12 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
                     continue
                 verified += 1
                 score = row.get('score_direct')
-                if row.get('statut_evaluation') == 'EVALUE' and score in (0, 1, 2, 3):
+                if dans_perimetre(row) and row.get('statut_evaluation') == 'EVALUE' and score in (0, 1, 2, 3):
                     scores.append(score)
                 continue
             verified+=1
+            if not dans_perimetre(row):
+                continue
             predicted=[int(h['numero']) for h in forecast.get('top3',[])]
             created=datetime.fromisoformat(forecast['calcul_utc'])
             if len(predicted)==len(set(predicted))==3 and created<departure:
@@ -178,15 +189,17 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
             ('Courses avec au moins 2 sur 3', start.get('au_moins_2_sur_3'), 'Variante expérimentale, sur les courses appariées.'),
         ):
             operational.append(metric('Autostart prospectif · ' + label, '' if value is None else value, definition))
-    from .echeances_production import PARIS, PHASES, PERIODE_CONTROLE, instant, jalons_du_jour, preuve_jalon
+    from .echeances_production import PARIS, PHASES, PERIODE_CONTROLE, instant, jalons_du_jour, preuve_jalon, statut_selection
     from .rapprochement_reunions import aggreger
     day = now.astimezone(PARIS).date().isoformat()
     first, courses, _ = jalons_du_jour(cache, day)
+    programme = _load(cache/'sources_pmu'/f'programme_{day}.json')
     for phase, offset in PHASES.items():
         deadline = first - offset if first and courses else None
         ouverte = bool(deadline and now >= deadline)
-        preuves = [_load(cache/'jalons'/f'{day}_{code}.json').get(phase, {}) for code in courses] if ouverte else []
-        ponctuel = bool(ouverte and all(preuve_jalon(proof, first, phase)
+        preuves = [_load(cache/'jalons'/f'{day}_{code}.json').get(phase, {}) for code in courses
+                   if statut_selection(programme, code, deadline) == 'EXIGIBLE'] if ouverte else []
+        ponctuel = bool(preuves and all(preuve_jalon(proof, first, phase)
                         and instant(proof['publication_utc']) <= min(now, deadline+PERIODE_CONTROLE)
                         for proof in preuves))
         label = f'Échéances · H-{phase[1:]} quotidien'
@@ -203,7 +216,7 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
     for days in (1, 7, 30):
         since = (now.astimezone(PARIS).date() - timedelta(days=days-1)).isoformat()
         results = aggreger(row for r in rapprochements if since <= r.get('date', '') <= day
-                           for row in r.get('courses', {}).values())
+                           for code, row in r.get('courses', {}).items() if admissible(f"{r['date']}_{code}"))
         for label, values in sorted(results.items()):
             prefix = f'H+30 · {days} j · {label}'
             operational.append(metric(prefix + ' · Moyenne sur 3', values['moyenne_sur_3'],
@@ -328,6 +341,8 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
     ages = []
     eligible = collected = 0
     for row in (sheets_courses if sheets_courses is not None else participants):
+        if not dans_perimetre(row):
+            continue
         departure = instant(row.get('heure_depart_paris'))
         if not departure or departure.astimezone(PARIS).date() > now.astimezone(PARIS).date():
             continue
@@ -419,7 +434,9 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
         metric('Partants avec historique identifié (nom/ID)',linked,'Participations dont le statut commence par HISTO_OK.'),
         metric('Chevaux avec historique partiel',sum('PARTIEL' in str(r.get('historique_statut','')) for r in history_rows),'Participations avec statut partiel ; distinct du stock de fichiers partiels.'),
         metric('Partants avec historique disponible',has_history,'Nombre de performances strictement positif, valeur numérique contrôlée.'),
-        metric('Partants sélectionnés TOP3 direct',sum(r.get('top3_direct_top3')=='OUI' for r in participants),'Participations sélectionnées ; préparations J+1 incluses.'),
+        metric('Courses P1/P2 du registre', len(courses_predictives), 'Courses du périmètre prédictif métier.'),
+        metric('Participations P1/P2 du registre', len(participants_predictifs), 'Lignes de partants du périmètre prédictif métier.'),
+        metric('Partants sélectionnés TOP3 direct',sum(r.get('top3_direct_top3')=='OUI' for r in participants_predictifs),'Participations sélectionnées ; préparations J+1 incluses.'),
         metric('Courses avec arrivée officielle',arrived,'Bilans avec arrivée PMU présente ; finalité officielle à contrôler séparément.'),
         metric('Courses avec arrivée vérifiée',verified,'Trois chevaux au podium et lecture horodatée après départ, non future.'),
         metric('Courses évaluées',len(scores),'TOP3 direct de trois chevaux uniques, horodaté avant départ, arrivée vérifiée.'),
@@ -428,20 +445,20 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
         metric('Partants avec âge, sexe, gains et ferrure',sum(all(str(r.get(f) if r.get(f) is not None else '').strip() for f in ('age_ans','sexe','gains_euros','ferrure')) for r in participants),'Participations avec les quatre champs renseignés ; 0 est une valeur.'),
         metric('Taux critères essentiels renseignés',sum(all(str(r.get(f) if r.get(f) is not None else '').strip() for f in ('age_ans','sexe','gains_euros','ferrure')) for r in participants)/count if count else '','Participations avec quatre champs / participations recensées.'),
         metric('Avis PMU renseignés',nonempty('avis_pmu'),'Participations avec texte source PMU non vide.'),
-        metric('Participations avec sélection ML publiée',sum(r.get('ml_top3')=='OUI' for r in participants),
+        metric('Participations avec sélection ML publiée',sum(r.get('ml_top3')=='OUI' for r in participants_predictifs),
                'Participations sélectionnées ML (OUI), distinctes des simples rangs et des expériences rétrospectives.'),
-        metric('Participations avec modèle ML non entraîné',sum(r.get('ml_modele_statut')=='ML_NON_ENTRAINE' for r in participants),
+        metric('Participations avec modèle ML non entraîné',sum(r.get('ml_modele_statut')=='ML_NON_ENTRAINE' for r in participants_predictifs),
                'Participations dont le statut ML est explicitement ML_NON_ENTRAINE ; même périmètre que les participations recensées.'),
         metric('Participations recensées',count,'Lignes de partants, distinctes des chevaux et des courses.'),
         metric('Partants sans historique collecté',sum(r.get('historique_statut')=='HISTO_NON_COLLECTE' for r in history_rows),'Participations explicitement sans historique collecté.'),
         metric('Taux de partants avec historique identifié',linked/len(history_rows) if history_rows else '','Participations HISTO_OK / participations recensées.'),
-        metric('Courses avec sélection TOP3 direct',len({r['course_key'] for r in participants if r.get('top3_direct_top3')=='OUI'}),'Courses avec au moins une sélection directe ; préparations J+1 incluses.'),
+        metric('Courses avec sélection TOP3 direct',len({r['course_key'] for r in participants_predictifs if r.get('top3_direct_top3')=='OUI'}),'Courses avec au moins une sélection directe ; préparations J+1 incluses.'),
         metric('Musique PMU renseignée',nonempty('musique_pmu'),'Lignes dont la musique PMU a ete recuperee; n atteste pas son interpretation.'),
-        metric('TOP3 direct avec score calculable',sum(_nombre(r.get('top3_direct_score')) is not None for r in participants),
+        metric('TOP3 direct avec score calculable',sum(_nombre(r.get('top3_direct_score')) is not None for r in participants_predictifs),
                'Participations avec score direct numerique y compris 0; inclut uniquement les courses deja calculees.'),
-        metric('TOP3 direct avec historique contextuel',sum((_nombre(r.get('top3_direct_historiques_exploites')) or 0)>0 for r in participants),
+        metric('TOP3 direct avec historique contextuel',sum((_nombre(r.get('top3_direct_historiques_exploites')) or 0)>0 for r in participants_predictifs),
                'Participations ayant utilise au moins une performance Geny anterieure et comparable.'),
-        metric('TOP3 direct sur musique PMU seule',sum(r.get('top3_direct_source_forme')=='PMU_MUSIQUE_SEULE' for r in participants),
+        metric('TOP3 direct sur musique PMU seule',sum(r.get('top3_direct_source_forme')=='PMU_MUSIQUE_SEULE' for r in participants_predictifs),
                'Score sans contexte historique exploitable, a ne pas confondre avec un resultat fiable.'),
         metric('Ferrure non récupérée (source explicite)',sum(not ferrure_sourcee(r) for r in participants),'Participations sans code de ferrure reconnu et documenté.'),
         metric('Taux ferrure renseignée',sum(bool(ferrure_sourcee(r)) for r in participants)/count if count else '','Participations avec code reconnu et documenté / participations recensées.'),
@@ -486,6 +503,13 @@ def totaux_reference(metrics):
         if courses is not None:totals[label]=courses
     if (perimetre := value(PERIMETRE_RESULTATS)) is not None:
         totals.update(dict.fromkeys(INDICATEURS_RESULTATS, perimetre))
+    if (courses_predictives := value('Courses P1/P2 du registre')) is not None:
+        totals['Courses avec sélection TOP3 direct'] = courses_predictives
+    if (participants_predictifs := value('Participations P1/P2 du registre')) is not None:
+        totals.update(dict.fromkeys((
+            'Partants sélectionnés TOP3 direct', 'Participations avec sélection ML publiée',
+            'Participations avec modèle ML non entraîné', 'TOP3 direct avec score calculable',
+            'TOP3 direct avec historique contextuel', 'TOP3 direct sur musique PMU seule'), participants_predictifs))
     if evaluated is not None:
         totals['Taux de TOP3 exact (3 sur 3)']=evaluated
         totals['Moyenne de chevaux TOP3 retrouvés']=3

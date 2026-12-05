@@ -63,7 +63,11 @@ def cohortes(cache, arrete):
         doc = load(cache / 'sources_pmu' / f'programme_{jour}.json', {})
         return {c['code']: c for c in doc.get('inventaire_reunions', doc.get('programme', []))}
 
+    from .echeances_production import filtre_evaluation
+
     rows, _ = dataset(cache, arrete)
+    admissible = filtre_evaluation(cache)
+    rows = [row for row in rows if admissible(row['course'])]
     acquises, rejets = {}, {}
     for cle, partants in groupes(rows).items():
         jour, code = cle.split('_', 1)
