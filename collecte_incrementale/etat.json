@@ -176066,7 +176066,19 @@
       "depart_a_venir_utc": "2026-12-06T13:50:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T12:20:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-05T12:16:19.388082+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:16:19.388097+00:00",
+        "statut": "DONNEES_INCOHERENTES",
+        "motifs": [
+          "LIGNES_IDENTIQUES_REPETEES:1"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2896866/1796451374578367418/resultat.json"
+      }
     },
     "2026-12-06_R9C5_2": {
       "nom": "LUMIERE DU LOOK",
@@ -177103,13 +177115,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:16:12.311187+00:00",
+  "maj_utc": "2026-12-05T06:16:19.406776+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 236,
+    "tentatives_collecte": 237,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 236,
+    "collectes_rejetees": 237,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -179927,24 +179939,24 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:16:12.311187+00:00",
+    "controle_utc": "2026-12-05T06:16:19.406776+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 62,
+    "requetes_http_geny": 73,
     "requetes_geny_par_ressource": {
-      "document": 1,
+      "document": 2,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 2,
-      "image": 2
+      "fetch": 4,
+      "image": 10
     },
-    "ressources_geny_servies_du_cache_http": 0,
+    "ressources_geny_servies_du_cache_http": 57,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 5.63,
+    "duree_acces_geny_secondes": 10.42,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
