@@ -1,17 +1,21 @@
 {
-  "controle_utc": "2026-12-05T18:12:17.666855+00:00",
+  "controle_utc": "2026-12-05T18:33:09.718827+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-05T18:08:37.490464+00:00",
+    "plan_utc": "2026-12-05T18:32:29.047808+00:00",
     "date": "2026-12-05",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "GLOBAL",
+    "mode": "PREPARATION_J1",
     "date_preparation": null,
-    "preparation_j1": null,
+    "preparation_j1": {
+      "date": "2026-12-06",
+      "creneau": "2026-12-05T19:30:00+01:00",
+      "controle_21h": false
+    },
     "date_bilan": null,
-    "global_du": true,
+    "global_du": false,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-05T12:23:00+00:00",
     "selection": [],
@@ -23,13 +27,6 @@
   },
   "courses": [],
   "erreurs": [],
-  "global": {
-    "statut": "PUBLIE",
-    "programmes": {
-      "2026-12-05": "2026-12-05T18:09:08.050619+00:00",
-      "2026-12-06": "2026-12-05T18:09:09.216222+00:00"
-    }
-  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-05",
@@ -54,8 +51,7 @@
           "R6C4",
           "R6C5",
           "R6C6",
-          "R6C7",
-          "R6C8"
+          "R6C7"
         ],
         "courses_certifiees": [
           "R1C1",
@@ -72,9 +68,9 @@
           "R6C4",
           "R6C5",
           "R6C6",
-          "R6C7",
-          "R6C8"
+          "R6C7"
         ],
+        "courses_eligibles_apres_echeance": {},
         "courses_a_reprendre": [],
         "courses_sans_preuve": [
           "R6C1"
@@ -101,8 +97,7 @@
           "R6C4",
           "R6C5",
           "R6C6",
-          "R6C7",
-          "R6C8"
+          "R6C7"
         ],
         "courses_certifiees": [
           "R1C1",
@@ -119,9 +114,9 @@
           "R6C4",
           "R6C5",
           "R6C6",
-          "R6C7",
-          "R6C8"
+          "R6C7"
         ],
+        "courses_eligibles_apres_echeance": {},
         "courses_a_reprendre": [],
         "courses_sans_preuve": [
           "R6C1"
@@ -132,5 +127,6 @@
     },
     "reference_utc": "2026-12-05T12:23:00+00:00"
   },
-  "ipr_jalons_figes": {}
+  "ipr_jalons_figes": {},
+  "ipr_controle": "INDISPONIBLE"
 }
