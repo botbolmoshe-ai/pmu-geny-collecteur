@@ -172620,7 +172620,24 @@
       "depart_a_venir_utc": "2026-12-06T12:23:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T12:23:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:18:21.466558+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:18:21.466576+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R1C1_16/1796451501466387864/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:18:21.348729+00:00",
+        "reprise_utc": "2026-12-12T06:18:21.466558+00:00"
+      }
     },
     "2876430": {
       "nom": "NUMBER WAY",
@@ -177999,13 +178016,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:18:19.239287+00:00",
+  "maj_utc": "2026-12-05T06:18:21.466597+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 289,
+    "tentatives_collecte": 290,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 289,
+    "collectes_rejetees": 290,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -180823,7 +180840,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:18:19.239287+00:00",
+    "controle_utc": "2026-12-05T06:18:21.466597+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
