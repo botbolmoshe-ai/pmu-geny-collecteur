@@ -177119,7 +177119,24 @@
       "depart_a_venir_utc": "2026-12-06T15:20:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T12:20:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:17:40.093193+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:17:40.093211+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R9C7_6/1796451460093019739/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:17:39.975691+00:00",
+        "reprise_utc": "2026-12-12T06:17:40.093193+00:00"
+      }
     },
     "2740369": {
       "nom": "JACINTHE DES BOIS",
@@ -177693,13 +177710,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:17:37.885312+00:00",
+  "maj_utc": "2026-12-05T06:17:40.093235+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 271,
+    "tentatives_collecte": 272,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 271,
+    "collectes_rejetees": 272,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -180517,7 +180534,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:17:37.885312+00:00",
+    "controle_utc": "2026-12-05T06:17:40.093235+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
