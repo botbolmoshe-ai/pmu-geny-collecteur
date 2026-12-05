@@ -175324,7 +175324,24 @@
       "depart_a_venir_utc": "2026-12-06T13:20:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T12:20:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:15:39.292147+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:15:39.292166+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R9C3_6/1796451339291962320/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:15:39.152580+00:00",
+        "reprise_utc": "2026-12-12T06:15:39.292147+00:00"
+      }
     },
     "2026-12-06_R9C3_7": {
       "nom": "NATIVE DES LOYAUX",
@@ -176865,13 +176882,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:15:36.893139+00:00",
+  "maj_utc": "2026-12-05T06:15:39.292189+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 222,
+    "tentatives_collecte": 223,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 222,
+    "collectes_rejetees": 223,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -179689,7 +179706,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:15:36.893139+00:00",
+    "controle_utc": "2026-12-05T06:15:39.292189+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
