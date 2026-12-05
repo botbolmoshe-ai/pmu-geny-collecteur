@@ -173195,7 +173195,24 @@
       "depart_a_venir_utc": "2026-12-06T13:33:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T12:23:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:18:56.434281+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:18:56.434304+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R1C3_13/1796451536434090103/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:18:56.317315+00:00",
+        "reprise_utc": "2026-12-12T06:18:56.434281+00:00"
+      }
     },
     "2026-12-06_R1C3_14": {
       "nom": "IN LOVE REGLISSE",
@@ -178254,13 +178271,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:18:53.855417+00:00",
+  "maj_utc": "2026-12-05T06:18:56.434327+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 304,
+    "tentatives_collecte": 305,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 304,
+    "collectes_rejetees": 305,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -181078,7 +181095,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:18:53.855417+00:00",
+    "controle_utc": "2026-12-05T06:18:56.434327+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
