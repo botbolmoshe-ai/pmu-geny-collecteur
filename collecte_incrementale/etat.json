@@ -169828,14 +169828,17 @@
       "preparation_pmu_ok": true,
       "collecte": "A_REPRENDRE",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-12T06:14:13.194146+00:00",
+      "prochain_essai_utc": "2026-12-05T14:20:50.866517+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-05T06:14:13.194165+00:00",
-        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
-        "motifs": [],
+        "utc": "2026-12-05T08:20:50.866527+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
         "erreur": "HISTORIQUE_NON_VALIDE",
-        "identite_verifiee": null,
-        "diagnostic": "resultats/incremental/2026-12-06_R9C1_1/1796451253193975101/resultat.json"
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2026-12-06_R9C1_1/1796458845367654370/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702782/partants-pronostics"
       },
       "recherche_identite_geny": {
         "statut": "RECHERCHE_BLOQUEE",
@@ -169844,7 +169847,17 @@
         "reprise_utc": "2026-12-12T06:14:13.194146+00:00"
       },
       "course_url": "https://www.geny.com/course/1702782/partants-pronostics",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "geny": {
+        "id": "2910410",
+        "nom": "Nanca du Vivier",
+        "url_geny": "https://www.geny.com/cheval/2910410-nanca-du-vivier/course/1702782",
+        "nationalite_geny": null,
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "id": "2910410",
+      "preuve_identite": "COURSE_GENY_VERIFIEE"
     },
     "2026-12-06_R9C1_2": {
       "nom": "NELSON QUICK",
@@ -182478,13 +182491,13 @@
     }
   },
   "passage_utc": "2026-12-05T07:57:28.538015+00:00",
-  "maj_utc": "2026-12-05T08:20:42.844975+00:00",
+  "maj_utc": "2026-12-05T08:20:50.892862+00:00",
   "bilan": {
     "chevaux_suivis": 5173,
-    "tentatives_collecte": 50,
+    "tentatives_collecte": 51,
     "captures_validees": 35,
     "captures_partielles": 0,
-    "collectes_rejetees": 15,
+    "collectes_rejetees": 16,
     "synchronisations_en_attente": 20,
     "actualisations_en_attente": 4543
   },
@@ -185392,26 +185405,26 @@
   "sync_kpi_utc": "2026-12-05T07:55:07.447793+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T07:57:28.538015+00:00",
-    "controle_utc": "2026-12-05T08:20:42.844975+00:00",
+    "controle_utc": "2026-12-05T08:20:50.892862+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 35,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 304,
+    "requetes_http_geny": 310,
     "requetes_geny_par_ressource": {
-      "document": 54,
+      "document": 57,
       "stylesheet": 2,
-      "script": 67,
+      "script": 68,
       "font": 3,
-      "fetch": 100,
+      "fetch": 102,
       "image": 78
     },
-    "ressources_geny_servies_du_cache_http": 2889,
+    "ressources_geny_servies_du_cache_http": 3003,
     "attente_inter_chevaux_secondes": 876.74,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 264.19,
+    "duree_acces_geny_secondes": 269.68,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 90.37,
+    "carrieres_validees_par_heure_cycle": 89.85,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -185422,7 +185435,7 @@
       "429": 0
     },
     "avis_geny_tentes": 0,
-    "avis_geny_collectes": 0,
+    "avis_geny_collectes": 1,
     "prochain_acces_geny_utc": null,
     "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
