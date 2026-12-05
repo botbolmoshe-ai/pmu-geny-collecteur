@@ -174584,7 +174584,24 @@
       "depart_a_venir_utc": "2026-12-06T12:20:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T12:20:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:14:32.108432+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:14:32.108450+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R9C1_17/1796451272108265267/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:14:31.979904+00:00",
+        "reprise_utc": "2026-12-12T06:14:32.108432+00:00"
+      }
     },
     "2907568": {
       "nom": "OLVERA BELLA",
@@ -176389,13 +176406,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:14:29.305552+00:00",
+  "maj_utc": "2026-12-05T06:14:32.108472+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 194,
+    "tentatives_collecte": 195,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 194,
+    "collectes_rejetees": 195,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -179213,7 +179230,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:14:29.305552+00:00",
+    "controle_utc": "2026-12-05T06:14:32.108472+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
