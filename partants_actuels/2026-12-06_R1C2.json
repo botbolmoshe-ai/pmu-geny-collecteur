@@ -1,0 +1,446 @@
+{
+  "date": "2026-12-06",
+  "course": "R1C2",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NARCO AS",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 3679000,
+        "gainsVictoires": 2475000,
+        "gainsPlace": 1204000,
+        "gainsAnneeEnCours": 3679000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NUMBER WAY",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 4825000,
+        "gainsVictoires": 3937500,
+        "gainsPlace": 887500,
+        "gainsAnneeEnCours": 4825000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NICE BOY BOURBON",
+      "deferre": "PROTEGE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 4837000,
+        "gainsVictoires": 2925000,
+        "gainsPlace": 1912000,
+        "gainsAnneeEnCours": 4837000,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-05T06:03:57.231104+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NARCO AS-IN LOVE ROMANE-BOCCADOR DE SIMM",
+      "driver_jockey": "J.M. BAZIRE",
+      "entraineur": "N. BAZIRE",
+      "proprietaire": "Ecurie MOUREAUX AS",
+      "musique_pmu": "3a7a6a1m3a5a1aDa",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 36790.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+          "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+        }
+      },
+      "nom": "NARCO AS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+        "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NUMBER WAY-QUEEN FLORE-EARL SIMON",
+      "driver_jockey": "F. NIVARD",
+      "entraineur": "A. CHAVATTE",
+      "proprietaire": "Mme Anne Laurence BERQUIER",
+      "musique_pmu": "Da1a1aDa2a1aDa2a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 48250.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+          "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+        }
+      },
+      "nom": "NUMBER WAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+        "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NICE BOY BOURBON-VENDETTA BOURBON-CARAT WILLIAMS",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "S. GUARATO",
+      "proprietaire": "Frédéric RAULT",
+      "ferrure": "P4",
+      "musique_pmu": "3a3a2a1aDaAa1a3a1a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 48370.0,
+      "nom": "NICE BOY BOURBON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+        "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+          "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NORD CALITY-CALITY SAUTREUIL-DOLLAR MACKER",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "P.Y. VERVA",
+      "proprietaire": "J. CARPENTIER",
+      "musique_pmu": "3a1a7a5a1a2a3aDa5a2a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 49420.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+          "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+        }
+      },
+      "nom": "NORD CALITY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+        "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NIKY WAY-AVIVA AIMEF-READY CASH",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "A. CHAVATTE",
+      "proprietaire": "Mme Anne Laurence BERQUIER",
+      "musique_pmu": "1a1aDa3a2aDa1a2a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 55780.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+          "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+        }
+      },
+      "nom": "NIKY WAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+        "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NIRVAGO DE LA COUR-COSTAVA-UZO JOSSELYN",
+      "driver_jockey": "R. LAMY",
+      "entraineur": "Mme Emeline DESMIGNEUX",
+      "proprietaire": "Ecurie STARRY DREAM",
+      "ferrure": "P4",
+      "musique_pmu": "2a1a4a5a1a3a9a(25)3a4a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 56215.0,
+      "nom": "NIRVAGO DE LA COUR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+        "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+          "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NALIANO D'ECHAL-CADIX DU VIVIER-ITALIANO VERO",
+      "driver_jockey": "CHRISTOPHER CORBINEAU",
+      "entraineur": "E.M. FOURNIER",
+      "proprietaire": "Ecurie MINIER",
+      "musique_pmu": "1a0aDa1a1a5a1aDa2aDa",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 61825.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+          "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+        }
+      },
+      "nom": "NALIANO D'ECHAL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+        "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NANO UP STAR-RAZYANA-ETONNANT",
+      "driver_jockey": "V. CABOS",
+      "entraineur": "R. WESTERINK",
+      "proprietaire": "Ecurie des CHARMES",
+      "musique_pmu": "2a1a1aDa1a3a0aDaDa1a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 96135.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+          "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+        }
+      },
+      "nom": "NANO UP STAR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+        "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NICE SPEED-PRUDENCE DU HAM-CARAT WILLIAMS",
+      "driver_jockey": "F.P. BOSSUET",
+      "entraineur": "F.P. BOSSUET",
+      "proprietaire": "Ecurie Thierry GUIBERT",
+      "musique_pmu": "5a3a1a2a8a7aDa1a2a4a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 98430.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+          "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+        }
+      },
+      "nom": "NICE SPEED",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+        "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NIKKI BEACH JISCE-CHARLOTTE JISCE-DOLLAR MACKER",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "J. ROBERT",
+      "proprietaire": "Mme S. ROBERT",
+      "ferrure": "P4",
+      "musique_pmu": "6a3a2a6m1a1a1a1a(25)6a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 110950.0,
+      "nom": "NIKKI BEACH JISCE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+        "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+          "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NORMA JEANE-GALIOTE DU GOUTIER-FEELING CASH",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "B. BOURGOIN",
+      "proprietaire": "M. AGOSTINI",
+      "ferrure": "P4",
+      "musique_pmu": "3a8m5a6a6a9a4a7a8a4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 149960.0,
+      "nom": "NORMA JEANE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+        "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+          "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NEBRASKA DE GINIER-BEAUTE D'ENFER-GOLDEN BRIDGE",
+      "driver_jockey": "A. BARRIER",
+      "entraineur": "A. BUISSON",
+      "proprietaire": "Ecurie Alexandre BUISSON",
+      "ferrure": "P4",
+      "musique_pmu": "1a2a1a1a1a1a1a1a1a1a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 237035.0,
+      "nom": "NEBRASKA DE GINIER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+        "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R1/C2/participants",
+          "capture_utc": "2026-12-05T06:03:57.231104+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

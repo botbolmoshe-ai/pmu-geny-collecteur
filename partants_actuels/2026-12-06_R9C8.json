@@ -1,0 +1,466 @@
+{
+  "date": "2026-12-06",
+  "course": "R9C8",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "MISTER LOVE QUICK",
+      "deferre": "PROTEGE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 2004000,
+        "gainsVictoires": 0,
+        "gainsPlace": 2004000,
+        "gainsAnneeEnCours": 1684000,
+        "gainsAnneePrecedente": 320000
+      }
+    },
+    {
+      "nom": "MILORD DE COQUERIE",
+      "deferre": "DEFERRE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 1814500,
+        "gainsVictoires": 0,
+        "gainsPlace": 1814500,
+        "gainsAnneeEnCours": 1742500,
+        "gainsAnneePrecedente": 72000
+      }
+    },
+    {
+      "nom": "MARIANE SNOB",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 2031000,
+        "gainsVictoires": 1215000,
+        "gainsPlace": 816000,
+        "gainsAnneeEnCours": 1439000,
+        "gainsAnneePrecedente": 592000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-05T06:05:14.496491+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "MISTER LOVE QUICK-FARANDOLE QUICK-UN AMOUR D'HAUFOR",
+      "driver_jockey": "P. BOUGON BOUGEARD",
+      "entraineur": "E. GARNIER",
+      "proprietaire": "Yannick JORE",
+      "ferrure": "P4",
+      "musique_pmu": "7a3a7a8aDa8a4aDm2a5a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 20040.0,
+      "nom": "MISTER LOVE QUICK",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+        "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+          "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "MILORD DE COQUERIE-HAGUNA DE COQUERIE-TRESOR WIC",
+      "driver_jockey": "M. BEAUVAIS",
+      "entraineur": "W. MICHEL",
+      "proprietaire": "PH.L. LEVASSEUR",
+      "ferrure": "DA",
+      "musique_pmu": "Da9m5a4a6a4a7a3a3a3a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 18145.0,
+      "nom": "MILORD DE COQUERIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+        "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+          "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "MARIANE SNOB-ARIANE D'AND-FOR YOU MADRIK",
+      "driver_jockey": "N. GUILBERT",
+      "entraineur": "J.L. BIGEON",
+      "proprietaire": "J. SECHE",
+      "musique_pmu": "Da1a6aDaDa1a3aDa8a(25)",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 20310.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+          "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+        }
+      },
+      "nom": "MARIANE SNOB",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+        "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "MEILLEUR KURYS-TEXANA-EVER PRIDE",
+      "driver_jockey": "C. MARTINE",
+      "entraineur": "R. JAJOLET",
+      "proprietaire": "Lukasz* KURYS",
+      "ferrure": "D4",
+      "musique_pmu": "9a0a0a9aDa3aDa7aDa4a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 17955.0,
+      "nom": "MEILLEUR KURYS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+        "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+          "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "MUSICIENNE-COURAGEUSE-UHLAN DU VAL",
+      "driver_jockey": "L. BELLOCHE",
+      "entraineur": "P. BELLOCHE",
+      "proprietaire": "Mme E. BELLOCHE-TINOIS",
+      "musique_pmu": "Da1aDa0aDa1aDaDa5a(25)",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 20175.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+          "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+        }
+      },
+      "nom": "MUSICIENNE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+        "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "MAGIE DE BOUERE-UZTANCIA D'OEUVRE-PRINCE GEDE",
+      "driver_jockey": "Mme L. POILANE",
+      "entraineur": "S. POILANE",
+      "proprietaire": "Ecurie Sébastien POILANE",
+      "ferrure": "DP",
+      "musique_pmu": "7a8a8a7a6a1aDa(25)1a2a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 19015.0,
+      "nom": "MAGIE DE BOUERE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+        "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+          "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "MADE IN AUTHISE-DUVETINE D'OSTAL-HOOKER BERRY",
+      "driver_jockey": "E. DARGENT",
+      "entraineur": "CL. FRECELLE",
+      "proprietaire": "CL. FRECELLE",
+      "musique_pmu": "1a6a7a1a3aDaDaDmDaDa",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 20585.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+          "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+        }
+      },
+      "nom": "MADE IN AUTHISE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+        "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "MILANO HAUFOR-FUSION HAUFOR-PARIS HAUFOR",
+      "driver_jockey": "F. POISSON",
+      "entraineur": "J.P. CADEAU",
+      "proprietaire": "Ecurie M.J. VIVION",
+      "ferrure": "DP",
+      "musique_pmu": "9a1a3a3a6a5aDa4a5a(25)",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 19945.0,
+      "nom": "MILANO HAUFOR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+        "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+          "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "MAO DU PARC-QUERANE DU LOUVET-EL VILLAGIO",
+      "driver_jockey": "B. DANIELO",
+      "entraineur": "Mlle Estelle BRIALLON",
+      "proprietaire": "Mlle Estelle BRIALLON",
+      "ferrure": "D4",
+      "musique_pmu": "6a3a4a7a7a0a0aDa0a9a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 14380.0,
+      "nom": "MAO DU PARC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+        "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+          "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "MAJESTE DE ZIETTE-SA MAJESTE SISSI-NICE LOVE",
+      "driver_jockey": "LOUIS FORTIN",
+      "entraineur": "JEAN MORICE",
+      "proprietaire": "Mme J. MORICE",
+      "musique_pmu": "9aDa5a0a9aDa8a1aDa(25)",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 14800.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+          "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+        }
+      },
+      "nom": "MAJESTE DE ZIETTE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+        "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "MYFELLITO-TIBY SLY-HELGAFELL",
+      "driver_jockey": "A. VELANY",
+      "entraineur": "CH.A. MARY",
+      "proprietaire": "B. VERLAINE",
+      "ferrure": "DP/PA",
+      "musique_pmu": "DaDa8a0aDa4a(25)3a4a5a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 4885.0,
+      "nom": "MYFELLITO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+        "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+          "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "MANON DU GOUTIER-UTOPIE DU GOUTIER-FACE TIME BOURBON",
+      "driver_jockey": "T. JURANVILLE",
+      "entraineur": "TH. DUVALDESTIN",
+      "proprietaire": "Ecurie SAINT MARTIN",
+      "musique_pmu": "0a(25)1a2a1aDa",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 17700.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+          "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+        }
+      },
+      "nom": "MANON DU GOUTIER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C8/participants",
+        "capture_utc": "2026-12-05T06:05:14.496491+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    }
+  }
+}
