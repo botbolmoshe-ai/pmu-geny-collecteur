@@ -180397,7 +180397,20 @@
       "depart_a_venir_utc": "2026-12-06T11:20:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T11:20:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-05T13:21:33.552317+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T07:21:33.552329+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2910389/1796455289117275987/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702766/partants-pronostics"
+      }
     },
     "2910392": {
       "nom": "OXYDIUM",
@@ -180583,13 +180596,13 @@
     }
   },
   "passage_utc": "2026-12-05T07:19:32.556278+00:00",
-  "maj_utc": "2026-12-05T07:21:26.936258+00:00",
+  "maj_utc": "2026-12-05T07:21:33.574571+00:00",
   "bilan": {
     "chevaux_suivis": 5173,
-    "tentatives_collecte": 4,
+    "tentatives_collecte": 5,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 4,
+    "collectes_rejetees": 5,
     "synchronisations_en_attente": 18,
     "actualisations_en_attente": 4547
   },
@@ -183514,23 +183527,23 @@
   "sync_kpi_utc": "2026-12-05T07:17:21.853778+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T07:19:32.556278+00:00",
-    "controle_utc": "2026-12-05T07:21:26.936258+00:00",
+    "controle_utc": "2026-12-05T07:21:33.574571+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 68,
+    "requetes_http_geny": 71,
     "requetes_geny_par_ressource": {
-      "document": 4,
+      "document": 5,
       "stylesheet": 2,
       "script": 51,
       "font": 3,
-      "fetch": 8
+      "fetch": 10
     },
-    "ressources_geny_servies_du_cache_http": 168,
+    "ressources_geny_servies_du_cache_http": 224,
     "attente_inter_chevaux_secondes": 71.05,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 21.36,
+    "duree_acces_geny_secondes": 25.79,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
