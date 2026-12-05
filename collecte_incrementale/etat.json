@@ -184323,7 +184323,20 @@
       "depart_a_venir_utc": "2026-12-06T13:20:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T12:20:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-05T18:42:26.516253+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T12:42:26.516268+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2910403/1796474541825468356/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702785/partants-pronostics"
+      }
     },
     "2878448": {
       "nom": "NIJINSKI DE VANDEL",
@@ -184548,13 +184561,13 @@
     }
   },
   "passage_utc": "2026-12-05T12:37:29.365722+00:00",
-  "maj_utc": "2026-12-05T12:42:18.840709+00:00",
+  "maj_utc": "2026-12-05T12:42:26.546367+00:00",
   "bilan": {
     "chevaux_suivis": 5172,
-    "tentatives_collecte": 10,
+    "tentatives_collecte": 11,
     "captures_validees": 0,
     "captures_partielles": 1,
-    "collectes_rejetees": 9,
+    "collectes_rejetees": 10,
     "synchronisations_en_attente": 20,
     "actualisations_en_attente": 4476
   },
@@ -186958,24 +186971,24 @@
   "sync_kpi_utc": "2026-12-05T09:13:14.759454+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T12:37:29.365722+00:00",
-    "controle_utc": "2026-12-05T12:42:18.840709+00:00",
+    "controle_utc": "2026-12-05T12:42:26.546367+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 93,
+    "requetes_http_geny": 96,
     "requetes_geny_par_ressource": {
-      "document": 10,
+      "document": 11,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 20,
+      "fetch": 22,
       "image": 6
     },
-    "ressources_geny_servies_du_cache_http": 506,
+    "ressources_geny_servies_du_cache_http": 562,
     "attente_inter_chevaux_secondes": 174.88,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 51.29,
+    "duree_acces_geny_secondes": 55.97,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
