@@ -305,6 +305,22 @@ class AppTests(unittest.TestCase):
         self.assertIn('#ffdf75', badge)
         self.assertIn('#75eee1', badge)
 
+    def test_fiche_distingue_statut_geny_synthese_et_avis_expert_pmu(self):
+        self.source()
+        courses = self.api.spreadsheets().values().batchGet().execute.return_value['valueRanges'][0]['values']
+        courses[0].extend(['Statut Geny', 'Avis synthétisé', 'Avis expert PMU'])
+        courses[1].extend(['Opposant', 'Synthèse du registre', 'Texte expert PMU'])
+        self.app.session_state.authenticated = True
+        self.app.run()
+        self.app.radio[0].set_value('Courses').run()
+        self.assertEqual(self.app.dataframe[0].value['Statut Geny'].iloc[0], 'Opposant')
+        fiche = next(widget for widget in self.app.selectbox if widget.label == 'Fiche cheval')
+        fiche.set_value(0).run()
+        self.assertFalse(self.app.exception)
+        self.assertIn('Statut Geny · Opposant', [item.value for item in self.app.caption])
+        self.assertIn('Synthèse du registre', [item.value for item in self.app.text])
+        self.assertIn('Texte expert PMU', [item.value for item in self.app.text])
+
     def test_cote_horodatee_visible_sans_selection_de_marche(self):
         self.source(odds=True)
         self.app.session_state.authenticated=True

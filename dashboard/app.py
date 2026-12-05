@@ -312,6 +312,8 @@ elif page=="Courses":
                        "Non-partant (NP)", "Historique · Nb performances récupérées",
                        "Données actuelles · Mise à jour UTC"]
             partants = pd.DataFrame(rows)
+            if "Statut Geny" in partants and partants["Statut Geny"].fillna("").ne("").any():
+                columns.insert(2, "Statut Geny")
             partants["Cote PMU"] = odds
             partants[COLONNE_GENY] = [STATUTS_GENY[statut_ligne(row)][0] for row in rows]
             partants["Historique courant"] = [
@@ -371,6 +373,11 @@ elif page=="Courses":
                         st.markdown(f"*Engagement PMU · {format_euros(gains)} de gains carrière, "
                                     f"{format_euros(ecart)} sous le plafond de {format_euros(plafond)}*")
                         st.caption("Programme et gains PMU · hors prédictions")
+                if statut := row.get("Statut Geny"):
+                    st.caption(f"Statut Geny · {statut}")
+                if avis := row.get("Avis synthétisé"):
+                    st.markdown("#### Avis synthétisé")
+                    st.text(avis)
                 if avis := row.get("Avis expert PMU"):
                     st.markdown("#### Avis expert PMU")
                     st.text(avis)
