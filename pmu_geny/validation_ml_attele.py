@@ -35,9 +35,15 @@ VERSION_HYBRIDE = 'direct-logistique-rangs-egaux-v1'
 
 
 def corpus(source, arrete):
+    from .echeances_production import filtre_evaluation
+
+    admissible = filtre_evaluation(source)
     lignes, _ = dataset(source, arrete)
     admises, rejets = {}, Counter()
     for cle, rows in groupes(lignes).items():
+        if not admissible(cle):
+            rejets['HORS_PERIMETRE_P1_P2'] += 1
+            continue
         if not all(r['capture_qualifiante'] and numeric(r['features'].get('discipline_montee')) == 0
                    for r in rows):
             rejets['DISCIPLINE_OU_CAPTURE_NON_QUALIFIEE'] += 1

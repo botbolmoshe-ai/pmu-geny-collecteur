@@ -178,15 +178,18 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
             ('Courses avec au moins 2 sur 3', start.get('au_moins_2_sur_3'), 'Variante expérimentale, sur les courses appariées.'),
         ):
             operational.append(metric('Autostart prospectif · ' + label, '' if value is None else value, definition))
-    from .echeances_production import PARIS, PHASES, PERIODE_CONTROLE, instant, jalons_du_jour, preuve_jalon
+    from .echeances_production import PARIS, PHASES, PERIODE_CONTROLE, filtre_evaluation, instant, jalons_du_jour, preuve_jalon, statut_selection
     from .rapprochement_reunions import aggreger
     day = now.astimezone(PARIS).date().isoformat()
     first, courses, _ = jalons_du_jour(cache, day)
+    programme = _load(cache/'sources_pmu'/f'programme_{day}.json')
+    admissible = filtre_evaluation(cache)
     for phase, offset in PHASES.items():
         deadline = first - offset if first and courses else None
         ouverte = bool(deadline and now >= deadline)
-        preuves = [_load(cache/'jalons'/f'{day}_{code}.json').get(phase, {}) for code in courses] if ouverte else []
-        ponctuel = bool(ouverte and all(preuve_jalon(proof, first, phase)
+        preuves = [_load(cache/'jalons'/f'{day}_{code}.json').get(phase, {}) for code in courses
+                   if statut_selection(programme, code, deadline) == 'EXIGIBLE'] if ouverte else []
+        ponctuel = bool(preuves and all(preuve_jalon(proof, first, phase)
                         and instant(proof['publication_utc']) <= min(now, deadline+PERIODE_CONTROLE)
                         for proof in preuves))
         label = f'Échéances · H-{phase[1:]} quotidien'
@@ -203,7 +206,7 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
     for days in (1, 7, 30):
         since = (now.astimezone(PARIS).date() - timedelta(days=days-1)).isoformat()
         results = aggreger(row for r in rapprochements if since <= r.get('date', '') <= day
-                           for row in r.get('courses', {}).values())
+                           for code, row in r.get('courses', {}).items() if admissible(f"{r['date']}_{code}"))
         for label, values in sorted(results.items()):
             prefix = f'H+30 · {days} j · {label}'
             operational.append(metric(prefix + ' · Moyenne sur 3', values['moyenne_sur_3'],

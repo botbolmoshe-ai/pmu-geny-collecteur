@@ -45,7 +45,11 @@ def split_days(records, validation_day, test_day):
 
 def admissible(cache, as_of):
     """Valide les etiquettes et la chronologie sans modifier les captures."""
+    from .echeances_production import filtre_evaluation
+
     records, _ = dataset(cache, now=as_of)
+    dans_perimetre = filtre_evaluation(cache)
+    records = [row for row in records if dans_perimetre(row['course'])]
     accepted = {r['course'] for r in records}
     rejected = {p.stem: 'CAPTURE_OU_ARRIVEE_NON_ADMISSIBLE'
                 for p in (cache / 'ml/instantanes').glob('*.json') if p.stem not in accepted}

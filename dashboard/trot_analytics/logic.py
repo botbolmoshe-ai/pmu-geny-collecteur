@@ -44,6 +44,8 @@ def podium(value):
 
 def result_matching(row,method,now=None):
     """Use recorded scores, validate the visible evidence; no new prediction."""
+    if row.get('Évaluation · État') == 'HORS_PERIMETRE_P1_P2':
+        return None
     now=now or datetime.now(timezone.utc)
     depart=timestamp(row.get('Départ (Paris)'))
     arrival=timestamp(row.get('Arrivée · Vérifiée UTC'))

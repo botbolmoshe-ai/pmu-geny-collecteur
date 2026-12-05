@@ -1,0 +1,77 @@
+from datetime import datetime, timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from pmu_geny import echeances_production as prod
+from pmu_geny.perimetre_production import perimetre_du_jour
+from pmu_geny.rapprochement_reunions import DELAI
+
+
+class PerimetrePredictifTests(unittest.TestCase):
+    def setUp(self):
+        workspace = TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        self.cache = Path(workspace.name)
+        self.day = '2026-12-13'
+        self.first = datetime.fromisoformat(f'{self.day}T14:00:00+01:00')
+        self.reference = {'reference_utc': self.first.isoformat()}
+
+        def course(n, priority):
+            return {'code': f'R2C{n}', 'date': self.day, 'hippodrome': 'Hippodrome test',
+                    'depart': (self.first + timedelta(minutes=10*(n-1))).isoformat(),
+                    'priorite_metier': priority, 'top3_attendu': True, 'statut_pmu': 'PROGRAMMEE'}
+
+        inventory = [course(1, 'P1'), course(2, 'P2'), course(3, 'P2'), course(4, None)]
+        self.programme = {'programme': inventory[:3], 'inventaire_reunions': inventory,
+                          'courses_jalons': inventory}
+        self.certificats = {c['code']: {
+            phase: {'version_jalons': prod.VERSION_JALONS,
+                    'statut': 'PUBLIE_EN_RETARD',
+                    'reference_utc': self.first.isoformat(),
+                    'publication_utc': (self.first - offset + timedelta(minutes=10)).isoformat()}
+            for phase, offset in prod.PHASES.items()} for c in inventory[1:]}
+        self.programme_path = self.cache/'sources_pmu'/f'programme_{self.day}.json'
+
+    def test_archives_hors_selection_exclues_du_denominateur(self):
+        prod.sauver(self.programme_path, self.programme)
+        prod.sauver(self.cache/'jalons/jours'/f'{self.day}.json', self.reference)
+        for code, cert in self.certificats.items():
+            prod.sauver(self.cache/'jalons'/f'{self.day}_{code}.json', cert)
+        first, expected, _ = prod.jalons_du_jour(self.cache, self.day)
+        self.assertEqual(set(expected), {'R2C1', 'R2C2', 'R2C3'})
+        now = self.first + timedelta(hours=5)
+        for phase in prod.PHASES:
+            certified = {code for code in expected
+                         if prod.preuve_jalon(self.certificats.get(code, {}).get(phase, {}), first, phase)}
+            self.assertEqual(certified, {'R2C2', 'R2C3'})
+            self.assertTrue(prod.preuve_jalon(self.certificats['R2C4'][phase], first, phase))
+        reunion, = prod.reunions_du_jour(self.cache, self.day)
+        last = self.programme['inventaire_reunions'][-1]
+        self.assertEqual(reunion['dernier_depart'] + DELAI, prod.instant(last['depart']) + timedelta(minutes=30))
+        scope = {row['course']['code']: row for row in perimetre_du_jour(self.cache, self.day, now)}
+        self.assertTrue(scope['R2C1']['attendue'])
+        self.assertFalse(scope['R2C4']['attendue'])
+        self.assertTrue(scope['R2C4']['decouverte'])
+        self.assertFalse(prod.filtre_evaluation(self.cache)(f'{self.day}_R2C4'))
+
+    def test_modification_apres_h3_et_apres_depart(self):
+        archive = self.programme
+        initial = [c for c in archive['programme'] if c['code'] != 'R2C3']
+        first = self.first
+        h3, h2 = (first - prod.PHASES[phase] for phase in ('H3', 'H2'))
+        doc = prod.document_programme({}, initial, archive['inventaire_reunions'],
+                                      (h3 - timedelta(minutes=1)).isoformat())
+        changement = (h3 + timedelta(minutes=1)).isoformat()
+        doc = prod.document_programme(doc, archive['programme'], archive['inventaire_reunions'], changement)
+        idem = prod.document_programme(doc, archive['programme'], archive['inventaire_reunions'], h2.isoformat())
+        self.assertEqual(doc['perimetre_predictif'], idem['perimetre_predictif'])
+        self.assertEqual(prod.statut_selection(doc, 'R2C3', h3), 'SELECTION_MODIFIEE_APRES_LIMITE')
+        self.assertEqual(prod.statut_selection(doc, 'R2C3', h2), 'EXIGIBLE')
+        prod.sauver(self.cache/'jalons/jours'/f'{self.day}.json', {'reference_utc': first.isoformat()})
+        prod.sauver(self.programme_path, doc)
+        _, due, _ = prod.planifier_jalons(self.cache, self.day, h3 + timedelta(minutes=2))
+        self.assertTrue(due)
+        self.assertNotIn(f'{self.day}_R2C3', {item['course'] for item in due})
+        _, due, _ = prod.planifier_jalons(self.cache, self.day, prod.instant(doc['programme'][-1]['depart']) + timedelta(hours=5))
+        self.assertEqual(due, [])

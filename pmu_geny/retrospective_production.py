@@ -4,7 +4,7 @@ from datetime import date, datetime, timedelta, timezone
 import os
 from pathlib import Path
 
-from .echeances_production import PARIS, PERIODE_CONTROLE, PHASES, fichier_j1, instant, lire, reunions_du_jour, sauver
+from .echeances_production import PARIS, PERIODE_CONTROLE, PHASES, fichier_j1, filtre_evaluation, instant, lire, reunions_du_jour, sauver
 from .rapprochement_reunions import rapprochement_termine, suivi_reunion
 
 DOSSIER = Path('qualite/retrospectives')
@@ -33,6 +33,8 @@ def enregistrer_courses_relues(cache, identifiant, record, run_id):
     path = cache/fichier(identifiant.split('_', 1)[0])
     bilan = lire(path)
     courses = bilan.get('courses', {})
+    admissible = filtre_evaluation(cache)
+    jour = identifiant.split('_', 1)[0]
     updates = {}
     for code, course in record.get('courses', {}).items():
         if course['statut'] != 'ARRIVEE_OFFICIELLE':
@@ -40,13 +42,15 @@ def enregistrer_courses_relues(cache, identifiant, record, run_id):
         lecture = course.get('lecture_sheets_utc') or record['publication_sheets_utc']
         if courses.get(code, {}).get('lecture_sheets_utc') == lecture:
             continue
+        predictive = admissible(f'{jour}_{code}')
+        scores = course.get('scores', {}) if predictive else {}
         updates[code] = {
             'reunion': identifiant, 'echeance': record.get('echeance'),
             'declenchement_utc': record.get('declenchement_utc'),
             'lecture_sheets_utc': lecture, 'rapproche_utc': course.get('rapproche_utc'),
-            'statut': course['statut'], 'versions_evaluees': sorted(course.get('scores', {})),
-            'scores': {label: score['hits_top3'] for label, score in course.get('scores', {}).items()},
-            'top3_attendu': course.get('top3_attendu', False), 'run': run_id,
+            'statut': course['statut'], 'versions_evaluees': sorted(scores),
+            'scores': {label: score['hits_top3'] for label, score in scores.items()},
+            'top3_attendu': predictive and course.get('top3_attendu', False), 'run': run_id,
         }
     if updates:
         sauver(path, {**bilan, 'courses': {**courses, **updates}})

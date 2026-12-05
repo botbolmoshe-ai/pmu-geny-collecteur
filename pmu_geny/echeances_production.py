@@ -56,9 +56,82 @@ def inventaire_pmu(programme):
     return programme.get('inventaire_reunions', programme.get('programme', []))
 
 
-def reunions_du_jour(cache, day, *, inventaire=None):
+VERSION_PERIMETRE = 'P1_P2_V1'
+
+
+def selection_predictive(programme):
+    """Le programme métier est la preuve d'appartenance, y compris pour les archives."""
+    courses = programme.get('programme')
+    if courses is None:
+        courses = [c for c in inventaire_pmu(programme) if c.get('top3_attendu', True)]
+    return {c['code']: c for c in courses
+            if c.get('priorite_metier', 'P1') in {'P1', 'P2'} and not course_annulee(c)}
+
+
+def filtre_evaluation(cache):
+    """Mettre en cache le périmètre daté durant une lecture de corpus ou de registre."""
+    from functools import lru_cache
+
+    @lru_cache(maxsize=None)
+    def selection(day):
+        programme = lire(Path(cache)/'sources_pmu'/f'programme_{day}.json')
+        return programme, selection_predictive(programme)
+
+    def admissible(key):
+        day, _, code = key.partition('_')
+        programme, courses = selection(day)
+        if not programme:
+            return True  # Anciennes archives sans programme durable.
+        course = courses.get(code)
+        if not course:
+            return False
+        depart = instant(course.get('depart'))
+        return not depart or statut_selection(programme, code, depart) == 'EXIGIBLE'
+
+    return admissible
+
+
+def document_programme(precedent, courses, inventaire, observation):
+    selection = selection_predictive({'programme': courses})
+    historique = precedent.get('perimetre_predictif', {}).get('revisions', [])
+
+    def decisions(selection):
+        return {code: {champ: c.get(champ) for champ in ('priorite_metier', 'motif_selection', 'depart')}
+                for code, c in sorted(selection.items())}
+
+    decision = decisions(selection)
+    if not historique and precedent:
+        historique = [{'observation_utc': precedent.get('date_controle_utc'), 'archive_anterieure': True,
+                       'selection': decisions(selection_predictive(precedent))}]
+    if not historique or historique[-1]['selection'] != decision:
+        historique = [*historique, {'observation_utc': observation, 'selection': decision}]
+    return {'date_controle_utc': observation, 'programme': courses, 'inventaire_reunions': inventaire,
+            'courses_jalons': list(selection.values()),
+            'perimetre_predictif': {'version': VERSION_PERIMETRE, 'revisions': historique}}
+
+
+def statut_selection(programme, code, limite):
+    """Qualifier une entrée observée après la limite à partir des révisions PMU."""
+    revisions = programme.get('perimetre_predictif', {}).get('revisions', [])
+    if not revisions:
+        return 'EXIGIBLE'
+    avant = [r for r in revisions if (stamp := instant(r.get('observation_utc'))) and stamp <= limite]
+    if not avant:
+        if revisions[0].get('archive_anterieure') and code in revisions[0]['selection']:
+            return 'EXIGIBLE'
+        return 'PROGRAMME_INITIAL_APRES_LIMITE'
+    return 'EXIGIBLE' if code in avant[-1]['selection'] else 'SELECTION_MODIFIEE_APRES_LIMITE'
+
+
+def reunions_du_jour(cache, day, *, programme=None, inventaire=None):
+    if programme is None:
+        programme = lire(Path(cache)/'sources_pmu'/f'programme_{day}.json')
     if inventaire is None:
-        inventaire = inventaire_pmu(lire(Path(cache)/'sources_pmu'/f'programme_{day}.json'))
+        inventaire = inventaire_pmu(programme)
+    selection = selection_predictive(programme)
+    suivies = {code.split('C', 1)[0] for code in selection}
+    for revision in programme.get('perimetre_predictif', {}).get('revisions', []):
+        suivies.update(code.split('C', 1)[0] for code in revision['selection'])
     groupes = defaultdict(list)
     for course in inventaire:
         ident = re.fullmatch(r'(R[1-9]\d*)C[1-9]\d*', course.get('code', ''))
@@ -66,12 +139,12 @@ def reunions_du_jour(cache, day, *, inventaire=None):
             groupes[ident[1]].append(course)
     for ident, courses in sorted(groupes.items()):
         maintenues = [c for c in courses if not course_annulee(c)]
-        attendues = [c for c in maintenues if c.get('top3_attendu', True)]
-        if not attendues:
+        attendues = [{**selection[c['code']], **c} for c in maintenues if c['code'] in selection]
+        if ident not in suivies:
             continue
         departs = [instant(c.get('depart')) for c in maintenues]
         hippodromes = {c['hippodrome'].strip().casefold() for c in courses if c.get('hippodrome')}
-        coherent = (all(d and d.astimezone(PARIS).date().isoformat() == day for d in departs)
+        coherent = (bool(departs) and all(d and d.astimezone(PARIS).date().isoformat() == day for d in departs)
                     and len(hippodromes) <= 1
                     and len({c['code'] for c in courses}) == len(courses))
         yield {
@@ -184,9 +257,8 @@ def jalons_du_jour(cache, day, reunions=None):
     programme = lire(cache/'sources_pmu'/f'programme_{day}.json')
     departs = [
         depart.astimezone(timezone.utc)
-        for course in programme.get('programme', [])
-        if course.get('priorite_metier') in (None, 'P1', 'P2') and not course_annulee(course)
-        and (depart := instant(course.get('depart'))) and depart.astimezone(PARIS).date().isoformat() == day
+        for course in selection_predictive({'programme': programme.get('programme', [])}).values()
+        if (depart := instant(course.get('depart'))) and depart.astimezone(PARIS).date().isoformat() == day
     ]
     first = instant(archive.get('reference_utc')) or min(departs, default=None)
     reunions = list(reunions_du_jour(cache, day)) if reunions is None else reunions
@@ -204,6 +276,7 @@ def preuve_jalon(proof, first, phase):
 def planifier_jalons(cache, day, now, reunions=None):
     needs, upcoming = [], []
     first, courses, archive = jalons_du_jour(cache, day, reunions)
+    programme = lire(Path(cache)/'sources_pmu'/f'programme_{day}.json')
     if first:
         ouvertes = sorted((c for c in courses.values() if course_ouverte(cache, day, c, now)),
                           key=lambda c: (instant(c['depart']), c['code']))
@@ -216,7 +289,8 @@ def planifier_jalons(cache, day, now, reunions=None):
             deadline = first - PHASES[phase]
             restantes = [
                 c for c in ouvertes
-                if preuves[c['code']].get(phase, {}).get('statut') not in STATUTS_PUBLIES
+                if statut_selection(programme, c['code'], deadline) == 'EXIGIBLE'
+                and preuves[c['code']].get(phase, {}).get('statut') not in STATUTS_PUBLIES
                 and not (phase == 'H3' and preuves[c['code']].get('H2', {}).get('statut') in STATUTS_PUBLIES)
             ]
             if not restantes:
@@ -504,6 +578,7 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
     day = plan.get('date') or now.astimezone(PARIS).date().isoformat()
     reunions = list(reunions_du_jour(cache, day))
     first, attendues, archive = jalons_du_jour(cache, day, reunions)
+    programme = lire(cache/'sources_pmu'/f'programme_{day}.json')
     phases_dues = {(item['course'], item['phase']): item for item in plan.get('jalons_dus', [])}
     observation = instant(sheets.get('lecture_utc')) if sheets else None
     publications = sheets.get('publications') if sheets else None
@@ -576,7 +651,8 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                 reference = instant(item.get('reference_utc')) if item else None
                 debut = instant(item.get('tentative_utc', plan.get('plan_utc'))) if item else None
                 if not (first and reference == first and debut and deadline == first-offset
-                        and deadline <= observation < depart):
+                        and deadline <= observation < depart
+                        and statut_selection(programme, c['code'], deadline) == 'EXIGIBLE'):
                     continue
                 selected = {}
                 for kind, proof in proofs.items():
@@ -699,19 +775,23 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
             deadline = first - offset
             if now < deadline:
                 continue
-            attestees = {code: versions[phase] for code, versions in proofs.items()
-                         if preuve_jalon(versions.get(phase, {}), first, phase)}
+            hors_echeance = {code: statut_selection(programme, code, deadline) for code in attendues}
+            hors_echeance = {code: statut for code, statut in hors_echeance.items() if statut != 'EXIGIBLE'}
+            exigibles = attendues.keys() - hors_echeance.keys()
+            attestees = {code: proofs[code][phase] for code in exigibles
+                         if preuve_jalon(proofs[code].get(phase, {}), first, phase)}
             dates = [instant(p['publication_utc']) for p in attestees.values()]
-            manque = sorted(attendues.keys() - attestees.keys())
+            manque = sorted(exigibles - attestees.keys())
             ouvertes = [code for code in manque if course_ouverte(cache, day, attendues[code], now)
                         and proofs[code].get(phase, {}).get('statut') not in STATUTS_PUBLIES
                         and not (phase == 'H3' and proofs[code].get('H2', {}).get('statut') in STATUTS_PUBLIES)]
-            complet = not manque
+            complet = bool(exigibles) and not manque
             statut = ('PUBLIE_A_TEMPS' if max(dates) <= deadline+PERIODE_CONTROLE else 'PUBLIE_EN_RETARD'
-                      ) if complet else 'INCOMPLET' if ouvertes else 'MANQUE'
+                      ) if complet else 'INCOMPLET' if ouvertes else 'MANQUE' if exigibles else 'AUCUNE_COURSE_EXIGIBLE'
             phases[phase] = {
                 'statut': statut, 'echeance': deadline.isoformat(),
-                'courses_attendues': sorted(attendues), 'courses_certifiees': sorted(attestees),
+                'courses_attendues': sorted(exigibles), 'courses_certifiees': sorted(attestees),
+                'courses_eligibles_apres_echeance': hors_echeance,
                 'courses_a_reprendre': ouvertes, 'courses_sans_preuve': manque,
                 'publication_utc': max(dates).isoformat() if complet else None,
                 'retard_secondes': max(0, (max(dates)-deadline).total_seconds()) if complet else None,

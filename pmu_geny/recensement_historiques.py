@@ -56,9 +56,13 @@ def ouvrir(cache, jour, hippodrome):
     archive = lire(cache/'sources_pmu'/f'programme_{jour}.json')
     # Le programme actif peut perdre des courses après leur départ.
     selection = {c['code']: c for c in archive.get('programme', [])}
-    for course in archive.get('courses_jalons', archive.get('inventaire_reunions', [])):
-        if course.get('top3_attendu') is True:
-            selection[course['code']] = course
+    reunions = {code.split('C', 1)[0] for code in selection}
+    for course in archive.get('inventaire_reunions', archive.get('courses_jalons', [])):
+        code = course['code']
+        if (course.get('top3_attendu') is True
+                or (code.split('C', 1)[0] in reunions and course.get('nombre_declares')
+                    and course.get('discipline', '').startswith('TROT_'))):
+            selection[code] = course
         if course_annulee(course):
             selection.pop(course['code'], None)
     programme = selection.values()
