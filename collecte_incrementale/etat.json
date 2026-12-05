@@ -184115,7 +184115,20 @@
       "depart_a_venir_utc": "2026-12-06T12:50:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T12:20:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-05T18:40:08.272982+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T12:40:08.272996+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2910401/1796474403183521097/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702779/partants-pronostics"
+      }
     },
     "2910404": {
       "nom": "OPE D'ECHAL",
@@ -184483,13 +184496,13 @@
     }
   },
   "passage_utc": "2026-12-05T12:37:29.365722+00:00",
-  "maj_utc": "2026-12-05T12:40:00.184564+00:00",
+  "maj_utc": "2026-12-05T12:40:08.301064+00:00",
   "bilan": {
     "chevaux_suivis": 5172,
-    "tentatives_collecte": 5,
+    "tentatives_collecte": 6,
     "captures_validees": 0,
     "captures_partielles": 1,
-    "collectes_rejetees": 4,
+    "collectes_rejetees": 5,
     "synchronisations_en_attente": 20,
     "actualisations_en_attente": 4476
   },
@@ -186893,24 +186906,24 @@
   "sync_kpi_utc": "2026-12-05T09:13:14.759454+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T12:37:29.365722+00:00",
-    "controle_utc": "2026-12-05T12:40:00.184564+00:00",
+    "controle_utc": "2026-12-05T12:40:08.301064+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 78,
+    "requetes_http_geny": 81,
     "requetes_geny_par_ressource": {
-      "document": 5,
+      "document": 6,
       "stylesheet": 2,
       "script": 52,
       "font": 3,
-      "fetch": 10,
+      "fetch": 12,
       "image": 6
     },
-    "ressources_geny_servies_du_cache_http": 226,
+    "ressources_geny_servies_du_cache_http": 282,
     "attente_inter_chevaux_secondes": 88.73,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 27.45,
+    "duree_acces_geny_secondes": 32.53,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
