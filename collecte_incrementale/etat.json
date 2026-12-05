@@ -167792,7 +167792,24 @@
       "depart_a_venir_utc": "2026-12-06T11:50:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T11:20:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:07:53.390875+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:07:53.390895+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R11C2_7/1796450873390680598/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:07:53.269518+00:00",
+        "reprise_utc": "2026-12-12T06:07:53.390875+00:00"
+      }
     },
     "2899334": {
       "nom": "NEVER SURRENDER",
@@ -173538,13 +173555,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:07:51.128726+00:00",
+  "maj_utc": "2026-12-05T06:07:53.390920+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 26,
+    "tentatives_collecte": 27,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 26,
+    "collectes_rejetees": 27,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -176362,7 +176379,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:07:51.128726+00:00",
+    "controle_utc": "2026-12-05T06:07:53.390920+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
