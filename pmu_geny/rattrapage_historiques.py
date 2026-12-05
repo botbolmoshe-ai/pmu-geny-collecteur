@@ -873,6 +873,8 @@ def main():
                         help='WF03 manuel : verrou GitHub effectif, sans réservation théorique PMU')
     parser.add_argument('--dedie', action='store_true',
                         help='Préserver aussi la priorité de la collecte incrémentale en attente')
+    parser.add_argument('--avis-registre', action='store_true',
+                        help='Compléter les avis Geny dans le registre sous le verrou W03.')
     parser.add_argument('--local',action='store_true', help='Réconciliation et publication sans requête Geny')
     parser.add_argument('--actualiser-inventaire',action='store_true')
     parser.add_argument('--archives-diagnostics',default='')
@@ -889,6 +891,9 @@ def main():
             and not (args.local or args.nocturne or args.actualiser_inventaire
                      or args.archives_diagnostics or args.reconcilier_identites)):
         parser.error('Le pilote ferrures utilise W03 manuel, seul, durant quatre minutes au maximum.')
+    if args.avis_registre and not (args.publier and args.dedie and (args.nocturne or args.manuel)
+                                  and not args.local and not args.pilote_ferrures):
+        parser.error('Le rattrapage des avis est réservé au passage W03 de production.')
     cache=Path(args.cache)
     if args.publier:
         if not all(os.environ.get(k) for k in ('GOOGLE_SHEETS_ID','GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON')):
@@ -897,9 +902,6 @@ def main():
         from .echeances_production import besoin_pmu, motif_pause_collecte_nocturne, pause_geny_active
         from .moteur_sheets import SynchroniseurSheets
         maintenance = args.actualiser_inventaire or args.archives_diagnostics or args.reconcilier_identites
-        if args.nocturne and not maintenance and inc.lire(cache / QUEUE).get('statut') == 'TERMINE':
-            print('RATTRAPAGE_DEJA_TERMINE', flush=True)
-            return
         if args.manuel and not (args.dedie and os.getenv('GITHUB_ACTIONS') == 'true'
                                and os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch'
                                and os.getenv('WF03_MANUEL') == 'true'):
@@ -926,6 +928,11 @@ def main():
         debut = datetime.now(inc.UTC)
         limite = time.monotonic() + args.max_minutes * 60
         initial = inc.lire(cache / QUEUE)
+        historiques_termines = (initial.get('statut') == 'TERMINE' and not maintenance
+                                 and not args.pilote_ferrures)
+        if historiques_termines and args.nocturne and not args.avis_registre:
+            print('RATTRAPAGE_DEJA_TERMINE', flush=True)
+            return
 
         def budget_epuise():
             return 'BUDGET_TEMPS_ATTEINT' if time.monotonic() >= limite else None
@@ -979,6 +986,25 @@ def main():
                 }), flush=True)
                 if not budget_epuise():
                     reason = controle_fond()
+        if args.avis_registre and not (budget_epuise() or controle_pmu()):
+            from .rattrapage_avis_geny import passage
+            from .revalider_diagnostics import archives_diagnostics
+
+            # Réserver au stock historique les deux tiers du temps encore disponible.
+            marge = min(45, max(0, (limite - time.monotonic()) / 4))
+            temps = max(0, limite - time.monotonic() - marge)
+            limite_avis = time.monotonic() + (temps if historiques_termines else temps / 3)
+            engine = SynchroniseurSheets(cache, os.environ['GOOGLE_SHEETS_ID'])
+            try:
+                with archives_diagnostics(args.archives_diagnostics) as archives:
+                    passage(cache, engine, limite=limite_avis,
+                            stop=lambda: budget_epuise() or controle_pmu(), archives=archives)
+            finally:
+                engine.fermer()
+            if historiques_termines:
+                return
+            reason = controle_fond()
+            pause = pause_geny_active(cache, datetime.now(inc.UTC))
         if not reason and (args.local or pause):
             reason = 'COOLDOWN_GENY_GLOBAL' if pause else 'PASSAGE_LOCAL_SANS_GENY'
 
