@@ -160739,7 +160739,7 @@
       "sync_utc": "2026-12-04T08:28:38.165344+00:00",
       "dernier_avis_geny": {
         "engagement": "2026-12-05_R6C6",
-        "utc": "2026-12-04T21:07:53.301915+00:00"
+        "utc": "2026-12-05T13:55:00.904076+00:00"
       },
       "avis_geny_a_collecter": "STATUT_A_REVERIFIER"
     },
@@ -186522,7 +186522,7 @@
     }
   },
   "passage_utc": "2026-12-05T13:54:49.274915+00:00",
-  "maj_utc": "2026-12-05T13:54:54.237247+00:00",
+  "maj_utc": "2026-12-05T13:55:00.904103+00:00",
   "bilan": {
     "chevaux_suivis": 5170,
     "tentatives_collecte": 0,
@@ -186533,7 +186533,7 @@
     "actualisations_en_attente": 4416
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -188380,22 +188380,25 @@
   "sync_kpi_utc": "2026-12-05T13:52:23.182101+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T13:54:49.274915+00:00",
-    "controle_utc": "2026-12-05T13:54:54.237247+00:00",
+    "controle_utc": "2026-12-05T13:55:00.904103+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 2,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "script": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
-    "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 0,
+    "intervalle_inter_chevaux_secondes": 60,
+    "duree_acces_geny_secondes": 3.93,
+    "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -188404,7 +188407,7 @@
     },
     "avis_geny_tentes": 1,
     "avis_geny_collectes": 0,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-05T14:25:00.783919+00:00",
     "statut_acquisition": "AUCUNE_TENTATIVE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -188423,5 +188426,6 @@
     "statut_reconciliation": "OK"
   },
   "derniere_acquisition_validee_utc": "2026-12-05T13:23:23.150167+00:00",
-  "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT"
+  "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
+  "prochain_acces_geny_utc": "2026-12-05T14:25:00.783919+00:00"
 }
