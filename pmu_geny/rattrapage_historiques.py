@@ -927,6 +927,7 @@ def main():
 
         debut = datetime.now(inc.UTC)
         limite = time.monotonic() + args.max_minutes * 60
+        enveloppe_avis = args.max_minutes * 60 / 3 if args.avis_registre else 0
         initial = inc.lire(cache / QUEUE)
         historiques_termines = (initial.get('statut') == 'TERMINE' and not maintenance
                                  and not args.pilote_ferrures)
@@ -970,8 +971,9 @@ def main():
         reason = controle_pmu() if args.actualiser_inventaire else controle_fond()
         pause = pause_geny_active(cache, datetime.now(inc.UTC), back=initial)
         if (reason == 'HISTORIQUE_PARTANT_MANQUANT' and args.dedie and args.nocturne
-                and not maintenance and not args.local and args.max_chevaux is None and not pause):
-            restant = (limite - time.monotonic()) / 60
+                and not maintenance and not args.local and args.max_chevaux is None and not pause
+                and not (historiques_termines and args.avis_registre)):
+            restant = (limite - time.monotonic() - enveloppe_avis) / 60
             if restant > 0:
                 urgent = inc.run(cache, max_minutes=restant, publier=True, prochains_depart=True,
                                  nocturne=True, manquants_seulement=True,
@@ -990,10 +992,12 @@ def main():
             from .rattrapage_avis_geny import passage
             from .revalider_diagnostics import archives_diagnostics
 
-            # Réserver au stock historique les deux tiers du temps encore disponible.
-            marge = min(45, max(0, (limite - time.monotonic()) / 4))
-            temps = max(0, limite - time.monotonic() - marge)
-            limite_avis = time.monotonic() + (temps if historiques_termines else temps / 3)
+            # Réserver les deux tiers du budget initial aux historiques, urgences comprises.
+            maintenant = time.monotonic()
+            restant = max(0, limite - maintenant)
+            marge = min(45, restant / 4)
+            acquisition = min(restant, enveloppe_avis) if not historiques_termines else restant
+            limite_avis = maintenant + max(0, acquisition - marge)
             engine = SynchroniseurSheets(cache, os.environ['GOOGLE_SHEETS_ID'])
             try:
                 with archives_diagnostics(args.archives_diagnostics) as archives:
