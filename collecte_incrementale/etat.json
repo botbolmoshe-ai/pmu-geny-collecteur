@@ -170381,14 +170381,17 @@
       "preparation_pmu_ok": true,
       "collecte": "A_REPRENDRE",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-12T06:15:48.951953+00:00",
+      "prochain_essai_utc": "2026-12-05T14:53:05.928724+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-05T06:15:48.951972+00:00",
-        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
-        "motifs": [],
+        "utc": "2026-12-05T08:53:05.928738+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
         "erreur": "HISTORIQUE_NON_VALIDE",
-        "identite_verifiee": null,
-        "diagnostic": "resultats/incremental/2026-12-06_R9C4_1/1796451348951771220/resultat.json"
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2026-12-06_R9C4_1/1796460780028074457/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702780/partants-pronostics"
       },
       "recherche_identite_geny": {
         "statut": "RECHERCHE_BLOQUEE",
@@ -170397,7 +170400,17 @@
         "reprise_utc": "2026-12-12T06:15:48.951953+00:00"
       },
       "course_url": "https://www.geny.com/course/1702780/partants-pronostics",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "geny": {
+        "id": "2910399",
+        "nom": "Newman de Houelle",
+        "url_geny": "https://www.geny.com/cheval/2910399-newman-de-houelle/course/1702780",
+        "nationalite_geny": null,
+        "source_lien": "GENY_QUERY_PARTANTS",
+        "preuve": "COURSE_GENY_VERIFIEE"
+      },
+      "id": "2910399",
+      "preuve_identite": "COURSE_GENY_VERIFIEE"
     },
     "2026-12-06_R9C4_2": {
       "nom": "NOBILIS DEL PHEDO",
@@ -183795,13 +183808,13 @@
     }
   },
   "passage_utc": "2026-12-05T08:34:39.486625+00:00",
-  "maj_utc": "2026-12-05T08:52:57.171576+00:00",
+  "maj_utc": "2026-12-05T08:53:05.960263+00:00",
   "bilan": {
     "chevaux_suivis": 5172,
-    "tentatives_collecte": 39,
+    "tentatives_collecte": 40,
     "captures_validees": 21,
     "captures_partielles": 0,
-    "collectes_rejetees": 18,
+    "collectes_rejetees": 19,
     "synchronisations_en_attente": 15,
     "actualisations_en_attente": 4521
   },
@@ -186579,26 +186592,26 @@
   "sync_kpi_utc": "2026-12-05T08:32:09.272110+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T08:34:39.486625+00:00",
-    "controle_utc": "2026-12-05T08:52:57.171576+00:00",
+    "controle_utc": "2026-12-05T08:53:05.960263+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 21,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 256,
+    "requetes_http_geny": 269,
     "requetes_geny_par_ressource": {
-      "document": 43,
+      "document": 46,
       "stylesheet": 2,
       "script": 65,
       "font": 3,
-      "fetch": 86,
+      "fetch": 96,
       "image": 57
     },
-    "ressources_geny_servies_du_cache_http": 2258,
+    "ressources_geny_servies_du_cache_http": 2375,
     "attente_inter_chevaux_secondes": 675.07,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 203.29,
+    "duree_acces_geny_secondes": 209.18,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 68.87,
+    "carrieres_validees_par_heure_cycle": 68.33,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
