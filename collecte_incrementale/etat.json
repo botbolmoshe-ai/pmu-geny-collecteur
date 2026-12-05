@@ -175830,7 +175830,24 @@
       "depart_a_venir_utc": "2026-12-06T13:50:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T12:20:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:16:07.772996+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:16:07.773014+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R9C4_7/1796451367772827726/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:16:07.658663+00:00",
+        "reprise_utc": "2026-12-12T06:16:07.772996+00:00"
+      }
     },
     "2026-12-06_R9C4_8": {
       "nom": "NIRVANA GEMA",
@@ -177069,13 +177086,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:16:05.493213+00:00",
+  "maj_utc": "2026-12-05T06:16:07.773037+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 234,
+    "tentatives_collecte": 235,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 234,
+    "collectes_rejetees": 235,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -179893,7 +179910,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:16:05.493213+00:00",
+    "controle_utc": "2026-12-05T06:16:07.773037+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
