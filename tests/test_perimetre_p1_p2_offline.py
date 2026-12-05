@@ -55,6 +55,22 @@ class PerimetrePredictifTests(unittest.TestCase):
         self.assertTrue(scope['R2C4']['decouverte'])
         self.assertFalse(prod.filtre_evaluation(self.cache)(f'{self.day}_R2C4'))
 
+    def test_kpi_predictif_exclut_les_publications_hors_selection(self):
+        from pmu_geny.kpi_registre import calculer_kpi, totaux_reference
+
+        prod.sauver(self.programme_path, self.programme)
+        participants = {
+            c['code']: {'course_key': c['code'], 'date_course': self.day, 'rncn': c['code'],
+                        'numero': '1', 'cheval': 'Test', 'top3_direct_top3': 'OUI', 'ml_top3': 'OUI'}
+            for c in self.programme['inventaire_reunions']
+        }
+        source = {'Courses & Prévisions': participants, 'Résultats & Analyse': {}}
+        metrics = calculer_kpi(self.cache, source, self.first)
+        self.assertEqual(metrics['Participations recensées'][0], 4)
+        self.assertEqual(metrics['Partants sélectionnés TOP3 direct'][0], 3)
+        self.assertEqual(metrics['Participations avec sélection ML publiée'][0], 3)
+        self.assertEqual(totaux_reference(metrics)['Partants sélectionnés TOP3 direct'], 3)
+
     def test_modification_apres_h3_et_apres_depart(self):
         archive = self.programme
         initial = [c for c in archive['programme'] if c['code'] != 'R2C3']
