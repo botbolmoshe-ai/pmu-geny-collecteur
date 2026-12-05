@@ -175188,7 +175188,24 @@
       "depart_a_venir_utc": "2026-12-06T13:20:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T12:20:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:15:29.963511+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:15:29.963532+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R9C3_2/1796451329963340254/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:15:29.824545+00:00",
+        "reprise_utc": "2026-12-12T06:15:29.963511+00:00"
+      }
     },
     "2026-12-06_R9C3_3": {
       "nom": "NOUCHKA DU PARC",
@@ -176797,13 +176814,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:15:27.329192+00:00",
+  "maj_utc": "2026-12-05T06:15:29.963555+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 218,
+    "tentatives_collecte": 219,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 218,
+    "collectes_rejetees": 219,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -179621,7 +179638,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:15:27.329192+00:00",
+    "controle_utc": "2026-12-05T06:15:29.963555+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
