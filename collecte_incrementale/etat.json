@@ -165672,16 +165672,16 @@
       "premier_depart_reunion_utc": "2026-12-06T11:20:00+00:00",
       "preparation_pmu_ok": true,
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-05T18:38:44.950390+00:00",
+      "prochain_essai_utc": "2026-12-06T00:41:51.535525+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-05T12:38:44.950404+00:00",
+        "utc": "2026-12-05T18:41:51.535539+00:00",
         "statut": "DONNEES_INCOHERENTES",
         "motifs": [
           "LIGNES_IDENTIQUES_REPETEES:1"
         ],
         "erreur": "HISTORIQUE_NON_VALIDE",
         "identite_verifiee": true,
-        "diagnostic": "resultats/incremental/2899334/1796474319633845147/resultat.json",
+        "diagnostic": "resultats/incremental/2899334/1796496105364155866/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1702763/partants-pronostics"
       },
       "course_url": "https://www.geny.com/course/1702763/partants-pronostics",
@@ -187213,18 +187213,18 @@
     }
   },
   "passage_utc": "2026-12-05T18:41:36.823408+00:00",
-  "maj_utc": "2026-12-05T18:41:42.506134+00:00",
+  "maj_utc": "2026-12-05T18:41:51.565306+00:00",
   "bilan": {
     "chevaux_suivis": 5170,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4471
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -188447,17 +188447,24 @@
   "sync_kpi_utc": "2026-12-05T18:38:52.351465+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T18:41:36.823408+00:00",
-    "controle_utc": "2026-12-05T18:41:42.506134+00:00",
+    "controle_utc": "2026-12-05T18:41:51.565306+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 62,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "stylesheet": 2,
+      "script": 52,
+      "font": 3,
+      "fetch": 2,
+      "image": 2
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 5.99,
     "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
@@ -188472,7 +188479,7 @@
     "avis_geny_tentes": 0,
     "avis_geny_collectes": 0,
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AUCUNE_TENTATIVE",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "HORS_PHASE"
   },
