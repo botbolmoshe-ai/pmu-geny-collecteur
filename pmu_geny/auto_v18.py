@@ -295,11 +295,16 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         return participants_by_course[code]
 
     if preparation_seule:
-        from .echeances_production import course_annulee, profil_preparation_disponible
+        from .echeances_production import course_annulee, inventaire_pmu, profil_preparation_disponible
         from .partants_actuels_v21 import enregistrer, extraire_partants
 
         erreurs_partants = []
-        for course in courses:
+        programme = load(cache/'sources_pmu'/f'programme_{date}.json', {}) or {}
+        codes = {c['code'] for c in courses}
+        tardives = [c for c in inventaire_pmu(programme) if c['code'] not in codes
+                    and c.get('priorite_metier') in {'P1', 'P2'} and c.get('depart')
+                    and datetime.fromisoformat(c['depart']).astimezone(PARIS).hour >= 21]
+        for course in (*courses, *tardives):
             if course_annulee(course) or not avant_depart(course, clock()):
                 continue
             profil_ok = profil_preparation_disponible(cache, date, course, clock())

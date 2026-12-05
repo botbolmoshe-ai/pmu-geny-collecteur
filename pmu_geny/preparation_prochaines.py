@@ -4,7 +4,7 @@ from pathlib import Path
 from dashboard.trot_analytics.dates import PARIS
 from . import historiques_incrementaux as inc
 from .echeances_production import (
-    FRAICHEUR_PREPARATION_NOCTURNE, course_annulee, pause_geny_active, reunions_du_jour,
+    FRAICHEUR_PREPARATION_NOCTURNE, course_annulee, pause_geny_active, reunions_du_jour, selection_predictive,
 )
 from .liaison_chevaux_v22 import nom_normalise
 
@@ -31,11 +31,12 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
         premiers_departs = {course['code']: reunion['premier_depart']
                             for reunion in reunions_du_jour(cache, str(day)) if reunion['coherente']
                             for course in reunion['attendues']}
-        courses = {course['code']: course for course in program.get('programme', [])}
-        for course in program.get('courses_jalons', []):
+        selection = selection_predictive(program)
+        courses = dict(selection)
+        for course in program.get('inventaire_reunions', program.get('courses_jalons', [])):
             depart = inc.instant(course.get('depart'))
             if (depart and depart.astimezone(PARIS).hour >= 21
-                    and course.get('top3_attendu') and course.get('priorite_metier')
+                    and course.get('priorite_metier') in {'P1', 'P2'}
                     and not course_annulee(course)):
                 courses.setdefault(course['code'], course)
         for c in courses.values():
@@ -53,7 +54,7 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
             pmu_ok=bool(captured and timedelta(0)<=now-captured<=fraicheur
                         and (not c.get('nombre_declares') or len(horses)==int(c['nombre_declares'])))
             created=None
-            if day == today and not nocturne:
+            if day == today and not nocturne and c['code'] in selection:
                 prediction=inc.lire(cache/'pronostics'/f'{code}_direct.json')
                 created=inc.instant(prediction.get('calcul_utc'))
                 if not created or not created<depart or len(prediction.get('top3',[]))!=3:

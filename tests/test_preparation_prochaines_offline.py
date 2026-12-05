@@ -48,8 +48,8 @@ class PreparationTests(unittest.TestCase):
         self.course('R5C1', '2026-11-16T22:00:00+01:00', nom='Hors sélection')
         path = self.cache / 'sources_pmu/programme_2026-11-16.json'
         programme = inc.lire(path)
-        programme['courses_jalons'] = [
-            {**c, 'top3_attendu': True, 'priorite_metier': 'P1' if c['code'].startswith('R1') else None}
+        programme['inventaire_reunions'] = [
+            {**c, 'top3_attendu': False, 'priorite_metier': 'P1' if c['code'].startswith('R1') else None}
             for c in programme['programme']
         ]
         programme['programme'] = []
