@@ -173450,7 +173450,24 @@
       "depart_a_venir_utc": "2026-12-06T14:15:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T12:23:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:19:11.220076+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:19:11.220096+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R1C4_11/1796451551219888101/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:19:11.103555+00:00",
+        "reprise_utc": "2026-12-12T06:19:11.220076+00:00"
+      }
     },
     "2026-12-06_R1C4_12": {
       "nom": "JUSTIN BOLD",
@@ -178356,13 +178373,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:19:08.934818+00:00",
+  "maj_utc": "2026-12-05T06:19:11.220118+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 310,
+    "tentatives_collecte": 311,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 310,
+    "collectes_rejetees": 311,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -181180,7 +181197,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:19:08.934818+00:00",
+    "controle_utc": "2026-12-05T06:19:11.220118+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
