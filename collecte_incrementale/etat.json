@@ -166879,7 +166879,24 @@
       "depart_a_venir_utc": "2026-12-06T13:25:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T11:25:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:12:28.739445+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:12:28.739463+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R10C5_11/1796451148739269602/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:12:28.621935+00:00",
+        "reprise_utc": "2026-12-12T06:12:28.739445+00:00"
+      }
     },
     "2026-12-06_R10C5_12": {
       "nom": "LISANDRO FIORELLO",
@@ -175488,13 +175505,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:12:26.587280+00:00",
+  "maj_utc": "2026-12-05T06:12:28.739485+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 141,
+    "tentatives_collecte": 142,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 141,
+    "collectes_rejetees": 142,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -178312,7 +178329,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:12:26.587280+00:00",
+    "controle_utc": "2026-12-05T06:12:28.739485+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
