@@ -167300,7 +167300,24 @@
       "depart_a_venir_utc": "2026-12-06T13:55:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T11:25:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:13:09.486140+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:13:09.486162+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R10C6_6/1796451189485941539/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:13:09.370397+00:00",
+        "reprise_utc": "2026-12-12T06:13:09.486140+00:00"
+      }
     },
     "2026-12-06_R10C6_7": {
       "nom": "LOLITA A JOJO",
@@ -175794,13 +175811,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:13:07.202068+00:00",
+  "maj_utc": "2026-12-05T06:13:09.486186+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 159,
+    "tentatives_collecte": 160,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 159,
+    "collectes_rejetees": 160,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -178618,7 +178635,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:13:07.202068+00:00",
+    "controle_utc": "2026-12-05T06:13:09.486186+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
