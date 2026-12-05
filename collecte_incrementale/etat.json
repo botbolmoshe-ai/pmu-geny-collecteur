@@ -165558,7 +165558,24 @@
       "depart_a_venir_utc": "2026-12-06T11:55:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T11:25:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:11:31.061280+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:11:31.061300+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R10C2_8/1796451091061072533/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:11:30.947052+00:00",
+        "reprise_utc": "2026-12-12T06:11:31.061280+00:00"
+      }
     },
     "2026-12-06_R10C2_9": {
       "nom": "NEVER D'ARPENT",
@@ -175063,13 +175080,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:11:28.806335+00:00",
+  "maj_utc": "2026-12-05T06:11:31.061323+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 116,
+    "tentatives_collecte": 117,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 116,
+    "collectes_rejetees": 117,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -177887,7 +177904,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:11:28.806335+00:00",
+    "controle_utc": "2026-12-05T06:11:31.061323+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
