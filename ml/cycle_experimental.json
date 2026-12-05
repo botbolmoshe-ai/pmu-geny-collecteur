@@ -1,153 +1,104 @@
 {
   "version_cycle": 1,
-  "empreinte_donnees": "d9ce8544f7b90e521c602d8ae7f10943a7df413c121de5d340f0cf3d52ff1a9d",
-  "execute_utc": "2026-12-05T12:36:14.328033+00:00",
+  "empreinte_donnees": "8aadb0facd80d48c5cd540e5e9ca91590a94196011c026da751102a3ed71fa5b",
+  "execute_utc": "2026-12-05T16:47:56.620150+00:00",
   "statut": "EXPERIMENTAL_NON_CALIBRE_NON_DEPLOYE",
-  "courses_admissibles": 348,
-  "lignes_admissibles": 4638,
+  "courses_admissibles": 356,
+  "lignes_admissibles": 4745,
   "promotion_production": false,
-  "rapport": "ml/experiences/automatique-d9ce8544f7b90e521c60/rapport.json",
-  "validation_day": "2026-12-03",
-  "test_day": "2026-12-04",
+  "rapport": "ml/experiences/automatique-8aadb0facd80d48c5cd5/rapport.json",
+  "validation_day": "2026-12-04",
+  "test_day": "2026-12-05",
   "modele": "gradient_boosting",
   "test_ml": {
-    "courses": 16,
-    "chevaux_retrouves": 17,
-    "moyenne": 1.0625,
-    "au_moins_2_sur_3": 5,
-    "exact_3_sur_3": 0,
+    "courses": 8,
+    "chevaux_retrouves": 10,
+    "moyenne": 1.25,
+    "au_moins_2_sur_3": 1,
+    "exact_3_sur_3": 1,
     "distribution": {
-      "0": 4,
       "1": 7,
-      "2": 5
+      "3": 1
     },
     "hits_par_course": {
-      "2026-12-04_R1C1": 1,
-      "2026-12-04_R1C2": 1,
-      "2026-12-04_R1C3": 0,
-      "2026-12-04_R1C4": 0,
-      "2026-12-04_R1C5": 1,
-      "2026-12-04_R1C6": 2,
-      "2026-12-04_R1C7": 1,
-      "2026-12-04_R1C8": 1,
-      "2026-12-04_R5C1": 2,
-      "2026-12-04_R5C2": 0,
-      "2026-12-04_R5C3": 0,
-      "2026-12-04_R5C4": 2,
-      "2026-12-04_R5C5": 1,
-      "2026-12-04_R5C6": 2,
-      "2026-12-04_R5C7": 1,
-      "2026-12-04_R5C8": 2
+      "2026-12-05_R6C1": 3,
+      "2026-12-05_R6C2": 1,
+      "2026-12-05_R6C3": 1,
+      "2026-12-05_R6C4": 1,
+      "2026-12-05_R6C5": 1,
+      "2026-12-05_R6C6": 1,
+      "2026-12-05_R6C7": 1,
+      "2026-12-05_R6C8": 1
     },
     "selections": {
-      "2026-12-04_R1C1": [
-        8,
-        7,
-        5
-      ],
-      "2026-12-04_R1C2": [
-        3,
-        9,
-        14
-      ],
-      "2026-12-04_R1C3": [
+      "2026-12-05_R6C1": [
         5,
-        12,
-        11
-      ],
-      "2026-12-04_R1C4": [
-        16,
-        8,
-        7
-      ],
-      "2026-12-04_R1C5": [
-        14,
-        6,
-        11
-      ],
-      "2026-12-04_R1C6": [
-        9,
-        10,
+        2,
         6
       ],
-      "2026-12-04_R1C7": [
-        3,
-        5,
+      "2026-12-05_R6C2": [
+        9,
+        7,
+        2
+      ],
+      "2026-12-05_R6C3": [
+        4,
+        11,
+        12
+      ],
+      "2026-12-05_R6C4": [
+        16,
+        8,
         15
       ],
-      "2026-12-04_R1C8": [
-        5,
-        9,
-        10
+      "2026-12-05_R6C5": [
+        10,
+        14,
+        7
       ],
-      "2026-12-04_R5C1": [
-        3,
-        13,
-        5
+      "2026-12-05_R6C6": [
+        8,
+        12,
+        9
       ],
-      "2026-12-04_R5C2": [
-        9,
-        18,
+      "2026-12-05_R6C7": [
+        11,
+        2,
         13
       ],
-      "2026-12-04_R5C3": [
-        9,
-        5,
-        11
-      ],
-      "2026-12-04_R5C4": [
+      "2026-12-05_R6C8": [
+        8,
         12,
-        8,
-        4
-      ],
-      "2026-12-04_R5C5": [
-        2,
-        8,
-        3
-      ],
-      "2026-12-04_R5C6": [
-        4,
-        8,
-        10
-      ],
-      "2026-12-04_R5C7": [
-        1,
-        9,
-        5
-      ],
-      "2026-12-04_R5C8": [
-        14,
-        1,
-        11
+        7
       ]
     }
   },
   "comparaison": {
-    "courses": 16,
-    "ecart_moyen": 0.3125,
+    "courses": 5,
+    "ecart_moyen": -0.6,
     "ic95_bootstrap_par_course": [
-      -0.1875,
-      0.75
+      -1.0,
+      -0.2
     ]
   },
   "decoupage": {
     "train": {
-      "courses": 324,
-      "lignes": 4289,
+      "courses": 332,
+      "lignes": 4398,
       "premier_depart": "2026-11-11T16:42:00+01:00",
-      "dernier_depart": "2026-12-02T19:59:00+01:00"
-    },
-    "validation": {
-      "courses": 8,
-      "lignes": 109,
-      "premier_depart": "2026-12-03T13:55:00+01:00",
       "dernier_depart": "2026-12-03T18:00:00+01:00"
     },
-    "test": {
+    "validation": {
       "courses": 16,
       "lignes": 240,
       "premier_depart": "2026-12-04T15:45:00+01:00",
       "dernier_depart": "2026-12-04T22:16:00+01:00"
+    },
+    "test": {
+      "courses": 8,
+      "lignes": 107,
+      "premier_depart": "2026-12-05T13:30:00+01:00",
+      "dernier_depart": "2026-12-05T17:15:00+01:00"
     }
   }
 }
