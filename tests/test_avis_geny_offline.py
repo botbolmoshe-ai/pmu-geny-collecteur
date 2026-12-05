@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from pmu_geny.avis_geny import COLONNES, capturer, champs_sheet, decoder_pronostic, extraire, extraire_fiche_structuree
 from pmu_geny.sync_google_sheets import canonical_headers, plan_sheet
-from pmu_geny.rejouer_avis_geny import rejouer
+from pmu_geny.rejouer_avis_geny import main as rejouer_cli, rejouer
 
 
 HTML = """
@@ -122,3 +122,23 @@ class AvisGenyTests(unittest.TestCase):
                                                  'Courses & Prévisions')
         self.assertEqual(set(modifications), {(2, 1, 'Apte à ce parcours.'), (2, 3, 'Favori')})
         self.assertFalse(nouvelles)
+
+    def test_cli_rejeu_marque_la_publication_en_preservant_la_file(self):
+        from pmu_geny.historiques_incrementaux import QUEUE
+
+        with tempfile.TemporaryDirectory() as dossier:
+            cache = Path(dossier)
+            queue = cache / QUEUE
+            queue.parent.mkdir(parents=True)
+            precedent = {'version': 1, 'chevaux': {'12345': {'sync': 'A_FAIRE'}}, 'sync_kpi': 'OK'}
+            queue.write_text(json.dumps(precedent), encoding='utf-8')
+            arguments = ['rejouer_avis_geny', '--cache', dossier, '--date', '2026-12-06',
+                         '--persister', 'w02.zip']
+            with patch('sys.argv', arguments), \
+                 patch('pmu_geny.rejouer_avis_geny.rejouer', return_value={'avis_ou_statuts_recuperes': 1}), \
+                 patch('pmu_geny.persistance_production.publier') as publier:
+                rejouer_cli()
+            self.assertEqual(json.loads(queue.read_text(encoding='utf-8')),
+                             precedent | {'sync_kpi': 'A_REPRENDRE'})
+            publier.assert_called_once_with(cache, chemins=('avis_geny', QUEUE),
+                                            message='PMU : rejeu des avis Geny archivés')

@@ -102,7 +102,7 @@ def main():
         from .historiques_incrementaux import QUEUE
         from .persistance_production import publier
 
-        etat = lire(args.cache / QUEUE, {'version': 1, 'chevaux': {}})
+        etat = lire(args.cache / QUEUE) or {'version': 1, 'chevaux': {}}
         etat['sync_kpi'] = 'A_REPRENDRE'
         sauver(args.cache / QUEUE, etat)
         publier(args.cache, chemins=('avis_geny', QUEUE), message='PMU : rejeu des avis Geny archivés')
