@@ -173773,7 +173773,24 @@
       "depart_a_venir_utc": "2026-12-06T14:50:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T12:23:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:19:44.114398+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:19:44.114418+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R1C5_3/1796451584114227084/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:19:43.994671+00:00",
+        "reprise_utc": "2026-12-12T06:19:44.114398+00:00"
+      }
     },
     "2026-12-06_R1C5_5": {
       "nom": "MAJOR DU BISTON",
@@ -178594,13 +178611,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:19:41.711412+00:00",
+  "maj_utc": "2026-12-05T06:19:44.114442+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 324,
+    "tentatives_collecte": 325,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 324,
+    "collectes_rejetees": 325,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -181418,7 +181435,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:19:41.711412+00:00",
+    "controle_utc": "2026-12-05T06:19:44.114442+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
