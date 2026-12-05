@@ -167384,7 +167384,24 @@
       "depart_a_venir_utc": "2026-12-06T11:20:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T11:20:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-12T06:07:22.465145+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T06:07:22.465165+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-06_R11C1_9/1796450842464928079/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-05T06:07:22.343159+00:00",
+        "reprise_utc": "2026-12-12T06:07:22.465145+00:00"
+      }
     },
     "2026-12-06_R11C1_10": {
       "nom": "OTENTIK DE L'ENVOL",
@@ -173317,13 +173334,13 @@
     }
   },
   "passage_utc": "2026-12-05T06:06:47.227600+00:00",
-  "maj_utc": "2026-12-05T06:07:19.962700+00:00",
+  "maj_utc": "2026-12-05T06:07:22.465191+00:00",
   "bilan": {
     "chevaux_suivis": 4739,
-    "tentatives_collecte": 13,
+    "tentatives_collecte": 14,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 13,
+    "collectes_rejetees": 14,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4114
   },
@@ -176141,7 +176158,7 @@
   "sync_kpi_utc": "2026-12-05T04:26:15.562447+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T06:06:47.227600+00:00",
-    "controle_utc": "2026-12-05T06:07:19.962700+00:00",
+    "controle_utc": "2026-12-05T06:07:22.465191+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
