@@ -181599,7 +181599,20 @@
       "depart_a_venir_utc": "2026-12-06T11:55:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T11:25:00+00:00",
       "preparation_pmu_ok": true,
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-05T14:02:40.609353+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-05T08:02:40.609366+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2910386/1796457756023803055/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702773/partants-pronostics"
+      }
     },
     "2910402": {
       "nom": "NUBUCK",
@@ -181941,13 +181954,13 @@
     }
   },
   "passage_utc": "2026-12-05T07:57:28.538015+00:00",
-  "maj_utc": "2026-12-05T08:02:33.648011+00:00",
+  "maj_utc": "2026-12-05T08:02:40.636834+00:00",
   "bilan": {
     "chevaux_suivis": 5173,
-    "tentatives_collecte": 11,
+    "tentatives_collecte": 12,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 11,
+    "collectes_rejetees": 12,
     "synchronisations_en_attente": 20,
     "actualisations_en_attente": 4543
   },
@@ -184855,23 +184868,23 @@
   "sync_kpi_utc": "2026-12-05T07:55:07.447793+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-05T07:57:28.538015+00:00",
-    "controle_utc": "2026-12-05T08:02:33.648011+00:00",
+    "controle_utc": "2026-12-05T08:02:40.636834+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 89,
+    "requetes_http_geny": 92,
     "requetes_geny_par_ressource": {
-      "document": 11,
+      "document": 12,
       "stylesheet": 2,
       "script": 51,
       "font": 3,
-      "fetch": 22
+      "fetch": 24
     },
-    "ressources_geny_servies_du_cache_http": 560,
+    "ressources_geny_servies_du_cache_http": 616,
     "attente_inter_chevaux_secondes": 194.76,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 53.06,
+    "duree_acces_geny_secondes": 57.64,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
