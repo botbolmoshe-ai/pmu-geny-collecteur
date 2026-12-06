@@ -34126,7 +34126,6 @@
         "preuve": "LIENS_COURSE_GENY"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "partant_course_passee": true,
       "historique_complet_au_utc": "2026-12-06T22:34:43.429378+00:00",
       "derniere_verification_utc": "2026-12-06T22:34:43.429378+00:00",
       "prochaine_verification_utc": "2026-12-07T22:34:43.429378+00:00",
@@ -34158,7 +34157,8 @@
       },
       "sync_utc": "2026-12-06T22:35:37.762049+00:00",
       "rattrapage_complet_au_utc": "2026-12-06T22:34:43.429378+00:00",
-      "ajouts_confirmes": 3
+      "ajouts_confirmes": 3,
+      "partant_course_passee": true
     },
     "contexte:e3cf4c72810208ec3e8202e9": {
       "nom": "NICKEL DES ARRIS",
@@ -126067,7 +126067,7 @@
       "partant_course_passee": true
     }
   },
-  "sync_kpi": "A_REPRENDRE",
+  "sync_kpi": "OK",
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
@@ -126093,10 +126093,10 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-06T22:32:08.588969+00:00",
-  "maj_utc": "2026-12-06T22:37:09.383024+00:00",
+  "maj_utc": "2026-12-06T22:38:42.935366+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
-      "indicateurs_actualises": 0,
+      "indicateurs_actualises": 56,
       "indicateurs_verifies": 56
     }
   },
@@ -126296,13 +126296,13 @@
     "participations_a_confirmer": 0,
     "bilan": {
       "ABSENT_DE_LA_FILE": 2739,
-      "A_REPRENDRE": 9,
-      "COMPLET": 1791,
+      "A_REPRENDRE": 8,
+      "COMPLET": 1792,
       "FERRURES_A_COMPLETER": 2,
       "LIEN_GENY_A_RESOUDRE": 38
     },
     "noms_distincts": 4579,
-    "controle_utc": "2026-12-06T22:32:08.588969+00:00"
+    "controle_utc": "2026-12-06T22:37:41.589411+00:00"
   },
   "cles_initiales": [
     "1717076",
@@ -128095,13 +128095,13 @@
   ],
   "collecte_tentee_utc": "2026-12-06T22:37:01.395153+00:00",
   "dernier_creneau_reserve_utc": "2026-11-19T20:07:22.244110+00:00",
-  "controle_ordonnancement_utc": "2026-12-06T05:43:42.133270+00:00",
-  "sync_kpi_utc": "2026-12-06T05:03:52.918140+00:00",
+  "controle_ordonnancement_utc": "2026-12-06T22:37:41.589394+00:00",
+  "sync_kpi_utc": "2026-12-06T22:38:42.933647+00:00",
   "causes_contextes_sans_geny": {
     "AUCUNE_PREUVE_LOCALE_SANS_COURSE": 38,
     "NOM_AMBIGU": 1
   },
-  "motif_ordonnancement": "TERMINE_PASSAGE",
+  "motif_ordonnancement": "HISTORIQUE_PARTANT_MANQUANT",
   "dernier_controle_nocturne": {
     "utc": "2026-12-06T05:42:19.523236+00:00",
     "creneau": 998075,
@@ -128117,7 +128117,7 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-06T22:32:08.588969+00:00",
-    "controle_utc": "2026-12-06T22:37:09.383024+00:00",
+    "controle_utc": "2026-12-06T22:38:42.935366+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 1,
@@ -128132,12 +128132,12 @@
       "image": 12
     },
     "ressources_geny_servies_du_cache_http": 340,
-    "attente_inter_chevaux_secondes": 103.85,
+    "attente_inter_chevaux_secondes": 124.89,
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 36.43,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 11.97,
-    "carrieres_publiees_par_heure_cycle": 11.97,
+    "carrieres_validees_par_heure_cycle": 9.13,
+    "carrieres_publiees_par_heure_cycle": 9.13,
     "refus_geny": {
       "403": 0,
       "429": 0
@@ -128151,5 +128151,6 @@
     "avis_geny_courses": {},
     "prochain_acces_geny_utc": null
   },
-  "derniere_acquisition_validee_utc": "2026-12-06T22:34:43.429378+00:00"
+  "derniere_acquisition_validee_utc": "2026-12-06T22:34:43.429378+00:00",
+  "motif_fin_passage": "HISTORIQUE_PARTANT_MANQUANT"
 }
