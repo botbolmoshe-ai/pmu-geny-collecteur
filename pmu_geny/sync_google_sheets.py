@@ -18,6 +18,7 @@ from dashboard.trot_analytics.dates import date_kind, depuis_nombre, instant_iso
 from dashboard.trot_analytics.usages import GENY_HISTORIQUE, IPR
 from .structure_geny import FIELDS, PROVENANCE, est_url, structurer
 from .engagement_ml import LIBELLES as ENGAGEMENT_ML
+from .statistiques_driver import ArchivesDriver, LIBELLES as STATS_DRIVER, NUMERIQUES as STATS_DRIVER_NUMERIC
 
 SHEET_TABS = ('Courses & Prévisions', 'Historique chevaux', 'Résultats & Analyse')
 # Nouvelle base visuelle : ne pas republier les anciennes courses apres le nettoyage.
@@ -57,7 +58,7 @@ WINNER_REPORT_COLUMNS = tuple(
 )
 COTES_COLUMNS = ('top3_cotes_valeur', 'cote_releve_utc', 'cote_rapport_utc',
                  'top3_cotes_top3', 'top3_cotes_rang', 'top3_cotes_statut', 'top3_cotes_utc')
-COMPARE_COLUMNS = PROFILE_COLUMNS + EXPERT_COLUMNS + AVIS_GENY_COLUMNS + ('ml_modele_statut','top3_direct_rang','top3_direct_score','top3_direct_top3','top3_direct_statut','ml_score_non_calibre','top3_direct_utc','version_ml_utc','ml_rang','ml_top3','arrivee_rang','meteo_resume','meteo_statut') + COURSE_PMU_COLUMNS + WINNER_SELECTION_COLUMNS + COTES_COLUMNS + DEPART_COLUMNS + tuple(ENGAGEMENT_ML) + (STATUT_GENY,)
+COMPARE_COLUMNS = PROFILE_COLUMNS + EXPERT_COLUMNS + AVIS_GENY_COLUMNS + ('ml_modele_statut','top3_direct_rang','top3_direct_score','top3_direct_top3','top3_direct_statut','ml_score_non_calibre','top3_direct_utc','version_ml_utc','ml_rang','ml_top3','arrivee_rang','meteo_resume','meteo_statut') + COURSE_PMU_COLUMNS + WINNER_SELECTION_COLUMNS + COTES_COLUMNS + DEPART_COLUMNS + tuple(ENGAGEMENT_ML) + tuple(STATS_DRIVER) + (STATUT_GENY,)
 SCORE_JALON_COLUMNS = tuple(
     f'score_{phase}_{kind}' for phase in ('h3', 'h2', 'h1') for kind in ('direct', 'ml'))
 ETAT_JALON_COLUMNS = tuple(
@@ -77,7 +78,7 @@ REPORT_PUBLICATION_COLUMNS = tuple(field for field in REPORT_COLUMNS if field no
 NUMERIC_SCORES = frozenset({'score_direct','score_cotes','score_ml','score_sur_3',
                             'score_baseline','score_baseline_final', *SCORE_JALON_COLUMNS})
 MATCHING_COLUMNS = frozenset({'matching_direct_pct','matching_ml_pct'})
-CLEARABLE_COLUMNS = frozenset(PROFILE_COLUMNS + DEPART_COLUMNS + tuple(ENGAGEMENT_ML)) | MATCHING_COLUMNS | frozenset(EXPERT_COLUMNS) | frozenset({
+CLEARABLE_COLUMNS = frozenset(PROFILE_COLUMNS + DEPART_COLUMNS + tuple(ENGAGEMENT_ML) + tuple(STATS_DRIVER)) | MATCHING_COLUMNS | frozenset(EXPERT_COLUMNS) | frozenset({
     *RETIRED_EXPERT_COLUMNS,  # Lecture/nettoyage des anciens formats uniquement.
     'top3_direct_rang','top3_direct_score','top3_direct_top3',
     *COTES_COLUMNS,'ml_rang','ml_top3',
@@ -90,7 +91,7 @@ IPR_NUMERIC = frozenset({'ipr_score', 'ipr_rang_shadow', 'ipr_n_historiques_comp
 
 def sheet_value(field, value):
     if value is None:return ''
-    if field in IPR_NUMERIC or field in ENGAGEMENT_ML:
+    if field in IPR_NUMERIC or field in ENGAGEMENT_ML or field in STATS_DRIVER_NUMERIC:
         return value if type(value) in (int, float) else ''
     if field == 'top3_cotes_valeur':
         from .cotes_v19 import cote_valide
@@ -236,6 +237,7 @@ DISPLAY_NAMES.update({
            ('statut', 'État'), ('echeance_utc', 'Échéance UTC'), ('publication_utc', 'Publication UTC'))},
 })
 DISPLAY_NAMES.update(ENGAGEMENT_ML)
+DISPLAY_NAMES.update(STATS_DRIVER)
 DISPLAY_NAMES.update(IPR.libelles)
 DISPLAY_NAMES.update(GENY_HISTORIQUE.libelles)
 INVERSE_NAMES = {label:key for key,label in DISPLAY_NAMES.items()}
@@ -400,6 +402,7 @@ def source_rows(cache, *, now=None):
     now = now or datetime.now(timezone.utc)
     from .identites_chevaux import champs_correspondance_geny
     tentatives_geny = TentativesGeny(cache, now)
+    archives_driver = ArchivesDriver(cache, now, load_json, course_info)
 
     def correspondance(date, code, numero, nom, pmu_id, geny_id, methode):
         tentative = tentatives_geny.retrouver(f'{date}_{code}', numero, nom, pmu_id)
@@ -618,7 +621,12 @@ def source_rows(cache, *, now=None):
                 else 'HISTO_OK_NOM' if link_method=='NOM_EXACT_UNIQUE'
                 else 'HISTO_AMBIGU' if link_method=='NOM_AMBIGU'
                 else 'HISTO_NON_COLLECTE')
+            stats_driver = archives_driver.champs(info, act, link, now) if (
+                pmu_atteste and now < depart and statut_np == 'PARTANT') else {}
+            effacer_stats_driver = pmu_atteste and now < depart and statut_np == 'NON_PARTANT'
             current={
+                **({field: stats_driver.get(field, '') for field in STATS_DRIVER}
+                   if stats_driver or effacer_stats_driver else {}),
                 **champs_sheet(avis_experts,n,act.get('nom','')),
                 **(champs_avis_geny(cache, f'{date}_{code}', n, act, depart, now) if statut_np == 'PARTANT' else {}),
                 **criteres,
@@ -680,6 +688,8 @@ def source_rows(cache, *, now=None):
             # champs vides (retrait NP, sélection devenue insuffisante).
             # Un fichier absent, en revanche, n'autorise pas un effacement.
             authoritative=set(EXPERT_COLUMNS)
+            if stats_driver or effacer_stats_driver:
+                authoritative.update(STATS_DRIVER)
             for mode, document in (('direct', direct), ('ml', ml)):
                 field = f'gagnant_{mode}_selection'
                 if document or act.get('statut_np') == 'NON_PARTANT':
@@ -1042,7 +1052,7 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
             old = existing_rows[row_number - 2]
             # writes only values actually present/nonempty; leaves other cells untouched.
             for name,val in item.items():
-                if k in ambiguous and (name in IPR.libelles or name in AVIS_GENY_COLUMNS):
+                if k in ambiguous and (name in IPR.libelles or name in AVIS_GENY_COLUMNS or name in STATS_DRIVER):
                     continue
                 column = columns.get(name)
                 if column is None:
@@ -1064,7 +1074,7 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
                     differs = ''.join(str(before).split()) != str(value)
                     if not value:
                         continue
-                if name in IPR_NUMERIC or name in ENGAGEMENT_ML:
+                if name in IPR_NUMERIC or name in ENGAGEMENT_ML or name in STATS_DRIVER_NUMERIC:
                     differs = before != value or type(before) is bool
                 # Nettoyage ciblé de l'ancien scan texte : PP de petite piste,
                 # DA du nom Da Costa. Une vraie ferrure sourcée reste prioritaire.
