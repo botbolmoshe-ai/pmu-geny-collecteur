@@ -191752,7 +191752,24 @@
       "premier_depart_reunion_utc": "2026-12-07T12:10:00+00:00",
       "preparation_pmu_ok": true,
       "avis_geny_a_collecter": "STATUT_A_LIRE",
-      "hippodrome_avis": "HIPPODROME BORDEAUX LE BOUSCAT"
+      "hippodrome_avis": "HIPPODROME BORDEAUX LE BOUSCAT",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-13T06:25:04.517814+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-06T06:25:04.517831+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-07_R8C6_7/1796538304517598040/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-06T06:25:04.328149+00:00",
+        "reprise_utc": "2026-12-13T06:25:04.517814+00:00"
+      }
     },
     "2692106": {
       "nom": "ILOU FIRST RICHER",
@@ -191997,13 +192014,13 @@
     }
   },
   "passage_utc": "2026-12-06T06:08:06.450192+00:00",
-  "maj_utc": "2026-12-06T06:25:01.459073+00:00",
+  "maj_utc": "2026-12-06T06:25:04.517864+00:00",
   "bilan": {
     "chevaux_suivis": 5170,
-    "tentatives_collecte": 8,
+    "tentatives_collecte": 9,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 8,
+    "collectes_rejetees": 9,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4466
   },
@@ -194298,7 +194315,7 @@
   "sync_kpi_utc": "2026-12-06T04:53:21.677354+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-06T06:08:06.450192+00:00",
-    "controle_utc": "2026-12-06T06:25:01.459073+00:00",
+    "controle_utc": "2026-12-06T06:25:04.517864+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
