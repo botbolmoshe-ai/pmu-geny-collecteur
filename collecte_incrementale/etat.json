@@ -2820,7 +2820,7 @@
       "verification_periodique": true,
       "course_url": "https://www.geny.com/course/1703054/partants-pronostics",
       "id": "2853574",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2853574",
         "nom": "Matcho Meslois",
@@ -2844,7 +2844,21 @@
       "premier_depart_reunion_utc": "2026-12-07T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-07T00:27:10.271051+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-06T18:27:10.271070+00:00",
+        "statut": "ERREUR_NAVIGATION",
+        "motifs": [
+          "ERREUR_NAVIGATION",
+          "NOM_OU_IDENTIFIANT_FICHE_GENY_NON_CONFIRME"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": false,
+        "diagnostic": "resultats/incremental/2853574/1796581628044183151/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703054/partants-pronostics"
+      }
     },
     "2824293": {
       "nom": "MONSEIGNEUR",
@@ -194915,13 +194929,13 @@
     }
   },
   "passage_utc": "2026-12-06T18:07:34.249206+00:00",
-  "maj_utc": "2026-12-06T18:27:04.860160+00:00",
+  "maj_utc": "2026-12-06T18:27:10.303239+00:00",
   "bilan": {
     "chevaux_suivis": 5284,
-    "tentatives_collecte": 37,
+    "tentatives_collecte": 38,
     "captures_validees": 36,
     "captures_partielles": 0,
-    "collectes_rejetees": 1,
+    "collectes_rejetees": 2,
     "synchronisations_en_attente": 36,
     "actualisations_en_attente": 4793
   },
@@ -195574,26 +195588,26 @@
   "sync_kpi_utc": "2026-12-06T14:41:35.416586+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-06T18:07:34.249206+00:00",
-    "controle_utc": "2026-12-06T18:27:04.860160+00:00",
+    "controle_utc": "2026-12-06T18:27:10.303239+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 36,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 273,
+    "requetes_http_geny": 281,
     "requetes_geny_par_ressource": {
-      "document": 45,
+      "document": 47,
       "stylesheet": 2,
-      "script": 69,
+      "script": 71,
       "font": 3,
-      "image": 82,
+      "image": 86,
       "fetch": 72
     },
-    "ressources_geny_servies_du_cache_http": 2421,
+    "ressources_geny_servies_du_cache_http": 2527,
     "attente_inter_chevaux_secondes": 681.37,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 206.27,
+    "duree_acces_geny_secondes": 208.49,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 110.71,
+    "carrieres_validees_par_heure_cycle": 110.2,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
