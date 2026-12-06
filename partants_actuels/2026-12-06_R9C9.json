@@ -1,0 +1,589 @@
+{
+  "date": "2026-12-06",
+  "course": "R9C9",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "HIBISCUS DE MAISY",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 10872000,
+        "gainsVictoires": 3037500,
+        "gainsPlace": 7834500,
+        "gainsAnneeEnCours": 137500,
+        "gainsAnneePrecedente": 44000
+      }
+    },
+    {
+      "nom": "IMPERATOR DE CARSI",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 10884500,
+        "gainsVictoires": 5377500,
+        "gainsPlace": 5507000,
+        "gainsAnneeEnCours": 2126000,
+        "gainsAnneePrecedente": 2871000
+      }
+    },
+    {
+      "nom": "JACKPOT DE JUMILLY",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 10756500,
+        "gainsVictoires": 5085000,
+        "gainsPlace": 5671500,
+        "gainsAnneeEnCours": 1610500,
+        "gainsAnneePrecedente": 2321000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-06T06:03:25.480517+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "HIBISCUS DE MAISY-VICTOIRE DU CAIEU-ROCKLYN",
+      "driver_jockey": "A. BRUN",
+      "entraineur": "Nicolas DEVIGNE",
+      "proprietaire": "Nicolas DEVIGNE",
+      "musique_pmu": "2a0a8a0a0a0a(25)Da0a0a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 108720.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "nom": "HIBISCUS DE MAISY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "IMPERATOR DE CARSI-ULINE DE CARSI-VIGOVE",
+      "driver_jockey": "Mlle C. LAVILLE",
+      "entraineur": "J.F. SENET",
+      "proprietaire": "Ecurie J-F. SENET",
+      "ferrure": "D4",
+      "musique_pmu": "8a0a6a1m3m2mDa3a4a6a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 108845.0,
+      "nom": "IMPERATOR DE CARSI",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "JACKPOT DE JUMILLY-RAVENNA-OISEAU DE FEUX",
+      "driver_jockey": "T. PERRIER",
+      "entraineur": "G. BEAUFILS",
+      "proprietaire": "Ecurie BEJI",
+      "ferrure": "D4",
+      "musique_pmu": "1a9a8a5a1a8a6a7a(25)0m",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 107565.0,
+      "nom": "JACKPOT DE JUMILLY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "HALDO D'YMER-PRINCESSE D'YMER-PANACHE DE L'ITON",
+      "driver_jockey": "Mlle H. LENAULT",
+      "entraineur": "G. MOINON",
+      "proprietaire": "G. MOINON",
+      "musique_pmu": "7mDmDm6m3m4m0a5m5m3m",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 106740.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "nom": "HALDO D'YMER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "HORACE DU VIVIER-ONDINE DU VIVIER-VULCAIN DU VIVIER",
+      "driver_jockey": "Mlle E. GOETZ",
+      "entraineur": "J.F. VALLETTE",
+      "proprietaire": "J.F. VALLETTE",
+      "musique_pmu": "Da1a8a0a4a0a0aDa0a9a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 107475.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "nom": "HORACE DU VIVIER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "JUSQUINE FOUTEAU-RISALDE FOUTEAU-URAKI DES SARTS",
+      "driver_jockey": "TH. REBUFFE",
+      "entraineur": "A. DREUX",
+      "proprietaire": "A. DREUX",
+      "ferrure": "P4",
+      "musique_pmu": "Da0m0a0mDmAaDa9a(25)7m",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 106860.0,
+      "nom": "JUSQUINE FOUTEAU",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "GINO DOLUCIO-LUTTEUSE DE MARRAY-AKIM DU CAP VERT",
+      "driver_jockey": "Mme M. HERGNO",
+      "entraineur": "ALEXANDRE CHEVRIER",
+      "proprietaire": "D. DUTHEIL",
+      "ferrure": "D4",
+      "musique_pmu": "0a9a0a5a7a3a5a0m6a0a",
+      "sexe": "Hongre",
+      "age_ans": 10,
+      "gains_euros": 106570.0,
+      "nom": "GINO DOLUCIO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "IZELBIO-DIABOLETTE-TAG WOOD",
+      "driver_jockey": "R. PELLIER",
+      "entraineur": "S. POILANE",
+      "proprietaire": "Ecurie Sébastien POILANE",
+      "ferrure": "PA",
+      "musique_pmu": "0a3a8a8a4a6a5aDaDa8a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 107880.0,
+      "nom": "IZELBIO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "HILKA DE BERTRANGE-OLGA DU CHATEAU-MAGNIFICENT RODNEY",
+      "driver_jockey": "A. MOURAUD",
+      "entraineur": "J.J. BEAUSSE",
+      "proprietaire": "J.J. BEAUSSE",
+      "ferrure": "DP",
+      "musique_pmu": "0aDa1a2a5a2a6a6a5aDa",
+      "sexe": "Femelle",
+      "age_ans": 9,
+      "gains_euros": 101970.0,
+      "nom": "HILKA DE BERTRANGE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "GIORGIO DU VIVIER-QUILLE DU VIVIER-ORLANDO VICI",
+      "driver_jockey": "Mme M. VER HULST",
+      "entraineur": "Mme G. MASSCHAELE",
+      "proprietaire": "Mme Marine VER HULST",
+      "ferrure": "DA",
+      "musique_pmu": "3a6a3a7aDa1a3a5a5a2a",
+      "sexe": "Hongre",
+      "age_ans": 10,
+      "gains_euros": 105245.0,
+      "nom": "GIORGIO DU VIVIER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "IMANOLO DE LOU-STAR DE TEMBIA-BOOSTER WINNER",
+      "driver_jockey": "Mlle A. LEYSSENNE",
+      "entraineur": "P. GODINEAU",
+      "proprietaire": "Cyril COQUART",
+      "ferrure": "DA",
+      "musique_pmu": "8a8a6a0a7a9a0a5a0a0a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 101035.0,
+      "nom": "IMANOLO DE LOU",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "JASMIN DAIRPET-TEXANE DAIRPET-TINO MADRIK",
+      "driver_jockey": "H. JOUAULT",
+      "entraineur": "N. LEMETAYER",
+      "proprietaire": "Ecurie Nicolas LEMETAYER",
+      "ferrure": "D4",
+      "musique_pmu": "0a5a6a4a0a8a6a5a1a(25)",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 105755.0,
+      "nom": "JASMIN DAIRPET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "JALISCA FLIGNY-DELMONICA FLIGNY-CAPTAIN SPARROW",
+      "driver_jockey": "B. DEBRIS",
+      "entraineur": "S. HARDY",
+      "proprietaire": "Ecurie Sébastien HARDY",
+      "musique_pmu": "DaDaDa8a5a4a2a5aDa7a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 104100.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "nom": "JALISCA FLIGNY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "IAKIM-TORNADE DES GAS-AKIM DU CAP VERT",
+      "driver_jockey": "C. BATY",
+      "entraineur": "Mme A. MICHEL",
+      "proprietaire": "Ecurie CENS'ATION",
+      "ferrure": "PA",
+      "musique_pmu": "4a1a9m1a6a8a5a9a0a0a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 104050.0,
+      "nom": "IAKIM",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 14,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "HEGA DES LANDIERS-MEGA DES LANDIERS-BOCCADOR DE SIMM",
+      "driver_jockey": "N. FERNANDEZ-SANCHEZ",
+      "entraineur": "D. CHERADAME",
+      "proprietaire": "D. CHERADAME",
+      "ferrure": "D4",
+      "musique_pmu": "5m8m8m4a0a9a2m9m6m0a",
+      "sexe": "Femelle",
+      "age_ans": 9,
+      "gains_euros": 106240.0,
+      "nom": "HEGA DES LANDIERS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 15,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "16": {
+      "id_pmu": "JIM CADE-BABETTE CADE-LONTZAC",
+      "driver_jockey": "F. ROBIN",
+      "entraineur": "W. MICHEL",
+      "proprietaire": "Didier VERNEUIL",
+      "musique_pmu": "5a7a5a3a0a4a5a0aDa8a",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 103220.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+        }
+      },
+      "nom": "JIM CADE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "position": 16,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R9/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.480517+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    }
+  }
+}

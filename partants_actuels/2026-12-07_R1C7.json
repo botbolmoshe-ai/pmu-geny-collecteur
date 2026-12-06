@@ -1,0 +1,521 @@
+{
+  "date": "2026-12-07",
+  "course": "R1C7",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "JAMAIS",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 19775000,
+        "gainsVictoires": 11610000,
+        "gainsPlace": 8165000,
+        "gainsAnneeEnCours": 6480000,
+        "gainsAnneePrecedente": 7675000
+      }
+    },
+    {
+      "nom": "JUSTICIA GLAM",
+      "deferre": "DEFERRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 18454500,
+        "gainsVictoires": 10305000,
+        "gainsPlace": 8149500,
+        "gainsAnneeEnCours": 4730000,
+        "gainsAnneePrecedente": 2035500
+      }
+    },
+    {
+      "nom": "JUST A COUET",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 18745000,
+        "gainsVictoires": 8932500,
+        "gainsPlace": 9812500,
+        "gainsAnneeEnCours": 4369500,
+        "gainsAnneePrecedente": 5875000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-06T06:05:27.338198+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "JAMAIS-MA CROWN-LOVE YOU",
+      "driver_jockey": "CEDRIC TERRY",
+      "entraineur": "F. TERRY",
+      "proprietaire": "Philippe RENNESSON",
+      "ferrure": "D4",
+      "musique_pmu": "9a6a1a2a6a1aDa4a7a2a",
+      "sexe": "Mâle",
+      "age_ans": 7,
+      "gains_euros": 197750.0,
+      "nom": "JAMAIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+        "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+          "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "JUSTICIA GLAM-VILLASCOPIA-PACHA DU PONT",
+      "driver_jockey": "H. SIONNEAU",
+      "entraineur": "H. SIONNEAU",
+      "proprietaire": "Ecurie Hervé SIONNEAU",
+      "ferrure": "DP",
+      "musique_pmu": "0a1a6a3a5a1a6a8a(25)Da",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 184545.0,
+      "nom": "JUSTICIA GLAM",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+        "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+          "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "JUST A COUET-CALISPALEONE-VIGOVE",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "A. HUBERT",
+      "proprietaire": "Mme M.C. MIGNOT",
+      "ferrure": "D4",
+      "musique_pmu": "5m8a1m5a1m4a8a5m5a3a",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 187450.0,
+      "nom": "JUST A COUET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+        "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+          "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "JACKSON D'ARC-ONDINE D'ATOUT-VERY NICE MARCEAUX",
+      "driver_jockey": "F. LAGADEUC",
+      "entraineur": "Pierrick LE MOEL",
+      "proprietaire": "J. CACHIA",
+      "ferrure": "D4",
+      "musique_pmu": "8a2a6a4a4a3a1a5a2a3a",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 192670.0,
+      "nom": "JACKSON D'ARC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+        "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+          "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "JUGEMENT D'AVE-UCASONE-VILLAGE MYSTIC",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "P.A. RYNWALT-BOULARD",
+      "proprietaire": "P.A. RYNWALT-BOULARD",
+      "ferrure": "D4",
+      "musique_pmu": "7a1a5a1aDa1a3a6a1a5a",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 185585.0,
+      "nom": "JUGEMENT D'AVE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+        "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+          "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "JOVIAL HAUFOR-DOLORES HAUFOR-UN AMOUR D'HAUFOR",
+      "driver_jockey": "D. BONNE",
+      "entraineur": "CH. BIGEON",
+      "proprietaire": "Ecurie Christian BIGEON",
+      "ferrure": "D4",
+      "musique_pmu": "6a8a6a5a8a1a5a4a1a3a",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 194140.0,
+      "nom": "JOVIAL HAUFOR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+        "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+          "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "INFIEL-AVENUE VICTORIA-GOETMALS WOOD",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "P.Y. VERVA",
+      "proprietaire": "B. DECAUDIN",
+      "ferrure": "D4",
+      "musique_pmu": "7m2a7m3m9aDaDa5a0a0a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 190595.0,
+      "nom": "INFIEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+        "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+          "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "ISIS DE POULINE-TULIPE DE POULINE-SINGALO",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "J.L. VERRIERE",
+      "proprietaire": "Mme Tania DALMAS",
+      "ferrure": "DP/PA",
+      "musique_pmu": "5a1aDa6a6a5aDa6a7a5a",
+      "sexe": "Femelle",
+      "age_ans": 8,
+      "gains_euros": 187375.0,
+      "nom": "ISIS DE POULINE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+        "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+          "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "JADE RENARDIER-DAISY CLOVER-ECU PIERJI",
+      "driver_jockey": "A. BARRIER",
+      "entraineur": "S.G. DUPONT",
+      "proprietaire": "Mme M. MORABITO",
+      "ferrure": "D4",
+      "musique_pmu": "0a0a1a6a8a1a2a1a(25)3a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 191695.0,
+      "nom": "JADE RENARDIER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+        "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+          "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "INSERT BOY-SECRETE GIRL-VILLAGE MYSTIC",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "Y. DREUX",
+      "proprietaire": "Y. DREUX",
+      "ferrure": "D4",
+      "musique_pmu": "Da1a2a1a1a1a0aDa1a1a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 183655.0,
+      "nom": "INSERT BOY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+        "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+          "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "JAG HAUFOR-SAISON D'HAUFOR-REAL DE LOU",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "CH. BIGEON",
+      "proprietaire": "Ecurie Christian BIGEON",
+      "ferrure": "D4",
+      "musique_pmu": "8a6aDa8a0a2a6aDa3a(25)",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 183245.0,
+      "nom": "JAG HAUFOR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+        "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+          "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "JACKPOT D'ORGUEIL-TZIGANE DE L'ITON-BOCCADOR DE SIMM",
+      "driver_jockey": "CH. MARTENS",
+      "entraineur": "Y. DESMET",
+      "proprietaire": "Y. DESMET",
+      "ferrure": "D4",
+      "musique_pmu": "5a8a4a7a8a3a0a5a4a0a",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 127600.0,
+      "nom": "JACKPOT D'ORGUEIL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+        "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+          "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "JOB DES LOUANGES-DIME DES LOUANGES-RODRIGO JET",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "CH. FLIRDEN",
+      "proprietaire": "J.M. CHABBERT",
+      "ferrure": "PA",
+      "musique_pmu": "9a9a5aDa3a5a2a2a6aDa",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 178270.0,
+      "nom": "JOB DES LOUANGES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+        "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C7/participants",
+          "capture_utc": "2026-12-06T06:05:27.338198+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

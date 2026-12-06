@@ -1,0 +1,550 @@
+{
+  "date": "2026-12-07",
+  "course": "R1C1",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "L'AMOUR",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 8404500,
+        "gainsVictoires": 6952500,
+        "gainsPlace": 1452000,
+        "gainsAnneeEnCours": 3851000,
+        "gainsAnneePrecedente": 2216000
+      }
+    },
+    {
+      "nom": "L'ENVIE D'HERFRAIE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 9922500,
+        "gainsVictoires": 4342500,
+        "gainsPlace": 5580000,
+        "gainsAnneeEnCours": 1494000,
+        "gainsAnneePrecedente": 5635000
+      }
+    },
+    {
+      "nom": "LUCKY MESLOIS",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 12660000,
+        "gainsVictoires": 7650000,
+        "gainsPlace": 5010000,
+        "gainsAnneeEnCours": 7815500,
+        "gainsAnneePrecedente": 4169500
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-06T06:05:13.154327+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "L'AMOUR-DIVINE PROVIDENCE-FABULOUS WOOD",
+      "driver_jockey": "N. BAZIRE",
+      "entraineur": "N. BAZIRE",
+      "proprietaire": "Ecurie HAZELAAR",
+      "musique_pmu": "9a1a1aDa7a5aDa(25)4aDa",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 84045.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "nom": "L'AMOUR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "L'ENVIE D'HERFRAIE-SILICE D'HERFRAIE-GU D'HERIPRE",
+      "driver_jockey": "CL. THOMAIN",
+      "entraineur": "CL. THOMAIN",
+      "proprietaire": "Ecurie du HARAS D'ERABLE",
+      "musique_pmu": "1a0a7a7a(25)4aDa2a4a1a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 99225.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "nom": "L'ENVIE D'HERFRAIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "LUCKY MESLOIS-ELITE MESLOISE-UHLAN DU VAL",
+      "driver_jockey": "G. GELORMINI",
+      "entraineur": "P. BELLOCHE",
+      "proprietaire": "Ecurie B",
+      "ferrure": "D4",
+      "musique_pmu": "4a2a1a9a0a1a1a9a3a1a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 126600.0,
+      "nom": "LUCKY MESLOIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "LOCO FLIGNY-DORIA FLIGNY-CAPTAIN SPARROW",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "Sté. Ent. Grégory THOREL",
+      "proprietaire": "Sté. Ent. Grégory THOREL",
+      "ferrure": "D4",
+      "musique_pmu": "5a7a1a0a8a0a1aDa6a1a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 126755.0,
+      "nom": "LOCO FLIGNY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "LIVANTO KALOUMA-ALTESSE FROMENTRO-FIFTY KALOUMA",
+      "driver_jockey": "A. BLONDEAU",
+      "entraineur": "A. BLONDEAU",
+      "proprietaire": "J. ANDT",
+      "musique_pmu": "6a4a6a2a0a2a0a3a(25)2a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 128025.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "nom": "LIVANTO KALOUMA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "LEGACY JIEL-TRINITY JIEL-FACE TIME BOURBON",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "J.L. DERSOIR",
+      "proprietaire": "Ecurie LUCK",
+      "ferrure": "D4",
+      "musique_pmu": "9aDaDa8a3a5a9aDa7a1a",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 135560.0,
+      "nom": "LEGACY JIEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "LERIKA DU CHENE-ELEA MADRIK-FOLLOW YOU",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "W. BIGEON",
+      "proprietaire": "Mme Y. GUEDJ",
+      "ferrure": "D4",
+      "musique_pmu": "2a6a6a4a4m1a6a6a(25)3a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 137660.0,
+      "nom": "LERIKA DU CHENE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "LAGNU MAG-ELISIONE MAG-SINGALO",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "B. BOURGOIN",
+      "proprietaire": "M. AGOSTINI",
+      "ferrure": "D4",
+      "musique_pmu": "1a6a0a6a9a7a8a8a0a0a",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 140450.0,
+      "nom": "LAGNU MAG",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "LUSANIO DE WARNOC-CUSANIA-ORLANDO VICI",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "J.M. CHAINEUX",
+      "proprietaire": "PH. DETAELLENAERE",
+      "ferrure": "D4",
+      "musique_pmu": "2a4a0a1aDa2a2a1a2a6a",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 141925.0,
+      "nom": "LUSANIO DE WARNOC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "LINNA DE VANDEL-VIGA DE VANDEL-NIKY",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "L.CL. ABRIVARD",
+      "proprietaire": "Ecurie LA TOUR DE VANDEL",
+      "ferrure": "DP/PA",
+      "musique_pmu": "Da1a1a2aDaDaDa4a1aDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 144575.0,
+      "nom": "LINNA DE VANDEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "LORD DE LOIRON-FUNDITURA MAG-ROYAL DREAM",
+      "driver_jockey": "CH. MARTENS",
+      "entraineur": "J.R. DELLIAUX",
+      "proprietaire": "Ecurie du DAMIER",
+      "ferrure": "D4",
+      "musique_pmu": "3a6a2a5aDa7a2a8aDa(25)",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 146230.0,
+      "nom": "LORD DE LOIRON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "LE BILLET VERT-QUE D'OSEILLE-CRISTAL MONEY",
+      "driver_jockey": "CL. DUVALDESTIN",
+      "entraineur": "TH. DUVALDESTIN",
+      "proprietaire": "Y. DESMET",
+      "ferrure": "D4",
+      "musique_pmu": "8a(25)2a9a8a9m8a3a2a4a",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 148885.0,
+      "nom": "LE BILLET VERT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "LADY BIRD JENILAT-COTKA JENILAT-BIRD PARKER",
+      "driver_jockey": "A. BARRIER",
+      "entraineur": "J.PH. RAFFEGEAU",
+      "proprietaire": "Ecurie ELEVAGE DU ROY",
+      "ferrure": "DP/PA",
+      "musique_pmu": "1a1a7aDa4aDaDa3a3a0a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 150050.0,
+      "nom": "LADY BIRD JENILAT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "LAMONT DU DOUET-MIMI L'ABEILLE-FADO DU CHENE",
+      "driver_jockey": "R. LAMY",
+      "entraineur": "N. BRIDAULT",
+      "proprietaire": "Ecurie BCC RACING",
+      "ferrure": "D4",
+      "musique_pmu": "0aDa3a4a3a3a5a7m7a7a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 150810.0,
+      "nom": "LAMONT DU DOUET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "LEADER DE JOUDES-NAMASTEE-EXPRESS JET",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "CH. MIRANDEL",
+      "proprietaire": "A. HIET",
+      "ferrure": "D4",
+      "musique_pmu": "3a9a1a2a5a1a8a4aDa(25)",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 152045.0,
+      "nom": "LEADER DE JOUDES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "16": {
+      "id_pmu": "LORD TURGOT-MILADY TURGOT-HAND DU VIVIER",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "M. ABRIVARD",
+      "proprietaire": "Ecurie TURGOT",
+      "ferrure": "D4",
+      "musique_pmu": "1a2a7a4a0a5aDa2a1a(25)",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 154210.0,
+      "nom": "LORD TURGOT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+        "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C1/participants",
+          "capture_utc": "2026-12-06T06:05:13.154327+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

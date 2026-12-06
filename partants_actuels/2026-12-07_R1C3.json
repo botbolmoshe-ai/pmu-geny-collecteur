@@ -1,0 +1,542 @@
+{
+  "date": "2026-12-07",
+  "course": "R1C3",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NARCISSE DE BLAY",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 968000,
+        "gainsVictoires": 0,
+        "gainsPlace": 968000,
+        "gainsAnneeEnCours": 943000,
+        "gainsAnneePrecedente": 25000
+      }
+    },
+    {
+      "nom": "NOTORIOUS ERCA",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 1092000,
+        "gainsVictoires": 675000,
+        "gainsPlace": 417000,
+        "gainsAnneeEnCours": 1092000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NEVADA HAUFOR",
+      "deferre": "PROTEGE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 1118500,
+        "gainsVictoires": 630000,
+        "gainsPlace": 488500,
+        "gainsAnneeEnCours": 1118500,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-06T06:05:16.991283+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NARCISSE DE BLAY-DIANE DE BLAY-VERY NICE MARCEAUX",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "A. DE VAUGIRAUD",
+      "proprietaire": "Mme N. VIEL-PIERRE",
+      "musique_pmu": "6a3a4aDa4a4a8a2aDa(25)",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 9680.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "nom": "NARCISSE DE BLAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NOTORIOUS ERCA-VASSILIA D'ORGERES-INVINCIBLE CASH",
+      "driver_jockey": "S. ERNAULT",
+      "entraineur": "S. ERNAULT",
+      "proprietaire": "Ecurie BG TROT",
+      "ferrure": "PA",
+      "musique_pmu": "6a1aDa2aDa(25)Da",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 10920.0,
+      "nom": "NOTORIOUS ERCA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NEVADA HAUFOR-BASTIA HAUFOR-CARAT WILLIAMS",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "CH. BIGEON",
+      "proprietaire": "Ecurie Christian BIGEON",
+      "ferrure": "P4",
+      "musique_pmu": "4a1a2a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 11185.0,
+      "nom": "NEVADA HAUFOR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NEVER D'AVE-EVIDENCE D'AVE-IMPRESSIONIST",
+      "driver_jockey": "A. BARRIER",
+      "entraineur": "P.A. RYNWALT-BOULARD",
+      "proprietaire": "P.A. RYNWALT-BOULARD",
+      "musique_pmu": "DaDaDa3aDa5aDa1aDa",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 12005.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "nom": "NEVER D'AVE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NARCISSO BELLO-EXQUISA BELLA-BOOSTER WINNER",
+      "driver_jockey": "M. LELIEVRE",
+      "entraineur": "LEO ABRIVARD",
+      "proprietaire": "Ecurie Léo ABRIVARD",
+      "musique_pmu": "4a1a4a3a0a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 12560.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "nom": "NARCISSO BELLO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NON STOP BOY-ALONG GIRL-ROYAL DREAM",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "Y. DREUX",
+      "proprietaire": "Y. DREUX",
+      "musique_pmu": "Da1a2a2a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 12575.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "nom": "NON STOP BOY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NARSEO-DONATELLA DE LOU-VILLAGE MYSTIC",
+      "driver_jockey": "T. PARTAIX",
+      "entraineur": "T. PARTAIX",
+      "proprietaire": "T. PARTAIX",
+      "ferrure": "PA",
+      "musique_pmu": "1a0aDa4a4a4a4aDa6aDa",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 12710.0,
+      "nom": "NARSEO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NEW CHAPTER-GREYLINE-READY CASH",
+      "driver_jockey": "J. DUBOIS",
+      "entraineur": "J. DUBOIS",
+      "proprietaire": "J. DUBOIS",
+      "musique_pmu": "DaDaDa1a1a(25)7a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 12720.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "nom": "NEW CHAPTER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NORMAN DE BLARY-ELEVATION-READY CASH",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "M. MOTTIER",
+      "proprietaire": "Stal CAMPUS RPF",
+      "ferrure": "PA",
+      "musique_pmu": "Da1a1aDmDaDaDaDaDa(25)",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 12950.0,
+      "nom": "NORMAN DE BLARY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NOOKER BERRY-BIMBO BERRY-HOOKER BERRY",
+      "driver_jockey": "F. GUERINEAU",
+      "entraineur": "G. LEFEBVRE",
+      "proprietaire": "G. LEFEBVRE",
+      "musique_pmu": "DaDa3a7a(25)3a2a3a4a8a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 13185.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "nom": "NOOKER BERRY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NECTAR DE MONTCEAU-TOSCANE PIERJI-ROC MESLOIS",
+      "driver_jockey": "G.A. POU POU",
+      "entraineur": "G.A. POU POU",
+      "proprietaire": "Ecurie Gabriel POU POU",
+      "musique_pmu": "8a2a6a9a6a8aDa1a5a6a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 13840.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "nom": "NECTAR DE MONTCEAU",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NEW BOOST-UNE ETOILE BLEUE-BOOSTER WINNER",
+      "driver_jockey": "Mme LANA HENRY",
+      "entraineur": "Y. HENRY",
+      "proprietaire": "Y. HENRY",
+      "musique_pmu": "1a1a3aDaDa",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 14250.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "nom": "NEW BOOST",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "NORRINGTON-BREIZH MABRO-CAPTAIN SPARROW",
+      "driver_jockey": "GUILLAUME MARTIN",
+      "entraineur": "H.E. BONDO",
+      "proprietaire": "Stall RITA",
+      "ferrure": "PA",
+      "musique_pmu": "2aDmDm1a2a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 14375.0,
+      "nom": "NORRINGTON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "NEW FRIEND-ARETHUSE-INVINCIBLE CASH",
+      "driver_jockey": "N. BAZIRE",
+      "entraineur": "N. BAZIRE",
+      "proprietaire": "Ecurie BREIZH D'ESPACE",
+      "musique_pmu": "8a3aDa8a3a8aDa1a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 14590.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "nom": "NEW FRIEND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "NUEVO MANNETOT-FURIA MANNETOT-GOSPEL PAT",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "CH.M. BRUNEAU",
+      "proprietaire": "Ecurie BRUNEAU",
+      "musique_pmu": "Da6a0aDa7a7aDa1aDa1a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 14630.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+          "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+        }
+      },
+      "nom": "NUEVO MANNETOT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026/R1/C3/participants",
+        "capture_utc": "2026-12-06T06:05:16.991283+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    }
+  }
+}

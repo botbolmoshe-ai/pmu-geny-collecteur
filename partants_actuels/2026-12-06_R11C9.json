@@ -1,0 +1,462 @@
+{
+  "date": "2026-12-06",
+  "course": "R11C9",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "JASMINE DES ETANGS",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 7504500,
+        "gainsVictoires": 3307500,
+        "gainsPlace": 4197000,
+        "gainsAnneeEnCours": 311000,
+        "gainsAnneePrecedente": 3244000
+      }
+    },
+    {
+      "nom": "ISEO PRIOR",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 7919500,
+        "gainsVictoires": 2925000,
+        "gainsPlace": 4994500,
+        "gainsAnneeEnCours": 398000,
+        "gainsAnneePrecedente": 1618000
+      }
+    },
+    {
+      "nom": "JOLI DE CONNEE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 8402000,
+        "gainsVictoires": 2092500,
+        "gainsPlace": 6309500,
+        "gainsAnneeEnCours": 1201000,
+        "gainsAnneePrecedente": 3993500
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-06T06:03:25.299399+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "JASMINE DES ETANGS-PRISTINE-SAXO DE VANDEL",
+      "driver_jockey": "A. DIBATISTA",
+      "entraineur": "A. LEBOURGEOIS",
+      "proprietaire": "P. LEBOURGEOIS",
+      "ferrure": "PA",
+      "musique_pmu": "0a0a5mDa4a3a0a5a9a(25)",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 75045.0,
+      "nom": "JASMINE DES ETANGS",
+      "statut_np": "PARTANT",
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "ISEO PRIOR-QUESTION PRIOR-OYONNAX",
+      "driver_jockey": "K. BOUQUET",
+      "entraineur": "CL. GUILLON",
+      "proprietaire": "CL. GUILLON",
+      "ferrure": "D4",
+      "musique_pmu": "6a3a4a0a4a9mDa8a9a2a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 79195.0,
+      "nom": "ISEO PRIOR",
+      "statut_np": "PARTANT",
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "JOLI DE CONNEE-PIANA DE CONNEE-SAPHIR D'HAUFOR",
+      "driver_jockey": "J. BEAUTRAIS",
+      "entraineur": "CH.A. MALLET",
+      "proprietaire": "Ecurie Christophe MALLET",
+      "musique_pmu": "5a2a7mDaDa8aDm5a8aDa",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 84020.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "nom": "JOLI DE CONNEE",
+      "statut_np": "PARTANT",
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "INSTAR JOKE-ULA DE BAUDRAIRIE-UNICLOVE",
+      "driver_jockey": "Mme J. STRANG",
+      "entraineur": "Mme J. STRANG",
+      "proprietaire": "Mme J. STRANG",
+      "musique_pmu": "8a0a7a0a3a0a1a9a8a8a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 84115.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "nom": "INSTAR JOKE",
+      "statut_np": "PARTANT",
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "IVOLI ZEUS-RACINE TIVOLI-GANYMEDE",
+      "driver_jockey": "E. NICOLAYSEN",
+      "entraineur": "E. NICOLAYSEN",
+      "proprietaire": "E. NICOLAYSEN",
+      "ferrure": "D4",
+      "musique_pmu": "4a6m5m0m6m6a8m0a0a(25)",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 84440.0,
+      "nom": "IVOLI ZEUS",
+      "statut_np": "PARTANT",
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "HADDOCK D'ECOUVES-PITCHOULINA DE LOU-RIEUSSEC",
+      "driver_jockey": "J. PIEPLU",
+      "entraineur": "L.M. DAVID",
+      "proprietaire": "Ecurie L.M. DAVID",
+      "ferrure": "D4",
+      "musique_pmu": "0a0a0a3a0a1a3aDa1a2a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 85500.0,
+      "nom": "HADDOCK D'ECOUVES",
+      "statut_np": "PARTANT",
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "JOHN ANGOT-STAR ANGOT-OURAGAN DE CELLAND",
+      "driver_jockey": "F. DURVILLE",
+      "entraineur": "D. KUMPEN",
+      "proprietaire": "D. KUMPEN",
+      "ferrure": "D4",
+      "musique_pmu": "9a0a0a3a2a6a8a0a5a5a",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 88492.0,
+      "nom": "JOHN ANGOT",
+      "statut_np": "PARTANT",
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "KIRA DE CAHOT-EGERIE DE CAHOT-UP AND QUICK",
+      "driver_jockey": "M. CAVANNA",
+      "entraineur": "CH. MIRANDEL",
+      "proprietaire": "Mickael CAVANNA",
+      "ferrure": "P4",
+      "musique_pmu": "6a3a5a1a0aDa2a6aDa0a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 90170.0,
+      "nom": "KIRA DE CAHOT",
+      "statut_np": "PARTANT",
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "KOWEIT DE CHENU-BONNE CITRONNADE-RODRIGO JET",
+      "driver_jockey": "Mlle A. BEAUCAMP",
+      "entraineur": "A. GUYARD",
+      "proprietaire": "A. GUYARD",
+      "musique_pmu": "7a0a0a8a7a4a0aDaDaDa",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 90690.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "nom": "KOWEIT DE CHENU",
+      "statut_np": "PARTANT",
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "HAUGAIN-QUEEN THORA-RAPIDE DU BOIS",
+      "driver_jockey": "F. TOUCHARD",
+      "entraineur": "C. MAROLLEAU",
+      "proprietaire": "C. MAROLLEAU",
+      "ferrure": "D4",
+      "musique_pmu": "8m0a6m8m9m0a5m0a0a9a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 70930.0,
+      "nom": "HAUGAIN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "JOYEUX DE L'INAM-DUCHESSE DE L'INAM-DISCOURS JOYEUX",
+      "driver_jockey": "K. GIRAUD",
+      "entraineur": "K. GIRAUD",
+      "proprietaire": "K. GIRAUD",
+      "ferrure": "D4",
+      "musique_pmu": "Dm0aDmDa5mDm9aDa3a7a",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 79310.0,
+      "nom": "JOYEUX DE L'INAM",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "KIRENE FLASH-SIRENE CASTELETS-UN MEC D'HERIPRE",
+      "driver_jockey": "A.P. HENRY",
+      "entraineur": "ET. LEFRANC",
+      "proprietaire": "A.P. HENRY",
+      "musique_pmu": "9a5a2a2a5a4a9a8a3a0a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 80875.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "nom": "KIRENE FLASH",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "KELLY D'ERABLE-SOIREE D'ERABLE-BIRD PARKER",
+      "driver_jockey": "B. MESLIN",
+      "entraineur": "CL. THOMAIN",
+      "proprietaire": "Ecurie du HARAS D'ERABLE",
+      "ferrure": "DA",
+      "musique_pmu": "6a1a0a0a1a7a7a6a8a0m",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 81860.0,
+      "nom": "KELLY D'ERABLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "JUDICIEUSE ZAILER-TIRELIRE ZAILER-TIEGO D'ETANG",
+      "driver_jockey": "E. GLORIA",
+      "entraineur": "E. GLORIA",
+      "proprietaire": "E. GLORIA",
+      "ferrure": "D4",
+      "musique_pmu": "0a0a9a0a8a8aDa6a2a4a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 82040.0,
+      "nom": "JUDICIEUSE ZAILER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "JULIANA DES LUCAS-PRINCESSE ROYALE-ROCKLYN",
+      "driver_jockey": "A. UNTERREINER",
+      "entraineur": "P.CH. JEAN",
+      "proprietaire": "P.CH. JEAN",
+      "ferrure": "DP/PA",
+      "musique_pmu": "Da8a3a2a0aDa6aDa3a5a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 87815.0,
+      "nom": "JULIANA DES LUCAS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+        "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/06122026/R11/C9/participants",
+          "capture_utc": "2026-12-06T06:03:25.299399+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
