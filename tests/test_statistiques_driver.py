@@ -4,11 +4,18 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from pmu_geny.statistiques_driver import ArchivesDriver
+from pmu_geny.statistiques_driver import ArchivesDriver, _identite_statistique
 from pmu_geny.sync_google_sheets import load_json
 
 
 class StatistiquesDriverTest(unittest.TestCase):
+    def test_abreviations_explicites_sans_alias(self):
+        self.assertIsNotNone(_identite_statistique('P.PH. PLOQUIN'))
+        self.assertEqual(_identite_statistique('P.PH. PLOQUIN'), _identite_statistique('P.-Ph. Ploquin'))
+        self.assertNotEqual(_identite_statistique('P.PH. PLOQUIN'), _identite_statistique('P. Ploquin'))
+        self.assertNotEqual(_identite_statistique('PH. BOUTIN'), _identite_statistique('Philippe Boutin'))
+
+
     def test_pmu_avant_course_et_affinite_geny_sans_fusion_d_identites(self):
         with TemporaryDirectory() as directory:
             cache = Path(directory)

@@ -19,6 +19,23 @@ LIBELLES = {
     'tandem_source': 'Cheval–driver · Source ou état',
 }
 NUMERIQUES = frozenset(LIBELLES) - {'tandem_source'}
+_CIVILITE = re.compile(r"^(?:m(?:me|lle)|mr)\.?\s+", re.IGNORECASE)
+_ABREV = re.compile(r"((?:[^\W\d_]{1,3}\.[\s-]*)+)\s*([^\W\d_]+.*)", re.IGNORECASE)
+
+
+def _identite_statistique(label):
+    """Accepte les préfixes abrégés explicites, par exemple Ph. ou P.-Ph."""
+    identity = identite_driver(label)
+    if identity or not isinstance(label, str):
+        return identity
+    match = _ABREV.fullmatch(_CIVILITE.sub('', label.strip()))
+    if match:
+        surname = identite_driver(f'X. {match[2]}')
+        if surname:
+            prefixes = tuple(re.findall(r"[^\W\d_]+", match[1].casefold()))
+            return 'abreviation', prefixes, surname[2]
+    return None
+
 
 
 class ArchivesDriver:
@@ -51,7 +68,7 @@ class ArchivesDriver:
                 continue
             rows = defaultdict(list)
             for number, horse in (participants.get('chevaux') or {}).items():
-                driver = identite_driver(horse.get('driver_jockey'))
+                driver = _identite_statistique(horse.get('driver_jockey'))
                 if driver and horse.get('statut_np') == statuses.get(number) == 'PARTANT':
                     rows[driver].append((horse.get('id_pmu'), number in {str(n) for n in podium}))
             for driver, engagements in rows.items():
@@ -68,7 +85,7 @@ class ArchivesDriver:
         depart = instant(course.get('depart'))
         if not discipline or not depart or course.get('priorite_metier') not in ('P1', 'P2'):
             return {}
-        driver = identite_driver(profil.get('driver_jockey'))
+        driver = _identite_statistique(profil.get('driver_jockey'))
         if not driver:
             return {'tandem_source': 'DRIVER_NON_IDENTIFIE'}
         cutoff = min(now, depart)
@@ -117,6 +134,6 @@ def _geny(lien, driver, discipline, cutoff, depart):
         if dates[day] != 1 or _discipline(row.get('discipline')) != discipline or _classement(rank) is None:
             continue
         label = row.get('driver_geny') or structurer(row.get('texte_source')).get('driver_geny')
-        if identite_driver(label) == driver:
+        if _identite_statistique(label) == driver:
             results.append(bool(re.fullmatch(r'[123](?:er|e|eme|ème)?', str(rank).strip().casefold())))
     return results
