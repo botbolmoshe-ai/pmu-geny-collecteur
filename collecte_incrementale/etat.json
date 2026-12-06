@@ -193615,7 +193615,21 @@
       "premier_depart_reunion_utc": "2026-12-07T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-07T00:07:45.984520+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-06T18:07:45.984535+00:00",
+        "statut": "ERREUR_NAVIGATION",
+        "motifs": [
+          "ERREUR_NAVIGATION",
+          "NOM_OU_IDENTIFIANT_FICHE_GENY_NON_CONFIRME"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": false,
+        "diagnostic": "resultats/incremental/2882259/1796580463110108373/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703055/partants-pronostics"
+      }
     },
     "2881455": {
       "nom": "NUEVO MANNETOT",
@@ -194727,13 +194741,13 @@
     }
   },
   "passage_utc": "2026-12-06T18:07:34.249206+00:00",
-  "maj_utc": "2026-12-06T18:07:39.826427+00:00",
+  "maj_utc": "2026-12-06T18:07:46.013569+00:00",
   "bilan": {
     "chevaux_suivis": 5284,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 36,
     "actualisations_en_attente": 4793
   },
@@ -195386,17 +195400,23 @@
   "sync_kpi_utc": "2026-12-06T14:41:35.416586+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-06T18:07:34.249206+00:00",
-    "controle_utc": "2026-12-06T18:07:39.826427+00:00",
+    "controle_utc": "2026-12-06T18:07:46.013569+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
-    "ressources_geny_servies_du_cache_http": 0,
+    "requetes_http_geny": 63,
+    "requetes_geny_par_ressource": {
+      "document": 2,
+      "stylesheet": 2,
+      "script": 52,
+      "font": 3,
+      "image": 4
+    },
+    "ressources_geny_servies_du_cache_http": 51,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 2.87,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
@@ -195412,7 +195432,7 @@
     "avis_geny_collectes": 0,
     "avis_geny_courses": {},
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AUCUNE_TENTATIVE",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
