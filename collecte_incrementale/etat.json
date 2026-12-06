@@ -190063,7 +190063,24 @@
       "premier_depart_reunion_utc": "2026-12-07T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "avis_geny_a_collecter": "STATUT_A_LIRE",
-      "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES"
+      "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-13T06:35:48.332629+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-06T06:35:48.332645+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-07_R1C1_2/1796538948332423322/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-06T06:35:48.144025+00:00",
+        "reprise_utc": "2026-12-13T06:35:48.332629+00:00"
+      }
     },
     "2026-12-07_R1C1_5": {
       "nom": "LIVANTO KALOUMA",
@@ -192082,13 +192099,13 @@
     }
   },
   "passage_utc": "2026-12-06T06:08:06.450192+00:00",
-  "maj_utc": "2026-12-06T06:35:45.350993+00:00",
+  "maj_utc": "2026-12-06T06:35:48.332685+00:00",
   "bilan": {
     "chevaux_suivis": 5170,
-    "tentatives_collecte": 13,
+    "tentatives_collecte": 14,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 13,
+    "collectes_rejetees": 14,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4466
   },
@@ -194383,7 +194400,7 @@
   "sync_kpi_utc": "2026-12-06T04:53:21.677354+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-06T06:08:06.450192+00:00",
-    "controle_utc": "2026-12-06T06:35:45.350993+00:00",
+    "controle_utc": "2026-12-06T06:35:48.332685+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
