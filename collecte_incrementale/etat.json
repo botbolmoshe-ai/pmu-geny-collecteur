@@ -191752,7 +191752,24 @@
       "premier_depart_reunion_utc": "2026-12-07T12:10:00+00:00",
       "preparation_pmu_ok": true,
       "avis_geny_a_collecter": "STATUT_A_LIRE",
-      "hippodrome_avis": "HIPPODROME BORDEAUX LE BOUSCAT"
+      "hippodrome_avis": "HIPPODROME BORDEAUX LE BOUSCAT",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-13T06:08:13.095751+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-06T06:08:13.095765+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-07_R8C6_10/1796537293094074428/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-06T06:08:12.903961+00:00",
+        "reprise_utc": "2026-12-13T06:08:13.095751+00:00"
+      }
     },
     "2026-12-07_R8C6_11": {
       "nom": "INEDIT DU PAVILLON",
@@ -191861,18 +191878,18 @@
     }
   },
   "passage_utc": "2026-12-06T06:08:06.450192+00:00",
-  "maj_utc": "2026-12-06T06:08:09.783405+00:00",
+  "maj_utc": "2026-12-06T06:08:13.095835+00:00",
   "bilan": {
     "chevaux_suivis": 5170,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4466
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -194162,7 +194179,7 @@
   "sync_kpi_utc": "2026-12-06T04:53:21.677354+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-06T06:08:06.450192+00:00",
-    "controle_utc": "2026-12-06T06:08:09.783405+00:00",
+    "controle_utc": "2026-12-06T06:08:13.095835+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
@@ -194188,7 +194205,7 @@
     "avis_geny_collectes": 0,
     "avis_geny_courses": {},
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AUCUNE_TENTATIVE",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "HORS_PHASE"
   },
