@@ -1,0 +1,2770 @@
+{
+  "revision_pmu_data": "5ad4018fcff85c6e7cccbc32abe7ded6a59315e9",
+  "arrete_utc": "2026-12-06T08:03:57+00:00",
+  "seuils_maturite": {
+    "PREPRODUCTION": {
+      "courses": 150,
+      "observations": 1500,
+      "prospectives": 30,
+      "completude": 0.8
+    },
+    "PRODUCTION": {
+      "courses": 300,
+      "observations": 3000,
+      "prospectives": 100,
+      "completude": 0.9
+    }
+  },
+  "modele_actif": {
+    "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
+    "verification_utc": "2026-12-06T07:36:53.493034+00:00",
+    "empreinte_entrainement": "9c369b31359cc7192bd1f819132139cf307e214dd72f7ca6dc8149ba930cf128",
+    "courses": 365,
+    "lignes": 4869,
+    "modele": "regression_logistique",
+    "promotion_production": false,
+    "schema": "pmu-podium-actif-v1",
+    "variables_modele": [
+      "courses_30j",
+      "courses_60j",
+      "courses_120j",
+      "podiums_30j",
+      "podiums_120j",
+      "victoires_120j",
+      "disqualifications_120j",
+      "score_forme",
+      "forme_30j",
+      "forme_ancien",
+      "jours_repos",
+      "distance_m",
+      "distance_ecart_m",
+      "aptitude_hippodrome",
+      "taux_podium_distance",
+      "nb_partants",
+      "meteo_pluie_mm",
+      "meteo_vent_kmh",
+      "meteo_temperature_c",
+      "meteo_humidite_pct",
+      "avis_experts_score",
+      "info_ecurie_score",
+      "driver_score",
+      "entraineur_score",
+      "pmu_score_direct",
+      "age_ans",
+      "gains_euros",
+      "sexe_male",
+      "sexe_femelle",
+      "sexe_hongre",
+      "ferrure_d4",
+      "ferrure_dp",
+      "ferrure_da",
+      "ferrure_p4",
+      "ferrure_pa",
+      "ferrure_pp",
+      "discipline_montee",
+      "forme_pmu_discipline",
+      "forme_geny_comparable",
+      "forme_ferrure_neutre",
+      "forme_ferrure_moderee",
+      "forme_ferrure_actuelle",
+      "chrono_comparable_mediane_sec_km",
+      "chrono_comparable_nb_sorties",
+      "tandem_podium_lisse",
+      "tandem_courses",
+      "avis_pmu_structure",
+      "position_autostart_absolue",
+      "depart_autostart",
+      "distance_autostart",
+      "position_autostart_relative",
+      "ligne_autostart",
+      "forme_geny_meme_depart",
+      "sorties_geny_meme_depart",
+      "recul_depart_m",
+      "est_crack",
+      "est_haut_potentiel",
+      "sorties_geny_comparables_120j",
+      "ferrures_historiques_comparees"
+    ],
+    "nature": "CANDIDAT_EXPERIMENTAL_NON_CALIBRE",
+    "evaluation": "A_MESURER_SUR_LES_PREVISIONS_FUTURES_ENREGISTREES",
+    "couverture_variables": {
+      "courses_30j": 1314,
+      "courses_60j": 1314,
+      "courses_120j": 1314,
+      "podiums_30j": 874,
+      "podiums_120j": 1179,
+      "victoires_120j": 1314,
+      "disqualifications_120j": 1314,
+      "score_forme": 1179,
+      "forme_30j": 874,
+      "forme_ancien": 1067,
+      "jours_repos": 1266,
+      "distance_m": 4869,
+      "distance_ecart_m": 1266,
+      "aptitude_hippodrome": 0,
+      "taux_podium_distance": 1192,
+      "nb_partants": 3547,
+      "meteo_pluie_mm": 1334,
+      "meteo_vent_kmh": 1334,
+      "meteo_temperature_c": 1334,
+      "meteo_humidite_pct": 1334,
+      "avis_experts_score": 0,
+      "info_ecurie_score": 0,
+      "driver_score": 1211,
+      "entraineur_score": 871,
+      "pmu_score_direct": 4725,
+      "age_ans": 4615,
+      "gains_euros": 4615,
+      "sexe_male": 4615,
+      "sexe_femelle": 4615,
+      "sexe_hongre": 4615,
+      "ferrure_d4": 3547,
+      "ferrure_dp": 3547,
+      "ferrure_da": 3547,
+      "ferrure_p4": 3547,
+      "ferrure_pa": 3547,
+      "ferrure_pp": 3547,
+      "discipline_montee": 3547,
+      "forme_pmu_discipline": 3326,
+      "forme_geny_comparable": 958,
+      "forme_ferrure_neutre": 1110,
+      "forme_ferrure_moderee": 1110,
+      "forme_ferrure_actuelle": 1110,
+      "chrono_comparable_mediane_sec_km": 297,
+      "chrono_comparable_nb_sorties": 297,
+      "tandem_podium_lisse": 28,
+      "tandem_courses": 28,
+      "avis_pmu_structure": 0,
+      "position_autostart_absolue": 687,
+      "depart_autostart": 784,
+      "distance_autostart": 784,
+      "position_autostart_relative": 340,
+      "ligne_autostart": 340,
+      "forme_geny_meme_depart": 145,
+      "sorties_geny_meme_depart": 145,
+      "recul_depart_m": 2532,
+      "est_crack": 737,
+      "est_haut_potentiel": 737,
+      "sorties_geny_comparables_120j": 1172,
+      "ferrures_historiques_comparees": 1022
+    },
+    "entrainement_utc": "2026-12-05T18:50:14.058253+00:00",
+    "dernier_label_entrainement_utc": "2026-12-05T17:47:12.491773+00:00",
+    "fichier_modele": "ml/modeles_experimentaux/9c369b31359cc7192bd1f819132139cf307e214dd72f7ca6dc8149ba930cf128/modele.joblib",
+    "sha256_modele": "c206b4899b55d474ee8e89653fb0edd9ef594d864133c52d76f8a974048de454",
+    "execution": "DONNEES_INCHANGEES"
+  },
+  "modele_promu_present": false,
+  "candidat_existant": {
+    "sha256": "1c608ef94558dd7dc343ca516b4e06cf760e2b120e6d622affe6eefec2298da3",
+    "bilan_cycle": {
+      "courses": 106,
+      "completude": 0.9209459459459459,
+      "moyenne_ml": 0.9622641509433962,
+      "moyenne_direct": 0.9433962264150944,
+      "taux_3_sur_3_ml": 0.018867924528301886,
+      "taux_3_sur_3_direct": 0.0,
+      "taux_au_moins_2_sur_3_ml": 0.2358490566037736,
+      "taux_au_moins_2_sur_3_direct": 0.2169811320754717,
+      "comparaison": {
+        "courses": 106,
+        "ecart_moyen": 0.018867924528301886,
+        "ic95_bootstrap_par_course": [
+          -0.16037735849056603,
+          0.19811320754716982
+        ]
+      }
+    },
+    "bilan_podium_definitif": {
+      "courses": 106,
+      "completude": 0.9209459459459459,
+      "moyenne_ml": 0.9622641509433962,
+      "moyenne_direct": 0.9433962264150944,
+      "taux_3_sur_3_ml": 0.018867924528301886,
+      "taux_3_sur_3_direct": 0.0,
+      "taux_au_moins_2_sur_3_ml": 0.2358490566037736,
+      "taux_au_moins_2_sur_3_direct": 0.2169811320754717,
+      "comparaison": {
+        "courses": 106,
+        "ecart_moyen": 0.018867924528301886,
+        "ic95_bootstrap_par_course": [
+          -0.16037735849056603,
+          0.19811320754716982
+        ]
+      }
+    }
+  },
+  "diagnostic_parseurs": {
+    "usage": "DIAGNOSTIC_PARSEURS_HORS_PREVISION_ET_APPRENTISSAGE",
+    "programme": {
+      "courses": 424,
+      "autostart_ancien": 89,
+      "autostart_qualifie": 89,
+      "parcours_explicite": 166,
+      "classe_explicite": 240,
+      "groupe_explicite": 17
+    },
+    "geny_relectures_identiques": {
+      "partants_apparies": 1259,
+      "aptitude_hippodrome_renseigne": 0,
+      "aptitude_hippodrome_normalisee_renseigne": 770,
+      "aptitude_hippodrome_normalisee_valeur_modifiee": 0,
+      "disqualifications_120j_renseigne": 1259,
+      "disqualifications_120j_documentees_renseigne": 1127,
+      "disqualifications_120j_documentees_valeur_modifiee": 2
+    }
+  },
+  "captures": {
+    "fichiers": 369,
+    "courses_admises_par_cycle": 365,
+    "lignes_admises_par_cycle": 4869,
+    "courses_qualifiantes": 266,
+    "couverture_maturite": {
+      "observations": 3547,
+      "completes": 3326,
+      "completude": 0.9376938257682549,
+      "criteres": {
+        "Forme PMU": 3326,
+        "Historique comparable": 958,
+        "Distance": 3547,
+        "Discipline": 3547,
+        "Ferrure sourcée": 3547,
+        "Âge": 3547,
+        "Sexe": 3547,
+        "Gains": 3547,
+        "Driver": 1211,
+        "Entraîneur": 871,
+        "Tandem cheval-driver": 28,
+        "Comparaison ferrures historiques": 1110,
+        "Avis PMU structuré": 0
+      }
+    }
+  },
+  "publications": {
+    "COURANT": {
+      "bilan": {
+        "courses": 142,
+        "direct": {
+          "courses": 142,
+          "chevaux_retrouves": 150,
+          "moyenne": 1.056338028169014,
+          "au_moins_2_sur_3": 38,
+          "exact_3_sur_3": 3,
+          "distribution": {
+            "0": 33,
+            "1": 71,
+            "2": 35,
+            "3": 3
+          },
+          "gagnant_dans_top3": 64,
+          "gagnant_en_tete": 25
+        },
+        "ml": {
+          "courses": 142,
+          "chevaux_retrouves": 145,
+          "moyenne": 1.0211267605633803,
+          "au_moins_2_sur_3": 38,
+          "exact_3_sur_3": 3,
+          "distribution": {
+            "0": 38,
+            "1": 66,
+            "2": 35,
+            "3": 3
+          },
+          "gagnant_dans_top3": 60,
+          "gagnant_en_tete": 29
+        },
+        "ecart_apparie": {
+          "courses": 142,
+          "ecart_moyen": -0.035211267605633804,
+          "ic95_bootstrap_par_course": [
+            -0.1619718309859155,
+            0.09154929577464789
+          ]
+        }
+      },
+      "rejets": {
+        "PODIUM_DEFINITIF_NON_PROUVE": 23,
+        "RELECTURE_SHEETS_NON_PROUVEE": 38,
+        "LISTES_CLASSEES_DIFFERENTES": 56,
+        "HORS_PERIMETRE_P1_P2": 25
+      },
+      "courses_avec_schema_et_entrees": 109,
+      "empreintes_avec_schema_et_entrees": 13
+    },
+    "H2": {
+      "bilan": {
+        "courses": 100,
+        "direct": {
+          "courses": 100,
+          "chevaux_retrouves": 106,
+          "moyenne": 1.06,
+          "au_moins_2_sur_3": 27,
+          "exact_3_sur_3": 2,
+          "distribution": {
+            "0": 23,
+            "1": 50,
+            "2": 25,
+            "3": 2
+          },
+          "gagnant_dans_top3": 48,
+          "gagnant_en_tete": 15
+        },
+        "ml": {
+          "courses": 100,
+          "chevaux_retrouves": 95,
+          "moyenne": 0.95,
+          "au_moins_2_sur_3": 23,
+          "exact_3_sur_3": 1,
+          "distribution": {
+            "0": 29,
+            "1": 48,
+            "2": 22,
+            "3": 1
+          },
+          "gagnant_dans_top3": 43,
+          "gagnant_en_tete": 21
+        },
+        "ecart_apparie": {
+          "courses": 100,
+          "ecart_moyen": -0.11,
+          "ic95_bootstrap_par_course": [
+            -0.26,
+            0.04
+          ]
+        }
+      },
+      "rejets": {
+        "PODIUM_DEFINITIF_NON_PROUVE": 23,
+        "RELECTURE_SHEETS_NON_PROUVEE": 21,
+        "LISTES_CLASSEES_DIFFERENTES": 38,
+        "HORS_PERIMETRE_P1_P2": 23,
+        "COURSE_INCOHERENTE": 23,
+        "JALON_NON_PUBLIE": 1
+      },
+      "courses_avec_schema_et_entrees": 94,
+      "empreintes_avec_schema_et_entrees": 10
+    },
+    "H1": {
+      "bilan": {
+        "courses": 1,
+        "direct": {
+          "courses": 1,
+          "chevaux_retrouves": 0,
+          "moyenne": 0.0,
+          "au_moins_2_sur_3": 0,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 1
+          },
+          "gagnant_dans_top3": 0,
+          "gagnant_en_tete": 0
+        },
+        "ml": {
+          "courses": 1,
+          "chevaux_retrouves": 0,
+          "moyenne": 0.0,
+          "au_moins_2_sur_3": 0,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 1
+          },
+          "gagnant_dans_top3": 0,
+          "gagnant_en_tete": 0
+        },
+        "ecart_apparie": {
+          "courses": 1,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "rejets": {
+        "PODIUM_DEFINITIF_NON_PROUVE": 23,
+        "RELECTURE_SHEETS_NON_PROUVEE": 19,
+        "COURSE_INCOHERENTE": 7
+      },
+      "courses_avec_schema_et_entrees": 0,
+      "empreintes_avec_schema_et_entrees": 0
+    },
+    "H3": {
+      "bilan": {
+        "courses": 69,
+        "direct": {
+          "courses": 69,
+          "chevaux_retrouves": 73,
+          "moyenne": 1.0579710144927537,
+          "au_moins_2_sur_3": 18,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 14,
+            "1": 37,
+            "2": 18
+          },
+          "gagnant_dans_top3": 35,
+          "gagnant_en_tete": 11
+        },
+        "ml": {
+          "courses": 69,
+          "chevaux_retrouves": 65,
+          "moyenne": 0.9420289855072463,
+          "au_moins_2_sur_3": 16,
+          "exact_3_sur_3": 1,
+          "distribution": {
+            "0": 21,
+            "1": 32,
+            "2": 15,
+            "3": 1
+          },
+          "gagnant_dans_top3": 35,
+          "gagnant_en_tete": 17
+        },
+        "ecart_apparie": {
+          "courses": 69,
+          "ecart_moyen": -0.11594202898550725,
+          "ic95_bootstrap_par_course": [
+            -0.2898550724637681,
+            0.043478260869565216
+          ]
+        }
+      },
+      "rejets": {
+        "COURSE_INCOHERENTE": 8,
+        "HORS_PERIMETRE_P1_P2": 20,
+        "LISTES_CLASSEES_DIFFERENTES": 32,
+        "JALON_NON_PUBLIE": 1
+      },
+      "courses_avec_schema_et_entrees": 69,
+      "empreintes_avec_schema_et_entrees": 9
+    }
+  },
+  "rejeu": {
+    "nature": "REJEU_HORS_ECHANTILLON_SANS_PROMOTION",
+    "debut_test_final": "2026-12-04",
+    "courses_admissibles": 235,
+    "dependances": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.7.2",
+      "lightgbm": "4.6.0"
+    },
+    "statuts_criteres_candidats": {
+      "criteres_qualifies_combines": "EVALUE",
+      "candidat_engagement_relatif": "DONNEES_HORODATEES_INSUFFISANTES",
+      "candidat_hippodrome": "EVALUE",
+      "candidat_disqualifications": "EVALUE",
+      "candidat_niveau_course": "EVALUE",
+      "candidat_piste": "EVALUE",
+      "candidat_autostart": "EVALUE"
+    },
+    "rejets_par_motif": {
+      "PODIUM_DEFINITIF_NON_PROUVE": 105,
+      "CAPTURE_OU_ARRIVEE_NON_ADMISSIBLE": 29
+    },
+    "variantes": {
+      "actif_reentraine": {
+        "courses": 161,
+        "chevaux_retrouves": 165,
+        "moyenne": 1.0248447204968945,
+        "au_moins_2_sur_3": 37,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 33,
+          "1": 91,
+          "2": 37
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.012422360248447204,
+          "ic95_bootstrap_par_course": [
+            -0.049689440993788817,
+            0.024844720496894408
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.1686746987951807,
+            0.1686746987951807
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 35,
+          "moyenne": 1.25,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 4,
+            "1": 13,
+            "2": 11
+          },
+          "calibration": {
+            "n": 401,
+            "brier": 0.16097108731217996,
+            "log_loss": 0.5000818130902733,
+            "fiabilite": [
+              {
+                "intervalle": [
+                  0.1,
+                  0.2
+                ],
+                "n": 123,
+                "score_moyen": 0.18699113169298162,
+                "frequence_podium": 0.11382113821138211
+              },
+              {
+                "intervalle": [
+                  0.2,
+                  0.3
+                ],
+                "n": 277,
+                "score_moyen": 0.23551119653522856,
+                "frequence_podium": 0.2490974729241877
+              },
+              {
+                "intervalle": [
+                  0.3,
+                  0.4
+                ],
+                "n": 1,
+                "score_moyen": 0.3023244918255059,
+                "frequence_podium": 1.0
+              }
+            ]
+          },
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              -0.10714285714285714,
+              0.10714285714285714
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.1,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.6
+            ]
+          }
+        }
+      },
+      "forme_pmu_capture": {
+        "courses": 137,
+        "chevaux_retrouves": 140,
+        "moyenne": 1.0218978102189782,
+        "au_moins_2_sur_3": 34,
+        "exact_3_sur_3": 4,
+        "distribution": {
+          "0": 35,
+          "1": 68,
+          "2": 30,
+          "3": 4
+        },
+        "ecart_reference": {
+          "courses": 137,
+          "ecart_moyen": -0.0364963503649635,
+          "ic95_bootstrap_par_course": [
+            -0.17518248175182483,
+            0.10218978102189781
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 80,
+          "ecart_moyen": -0.1,
+          "ic95_bootstrap_par_course": [
+            -0.2,
+            0.0
+          ]
+        },
+        "test_final": {
+          "courses": 23,
+          "chevaux_retrouves": 24,
+          "moyenne": 1.0434782608695652,
+          "au_moins_2_sur_3": 6,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 5,
+            "1": 12,
+            "2": 6
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 23,
+            "ecart_moyen": -0.13043478260869565,
+            "ic95_bootstrap_par_course": [
+              -0.5217391304347826,
+              0.2608695652173913
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 19,
+            "ecart_moyen": -0.15789473684210525,
+            "ic95_bootstrap_par_course": [
+              -0.3684210526315789,
+              0.05263157894736842
+            ]
+          }
+        }
+      },
+      "hybride_forme_capture": {
+        "courses": 137,
+        "chevaux_retrouves": 155,
+        "moyenne": 1.1313868613138687,
+        "au_moins_2_sur_3": 43,
+        "exact_3_sur_3": 2,
+        "distribution": {
+          "0": 27,
+          "1": 67,
+          "2": 41,
+          "3": 2
+        },
+        "ecart_reference": {
+          "courses": 137,
+          "ecart_moyen": 0.072992700729927,
+          "ic95_bootstrap_par_course": [
+            -0.014598540145985401,
+            0.16058394160583941
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 80,
+          "ecart_moyen": 0.0875,
+          "ic95_bootstrap_par_course": [
+            -0.0625,
+            0.2375
+          ]
+        },
+        "test_final": {
+          "courses": 23,
+          "chevaux_retrouves": 28,
+          "moyenne": 1.2173913043478262,
+          "au_moins_2_sur_3": 9,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 4,
+            "1": 10,
+            "2": 9
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 23,
+            "ecart_moyen": 0.043478260869565216,
+            "ic95_bootstrap_par_course": [
+              -0.17391304347826086,
+              0.2608695652173913
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 19,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              -0.3684210526315789,
+              0.3684210526315789
+            ]
+          }
+        }
+      },
+      "logistique_reference": {
+        "courses": 161,
+        "chevaux_retrouves": 167,
+        "moyenne": 1.0372670807453417,
+        "au_moins_2_sur_3": 37,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 31,
+          "1": 93,
+          "2": 37
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            0.0,
+            0.0
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.1686746987951807,
+            0.1686746987951807
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 35,
+          "moyenne": 1.25,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 4,
+            "1": 13,
+            "2": 11
+          },
+          "calibration": {
+            "n": 401,
+            "brier": 0.1609200621814464,
+            "log_loss": 0.49999630827606384,
+            "fiabilite": [
+              {
+                "intervalle": [
+                  0.1,
+                  0.2
+                ],
+                "n": 117,
+                "score_moyen": 0.18765411462114778,
+                "frequence_podium": 0.1111111111111111
+              },
+              {
+                "intervalle": [
+                  0.2,
+                  0.3
+                ],
+                "n": 283,
+                "score_moyen": 0.23571193170770577,
+                "frequence_podium": 0.24734982332155478
+              },
+              {
+                "intervalle": [
+                  0.3,
+                  0.4
+                ],
+                "n": 1,
+                "score_moyen": 0.30075980022523086,
+                "frequence_podium": 1.0
+              }
+            ]
+          },
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              0.0,
+              0.0
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.1,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.55
+            ]
+          }
+        }
+      },
+      "gradient_boosting_reference": {
+        "courses": 161,
+        "chevaux_retrouves": 138,
+        "moyenne": 0.8571428571428571,
+        "au_moins_2_sur_3": 28,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 51,
+          "1": 82,
+          "2": 28
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.18012422360248448,
+          "ic95_bootstrap_par_course": [
+            -0.30434782608695654,
+            -0.062111801242236024
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": -0.21686746987951808,
+          "ic95_bootstrap_par_course": [
+            -0.40963855421686746,
+            -0.012048192771084338
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 22,
+          "moyenne": 0.7857142857142857,
+          "au_moins_2_sur_3": 8,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 14,
+            "1": 6,
+            "2": 8
+          },
+          "calibration": {
+            "n": 401,
+            "brier": 0.16458110384774857,
+            "log_loss": 0.5103105970522465,
+            "fiabilite": [
+              {
+                "intervalle": [
+                  0.1,
+                  0.2
+                ],
+                "n": 12,
+                "score_moyen": 0.19925520993032916,
+                "frequence_podium": 0.16666666666666666
+              },
+              {
+                "intervalle": [
+                  0.2,
+                  0.3
+                ],
+                "n": 389,
+                "score_moyen": 0.215473970296881,
+                "frequence_podium": 0.21079691516709512
+              }
+            ]
+          },
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": -0.4642857142857143,
+            "ic95_bootstrap_par_course": [
+              -0.7857142857142857,
+              -0.10714285714285714
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": -0.45,
+            "ic95_bootstrap_par_course": [
+              -0.85,
+              -0.048750000000018195
+            ]
+          }
+        }
+      },
+      "geny_combinees": {
+        "courses": 161,
+        "chevaux_retrouves": 161,
+        "moyenne": 1.0,
+        "au_moins_2_sur_3": 34,
+        "exact_3_sur_3": 2,
+        "distribution": {
+          "0": 36,
+          "1": 91,
+          "2": 32,
+          "3": 2
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.037267080745341616,
+          "ic95_bootstrap_par_course": [
+            -0.09316770186335403,
+            0.012577639751550535
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": -0.04819277108433735,
+          "ic95_bootstrap_par_course": [
+            -0.21686746987951808,
+            0.12048192771084337
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 35,
+          "moyenne": 1.25,
+          "au_moins_2_sur_3": 9,
+          "exact_3_sur_3": 2,
+          "distribution": {
+            "0": 4,
+            "1": 15,
+            "2": 7,
+            "3": 2
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              -0.17857142857142858,
+              0.17857142857142858
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.05,
+            "ic95_bootstrap_par_course": [
+              -0.4,
+              0.5
+            ]
+          }
+        }
+      },
+      "avec_geny_forme_parcours": {
+        "courses": 161,
+        "chevaux_retrouves": 167,
+        "moyenne": 1.0372670807453417,
+        "au_moins_2_sur_3": 37,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 32,
+          "1": 92,
+          "2": 36,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.031055900621118012,
+            0.031055900621118012
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.012048192771084338,
+          "ic95_bootstrap_par_course": [
+            -0.1566265060240964,
+            0.18072289156626506
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 36,
+          "moyenne": 1.2857142857142858,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 1,
+          "distribution": {
+            "0": 4,
+            "1": 13,
+            "2": 10,
+            "3": 1
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.03571428571428571,
+            "ic95_bootstrap_par_course": [
+              0.0,
+              0.10714285714285714
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.15,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.65
+            ]
+          }
+        }
+      },
+      "avec_geny_forme_autostart": {
+        "courses": 161,
+        "chevaux_retrouves": 166,
+        "moyenne": 1.031055900621118,
+        "au_moins_2_sur_3": 36,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 31,
+          "1": 94,
+          "2": 36
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.006211180124223602,
+          "ic95_bootstrap_par_course": [
+            -0.037267080745341616,
+            0.024844720496894408
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.1686746987951807,
+            0.1686746987951807
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 34,
+          "moyenne": 1.2142857142857142,
+          "au_moins_2_sur_3": 10,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 4,
+            "1": 14,
+            "2": 10
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": -0.03571428571428571,
+            "ic95_bootstrap_par_course": [
+              -0.10714285714285714,
+              0.0
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.05,
+            "ic95_bootstrap_par_course": [
+              -0.4,
+              0.5
+            ]
+          }
+        }
+      },
+      "avec_geny_forme_tandem": {
+        "courses": 161,
+        "chevaux_retrouves": 165,
+        "moyenne": 1.0248447204968945,
+        "au_moins_2_sur_3": 35,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 32,
+          "1": 94,
+          "2": 34,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.012422360248447204,
+          "ic95_bootstrap_par_course": [
+            -0.055900621118012424,
+            0.031055900621118012
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": -0.024096385542168676,
+          "ic95_bootstrap_par_course": [
+            -0.18072289156626506,
+            0.13253012048192772
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 33,
+          "moyenne": 1.1785714285714286,
+          "au_moins_2_sur_3": 9,
+          "exact_3_sur_3": 1,
+          "distribution": {
+            "0": 5,
+            "1": 14,
+            "2": 8,
+            "3": 1
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": -0.07142857142857142,
+            "ic95_bootstrap_par_course": [
+              -0.21428571428571427,
+              0.07142857142857142
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              -0.4,
+              0.4
+            ]
+          }
+        }
+      },
+      "avec_geny_chrono_parcours": {
+        "courses": 161,
+        "chevaux_retrouves": 167,
+        "moyenne": 1.0372670807453417,
+        "au_moins_2_sur_3": 36,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 30,
+          "1": 95,
+          "2": 36
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.024844720496894408,
+            0.024844720496894408
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.1566265060240964,
+            0.1566265060240964
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 35,
+          "moyenne": 1.25,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 4,
+            "1": 13,
+            "2": 11
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              0.0,
+              0.0
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.1,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.55
+            ]
+          }
+        }
+      },
+      "avec_geny_forme_niveau": {
+        "courses": 161,
+        "chevaux_retrouves": 166,
+        "moyenne": 1.031055900621118,
+        "au_moins_2_sur_3": 39,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 35,
+          "1": 87,
+          "2": 38,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.006211180124223602,
+          "ic95_bootstrap_par_course": [
+            -0.049689440993788817,
+            0.037267080745341616
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": -0.03614457831325301,
+          "ic95_bootstrap_par_course": [
+            -0.1927710843373494,
+            0.13253012048192772
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 37,
+          "moyenne": 1.3214285714285714,
+          "au_moins_2_sur_3": 12,
+          "exact_3_sur_3": 1,
+          "distribution": {
+            "0": 4,
+            "1": 12,
+            "2": 11,
+            "3": 1
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.07142857142857142,
+            "ic95_bootstrap_par_course": [
+              -0.07142857142857142,
+              0.21428571428571427
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.1,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.55
+            ]
+          }
+        }
+      },
+      "avec_est_crack": {
+        "courses": 161,
+        "chevaux_retrouves": 165,
+        "moyenne": 1.0248447204968945,
+        "au_moins_2_sur_3": 37,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 33,
+          "1": 91,
+          "2": 37
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.012422360248447204,
+          "ic95_bootstrap_par_course": [
+            -0.049689440993788817,
+            0.024844720496894408
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.1686746987951807,
+            0.1686746987951807
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 35,
+          "moyenne": 1.25,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 4,
+            "1": 13,
+            "2": 11
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              -0.10714285714285714,
+              0.10714285714285714
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.1,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.6
+            ]
+          }
+        }
+      },
+      "avec_est_haut_potentiel": {
+        "courses": 161,
+        "chevaux_retrouves": 165,
+        "moyenne": 1.0248447204968945,
+        "au_moins_2_sur_3": 37,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 33,
+          "1": 91,
+          "2": 37
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.012422360248447204,
+          "ic95_bootstrap_par_course": [
+            -0.049689440993788817,
+            0.024844720496894408
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.1686746987951807,
+            0.1686746987951807
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 35,
+          "moyenne": 1.25,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 4,
+            "1": 13,
+            "2": 11
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              -0.10714285714285714,
+              0.10714285714285714
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.1,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.6
+            ]
+          }
+        }
+      },
+      "sans_forme_reg_parcours": {
+        "courses": 161,
+        "chevaux_retrouves": 149,
+        "moyenne": 0.9254658385093167,
+        "au_moins_2_sur_3": 28,
+        "exact_3_sur_3": 4,
+        "distribution": {
+          "0": 44,
+          "1": 89,
+          "2": 24,
+          "3": 4
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.11180124223602485,
+          "ic95_bootstrap_par_course": [
+            -0.21739130434782608,
+            -0.006211180124223602
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": -0.060240963855421686,
+          "ic95_bootstrap_par_course": [
+            -0.24096385542168675,
+            0.13253012048192772
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 32,
+          "moyenne": 1.1428571428571428,
+          "au_moins_2_sur_3": 9,
+          "exact_3_sur_3": 2,
+          "distribution": {
+            "0": 7,
+            "1": 12,
+            "2": 7,
+            "3": 2
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": -0.10714285714285714,
+            "ic95_bootstrap_par_course": [
+              -0.35714285714285715,
+              0.14285714285714285
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              -0.45,
+              0.45
+            ]
+          }
+        }
+      },
+      "sans_chronos": {
+        "courses": 161,
+        "chevaux_retrouves": 167,
+        "moyenne": 1.0372670807453417,
+        "au_moins_2_sur_3": 39,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 34,
+          "1": 88,
+          "2": 38,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.043478260869565216,
+            0.043478260869565216
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.012048192771084338,
+          "ic95_bootstrap_par_course": [
+            -0.1566265060240964,
+            0.18072289156626506
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 34,
+          "moyenne": 1.2142857142857142,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 5,
+            "1": 12,
+            "2": 11
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": -0.03571428571428571,
+            "ic95_bootstrap_par_course": [
+              -0.10714285714285714,
+              0.0
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.05,
+            "ic95_bootstrap_par_course": [
+              -0.4,
+              0.5
+            ]
+          }
+        }
+      },
+      "sans_engagement": {
+        "courses": 161,
+        "chevaux_retrouves": 168,
+        "moyenne": 1.0434782608695652,
+        "au_moins_2_sur_3": 41,
+        "exact_3_sur_3": 4,
+        "distribution": {
+          "0": 38,
+          "1": 82,
+          "2": 37,
+          "3": 4
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": 0.006211180124223602,
+          "ic95_bootstrap_par_course": [
+            -0.062111801242236024,
+            0.07453416149068323
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.024096385542168676,
+          "ic95_bootstrap_par_course": [
+            -0.14457831325301204,
+            0.1927710843373494
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 33,
+          "moyenne": 1.1785714285714286,
+          "au_moins_2_sur_3": 9,
+          "exact_3_sur_3": 1,
+          "distribution": {
+            "0": 5,
+            "1": 14,
+            "2": 8,
+            "3": 1
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": -0.07142857142857142,
+            "ic95_bootstrap_par_course": [
+              -0.21428571428571427,
+              0.07142857142857142
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.05,
+            "ic95_bootstrap_par_course": [
+              -0.45,
+              0.55
+            ]
+          }
+        }
+      },
+      "sans_depart": {
+        "courses": 161,
+        "chevaux_retrouves": 165,
+        "moyenne": 1.0248447204968945,
+        "au_moins_2_sur_3": 40,
+        "exact_3_sur_3": 2,
+        "distribution": {
+          "0": 38,
+          "1": 83,
+          "2": 38,
+          "3": 2
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.012422360248447204,
+          "ic95_bootstrap_par_course": [
+            -0.08074534161490683,
+            0.055900621118012424
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": -0.024096385542168676,
+          "ic95_bootstrap_par_course": [
+            -0.18072289156626506,
+            0.14457831325301204
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 35,
+          "moyenne": 1.25,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 4,
+            "1": 13,
+            "2": 11
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              -0.17857142857142858,
+              0.17857142857142858
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.1,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.6
+            ]
+          }
+        }
+      },
+      "sans_ferrures": {
+        "courses": 161,
+        "chevaux_retrouves": 158,
+        "moyenne": 0.9813664596273292,
+        "au_moins_2_sur_3": 35,
+        "exact_3_sur_3": 2,
+        "distribution": {
+          "0": 40,
+          "1": 86,
+          "2": 33,
+          "3": 2
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.055900621118012424,
+          "ic95_bootstrap_par_course": [
+            -0.14285714285714285,
+            0.024844720496894408
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": -0.03614457831325301,
+          "ic95_bootstrap_par_course": [
+            -0.1927710843373494,
+            0.13253012048192772
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 30,
+          "moyenne": 1.0714285714285714,
+          "au_moins_2_sur_3": 10,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 8,
+            "1": 10,
+            "2": 10
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": -0.17857142857142858,
+            "ic95_bootstrap_par_course": [
+              -0.39285714285714285,
+              0.03571428571428571
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": -0.05,
+            "ic95_bootstrap_par_course": [
+              -0.5,
+              0.4
+            ]
+          }
+        }
+      },
+      "sans_intervenants": {
+        "courses": 161,
+        "chevaux_retrouves": 158,
+        "moyenne": 0.9813664596273292,
+        "au_moins_2_sur_3": 34,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 37,
+          "1": 90,
+          "2": 34
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.055900621118012424,
+          "ic95_bootstrap_par_course": [
+            -0.12422360248447205,
+            0.012422360248447204
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": -0.060240963855421686,
+          "ic95_bootstrap_par_course": [
+            -0.2289156626506024,
+            0.10843373493975904
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 31,
+          "moyenne": 1.1071428571428572,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 8,
+            "1": 9,
+            "2": 11
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": -0.14285714285714285,
+            "ic95_bootstrap_par_course": [
+              -0.35714285714285715,
+              0.07142857142857142
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": -0.1,
+            "ic95_bootstrap_par_course": [
+              -0.55,
+              0.4
+            ]
+          }
+        }
+      },
+      "sans_disqualifications": {
+        "courses": 161,
+        "chevaux_retrouves": 168,
+        "moyenne": 1.0434782608695652,
+        "au_moins_2_sur_3": 38,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 32,
+          "1": 91,
+          "2": 37,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": 0.006211180124223602,
+          "ic95_bootstrap_par_course": [
+            -0.012422360248447204,
+            0.031055900621118012
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.1686746987951807,
+            0.1686746987951807
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 35,
+          "moyenne": 1.25,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 4,
+            "1": 13,
+            "2": 11
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              0.0,
+              0.0
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.1,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.55
+            ]
+          }
+        }
+      },
+      "sans_tandem": {
+        "courses": 161,
+        "chevaux_retrouves": 170,
+        "moyenne": 1.0559006211180124,
+        "au_moins_2_sur_3": 38,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 30,
+          "1": 93,
+          "2": 37,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": 0.018633540372670808,
+          "ic95_bootstrap_par_course": [
+            0.0,
+            0.043478260869565216
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.012048192771084338,
+          "ic95_bootstrap_par_course": [
+            -0.14457831325301204,
+            0.1686746987951807
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 38,
+          "moyenne": 1.3571428571428572,
+          "au_moins_2_sur_3": 12,
+          "exact_3_sur_3": 1,
+          "distribution": {
+            "0": 3,
+            "1": 13,
+            "2": 11,
+            "3": 1
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.10714285714285714,
+            "ic95_bootstrap_par_course": [
+              0.0,
+              0.25
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.15,
+            "ic95_bootstrap_par_course": [
+              -0.25,
+              0.6
+            ]
+          }
+        }
+      },
+      "sans_ferrure_courante": {
+        "courses": 161,
+        "chevaux_retrouves": 156,
+        "moyenne": 0.968944099378882,
+        "au_moins_2_sur_3": 34,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 39,
+          "1": 88,
+          "2": 34
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.06832298136645963,
+          "ic95_bootstrap_par_course": [
+            -0.14285714285714285,
+            0.006211180124223602
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.1566265060240964,
+            0.1566265060240964
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 30,
+          "moyenne": 1.0714285714285714,
+          "au_moins_2_sur_3": 9,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 7,
+            "1": 12,
+            "2": 9
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": -0.17857142857142858,
+            "ic95_bootstrap_par_course": [
+              -0.39285714285714285,
+              0.0
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              -0.45,
+              0.45
+            ]
+          }
+        }
+      },
+      "sans_ferrure_historique": {
+        "courses": 161,
+        "chevaux_retrouves": 161,
+        "moyenne": 1.0,
+        "au_moins_2_sur_3": 33,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 34,
+          "1": 94,
+          "2": 32,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.037267080745341616,
+          "ic95_bootstrap_par_course": [
+            -0.08695652173913043,
+            0.012422360248447204
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": -0.060240963855421686,
+          "ic95_bootstrap_par_course": [
+            -0.21686746987951808,
+            0.10843373493975904
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 33,
+          "moyenne": 1.1785714285714286,
+          "au_moins_2_sur_3": 10,
+          "exact_3_sur_3": 1,
+          "distribution": {
+            "0": 6,
+            "1": 12,
+            "2": 9,
+            "3": 1
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": -0.07142857142857142,
+            "ic95_bootstrap_par_course": [
+              -0.21428571428571427,
+              0.07142857142857142
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": -0.05,
+            "ic95_bootstrap_par_course": [
+              -0.5,
+              0.4
+            ]
+          }
+        }
+      },
+      "sans_avis": {
+        "courses": 161,
+        "chevaux_retrouves": 167,
+        "moyenne": 1.0372670807453417,
+        "au_moins_2_sur_3": 37,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 31,
+          "1": 93,
+          "2": 37
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            0.0,
+            0.0
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.1686746987951807,
+            0.1686746987951807
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 35,
+          "moyenne": 1.25,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 4,
+            "1": 13,
+            "2": 11
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              0.0,
+              0.0
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.1,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.55
+            ]
+          }
+        }
+      },
+      "sans_meteo_avis": {
+        "courses": 161,
+        "chevaux_retrouves": 167,
+        "moyenne": 1.0372670807453417,
+        "au_moins_2_sur_3": 38,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 32,
+          "1": 91,
+          "2": 38
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.037267080745341616,
+            0.037267080745341616
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.012048192771084338,
+          "ic95_bootstrap_par_course": [
+            -0.1566265060240964,
+            0.18072289156626506
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 35,
+          "moyenne": 1.25,
+          "au_moins_2_sur_3": 12,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 5,
+            "1": 11,
+            "2": 12
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              -0.10714285714285714,
+              0.10714285714285714
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.1,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.6
+            ]
+          }
+        }
+      },
+      "lightgbm": {
+        "courses": 161,
+        "chevaux_retrouves": 148,
+        "moyenne": 0.9192546583850931,
+        "au_moins_2_sur_3": 31,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 44,
+          "1": 86,
+          "2": 31
+        },
+        "ecart_reference": {
+          "courses": 161,
+          "ecart_moyen": -0.11801242236024845,
+          "ic95_bootstrap_par_course": [
+            -0.2484472049689441,
+            0.006211180124223602
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": -0.12048192771084337,
+          "ic95_bootstrap_par_course": [
+            -0.30120481927710846,
+            0.060240963855421686
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 23,
+          "moyenne": 0.8214285714285714,
+          "au_moins_2_sur_3": 4,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 9,
+            "1": 15,
+            "2": 4
+          },
+          "calibration": {
+            "n": 401,
+            "brier": 0.16357851256144096,
+            "log_loss": 0.5056606075605585,
+            "fiabilite": [
+              {
+                "intervalle": [
+                  0.0,
+                  0.1
+                ],
+                "n": 44,
+                "score_moyen": 0.0822195919991347,
+                "frequence_podium": 0.09090909090909091
+              },
+              {
+                "intervalle": [
+                  0.1,
+                  0.2
+                ],
+                "n": 177,
+                "score_moyen": 0.14906170212515826,
+                "frequence_podium": 0.1864406779661017
+              },
+              {
+                "intervalle": [
+                  0.2,
+                  0.3
+                ],
+                "n": 112,
+                "score_moyen": 0.2438436126822559,
+                "frequence_podium": 0.23214285714285715
+              },
+              {
+                "intervalle": [
+                  0.3,
+                  0.4
+                ],
+                "n": 51,
+                "score_moyen": 0.333684983846029,
+                "frequence_podium": 0.27450980392156865
+              },
+              {
+                "intervalle": [
+                  0.4,
+                  0.5
+                ],
+                "n": 12,
+                "score_moyen": 0.4340385330039269,
+                "frequence_podium": 0.3333333333333333
+              },
+              {
+                "intervalle": [
+                  0.5,
+                  0.6
+                ],
+                "n": 4,
+                "score_moyen": 0.5272503538331277,
+                "frequence_podium": 0.75
+              },
+              {
+                "intervalle": [
+                  0.7,
+                  0.8
+                ],
+                "n": 1,
+                "score_moyen": 0.7585397759552831,
+                "frequence_podium": 0.0
+              }
+            ]
+          },
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": -0.42857142857142855,
+            "ic95_bootstrap_par_course": [
+              -0.6428571428571429,
+              -0.14285714285714285
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": -0.2,
+            "ic95_bootstrap_par_course": [
+              -0.6,
+              0.2
+            ]
+          }
+        }
+      },
+      "hybride_direct_publie": {
+        "courses": 83,
+        "chevaux_retrouves": 86,
+        "moyenne": 1.036144578313253,
+        "au_moins_2_sur_3": 18,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 16,
+          "1": 49,
+          "2": 17,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 83,
+          "ecart_moyen": 0.012048192771084338,
+          "ic95_bootstrap_par_course": [
+            -0.08433734939759036,
+            0.10843373493975904
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.012048192771084338,
+          "ic95_bootstrap_par_course": [
+            -0.13253012048192772,
+            0.14457831325301204
+          ]
+        },
+        "test_final": {
+          "courses": 20,
+          "chevaux_retrouves": 22,
+          "moyenne": 1.1,
+          "au_moins_2_sur_3": 5,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 3,
+            "1": 12,
+            "2": 5
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 20,
+            "ecart_moyen": -0.05,
+            "ic95_bootstrap_par_course": [
+              -0.25,
+              0.15
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.05,
+            "ic95_bootstrap_par_course": [
+              -0.3,
+              0.4
+            ]
+          }
+        }
+      },
+      "direct_ferrure": {
+        "courses": 69,
+        "chevaux_retrouves": 72,
+        "moyenne": 1.0434782608695652,
+        "au_moins_2_sur_3": 19,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 17,
+          "1": 33,
+          "2": 18,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 69,
+          "ecart_moyen": 0.057971014492753624,
+          "ic95_bootstrap_par_course": [
+            -0.13043478260869565,
+            0.2463768115942029
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 69,
+          "ecart_moyen": -0.014492753623188406,
+          "ic95_bootstrap_par_course": [
+            -0.057971014492753624,
+            0.028985507246376812
+          ]
+        },
+        "test_final": {
+          "courses": 20,
+          "chevaux_retrouves": 21,
+          "moyenne": 1.05,
+          "au_moins_2_sur_3": 7,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 6,
+            "1": 7,
+            "2": 7
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 20,
+            "ecart_moyen": -0.1,
+            "ic95_bootstrap_par_course": [
+              -0.55,
+              0.4
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              -0.15,
+              0.15
+            ]
+          }
+        }
+      },
+      "direct_combine": {
+        "courses": 69,
+        "chevaux_retrouves": 72,
+        "moyenne": 1.0434782608695652,
+        "au_moins_2_sur_3": 19,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 17,
+          "1": 33,
+          "2": 18,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 69,
+          "ecart_moyen": 0.057971014492753624,
+          "ic95_bootstrap_par_course": [
+            -0.13043478260869565,
+            0.2463768115942029
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 69,
+          "ecart_moyen": -0.014492753623188406,
+          "ic95_bootstrap_par_course": [
+            -0.057971014492753624,
+            0.028985507246376812
+          ]
+        },
+        "test_final": {
+          "courses": 20,
+          "chevaux_retrouves": 21,
+          "moyenne": 1.05,
+          "au_moins_2_sur_3": 7,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 6,
+            "1": 7,
+            "2": 7
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 20,
+            "ecart_moyen": -0.1,
+            "ic95_bootstrap_par_course": [
+              -0.55,
+              0.4
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              -0.15,
+              0.15
+            ]
+          }
+        }
+      },
+      "direct_publie": {
+        "courses": 83,
+        "chevaux_retrouves": 85,
+        "moyenne": 1.0240963855421688,
+        "au_moins_2_sur_3": 20,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 19,
+          "1": 44,
+          "2": 19,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 83,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            -0.1686746987951807,
+            0.1686746987951807
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            0.0,
+            0.0
+          ]
+        },
+        "test_final": {
+          "courses": 20,
+          "chevaux_retrouves": 21,
+          "moyenne": 1.05,
+          "au_moins_2_sur_3": 6,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 5,
+            "1": 9,
+            "2": 6
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 20,
+            "ecart_moyen": -0.1,
+            "ic95_bootstrap_par_course": [
+              -0.55,
+              0.35
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "ml_publie": {
+        "courses": 83,
+        "chevaux_retrouves": 81,
+        "moyenne": 0.9759036144578314,
+        "au_moins_2_sur_3": 19,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 22,
+          "1": 42,
+          "2": 18,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 83,
+          "ecart_moyen": -0.04819277108433735,
+          "ic95_bootstrap_par_course": [
+            -0.1927710843373494,
+            0.0963855421686747
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 83,
+          "ecart_moyen": -0.04819277108433735,
+          "ic95_bootstrap_par_course": [
+            -0.20481927710843373,
+            0.10843373493975904
+          ]
+        },
+        "test_final": {
+          "courses": 20,
+          "chevaux_retrouves": 21,
+          "moyenne": 1.05,
+          "au_moins_2_sur_3": 5,
+          "exact_3_sur_3": 1,
+          "distribution": {
+            "0": 5,
+            "1": 10,
+            "2": 4,
+            "3": 1
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 20,
+            "ecart_moyen": -0.1,
+            "ic95_bootstrap_par_course": [
+              -0.45,
+              0.3
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.3
+            ]
+          }
+        }
+      },
+      "criteres_qualifies_combines": {
+        "courses": 44,
+        "chevaux_retrouves": 50,
+        "moyenne": 1.1363636363636365,
+        "au_moins_2_sur_3": 13,
+        "exact_3_sur_3": 2,
+        "distribution": {
+          "0": 9,
+          "1": 22,
+          "2": 11,
+          "3": 2
+        },
+        "ecart_reference": {
+          "courses": 44,
+          "ecart_moyen": -0.06818181818181818,
+          "ic95_bootstrap_par_course": [
+            -0.18181818181818182,
+            0.045454545454545456
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 31,
+          "ecart_moyen": 0.03225806451612903,
+          "ic95_bootstrap_par_course": [
+            -0.2903225806451613,
+            0.3870967741935484
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 34,
+          "moyenne": 1.2142857142857142,
+          "au_moins_2_sur_3": 10,
+          "exact_3_sur_3": 2,
+          "distribution": {
+            "0": 6,
+            "1": 12,
+            "2": 8,
+            "3": 2
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": -0.03571428571428571,
+            "ic95_bootstrap_par_course": [
+              -0.17857142857142858,
+              0.10714285714285714
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.05,
+            "ic95_bootstrap_par_course": [
+              -0.45,
+              0.55
+            ]
+          }
+        }
+      },
+      "candidat_hippodrome": {
+        "courses": 44,
+        "chevaux_retrouves": 52,
+        "moyenne": 1.1818181818181819,
+        "au_moins_2_sur_3": 15,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 8,
+          "1": 21,
+          "2": 14,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 44,
+          "ecart_moyen": -0.022727272727272728,
+          "ic95_bootstrap_par_course": [
+            -0.11363636363636363,
+            0.06818181818181818
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 31,
+          "ecart_moyen": 0.06451612903225806,
+          "ic95_bootstrap_par_course": [
+            -0.2903225806451613,
+            0.41935483870967744
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 34,
+          "moyenne": 1.2142857142857142,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 1,
+          "distribution": {
+            "0": 6,
+            "1": 11,
+            "2": 10,
+            "3": 1
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": -0.03571428571428571,
+            "ic95_bootstrap_par_course": [
+              -0.14285714285714285,
+              0.07142857142857142
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.05,
+            "ic95_bootstrap_par_course": [
+              -0.45,
+              0.55
+            ]
+          }
+        }
+      },
+      "candidat_disqualifications": {
+        "courses": 44,
+        "chevaux_retrouves": 52,
+        "moyenne": 1.1818181818181819,
+        "au_moins_2_sur_3": 14,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 6,
+          "1": 24,
+          "2": 14
+        },
+        "ecart_reference": {
+          "courses": 44,
+          "ecart_moyen": -0.022727272727272728,
+          "ic95_bootstrap_par_course": [
+            -0.06818181818181818,
+            0.0
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 31,
+          "ecart_moyen": 0.06451612903225806,
+          "ic95_bootstrap_par_course": [
+            -0.25806451612903225,
+            0.3870967741935484
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 35,
+          "moyenne": 1.25,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 4,
+            "1": 13,
+            "2": 11
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              0.0,
+              0.0
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.1,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.55
+            ]
+          }
+        }
+      },
+      "candidat_niveau_course": {
+        "courses": 44,
+        "chevaux_retrouves": 55,
+        "moyenne": 1.25,
+        "au_moins_2_sur_3": 15,
+        "exact_3_sur_3": 1,
+        "distribution": {
+          "0": 5,
+          "1": 24,
+          "2": 14,
+          "3": 1
+        },
+        "ecart_reference": {
+          "courses": 44,
+          "ecart_moyen": 0.045454545454545456,
+          "ic95_bootstrap_par_course": [
+            0.0,
+            0.11363636363636363
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 31,
+          "ecart_moyen": 0.0967741935483871,
+          "ic95_bootstrap_par_course": [
+            -0.22580645161290322,
+            0.41935483870967744
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 37,
+          "moyenne": 1.3214285714285714,
+          "au_moins_2_sur_3": 12,
+          "exact_3_sur_3": 1,
+          "distribution": {
+            "0": 4,
+            "1": 12,
+            "2": 11,
+            "3": 1
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.07142857142857142,
+            "ic95_bootstrap_par_course": [
+              0.0,
+              0.17857142857142858
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.15,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.65
+            ]
+          }
+        }
+      },
+      "candidat_piste": {
+        "courses": 44,
+        "chevaux_retrouves": 52,
+        "moyenne": 1.1818181818181819,
+        "au_moins_2_sur_3": 14,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 6,
+          "1": 24,
+          "2": 14
+        },
+        "ecart_reference": {
+          "courses": 44,
+          "ecart_moyen": -0.022727272727272728,
+          "ic95_bootstrap_par_course": [
+            -0.06818181818181818,
+            0.0
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 31,
+          "ecart_moyen": 0.06451612903225806,
+          "ic95_bootstrap_par_course": [
+            -0.25806451612903225,
+            0.3870967741935484
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 35,
+          "moyenne": 1.25,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 4,
+            "1": 13,
+            "2": 11
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              0.0,
+              0.0
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.1,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.55
+            ]
+          }
+        }
+      },
+      "candidat_autostart": {
+        "courses": 36,
+        "chevaux_retrouves": 44,
+        "moyenne": 1.2222222222222223,
+        "au_moins_2_sur_3": 12,
+        "exact_3_sur_3": 0,
+        "distribution": {
+          "0": 4,
+          "1": 20,
+          "2": 12
+        },
+        "ecart_reference": {
+          "courses": 36,
+          "ecart_moyen": 0.0,
+          "ic95_bootstrap_par_course": [
+            0.0,
+            0.0
+          ]
+        },
+        "ecart_direct_publie": {
+          "courses": 26,
+          "ecart_moyen": 0.07692307692307693,
+          "ic95_bootstrap_par_course": [
+            -0.2692307692307692,
+            0.46153846153846156
+          ]
+        },
+        "test_final": {
+          "courses": 28,
+          "chevaux_retrouves": 35,
+          "moyenne": 1.25,
+          "au_moins_2_sur_3": 11,
+          "exact_3_sur_3": 0,
+          "distribution": {
+            "0": 4,
+            "1": 13,
+            "2": 11
+          },
+          "calibration": null,
+          "ecart_reference": {
+            "courses": 28,
+            "ecart_moyen": 0.0,
+            "ic95_bootstrap_par_course": [
+              0.0,
+              0.0
+            ]
+          },
+          "ecart_direct_publie": {
+            "courses": 20,
+            "ecart_moyen": 0.1,
+            "ic95_bootstrap_par_course": [
+              -0.35,
+              0.55
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from pmu_geny.audit_ml import marche
+from pmu_geny.audit_ml import marche, relever_variables_modele
 from pmu_geny.experience_classement_ml import ENRICHIES, VARIANTES, decoupage
 from pmu_geny.maturite_ml import variables_observees
 from pmu_geny.ml_v19 import save
@@ -15,6 +15,21 @@ def stamp(day, hour):
 
 
 class AuditMLTests(unittest.TestCase):
+    def test_couverture_inference_restreinte_au_schema_archive_et_par_contexte(self):
+        groupes = {}
+        doc = {'variables_modele': ['forme'], 'features_schema': 'v1', 'empreinte_modele': 'v1-hash',
+               'entrees_modele': [{'features': {'forme': 0, 'depart_autostart': 1, 'ferrure': 1}},
+                                  {'features': {'depart_autostart': 1}}, {'features': {'forme': 5}}]}
+        course = {'discipline': 'TROT_ATTELE', 'distance_m': 2100}
+        self.assertTrue(relever_variables_modele(groupes, doc, course))
+        groupe, = groupes.values()
+        auto = groupe['contextes']['TROT_ATTELE', 2100, 'AUTOSTART']
+        self.assertEqual(auto['partants'], 2)
+        self.assertEqual(auto['variables'], {'forme': {'zeros': 1, 'renseignees': 1, 'manquantes': 1}})
+        inconnu = groupe['contextes']['TROT_ATTELE', 2100, 'INCONNU']
+        self.assertEqual(inconnu['variables'], {'forme': {'renseignees': 1}})
+        self.assertFalse(relever_variables_modele(groupes, {**doc, 'variables_modele': []}, course))
+
     def test_market_requires_every_horse_from_same_observation(self):
         with TemporaryDirectory() as folder:
             cache = Path(folder)

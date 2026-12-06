@@ -99,6 +99,32 @@ def qualite_ml(ml, observation):
                'historique_sans_preuve_temporelle', 'ferrure_courante', 'ferrure_historique', 'tandem')}}
 
 
+def relever_variables_modele(groupes_modeles, ml, course):
+    """Compter les valeurs archivées parmi les seules variables déclarées par ce modèle."""
+    champs = ml.get('variables_modele')
+    entrees = ml.get('entrees_modele')
+    empreinte = ml.get('empreinte_modele')
+    if not empreinte or not champs or not entrees:
+        return False
+    cle = (empreinte, ml.get('features_schema'), tuple(champs))
+    groupe = groupes_modeles.setdefault(cle, {'courses': 0, 'contextes': {}})
+    groupe['courses'] += 1
+    discipline = course.get('discipline') or 'INCONNUE'
+    distance = course.get('distance_m') or 'INCONNUE'
+    for row in entrees:
+        features = row.get('features') or {}
+        mode = {0: 'SANS_AUTOSTART', 1: 'AUTOSTART'}.get(numeric(features.get('depart_autostart')), 'INCONNU')
+        contexte = groupe['contextes'].setdefault((discipline, distance, mode), {
+            'partants': 0, 'variables': {champ: Counter() for champ in champs}})
+        contexte['partants'] += 1
+        for champ, compte in contexte['variables'].items():
+            valeur = numeric(features.get(champ))
+            compte['manquantes' if valeur is None else 'renseignees'] += 1
+            if valeur == 0:
+                compte['zeros'] += 1
+    return True
+
+
 def audit_publications(cache, arrete, *, detail=True):
     admissible = filtre_evaluation(cache)
 
@@ -132,6 +158,7 @@ def audit_publications(cache, arrete, *, detail=True):
     rapports = {}
     for phase, certificats in certs.items():
         paires, rejets = [], {}
+        groupes_modeles, schemas_non_attestes = {}, 0
         for cle, cert in certificats.items():
             if not admissible(cle):
                 rejets[cle] = 'HORS_PERIMETRE_P1_P2'
@@ -202,6 +229,8 @@ def audit_publications(cache, arrete, *, detail=True):
                 rejets[cle] = str(exc)
                 continue
             marche_rangs = marche(cache, cle, observation, numeros) if detail else []
+            if detail and not relever_variables_modele(groupes_modeles, right, course):
+                schemas_non_attestes += 1
             noms = {m: {int(h['numero']): h.get('nom') for h in d['classement_complet']}
                     for m, d in docs.items()}
             paires.append({
@@ -262,6 +291,15 @@ def audit_publications(cache, arrete, *, detail=True):
         rapports[phase] = {
             'certificats': len(certificats), 'bilan': bilan_paires(paires), 'segments': segments,
             'rejets': dict(Counter(rejets.values())), 'courses_rejetees': rejets,
+            'couverture_inference_ml': {
+                'courses_sans_schema_et_entrees_attestes': schemas_non_attestes,
+                'modeles': [{
+                    'empreinte': empreinte, 'schema': schema, 'variables_modele': champs,
+                    'courses': groupe['courses'], 'contextes': [
+                        {'discipline': discipline, 'distance_m': distance, 'mode': mode, **contexte}
+                        for (discipline, distance, mode), contexte in groupe['contextes'].items()],
+                } for (empreinte, schema, champs), groupe in groupes_modeles.items()],
+            },
             'erreurs': {
                 m: [{'course': p['course'],
                      'podium_manque': [n for n in p['podium'] if n not in p[m][:3]],

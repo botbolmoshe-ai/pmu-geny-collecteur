@@ -48,6 +48,7 @@ BASE = tuple(f for f in ACTIVE_FEATURES if f not in SIGNAUX_PROFILS)
 ENRICHIES = (*BASE, *GENY_FIELDS)
 VARIANTES = {
     'actif_reentraine': ACTIVE_FEATURES, 'logistique_reference': BASE,
+    'gradient_boosting_reference': BASE,
     'geny_combinees': ENRICHIES,
     'criteres_qualifies_combines': (*BASE, *(f for fields in CANDIDATS.values() for f in fields)),
     **{f'candidat_{nom}': (*BASE, *champs) for nom, champs in CANDIDATS.items()},
@@ -143,7 +144,8 @@ def ajuster(nom, fields, train, modele_en_service):
                            random_state=42, n_jobs=1, verbosity=-1)
         model.fit(x, y, group=[len(rows) for rows in groupes(train).values()])
         return lambda x: model.booster_.predict(x, num_threads=1)
-    algo = modele_en_service if nom == 'actif_reentraine' else 'regression_logistique'
+    algo = {'actif_reentraine': modele_en_service, 'gradient_boosting_reference': 'gradient_boosting'}.get(
+        nom, 'regression_logistique')
     model = modele_actif(algo).fit(x, y)
     return lambda x: model.predict_proba(x)[:, 1].round(5)
 
@@ -257,7 +259,7 @@ def rejeu(cache, arrete, publications, rankers=(), *, debut_test_final=None):
             predict = ajuster(nom, champs, a, modele)
             scores = predict(matrix(t, champs))
             evaluations[nom].update(evaluate(t, scores)['selections'])
-            if nom in ('actif_reentraine', 'logistique_reference', *rankers):
+            if nom in ('actif_reentraine', 'logistique_reference', 'gradient_boosting_reference', *rankers):
                 val_scores = predict(matrix(v, champs))
                 calibrateur = LogisticRegression(random_state=42).fit(val_scores.reshape(-1, 1), [r['y'] for r in v])
                 p = calibrateur.predict_proba(scores.reshape(-1, 1))[:, 1]
