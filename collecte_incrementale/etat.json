@@ -33092,7 +33092,7 @@
       "verification_periodique": true,
       "course_url": "https://www.geny.com/course/1702786/partants-pronostics",
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2805517",
       "geny": {
         "id": "2805517",
@@ -33106,7 +33106,7 @@
       "derniere_verification_utc": "2026-11-15T13:34:42.938714+00:00",
       "prochaine_verification_utc": "2026-11-16T13:34:42.938714+00:00",
       "nombre_performances": 34,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "derniere_performance_date": "2026-11-15",
       "sync_details": {
         "Historique chevaux": {
@@ -33153,7 +33153,17 @@
         "resultat": "SOURCE_STRUCTUREE",
         "champs": []
       },
-      "avis_geny_a_collecter": "STATUT_A_REVERIFIER"
+      "avis_geny_a_collecter": "STATUT_A_REVERIFIER",
+      "prochain_essai_utc": "2026-12-06T20:01:06.164077+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-06T14:01:06.164089+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2805517/1796565660556316979/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702786/partants-pronostics"
+      }
     },
     "2816204": {
       "nom": "LIAM MAYBE",
@@ -193871,13 +193881,13 @@
     }
   },
   "passage_utc": "2026-12-06T13:57:30.427590+00:00",
-  "maj_utc": "2026-12-06T14:00:57.648580+00:00",
+  "maj_utc": "2026-12-06T14:01:06.190796+00:00",
   "bilan": {
     "chevaux_suivis": 5284,
-    "tentatives_collecte": 7,
+    "tentatives_collecte": 8,
     "captures_validees": 7,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4734
   },
@@ -195901,26 +195911,26 @@
   "sync_kpi_utc": "2026-12-06T13:55:03.941691+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-06T13:57:30.427590+00:00",
-    "controle_utc": "2026-12-06T14:00:57.648580+00:00",
+    "controle_utc": "2026-12-06T14:01:06.190796+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 95,
+    "requetes_http_geny": 100,
     "requetes_geny_par_ressource": {
-      "document": 8,
+      "document": 9,
       "stylesheet": 2,
       "script": 53,
       "font": 3,
-      "fetch": 14,
-      "image": 15
+      "fetch": 16,
+      "image": 17
     },
-    "ressources_geny_servies_du_cache_http": 395,
+    "ressources_geny_servies_du_cache_http": 452,
     "attente_inter_chevaux_secondes": 119.1,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 40.38,
+    "duree_acces_geny_secondes": 45.91,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 121.61,
+    "carrieres_validees_par_heure_cycle": 116.79,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -195934,7 +195944,7 @@
     "avis_geny_collectes": 1,
     "avis_geny_courses": {},
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "VALIDEE",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
