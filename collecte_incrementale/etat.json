@@ -193966,7 +193966,7 @@
     },
     "2900888": {
       "nom": "OMEGA DU FER",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "7",
       "engagement": "2026-12-07_R1C2",
       "vu_utc": "2026-12-06T22:42:55.675139+00:00",
@@ -193982,17 +193982,16 @@
         "nom_pmu": "OMEGA DU FER"
       },
       "id": "2900888",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "rapprochement_geny": "NOM_EXACT_ET_ID_GENY_CONFIRME",
       "annee_naissance_pmu": 2024,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "depart_a_venir_utc": "2026-12-07T13:30:00+00:00",
       "premier_depart_reunion_utc": "2026-12-07T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-06T22:37:36.378763+00:00",
+      "erreur": "",
       "dernier_echec_collecte": {
         "utc": "2026-12-06T16:37:36.378773+00:00",
         "statut": "PARTIEL_HISTORIQUE",
@@ -194003,7 +194002,14 @@
         "identite_verifiee": true,
         "diagnostic": "resultats/incremental/2900888/1796575050301759349/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1703049/partants-pronostics"
-      }
+      },
+      "historique_complet_au_utc": "2026-12-06T22:43:11.758409+00:00",
+      "derniere_verification_utc": "2026-12-06T22:43:11.758409+00:00",
+      "prochaine_verification_utc": "2026-12-07T22:43:11.758409+00:00",
+      "nombre_performances": 3,
+      "nombre_annonce_geny": 3,
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-10-12"
     },
     "2900305": {
       "nom": "ONE GIGOLO D'ERI",
@@ -196812,18 +196818,18 @@
     }
   },
   "passage_utc": "2026-12-06T22:42:55.675139+00:00",
-  "maj_utc": "2026-12-06T22:43:02.380111+00:00",
+  "maj_utc": "2026-12-06T22:43:12.370630+00:00",
   "bilan": {
     "chevaux_suivis": 5284,
-    "tentatives_collecte": 0,
-    "captures_validees": 0,
+    "tentatives_collecte": 1,
+    "captures_validees": 1,
     "captures_partielles": 0,
     "collectes_rejetees": 0,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4726
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -196898,19 +196904,26 @@
   "sync_kpi_utc": "2026-12-06T21:11:55.442210+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-06T22:42:55.675139+00:00",
-    "controle_utc": "2026-12-06T22:43:02.380111+00:00",
+    "controle_utc": "2026-12-06T22:43:12.370630+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 0,
+    "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 62,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "stylesheet": 2,
+      "script": 52,
+      "font": 3,
+      "fetch": 2,
+      "image": 2
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 6.78,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 0.0,
+    "carrieres_validees_par_heure_cycle": 215.63,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -196938,7 +196951,7 @@
     "synchronisations_en_attente": 0,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-06T20:38:17.741115+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-06T22:43:11.758409+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
