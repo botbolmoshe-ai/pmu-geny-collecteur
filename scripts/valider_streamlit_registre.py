@@ -5,6 +5,30 @@ import os
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
+from dashboard.trot_analytics.quality_schema import AXES
+
+
+def verifier_qualite(app):
+    cles = {widget.key for widget in app.selectbox}
+    if 'quality_axis' in cles:
+        axe = next((titre.value for titre in app.subheader if titre.value in AXES), None)
+        if axe is None:
+            raise RuntimeError('Aucun indicateur publié dans la vue Qualité')
+        app.selectbox(key='quality_axis').set_value(axe).run()
+        if app.exception or app.error or not app.dataframe or app.dataframe[0].value.empty:
+            raise RuntimeError(f'Échec de rendu Streamlit pour l’axe Qualité {axe}')
+        if 'quality_decision_trend' in {widget.key for widget in app.selectbox}:
+            indicateur = app.selectbox(key='quality_decision_trend')
+            indicateur.set_value(indicateur.options[-1]).run()
+            graphique = app.get('vega_lite_chart') or app.get('arrow_vega_lite_chart')
+            if app.exception or app.error or not graphique:
+                raise RuntimeError('Échec de rendu des relevés historiques Streamlit')
+        return
+
+    for mode in ('Registre actuel', 'Relevés historiques'):
+        app.selectbox(key='quality_mode').set_value(mode).run()
+        if app.exception or app.error:
+            raise RuntimeError(f'Échec de rendu Streamlit pour le mode Qualité {mode}')
 
 
 def main():
@@ -30,10 +54,7 @@ def main():
         app.radio[0].set_value(page).run()
         if app.exception or app.error:
             raise RuntimeError(f'Échec de rendu Streamlit : {page}')
-    for mode in ('Registre actuel', 'Relevés historiques'):
-        app.selectbox(key='quality_mode').set_value(mode).run()
-        if app.exception or app.error:
-            raise RuntimeError(f'Échec de rendu Streamlit : {mode}')
+    verifier_qualite(app)
     print('STREAMLIT_REGISTRE_REEL_VERIFIE=1')
 
 

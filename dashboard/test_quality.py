@@ -89,5 +89,22 @@ render_quality([], courses=[], history=rows)
         self.assertEqual(display_value(1.02564),"1,03")
         self.assertEqual(display_value(0,rate=True),"0,0 %")
 
+    def test_recette_registre_reconnait_le_tableau_qualite_de_production(self):
+        from streamlit.testing.v1 import AppTest
+        from scripts.valider_streamlit_registre import verifier_qualite
+
+        app = AppTest.from_string("""
+from trot_analytics.quality import render_quality
+from trot_analytics.quality_schema import AXES
+
+row = {'Dimension': AXES[0], 'Indicateur': 'Cibles historiques complétées',
+       'Valeur (automatique)': 2506, 'Définition / réserve': 'Cibles W03',
+       'Total de référence (automatique)': 2584, 'Avancement': 0.97}
+history = [{**row, 'Date du relevé': '2026-12-05', 'Relevé UTC': '2026-12-05T07:00:00+00:00'}]
+render_quality([row], history=history)
+""").run()
+        verifier_qualite(app)
+        self.assertEqual(list(app.dataframe[0].value['Indicateur']), ['Cibles historiques complétées'])
+
 
 if __name__=="__main__":unittest.main()
