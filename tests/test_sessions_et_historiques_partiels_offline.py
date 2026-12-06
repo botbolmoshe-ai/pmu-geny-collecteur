@@ -69,6 +69,19 @@ class SessionTests(unittest.TestCase):
                                             page_chargee=True,http_status=403),3)
         page.goto.assert_not_called();parse.assert_not_called()
 
+    def test_fiche_avis_reutilise_une_navigation_sans_extraire_la_carriere(self):
+        page = Mock()
+        page.goto.return_value.status = 200
+        page.title.return_value = 'Fiche cheval'
+        page.locator.return_value.inner_text.return_value = 'CARRIÈRE\n sur 2 courses'
+        page.content.return_value = '<h1>1. Test</h1>'
+        with patch('pmu_geny.collecte_geny_v4.parse_career') as parse:
+            self.assertEqual(collecter_page(page, self.geny['url_geny'], self.out, fiche_seule=True), 0)
+        page.goto.assert_called_once()
+        parse.assert_not_called()
+        self.assertTrue((self.out / 'diagnostic_geny.html').is_file())
+        self.assertFalse((self.out / 'historique_geny.json').exists())
+
     def test_resolution_sauvee_reprise_apres_arret_du_sous_processus(self):
         proof={'geny':self.geny,'engagement':self.horse['engagement'],'numero':'1'}
         inc.ecrire(self.out/'resolution_geny.json',proof)

@@ -47,6 +47,34 @@ class AvisGenyWorkflowTests(unittest.TestCase):
                                                   inclure_avis=True), (cle, 'AVIS'))
                 tentatives['AVIS', cle] = 1
 
+    def test_w02_combine_les_avis_et_la_carriere_quand_les_deux_sont_dus(self):
+        now = datetime(2026, 12, 4, 15, tzinfo=timezone.utc)
+        cheval = {
+            'engagement': '2026-12-05_R1C1', 'vu_utc': now.isoformat(),
+            'depart_a_venir_utc': '2026-12-05T12:23:00+00:00',
+            'preparation_pmu_ok': True, 'geny': {'id': '12345'},
+            'motif_actualisation': 'VERIFICATION_PERIODIQUE', 'avis_geny_a_collecter': 'STATUT_A_LIRE',
+        }
+        state = {'passage_utc': now.isoformat(), 'politique_collecte': 'PROCHAINS_DEPARTS_SEULEMENT',
+                 'chevaux': {'a': cheval}}
+        opts = {'phase': 'acquisition', 'inclure_avis': True}
+        self.assertEqual(prochaine_tache(state, now, {}, **opts), ('a', 'COLLECTE'))
+        self.assertEqual(prochaine_tache(state, now, {('COLLECTE', 'a'): 1}, **opts), (None, 'TERMINE'))
+        cheval['prochain_essai_utc'] = '2026-12-05T16:00:00+00:00'
+        self.assertEqual(prochaine_tache(state, now, {}, **opts), ('a', 'AVIS'))
+
+    def test_w02_termine_les_fiches_du_jour_avant_les_pages_de_demain(self):
+        now = datetime(2026, 12, 4, 15, tzinfo=timezone.utc)
+        state = {'chevaux': {
+            'jour': {'geny': {'id': '12345'}, 'avis_geny_a_collecter': 'STATUT_A_LIRE',
+                     'engagement': '2026-12-04_R1C1', 'depart_a_venir_utc': '2026-12-04T20:00:00+00:00'},
+            'demain': {'avis_geny_course_a_lire': 'https://www.geny.com/course/1702994/partants-pronostics',
+                       'engagement': '2026-12-05_R1C1', 'depart_a_venir_utc': '2026-12-05T12:23:00+00:00'},
+        }}
+        opts = {'phase': 'acquisition', 'inclure_avis': True}
+        self.assertEqual(prochaine_tache(state, now, {}, **opts), ('jour', 'AVIS'))
+        self.assertEqual(prochaine_tache(state, now, {('AVIS', 'jour'): 1}, **opts), ('demain', 'AVIS_COURSE'))
+
     def test_w02_transmet_uniquement_identite_et_avis_valides(self):
         engine = Mock()
         tab = 'Courses & Prévisions'

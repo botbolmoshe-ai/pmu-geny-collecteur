@@ -267,7 +267,8 @@ def sauver_refus_ou_limitation(outdir: Path, url: str, status: int | None, titre
     }, ensure_ascii=False, indent=2), encoding='utf-8')
 
 
-def collecter_page(page, url: str, outdir: Path, *, page_chargee=False, http_status=None, arreter=None) -> int:
+def collecter_page(page, url: str, outdir: Path, *, page_chargee=False, http_status=None,
+                   arreter=None, fiche_seule=False) -> int:
     """Lire dans la session courante ; aucune reconnexion ni navigation de secours."""
     outdir=Path(outdir);outdir.mkdir(parents=True,exist_ok=True)
     text=""; dom_rows=[];cookie_status="NON_TESTE"
@@ -318,6 +319,9 @@ def collecter_page(page, url: str, outdir: Path, *, page_chargee=False, http_sta
                 return 2
         else:
             print('CARRIERE_ACCESSIBLE : pas de rubrique RECORDS requise.', flush=True)
+        if fiche_seule:
+            (outdir / 'diagnostic_geny.html').write_text(page.content(), encoding='utf-8')
+            return 0
         # Continuer progressivement jusqu'a disparition des changements de taille,
         # puis remonter pour garder toute la page accessible.
         last_height=-1; stable=0
