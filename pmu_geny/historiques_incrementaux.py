@@ -371,7 +371,7 @@ def publications_dues(state, now):
             or prochaine_tache(state, now, {}, phase='publication')[0] is not None)
 
 
-def executer_enfant(horse, out, *, profil=None):
+def executer_enfant(horse, out, *, profil=None, timeout=TIMEOUT_COLLECTE):
     out.mkdir(parents=True, exist_ok=True)
     task = out/'tache.json'
     ecrire(task, horse)
@@ -381,9 +381,9 @@ def executer_enfant(horse, out, *, profil=None):
         command += ['--profil', profil]
     if os.getenv('PMU_LOG_COLLECTE'):
         with (out/'execution.log').open('w', encoding='utf-8') as journal:
-            subprocess.run(command, check=True, timeout=TIMEOUT_COLLECTE, stdout=journal, stderr=subprocess.STDOUT)
+            subprocess.run(command, check=True, timeout=timeout, stdout=journal, stderr=subprocess.STDOUT)
     else:
-        subprocess.run(command, check=True, timeout=TIMEOUT_COLLECTE)
+        subprocess.run(command, check=True, timeout=timeout)
     return lire(out/'resultat.json')
 
 

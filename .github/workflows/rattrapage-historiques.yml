@@ -106,14 +106,7 @@ jobs:
           from pmu_geny.echeances_production import budget_collecte_nocturne
           path=Path('cache_pmu/rattrapage_historiques/etat.json')
           state=json.loads(path.read_text()) if path.exists() else {}
-          done=(state.get('statut')=='TERMINE' and 'historiques_ferrures_a_completer' in state.get('bilan',{})
-                and os.environ.get('ACTUALISER_INVENTAIRE')!='true'
-                and not os.environ.get('ARCHIVES_DIAGNOSTICS'))
-          if os.environ.get('RECONCILIER_IDENTITES')=='true':done=False
-          if done:
-              assert state['sync_kpi']=='OK'
-              assert state['bilan']['cibles_completees']==len(state['chevaux'])
-              print(f"Rattrapage terminé · {state['bilan']['cibles_completees']} cibles complétées")
+          done = state.get('statut') == 'TERMINE'
           now = datetime.now(timezone.utc)
           manuel = os.environ.get('WF03_MANUEL') == 'true'
           budget = int(os.environ['MAX_MINUTES'])
@@ -123,7 +116,7 @@ jobs:
           if not budget:
               print('RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              f.write('actif='+('true' if budget and not done else 'false')+'\n')
+              f.write('actif='+('true' if budget else 'false')+'\n')
               f.write(f'budget={budget}\n')
           PY
       - uses: actions/cache@v4
@@ -136,7 +129,7 @@ jobs:
         run: |
           python -m pip install -q -r requirements.txt google-auth==2.43.0 requests
           python -m playwright install chromium
-      - name: Inventorier tout le stock puis reprendre les historiques
+      - name: Inventorier et reprendre les historiques et les avis Geny
         if: steps.etat.outputs.actif == 'true'
         env:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
@@ -165,6 +158,7 @@ jobs:
             echo 'RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU'
             exit 0
           fi
+          if [ "$PILOTE_FERRURES" != 'true' ]; then args+=(--avis-registre); fi
           printf 'RATTRAPAGE_DEDIE budget_minutes=%s options=%s\n' "$MAX_MINUTES" "${args[*]}"
           if [ "$ACTUALISER_INVENTAIRE" = 'true' ]; then args+=(--actualiser-inventaire); fi
           if [ -n "$ARCHIVES_DIAGNOSTICS" ]; then args+=(--archives-diagnostics "$ARCHIVES_DIAGNOSTICS"); fi
@@ -204,4 +198,5 @@ jobs:
             resultats/rattrapage/
             resultats/synchronisation/
             cache_pmu/rattrapage_historiques/
+            cache_pmu/rattrapage_avis_geny/etat.json
           retention-days: 30

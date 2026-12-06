@@ -7,7 +7,7 @@ from pathlib import Path, PurePosixPath
 import re
 from zipfile import ZipFile
 
-from .avis_geny import COLONNES, capturer
+from .avis_geny import COLONNES, capturer, partants_engagement
 from .echeances_production import lire
 from .liaison_chevaux_v22 import nom_normalise
 
@@ -37,7 +37,7 @@ def ouvrir_archive(chemin):
         yield set(archive.namelist()), contenu
 
 
-def rejouer(cache, chemins, jour=None):
+def rejouer(cache, chemins, jour=None, *, eligibles=None):
     bilan = Counter()
     for chemin in chemins:
         with ouvrir_archive(chemin) as (noms, contenu):
@@ -54,7 +54,11 @@ def rejouer(cache, chemins, jour=None):
                 if not date_course or (jour and jour != date_course[1]):
                     continue
                 numero = str(cheval.get('numero') or '')
-                partant = lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {}).get(numero, {})
+                if eligibles is not None and (engagement, numero) not in eligibles:
+                    continue
+                partants = (partants_engagement(cache, engagement) if eligibles is not None else
+                            lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {}))
+                partant = partants.get(numero, {})
                 nom = nom_normalise(partant.get('nom'))
                 if (not nom or nom != nom_normalise(cheval.get('nom')) or partant.get('statut_np') == 'NON_PARTANT'
                         or (partant.get('id_pmu') and cheval.get('id_pmu')

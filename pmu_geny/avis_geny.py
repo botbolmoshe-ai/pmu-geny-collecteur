@@ -19,6 +19,7 @@ GROUPES = dict(zip(
     ('Favori', 'Opposant', 'Outsider', 'Délaissé'),
 ))
 DOSSIER = 'avis_geny'
+DOSSIER_RETROSPECTIF = 'rattrapage_avis_geny/observations'
 # Libellés éditoriaux attestés pour le même hippodrome.
 ALIAS_HIPPODROMES = {'rouen mauquenchy': 'mauquenchy'}
 
@@ -170,14 +171,23 @@ def extraire_course_structuree(html, *, course_id, jour, hippodrome):
     return resultat
 
 
-def capturer_course(cache, travail, rapport):
+def partants_engagement(cache, engagement):
+    fichier = f'{engagement}.json'
+    actifs = lire(cache / 'partants_actuels' / fichier).get('chevaux')
+    if actifs:
+        return actifs
+    archive = lire(cache / 'rattrapage_historiques' / 'partants_retrouves' / fichier)
+    return archive.get('chevaux', {}) if archive.get('source') == 'PMU_API_PARTICIPANTS' else {}
+
+
+def capturer_course(cache, travail, rapport, *, retrospectif=False):
     engagement = travail['engagement']
     source = travail['course_url']
     capture = instant(rapport.get('fin_utc'))
     depart = instant(travail.get('depart_a_venir_utc'))
     id_course = re.fullmatch(r'https://www\.geny\.com/course/(\d+)/partants-pronostics', source)
     if not (id_course and rapport.get('course_verifiee') and capture and depart
-            and capture < depart and capture <= datetime.now(timezone.utc)):
+            and (capture < depart or retrospectif) and capture <= datetime.now(timezone.utc)):
         return 0
     from .liaison_chevaux_v22 import nom_geny_concordant
 
@@ -187,23 +197,35 @@ def capturer_course(cache, travail, rapport):
     if avis is None:
         rapport['avis_geny_lu'] = 'COURSE_NON_INTERPRETABLE'
         return 0
-    partants = lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {})
+    partants = (partants_engagement(cache, engagement) if retrospectif else
+                lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {}))
     enregistres = lus = 0
+    numeros = travail.get("numeros_eligibles")
     for numero, (cheval, champs) in avis.items():
+        if numeros is not None and numero not in numeros:
+            continue
         attendu = partants.get(numero, {})
         if attendu.get('statut_np') != 'PARTANT' or not nom_geny_concordant(attendu.get('nom'), cheval):
             continue
         lus += 1
         # L'absence sur la page collective seule reste à confirmer sur une fiche.
         if champs:
-            enregistres += enregistrer(cache, engagement, numero, attendu, champs, source, capture)
+            enregistres += enregistrer(cache, engagement, numero, attendu, champs, source, capture,
+                                     dossier=DOSSIER_RETROSPECTIF if capture >= depart else DOSSIER)
+    if lus and numeros is not None:
+        from .liens_geny_course import extraire as extraire_liens
+
+        liens = extraire_liens([], html, engagement, source, capture.isoformat())['chevaux']
+        rapport['liens_avis'] = {num: lien for num, lien in liens.items()
+                                 if num in numeros and nom_geny_concordant(
+                                     partants.get(num, {}).get('nom'), lien)}
     rapport['avis_geny_lu'] = 'SOURCE_COLLECTIVE' if lus else 'COURSE_SANS_AVIS_INTERPRETABLE'
     rapport['avis_geny_partants_lus'] = lus
     return enregistres
 
 
-def enregistrer(cache, engagement, numero, horse, avis, source, capture, *, structure=False):
-    path = cache / DOSSIER / f'{engagement}_{numero}.json'
+def enregistrer(cache, engagement, numero, horse, avis, source, capture, *, structure=False, dossier=DOSSIER):
+    path = cache / dossier / f'{engagement}_{numero}.json'
     precedent = lire(path)
     if (nom_normalise(precedent.get('cheval')) != nom_normalise(horse.get('nom'))
             or (precedent.get('id_pmu') and horse.get('id_pmu')
@@ -245,8 +267,8 @@ def enregistrer(cache, engagement, numero, horse, avis, source, capture, *, stru
     return ajout
 
 
-def capturer(cache, horse, rapport, *, html=None):
-    """Réutiliser le HTML local et enregistrer uniquement un avis pré-départ vérifié."""
+def capturer(cache, horse, rapport, *, html=None, retrospectif=False):
+    """Vérifier l’engagement et isoler toute observation postérieure au départ."""
     engagement = str(horse.get('engagement', ''))
     match = re.fullmatch(r'(\d{4}-\d{2}-\d{2})_(R\d+C\d+)', engagement)
     numero = str(horse.get('numero') or '')
@@ -255,8 +277,7 @@ def capturer(cache, horse, rapport, *, html=None):
     capture = instant(rapport.get('fin_utc'))
     if not (match and re.fullmatch(r'[1-9]\d?', numero) and horse.get('nom') and geny.get('nom')
             and rapport.get('identite_verifiee') and capture and rapport.get('dossier')
-            and geny.get('id') and lien_valide(source, geny['id'])
-            and re.fullmatch(r'/cheval/\d+(?:-[^/]+)?/?', urlparse(source).path)):
+            and geny.get('id') and lien_valide(source, geny['id'])):
         return False
 
     from .sync_google_sheets import course_info
@@ -264,26 +285,33 @@ def capturer(cache, horse, rapport, *, html=None):
     jour, code = match.groups()
     course = course_info(cache, code, jour)
     depart = instant(course.get('depart'))
-    if not depart or not capture < depart or capture > datetime.now(timezone.utc):
+    if not depart or (capture >= depart and not retrospectif) or capture > datetime.now(timezone.utc):
         return False
 
+    dossier = DOSSIER_RETROSPECTIF if capture >= depart else DOSSIER
     if html is None:
         diagnostic = Path(rapport['dossier']) / 'diagnostic_geny.html'
         html = diagnostic.read_text(encoding='utf-8')
     from .historiques_incrementaux import course_geny_connue
 
     identifiant_course = course_geny_connue(cache, engagement).removeprefix('GENY-')
+    chemin = urlparse(source).path
+    fiche = r'/cheval/\d+(?:-[^/]+)?'
+    lien_engagement = bool(retrospectif and identifiant_course and
+                           re.fullmatch(fiche + f'/course/{identifiant_course}/?', chemin))
+    if not (lien_engagement or re.fullmatch(fiche + '/?', chemin)):
+        return False
     avis = extraire_fiche_structuree(html, identifiant=geny['id'], course_id=identifiant_course, jour=jour,
                                      hippodrome=course.get('hippodrome'), numero=numero, nom=geny['nom'])
     if avis is not None:
         rapport['avis_geny_lu'] = 'SOURCE_STRUCTUREE'
         rapport['avis_geny_champs'] = list(avis)
-        return enregistrer(cache, engagement, numero, horse, avis, source, capture, structure=True)
+        return enregistrer(cache, engagement, numero, horse, avis, source, capture, structure=True, dossier=dossier)
     avis = extraire(html, jour=jour, code=code, hippodrome=course.get('hippodrome'), numero=numero, nom=geny['nom'])
     if avis:
         rapport['avis_geny_lu'] = 'SOURCE_CARTOUCHE'
         rapport['avis_geny_champs'] = list(avis)
-    return enregistrer(cache, engagement, numero, horse, avis, source, capture)
+    return enregistrer(cache, engagement, numero, horse, avis, source, capture, dossier=dossier)
 
 
 def champs_sheet(cache, engagement, numero, partant, depart, maintenant):
