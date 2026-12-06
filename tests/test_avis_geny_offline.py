@@ -86,6 +86,13 @@ class AvisGenyTests(unittest.TestCase):
                 self.assertEqual(champs_sheet(*contexte, partant, depart, horloge.now.return_value), AVIS)
                 self.assertEqual(champs_sheet(*contexte, partant | {'id_pmu': 'autre'}, depart,
                                               horloge.now.return_value), {})
+                # Une fiche ciblée ne fournit un avis pré-départ que pour la course déjà rapprochée.
+                with patch('pmu_geny.historiques_incrementaux.course_geny_connue', return_value='GENY-123456'):
+                    self.assertTrue(capturer(cache, partant, rapport | {
+                        'url_fiche': rapport['url_fiche'] + '/course/123456',
+                        'fin_utc': '2026-12-03T17:10:00+00:00',
+                    }, html=HTML.replace('Apte à ce parcours.', 'Confirmé sur le parcours.')))
+
 
     def test_rejeu_archive_par_partant_sans_requete(self):
         with tempfile.TemporaryDirectory() as dossier:

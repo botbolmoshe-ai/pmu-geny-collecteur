@@ -13,7 +13,7 @@ from .extraction_historique_par_cheval import extraire_cheval
 from .controle_historique import classifier
 from .liaison_chevaux_v22 import nom_geny_concordant, nom_normalise, separer_pays_pmu
 from .decouverte_partants import get_rows
-from .collecte_geny_v4 import diagnostic_acces, dismiss_consent
+from .collecte_geny_v4 import collecter_page, diagnostic_acces, dismiss_consent
 
 
 RECHERCHE_NON_AUTORISEE = 'RECHERCHE_GENY_NON_AUTORISEE'
@@ -381,13 +381,11 @@ def collecter(horse, out, *, profil=None):
                         if not re.fullmatch(r'\d+', course_id):
                             raise ValueError('ID_COURSE_INVALIDE')
                         url_fiche += f'/course/{course_id}'
-                    response = page.goto(url_fiche, wait_until='domcontentloaded', timeout=20000)
-                    html = page.content()
-                    texte = page.locator('body').inner_text(timeout=8000)
-                    statut = diagnostic_acces(response.status if response else None, page.title(), texte, html)
-                    (out/'diagnostic_geny.html').write_text(html, encoding='utf-8')
+                    code = collecter_page(page, url_fiche, out, fiche_seule=True, arreter=interrompre)
+                    controle = out / 'controle_acces.json'
+                    statut = json.loads(controle.read_text(encoding='utf-8'))['statut_acces'] if controle.exists() else 'FICHE_NON_LUE'
                     report.update(statut=statut, url_fiche=page.url, dossier=str(out),
-                                  identite_verifiee=bool(response and response.status == 200 and page.url == url_fiche
+                                  identite_verifiee=bool(code == 0 and page.url == url_fiche
                                                          and nom_geny_concordant(horse['nom'], geny)),
                                   fin_utc=datetime.now(timezone.utc).isoformat())
                     return report

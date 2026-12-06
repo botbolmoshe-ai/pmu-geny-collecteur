@@ -340,20 +340,25 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
             if h.get('avis_geny_course_a_lire') and not attempts.get(('AVIS_COURSE', h['engagement']))
             and (depart := instant(h.get('depart_a_venir_utc'))) and depart > now
         ]
-        if collectives and (cible_avis or not candidates or sum(
-                action == 'AVIS_COURSE' for action, _ in attempts) < 2 * sum(
-                action == 'COLLECTE' for action, _ in attempts)):
-            return min(collectives)[-1], 'AVIS_COURSE'
-        if not cible_avis and collectives and candidates:
-            return min(candidates)[1], 'COLLECTE'
         priorites_avis = {'STATUT_A_LIRE': 0, 'STATUT_A_REVERIFIER': 1, 'COMMENTAIRE_MANQUANT': 2}
         avis = [(depart.astimezone(PARIS).date(), priorites_avis.get(motif, 0), depart, cle)
                 for cle, h in state['chevaux'].items()
                 if (motif := h.get('avis_geny_a_collecter')) and h.get('geny')
                 and (depart := instant(h.get('depart_a_venir_utc'))) and depart > now
                 and not attempts.get(('AVIS', cle)) and not attempts.get(('COLLECTE', cle))]
-        if avis:
-            return min(avis)[-1], 'AVIS'
+        fiche = min(avis, default=None)
+        course = min(collectives, default=None)
+        if course and (fiche is None or course[0] <= fiche[0]):
+            if cible_avis or not candidates or sum(action == 'AVIS_COURSE' for action, _ in attempts) < 2 * sum(
+                    action == 'COLLECTE' for action, _ in attempts):
+                return course[-1], 'AVIS_COURSE'
+            return min(candidates)[1], 'COLLECTE'
+        if fiche:
+            cle = fiche[-1]
+            # Une carrière déjà due fournit aussi le HTML de l'avis pour le même partant.
+            if not cible_avis and any(cle == candidat for _, candidat in candidates):
+                return cle, 'COLLECTE'
+            return cle, 'AVIS'
     if candidates and not cible_avis:
         return min(candidates)[1], 'COLLECTE'
     return None, 'TERMINE'
@@ -911,6 +916,10 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                         tache = {**horse, 'avis_geny_seul': True} if avis_seul else horse
                         if collective:
                             tache.update(avis_geny_course=True, course_url=horse['avis_geny_course_a_lire'])
+                        elif avis_seul:
+                            cid = course_geny_connue(cache, horse['engagement'])
+                            if cid:
+                                tache['avis_geny_course_id'] = cid.removeprefix('GENY-')
                         report = collect(tache, out, profil=profil.name)
                     else:
                         report = collect(horse, out)
@@ -950,6 +959,10 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                                     h.pop('avis_geny_course_a_lire', None)
                         else:
                             avis_collectes += int(capturer(cache, horse, report))
+                            champs = report.get('avis_geny_champs', [])
+                            if len(champs) == 2:
+                                horse.pop('avis_geny_a_collecter', None)
+                                horse.pop('avis_geny_course_a_lire', None)
                     except OSError as exc:
                         print(f'::warning::Avis Geny non enregistré ({type(exc).__name__})', flush=True)
                 if avis_seul:

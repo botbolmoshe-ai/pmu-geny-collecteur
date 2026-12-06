@@ -297,7 +297,7 @@ def capturer(cache, horse, rapport, *, html=None, retrospectif=False):
     identifiant_course = course_geny_connue(cache, engagement).removeprefix('GENY-')
     chemin = urlparse(source).path
     fiche = r'/cheval/\d+(?:-[^/]+)?'
-    lien_engagement = bool(retrospectif and identifiant_course and
+    lien_engagement = bool(identifiant_course and
                            re.fullmatch(fiche + f'/course/{identifiant_course}/?', chemin))
     if not (lien_engagement or re.fullmatch(fiche + '/?', chemin)):
         return False
