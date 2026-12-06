@@ -77,7 +77,7 @@ def filtre_evaluation(cache):
         programme = lire(Path(cache)/'sources_pmu'/f'programme_{day}.json')
         return programme, selection_predictive(programme)
 
-    def admissible(key):
+    def admissible(key, limite=None):
         day, _, code = key.partition('_')
         programme, courses = selection(day)
         if not programme:
@@ -85,8 +85,8 @@ def filtre_evaluation(cache):
         course = courses.get(code)
         if not course:
             return False
-        depart = instant(course.get('depart'))
-        return not depart or statut_selection(programme, code, depart) == 'EXIGIBLE'
+        limite = limite or instant(course.get('depart'))
+        return not limite or statut_selection(programme, code, limite) == 'EXIGIBLE'
 
     return admissible
 

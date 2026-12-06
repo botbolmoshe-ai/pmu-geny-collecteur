@@ -71,6 +71,32 @@ class PerimetrePredictifTests(unittest.TestCase):
         self.assertEqual(metrics['Participations avec sélection ML publiée'][0], 3)
         self.assertEqual(totaux_reference(metrics)['Partants sélectionnés TOP3 direct'], 3)
 
+    def test_audit_ecarte_intrus_et_selection_tardive_sans_modifier_les_certificats(self):
+        from pmu_geny.audit_ml import audit_publications
+
+        courses = self.programme['programme']
+        inventaire = self.programme['inventaire_reunions']
+        h3 = self.first - prod.PHASES['H3']
+        doc = prod.document_programme({}, courses[:2], inventaire,
+                                      (h3 - timedelta(minutes=1)).isoformat())
+        doc = prod.document_programme(doc, courses, inventaire,
+                                      (h3 + timedelta(minutes=1)).isoformat())
+        prod.sauver(self.programme_path, doc)
+        archives = {}
+        for code, cert in self.certificats.items():
+            path = self.cache/'jalons'/f'{self.day}_{code}.json'
+            prod.sauver(path, cert)
+            archives[path] = path.read_bytes()
+
+        rapport = audit_publications(self.cache, self.first + timedelta(hours=5))
+        h3_rejets = rapport['H3']['courses_rejetees']
+        h2_rejets = rapport['H2']['courses_rejetees']
+        self.assertEqual(h3_rejets[f'{self.day}_R2C4'], 'HORS_PERIMETRE_P1_P2')
+        self.assertEqual(h2_rejets[f'{self.day}_R2C4'], 'HORS_PERIMETRE_P1_P2')
+        self.assertEqual(h3_rejets[f'{self.day}_R2C3'], 'SELECTION_NON_EXIGIBLE_AU_JALON')
+        self.assertEqual(h2_rejets[f'{self.day}_R2C3'], 'PODIUM_DEFINITIF_NON_PROUVE')
+        self.assertEqual({path: path.read_bytes() for path in archives}, archives)
+
     def test_modification_apres_h3_et_apres_depart(self):
         archive = self.programme
         initial = [c for c in archive['programme'] if c['code'] != 'R2C3']
