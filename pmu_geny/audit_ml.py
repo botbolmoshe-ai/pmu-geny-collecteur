@@ -4,7 +4,7 @@ from functools import lru_cache
 from statistics import median
 
 from .cotes_v19 import cote_valide
-from .echeances_production import PHASES_LECTURE, STATUTS_PUBLIES, identite_course, instant
+from .echeances_production import PHASES, PHASES_LECTURE, STATUTS_PUBLIES, filtre_evaluation, identite_course, instant
 from .statistiques_predictions import paired_interval, summary
 from .liaison_chevaux_v22 import nom_normalise
 from .maturite_ml import CANDIDATE, CRITERIA, candidate_path, comparisons, coverage, prospective, thresholds
@@ -100,6 +100,8 @@ def qualite_ml(ml, observation):
 
 
 def audit_publications(cache, arrete, *, detail=True):
+    admissible = filtre_evaluation(cache)
+
     @lru_cache(maxsize=None)
     def programme(jour):
         doc = load(cache / 'sources_pmu' / f'programme_{jour}.json', {})
@@ -131,6 +133,13 @@ def audit_publications(cache, arrete, *, detail=True):
     for phase, certificats in certs.items():
         paires, rejets = [], {}
         for cle, cert in certificats.items():
+            if not admissible(cle):
+                rejets[cle] = 'HORS_PERIMETRE_P1_P2'
+                continue
+            reference = instant(cert.get('reference_utc'))
+            if phase in PHASES and reference and not admissible(cle, reference - PHASES[phase]):
+                rejets[cle] = 'SELECTION_NON_EXIGIBLE_AU_JALON'
+                continue
             jour, code = cle.split('_', 1)
             course = programme(jour).get(code, {})
             versions = cert.get('versions', {})
@@ -161,7 +170,6 @@ def audit_publications(cache, arrete, *, detail=True):
                     if not original and identite and not source:
                         original = depart_archive(cache, cle, mode, preuve, identite)
                     if phase != 'COURANT':
-                        reference = instant(cert.get('reference_utc'))
                         if reference and publication >= reference:
                             raise ValueError('JALON_PUBLIE_APRES_REFERENCE')
                     docs[mode], _ = prevision_publiee(cache, cle, mode, preuve, depart,
