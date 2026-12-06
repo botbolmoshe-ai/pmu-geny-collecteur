@@ -60,6 +60,12 @@ class LiensTests(unittest.TestCase):
         self.assertIsNone(liens.pour_cheval(self.cache, self.engagement, '2', 'Open Oam',
                                            self.now, self.url))
 
+    def test_suffixe_danois_confirme_uniquement_par_la_nationalite(self):
+        from pmu_geny.liaison_chevaux_v22 import nom_geny_concordant
+
+        self.assertTrue(nom_geny_concordant('INDY BOY (DEN)', {'nom': 'Indy Boy', 'nationalite_geny': 'DK'}))
+        self.assertFalse(nom_geny_concordant('INDY BOY (DEN)', {'nom': 'Indy Boy', 'nationalite_geny': 'SE'}))
+
     def test_sans_href_retour_possible_aux_donnees_structurees_de_la_meme_course(self):
         rows=self.rows()
         for row in rows:row['html']=''

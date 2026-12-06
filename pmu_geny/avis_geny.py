@@ -199,7 +199,8 @@ def capturer_course(cache, travail, rapport, *, retrospectif=False):
 
         preuve = extraire([], html, engagement, source, capture.isoformat())
         preuves_partants = {
-            numero: lien for numero, lien in preuve.get('chevaux', {}).items()
+            numero: {**lien, 'nom_pmu': partants[numero]['nom']}
+            for numero, lien in preuve.get('chevaux', {}).items()
             if partants.get(numero, {}).get('statut_np') == 'PARTANT'
             and nom_geny_concordant(partants[numero].get('nom'), lien)
         }
