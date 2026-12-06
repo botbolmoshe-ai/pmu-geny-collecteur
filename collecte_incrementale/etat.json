@@ -194180,7 +194180,7 @@
     }
   },
   "passage_utc": "2026-12-06T14:36:57.581874+00:00",
-  "maj_utc": "2026-12-06T14:37:55.999974+00:00",
+  "maj_utc": "2026-12-06T14:38:00.466346+00:00",
   "bilan": {
     "chevaux_suivis": 5284,
     "tentatives_collecte": 1,
@@ -195764,29 +195764,29 @@
   "sync_kpi_utc": "2026-12-06T14:33:25.014864+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-06T14:36:57.581874+00:00",
-    "controle_utc": "2026-12-06T14:37:55.999974+00:00",
+    "controle_utc": "2026-12-06T14:38:00.466346+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 71,
+    "requetes_http_geny": 74,
     "requetes_geny_par_ressource": {
-      "document": 4,
+      "document": 6,
       "stylesheet": 2,
-      "script": 58,
+      "script": 59,
       "font": 3,
       "image": 4
     },
     "ressources_geny_servies_du_cache_http": 89,
     "attente_inter_chevaux_secondes": 34.35,
-    "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 6.35,
-    "refus_sans_validation": 0,
+    "intervalle_inter_chevaux_secondes": 60,
+    "duree_acces_geny_secondes": 7.72,
+    "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
-      "429": 0
+      "429": 1
     },
     "reponses_http_refusees_geny": {
       "403": 0,
@@ -195799,9 +195799,14 @@
         "utc": "2026-12-06T14:37:36.055078+00:00",
         "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
         "partants_lus": 0
+      },
+      "2026-12-06_R11C8": {
+        "utc": "2026-12-06T14:38:00.466328+00:00",
+        "resultat": "ACCES_LIMITE_429",
+        "partants_lus": 0
       }
     },
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-06T15:08:00.308046+00:00",
     "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -195843,8 +195848,8 @@
       "partants_lus": 0
     },
     "2026-12-06_R11C8": {
-      "utc": "2026-12-06T12:12:33.574761+00:00",
-      "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
+      "utc": "2026-12-06T14:38:00.466328+00:00",
+      "resultat": "ACCES_LIMITE_429",
       "partants_lus": 0
     },
     "2026-12-06_R10C1": {
@@ -196002,5 +196007,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-06T15:08:00.308046+00:00"
 }
