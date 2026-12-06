@@ -177280,15 +177280,19 @@
       "depart_a_venir_utc": "2026-12-06T12:25:00+00:00",
       "premier_depart_reunion_utc": "2026-12-06T11:25:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
-      "erreur": "",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
       "dernier_echec_collecte": {
-        "utc": "2026-12-05T06:11:56.566477+00:00",
-        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
-        "motifs": [],
+        "utc": "2026-12-06T11:02:29.956867+00:00",
+        "statut": "ERREUR_NAVIGATION",
+        "motifs": [
+          "ERREUR_NAVIGATION",
+          "NOM_OU_IDENTIFIANT_FICHE_GENY_NON_CONFIRME"
+        ],
         "erreur": "HISTORIQUE_NON_VALIDE",
-        "identite_verifiee": null,
-        "diagnostic": "resultats/incremental/2026-12-06_R10C3_6/1796451116566263916/resultat.json"
+        "identite_verifiee": false,
+        "diagnostic": "resultats/incremental/2827975/1796554946934115364/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702774/partants-pronostics"
       },
       "course_url": "https://www.geny.com/course/1702774/partants-pronostics",
       "geny": {
@@ -177335,7 +177339,8 @@
         "champs": []
       },
       "hippodrome_avis": "HIPPODROME DE NANTES",
-      "avis_geny_a_collecter": "STATUT_A_REVERIFIER"
+      "avis_geny_a_collecter": "STATUT_A_REVERIFIER",
+      "prochain_essai_utc": "2026-12-06T17:02:29.956853+00:00"
     },
     "2844977": {
       "nom": "MERCURIUS",
@@ -193031,13 +193036,13 @@
     }
   },
   "passage_utc": "2026-12-06T10:50:23.845323+00:00",
-  "maj_utc": "2026-12-06T11:02:23.692279+00:00",
+  "maj_utc": "2026-12-06T11:02:29.987430+00:00",
   "bilan": {
     "chevaux_suivis": 5284,
-    "tentatives_collecte": 21,
+    "tentatives_collecte": 22,
     "captures_validees": 11,
     "captures_partielles": 0,
-    "collectes_rejetees": 10,
+    "collectes_rejetees": 11,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4768
   },
@@ -196138,26 +196143,26 @@
   "sync_kpi_utc": "2026-12-06T10:47:53.574054+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-06T10:50:23.845323+00:00",
-    "controle_utc": "2026-12-06T11:02:23.692279+00:00",
+    "controle_utc": "2026-12-06T11:02:29.987430+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 11,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 179,
+    "requetes_http_geny": 185,
     "requetes_geny_par_ressource": {
-      "document": 31,
+      "document": 33,
       "stylesheet": 2,
-      "script": 76,
+      "script": 77,
       "font": 3,
       "fetch": 40,
-      "image": 27
+      "image": 30
     },
-    "ressources_geny_servies_du_cache_http": 1544,
+    "ressources_geny_servies_du_cache_http": 1652,
     "attente_inter_chevaux_secondes": 438.41,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 106.15,
+    "duree_acces_geny_secondes": 109.17,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 55.01,
+    "carrieres_validees_par_heure_cycle": 54.53,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
