@@ -107,8 +107,12 @@ def conserver_liens_precedents(proof, previous):
 
 
 def memoriser(cache,horse,out):
-    from .historiques_incrementaux import lire,ecrire,instant
-    proof=lire(out/'liens_course.json')
+    from .historiques_incrementaux import lire
+    memoriser_preuve(cache, horse, lire(out/'liens_course.json'))
+
+
+def memoriser_preuve(cache, horse, proof):
+    from .historiques_incrementaux import lire, ecrire, instant
     if (not proof or proof.get('http')!=200 or proof.get('engagement')!=horse.get('engagement')
             or proof.get('source_url')!=horse.get('course_url') or not instant(proof.get('capture_utc'))):return
     match=re.search(r'/course/(\d+)',str(horse.get('course_url','')))

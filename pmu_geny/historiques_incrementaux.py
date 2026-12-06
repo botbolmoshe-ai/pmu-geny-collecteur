@@ -330,6 +330,11 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
         missing = prioritaire['motif_actualisation'] == 'HISTORIQUE_ABSENT_OU_NON_DATE'
         depart = instant(prioritaire.get('depart_a_venir_utc'))
         urgence = depart and depart - now <= timedelta(hours=3)
+        engagement = prioritaire.get('engagement')
+        if (inclure_avis and not cible_avis and missing and not prioritaire.get('geny')
+                and prioritaire.get('avis_geny_course_a_lire')
+                and not attempts.get(('AVIS_COURSE', engagement))):
+            return cle, 'AVIS_COURSE'
         if not cible_avis and (not inclure_avis or (missing and (urgence or not any(
                 action == 'COLLECTE' for action, _ in attempts)))):
             return cle, 'COLLECTE'
@@ -948,9 +953,20 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
 
                     try:
                         if collective:
+                            from .liens_geny_course import pour_cheval
+
                             avis_collectes += capturer_course(cache, tache, report)
                             for h in state['chevaux'].values():
-                                if h.get('engagement') != horse['engagement'] or not h.get('avis_geny_a_collecter'):
+                                if h.get('engagement') != horse['engagement']:
+                                    continue
+                                if not h.get('geny'):
+                                    lien = pour_cheval(cache, h['engagement'], h['numero'], h.get('nom'),
+                                                       datetime.now(UTC), tache['course_url'])
+                                    if lien and (not h.get('id') or str(h['id']) == lien['id']):
+                                        h['geny'] = {**lien, 'preuve': 'COURSE_GENY_VERIFIEE'}
+                                        if (h.get('dernier_echec_collecte') or {}).get('statut') == 'RECHERCHE_GENY_NON_AUTORISEE':
+                                            h.pop('prochain_essai_utc', None)
+                                if not h.get('avis_geny_a_collecter'):
                                     continue
                                 depart = instant(h.get('depart_a_venir_utc'))
                                 champs = champs_sheet(cache, h['engagement'], h['numero'], h, depart, fin_requete)
