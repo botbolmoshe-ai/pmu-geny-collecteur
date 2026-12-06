@@ -34,6 +34,32 @@ class LiensTests(unittest.TestCase):
         self.assertEqual(link['id'],'2895700')
         self.assertNotIn('historique_complet_au_utc',link)
 
+    def test_w02_partage_les_identites_collectives_meme_sans_avis(self):
+        from pmu_geny.avis_geny import capturer_course
+
+        query = {'queryKey': ['course', 1698831, 'withPartants'],
+                 'state': {'status': 'success', 'data': {
+                     'dateReunion': self.engagement[:10],
+                     'course': {'id': 1698831, 'participants': [
+                         {'numero': 1, 'cheval': {'id': 2895699, 'nom': 'Opera Wood'}},
+                         {'numero': 2, 'cheval': {'id': 2895700, 'nom': 'Open Oam'}},
+                     ]}}}}
+        html = '<script>self.__next_f.push('+json.dumps([1, '1:'+json.dumps(query)])+')</script>'
+        (self.out/'diagnostic_course_avis.html').write_text(html, encoding='utf-8')
+        inc.ecrire(self.cache/'partants_actuels'/f'{self.engagement}.json', {'chevaux': {
+            '1': {'nom': 'Opera Wood', 'statut_np': 'PARTANT'},
+            '2': {'nom': 'Autre cheval', 'statut_np': 'PARTANT'},
+        }})
+        travail = {**self.horse, 'hippodrome_avis': 'Vincennes',
+                   'depart_a_venir_utc': (self.now + timedelta(hours=2)).isoformat()}
+        rapport = {'dossier': str(self.out), 'course_verifiee': True, 'fin_utc': self.now.isoformat()}
+        self.assertEqual(capturer_course(self.cache, travail, rapport), 0)
+        self.assertEqual(rapport['avis_geny_lu'], 'COURSE_SANS_AVIS_INTERPRETABLE')
+        self.assertEqual(liens.pour_cheval(self.cache, self.engagement, '1', 'Opera Wood',
+                                           self.now, self.url)['id'], '2895699')
+        self.assertIsNone(liens.pour_cheval(self.cache, self.engagement, '2', 'Open Oam',
+                                           self.now, self.url))
+
     def test_sans_href_retour_possible_aux_donnees_structurees_de_la_meme_course(self):
         rows=self.rows()
         for row in rows:row['html']=''

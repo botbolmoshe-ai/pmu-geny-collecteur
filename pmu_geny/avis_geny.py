@@ -192,13 +192,27 @@ def capturer_course(cache, travail, rapport, *, retrospectif=False):
     from .liaison_chevaux_v22 import nom_geny_concordant
 
     html = (Path(rapport['dossier']) / 'diagnostic_course_avis.html').read_text(encoding='utf-8')
+    partants = (partants_engagement(cache, engagement) if retrospectif else
+                lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {}))
+    if not retrospectif:
+        from .liens_geny_course import extraire, memoriser_preuve
+
+        preuve = extraire([], html, engagement, source, capture.isoformat())
+        preuves_partants = {
+            numero: lien for numero, lien in preuve.get('chevaux', {}).items()
+            if partants.get(numero, {}).get('statut_np') == 'PARTANT'
+            and nom_geny_concordant(partants[numero].get('nom'), lien)
+        }
+        if preuves_partants:
+            numero = next(iter(preuves_partants))
+            memoriser_preuve(cache, {**partants[numero], 'engagement': engagement,
+                                     'numero': numero, 'course_url': source},
+                             {**preuve, 'chevaux': preuves_partants})
     avis = extraire_course_structuree(html, course_id=id_course[1], jour=engagement[:10],
                                      hippodrome=travail['hippodrome_avis'])
     if avis is None:
         rapport['avis_geny_lu'] = 'COURSE_NON_INTERPRETABLE'
         return 0
-    partants = (partants_engagement(cache, engagement) if retrospectif else
-                lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {}))
     enregistres = lus = 0
     numeros = travail.get("numeros_eligibles")
     for numero, (cheval, champs) in avis.items():
