@@ -230,10 +230,10 @@
   },
   "alertes": [],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-07T15:03:53.390498+00:00",
+  "dernier_controle_pmu": "2026-12-07T15:54:58.938673+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-07",
-    "horodatage_utc": "2026-12-07T15:03:53.390498+00:00",
+    "horodatage_utc": "2026-12-07T15:54:58.938673+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/07122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 9,
@@ -939,9 +939,13 @@
         "date": "2026-12-07",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-07T16:18:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          5,
+          9,
+          12
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 32000,
@@ -968,7 +972,7 @@
         "date": "2026-12-07",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-07T16:50:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -997,7 +1001,7 @@
         "date": "2026-12-07",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-07T17:25:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -1146,25 +1150,33 @@
         "date": "2026-12-07",
         "hippodrome": "HIPPODROME DE LYON LA SOIE",
         "depart": "2026-12-07T16:00:00+01:00",
-        "statut_pmu": "DEPART_CONFIRME",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          3,
+          5,
+          1
+        ]
       },
       {
         "code": "R4C2",
         "date": "2026-12-07",
         "hippodrome": "HIPPODROME DE LYON LA SOIE",
-        "depart": "2026-12-07T16:32:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-07T16:33:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          7,
+          3,
+          11
+        ]
       },
       {
         "code": "R4C3",
         "date": "2026-12-07",
         "hippodrome": "HIPPODROME DE LYON LA SOIE",
         "depart": "2026-12-07T17:07:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -1639,9 +1651,13 @@
         "date": "2026-12-07",
         "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
         "depart": "2026-12-07T16:20:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          18,
+          17,
+          3
+        ],
         "priorite_metier": null,
         "motif_selection": "ALLOCATION_INFERIEURE_SEUIL_P2",
         "allocation_eur": 10000,
@@ -1806,13 +1822,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE MAGNY EN VEXIN",
         "depart": "2026-12-07T16:18:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 14,
         "num_reunion": 1,
         "num_course": 5,
         "distance_m": 2700,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          5,
+          9,
+          12
+        ],
         "parametres_pmu": {
           "distance": 2700,
           "discipline": "ATTELE",
@@ -1835,7 +1855,7 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE CHEROY",
         "depart": "2026-12-07T16:50:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
         "nombre_declares": 11,
         "num_reunion": 1,
         "num_course": 6,
@@ -1864,7 +1884,7 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DES ALPES",
         "depart": "2026-12-07T17:25:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 13,
         "num_reunion": 1,
         "num_course": 7,
