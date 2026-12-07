@@ -1,17 +1,21 @@
 {
-  "controle_utc": "2026-12-07T16:34:22.336223+00:00",
+  "controle_utc": "2026-12-07T17:03:40.387405+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-07T16:32:59.091644+00:00",
+    "plan_utc": "2026-12-07T17:03:08.269911+00:00",
     "date": "2026-12-07",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "GLOBAL",
+    "mode": "PREPARATION_J1",
     "date_preparation": null,
-    "preparation_j1": null,
+    "preparation_j1": {
+      "date": "2026-12-08",
+      "creneau": "2026-12-07T18:00:00+01:00",
+      "controle_21h": false
+    },
     "date_bilan": null,
-    "global_du": true,
+    "global_du": false,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-07T12:55:00+00:00",
     "selection": [],
@@ -21,128 +25,8 @@
     "prochain_rapprochement_utc": "2026-12-07T17:30:00+00:00",
     "prochain_besoin_utc": "2026-12-07T17:15:00+00:00"
   },
-  "courses": [
-    {
-      "course": "2026-12-07_R1C8",
-      "top3_direct_et_ml": true,
-      "jalons": {
-        "H3": {
-          "echeance": "2026-12-07T09:55:00+00:00",
-          "controle_utc": "2026-12-07T10:04:07.840539+00:00",
-          "reference_utc": "2026-12-07T12:55:00+00:00",
-          "demarrage_utc": "2026-12-07T10:03:02.735798+00:00",
-          "version_jalons": "H3_H2_QUOTIDIENS",
-          "fin_calcul_utc": "2026-12-07T10:03:37.827745+00:00",
-          "publication_utc": "2026-12-07T10:04:07.727271+00:00",
-          "statut": "PUBLIE_EN_RETARD",
-          "retard_secondes": 547.727271,
-          "versions": {
-            "direct": {
-              "calcul_utc": "2026-12-07T10:03:36.884298+00:00",
-              "publication_utc": "2026-12-07T10:04:07.727271+00:00",
-              "sha256": "7c571cb4efc60cf809576279eb490cb112c841815db644dea6d633791dba9141",
-              "fichier": "jalons/2026-12-07_R1C8/H3_direct_20261207T100336884298Z.json",
-              "empreinte_modele": null,
-              "lecture_sheets_utc": "2026-12-07T10:04:07.727271+00:00",
-              "capture_partants_utc": "2026-12-07T10:03:14.389964+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-07",
-                  "code": "R1C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE BRASSAC LES MINES",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2100
-                },
-                "depart": "2026-12-07T18:00:00+01:00"
-              }
-            },
-            "ml": {
-              "calcul_utc": "2026-12-07T10:03:37.827745+00:00",
-              "publication_utc": "2026-12-07T10:04:07.727271+00:00",
-              "sha256": "12a08bf575b7adb69ed705c72034e620e891e7900c240320a88867c9b95579a8",
-              "fichier": "jalons/2026-12-07_R1C8/H3_ml_20261207T100337827745Z.json",
-              "empreinte_modele": "31c7db6e6040bd41c0595d2f255a03045b58dda7ee2effb62080e82101b3ec9e",
-              "lecture_sheets_utc": "2026-12-07T10:04:07.727271+00:00",
-              "capture_partants_utc": "2026-12-07T10:03:14.389964+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-07",
-                  "code": "R1C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE BRASSAC LES MINES",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2100
-                },
-                "depart": "2026-12-07T18:00:00+01:00"
-              }
-            }
-          }
-        },
-        "H2": {
-          "echeance": "2026-12-07T10:55:00+00:00",
-          "controle_utc": "2026-12-07T11:05:02.082182+00:00",
-          "reference_utc": "2026-12-07T12:55:00+00:00",
-          "demarrage_utc": "2026-12-07T11:03:39.937702+00:00",
-          "version_jalons": "H3_H2_QUOTIDIENS",
-          "fin_calcul_utc": "2026-12-07T11:04:24.987178+00:00",
-          "publication_utc": "2026-12-07T11:05:01.935945+00:00",
-          "statut": "PUBLIE_EN_RETARD",
-          "retard_secondes": 601.935945,
-          "versions": {
-            "direct": {
-              "calcul_utc": "2026-12-07T11:04:23.806558+00:00",
-              "publication_utc": "2026-12-07T11:05:01.935945+00:00",
-              "sha256": "d1485dbf2654a7b54fe480f9b82a270541230843656eb062b1ff95126cc0420f",
-              "fichier": "jalons/2026-12-07_R1C8/H2_direct_20261207T110423806558Z.json",
-              "empreinte_modele": null,
-              "lecture_sheets_utc": "2026-12-07T11:05:01.935945+00:00",
-              "capture_partants_utc": "2026-12-07T11:03:54.697478+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-07",
-                  "code": "R1C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE BRASSAC LES MINES",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2100
-                },
-                "depart": "2026-12-07T18:00:00+01:00"
-              }
-            },
-            "ml": {
-              "calcul_utc": "2026-12-07T11:04:24.987178+00:00",
-              "publication_utc": "2026-12-07T11:05:01.935945+00:00",
-              "sha256": "59be315692c662332f4a9a11af7a0ab363de4d475feebc8fcac3e208b83b24ec",
-              "fichier": "jalons/2026-12-07_R1C8/H2_ml_20261207T110424987178Z.json",
-              "empreinte_modele": "31c7db6e6040bd41c0595d2f255a03045b58dda7ee2effb62080e82101b3ec9e",
-              "lecture_sheets_utc": "2026-12-07T11:05:01.935945+00:00",
-              "capture_partants_utc": "2026-12-07T11:03:54.697478+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-07",
-                  "code": "R1C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE BRASSAC LES MINES",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2100
-                },
-                "depart": "2026-12-07T18:00:00+01:00"
-              }
-            }
-          }
-        }
-      }
-    }
-  ],
+  "courses": [],
   "erreurs": [],
-  "global": {
-    "statut": "PUBLIE",
-    "programmes": {
-      "2026-12-07": "2026-12-07T16:33:08.500960+00:00",
-      "2026-12-08": "2026-12-07T16:33:11.293597+00:00"
-    }
-  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-07",
@@ -213,5 +97,6 @@
     },
     "reference_utc": "2026-12-07T12:55:00+00:00"
   },
-  "ipr_jalons_figes": {}
+  "ipr_jalons_figes": {},
+  "ipr_controle": "INDISPONIBLE"
 }
