@@ -194615,7 +194615,7 @@
     },
     "2882259": {
       "nom": "NEW BOOST",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "12",
       "engagement": "2026-12-07_R1C3",
       "vu_utc": "2026-12-07T00:22:33.009286+00:00",
@@ -194631,17 +194631,16 @@
         "nom_pmu": "NEW BOOST"
       },
       "id": "2882259",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "rapprochement_geny": "NOM_EXACT_ET_ID_GENY_CONFIRME",
       "annee_naissance_pmu": 2023,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "depart_a_venir_utc": "2026-12-07T14:05:00+00:00",
       "premier_depart_reunion_utc": "2026-12-07T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-07T00:07:45.984520+00:00",
+      "erreur": "",
       "dernier_echec_collecte": {
         "utc": "2026-12-06T18:07:45.984535+00:00",
         "statut": "ERREUR_NAVIGATION",
@@ -194662,7 +194661,14 @@
           "statut_geny_avis",
           "avis_geny_synthetise"
         ]
-      }
+      },
+      "historique_complet_au_utc": "2026-12-07T00:22:49.561184+00:00",
+      "derniere_verification_utc": "2026-12-07T00:22:49.561184+00:00",
+      "prochaine_verification_utc": "2026-12-08T00:22:49.561184+00:00",
+      "nombre_performances": 5,
+      "nombre_annonce_geny": 5,
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-11-01"
     },
     "2881455": {
       "nom": "NUEVO MANNETOT",
@@ -196840,18 +196846,18 @@
     }
   },
   "passage_utc": "2026-12-07T00:22:33.009286+00:00",
-  "maj_utc": "2026-12-07T00:22:38.527515+00:00",
+  "maj_utc": "2026-12-07T00:22:50.033153+00:00",
   "bilan": {
     "chevaux_suivis": 5284,
-    "tentatives_collecte": 0,
-    "captures_validees": 0,
+    "tentatives_collecte": 1,
+    "captures_validees": 1,
     "captures_partielles": 0,
     "collectes_rejetees": 0,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4724
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -196926,19 +196932,26 @@
   "sync_kpi_utc": "2026-12-06T23:46:12.551146+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-07T00:22:33.009286+00:00",
-    "controle_utc": "2026-12-07T00:22:38.527515+00:00",
+    "controle_utc": "2026-12-07T00:22:50.033153+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 0,
+    "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
-    "ressources_geny_servies_du_cache_http": 0,
+    "requetes_http_geny": 112,
+    "requetes_geny_par_ressource": {
+      "document": 2,
+      "stylesheet": 2,
+      "script": 98,
+      "font": 5,
+      "fetch": 2,
+      "image": 3
+    },
+    "ressources_geny_servies_du_cache_http": 6,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 8.19,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 0.0,
+    "carrieres_validees_par_heure_cycle": 211.47,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -196966,7 +196979,7 @@
     "synchronisations_en_attente": 0,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-06T22:43:11.758409+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-07T00:22:49.561184+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
