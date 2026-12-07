@@ -199792,7 +199792,21 @@
       "premier_depart_reunion_utc": "2026-12-08T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "avis_geny_a_collecter": "STATUT_A_LIRE",
-      "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES"
+      "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-07T13:56:16.892148+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-07T07:56:16.892166+00:00",
+        "statut": "ERREUR_NAVIGATION",
+        "motifs": [
+          "ERREUR_NAVIGATION",
+          "NOM_OU_IDENTIFIANT_FICHE_GENY_NON_CONFIRME"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": false,
+        "diagnostic": "resultats/incremental/2905300/1796630174313074831/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703309/partants-pronostics"
+      }
     },
     "2898903": {
       "nom": "OSLO DE BEYLEV",
@@ -200632,13 +200646,13 @@
     }
   },
   "passage_utc": "2026-12-07T07:38:10.325276+00:00",
-  "maj_utc": "2026-12-07T07:56:11.161311+00:00",
+  "maj_utc": "2026-12-07T07:56:16.933199+00:00",
   "bilan": {
     "chevaux_suivis": 5438,
-    "tentatives_collecte": 8,
+    "tentatives_collecte": 9,
     "captures_validees": 7,
     "captures_partielles": 0,
-    "collectes_rejetees": 1,
+    "collectes_rejetees": 2,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4856
   },
@@ -201322,26 +201336,26 @@
   "sync_kpi_utc": "2026-12-07T06:54:58.063249+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-07T07:38:10.325276+00:00",
-    "controle_utc": "2026-12-07T07:56:11.161311+00:00",
+    "controle_utc": "2026-12-07T07:56:16.933199+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 143,
+    "requetes_http_geny": 153,
     "requetes_geny_par_ressource": {
-      "document": 20,
+      "document": 22,
       "stylesheet": 2,
-      "script": 82,
+      "script": 86,
       "font": 3,
-      "image": 22,
-      "fetch": 14
+      "image": 25,
+      "fetch": 15
     },
-    "ressources_geny_servies_du_cache_http": 920,
+    "ressources_geny_servies_du_cache_http": 1026,
     "attente_inter_chevaux_secondes": 908.79,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 64.47,
+    "duree_acces_geny_secondes": 67.05,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 23.32,
+    "carrieres_validees_par_heure_cycle": 23.19,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
