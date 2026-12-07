@@ -1,36 +1,56 @@
 {
-  "controle_utc": "2026-12-07T17:18:25.897089+00:00",
+  "controle_utc": "2026-12-07T17:34:36.402115+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-07T17:17:12.962435+00:00",
+    "plan_utc": "2026-12-07T17:33:30.646194+00:00",
     "date": "2026-12-07",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "GLOBAL",
+    "mode": "RAPPROCHEMENT",
     "date_preparation": null,
-    "preparation_j1": null,
+    "preparation_j1": {
+      "date": "2026-12-08",
+      "creneau": "2026-12-07T18:30:00+01:00",
+      "controle_21h": false
+    },
     "date_bilan": null,
-    "global_du": true,
+    "global_du": false,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-07T12:55:00+00:00",
     "selection": [],
     "prochain_jalon_utc": null,
     "jalons_dus": [],
-    "rapprochements_dus": [],
-    "prochain_rapprochement_utc": "2026-12-07T17:30:00+00:00",
-    "prochain_besoin_utc": "2026-12-07T17:30:00+00:00"
+    "rapprochements_dus": [
+      {
+        "reunion": "2026-12-07_R1",
+        "date": "2026-12-07",
+        "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+        "echeance": "2026-12-07T17:30:00+00:00"
+      }
+    ],
+    "prochain_rapprochement_utc": "2026-12-08T17:30:00+00:00",
+    "prochain_besoin_utc": "2026-12-07T18:00:00+00:00"
   },
   "courses": [],
   "erreurs": [],
-  "global": {
-    "statut": "PUBLIE",
-    "programmes": {
-      "2026-12-07": "2026-12-07T17:17:20.095592+00:00",
-      "2026-12-08": "2026-12-07T17:17:21.228420+00:00"
+  "rapprochements": [
+    {
+      "lecture_confirmee": true,
+      "reunion": "2026-12-07_R1",
+      "echeance": "2026-12-07T17:30:00+00:00",
+      "declenchement_utc": "2026-12-07T17:33:31.883129+00:00",
+      "statut": "COMPLET",
+      "arrivees_a_reprendre": [],
+      "publication_sheets_utc": "2026-12-07T17:34:36.258040+00:00",
+      "premiere_lecture_sheets_utc": "2026-12-07T17:34:36.258040+00:00",
+      "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+      "fin_utc": "2026-12-07T17:33:37.230449+00:00",
+      "dernier_demarrage_utc": "2026-12-07T17:33:31.883129+00:00",
+      "retard_declenchement_secondes": 211.883129,
+      "prochaine_reprise_utc": null
     }
-  },
-  "rapprochements": [],
+  ],
   "jalons_quotidiens": {
     "date": "2026-12-07",
     "version_jalons": "H3_H2_QUOTIDIENS",
@@ -100,5 +120,5 @@
     },
     "reference_utc": "2026-12-07T12:55:00+00:00"
   },
-  "ipr_jalons_figes": {}
+  "ipr_controle": "INDISPONIBLE"
 }
