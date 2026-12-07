@@ -199673,7 +199673,21 @@
       "premier_depart_reunion_utc": "2026-12-08T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "avis_geny_a_collecter": "STATUT_A_LIRE",
-      "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES"
+      "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-07T14:07:35.079699+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-07T08:07:35.079718+00:00",
+        "statut": "ERREUR_NAVIGATION",
+        "motifs": [
+          "ERREUR_NAVIGATION",
+          "NOM_OU_IDENTIFIANT_FICHE_GENY_NON_CONFIRME"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": false,
+        "diagnostic": "resultats/incremental/2910620/1796630853057985882/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703309/partants-pronostics"
+      }
     },
     "2910617": {
       "nom": "OMAHA DE SAFRAN",
@@ -200744,13 +200758,13 @@
     }
   },
   "passage_utc": "2026-12-07T07:38:10.325276+00:00",
-  "maj_utc": "2026-12-07T08:07:29.864654+00:00",
+  "maj_utc": "2026-12-07T08:07:35.118389+00:00",
   "bilan": {
     "chevaux_suivis": 5438,
-    "tentatives_collecte": 18,
+    "tentatives_collecte": 19,
     "captures_validees": 11,
     "captures_partielles": 0,
-    "collectes_rejetees": 7,
+    "collectes_rejetees": 8,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4856
   },
@@ -201434,26 +201448,26 @@
   "sync_kpi_utc": "2026-12-07T06:54:58.063249+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-07T07:38:10.325276+00:00",
-    "controle_utc": "2026-12-07T08:07:29.864654+00:00",
+    "controle_utc": "2026-12-07T08:07:35.118389+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 11,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 192,
+    "requetes_http_geny": 199,
     "requetes_geny_par_ressource": {
-      "document": 32,
+      "document": 34,
       "stylesheet": 2,
-      "script": 90,
+      "script": 95,
       "font": 3,
       "image": 33,
       "fetch": 32
     },
-    "ressources_geny_servies_du_cache_http": 1583,
+    "ressources_geny_servies_du_cache_http": 1686,
     "attente_inter_chevaux_secondes": 1477.48,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 111.29,
+    "duree_acces_geny_secondes": 113.31,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 22.51,
+    "carrieres_validees_par_heure_cycle": 22.44,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
