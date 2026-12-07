@@ -199717,7 +199717,7 @@
     },
     "2565984": {
       "nom": "GENERAL DE CONNEE",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "4",
       "engagement": "2026-12-08_R1C1",
       "vu_utc": "2026-12-07T13:36:59.696671+00:00",
@@ -199733,17 +199733,16 @@
         "nom_pmu": "GENERAL DE CONNEE"
       },
       "id": "2565984",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "rapprochement_geny": "NOM_EXACT_ET_ID_GENY_CONFIRME",
       "annee_naissance_pmu": 2016,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "depart_a_venir_utc": "2026-12-08T12:55:00+00:00",
       "premier_depart_reunion_utc": "2026-12-08T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-07T13:38:23.054899+00:00",
+      "erreur": "",
       "dernier_echec_collecte": {
         "utc": "2026-12-07T07:38:23.054914+00:00",
         "statut": "ERREUR_NAVIGATION",
@@ -199764,7 +199763,14 @@
           "statut_geny_avis",
           "avis_geny_synthetise"
         ]
-      }
+      },
+      "historique_complet_au_utc": "2026-12-07T13:38:47.984412+00:00",
+      "derniere_verification_utc": "2026-12-07T13:38:47.984412+00:00",
+      "prochaine_verification_utc": "2026-12-08T13:38:47.984412+00:00",
+      "nombre_performances": 128,
+      "nombre_annonce_geny": 128,
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-10-23"
     },
     "2668556": {
       "nom": "HIRIUS DE GUEZ",
@@ -202940,11 +202946,11 @@
     }
   },
   "passage_utc": "2026-12-07T13:36:59.696671+00:00",
-  "maj_utc": "2026-12-07T13:38:39.647735+00:00",
+  "maj_utc": "2026-12-07T13:38:49.617375+00:00",
   "bilan": {
     "chevaux_suivis": 5437,
-    "tentatives_collecte": 0,
-    "captures_validees": 0,
+    "tentatives_collecte": 1,
+    "captures_validees": 1,
     "captures_partielles": 0,
     "collectes_rejetees": 0,
     "synchronisations_en_attente": 0,
@@ -203216,24 +203222,26 @@
   "sync_kpi_utc": "2026-12-07T13:03:10.655423+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-07T13:36:59.696671+00:00",
-    "controle_utc": "2026-12-07T13:38:39.647735+00:00",
+    "controle_utc": "2026-12-07T13:38:49.617375+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 0,
+    "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 196,
+    "requetes_http_geny": 248,
     "requetes_geny_par_ressource": {
-      "document": 5,
+      "document": 6,
       "stylesheet": 2,
-      "script": 177,
-      "font": 12
+      "script": 221,
+      "font": 15,
+      "fetch": 1,
+      "image": 3
     },
-    "ressources_geny_servies_du_cache_http": 15,
+    "ressources_geny_servies_du_cache_http": 24,
     "attente_inter_chevaux_secondes": 68.32,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 4.32,
+    "duree_acces_geny_secondes": 11.06,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 0.0,
+    "carrieres_validees_par_heure_cycle": 32.75,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -203253,9 +203261,9 @@
       }
     },
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AVIS_EXAMINES",
+    "statut_acquisition": "VALIDEE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
-    "statut_publication": "HORS_PHASE"
+    "statut_publication": "EN_ATTENTE"
   },
   "publication_cycle": {
     "debut_utc": "2026-12-07T13:01:50.102791+00:00",
@@ -203270,7 +203278,7 @@
     "synchronisations_en_attente": 0,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-07T12:59:26.680163+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-07T13:38:47.984412+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
