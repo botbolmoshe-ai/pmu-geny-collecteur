@@ -1,5 +1,5 @@
 {
-  "date_controle_utc": "2026-12-07T12:02:42.498410+00:00",
+  "date_controle_utc": "2026-12-07T12:40:18.943898+00:00",
   "programme": [
     {
       "priorite_metier": "P1",
@@ -9,8 +9,8 @@
       "code": "R1C1",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX LES MATHES-LA PALMYRE",
-      "depart": "2026-12-07T13:55:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-07T13:57:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 16,
       "num_reunion": 1,
       "num_course": 1,
@@ -268,8 +268,8 @@
       "code": "R1C1",
       "date": "2026-12-07",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-      "depart": "2026-12-07T13:55:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-07T13:57:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -527,16 +527,20 @@
       "date": "2026-12-07",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
       "depart": "2026-12-07T12:57:00+01:00",
-      "statut_pmu": "DEPART_CONFIRME",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        14,
+        13,
+        1
+      ]
     },
     {
       "code": "R3C4",
       "date": "2026-12-07",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
-      "depart": "2026-12-07T13:27:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-07T13:28:00+01:00",
+      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -867,9 +871,13 @@
       "date": "2026-12-07",
       "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
       "depart": "2026-12-07T13:10:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        3,
+        4,
+        5
+      ],
       "priorite_metier": null,
       "motif_selection": "ALLOCATION_INFERIEURE_SEUIL_P2",
       "allocation_eur": 10000,
@@ -896,7 +904,7 @@
       "date": "2026-12-07",
       "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
       "depart": "2026-12-07T13:40:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "CHEVAUX_SOUS_ORDRES",
       "top3_attendu": false,
       "podium_definitif_pmu": [],
       "priorite_metier": null,
@@ -1075,8 +1083,8 @@
       "code": "R1C1",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX LES MATHES-LA PALMYRE",
-      "depart": "2026-12-07T13:55:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-07T13:57:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 16,
       "num_reunion": 1,
       "num_course": 1,
@@ -1339,6 +1347,56 @@
             "priorite_metier": "P1",
             "motif_selection": "VINCENNES",
             "depart": "2026-12-07T13:55:00+01:00"
+          },
+          "R1C2": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-07T14:30:00+01:00"
+          },
+          "R1C3": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-07T15:05:00+01:00"
+          },
+          "R1C4": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-07T15:40:00+01:00"
+          },
+          "R1C5": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-07T16:15:00+01:00"
+          },
+          "R1C6": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-07T16:50:00+01:00"
+          },
+          "R1C7": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-07T17:25:00+01:00"
+          },
+          "R1C8": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-07T18:00:00+01:00"
+          },
+          "R8C6": {
+            "priorite_metier": "P2",
+            "motif_selection": "HIPPODROME_MAJEUR_P2",
+            "depart": "2026-12-07T15:40:00+01:00"
+          }
+        }
+      },
+      {
+        "observation_utc": "2026-12-07T12:40:18.943898+00:00",
+        "selection": {
+          "R1C1": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-07T13:57:00+01:00"
           },
           "R1C2": {
             "priorite_metier": "P1",
