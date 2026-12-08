@@ -204,6 +204,11 @@ class TestMiseEnForme(unittest.TestCase):
 
             def post(self, url, **kwargs):
                 if url.endswith(':batchUpdate') and 'requests' in kwargs['json']:
+                    appended = [request['appendCells'] for request in kwargs['json']['requests']
+                                if 'appendCells' in request]
+                    if appended:
+                        self.lignes += sum(len(request['rows']) for request in appended)
+                        return super().post(url, **kwargs)
                     for request in kwargs['json']['requests']:
                         item = request.get('addConditionalFormatRule')
                         if item:
@@ -214,8 +219,6 @@ class TestMiseEnForme(unittest.TestCase):
                             self.rules[item['index']] = item['rule']
                             self.ecritures_formats += 1
                     return Response({})
-                if url.endswith(':append'):
-                    self.lignes += len(kwargs['json']['values'])
                 return super().post(url, **kwargs)
 
         tab = 'Courses & Prévisions'

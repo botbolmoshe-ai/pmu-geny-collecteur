@@ -1251,10 +1251,20 @@ def lire_feuille_complete(session, base, tab, properties, page_rows=2000, *, raw
             values.extend(rows)
             values.extend([[] for _ in range(end-start+1-len(rows))])
     while values and not values[-1]:values.pop()
-    if values and not raw_dates:
+    if values:
         headers = canonical_headers(values[0])
-        values[1:] = [[depuis_nombre(field, cell) for field, cell in zip(headers, row)] + row[len(headers):]
-                      for row in values[1:]]
+        if tab == SHEET_TABS[0] and (
+                not all(isinstance(field, str) for field in headers)
+                or headers.count('course_key') != 1 or headers.count('numero') != 1):
+            for index, row in enumerate(values[1:], start=2):
+                if 'course_key' in row or DISPLAY_NAMES['course_key'] in row:
+                    candidate = canonical_headers(row)
+                    if candidate.count('course_key') == 1 and candidate.count('numero') == 1:
+                        raise ValueError(f'En-têtes de « {tab} » détectés en ligne {index}. La ligne 1 est attendue.')
+            raise ValueError(f'En-têtes invalides en ligne 1 de « {tab} ».')
+        if not raw_dates:
+            values[1:] = [[depuis_nombre(field, cell) for field, cell in zip(headers, row)] + row[len(headers):]
+                          for row in values[1:]]
     return values
 
 

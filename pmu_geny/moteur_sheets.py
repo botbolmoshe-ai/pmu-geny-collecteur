@@ -489,7 +489,20 @@ class SynchroniseurSheets:
         for batch in batches:
             self.check(self.session.post(self.base+'/values:batchUpdate',
                 json={'valueInputOption':'RAW','data':batch},timeout=45))
-        if appends:
+        if appends and tab == 'Courses & Prévisions':
+            # Éviter la détection implicite de table de values:append, qui peut
+            # insérer le lot devant l'en-tête du registre.
+            def cellule(value):
+                if value == '':
+                    return {}
+                kind = 'numberValue' if type(value) in (int, float) else 'stringValue'
+                return {'userEnteredValue': {kind: value}}
+
+            self.check(self.session.post(self.base+':batchUpdate', json={'requests': [{'appendCells': {
+                'sheetId': sheet_id, 'fields': 'userEnteredValue',
+                'rows': [{'values': [cellule(value) for value in row]} for row in appends],
+            }}]}, timeout=45))
+        elif appends:
             path=quote("'"+tab+"'!A1",safe="!:'")
             self.check(self.session.post(self.base+'/values/'+path+':append',
                 params={'valueInputOption':'RAW','insertDataOption':'INSERT_ROWS'},

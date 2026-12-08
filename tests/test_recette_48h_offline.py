@@ -316,7 +316,8 @@ class Recette48h(TestCase):
                        'ml_rang', 'ml_top3', 'version_ml_utc')
             class Registre(SheetsSession):
                 def post(self, url, **kwargs):
-                    if 'requests' in kwargs['json']:
+                    requests = kwargs['json'].get('requests', [])
+                    if requests and not any('appendCells' in request for request in requests):
                         return Response({})
                     return super().post(url, **kwargs)
 
