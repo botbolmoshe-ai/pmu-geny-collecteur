@@ -40,8 +40,8 @@ class CollecteZeturfTests(unittest.TestCase):
         return HTML.encode()
 
     def test_capture_avant_depart_puis_dedoublonnage(self):
-        self.assertEqual(collecter(self.cache, COURSE, lambda: NOW, lire_page=self.lire_page), 'AVIS_RECUS')
-        self.assertEqual(collecter(self.cache, COURSE, lambda: NOW, lire_page=self.lire_page), 'DEJA_RELEVE')
+        self.assertEqual(collecter(self.cache, COURSE, lambda: NOW, publier=True, lire_page=self.lire_page), 'AVIS_RECUS')
+        self.assertEqual(collecter(self.cache, COURSE, lambda: NOW, publier=True, lire_page=self.lire_page), 'DEJA_RELEVE')
         self.assertEqual(len(self.requetes), 1)
         releves = avis.observations(self.cache, '2026-12-09_R1C1',
                                     datetime.fromisoformat(COURSE['depart']), NOW)
@@ -51,10 +51,10 @@ class CollecteZeturfTests(unittest.TestCase):
         self.assertNotIn('AUTRE', row[avis.COMMENTAIRE])
         self.assertIn('préparé', row[avis.BRUIT])
         self.assertEqual(collecter(self.cache, COURSE, lambda: NOW + timedelta(minutes=21),
-                                   lire_page=self.lire_page), 'AVIS_RECUS')
+                                   publier=True, lire_page=self.lire_page), 'AVIS_RECUS')
         self.assertEqual(len(list((self.cache / avis.DOSSIER).rglob('*.json'))), 2)
         self.assertEqual(collecter(self.cache, COURSE, lambda: NOW + timedelta(minutes=43),
-                                   lire_page=self.lire_page), 'AVIS_RECUS')
+                                   publier=True, lire_page=self.lire_page), 'AVIS_RECUS')
         self.assertEqual(len(list((self.cache / avis.DOSSIER).rglob('*.json'))), 2)
 
     def test_pas_de_capture_si_course_partie_ou_erreur_de_correspondance(self):
@@ -62,15 +62,23 @@ class CollecteZeturfTests(unittest.TestCase):
                              (HTML.replace('Prix Exemple', 'Autre Prix'), 'COURSE_NON_CONCORDE')):
             with TemporaryDirectory() as dossier:
                 cache = Path(dossier)
-                self.assertEqual(collecter(cache, COURSE, lambda: NOW, lire_page=lambda _: html.encode()),
+                self.assertEqual(collecter(cache, COURSE, lambda: NOW, publier=True, lire_page=lambda _: html.encode()),
                                  statut)
                 self.assertFalse((cache / avis.DOSSIER).exists())
+
+    def test_pilote_compte_sans_persister_les_textes(self):
+        statut = collecter(self.cache, COURSE, lambda: NOW, publier=False, lire_page=self.lire_page)
+        self.assertIn('commentaires=1 bruits_ecurie=1', statut)
+        self.assertFalse((self.cache / avis.DOSSIER).exists())
+        etat = (self.cache / 'orchestration/collecte_zeturf.json').read_text(encoding='utf-8')
+        self.assertNotIn('ASTRE', etat)
+        self.assertNotIn('parcours favori', etat)
 
     def test_refus_suspend_les_autres_courses(self):
         def refus(url):
             raise HTTPError(url, 429, 'Too Many Requests', {}, None)
-        self.assertEqual(collecter(self.cache, COURSE, lambda: NOW, lire_page=refus), 'HTTP_429')
+        self.assertEqual(collecter(self.cache, COURSE, lambda: NOW, publier=True, lire_page=refus), 'HTTP_429')
         autre = {**COURSE, 'code': 'R1C2'}
-        self.assertEqual(collecter(self.cache, autre, lambda: NOW, lire_page=self.lire_page), 'SOURCE_EN_PAUSE')
+        self.assertEqual(collecter(self.cache, autre, lambda: NOW, publier=True, lire_page=self.lire_page), 'SOURCE_EN_PAUSE')
         self.assertEqual(self.requetes, [])
         self.assertTrue(url_course(COURSE).endswith('/R1C1-vincennes-prix-exemple'))

@@ -112,7 +112,7 @@ def extraire(html, course, url, observation):
     return ('AVIS_RECUS' if chevaux else 'AUCUN_AVIS'), chevaux
 
 
-def collecter(cache, course, clock, *, lire_page=telecharger):
+def collecter(cache, course, clock, *, publier, lire_page=telecharger):
     depart = instant(course.get('depart'))
     now = clock()
     url = url_course(course)
@@ -153,6 +153,13 @@ def collecter(cache, course, clock, *, lire_page=telecharger):
         statut = 'SOURCE_INDISPONIBLE'
 
     courses[engagement] = {'tentative_utc': now.isoformat(), 'statut': statut}
+    if not publier:
+        comptes = {champ: sum(champ in cheval for cheval in chevaux.values())
+                   for champ in ('commentaire', 'bruit_ecurie')}
+        courses[engagement]['couverture_pilote'] = comptes
+        sauver(chemin_etat, etat)
+        return (f"{statut} pilote commentaires={comptes['commentaire']} "
+                f"bruits_ecurie={comptes['bruit_ecurie']}")
     if chevaux:
         dossier = cache / DOSSIER / engagement
         derniere_capture = precedent.get('dernier_releve', '')

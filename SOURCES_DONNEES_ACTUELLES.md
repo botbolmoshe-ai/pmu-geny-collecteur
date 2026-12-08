@@ -91,7 +91,12 @@ arrivées et les commentaires d'après-course, même s'ils figurent sous la
 rubrique d'un cheval. Un bruit d'écurie éditorial peut exprimer l'avis du
 journaliste. Seule une attribution explicite signale une parole de l'entourage.
 
-Le collecteur du workflow PMU est désactivé par défaut. Activer la variable
+Le pilote du 9 décembre 2026 relève uniquement des compteurs de disponibilité
+pour les courses sélectionnées aux jalons H-3 et H-2. Le journal du workflow
+publie les nombres de partants avec commentaire et avec bruit d'écurie. Le
+pilote ne conserve aucun texte, et peut être daté via `ZETURF_PILOTE_JOUR`.
+
+La publication des textes est désactivée par défaut. Activer la variable
 GitHub `ZETURF_COLLECTE_AUTORISEE=true` lorsque les droits couvrent la collecte,
 le stockage sur `pmu-data`, la publication Sheets et l'expérimentation ML.
 Le pilote couvre les courses PMU retenues à Vincennes au trot attelé. Il lit la
