@@ -8,7 +8,7 @@ from unittest.mock import Mock, call, patch
 
 from pmu_geny import echeances_production as prod
 from pmu_geny import rapprochement_reunions as resultats
-from pmu_geny.moteur_sheets import ErreurSynchronisation
+from pmu_geny.moteur_sheets import ErreurSheetsTemporaire, ErreurSynchronisation
 from pmu_geny.sync_google_sheets import DISPLAY_NAMES, publier_plan, source_rows
 
 
@@ -46,6 +46,39 @@ class Recette48h(TestCase):
         publications = {}
         self.assertEqual(publier_plan(engine, {'mode': 'GLOBAL'}, publications=publications), set())
         self.assertEqual(publications, {'Courses & Prévisions': True, 'Résultats & Analyse': False})
+
+    def test_echec_temporaire_rejoue_seulement_onglet_en_echec_apres_relecture(self):
+        engine = Mock()
+        now = datetime(2026, 12, 8, 12, 54, 59, tzinfo=timezone.utc)
+        depart = now + timedelta(seconds=1)
+        engine.source.return_value = {'Courses & Prévisions': {
+            'R1C1|1': {'heure_depart_paris': depart.isoformat(), 'ml_top3': 'OUI',
+                        'top3_direct_top3': 'OUI', 'non_partant': 'PARTANT'}},
+            'Résultats & Analyse': {}}
+        engine.synchroniser_tables.side_effect = [ErreurSheetsTemporaire(503, 2), None, None]
+        publications = {}
+        with patch('time.sleep') as sleep:
+            publier_plan(engine, {'mode': 'GLOBAL'}, publications=publications,
+                         now=now, clock=lambda: depart)
+        calls = engine.synchroniser_tables.call_args_list
+        self.assertIn('ml_top3', calls[0].args[0]['Courses & Prévisions']['R1C1|1'])
+        self.assertEqual(calls[1].args[0], {'Courses & Prévisions': {'R1C1|1': {
+            'heure_depart_paris': depart.isoformat(), 'non_partant': 'PARTANT'}}})
+        self.assertEqual(calls[2].args[0], {'Résultats & Analyse': {}})
+        self.assertEqual(publications, {'Courses & Prévisions': True, 'Résultats & Analyse': True})
+        sleep.assert_called_once_with(2)
+
+    def test_quota_long_la_reprise_est_laissée_au_prochain_cycle(self):
+        engine = Mock()
+        engine.source.return_value = {'Courses & Prévisions': {}, 'Résultats & Analyse': {}}
+        engine.synchroniser_tables.side_effect = [ErreurSheetsTemporaire(429, 120), None]
+        publications = {}
+        with patch('time.sleep') as sleep:
+            publier_plan(engine, {'mode': 'GLOBAL'}, publications=publications,
+                         now=datetime(2026, 12, 8, 12, tzinfo=timezone.utc))
+        self.assertEqual(engine.synchroniser_tables.call_count, 2)
+        self.assertEqual(publications, {'Courses & Prévisions': False, 'Résultats & Analyse': True})
+        sleep.assert_not_called()
 
     def test_collision_reprise_et_interdiction_de_certifier_sans_relecture(self):
         with TemporaryDirectory() as tmp:

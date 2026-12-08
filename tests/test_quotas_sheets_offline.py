@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import Mock,patch
 
 from pmu_geny.lectures_sheets import get_lecture
-from pmu_geny.moteur_sheets import SynchroniseurSheets
+from pmu_geny.moteur_sheets import ErreurSynchronisation, SynchroniseurSheets
 from pmu_geny.sync_google_sheets import lire_feuille_complete
 from test_v26_chaine_offline import Response
 from test_v29_moteur_unique_offline import SessionTracee
@@ -36,6 +36,26 @@ class QuotaTests(unittest.TestCase):
             self.assertEqual(again['Historique chevaux']['lignes_ajoutees'],0)
         self.assertEqual(s.tables['Courses & Prévisions'],before)
         self.assertEqual(len(s.tables['Historique chevaux']),3)
+
+    def test_kpi_w01_utilise_le_registre_meme_si_la_cote_differe(self):
+        from dashboard.trot_analytics.quality_schema import HEADERS
+        from pmu_geny.kpi_registre import KPI_TAB
+
+        table = {'gridProperties': {'columnCount': len(HEADERS)}}
+        source = {'Courses & Prévisions': {'course|1': {
+            'course_key': '2026-12-08|VINCENNES|R1C1', 'numero': '1',
+            'top3_cotes_valeur': 9.5, 'cote_releve_utc': '2026-12-08T12:33:19+00:00'}}}
+        rows = [{**source['Courses & Prévisions']['course|1'], 'top3_cotes_valeur': 7.8}]
+        session = Mock()
+        session.get.return_value = Response({'values': [HEADERS]})
+        engine = SynchroniseurSheets(Path('.'), 'fake', session=session)
+        with patch.object(engine, 'lire_courses', return_value=rows), \
+                patch.object(engine, '_publier_tableau_qualite') as publier, patch('builtins.print') as journal:
+            engine._synchroniser_kpi({KPI_TAB: table}, source, relire_courses=True)
+            self.assertIs(publier.call_args.args[4], rows)
+            self.assertTrue(any('1 partants en écart' in call.args[0] for call in journal.call_args_list))
+            with self.assertRaisesRegex(ErreurSynchronisation, 'Cote Sheets différente'):
+                engine._synchroniser_kpi({KPI_TAB: table}, source, courses_verifiees=rows, verifier_cotes=True)
 
     def test_batch_incomplet_ou_mal_identifie_est_refuse(self):
         props={'gridProperties':{'rowCount':4000,'columnCount':3}}
