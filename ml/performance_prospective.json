@@ -1,10 +1,10 @@
 {
   "nature": "PREVISIONS_PUBLIEES_AVANT_DEPART",
-  "controle_utc": "2026-12-08T17:20:53.120816+00:00",
-  "courses": 298,
-  "moyenne_ml": 1.0570469798657718,
-  "moyenne_direct": 1.0570469798657718,
-  "ecart_ml_direct": 0.0,
+  "controle_utc": "2026-12-08T17:34:55.496093+00:00",
+  "courses": 301,
+  "moyenne_ml": 1.053156146179402,
+  "moyenne_direct": 1.0564784053156147,
+  "ecart_ml_direct": -0.0033222591362126247,
   "exact_3_sur_3_ml": 5,
   "au_moins_2_sur_3_ml": 82,
   "resultats": [
@@ -4179,6 +4179,48 @@
         "ml": "03b6668cad6e8db1b3f5457c3c69386ce0518e1ee789fc27514905cfa894a197"
       },
       "empreinte_modele": "31c7db6e6040bd41c0595d2f255a03045b58dda7ee2effb62080e82101b3ec9e"
+    },
+    {
+      "course": "2026-12-08_R1C6",
+      "depart": "2026-12-08T16:56:00+01:00",
+      "arrivee_verifiee_utc": "2026-12-08T17:33:16.766589+00:00",
+      "scores": {
+        "direct": 0,
+        "ml": 0
+      },
+      "versions": {
+        "direct": "2d8001b2b6e3dc07bfaad59650d4313f3adc2f35c23e46a5ebbee11f8e08bacd",
+        "ml": "e0fd5efef4dce7574267d1da79bd37f81b37cbda226cbf20afd6e5866e89f5d2"
+      },
+      "empreinte_modele": "98b55004dac4e1558175dfe1af7817308fb1938e6c1ff6a04686c69b6522898a"
+    },
+    {
+      "course": "2026-12-08_R1C7",
+      "depart": "2026-12-08T17:25:00+01:00",
+      "arrivee_verifiee_utc": "2026-12-08T17:33:17.509120+00:00",
+      "scores": {
+        "direct": 2,
+        "ml": 1
+      },
+      "versions": {
+        "direct": "6772b4b3a297c04b80aa712c92fc44ceb11f0f9c5c52ad005a6d79d6891c6c3e",
+        "ml": "e816122698739af34781ff66ff1aecb5404ff69adc676bb71aeb481f6bae4f3c"
+      },
+      "empreinte_modele": "98b55004dac4e1558175dfe1af7817308fb1938e6c1ff6a04686c69b6522898a"
+    },
+    {
+      "course": "2026-12-08_R1C8",
+      "depart": "2026-12-08T18:00:00+01:00",
+      "arrivee_verifiee_utc": "2026-12-08T17:33:18.197479+00:00",
+      "scores": {
+        "direct": 1,
+        "ml": 1
+      },
+      "versions": {
+        "direct": "3f7ca7bc507d2de5de640c291155a2936c5c8be75eb029b073e7d79d7fb89000",
+        "ml": "da921deb3205300cbac7d24045622cfa3b928d3978715d1b8aee091743be5b5a"
+      },
+      "empreinte_modele": "98b55004dac4e1558175dfe1af7817308fb1938e6c1ff6a04686c69b6522898a"
     }
   ],
   "rejets": [
@@ -4193,17 +4235,17 @@
   ],
   "regle_ajustement": "Réentraînement sur nouveaux labels admissibles ; choix sur validation temporelle, sans promotion sur ces seuls scores.",
   "candidat_depart": {
-    "courses": 25,
-    "direct_evaluable": 282,
+    "courses": 26,
+    "direct_evaluable": 285,
     "rejets": [],
     "statut": "EXPERIMENTAL",
-    "moyenne": 0.96,
-    "moyenne_direct": 0.96,
+    "moyenne": 0.9615384615384616,
+    "moyenne_direct": 0.9615384615384616,
     "ecart_moyen": 0.0,
     "exact_3_sur_3": 1,
     "au_moins_2_sur_3": 6,
     "comparaison": {
-      "courses": 25,
+      "courses": 26,
       "ecart_moyen": 0.0,
       "ic95_bootstrap_par_course": [
         0.0,
@@ -4235,7 +4277,8 @@
       "2026-12-06_R9C8": 2,
       "2026-12-07_R1C7": 0,
       "2026-12-07_R1C8": 0,
-      "2026-12-07_R8C6": 3
+      "2026-12-07_R8C6": 3,
+      "2026-12-08_R1C8": 1
     },
     "scores_direct_par_course": {
       "2026-11-19_R4C2": 2,
@@ -4262,7 +4305,8 @@
       "2026-12-06_R9C8": 2,
       "2026-12-07_R1C7": 0,
       "2026-12-07_R1C8": 0,
-      "2026-12-07_R8C6": 3
+      "2026-12-07_R8C6": 3,
+      "2026-12-08_R1C8": 1
     }
   }
 }
