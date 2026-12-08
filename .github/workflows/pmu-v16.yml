@@ -109,6 +109,8 @@ jobs:
       cancel-in-progress: false
       queue: max
     env:
+      ZETURF_PILOTE_JOUR: ${{ vars.ZETURF_PILOTE_JOUR || '2026-12-09' }}
+      ZETURF_COLLECTE_AUTORISEE: ${{ vars.ZETURF_COLLECTE_AUTORISEE || 'false' }}
       IPR_SHADOW_ENABLED: ${{ vars.IPR_SHADOW_ENABLED || 'true' }}
     steps:
       - uses: actions/checkout@v4
