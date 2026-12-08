@@ -1,17 +1,21 @@
 {
-  "controle_utc": "2026-12-08T19:42:52.216826+00:00",
+  "controle_utc": "2026-12-08T20:04:09.077902+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-08T19:40:21.793152+00:00",
+    "plan_utc": "2026-12-08T20:03:28.807655+00:00",
     "date": "2026-12-08",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "GLOBAL",
+    "mode": "PREPARATION_J1",
     "date_preparation": null,
-    "preparation_j1": null,
+    "preparation_j1": {
+      "date": "2026-12-09",
+      "creneau": "2026-12-08T21:00:00+01:00",
+      "controle_21h": true
+    },
     "date_bilan": null,
-    "global_du": true,
+    "global_du": false,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-08T12:55:00+00:00",
     "selection": [],
@@ -19,17 +23,10 @@
     "jalons_dus": [],
     "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2026-12-09T17:30:00+00:00",
-    "prochain_besoin_utc": "2026-12-08T20:15:00+00:00"
+    "prochain_besoin_utc": "2026-12-09T17:30:00+00:00"
   },
   "courses": [],
   "erreurs": [],
-  "global": {
-    "statut": "PUBLIE",
-    "programmes": {
-      "2026-12-08": "2026-12-08T19:40:33.559599+00:00",
-      "2026-12-09": "2026-12-08T19:40:34.724778+00:00"
-    }
-  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-08",
@@ -97,5 +94,6 @@
     },
     "reference_utc": "2026-12-08T12:55:00+00:00"
   },
-  "ipr_jalons_figes": {}
+  "ipr_jalons_figes": {},
+  "ipr_controle": "INDISPONIBLE"
 }
