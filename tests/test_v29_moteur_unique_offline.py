@@ -134,6 +134,23 @@ class MoteurTests(unittest.TestCase):
             engine.lire_courses(engine.metadata())
         self.assertEqual(session.writes, [])
 
+    def test_ajout_partant_en_fin_de_feuille_sans_detection_de_table(self):
+        tab = 'Courses & Prévisions'
+        session = SessionTracee()
+        session.tables[tab].insert(1, [])
+        before = copy.deepcopy(session.tables[tab])
+        engine = SynchroniseurSheets(self.cache, 'fake', session=session)
+        source = {tab: {'course1|2': {'course_key': 'course1', 'numero': '2', 'cheval': '=Junior'}}}
+
+        first = engine.synchroniser_tables(source, scope='JALONS')
+        second = engine.synchroniser_tables(source, scope='JALONS')
+
+        self.assertEqual(first[tab]['lignes_ajoutees'], 1)
+        self.assertEqual(second[tab]['lignes_ajoutees'], 0)
+        self.assertEqual(session.tables[tab][:-1], before)
+        self.assertEqual(session.tables[tab][-1][:3], ['course1', '2', '=Junior'])
+        self.assertFalse(any(url.endswith(':append') for url, _ in session.writes))
+
     def test_consolidation_kpi_et_connexion_une_fois_par_passage(self):
         from scripts.synchroniser_un_historique import synchroniser
         horses=[{'nom':f'Horse{i}','geny':{'id':str(1000+i)}} for i in range(1,4)]

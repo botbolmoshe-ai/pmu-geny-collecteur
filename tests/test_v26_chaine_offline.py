@@ -54,6 +54,15 @@ class SheetsSession:
     def post(self, url, **kwargs):
         data = kwargs['json']
         self.writes.append((url, data))
+        if 'requests' in data and all('appendCells' in request for request in data['requests']):
+            for request in data['requests']:
+                append = request['appendCells']
+                tab = list(self.tables)[append['sheetId']]
+                self.tables[tab].extend([
+                    [next(iter(cell.get('userEnteredValue', {}).values()), '') for cell in row['values']]
+                    for row in append['rows']
+                ])
+            return Response({})
         if 'requests' in data and all('repeatCell' in request for request in data['requests']):
             return Response({})
         if url.endswith(':append'):
