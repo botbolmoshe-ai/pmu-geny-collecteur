@@ -22,6 +22,12 @@ class ErreurSynchronisation(RuntimeError):
     pass
 
 
+class ErreurSheetsTemporaire(ErreurSynchronisation):
+    def __init__(self, status, delay):
+        super().__init__(f'Requete Sheets refusee, HTTP {status}')
+        self.delay = delay
+
+
 class SynchronisationOccupee(ErreurSynchronisation):
     pass
 
@@ -105,8 +111,16 @@ class SynchroniseurSheets:
 
     @staticmethod
     def check(response):
-        if response.status_code!=200:
-            raise ErreurSynchronisation(f'Requete Sheets refusee, HTTP {response.status_code}')
+        status = response.status_code
+        if status in (429, 500, 502, 503, 504):
+            delay = 10 if status == 429 else 2
+            try:
+                delay = max(delay, float(getattr(response, 'headers', {}).get('Retry-After', 0)))
+            except (TypeError, ValueError):
+                pass
+            raise ErreurSheetsTemporaire(status, delay)
+        if status != 200:
+            raise ErreurSynchronisation(f'Requete Sheets refusee, HTTP {status}')
         return response.json()
 
     def metadata(self):
@@ -732,17 +746,24 @@ class SynchroniseurSheets:
             from .sync_google_sheets import COTES_COLUMNS, sheet_value
             published = {(row.get('course_key'), str(row.get('numero'))): row for row in sheets_courses}
             verified = set()
+            ecarts = []
             for row in source['Courses & Prévisions'].values():
                 if 'cote_releve_utc' not in row:
                     continue
                 key = (row['course_key'], str(row['numero']))
                 actual = published.get(key, {})
-                for field in COTES_COLUMNS:
-                    if field in row and not meme_date_sheets(
-                            field, sheet_value(field, row[field]), sheet_value(field, actual.get(field))):
-                        raise ErreurSynchronisation(f'Cote Sheets différente du collecteur : {key}, {field}')
-                if row['cote_releve_utc']:
+                champ = next((field for field in COTES_COLUMNS if field in row and not meme_date_sheets(
+                    field, sheet_value(field, row[field]), sheet_value(field, actual.get(field)))), None)
+                if champ:
+                    message = f'Cote Sheets différente du collecteur : {key}, {champ}'
+                    if verifier_cotes:
+                        raise ErreurSynchronisation(message)
+                    ecarts.append(message)
+                elif row['cote_releve_utc']:
                     verified.add(key)
+            if ecarts:
+                print(f'::warning title=Contrôle des cotes::{len(ecarts)} partants en écart. '
+                      f'Premier écart : {ecarts[0]}. KPI calculés sur le registre relu.', flush=True)
             print(f'COTES_SHEETS_VERIFIEES {len(verified)} cotes sur '
                   f'{len({key for key, _ in verified})} courses', flush=True)
         if values and values[0][:len(SOURCE_HEADERS)] == SOURCE_HEADERS:

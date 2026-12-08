@@ -1268,9 +1268,12 @@ def lire_feuille_complete(session, base, tab, properties, page_rows=2000, *, raw
     return values
 
 
-def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None, now=None):
+def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None, now=None,
+                 clock=lambda: datetime.now(timezone.utc)):
     """Publier toutes les obligations du plan et relire les résultats ciblés."""
-    from .moteur_sheets import ErreurSynchronisation
+    from time import sleep
+    from requests.exceptions import ConnectionError, Timeout
+    from .moteur_sheets import ErreurSheetsTemporaire, ErreurSynchronisation
 
     mode = plan.get('mode')
     courses, historique, resultats = SHEET_TABS
@@ -1290,8 +1293,7 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
             codes = set(plan['selection'])
             if now is not None:
                 _, programme, _ = jalons_du_jour(engine.cache, plan['date'])
-                codes = {code for code in codes & programme.keys()
-                         if course_ouverte(engine.cache, plan['date'], programme[code], now)}
+                codes &= programme.keys()
             participants = {key: row for key, row in participants.items()
                             if row.get('date_course') == plan['date'] and row.get('rncn') in codes}
         if mode == 'PREPARATION_J1':
@@ -1301,20 +1303,6 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
             codes = courses_attendues(engine.cache, date)
             participants = {key: row for key, row in participants.items()
                             if row.get('date_course') == date and row.get('rncn') in codes}
-        if mode == 'GLOBAL' and now is not None:
-            from .echeances_production import instant
-
-            # Les lignes de partants restent actualisables après départ. Les
-            # versions pré-départ déjà affichées restent dans le registre.
-            def champs_actifs(row):
-                depart = instant(row.get('heure_depart_paris'))
-                if not depart or now < depart:
-                    return row
-                return {field: val for field, val in row.items() if not (
-                    field.startswith(('top3_direct_', 'ml_', 'version_ml_', 'gagnant_direct_', 'gagnant_ml_'))
-                    or field in {'statut_prevision', 'mode_calcul_top3'})}
-
-            participants = {key: champs_actifs(row) for key, row in participants.items()}
         tables[courses] = {key: {field: val for field, val in row.items() if field not in restitution}
                            for key, row in participants.items()}
     if not publie_partants and mode != 'RAPPROCHEMENT':
@@ -1332,11 +1320,39 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
                   and (stable.split('|', 2)[1] in courses_pmu or row['date_course_historique'] == jour_global)}
         if deltas:
             tables[historique] = deltas
+    def publier_onglet(tab, rows, instant_publication):
+        if tab == courses and instant_publication is not None:
+            if mode == 'JALONS':
+                rows = {key: row for key, row in rows.items()
+                        if course_ouverte(engine.cache, plan['date'], programme[row['rncn']], instant_publication)}
+            elif mode == 'GLOBAL':
+                from .echeances_production import instant
+
+                def champs_actifs(row):
+                    depart = instant(row.get('heure_depart_paris'))
+                    if not depart or instant_publication < depart:
+                        return row
+                    return {field: val for field, val in row.items() if not (
+                        field.startswith(('top3_direct_', 'ml_', 'version_ml_', 'gagnant_direct_', 'gagnant_ml_'))
+                        or field in {'statut_prevision', 'mode_calcul_top3'})}
+
+                rows = {key: champs_actifs(row) for key, row in rows.items()}
+        engine.synchroniser_tables({tab: rows}, scope='CYCLE_PMU' if mode == 'GLOBAL' else mode,
+                                   full_source=mode == 'GLOBAL' and tab != historique,
+                                   allow_structure=tab != historique, **({'lot': True} if tab == historique else {}))
+
     for tab, rows in tables.items():
         try:
-            engine.synchroniser_tables({tab: rows}, scope='CYCLE_PMU' if mode == 'GLOBAL' else mode,
-                                       full_source=mode == 'GLOBAL' and tab != historique,
-                                       allow_structure=tab != historique, **({'lot': True} if tab == historique else {}))
+            try:
+                publier_onglet(tab, rows, now)
+            except (ErreurSheetsTemporaire, ConnectionError, Timeout) as exc:
+                delay = exc.delay if isinstance(exc, ErreurSheetsTemporaire) else 2
+                if delay > 15 or now is None:
+                    raise
+                print(f'::warning title=Reprise Sheets::{tab} : nouvelle lecture dans {delay:g} s', flush=True)
+                sleep(delay)
+                # Replanifier les écritures depuis les clés relues, même si le premier appel a écrit.
+                publier_onglet(tab, rows, clock())
         except (ErreurSynchronisation, ValueError, RuntimeError, OSError) as exc:
             if publications is None:
                 raise
