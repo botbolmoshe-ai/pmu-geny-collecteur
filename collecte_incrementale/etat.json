@@ -208430,14 +208430,14 @@
     }
   },
   "passage_utc": "2026-12-08T06:47:49.972828+00:00",
-  "maj_utc": "2026-12-08T07:25:18.577560+00:00",
+  "maj_utc": "2026-12-08T07:25:50.182506+00:00",
   "bilan": {
     "chevaux_suivis": 5576,
     "tentatives_collecte": 49,
     "captures_validees": 48,
     "captures_partielles": 0,
     "collectes_rejetees": 1,
-    "synchronisations_en_attente": 80,
+    "synchronisations_en_attente": 48,
     "actualisations_en_attente": 4978
   },
   "statut": "PARTIEL_REPRENABLE",
@@ -209891,16 +209891,17 @@
   },
   "publication_cycle": {
     "debut_utc": "2026-12-08T07:21:53.991548+00:00",
-    "controle_utc": "2026-12-08T07:25:18.577560+00:00",
+    "controle_utc": "2026-12-08T07:25:50.182506+00:00",
     "chevaux_confirmes_sheets": 32,
     "performances_ajoutees_et_confirmees_sheets": 13,
     "erreurs_sync": 0,
     "motif_fin_passage": "BUDGET_TEMPS_ATTEINT",
     "statut_acquisition": "HORS_PHASE",
     "statut_sauvegarde": "CAPTURES_RESTAUREES",
-    "statut_publication": "EN_ATTENTE",
+    "statut_publication": "EN_ECHEC",
     "synchronisations_en_attente": 48,
-    "statut_reconciliation": "A_REPRENDRE"
+    "statut_reconciliation": "A_REPRENDRE",
+    "erreur_reconciliation": "AttributeError: 'int' object has no attribute 'endswith'"
   },
   "derniere_acquisition_validee_utc": "2026-12-08T07:17:48.168465+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
