@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "horodatage_utc": "2026-12-08T15:50:52.250430+00:00",
+  "horodatage_utc": "2026-12-08T16:33:15.437791+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/08122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 8,
@@ -10,7 +10,8 @@
   "reunions_etrangeres": 0,
   "courses_recues": 39,
   "exclusions": {
-    "metier_hors_trot": 24,
+    "metier_hors_trot": 23,
+    "depart_hors_plage_07_21": 1,
     "metier_hippodrome_hors_selection": 7
   },
   "pays_observes": {
@@ -517,17 +518,6 @@
       "nombre_partants": 14
     },
     {
-      "code": "R4C8",
-      "niveau": "EXCLU",
-      "motif": "HORS_TROT",
-      "discipline": "AUTRE",
-      "allocation_eur": 13700,
-      "groupe": false,
-      "hippodrome": "HIPPODROME DE PORNICHET",
-      "hippodrome_normalise": "pornichet",
-      "nombre_partants": 9
-    },
-    {
       "code": "R5C1",
       "niveau": "EXCLU",
       "motif": "HIPPODROME_HORS_SELECTION",
@@ -776,9 +766,13 @@
       "date": "2026-12-08",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-08T16:56:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        12,
+        3,
+        9
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 41000,
@@ -804,8 +798,8 @@
       "code": "R1C7",
       "date": "2026-12-08",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-      "depart": "2026-12-08T17:25:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-08T17:30:00+01:00",
+      "statut_pmu": "DEPART_CONFIRME",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -1071,30 +1065,25 @@
       "date": "2026-12-08",
       "hippodrome": "HIPPODROME DE PORNICHET",
       "depart": "2026-12-08T16:37:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        11,
+        9,
+        1
+      ]
     },
     {
       "code": "R4C2",
       "date": "2026-12-08",
       "hippodrome": "HIPPODROME DE PORNICHET",
-      "depart": "2026-12-08T17:11:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-08T17:45:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
     {
       "code": "R4C3",
-      "date": "2026-12-08",
-      "hippodrome": "HIPPODROME DE PORNICHET",
-      "depart": "2026-12-08T17:42:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
-      "top3_attendu": false,
-      "podium_definitif_pmu": []
-    },
-    {
-      "code": "R4C4",
       "date": "2026-12-08",
       "hippodrome": "HIPPODROME DE PORNICHET",
       "depart": "2026-12-08T18:20:00+01:00",
@@ -1103,7 +1092,7 @@
       "podium_definitif_pmu": []
     },
     {
-      "code": "R4C5",
+      "code": "R4C4",
       "date": "2026-12-08",
       "hippodrome": "HIPPODROME DE PORNICHET",
       "depart": "2026-12-08T18:55:00+01:00",
@@ -1112,7 +1101,7 @@
       "podium_definitif_pmu": []
     },
     {
-      "code": "R4C6",
+      "code": "R4C5",
       "date": "2026-12-08",
       "hippodrome": "HIPPODROME DE PORNICHET",
       "depart": "2026-12-08T19:27:00+01:00",
@@ -1121,7 +1110,7 @@
       "podium_definitif_pmu": []
     },
     {
-      "code": "R4C7",
+      "code": "R4C6",
       "date": "2026-12-08",
       "hippodrome": "HIPPODROME DE PORNICHET",
       "depart": "2026-12-08T19:59:00+01:00",
@@ -1130,10 +1119,19 @@
       "podium_definitif_pmu": []
     },
     {
-      "code": "R4C8",
+      "code": "R4C7",
       "date": "2026-12-08",
       "hippodrome": "HIPPODROME DE PORNICHET",
       "depart": "2026-12-08T20:31:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R4C8",
+      "date": "2026-12-08",
+      "hippodrome": "HIPPODROME DE PORNICHET",
+      "depart": "2026-12-08T21:01:00+01:00",
       "statut_pmu": "PROGRAMMEE",
       "top3_attendu": false,
       "podium_definitif_pmu": []
@@ -1143,7 +1141,7 @@
       "date": "2026-12-08",
       "hippodrome": "HIPPODROME MARSEILLE PONT DE VIVAUX",
       "depart": "2026-12-08T17:37:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": [],
       "priorite_metier": null,
@@ -1517,13 +1515,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DU GRAND FOUGERAY",
       "depart": "2026-12-08T16:56:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 12,
       "num_reunion": 1,
       "num_course": 6,
       "distance_m": 2700,
       "discipline": "TROT_MONTE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        12,
+        3,
+        9
+      ],
       "parametres_pmu": {
         "distance": 2700,
         "discipline": "MONTE",
@@ -1545,8 +1547,8 @@
       "code": "R1C7",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE BLANGY",
-      "depart": "2026-12-08T17:25:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-08T17:30:00+01:00",
+      "statut_pmu": "DEPART_CONFIRME",
       "nombre_declares": 18,
       "num_reunion": 1,
       "num_course": 7,
