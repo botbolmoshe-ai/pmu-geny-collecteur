@@ -103,6 +103,9 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False):
             historiques[n] = signaux_historiques(course, profil, lien, now)
             direct.append({'numero':n,'nom':label,'score_direct':info['score'],
                            'source_forme':info['source_forme'],
+                           'forme_pmu_direct':info.get('forme_pmu_direct'),
+                           'forme_geny_direct':info.get('forme_geny_direct'),
+                           'poids_geny_direct':info.get('poids_geny_direct'),
                            'qualite_score':info['qualite'],
                            'musique_exploitable':info['musique_exploitable'],
                            'historique_exploitable':info['historique_exploitable'],

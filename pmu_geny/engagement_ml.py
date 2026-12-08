@@ -37,13 +37,18 @@ def calculer(course, profils, observation):
     gains = {n: p.get('gains_euros') for n, p in partants.items()}
     for champs in valeurs.values():
         champs['effectif_partants_releve'] = nombre
-    if all(type(gain) in (int, float) and 0 <= gain < float('inf') for gain in gains.values()):
-        effectifs = Counter(gains.values())
-        rangs = {}
-        rang = 1
-        for gain in sorted(effectifs, reverse=True):
-            rangs[gain] = rang
-            rang += effectifs[gain]
-        for n, gain in gains.items():
-            valeurs[n]['rang_gains_lot'] = rangs[gain]
+    for n, rang in rangs_gains(gains).items():
+        valeurs[n]['rang_gains_lot'] = rang
     return valeurs
+
+
+def rangs_gains(gains):
+    if not all(type(gain) in (int, float) and 0 <= gain < float('inf') for gain in gains.values()):
+        return {}
+    effectifs = Counter(gains.values())
+    rangs = {}
+    rang = 1
+    for gain in sorted(effectifs, reverse=True):
+        rangs[gain] = rang
+        rang += effectifs[gain]
+    return {n: rangs[gain] for n, gain in gains.items()}

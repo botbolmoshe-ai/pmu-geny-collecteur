@@ -105,6 +105,54 @@ Le [bilan du 29 novembre](docs/audit-industrialisation-ml-2026-11-29.md)
 documente la couverture, les prévisions attestées et le rejeu comparé
 CatBoost/LightGBM/Direct–ML.
 
+## Analyse des écarts au podium
+
+Après l’arrivée officielle, le diagnostic rapproche chaque sélection hors
+podium et chaque cheval du podium manqué de la version publiée H-2 ou H-3.
+Le diagnostic reprend le rang, l’écart de score avec le troisième du modèle,
+les indicateurs Direct ou les entrées ML effectivement archivées et, lorsque
+le même relevé PMU le documente, le rang ou l’incident de course. Les entrées
+ML sont des observations, sans attribution du poids appris.
+
+Dans « Résultats & Analyse » et Streamlit, la paire du bilan reste prioritaire.
+Les rapprochements antérieurs peuvent être relus si les empreintes des prévisions
+correspondent. Le diagnostic utilise exclusivement les fichiers existants.
+
+Le Direct rejoue deux variantes sur les entrées figées. La première reprend
+l’essai de forme au même mode de départ. La seconde teste un seul échange entre
+le troisième et le quatrième si leur écart est au plus de 0,15 point,
+si chacun dispose d’au moins trois sorties Geny exploitables et si le quatrième
+a au moins trois sorties à distance proche avec une proportion supérieure d’au
+moins 15 points à celle du troisième. Le résultat est exprimé en chevaux
+retrouvés par rapport au Direct publié. Les seuils de cette seconde variante
+sont exploratoires et demandent un contrôle prospectif sur des courses
+ultérieures, appariées avec le Direct par course et par jalon, avant décision.
+Les incidents de la course ne participent à aucun rejeu.
+
+## Interactions métier face aux cotes
+
+Le rejeu en lecture seule ci-dessous réserve les courses attelées de Vincennes
+à partir du 4 décembre. Il ajuste une logistique sur les courses antérieures
+dont l'arrivée était déjà publiée au premier relevé de test. Chaque marché
+comparé doit couvrir les mêmes partants au même horodatage de capture.
+Les cotes restent un comparateur externe. Le rapport donne les effectifs,
+la couverture, les podiums retrouvés et les écarts appariés par course.
+
+```sh
+python -m pmu_geny.experience_interactions_ml --cache reference_pmu \
+  --arrete 2026-12-08T17:20:00+00:00 --debut-test 2026-12-04
+```
+
+Le parcours repose sur les sorties Geny comparables par hippodrome, piste et
+distance. La forme de l'écurie utilise les arrivées attelées lues au cours des
+30 jours précédents pour le même entraîneur, avec au moins cinq partants sur
+deux courses. Le risque de faute rapporte les disqualifications documentées à
+l'activité récente. Le rang des gains dans le lot figé décrit l'engagement
+relatif. Les situations objectif du jour et transition sont codées séparément
+uniquement si une déclaration préalable les attribue à l'entraîneur ou au
+driver. Une rentrée, une mention éditoriale seule ou une contradiction ne
+renseigne aucun indicateur d'intention du modèle.
+
 ## Expérience sans promotion
 
 Dans le workflow, choisir `experience_ml` et renseigner `ml_validation` et `ml_test`

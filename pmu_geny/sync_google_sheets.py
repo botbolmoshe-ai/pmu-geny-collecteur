@@ -73,7 +73,7 @@ REPORT_COLUMNS = ('course_key','date_course','hippodrome','rncn','heure_depart_p
                   'top3_ml_numeros','top3_ml_noms','score_ml','etat_ml',
                   'arrivee_officielle_numeros','arrivee_officielle_noms','arrivee_verifiee_utc',
                   'statut_evaluation','conclusion','matching_direct_pct','matching_ml_pct',
-                  'motif_ml_non_evaluable','top3_ml_calcule_utc') + WINNER_REPORT_COLUMNS + RAPPROCHEMENT_COLUMNS
+                  'motif_ml_non_evaluable','top3_ml_calcule_utc') + WINNER_REPORT_COLUMNS + RAPPROCHEMENT_COLUMNS + ('analyse_ecarts_podium',)
 REPORT_PUBLICATION_COLUMNS = tuple(field for field in REPORT_COLUMNS if field not in DETAILS_JALONS)
 NUMERIC_SCORES = frozenset({'score_direct','score_cotes','score_ml','score_sur_3',
                             'score_baseline','score_baseline_final', *SCORE_JALON_COLUMNS})
@@ -166,6 +166,7 @@ DISPLAY_NAMES = {
     'statut_evaluation':'Évaluation · État',
     'analyse_comparative':'Évaluation · Comparatif 3 méthodes',
     'conclusion':'Évaluation · Conclusion',
+    'analyse_ecarts_podium':'Écarts au podium · Diagnostic',
     'derniere_sync_utc':'Dernière synchronisation UTC',
 
     'age_ans':'Âge (ans)',
@@ -812,6 +813,7 @@ def source_rows(cache, *, now=None):
             })
     from .echeances_production import instant
     from .echeances_production import filtre_evaluation
+    from .analyse_ecarts_podium import arrivee_documentee, resume
     from .rapprochement_reunions import comparer, podium_officiel
 
     admissible = filtre_evaluation(cache)
@@ -838,8 +840,18 @@ def source_rows(cache, *, now=None):
             certificate = load_json(cache/'jalons'/f'{archive_key}.json')
             podium = podium_officiel(cache, archive_key, departure, now) if departure else None
             rejets = row.get('rejets', {})
-            if 'rejets' not in row and podium and any(proof.get('versions') for proof in certificate.values()):
-                archived = comparer(cache, archive_key, departure, podium, certificate, rejets=rejets, course=info)
+            diagnostic_scores = archived
+            if (podium and any(proof.get('versions') for proof in certificate.values())
+                    and ('rejets' not in row or any('diagnostic' not in score for score in archived.values()))):
+                official = arrivee_documentee(cache, archive_key)
+                replay = comparer(cache, archive_key, departure, podium, certificate,
+                                  rejets=rejets if 'rejets' not in row else None, course=info, arrivee=official)
+                if 'rejets' not in row:
+                    archived = replay
+                diagnostic_scores = {
+                    label: replay[label] if label in replay and replay[label]['sha256'] == score['sha256'] else score
+                    for label, score in archived.items()
+                }
             for label, score in archived.items():
                 report_row['score_' + label.lower()] = score['hits_top3']
             # L'ordre inverse garde la dernière paire attestée, y compris pour les anciens bilans.
@@ -847,6 +859,17 @@ def source_rows(cache, *, now=None):
                      for phase in ('H2', 'H3', 'H1'))
             phase, pair = next(((phase, pair) for phase, pair in pairs if all(pair)), (None, None))
             report_row['jalon_compare'] = f'H-{phase[1:]}' if phase else ''
+            if podium:
+                sections = []
+                for method in ('direct', 'ml'):
+                    candidates = (phase,) if phase else ('H2', 'H3', 'H1')
+                    for jalon in candidates:
+                        diagnostic = diagnostic_scores.get(f'{jalon}_{method}', {}).get('diagnostic')
+                        if diagnostic is not None:
+                            sections.append(f'H-{jalon[1:]} · ' + resume(method, diagnostic))
+                            break
+                report_row['analyse_ecarts_podium'] = ('\n\n'.join(sections) if sections
+                                                        else 'Diagnostic indisponible · version publiée non vérifiable')
             if not pair:
                 official = row['statut'] == 'ARRIVEE_OFFICIELLE'
                 direct_score = report_row.get('matching_direct_pct', '') if official else ''
@@ -895,7 +918,7 @@ def source_rows(cache, *, now=None):
         key = f"{report_row['date_course']}_{report_row['rncn']}"
         if not admissible(key):
             report_row.update(dict.fromkeys(NUMERIC_SCORES | MATCHING_COLUMNS, ''))
-            report_row.update(statut_evaluation='HORS_PERIMETRE_P1_P2', conclusion='', jalon_compare='')
+            report_row.update(statut_evaluation='HORS_PERIMETRE_P1_P2', conclusion='', jalon_compare='', analyse_ecarts_podium='')
             continue
         certificate = load_json(cache/'jalons'/f'{key}.json')
         for phase in PHASES:
@@ -1087,7 +1110,7 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
                 if (val is not None and (str(val)!='' or name in CLEARABLE_COLUMNS or name in IPR.libelles
                         or name == 'motif_verification_sortie' and item.get('cle_sortie_pmu')
                         or tab == SHEET_TABS[2] and item.get('statut_evaluation') == 'HORS_PERIMETRE_P1_P2'
-                        and name in NUMERIC_SCORES | MATCHING_COLUMNS | {'conclusion', 'jalon_compare'}
+                        and name in NUMERIC_SCORES | MATCHING_COLUMNS | {'conclusion', 'jalon_compare', 'analyse_ecarts_podium'}
                         or tab=='Courses & Prévisions' and name in PARTANT_PMU_COLUMNS)
                         and differs):
                     changes.append((row_number,column,value))
@@ -1405,7 +1428,7 @@ def verifier_rapprochements_sheets(engine, resultats, reunions, scope, *, erreur
             signaler(expected_by_key[key]['reunion_pmu'], 'Doublon de résultat dans Sheets : ' + key)
         visible[key] = row
     evidence = ('arrivee_officielle_numeros', 'arrivee_verifiee_utc', 'statut_evaluation',
-                'matching_direct_pct', 'matching_ml_pct', 'motif_ml_non_evaluable')
+                'matching_direct_pct', 'matching_ml_pct', 'motif_ml_non_evaluable', 'analyse_ecarts_podium')
     fields_to_check = (*[field for field in RAPPROCHEMENT_COLUMNS
                          if field not in DETAILS_JALONS or field in headers],
                        *evidence)

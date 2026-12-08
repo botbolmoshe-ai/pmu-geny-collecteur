@@ -48,15 +48,30 @@ def enregistrer_resultats(cache:Path,course:dict,participants:dict,*,observe=Non
         return 'ARRIVEE_NON_VERIFIEE'
     raw=_list(participants,'participants','partants')
     if not raw:return 'ARRIVEE_NON_VERIFIEE'
+    from .sorties_pmu import INCIDENTS
+
     rows=[]
     statuts = {}
+    incidents = {}
+    noms = {}
     for item in raw:
         if not isinstance(item, dict):
             return 'ARRIVEE_NON_VERIFIEE'
         n=_num(item,'numPmu','num','numero','numeroPmu')
         rank=_num(item,'ordreArrivee','rangArrivee','rang')
         if n is None:continue
-        statuts[str(n)] = statut_participation(item) if str(n) not in statuts else 'NP_NON_VERIFIE'
+        numero = str(n)
+        if numero in statuts:
+            statuts[numero] = 'NP_NON_VERIFIE'
+            incidents.pop(numero, None)
+            noms.pop(numero, None)
+        else:
+            statuts[numero] = statut_participation(item)
+            incident = item.get('incident')
+            if isinstance(incident, str) and incident in INCIDENTS:
+                incidents[numero] = incident
+            if isinstance(item.get('nom'), str):
+                noms[numero] = item['nom']
         if rank is not None and rank>0:rows.append({'numero':n,'rang':rank})
     if len({row['numero'] for row in rows}) != len(rows):
         return 'ARRIVEE_NON_VERIFIEE'
@@ -78,6 +93,7 @@ def enregistrer_resultats(cache:Path,course:dict,participants:dict,*,observe=Non
     save(file,{'date':course['date'],'course':course['code'],'source':'PMU_API_PARTICIPANTS',
                'verifie_utc':observe.astimezone(timezone.utc).isoformat(),
                'podium_definitif_pmu':podium,'arrivee':rows,
+               'incidents_pmu':incidents, 'noms_pmu':noms,
                **({'statuts_participation': statuts}
                   if liste_complete else {})})
     topfile=Path(cache)/'pronostics'/f"{course['date']}_{course['code']}_top3.json"

@@ -123,7 +123,8 @@ class Recette48h(TestCase):
                 headers = ['course_key', 'reunion_pmu', 'rapprochement_statut',
                            'rapprochement_arrivee_statut', 'rapprochement_declenchement_utc', 'jalon_compare',
                            'arrivee_officielle_numeros', 'arrivee_verifiee_utc', 'statut_evaluation',
-                           'matching_direct_pct', 'matching_ml_pct', 'motif_ml_non_evaluable']
+                           'matching_direct_pct', 'matching_ml_pct', 'motif_ml_non_evaluable',
+                           'analyse_ecarts_podium']
                 table = [[DISPLAY_NAMES.get(field, field) for field in headers],
                          *[[row.get(field, '') for field in headers] for row in rows]]
                 with patch('pmu_geny.sync_google_sheets.lire_feuille_complete', return_value=table[:-1]):
@@ -226,7 +227,7 @@ class Recette48h(TestCase):
                                'rapprochement_arrivee_statut', 'rapprochement_declenchement_utc',
                                'jalon_compare', 'arrivee_officielle_numeros', 'arrivee_verifiee_utc',
                                'statut_evaluation', 'matching_direct_pct', 'matching_ml_pct',
-                               'motif_ml_non_evaluable']
+                               'motif_ml_non_evaluable', 'analyse_ecarts_podium']
                     grid = [[DISPLAY_NAMES.get(k, k) for k in headers],
                             *[[row.get(k, '') for k in headers] for row in rows]]
                     due = [item['reunion'] for item in plan['rapprochements_dus']]
