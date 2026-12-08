@@ -121,6 +121,19 @@ class MoteurTests(unittest.TestCase):
             SynchroniseurSheets(self.cache,'fake',session=session).synchroniser_tables(source,scope='CYCLE_PMU')
         self.assertEqual(session.writes,[])
 
+    def test_entetes_courses_deplaces_bloquent_publication_et_relecture(self):
+        tab = 'Courses & Prévisions'
+        session = SessionTracee()
+        session.tables[tab].insert(0, ['2026-12-09|VINCENNES|R1C1', 46365, 'ELTYME'])
+        engine = SynchroniseurSheets(self.cache, 'fake', session=session)
+        source = {tab: {'course1|1': {'course_key': 'course1', 'numero': '1'}}}
+
+        with self.assertRaisesRegex(ValueError, 'détectés en ligne 2'):
+            engine.synchroniser_tables(source, scope='JALONS', allow_structure=True)
+        with self.assertRaisesRegex(ValueError, 'détectés en ligne 2'):
+            engine.lire_courses(engine.metadata())
+        self.assertEqual(session.writes, [])
+
     def test_consolidation_kpi_et_connexion_une_fois_par_passage(self):
         from scripts.synchroniser_un_historique import synchroniser
         horses=[{'nom':f'Horse{i}','geny':{'id':str(1000+i)}} for i in range(1,4)]
