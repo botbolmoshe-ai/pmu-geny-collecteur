@@ -203740,7 +203740,24 @@
       "premier_depart_reunion_utc": "2026-12-09T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "avis_geny_a_collecter": "STATUT_A_LIRE",
-      "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES"
+      "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-15T06:07:35.154258+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-08T06:07:35.154275+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-09_R1C1_10/1796710055152768644/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-08T06:07:35.024998+00:00",
+        "reprise_utc": "2026-12-15T06:07:35.154258+00:00"
+      }
     },
     "2026-12-09_R1C1_12": {
       "nom": "PERFECT",
@@ -206314,18 +206331,18 @@
     }
   },
   "passage_utc": "2026-12-08T06:07:30.225185+00:00",
-  "maj_utc": "2026-12-08T06:07:31.867924+00:00",
+  "maj_utc": "2026-12-08T06:07:35.154316+00:00",
   "bilan": {
     "chevaux_suivis": 5437,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4890
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -207715,7 +207732,7 @@
   "sync_kpi_utc": "2026-12-08T02:46:50.272235+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-08T06:07:30.225185+00:00",
-    "controle_utc": "2026-12-08T06:07:31.867924+00:00",
+    "controle_utc": "2026-12-08T06:07:35.154316+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
@@ -207741,7 +207758,7 @@
     "avis_geny_collectes": 0,
     "avis_geny_courses": {},
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AUCUNE_TENTATIVE",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "HORS_PHASE"
   },
