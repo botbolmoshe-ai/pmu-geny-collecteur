@@ -1,17 +1,21 @@
 {
-  "controle_utc": "2026-12-08T16:34:14.819245+00:00",
+  "controle_utc": "2026-12-08T17:04:16.509623+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-08T16:33:06.542674+00:00",
+    "plan_utc": "2026-12-08T17:03:31.738662+00:00",
     "date": "2026-12-08",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "GLOBAL",
-    "date_preparation": null,
-    "preparation_j1": null,
+    "mode": "PREPARATION_J1",
+    "date_preparation": "2026-12-08",
+    "preparation_j1": {
+      "date": "2026-12-09",
+      "creneau": "2026-12-08T18:00:00+01:00",
+      "controle_21h": false
+    },
     "date_bilan": null,
-    "global_du": true,
+    "global_du": false,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-08T12:55:00+00:00",
     "selection": [],
@@ -21,75 +25,8 @@
     "prochain_rapprochement_utc": "2026-12-08T17:30:00+00:00",
     "prochain_besoin_utc": "2026-12-08T17:15:00+00:00"
   },
-  "courses": [
-    {
-      "course": "2026-12-08_R1C8",
-      "top3_direct_et_ml": true,
-      "jalons": {
-        "H2": {
-          "echeance": "2026-12-08T10:55:00+00:00",
-          "controle_utc": "2026-12-08T15:40:41.469371+00:00",
-          "reference_utc": "2026-12-08T12:55:00+00:00",
-          "demarrage_utc": "2026-12-08T15:33:44.811710+00:00",
-          "version_jalons": "H3_H2_QUOTIDIENS",
-          "fin_calcul_utc": "2026-12-08T15:34:11.364598+00:00",
-          "publication_utc": "2026-12-08T15:40:41.297297+00:00",
-          "statut": "PUBLIE_EN_RETARD",
-          "retard_secondes": 17141.297297,
-          "versions": {
-            "direct": {
-              "calcul_utc": "2026-12-08T15:34:09.684618+00:00",
-              "publication_utc": "2026-12-08T15:40:41.297297+00:00",
-              "sha256": "f0b32a0bf2c7057d7fa09ffa38c2a4b5a820490b082c10442c1f5a1f60ce9665",
-              "fichier": "jalons/2026-12-08_R1C8/H2_direct_20261208T153409684618Z.json",
-              "empreinte_modele": null,
-              "lecture_sheets_utc": "2026-12-08T15:40:41.297297+00:00",
-              "capture_partants_utc": "2026-12-08T15:33:57.427565+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-08",
-                  "code": "R1C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX D'ECOUCHE",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2100
-                },
-                "depart": "2026-12-08T18:00:00+01:00"
-              }
-            },
-            "ml": {
-              "calcul_utc": "2026-12-08T15:34:11.364598+00:00",
-              "publication_utc": "2026-12-08T15:40:41.297297+00:00",
-              "sha256": "50fa3ae8dde6fd50faa2464db04e1d215c5595223e6cb844463c75d1a3a89081",
-              "fichier": "jalons/2026-12-08_R1C8/H2_ml_20261208T153411364598Z.json",
-              "empreinte_modele": "98b55004dac4e1558175dfe1af7817308fb1938e6c1ff6a04686c69b6522898a",
-              "lecture_sheets_utc": "2026-12-08T15:40:41.297297+00:00",
-              "capture_partants_utc": "2026-12-08T15:33:57.427565+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-08",
-                  "code": "R1C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX D'ECOUCHE",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2100
-                },
-                "depart": "2026-12-08T18:00:00+01:00"
-              }
-            }
-          }
-        }
-      }
-    }
-  ],
+  "courses": [],
   "erreurs": [],
-  "global": {
-    "statut": "PUBLIE",
-    "programmes": {
-      "2026-12-08": "2026-12-08T16:33:15.437791+00:00",
-      "2026-12-09": "2026-12-08T16:33:17.645082+00:00"
-    }
-  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-08",
@@ -157,5 +94,6 @@
     },
     "reference_utc": "2026-12-08T12:55:00+00:00"
   },
-  "ipr_jalons_figes": {}
+  "ipr_jalons_figes": {},
+  "ipr_controle": "INDISPONIBLE"
 }
