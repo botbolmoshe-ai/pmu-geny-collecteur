@@ -1,0 +1,351 @@
+{
+  "date": "2026-12-09",
+  "course": "R4C8",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "handicapPoids",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "LISE DE LA MARFEE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 1234500,
+        "gainsVictoires": 0,
+        "gainsPlace": 1234500,
+        "gainsAnneeEnCours": 287000,
+        "gainsAnneePrecedente": 900000
+      }
+    },
+    {
+      "nom": "LUTHIER",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 2944000,
+        "gainsVictoires": 630000,
+        "gainsPlace": 2314000,
+        "gainsAnneeEnCours": 733500,
+        "gainsAnneePrecedente": 1173000
+      }
+    },
+    {
+      "nom": "LETTY D'ARGENVIERE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 3563500,
+        "gainsVictoires": 562500,
+        "gainsPlace": 3001000,
+        "gainsAnneeEnCours": 753500,
+        "gainsAnneePrecedente": 2810000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-08T06:05:21.411420+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "LISE DE LA MARFEE-NUIT DE LA MARFEE-COUP DE POKER",
+      "driver_jockey": "Mlle M. HEYMANS",
+      "entraineur": "G. ALAINE",
+      "proprietaire": "G. ALAINE",
+      "musique_pmu": "7m4m6m7aDaDa9a6a0a8a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 12345.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+          "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+        }
+      },
+      "nom": "LISE DE LA MARFEE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+        "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "LUTHIER-BOTANIE-ALDO DES CHAMPS",
+      "driver_jockey": "Mlle A. TOURON HERRY",
+      "entraineur": "G. TOURON",
+      "proprietaire": "D. DROUILLY",
+      "ferrure": "D4",
+      "musique_pmu": "7a7m4m0a8mDa4m2m5m7a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 29440.0,
+      "nom": "LUTHIER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+        "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+          "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "LETTY D'ARGENVIERE-VERSION DE JUSSY-DIJON",
+      "driver_jockey": "D.A. HAON",
+      "entraineur": "L. LERENARD",
+      "proprietaire": "Christophe MAULARD",
+      "musique_pmu": "7a9a0a4a6a4a8a3a(25)4a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 35635.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+          "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+        }
+      },
+      "nom": "LETTY D'ARGENVIERE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+        "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "LE DIABLE BLANC-GACHETTE BLANCHE-VERY NICE MARCEAUX",
+      "driver_jockey": "F. DESMIGNEUX",
+      "entraineur": "Mlle V.M. GOETZ",
+      "proprietaire": "Ecurie VICTO",
+      "musique_pmu": "1mDaDmDm3m1mDm8a(25)Dm",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 40230.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+          "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+        }
+      },
+      "nom": "LE DIABLE BLANC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+        "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "LEIKA HIGHLAND-FRANCE LIBEREE-TAG WOOD",
+      "driver_jockey": "T. AGUIAR",
+      "entraineur": "PH. LOMBARDO",
+      "proprietaire": "PH. LOMBARDO",
+      "musique_pmu": "2a1a9a0a4aDa0a(25)1a3a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 40885.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+          "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+        }
+      },
+      "nom": "LEIKA HIGHLAND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+        "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "LADY IMPERIALE-ELEGANTE MAJYC-REVE DE BEYLEV",
+      "driver_jockey": "A. CHAPEY",
+      "entraineur": "J. CUOQ",
+      "proprietaire": "B. BALOUZET",
+      "ferrure": "D4",
+      "musique_pmu": "4m7aDa9a3a5aDm8a6a9a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 42240.0,
+      "nom": "LADY IMPERIALE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+        "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+          "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "LITTLE WING BLUES-TOWNSHIP-LOOK DE STAR",
+      "driver_jockey": "Mme T. MATHIAS-MAISONNETTE",
+      "entraineur": "B. MARIE",
+      "proprietaire": "Ecurie BRESIL",
+      "ferrure": "D4",
+      "musique_pmu": "0aDaDaDa8aDaDa4a(25)Da",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 42780.0,
+      "nom": "LITTLE WING BLUES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+        "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+          "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "LOLITA DES CHAMPS-FALBALA DES CHAMPS-BOLD EAGLE",
+      "driver_jockey": "Mlle E. CALLIER",
+      "entraineur": "P. CALLIER",
+      "proprietaire": "P. CALLIER",
+      "ferrure": "D4",
+      "musique_pmu": "3a8aDaDm4mDa3a5m0a4a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 43195.0,
+      "nom": "LOLITA DES CHAMPS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+        "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+          "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "LAPON DE BERTRANGE-ELITE DE BERTRANGE-AKIM DU CAP VERT",
+      "driver_jockey": "B. CHAUVE-LAFFAY",
+      "entraineur": "L. LERENARD",
+      "proprietaire": "Mme Christine GIROUD",
+      "ferrure": "P4",
+      "musique_pmu": "6a6a9a4a2aDa3aDa8a3a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 44075.0,
+      "nom": "LAPON DE BERTRANGE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+        "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026/R4/C8/participants",
+          "capture_utc": "2026-12-08T06:05:21.411420+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
