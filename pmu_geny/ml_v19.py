@@ -178,6 +178,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     from .profils_partants import evaluer_profils
     from .signaux_geny import signaux
     from .criteres_ml import programme_qualifie, relever
+    from . import avis_zeturf
     from .avis_geny import champs_sheet as champs_avis_geny
     from .echeances_production import instant
     from .signaux_avis_geny import variables as variables_avis_geny
@@ -195,6 +196,9 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     association = etablir(cache, course, identites, observation=None if legacy else now)
     context=_valid_context(cache,course,now,legacy=legacy)
     discipline = _discipline(course.get('discipline'))
+    depart = instant(course.get('depart'))
+    engagement = f"{course.get('date', '')}_{course.get('code', '')}"
+    observations_zeturf = avis_zeturf.observations(cache, engagement, depart, now) if not legacy else {}
     has_connections = any(p.get('driver_jockey') or p.get('entraineur') for p in profils.values())
     connection_scores = scores_intervenants(cache, now, discipline) if (
         not legacy and discipline and has_connections) else {}
@@ -298,11 +302,11 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
             candidates, etats = relever(course, preuve_programme, item, profil, link, now, champs=research)
             research.update(candidates)
             research.update(engagement_ml.get(numero, {}))
-            depart = instant(course.get('depart'))
             if depart and course.get('date') and course.get('code'):
-                engagement = f"{course['date']}_{course['code']}"
                 research.update(variables_avis_geny(champs_avis_geny(
                     cache, engagement, numero, profil, depart, now)))
+                research.update(avis_zeturf.variables(avis_zeturf.champs_partant(
+                    observations_zeturf, numero, horse_name)))
             qualification = {'qualite_criteres': etats}
         rows.append({'numero':numero,'cheval_id':ident,'nom':horse_name, **qualification,
                      'historique_ok':bool(histo),'historique_complet':bool(histo) and histo.get('statut')=='COMPLET',

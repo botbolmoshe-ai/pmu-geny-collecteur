@@ -291,6 +291,7 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
     from sklearn.base import clone
     from .maturite_ml import CRITERIA, coverage
     from .ml_v19 import DEPART_RESEARCH, FERRURE_RESEARCH
+    from .avis_zeturf import GROUPES_ML
     from .signaux_avis_geny import AVIS_FEATURES, STATUT_FEATURES
     report['ablation_validation'] = {}
     ablations = {**CRITERIA,
@@ -327,6 +328,7 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
         'Mentions de l’avis Geny': AVIS_FEATURES,
         'Statut et avis Geny': STATUT_FEATURES + AVIS_FEATURES,
         **DEPART_RESEARCH,
+        **GROUPES_ML,
     }
     report['variantes_validation'] = {}
     chosen_fields = FEATURES

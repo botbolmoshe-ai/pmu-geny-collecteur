@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 
+from . import avis_zeturf
 from .audit_ml import marche
 from .avis_geny import champs_sheet as avis_geny
 from .echeances_production import instant
@@ -123,9 +124,12 @@ def enrichir(cache, courses, sortis):
         partants = course['lignes']
         # Reconstituer uniquement le rang dans le lot figé, à partir de ses gains capturés.
         rangs = rangs_gains({row['numero']: numeric(row['features'].get('gains_euros')) for row in partants})
+        observation = course['observation']
+        releves_zeturf = avis_zeturf.observations(cache, cle, instant(partants[0]['depart']), observation)
         for row in partants:
-            observation = course['observation']
-            textes = tuple(textes_avant_course(cache, cle, observation, row))
+            avis = avis_zeturf.champs_partant(releves_zeturf, row['numero'], row.get('nom'))
+            textes = (*textes_avant_course(cache, cle, observation, row),
+                      *(avis[champ] for champ in (avis_zeturf.COMMENTAIRE, avis_zeturf.BRUIT) if champ in avis))
             etat, source = intention(textes)
             couverture[etat if textes else 'SANS_TEXTE_AVANT_RELEVE', source] += 1
             vals = facteurs(row, observation, sortis, rangs.get(row['numero']), len(partants))
