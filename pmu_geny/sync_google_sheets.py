@@ -20,6 +20,8 @@ from .structure_geny import FIELDS, PROVENANCE, est_url, structurer
 from .engagement_ml import LIBELLES as ENGAGEMENT_ML
 from .statistiques_driver import ArchivesDriver, LIBELLES as STATS_DRIVER, NUMERIQUES as STATS_DRIVER_NUMERIC
 
+from . import avis_zeturf
+
 SHEET_TABS = ('Courses & Prévisions', 'Historique chevaux', 'Résultats & Analyse')
 # Nouvelle base visuelle : ne pas republier les anciennes courses apres le nettoyage.
 # Les fichiers bruts, les audits et tous les historiques sont conserves dans pmu-data.
@@ -112,6 +114,7 @@ HIST_MAPPING = {'identifiant_cheval':'cheval_id','cheval':'nom','date_course_his
 # Les libelles Google Sheets sont independants des noms techniques Python.
 # Une seule correspondance stable permet de conserver la synchronisation idempotente.
 DISPLAY_NAMES = {
+    **avis_zeturf.LIBELLES,
     STATUT_GENY:LIBELLE_GENY,
     'course_key':'Clé course (technique)',
     'date_course':'Date',
@@ -425,6 +428,7 @@ def source_rows(cache, *, now=None):
     def normalize_horse_name(value):
         s=unicodedata.normalize('NFKD',str(value or '').casefold())
         return ''.join(c for c in s if c.isalnum() and not unicodedata.combining(c))
+    observations_zeturf = {}
     status=load_json(cache/'etat_persistant.json').get('chevaux',{})
     known={}
     for ident,item in status.items():
@@ -625,7 +629,12 @@ def source_rows(cache, *, now=None):
             stats_driver = archives_driver.champs(info, act, link, now) if (
                 pmu_atteste and now < depart and statut_np == 'PARTANT') else {}
             effacer_stats_driver = pmu_atteste and now < depart and statut_np == 'NON_PARTANT'
+            engagement = f'{date}_{code}'
+            if engagement not in observations_zeturf:
+                observations_zeturf[engagement] = avis_zeturf.observations(cache, engagement, depart, now)
             current={
+                **(avis_zeturf.champs_partant(observations_zeturf[engagement], n, act.get('nom'))
+                   if statut_np == 'PARTANT' else {}),
                 **({field: stats_driver.get(field, '') for field in STATS_DRIVER}
                    if stats_driver or effacer_stats_driver else {}),
                 **champs_sheet(avis_experts,n,act.get('nom','')),
@@ -1047,6 +1056,8 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
         additions += COLONNES
     if tab == SHEET_TABS[0]:
         from .ipr import actif
+        if any(avis_zeturf.SOURCE in row for row in new_items.values()):
+            additions += tuple(avis_zeturf.LIBELLES)
         if actif():
             additions += tuple(IPR.libelles)
     headers=ensure_headers(existing_headers,tuple(additions))
@@ -1075,7 +1086,7 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
             old = existing_rows[row_number - 2]
             # writes only values actually present/nonempty; leaves other cells untouched.
             for name,val in item.items():
-                if k in ambiguous and (name in IPR.libelles or name in AVIS_GENY_COLUMNS or name in STATS_DRIVER):
+                if k in ambiguous and (name in IPR.libelles or name in AVIS_GENY_COLUMNS or name in avis_zeturf.LIBELLES or name in STATS_DRIVER):
                     continue
                 column = columns.get(name)
                 if column is None:

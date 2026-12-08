@@ -79,3 +79,47 @@ ajoute seulement les lignes manquantes. Les numéros externes sans
 correspondance vérifiée sont marqués `IDENTITE_A_VERIFIER` ; ils ne deviennent
 jamais automatiquement des URL de cheval Geny. Le contrôle
 `IDENTIFIANT_NON_CONCORDANT` reste actif.
+
+## Avis ZEturf en expérimentation
+
+Le raccordement lit des relevés JSON issus d'un flux ou d'un export dont la
+réutilisation est autorisée. Le producteur des relevés doit séparer les
+commentaires éditoriaux d'avant course et la rubrique « Bruits d’écurie ».
+Dans « Dernières minutes », il doit retenir uniquement les avis éditoriaux
+sur les partants. Écarter les avis génériques, les événements de course, les
+arrivées et les commentaires d'après-course, même s'ils figurent sous la
+rubrique d'un cheval. Un bruit d'écurie éditorial peut exprimer l'avis du
+journaliste. Seule une attribution explicite signale une parole de l'entourage.
+
+Le raccordement ne déclenche aucun appel ZEturf. Déposer un JSON par relevé
+dans `<cache>/avis_zeturf_predepart/<AAAA-MM-JJ_RxCy>/<releve>.json`.
+Utiliser un nom de relevé unique et conserver les précédents pour le rejeu.
+La date et le numéro R/C dans l'URL doivent concorder avec la course PMU.
+Valider également l'hippodrome et l'intitulé de la course chez le producteur
+avant de déposer le fichier. Exemple de format avec données fictives.
+
+```json
+{
+  "version": 1,
+  "engagement": "2026-12-08_R1C1",
+  "capture_utc": "2026-12-08T09:30:00Z",
+  "url": "https://www.zeturf.fr/fr/course-du-jour/2026-12-08/R1C1-vincennes-exemple",
+  "chevaux": {
+    "1": {
+      "nom": "Cheval Exemple",
+      "commentaire": "Il retrouve son parcours favori.",
+      "bruit_ecurie": "Il bénéficie d'un engagement favorable."
+    }
+  }
+}
+```
+
+Utiliser l'heure réelle de capture, jamais l'heure de publication d'un
+commentaire récupéré après coup. Le lecteur vérifie le numéro et le nom du
+partant, ainsi que l'antériorité au départ et à l'instant de l'observation ML.
+Les deux textes sont facultatifs. Omettre un type d'avis absent de la source.
+Les colonnes d'observation apparaissent dans « Courses & Prévisions » à la
+première publication d'un relevé valide. Les mentions de parcours, faute et
+engagement alimentent les variantes de l'expérience ML. L'étude des interactions
+métier peut aussi exploiter les intentions avec attribution explicite.
+Les variables des modèles actifs et les prévisions déjà gelées restent inchangées.

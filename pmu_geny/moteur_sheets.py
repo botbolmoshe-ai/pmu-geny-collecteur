@@ -533,6 +533,15 @@ class SynchroniseurSheets:
                     self.observations_verifiees = True
                 except Exception as exc:
                     print(f'::warning::Format IPR non certifié ({type(exc).__name__})', flush=True)
+        if tab == 'Courses & Prévisions' and allow_structure:
+            from dashboard.trot_analytics.usages import EXPERIMENTAL, Groupe
+            from .avis_zeturf import LIBELLES
+            if LIBELLES.keys() <= set(effective_headers):
+                try:
+                    self._formater_observations(tab, sheet_id, effective_headers,
+                                                Groupe(LIBELLES, EXPERIMENTAL), appends=bool(appends))
+                except Exception as exc:
+                    print(f'::warning::Format ZEturf non certifié ({type(exc).__name__})', flush=True)
         if tab == HISTORY and appends:
             from dashboard.trot_analytics.usages import GENY_HISTORIQUE
             if GENY_HISTORIQUE.libelles.keys() <= set(effective_headers):
