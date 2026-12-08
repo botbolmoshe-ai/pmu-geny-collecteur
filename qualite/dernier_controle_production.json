@@ -1,102 +1,42 @@
 {
-  "controle_utc": "2026-12-07T20:04:33.578870+00:00",
-  "publication_reussie": true,
+  "controle_utc": "2026-12-08T06:05:53.659535+00:00",
+  "publication_reussie": false,
   "plan": {
-    "plan_utc": "2026-12-07T20:03:35.283638+00:00",
-    "date": "2026-12-07",
+    "plan_utc": "2026-12-08T06:03:28.359363+00:00",
+    "date": "2026-12-08",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "PREPARATION_J1",
+    "mode": "GLOBAL",
     "date_preparation": null,
-    "preparation_j1": {
-      "date": "2026-12-08",
-      "creneau": "2026-12-07T21:00:00+01:00",
-      "controle_21h": true
-    },
+    "preparation_j1": null,
     "date_bilan": null,
-    "global_du": false,
+    "global_du": true,
     "secours_pmu": true,
-    "reference_jalons_utc": "2026-12-07T12:55:00+00:00",
+    "reference_jalons_utc": "2026-12-08T12:55:00+00:00",
     "selection": [],
-    "prochain_jalon_utc": null,
+    "prochain_jalon_utc": "2026-12-08T09:55:00+00:00",
     "jalons_dus": [],
     "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2026-12-08T17:30:00+00:00",
-    "prochain_besoin_utc": "2026-12-08T17:30:00+00:00"
+    "prochain_besoin_utc": "2026-12-08T06:45:00+00:00"
   },
   "courses": [],
-  "erreurs": [],
-  "rapprochements": [],
-  "jalons_quotidiens": {
-    "date": "2026-12-07",
-    "version_jalons": "H3_H2_QUOTIDIENS",
-    "jalons": {
-      "H3": {
-        "statut": "PUBLIE_EN_RETARD",
-        "echeance": "2026-12-07T09:55:00+00:00",
-        "courses_attendues": [
-          "R1C1",
-          "R1C2",
-          "R1C3",
-          "R1C4",
-          "R1C5",
-          "R1C6",
-          "R1C7",
-          "R1C8",
-          "R8C6"
-        ],
-        "courses_certifiees": [
-          "R1C1",
-          "R1C2",
-          "R1C3",
-          "R1C4",
-          "R1C5",
-          "R1C6",
-          "R1C7",
-          "R1C8",
-          "R8C6"
-        ],
-        "courses_eligibles_apres_echeance": {},
-        "courses_a_reprendre": [],
-        "courses_sans_preuve": [],
-        "publication_utc": "2026-12-07T10:04:07.727271+00:00",
-        "retard_secondes": 547.727271
-      },
-      "H2": {
-        "statut": "PUBLIE_EN_RETARD",
-        "echeance": "2026-12-07T10:55:00+00:00",
-        "courses_attendues": [
-          "R1C1",
-          "R1C2",
-          "R1C3",
-          "R1C4",
-          "R1C5",
-          "R1C6",
-          "R1C7",
-          "R1C8",
-          "R8C6"
-        ],
-        "courses_certifiees": [
-          "R1C1",
-          "R1C2",
-          "R1C3",
-          "R1C4",
-          "R1C5",
-          "R1C6",
-          "R1C7",
-          "R1C8",
-          "R8C6"
-        ],
-        "courses_eligibles_apres_echeance": {},
-        "courses_a_reprendre": [],
-        "courses_sans_preuve": [],
-        "publication_utc": "2026-12-07T11:05:01.935945+00:00",
-        "retard_secondes": 601.935945
-      }
+  "erreurs": [
+    {
+      "motif": "PUBLICATION_SHEETS_NON_PROUVEE"
     },
-    "reference_utc": "2026-12-07T12:55:00+00:00"
+    {
+      "motif": "GLOBAL_J_J1_NON_PROUVE"
+    }
+  ],
+  "global": {
+    "statut": "A_REPRENDRE",
+    "programmes": {
+      "2026-12-08": "2026-12-08T06:03:37.073678+00:00",
+      "2026-12-09": "2026-12-08T06:04:05.460104+00:00"
+    }
   },
-  "ipr_jalons_figes": {},
-  "ipr_controle": "INDISPONIBLE"
+  "rapprochements": [],
+  "jalons_quotidiens": {}
 }
