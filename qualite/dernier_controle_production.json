@@ -1,53 +1,25 @@
 {
-  "controle_utc": "2026-12-08T15:40:41.469371+00:00",
+  "controle_utc": "2026-12-08T15:52:40.175318+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-08T15:40:03.896193+00:00",
+    "plan_utc": "2026-12-08T15:50:43.907893+00:00",
     "date": "2026-12-08",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "JALONS",
+    "mode": "GLOBAL",
     "date_preparation": null,
     "preparation_j1": null,
     "date_bilan": null,
     "global_du": true,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-08T12:55:00+00:00",
-    "selection": [
-      "R1C6",
-      "R1C7",
-      "R1C8"
-    ],
-    "prochain_jalon_utc": "2026-12-08T09:55:00+00:00",
-    "jalons_dus": [
-      {
-        "course": "2026-12-08_R1C6",
-        "phase": "H2",
-        "echeance": "2026-12-08T10:55:00+00:00",
-        "reference_utc": "2026-12-08T12:55:00+00:00",
-        "depart": "2026-12-08T16:55:00+01:00"
-      },
-      {
-        "course": "2026-12-08_R1C7",
-        "phase": "H2",
-        "echeance": "2026-12-08T10:55:00+00:00",
-        "reference_utc": "2026-12-08T12:55:00+00:00",
-        "depart": "2026-12-08T17:25:00+01:00",
-        "tentative_utc": "2026-12-08T15:33:44.811710+00:00"
-      },
-      {
-        "course": "2026-12-08_R1C8",
-        "phase": "H2",
-        "echeance": "2026-12-08T10:55:00+00:00",
-        "reference_utc": "2026-12-08T12:55:00+00:00",
-        "depart": "2026-12-08T18:00:00+01:00",
-        "tentative_utc": "2026-12-08T15:33:44.811710+00:00"
-      }
-    ],
+    "selection": [],
+    "prochain_jalon_utc": null,
+    "jalons_dus": [],
     "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2026-12-08T17:30:00+00:00",
-    "prochain_besoin_utc": "2026-12-08T09:55:00+00:00"
+    "prochain_besoin_utc": "2026-12-08T16:30:00+00:00"
   },
   "courses": [
     {
@@ -228,23 +200,14 @@
       }
     }
   ],
-  "erreurs": [
-    {
-      "course": "2026-12-08_R1C6",
-      "phase": "H2",
-      "motif": "JALON_PUBLIE_EN_RETARD"
-    },
-    {
-      "course": "2026-12-08_R1C7",
-      "phase": "H2",
-      "motif": "JALON_PUBLIE_EN_RETARD"
-    },
-    {
-      "course": "2026-12-08_R1C8",
-      "phase": "H2",
-      "motif": "JALON_PUBLIE_EN_RETARD"
+  "erreurs": [],
+  "global": {
+    "statut": "PUBLIE",
+    "programmes": {
+      "2026-12-08": "2026-12-08T15:50:52.250430+00:00",
+      "2026-12-09": "2026-12-08T15:51:01.120718+00:00"
     }
-  ],
+  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-08",
@@ -312,9 +275,5 @@
     },
     "reference_utc": "2026-12-08T12:55:00+00:00"
   },
-  "ipr_jalons_figes": {
-    "2026-12-08_R1C6": "H2",
-    "2026-12-08_R1C7": "H2",
-    "2026-12-08_R1C8": "H2"
-  }
+  "ipr_jalons_figes": {}
 }
