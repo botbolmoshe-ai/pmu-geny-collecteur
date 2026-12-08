@@ -200479,16 +200479,16 @@
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-08T02:38:29.496386+00:00",
+      "prochain_essai_utc": "2026-12-08T08:43:40.815428+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-07T20:38:29.496397+00:00",
+        "utc": "2026-12-08T02:43:40.815440+00:00",
         "statut": "PARTIEL_HISTORIQUE",
         "motifs": [
           "NB_COURSES_NON_VERIFIABLE"
         ],
         "erreur": "HISTORIQUE_NON_VALIDE",
         "identite_verifiee": true,
-        "diagnostic": "resultats/incremental/2910618/1796675902858502782/resultat.json",
+        "diagnostic": "resultats/incremental/2910618/1796697815484265095/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1703309/partants-pronostics"
       },
       "dernier_avis_geny": {
@@ -203323,18 +203323,18 @@
     }
   },
   "passage_utc": "2026-12-08T02:43:26.209631+00:00",
-  "maj_utc": "2026-12-08T02:43:32.355322+00:00",
+  "maj_utc": "2026-12-08T02:43:40.853956+00:00",
   "bilan": {
     "chevaux_suivis": 5437,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4890
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -203394,17 +203394,23 @@
   "sync_kpi_utc": "2026-12-08T02:26:48.387903+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-08T02:43:26.209631+00:00",
-    "controle_utc": "2026-12-08T02:43:32.355322+00:00",
+    "controle_utc": "2026-12-08T02:43:40.853956+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 59,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "stylesheet": 2,
+      "script": 51,
+      "font": 3,
+      "fetch": 2
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 5.28,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
