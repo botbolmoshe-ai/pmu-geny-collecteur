@@ -426,6 +426,11 @@ elif page=="Résultats":
     else:
         df=pd.DataFrame(table)
         st.dataframe(df,hide_index=True,use_container_width=True)
+        for result in day_results:
+            diagnostic = result.get("Écarts au podium · Diagnostic")
+            if diagnostic:
+                with st.expander(f"{result.get('Course R/C', '')} · Écarts au podium"):
+                    st.text(diagnostic)
         both=df.dropna(subset=["Direct (%)","ML (%)"])
         c=st.columns(2)
         for col,field in zip(c,["Direct (%)","ML (%)"]):

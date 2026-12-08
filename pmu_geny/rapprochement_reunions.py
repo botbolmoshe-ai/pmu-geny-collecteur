@@ -196,7 +196,8 @@ def podium_officiel(cache, key, depart, now):
     return podium if podium and podium == arrival.get('podium_definitif_pmu') else None
 
 
-def comparer(cache, key, depart, podium, certificat, *, rejets=None, course=None):
+def comparer(cache, key, depart, podium, certificat, *, rejets=None, course=None, arrivee=None):
+    from .analyse_ecarts_podium import analyser
     from .performance_prospective import prevision_publiee
 
     scores = {}
@@ -225,6 +226,8 @@ def comparer(cache, key, depart, podium, certificat, *, rejets=None, course=None
                                           'numeros': [horse['numero'] for horse in doc['top3']],
                                           'calcul_utc': version['calcul_utc'],
                                           'statut_modele': doc.get('statut', '')}
+            if arrivee is not None and method in ('direct', 'ml'):
+                scores[f'{phase}_{method}']['diagnostic'] = analyser(method, doc, podium, arrivee)
     return scores
 
 
@@ -245,6 +248,7 @@ def rattraper_obligations(cache, plan_path, clock=lambda: datetime.now(timezone.
 
 
 def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
+    from .analyse_ecarts_podium import arrivee_documentee
     from .auto_v18 import BASE, get_json, programme_diagnostic
     from .resultats_v18 import enregistrer_resultats
 
@@ -316,7 +320,11 @@ def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
                     pass
             certificate = lire(cache/'jalons'/f'{course_key}.json')
             rejets = {}
-            scores = comparer(cache, course_key, depart, podium, certificate, rejets=rejets, course=course) if podium and code in attendues else {}
+            scores = {}
+            if podium and code in attendues:
+                arrivee = arrivee_documentee(cache, course_key)
+                scores = comparer(cache, course_key, depart, podium, certificate, rejets=rejets,
+                                  course=course, arrivee=arrivee)
             rows[code] = {'statut': 'ARRIVEE_OFFICIELLE' if podium else status,
                           'rapproche_utc': clock().isoformat() if podium else None,
                           'podium': podium, 'top3_attendu': code in attendues,

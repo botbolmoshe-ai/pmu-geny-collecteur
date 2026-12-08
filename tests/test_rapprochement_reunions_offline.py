@@ -132,6 +132,44 @@ class RapprochementReunionsTests(TestCase):
         self.assertEqual(statuses[f'{self.day}_R1 · Vincennes'], 'À rapprocher')
         self.assertEqual(statuses[f'{self.day}_R2 · Nantes'], 'Prévu')
 
+    def test_diagnostic_utilise_le_classement_fige_et_les_incidents_du_meme_releve(self):
+        from pmu_geny.analyse_ecarts_podium import analyser, arrivee_documentee, resume
+        from pmu_geny.departs_trot import POIDS_FORME_MEME_DEPART
+
+        key = f'{self.day}_R1C1'
+        observed = self.last.isoformat()
+        production.sauver(self.cache/'arrivees'/f'{key}.json', {
+            'verifie_utc': observed, 'arrivee': [{'numero': n, 'rang': i} for i, n in enumerate((5, 1, 2), 1)],
+        })
+        sortie_path = self.cache/'sorties_pmu'/f'{key}.json'
+        sortie = {'course': key, 'verifie_utc': observed, 'sorties': [
+            {'numero': 3, 'incident_pmu': 'DISQUALIFIE_POUR_ALLURE_IRREGULIERE'}, {'numero': 5, 'nom': 'CINQ'},
+        ]}
+        production.sauver(sortie_path, sortie)
+        ranking = [{'numero': n, 'score_direct': score, 'historique_exploitable': 5,
+                    'distance_proche': 4 if n == 5 else 3}
+                   for n, score in ((1, 4), (2, 3), (3, 2), (5, 1.9))]
+        doc = {'top3': ranking[:3], 'classement_complet': ranking,
+               'candidat_depart': {'top3': [1, 2, 5], 'poids': POIDS_FORME_MEME_DEPART,
+                                   'partants_avec_forme_meme_depart': 1}}
+        arrivee = arrivee_documentee(self.cache, key)
+        diagnostic = analyser('direct', doc, [5, 1, 2], arrivee)
+        selected, missed = diagnostic['ecarts']
+        self.assertEqual(selected['incident_pmu'], 'DISQUALIFIE_POUR_ALLURE_IRREGULIERE')
+        self.assertEqual((missed['nom'], missed['rang_modele'], missed['rang_pmu']), ('CINQ', 4, 1))
+        self.assertEqual(missed['ecart_score_au_3e'], -0.1)
+        self.assertEqual(diagnostic['rejeu_distance_v1']['top3'], [1, 2, 5])
+        self.assertEqual(diagnostic['rejeu_forme_meme_depart']['delta'], 1)
+
+        doc.update(variables_modele=['forme_pmu_discipline'],
+                   entrees_modele=[{'numero': 5, 'features': {'forme_pmu_discipline': 2, 'taux_podium_distance': 1}}])
+        ml = analyser('ml', doc, [5, 1, 2], arrivee)
+        self.assertEqual(ml['ecarts'][1]['indices_vs_troisieme'], {'forme PMU': [2, None]})
+        self.assertIn('Contributions au score indisponibles', resume('ml', ml))
+
+        production.sauver(sortie_path, {**sortie, 'verifie_utc': self.first.isoformat()})
+        self.assertNotIn('incidents_pmu', arrivee_documentee(self.cache, key))
+
     def test_scores_figes_alimentent_les_onglets_et_kpi(self):
         from pmu_geny.kpi_registre import calculer_kpi
         from pmu_geny.sync_google_sheets import source_rows
@@ -162,7 +200,8 @@ class RapprochementReunionsTests(TestCase):
             'declenchement_utc': now.isoformat(), 'arrivees_a_reprendre': ['R1C2'],
             'courses': {'R1C1': {'statut': 'ARRIVEE_OFFICIELLE',
                                 'scores': {k: v for k, v in scores.items() if not k.startswith('H3_')}}}})
-        source = source_rows(self.cache)
+        production.sauver(self.cache/'jalons'/f'{course_key}.json', plans)
+        source = source_rows(self.cache, now=now)
         report, = source['Résultats & Analyse'].values()
         self.assertEqual(report['score_h2_direct'], 3)
         self.assertEqual(report['score_h1_ml'], 1)
@@ -170,6 +209,8 @@ class RapprochementReunionsTests(TestCase):
         self.assertEqual(report['matching_ml_pct'], 100.0)
         self.assertEqual(report['top3_ml_calcule_utc'], plans['H2']['versions']['ml']['calcul_utc'])
         self.assertEqual(report['jalon_compare'], 'H-2')
+        self.assertEqual(report['analyse_ecarts_podium'], 'H-2 · Direct · 3/3\n\nH-2 · ML · 3/3')
+        scores = rapprochement.comparer(self.cache, course_key, self.first, [1, 2, 3], plans, arrivee=result)
         report_path = self.cache/'rapprochements'/f'{self.day}_R1.json'
         record = production.lire(report_path)
         record['courses']['R1C1']['scores'] = {

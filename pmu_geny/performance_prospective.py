@@ -49,13 +49,18 @@ def evaluer_depart(cache, key, certificate, departure, podium):
             or not created <= observed <= published < departure):
         return None
     doc, baseline = prevision_publiee(cache, key, 'direct', proof, departure)
+    proposed = selection_candidate_depart(doc)
+    return len(baseline & podium), len(set(proposed) & podium) if proposed else None
+
+
+def selection_candidate_depart(doc):
     candidate = doc.get('candidat_depart', {})
     proposed = candidate.get('top3', [])
     eligible = {h.get('numero') for h in doc.get('classement_complet', [])}
     if (candidate.get('poids') == POIDS_FORME_MEME_DEPART and candidate.get('partants_avec_forme_meme_depart', 0) > 0
             and len(proposed) == len(set(proposed)) == 3 and set(proposed) <= eligible):
-        return len(baseline & podium), len(set(proposed) & podium)
-    return len(baseline & podium), None
+        return proposed
+    return []
 
 
 def mesurer(cache, now=None):
