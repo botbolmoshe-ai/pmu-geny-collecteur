@@ -53,7 +53,7 @@ def load():
 
 with st.sidebar:
     st.header("Navigation")
-    page=st.radio("Écran",["Accueil","Courses","Prévisions","Résultats","Performance","Cracks & potentiels","Data Quality","Workflows"],label_visibility="collapsed")
+    page=st.radio("Écran",["Accueil","Courses","Prévisions","Résultats","Performance","Cracks & potentiels","Data Quality","Workflows"],label_visibility="collapsed",key="navigation_page")
     if st.button("Actualiser"):
         load.clear()
     if st.button("Déconnexion"):
@@ -92,7 +92,17 @@ groups={}
 for r in courses:
     if str(r.get("Date"))==day and (hip=="Tous" or r.get("Hippodrome")==hip) and r.get("Clé course (technique)"):
         groups.setdefault(r["Clé course (technique)"],[]).append(r)
-groups=dict(sorted(groups.items(),key=lambda x:str(x[1][0].get("Départ (Paris)",""))))
+def departure(row):
+    return timestamp(row.get("Départ (Paris)"))
+
+def departure_label(row):
+    instant=departure(row)
+    return instant.astimezone(PARIS).strftime("%Hh%M") if instant else "Heure inconnue"
+
+def chronological(item):
+    return departure(item[1][0]) or datetime.max.replace(tzinfo=timezone.utc)
+
+groups=dict(sorted(groups.items(),key=chronological))
 day_results=[r for r in results if str(r.get("Date"))==day and (hip=="Tous" or r.get("Hippodrome")==hip)]
 horses=[r for rows in groups.values() for r in rows if r.get("Non-partant (NP)")=="PARTANT"]
 
@@ -119,9 +129,59 @@ def top(rows,method):
 
 def race_label(key):
     r=groups[key][0]
-    return " · ".join(str(r.get(k) or "—") for k in ["Course R/C","Hippodrome","Course · Nom PMU"])
+    return " · ".join([departure_label(r), *[str(r.get(k) or "—") for k in ["Course R/C","Hippodrome","Course · Nom PMU"]]])
 
 methods={"Direct":"direct","ML":"ml","Hybride":"hybride","Cotes":"cotes"}
+
+def open_predictions(race_key):
+    st.session_state["navigation_page"]="Prévisions"
+    st.session_state["pending_race"]=race_key
+
+def render_programme():
+    st.subheader("Programme des courses")
+    st.caption("Horaires prévus · heure de Paris · périmètre du registre")
+    if not groups:
+        st.info("Aucune course publiée pour cette date et cet hippodrome.")
+        return
+    upcoming=[(key,rows) for key,rows in groups.items()
+              if departure(rows[0]) and departure(rows[0])>now]
+    next_key=upcoming[0][0] if upcoming else None
+    if next_key:
+        row=groups[next_key][0]
+        delta=departure(row)-now
+        minutes=max(1,(int(delta.total_seconds())+59)//60)
+        hours,mins=divmod(minutes,60)
+        delay=(f"{hours} h {mins:02d} min" if hours else f"{mins} min")
+        with st.container(border=True):
+            st.caption("Prochain départ prévu dans la sélection")
+            st.subheader(race_label(next_key))
+            st.write("Dans "+delay+" · au moment de la consultation")
+            st.button("Voir les prévisions",key="next_race_link",
+                      on_click=open_predictions,args=(next_key,))
+    meetings={}
+    for key,rows in groups.items():
+        first=rows[0]
+        reunion=str(first.get("Course R/C") or "").partition("C")[0] or "Réunion inconnue"
+        meeting=(reunion,str(first.get("Hippodrome") or "Hippodrome inconnu"))
+        meetings.setdefault(meeting,[]).append((key,rows))
+    for (reunion,hippodrome),entries in meetings.items():
+        with st.container(border=True):
+            st.subheader(f"{reunion} — {hippodrome}")
+            st.caption(f"{len(entries)} course(s) · {departure_label(entries[0][1][0])} — {departure_label(entries[-1][1][0])}")
+            for key,rows in entries:
+                first=rows[0]
+                stamp=departure(first)
+                left,main,action=st.columns([1,4,2],vertical_alignment="center")
+                left.markdown("**"+departure_label(first)+"**")
+                main.text(str(first.get("Course R/C") or "—")+" — "+str(first.get("Course · Nom PMU") or "—"))
+                labels=[label for label,m in methods.items() if top(rows,m)]
+                main.caption("Prévisions : "+(", ".join(labels) if labels else "non disponibles"))
+                if key==next_key:
+                    main.caption("Prochain départ prévu")
+                elif stamp and stamp<=now:
+                    main.caption("Horaire prévu dépassé")
+                action.button("Prévisions",key="programme_"+str(key),on_click=open_predictions,args=(key,))
+
 if page=="Accueil":
     st.header("Vue d’ensemble")
     a,b=st.columns(2)
@@ -135,17 +195,24 @@ if page=="Accueil":
     a,b=st.columns(2)
     for i,(label,m) in enumerate(methods.items()):
         (a if i%2==0 else b).metric("Top 3 "+label,f"{sum(bool(top(r,m)) for r in groups.values())}/{len(groups)}")
-    st.subheader("Programme")
-    table([dict(rows[0],**{"Prévisions disponibles":", ".join(label for label,m in methods.items() if top(rows,m))}) for rows in groups.values()],["Course R/C","Hippodrome","Course · Nom PMU","Départ (Paris)","Prévisions disponibles"])
+    render_programme()
 elif page in ("Courses","Prévisions"):
     st.header(page)
     if not groups:
         st.info("Aucune course publiée pour le "+selected_day.strftime("%d/%m/%Y")+" et cet hippodrome.")
     else:
-        key=st.selectbox("Course",list(groups),format_func=race_label,key="race_"+day+"_"+hip)
+        race_widget="race_"+day+"_"+hip
+        pending=st.session_state.pop("pending_race",None)
+        if pending in groups:
+            st.session_state[race_widget]=pending
+        elif st.session_state.get(race_widget) not in groups:
+            st.session_state[race_widget]=next(iter(groups))
+        key=st.selectbox("Course",list(groups),format_func=race_label,key=race_widget)
         rows=groups[key]
         first=rows[0]
-        st.subheader(race_label(key))
+        st.subheader(str(first.get("Course R/C") or "—")+" — "+str(first.get("Course · Nom PMU") or "—"))
+        st.metric("Départ prévu · heure de Paris",departure_label(first))
+        st.caption(str(first.get("Hippodrome") or "—"))
         st.caption(" · ".join(str(first.get(c) or "—") for c in ["Discipline","Distance (m)","Course · Catégorie PMU","Course · Mode de départ"]))
         a,b=st.columns(2)
         for i,(label,m) in enumerate(methods.items()):
@@ -165,7 +232,7 @@ elif page in ("Courses","Prévisions"):
                 st.text(f"{c} : {v}")
 elif page=="Résultats":
     st.header("Arrivées et réconciliation")
-    table(day_results,["Course R/C","Hippodrome","Arrivée · N° officiels","TOP3 direct · Chevaux","TOP3 ML · Chevaux","Évaluation · Conclusion","Écarts au podium · Diagnostic"])
+    table([dict(row, **{"Départ prévu":departure_label(row)}) for row in sorted(day_results,key=lambda row: departure(row) or datetime.max.replace(tzinfo=timezone.utc))],["Départ prévu","Course R/C","Hippodrome","Arrivée · N° officiels","TOP3 direct · Chevaux","TOP3 ML · Chevaux","Évaluation · Conclusion","Écarts au podium · Diagnostic"])
 elif page=="Performance":
     st.header("Comparaison des modèles")
     st.caption("Direct et ML : courses évaluables par les deux méthodes, sur le même périmètre.")
