@@ -712,8 +712,14 @@ def source_rows(cache, *, now=None):
             if (pmu_atteste and now < depart and not np and statut_np == 'PARTANT'
                     and nom and str(n) in liens_profils
                     and str(n) in (participant.get('chevaux') or {})):
+                lien_profil = liens_profils[str(n)]
+                capture_historique = instant((lien_profil.get('historique') or {}).get('extrait_utc'))
+                # Horodater les preuves, pas le passage de synchronisation.
+                # A données identiques, la projection reste strictement identique.
+                observation_profil = max(observe, capture_historique) if (
+                    capture_historique and capture_historique <= now) else observe
                 signal = evaluer_profils({**info, 'date':date, 'code':code},
-                    liens_profils[str(n)], {**act, 'statut_np':statut_np}, now)
+                    lien_profil, {**act, 'statut_np':statut_np}, observation_profil)
             if np or (signal and nom):
                 identite_confirmee = signal and nom == nom_normalise(signal.get('nom'))
                 current['profil_partant'], current['profil_partant_indices'] = (
