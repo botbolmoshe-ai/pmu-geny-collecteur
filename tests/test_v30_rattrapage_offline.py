@@ -495,9 +495,9 @@ class RepriseTests(unittest.TestCase):
         self.assertNotIn('created', get.call_args_list[0].kwargs['params'])
         self.assertTrue(get.call_args_list[1].kwargs['params']['created'].startswith('>='))
 
-    def test_courses_passees_regroupe_la_casse_et_recense_les_conflits(self):
+    def test_courses_passees_regroupe_la_casse_et_les_accents_et_recense_les_conflits(self):
         source = 'PMU_API_PARTICIPANTS'
-        for index, name in enumerate(('Étoile du Nord', 'étoile du nord'), 1):
+        for index, name in enumerate(('Étoile du Nord', 'ETOILE DU NORD'), 1):
             race = f'2020-01-0{index}_R1C1.json'
             inc.ecrire(self.cache/'arrivees'/race, {
                 'source': source, 'verifie_utc': '2020-01-03T10:00:00+00:00',
@@ -509,12 +509,12 @@ class RepriseTests(unittest.TestCase):
             }})
         state = {'chevaux': {
             'c1': {'nom': 'Étoile du Nord', 'motif_actualisation': 'MANQUANT'},
-            'c2': {'nom': 'étoile du nord', 'motif_actualisation': 'MANQUANT'},
+            'c2': {'nom': 'etoile du nord', 'motif_actualisation': 'MANQUANT'},
         }}
         back.preparer_noms_passes(self.cache, state, self.now)
         report = inc.lire(self.cache/back.QUEUE.parent/'courses_passees_par_nom.json')
-        self.assertEqual(set(report['noms']), {'étoile du nord'})
-        self.assertEqual(report['noms']['étoile du nord']['courses'],
+        self.assertEqual(set(report['noms']), {'etoile du nord'})
+        self.assertEqual(report['noms']['etoile du nord']['courses'],
                          {'2020-01-01_R1C1': ['1'], '2020-01-02_R1C1': ['1']})
         self.assertEqual(back.prochaine_tache(state, self.now, {}), ('c1', 'COLLECTE'))
         self.assertEqual(back.prochaine_tache(state, self.now, {('COLLECTE', 'c1'): 1}),
