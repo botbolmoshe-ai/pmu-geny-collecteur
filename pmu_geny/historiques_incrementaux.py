@@ -281,12 +281,25 @@ def nouvelle_source_course_apres_recherche_bloquee(horse):
 def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=False,
                     inclure_avis=False, cible_avis=None):
     if phase != 'acquisition':
-        # Les synchronisations échouées sont reprises depuis leurs captures.
-        for key, h in state['chevaux'].items():
-            if h.get('sync') == 'A_FAIRE' and attempts.get(('SYNC', key), 0) < 1:
-                retry = instant(h.get('prochaine_sync_utc'))
-                if not retry or now >= retry:
-                    return key, 'SYNC'
+        # Publier les participants à venir avant le stock, en respectant les reprises différées.
+        echeances = []
+        jour = now.astimezone(PARIS).date()
+        for key, horse in state['chevaux'].items():
+            if horse.get('sync') != 'A_FAIRE' or attempts.get(('SYNC', key), 0):
+                continue
+            retry = instant(horse.get('prochaine_sync_utc'))
+            if retry and now < retry:
+                continue
+            depart = instant(horse.get('depart_a_venir_utc'))
+            engagement = horse.get('engagement_prioritaire') or horse.get('engagement') or ''
+            day = depart.astimezone(PARIS).date().isoformat() if depart and depart > now else engagement[:10]
+            if depart and depart <= now:
+                day = ''
+            proche = day in (jour.isoformat(), (jour + timedelta(days=1)).isoformat())
+            echeances.append((not proche, day if proche else '',
+                              depart.isoformat() if proche and depart else '', key))
+        if echeances:
+            return min(echeances)[-1], 'SYNC'
     if phase == 'publication':
         return None, 'PUBLICATIONS_DUES_TRAITEES'
     cooldown = instant(state.get('prochain_acces_geny_utc'))
@@ -718,60 +731,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 'statut_reconciliation': state.get('sync_kpi', 'NON_EXECUTEE'),
             }
             if erreur_reconciliation:
-                state['publication_cycle']['erreur_reconciliation'] = erreur_reconciliation
-        else:
-            state['collecte_cycle'] = {
-                'debut_utc': state['passage_utc'], 'controle_utc': state['maj_utc'], 'source': 'Geny',
-                'carrieres_completes_distinctes': len(captures_completes),
-                'chevaux_confirmes_sheets': len(sync_confirmees),
-                'performances_ajoutees_et_confirmees_sheets': ajouts_sheets_confirmes,
-                'requetes_http_geny': requetes_geny, 'requetes_geny_par_ressource': dict(requetes_par_ressource),
-                'ressources_geny_servies_du_cache_http': hits_cache_http,
-                'attente_inter_chevaux_secondes': round(attente_geny, 2),
-                'intervalle_inter_chevaux_secondes': cadence.intervalle if cadence else None,
-                'duree_acces_geny_secondes': round(duree_geny, 2),
-                'refus_sans_validation': cadence.etat.get('incidents_sans_validation', 0) if cadence else 0,
-                'carrieres_validees_par_heure_cycle': round(len(captures_completes) / heures, 2),
-                'carrieres_publiees_par_heure_cycle': round(len(sync_confirmees) / heures, 2),
-                'refus_geny': refus_geny, 'reponses_http_refusees_geny': refus_http,
-                'avis_geny_tentes': avis_tentes, 'avis_geny_collectes': avis_collectes,
-                'avis_geny_courses': avis_courses,
-                'prochain_acces_geny_utc': state.get('prochain_acces_geny_utc'),
-            }
-            if acquisition_seule:
-                state['collecte_cycle'].update(
-                    statut_acquisition=('AVEC_REJETS' if count > accepted + partials else
-                                        'VALIDEE' if count or avis_collectes else
-                                        'AVIS_EXAMINES' if avis_tentes else 'AUCUNE_TENTATIVE'),
-                    statut_sauvegarde='PERSISTEE_DANS_GIT' if distant else 'LOCALE',
-                    statut_publication='EN_ATTENTE' if any(h.get('sync') == 'A_FAIRE'
-                                                           for h in state['chevaux'].values()) else 'HORS_PHASE',
-                )
-            state.setdefault('bilan', {}).update(tentatives_collecte=count, captures_validees=accepted,
-                captures_partielles=partials, collectes_rejetees=count-accepted-partials)
-        if run_id := os.getenv('GITHUB_RUN_ID'):
-            local = now.astimezone(PARIS)
-            nuit = nuit_collecte(now)
-            jour = local.date() - timedelta(days=nuit and local.hour < 7)
-            path = cache / queue.parent / 'passages' / f'{jour}.json'
-            passages = lire(path)
-            key = f"{run_id}.{os.getenv('GITHUB_RUN_ATTEMPT', '1')}.{phase or ('recensement' if perimetre else 'groupe')}"
-            passages[key] = {
-                'periode': 'nuit' if nuit else 'jour',
-                'debut_utc': now.isoformat(), 'controle_utc': state['maj_utc'],
-                'carrieres_completes': sorted(captures_completes),
-                'lignes_relues': ajouts_sheets_confirmes, 'motif': state.get('motif_fin_passage', motif),
-                'chevaux_relus': sorted(sync_confirmees),
-                'requetes_http_geny': requetes_geny,
-                'duree_acces_geny_secondes': round(duree_geny, 2),
-            }
-            ecrire(path, passages)
-        if reprise:
-            previous = {field: state['bilan'].get(field) for field in (
-                'contextes_distincts_sans_identifiant', 'noms_distincts_sans_identifiant',
-                'identifiants_sans_carriere_complete')}
-            current = reprise.bilan(state)
-            if any(current[field] != value for field, value in previous.items()):
+                state['publication_cyc…922 tokens truncated…nt[field] != value for field, value in previous.items()):
                 state['sync_kpi'] = 'A_REPRENDRE'
         elif not publication_seule:
             materialiser_manifestes(cache, state)
