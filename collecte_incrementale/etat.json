@@ -219124,7 +219124,20 @@
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE GRAIGNES",
       "avis_geny_a_collecter": "STATUT_A_LIRE",
-      "avis_geny_course_a_lire": "https://www.geny.com/course/1703752/partants-pronostics"
+      "avis_geny_course_a_lire": "https://www.geny.com/course/1703752/partants-pronostics",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-09T15:36:27.015616+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-09T09:36:27.015625+00:00",
+        "statut": "DONNEES_INCOHERENTES",
+        "motifs": [
+          "LIGNES_IDENTIQUES_REPETEES:1"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2891885/1796808981901321788/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703752/partants-pronostics"
+      }
     },
     "2895443": {
       "nom": "NASHIRA DE BOMO",
@@ -219980,13 +219993,13 @@
     }
   },
   "passage_utc": "2026-12-09T09:26:57.420217+00:00",
-  "maj_utc": "2026-12-09T09:36:18.659292+00:00",
+  "maj_utc": "2026-12-09T09:36:27.046770+00:00",
   "bilan": {
     "chevaux_suivis": 5719,
-    "tentatives_collecte": 10,
+    "tentatives_collecte": 11,
     "captures_validees": 10,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 81,
     "actualisations_en_attente": 5080
   },
@@ -221722,26 +221735,26 @@
   "sync_kpi_utc": "2026-12-09T09:23:44.853780+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-09T09:26:57.420217+00:00",
-    "controle_utc": "2026-12-09T09:36:18.659292+00:00",
+    "controle_utc": "2026-12-09T09:36:27.046770+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 10,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 185,
+    "requetes_http_geny": 190,
     "requetes_geny_par_ressource": {
-      "document": 29,
+      "document": 30,
       "stylesheet": 2,
       "script": 109,
       "font": 3,
-      "fetch": 20,
-      "image": 22
+      "fetch": 22,
+      "image": 24
     },
-    "ressources_geny_servies_du_cache_http": 1090,
+    "ressources_geny_servies_du_cache_http": 1147,
     "attente_inter_chevaux_secondes": 355.01,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 67.24,
+    "duree_acces_geny_secondes": 72.32,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 64.14,
+    "carrieres_validees_par_heure_cycle": 63.2,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -221752,7 +221765,7 @@
       "429": 0
     },
     "avis_geny_tentes": 11,
-    "avis_geny_collectes": 4,
+    "avis_geny_collectes": 5,
     "avis_geny_courses": {
       "2026-12-09_R4C1": {
         "utc": "2026-12-09T09:27:39.535006+00:00",
@@ -221796,7 +221809,7 @@
       }
     },
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "VALIDEE",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
