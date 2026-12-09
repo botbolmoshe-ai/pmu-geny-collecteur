@@ -7,6 +7,7 @@ import json
 import os
 import re
 import time
+import unicodedata
 from collections import Counter
 from datetime import datetime, timedelta
 from functools import lru_cache
@@ -167,7 +168,8 @@ def actualiser_inventaire(cache,now):
 
 
 def nom_reference(nom):
-    return str(nom or '').strip().casefold()
+    texte = unicodedata.normalize('NFD', str(nom or '').strip().casefold())
+    return ''.join(caractere for caractere in texte if not unicodedata.combining(caractere))
 
 
 def arrivees_verifiees(cache, now):
