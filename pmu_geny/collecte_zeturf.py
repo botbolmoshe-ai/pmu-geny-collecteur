@@ -117,8 +117,7 @@ def collecter(cache, course, clock, *, publier, lire_page=telecharger):
     now = clock()
     url = url_course(course)
     if not (url and depart and now < depart
-            and norm(course.get('hippodrome')) == 'vincennes'
-            and course.get('discipline') == 'TROT_ATTELE'):
+            and course.get('discipline') in {'TROT_ATTELE', 'TROT_MONTE'}):
         return 'HORS_PERIMETRE'
 
     chemin_etat = cache / ETAT

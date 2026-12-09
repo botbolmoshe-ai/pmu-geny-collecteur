@@ -283,23 +283,48 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
     publier_zeturf = os.getenv('ZETURF_COLLECTE_AUTORISEE') == 'true'
     pilote_zeturf = (os.getenv('ZETURF_PILOTE_ACTIF', 'false') == 'true'
                      and date == now.astimezone(PARIS).date().isoformat())
+    # ZEturf couvre aussi les courses de trot hors sélection prédictive P1/P2.
+    # Utiliser l'inventaire PMU français déjà acquis, sans requête programme supplémentaire.
+    from .echeances_production import course_annulee, inventaire_pmu
+    programme_zeturf = load(cache/'sources_pmu'/f'programme_{date}.json', {}) or {}
     courses_zeturf = {
-        course['code']: course for course in selected
-        if course.get('discipline') == 'TROT_ATTELE'
-        and course.get('hippodrome', '').strip().upper() == 'VINCENNES'
-        and course['code'] in order
+        course['code']: course for course in (*inventaire_pmu(programme_zeturf), *selected)
+        if course.get('discipline') in {'TROT_ATTELE', 'TROT_MONTE'}
+        and course.get('depart') and not course_annulee(course)
     } if production and (publier_zeturf or pilote_zeturf) else {}
+    # Les avis sont surtout disponibles le jour même. Un passage borné, avec
+    # priorité aux départs proches et cadence individuelle du collecteur.
+    def relever_zeturf():
+        if date != clock().astimezone(PARIS).date().isoformat():
+            return
+        from .collecte_zeturf import collecter as collecter_zeturf
+        from datetime import timedelta
+        from .echeances_production import instant
+        from .collecte_zeturf import ETAT, PAUSE
+        etat = load(cache/ETAT, {}) or {}
+        debut = clock()
+        for course in sorted(courses_zeturf.values(), key=lambda c: c['depart']):
+            courant = clock()
+            if courant >= debut + timedelta(seconds=30):
+                break
+            if not avant_depart(course, courant):
+                continue
+            if datetime.fromisoformat(course['depart']) > courant + timedelta(hours=3):
+                continue
+            tentative = instant(etat.get('courses', {}).get(f"{date}_{course['code']}", {}).get('tentative_utc'))
+            if tentative and courant < tentative + PAUSE:
+                continue
+            try:
+                statut = collecter_zeturf(cache, course, clock, publier=publier_zeturf)
+            except Exception as exc:
+                statut = f'ERREUR_{type(exc).__name__}'
+            print(f"ZETURF {date} {course['code']} {statut}", flush=True)
+            if statut in {'SOURCE_EN_PAUSE', 'HTTP_403', 'HTTP_429'}:
+                break
+
 
     def charger_participants(code):
         if code not in participants_by_course:
-            course = courses_zeturf.get(code)
-            if course and avant_depart(course, clock()):
-                try:
-                    from .collecte_zeturf import collecter as collecter_zeturf
-                    statut = collecter_zeturf(cache, course, clock, publier=publier_zeturf)
-                except Exception as exc:
-                    statut = f'ERREUR_{type(exc).__name__}'
-                print(f'ZETURF {date} {code} {statut}', flush=True)
             raw = None
             error = ''
             try:
@@ -310,6 +335,10 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                 error = f'{type(exc).__name__}: {exc}'
             participants_by_course[code] = (raw, clock(), error)
         return participants_by_course[code]
+
+    # Ne pas retarder la préparation du lendemain ni les jalons prioritaires.
+    if courses_zeturf and not preparation_seule and not prioritaire:
+        relever_zeturf()
 
     if preparation_seule:
         from .echeances_production import course_annulee, inventaire_pmu, profil_preparation_disponible

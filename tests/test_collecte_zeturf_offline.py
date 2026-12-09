@@ -66,6 +66,17 @@ class CollecteZeturfTests(unittest.TestCase):
                                  statut)
                 self.assertFalse((cache / avis.DOSSIER).exists())
 
+    def test_tous_hippodromes_attele_et_monte(self):
+        for discipline in ('TROT_ATTELE', 'TROT_MONTE'):
+            with TemporaryDirectory() as dossier:
+                course = {**COURSE, 'hippodrome': 'Nantes', 'discipline': discipline}
+                html = HTML.replace('VINCENNES', 'NANTES').replace('vincennes', 'nantes')
+                self.assertEqual(collecter(Path(dossier), course, lambda: NOW,
+                    publier=True, lire_page=lambda _: html.encode()), 'AVIS_RECUS')
+        with TemporaryDirectory() as dossier:
+            self.assertEqual(collecter(Path(dossier), {**COURSE, 'discipline': 'PLAT'},
+                lambda: NOW, publier=True, lire_page=self.lire_page), 'HORS_PERIMETRE')
+
     def test_pilote_compte_sans_persister_les_textes(self):
         statut = collecter(self.cache, COURSE, lambda: NOW, publier=False, lire_page=self.lire_page)
         self.assertIn('commentaires=1 bruits_ecurie=1', statut)
