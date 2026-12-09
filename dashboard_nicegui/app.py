@@ -24,6 +24,9 @@ SID = os.environ.get('GOOGLE_SHEETS_ID', '')
 if len(SECRET) < 32 or len(PASSWORD) < 16 or not SID:
     raise RuntimeError('Configure APP_PASSWORD (16+), STORAGE_SECRET (32+) and GOOGLE_SHEETS_ID')
 
+class CredentialConfigError(Exception):
+    pass
+
 def credentials():
     raw = os.environ.get('GOOGLE_SHEETS_SERVICE_ACCOUNT_TOML', '')
     if raw:
@@ -31,7 +34,19 @@ def credentials():
         info = parsed.get('google_service_account', parsed)
     else:
         info = json.loads(os.environ['GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON'])
-    return Credentials.from_service_account_info(info, scopes=['https://www.googleapis.com/auth/spreadsheets.readonly'])
+    if not isinstance(info, dict):
+        raise CredentialConfigError('Le compte de service doit être un objet TOML ou JSON.')
+    info = dict(info)
+    missing = [k for k in ('client_email', 'token_uri', 'private_key') if not isinstance(info.get(k), str) or not info[k].strip()]
+    if missing:
+        raise CredentialConfigError('Champs manquants : ' + ', '.join(missing))
+    info['private_key'] = info['private_key'].replace('\\r\\n', '\n').replace('\\n', '\n').replace('\r\n', '\n').strip() + '\n'
+    if not info['private_key'].startswith('-----BEGIN PRIVATE KEY-----\n') or not info['private_key'].endswith('-----END PRIVATE KEY-----\n'):
+        raise CredentialConfigError('Clé privée PEM incomplète : vérifier BEGIN/END PRIVATE KEY et les retours à la ligne.')
+    try:
+        return Credentials.from_service_account_info(info, scopes=['https://www.googleapis.com/auth/spreadsheets.readonly'])
+    except (ValueError, TypeError) as exc:
+        raise CredentialConfigError('Clé privée PEM non lisible : recopier la clé originale complète.') from exc
 
 def fetch_registry():
     with AuthorizedSession(credentials()) as session:
@@ -161,7 +176,9 @@ async def index():
                 data, loaded = await registry(force)
             except Exception as exc:
                 status = getattr(getattr(exc, 'response', None), 'status_code', None)
-                if isinstance(exc, tomllib.TOMLDecodeError):
+                if isinstance(exc, CredentialConfigError):
+                    reason = str(exc)
+                elif isinstance(exc, tomllib.TOMLDecodeError):
                     reason = 'Format TOML invalide : recopier le bloc [google_service_account] complet.'
                 elif isinstance(exc, json.JSONDecodeError):
                     reason = 'Format JSON du compte de service invalide.'
