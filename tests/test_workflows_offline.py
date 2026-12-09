@@ -4,6 +4,7 @@ import re
 import subprocess
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import yaml
 
@@ -36,21 +37,32 @@ class WorkflowSyntaxTests(unittest.TestCase):
                 self.assertNotIn('rattrapage_historiques', output)
                 self.assertEqual('--local' in output.split(), geny == 'false')
 
+    def lancer_w03_simule(self, script, budget, max_minutes):
+        mock = """python() {
+          if [[ "$1" == -c ]]; then echo "$PMU_BUDGET";
+          elif [[ "$2" == pmu_geny.resume_w03 ]]; then cat;
+          else echo "$*"; fi;
+        }
+        """
+        with TemporaryDirectory() as directory:
+            output = subprocess.check_output(
+                ['bash', '-e', '-c', mock + script], text=True, cwd=directory,
+                env={**os.environ, 'PMU_BUDGET': budget, 'MAX_MINUTES': max_minutes,
+                     'WF03_MANUEL': 'false', 'PILOTE_FERRURES': 'false',
+                     'ACTUALISER_INVENTAIRE': 'false', 'RECONCILIER_IDENTITES': 'false',
+                     'ARCHIVES_DIAGNOSTICS': ''})
+            self.assertEqual(output, '')
+            return (Path(directory) / 'resultats/rattrapage/diagnostics.log').read_text()
+
     def test_rattrapage_automatique_reverifie_la_marge_avant_geny(self):
         path = Path(__file__).resolve().parents[1] / '.github/workflows/rattrapage-historiques.yml'
         config = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
         self.assertIn('schedule', config['on'])
         steps = config['jobs']['rattrapage']['steps']
         script = next(step['run'] for step in steps if step.get('name', '').startswith('Inventorier'))
-        mock = """date() { echo 02; }
-        python() { if [[ "$1" == -c ]]; then echo "$PMU_BUDGET"; else echo "$*"; fi; }
-        """
         for budget in ('3', '0'):
             with self.subTest(budget=budget):
-                output = subprocess.check_output(['bash', '-e', '-c', mock + script], text=True,
-                    env={**os.environ, 'PMU_BUDGET': budget, 'MAX_MINUTES': '7', 'PASSAGE_PLANIFIE': 'true',
-                         'ACTUALISER_INVENTAIRE': 'false', 'RECONCILIER_IDENTITES': 'false',
-                         'ARCHIVES_DIAGNOSTICS': ''})
+                output = self.lancer_w03_simule(script, budget, '7')
                 if budget == '3':
                     self.assertIn('--max-minutes 3 --publier --dedie --nocturne', output)
                 else:
@@ -192,14 +204,9 @@ class WorkflowSyntaxTests(unittest.TestCase):
                                         env={**os.environ, 'MAX_MINUTES': value})
                 self.assertEqual(result.returncode, expected)
         script = next(step['run'] for step in steps if step.get('name', '').startswith('Inventorier'))
-        mock = 'python() { if [[ "$1" == "-c" ]]; then echo "$PMU_BUDGET"; else echo "$*"; fi; }\n'
         for heure, nocturne in (('06', True), ('07', False), ('22', False), ('23', True)):
             with self.subTest(heure=heure):
-                output = subprocess.check_output(
-                    ['bash', '-e', '-c', mock + script], text=True,
-                    env={**os.environ, 'PMU_BUDGET': '15' if nocturne else '0', 'MAX_MINUTES': '20', 'WF03_MANUEL': 'false',
-                         'ACTUALISER_INVENTAIRE': 'false', 'RECONCILIER_IDENTITES': 'false',
-                         'ARCHIVES_DIAGNOSTICS': ''})
+                output = self.lancer_w03_simule(script, '15' if nocturne else '0', '20')
                 if not nocturne:
                     self.assertIn('RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU', output)
                     continue
