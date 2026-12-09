@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "horodatage_utc": "2026-12-09T17:13:06.285838+00:00",
+  "horodatage_utc": "2026-12-09T17:22:33.767611+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/09122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 16,
@@ -681,9 +681,13 @@
       "date": "2026-12-09",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-09T18:00:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        1,
+        11,
+        2
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 53000,
@@ -913,7 +917,7 @@
       "date": "2026-12-09",
       "hippodrome": "HIPPODROME DE LYON LA SOIE",
       "depart": "2026-12-09T18:17:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "DEPART_CONFIRME",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P2",
@@ -1295,13 +1299,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE VILLERS COTTERETS",
       "depart": "2026-12-09T18:00:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 13,
       "num_reunion": 1,
       "num_course": 8,
       "distance_m": 2100,
       "discipline": "TROT_ATTELE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        1,
+        11,
+        2
+      ],
       "parametres_pmu": {
         "distance": 2100,
         "discipline": "ATTELE",
@@ -1423,7 +1431,7 @@
       "hippodrome": "HIPPODROME DE LYON LA SOIE",
       "nom": "PRIX DE L'OISE",
       "depart": "2026-12-09T18:17:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "DEPART_CONFIRME",
       "nombre_declares": 16,
       "num_reunion": 4,
       "num_course": 4,
@@ -1559,6 +1567,5 @@
       },
       "top3_attendu": true
     }
-  ],
-  "partants_a_reprendre": []
+  ]
 }
