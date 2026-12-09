@@ -104,7 +104,8 @@ class ChaineTests(unittest.TestCase):
                 return response
 
         with tempfile.TemporaryDirectory() as tmp, patch.dict(
-                'os.environ', {'PMU_SHEETS_CONTROLES': str(Path(tmp) / 'controle.jsonl')}):
+                'os.environ', {'PMU_SHEETS_CONTROLES': str(Path(tmp) / 'controle.jsonl')}), patch(
+                'pmu_geny.sync_google_sheets.source_historique', return_value=rows) as source_lot:
             def moteur(session):
                 session.tables[tab] = [headers]
                 engine = SynchroniseurSheets(tmp, 'fake-lot', session=session)
@@ -119,6 +120,7 @@ class ChaineTests(unittest.TestCase):
             self.assertEqual((unitaire.session.lectures, unitaire.session.ecritures), (40, 8))
             self.assertEqual((lot.session.lectures, lot.session.ecritures), (5, 1))
             self.assertEqual(set(resultat), set(rows))
+            self.assertEqual(source_lot.call_args.args[1], set(rows))
             self.assertTrue(all(r[tab]['lignes_ajoutees'] == 1 for r in resultat.values()))
             rejoue = lot.synchroniser_lot(chevaux)
             self.assertTrue(all(r[tab]['lignes_ajoutees'] == 0 for r in rejoue.values()))

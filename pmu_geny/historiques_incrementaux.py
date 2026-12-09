@@ -278,28 +278,31 @@ def nouvelle_source_course_apres_recherche_bloquee(horse):
                 and url != echec.get('course_url_essayee'))
 
 
+def echeances_publication(state, now, attempts):
+    """Classer les captures publiables de J/J+1 avant le stock historique."""
+    echeances = []
+    jour = now.astimezone(PARIS).date()
+    for key, horse in state.get('chevaux', {}).items():
+        if horse.get('sync') != 'A_FAIRE' or attempts.get(('SYNC', key), 0):
+            continue
+        retry = instant(horse.get('prochaine_sync_utc'))
+        if retry and now < retry:
+            continue
+        depart = instant(horse.get('depart_a_venir_utc'))
+        engagement = horse.get('engagement_prioritaire') or horse.get('engagement') or ''
+        day = depart.astimezone(PARIS).date().isoformat() if depart and depart > now else engagement[:10]
+        if depart and depart <= now:
+            day = ''
+        proche = day in (jour.isoformat(), (jour + timedelta(days=1)).isoformat())
+        echeances.append((not proche, day if proche else '',
+                          depart.isoformat() if proche and depart else '', key))
+    return echeances
+
+
 def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=False,
                     inclure_avis=False, cible_avis=None):
-    if phase != 'acquisition':
-        # Publier les participants à venir avant le stock, en respectant les reprises différées.
-        echeances = []
-        jour = now.astimezone(PARIS).date()
-        for key, horse in state['chevaux'].items():
-            if horse.get('sync') != 'A_FAIRE' or attempts.get(('SYNC', key), 0):
-                continue
-            retry = instant(horse.get('prochaine_sync_utc'))
-            if retry and now < retry:
-                continue
-            depart = instant(horse.get('depart_a_venir_utc'))
-            engagement = horse.get('engagement_prioritaire') or horse.get('engagement') or ''
-            day = depart.astimezone(PARIS).date().isoformat() if depart and depart > now else engagement[:10]
-            if depart and depart <= now:
-                day = ''
-            proche = day in (jour.isoformat(), (jour + timedelta(days=1)).isoformat())
-            echeances.append((not proche, day if proche else '',
-                              depart.isoformat() if proche and depart else '', key))
-        if echeances:
-            return min(echeances)[-1], 'SYNC'
+    if phase != 'acquisition' and (echeances := echeances_publication(state, now, attempts)):
+        return min(echeances)[-1], 'SYNC'
     if phase == 'publication':
         return None, 'PUBLICATIONS_DUES_TRAITEES'
     cooldown = instant(state.get('prochain_acces_geny_utc'))

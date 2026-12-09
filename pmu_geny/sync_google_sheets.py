@@ -402,7 +402,7 @@ def source_rows(cache, *, now=None):
     from .ipr import actif as ipr_actif
     publier_ipr = ipr_actif()
     identites_geny = IndexGeny(cache)
-    courses, history, reports = {}, {}, {}
+    courses, reports = {}, {}
     now = now or datetime.now(timezone.utc)
     from .identites_chevaux import champs_correspondance_geny
     tentatives_geny = TentativesGeny(cache, now)
@@ -422,21 +422,10 @@ def source_rows(cache, *, now=None):
                 return 'ML_NON_PUBLIE_AVANT_DEPART'
             return STATUT+'_SANS_PREVISION'
         return 'ML_NON_ENTRAINE'
-    import unicodedata
     from .sources_experts_v23 import champs_sheet
     from .avis_geny import champs_sheet as champs_avis_geny
-    def normalize_horse_name(value):
-        s=unicodedata.normalize('NFKD',str(value or '').casefold())
-        return ''.join(c for c in s if c.isalnum() and not unicodedata.combining(c))
     observations_zeturf = {}
-    status=load_json(cache/'etat_persistant.json').get('chevaux',{})
-    known={}
-    for ident,item in status.items():
-        if item.get('statut')!='COMPLET':continue
-        doc=load_json(cache/'historiques'/str(ident)/'historique_geny.json')
-        if doc.get('statut')!='COMPLET' or not isinstance(doc.get('performances'),list):continue
-        key=normalize_horse_name(item.get('nom'))
-        if key:known.setdefault(key,[]).append((ident,len(doc['performances']),item.get('maj_utc','')))
+    statut_carrieres = load_json(cache / 'etat_persistant.json').get('chevaux', {})
 
     for path in sorted((cache/'exports').glob('GENY-*/comparatif_predictions.csv')):
         try: comparisons=read_csv(path)
@@ -646,7 +635,7 @@ def source_rows(cache, *, now=None):
                 'meteo_statut':meteo_statut,
                 'historique_statut':hist_status,
                 'historique_nb_courses_datees':len(hist.get('performances',[])) if hist else '',
-                'historique_maj_utc':status.get(link.get('cheval_id'),{}).get('maj_utc','') if hist else '',
+                'historique_maj_utc':statut_carrieres.get(link.get('cheval_id'),{}).get('maj_utc','') if hist else '',
                 'course_key':k,'date_course':date,'hippodrome':hip,'rncn':code,
                 'heure_depart_paris':info.get('depart',''),
                 'discipline':info.get('discipline',''),
@@ -937,11 +926,20 @@ def source_rows(cache, *, now=None):
                                    prefix + 'echeance_utc': proof.get('echeance', ''),
                                    prefix + 'publication_utc': proof.get('publication_utc', '')
                                    if proof.get('statut') in ('PUBLIE_A_TEMPS', 'PUBLIE_EN_RETARD') else ''})
+    return {'Courses & Prévisions': courses, 'Historique chevaux': source_historique(cache),
+            'Résultats & Analyse': reports}
+
+
+def source_historique(cache, identifiants=None):
+    """Construire les mêmes lignes d’historique pour un lot ou pour le registre complet."""
+    from .partants_actuels_v21 import ferrure_historique_explicite
+
     # V31: la provenance textuelle (URL ou descriptif) n'est PAS une
     # identite de course. Les memes performances sont presentes dans les
     # exports de course et les captures persistantes par cheval.
     # Ne jamais doubler un historique lorsque la provenance change.
     grouped={}
+    history={}
 
     def identite_sportive(r):
         """Champs stables d'une performance, independants de sa provenance Geny."""
@@ -957,7 +955,7 @@ def source_rows(cache, *, now=None):
         r.setdefault('_statut_verification','EXTRACTION_GENY')
         date=str(r.get('date') or '').strip()
         hip=str(r.get('hippodrome') or '').strip()
-        if not ident or not date or not hip:
+        if not ident or not date or not hip or identifiants is not None and ident not in identifiants:
             return
         base=f'{ident}|{date}|{hip.upper()}'
         identite=identite_sportive(r)
@@ -983,28 +981,29 @@ def source_rows(cache, *, now=None):
     # Les captures persistantes contiennent les memes courses mais parfois
     # un texte plus riche. Elles enrichissent plutot qu'elles ne dupliquent.
     journal=load_json(cache/'etat_persistant.json').get('chevaux',{})
-    for file in (sorted((cache/'historiques').glob('*/historique_geny.json'))+
-                 sorted((cache/'historiques_partiels').glob('*/historique_geny.json'))):
-        ident=file.parent.name
-        doc=load_json(file)
-        partial=file.parent.parent.name=='historiques_partiels'
-        if (doc.get('statut')!=('PARTIEL_HISTORIQUE' if partial else 'COMPLET')
-                or partial and doc.get('identite_verifiee') is not True
-                or not isinstance(doc.get('performances'),list)):
-            continue
-        cheval=journal.get(ident,{}).get('nom','')
-        for perf in doc['performances']:
-            from .partants_actuels_v21 import ferrure_historique_explicite
-            captured=''
-            try:
-                stamp=datetime.fromisoformat(doc['extrait_utc'])
-                if stamp.tzinfo:captured=stamp.astimezone(timezone.utc).isoformat()
-            except (KeyError,ValueError,TypeError):pass
-            row={'cheval_id':ident,'nom':cheval,'url_source_geny':doc.get('source_url',''),**perf,'_capture_historique_utc':captured,
-                 '_statut_verification':'EXTRACTION_GENY_PARTIELLE' if partial else 'EXTRACTION_GENY'}
-            if not row.get('ferrure'):
-                row['ferrure']=ferrure_historique_explicite(perf.get('texte_source',''))
-            ajouter_performance(ident,row)
+    for folder in ('historiques', 'historiques_partiels'):
+        root = cache / folder
+        files = (sorted(root.glob('*/historique_geny.json')) if identifiants is None else
+                 [root / ident / 'historique_geny.json' for ident in sorted(identifiants)])
+        for file in files:
+            if not file.is_file():
+                continue
+            ident=file.parent.name
+            doc=load_json(file)
+            partial=file.parent.parent.name=='historiques_partiels'
+            if (doc.get('statut')!=('PARTIEL_HISTORIQUE' if partial else 'COMPLET')
+                    or partial and doc.get('identite_verifiee') is not True
+                    or not isinstance(doc.get('performances'),list)):
+                continue
+            cheval=journal.get(ident,{}).get('nom','')
+            stamp = instant_iso(doc.get('extrait_utc'))
+            captured = stamp.astimezone(timezone.utc).isoformat() if stamp else ''
+            for perf in doc['performances']:
+                row={'cheval_id':ident,'nom':cheval,'url_source_geny':doc.get('source_url',''),**perf,'_capture_historique_utc':captured,
+                     '_statut_verification':'EXTRACTION_GENY_PARTIELLE' if partial else 'EXTRACTION_GENY'}
+                if not row.get('ferrure'):
+                    row['ferrure']=ferrure_historique_explicite(perf.get('texte_source',''))
+                ajouter_performance(ident,row)
     for base,variants in grouped.items():
         # Reprendre l'ordre historique par provenance pour garder les cles
         # secondaires existantes si deux vraies courses ont eu lieu le meme jour.
@@ -1018,7 +1017,6 @@ def source_rows(cache, *, now=None):
                                             ('discipline','distance_m','classement','chrono'))
                 suffix=hashlib.sha256(signature.encode('utf-8')).hexdigest()[:16]
                 k=f'{base}|{suffix}'
-            from .partants_actuels_v21 import ferrure_historique_explicite
             doc={out:r.get(inn,'') for out,inn in HIST_MAPPING.items()}
             if not doc.get('ferrure'):
                 doc['ferrure']=ferrure_historique_explicite(r.get('texte_source',''))
@@ -1033,9 +1031,12 @@ def source_rows(cache, *, now=None):
             doc['statut_verification']=r.get('_statut_verification','EXTRACTION_GENY')
             history[k]=doc
     from .sorties_pmu import charger, projeter
-    deltas = projeter(cache, charger(cache), history)
+    sorties = charger(cache)
+    if identifiants is not None:
+        sorties = [row for row in sorties if row['id_geny'] in identifiants]
+    deltas = projeter(cache, sorties, history)
     history.update(deltas)
-    return {'Courses & Prévisions':courses,'Historique chevaux':history,'Résultats & Analyse':reports}
+    return history
 
 
 def ensure_headers(existing, additions):

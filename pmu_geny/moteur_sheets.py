@@ -942,9 +942,12 @@ class SynchroniseurSheets:
 
     def synchroniser_lot(self, chevaux):
         """Publier plusieurs chevaux sous le même verrou, puis répartir la preuve par ID."""
+        from .sync_google_sheets import RETIRED_SHEET_COLUMNS, source_historique
+
         ids = {str(horse['geny']['id']) for horse in chevaux if horse.get('geny')}
-        source = {key: row for key, row in self.source()[HISTORY].items()
-                  if str(row.get('identifiant_cheval')) in ids}
+        source = {key: {field: value for field, value in row.items()
+                        if field not in RETIRED_SHEET_COLUMNS[HISTORY]}
+                  for key, row in source_historique(self.cache, ids).items()} if ids else {}
         presents = {str(row['identifiant_cheval']) for row in source.values()}
         if not presents:
             return {}
