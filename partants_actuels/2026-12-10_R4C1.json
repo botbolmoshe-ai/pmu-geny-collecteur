@@ -1,0 +1,497 @@
+{
+  "date": "2026-12-10",
+  "course": "R4C1",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "MIBORA BUISSONAY",
+      "deferre": "PROTEGE_ANTERIEURS_DEFERRRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 3149000,
+        "gainsVictoires": 675000,
+        "gainsPlace": 2474000,
+        "gainsAnneeEnCours": 1881500,
+        "gainsAnneePrecedente": 1267500
+      }
+    },
+    {
+      "nom": "MATTINA DE BARB",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 2897500,
+        "gainsVictoires": 1800000,
+        "gainsPlace": 1097500,
+        "gainsAnneeEnCours": 0,
+        "gainsAnneePrecedente": 2897500
+      }
+    },
+    {
+      "nom": "MILA CAAL",
+      "deferre": "PROTEGE_ANTERIEURS_DEFERRRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 2932000,
+        "gainsVictoires": 0,
+        "gainsPlace": 2932000,
+        "gainsAnneeEnCours": 1745000,
+        "gainsAnneePrecedente": 1187000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-09T06:05:52.329274+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "MIBORA BUISSONAY-CYBELE BUISSONAY-HOOKER BERRY",
+      "driver_jockey": "A. HUBERT",
+      "entraineur": "A. HUBERT",
+      "proprietaire": "Mme T.A. GAUTIER",
+      "ferrure": "DP/PA",
+      "musique_pmu": "5a3a4a3a5a5a6a5a5a5a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 31490.0,
+      "nom": "MIBORA BUISSONAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+        "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+          "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "MATTINA DE BARB-ECARLATE-ORLANDO VICI",
+      "driver_jockey": "B. BARASSIN",
+      "entraineur": "Sté. Ent. Benoît BARASSIN",
+      "proprietaire": "Ecurie DUPRE",
+      "musique_pmu": "(25)Dm2mDm5a1mDa",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 28975.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+          "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+        }
+      },
+      "nom": "MATTINA DE BARB",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+        "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "MILA CAAL-DEMO DE LA VALLEE-FOLLOW YOU",
+      "driver_jockey": "A. GENDROT",
+      "entraineur": "M. SASSIER",
+      "proprietaire": "Ecurie Marc SASSIER",
+      "ferrure": "DP/PA",
+      "musique_pmu": "7a3m3a6a8a5a3aDa5a2a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 29320.0,
+      "nom": "MILA CAAL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+        "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+          "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "MONANZA CASTEL-BONANZA DU CLOSET-HOHNECK",
+      "driver_jockey": "P. BELLOCHE",
+      "entraineur": "P. BELLOCHE",
+      "proprietaire": "Ecurie B",
+      "musique_pmu": "5a5a4aDa0a5a6aDa5a8a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 28910.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+          "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+        }
+      },
+      "nom": "MONANZA CASTEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+        "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "MISS MAGIQUE-VIGOGNE DU BOULAY-BOLD EAGLE",
+      "driver_jockey": "A. THOMAS",
+      "entraineur": "A. THOMAS",
+      "proprietaire": "Ecurie DELTO",
+      "ferrure": "D4",
+      "musique_pmu": "Da1aDa7a0a6a2a2a9a(25)",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 28865.0,
+      "nom": "MISS MAGIQUE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+        "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+          "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "MONEY DU CHATELET-TOSCA DU CHATELET-NIKY",
+      "driver_jockey": "CEDRIC TERRY",
+      "entraineur": "F. HAREL",
+      "proprietaire": "Ecurie Franck HAREL",
+      "ferrure": "D4",
+      "musique_pmu": "7a4a7aDaDa3aDaDa3a8a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 29305.0,
+      "nom": "MONEY DU CHATELET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+        "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+          "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "MISS FRANCE PIYA-GRANDE BISE PIYA-BIRD PARKER",
+      "driver_jockey": "R. LAMY",
+      "entraineur": "A. DE VAUGIRAUD",
+      "proprietaire": "Mme N. VIEL-PIERRE",
+      "musique_pmu": "Da6a2a3a1a1a(25)1a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 29985.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+          "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+        }
+      },
+      "nom": "MISS FRANCE PIYA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+        "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "MERVEILLE DE JIEL-SURABAYA JIEL-ROYAL DREAM",
+      "driver_jockey": "M. BIZOUX",
+      "entraineur": "J.L. DERSOIR",
+      "proprietaire": "Ecurie LUCK",
+      "ferrure": "DP",
+      "musique_pmu": "3aDa1a0a6aDa2a8a4a7a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 23230.0,
+      "nom": "MERVEILLE DE JIEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+        "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+          "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "MIA STEJELO-BALLERINE SISSI-LAND DANOVER",
+      "driver_jockey": "P.CH. JEAN",
+      "entraineur": "St. PROVOOST",
+      "proprietaire": "Ecurie DANOVER",
+      "ferrure": "PA",
+      "musique_pmu": "5a5a5a7aDa7a6a8aDa7a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 28245.0,
+      "nom": "MIA STEJELO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+        "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+          "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "MISS LOVE BERRY-EXANE BERRY-SAXO DE VANDEL",
+      "driver_jockey": "N. PICARD",
+      "entraineur": "K. LEBLANC",
+      "proprietaire": "M. ALADENISE",
+      "ferrure": "DP/PA",
+      "musique_pmu": "1a4a7a5a5m9a0a4aDa1a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 28135.0,
+      "nom": "MISS LOVE BERRY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+        "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+          "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "MIMI CHARMEUSE-CHARMEUSE-DOBERMAN",
+      "driver_jockey": "V. VIEL",
+      "entraineur": "V. VIEL",
+      "proprietaire": "Ecurie VINCEL",
+      "musique_pmu": "Da7aDa6aDaDa1aDaDa(25)",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 23655.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+          "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+        }
+      },
+      "nom": "MIMI CHARMEUSE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+        "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "MARQUISE GRIFF-ROYALE DE BEA-DROLE DE JET",
+      "driver_jockey": "P.A. DELACOUR",
+      "entraineur": "P.A. DELACOUR",
+      "proprietaire": "Ecurie Jean-Jacques ROULLAND",
+      "musique_pmu": "Da0a5a(25)9a2aDa0a5a5a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 27750.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+          "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+        }
+      },
+      "nom": "MARQUISE GRIFF",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+        "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "MUTINE DE L'ITON-GRAVURE DE L'ITON-NI HO PED D'OMBREE",
+      "driver_jockey": "P.L. DESAUNETTE",
+      "entraineur": "P.L. DESAUNETTE",
+      "proprietaire": "D. GUILLOCHON",
+      "ferrure": "PA",
+      "musique_pmu": "0a4a4m4aDm5a8a3aDa9a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 26205.0,
+      "nom": "MUTINE DE L'ITON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+        "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C1/participants",
+          "capture_utc": "2026-12-09T06:05:52.329274+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

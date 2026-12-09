@@ -1,0 +1,533 @@
+{
+  "date": "2026-12-10",
+  "course": "R4C3",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "LEANE DU PARC",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 4301500,
+        "gainsVictoires": 945000,
+        "gainsPlace": 3356500,
+        "gainsAnneeEnCours": 1315500,
+        "gainsAnneePrecedente": 1977000
+      }
+    },
+    {
+      "nom": "LOKIE KADESH",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 4287500,
+        "gainsVictoires": 652500,
+        "gainsPlace": 3635000,
+        "gainsAnneeEnCours": 1111000,
+        "gainsAnneePrecedente": 1416000
+      }
+    },
+    {
+      "nom": "LOVE ME DAXEL",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 4372000,
+        "gainsVictoires": 2520000,
+        "gainsPlace": 1852000,
+        "gainsAnneeEnCours": 2355000,
+        "gainsAnneePrecedente": 867500
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-09T06:06:16.540587+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "LEANE DU PARC-CETANE DU LOUVET-VITTEL DE BREVOL",
+      "driver_jockey": "E. SZIRMAY",
+      "entraineur": "F. BLANDIN",
+      "proprietaire": "Ecurie Franck BLANDIN",
+      "musique_pmu": "0a4a0a5aDaDa9a4a3a2a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 43015.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "nom": "LEANE DU PARC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "LOKIE KADESH-ORCHIDEE JIJI-HAND DU VIVIER",
+      "driver_jockey": "F. OUVRIE",
+      "entraineur": "PH. DAUGEARD",
+      "proprietaire": "M. ROSE",
+      "ferrure": "D4",
+      "musique_pmu": "Da8aDa7aDa4a2a3aDaDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 42875.0,
+      "nom": "LOKIE KADESH",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "LOVE ME DAXEL-TRY ME-DREAMER DELO",
+      "driver_jockey": "N. PERRON",
+      "entraineur": "Mme L. RIISE",
+      "proprietaire": "Mme L. RIISE",
+      "musique_pmu": "0a1a1a1a9m9aDa5a2a0a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 43720.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "nom": "LOVE ME DAXEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "LIBERTY LOVE-ROLLS DES CAILLONS-CLIF DU POMMEREUX",
+      "driver_jockey": "E. DE JESUS",
+      "entraineur": "A. BARASSIN",
+      "proprietaire": "A. BARASSIN",
+      "ferrure": "P4",
+      "musique_pmu": "6a1a2a7a3a4aDaDa4a(25)",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 41295.0,
+      "nom": "LIBERTY LOVE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "LINKA D'ADELE-BERGAMOTE MADRIK-CLIF DU POMMEREUX",
+      "driver_jockey": "T. THIEULENT",
+      "entraineur": "L. THIEULENT",
+      "proprietaire": "Ecurie ALTA BLEU",
+      "musique_pmu": "7a1a6a4a7a2aDa3a3a3a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 41435.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "nom": "LINKA D'ADELE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "LIMNEE D'AUVRECY-UNION D'AUVRECY-TEXAS CHARM",
+      "driver_jockey": "Mme C. HALLAIS-DERSOIR",
+      "entraineur": "J.L.CL. DERSOIR",
+      "proprietaire": "Ecurie JELOCA",
+      "musique_pmu": "9aDa2a3a2a1aDa3a3a3a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 41125.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "nom": "LIMNEE D'AUVRECY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "LIKE A ROLLING JYL-GALACTICA JYL-UHLAN DU VAL",
+      "driver_jockey": "A. ANDRE",
+      "entraineur": "J.B. LEMOINE",
+      "proprietaire": "Ec. JB LEMOINE",
+      "ferrure": "DP/PA",
+      "musique_pmu": "3a3a5a2a2a5a5a1a8a7a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 40840.0,
+      "nom": "LIKE A ROLLING JYL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "LOLITA DU MIREL-LISA DU MIREL-REAL DE LOU",
+      "driver_jockey": "G. DELACOUR",
+      "entraineur": "G. DELACOUR",
+      "proprietaire": "Ecurie G. DELACOUR",
+      "musique_pmu": "0aDmDaDa1mDmDa6a6m9a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 31595.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "nom": "LOLITA DU MIREL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "LAKOUNA DU DOME-VELINA-AKIM DU CAP VERT",
+      "driver_jockey": "PH. DAUGEARD",
+      "entraineur": "PH. DAUGEARD",
+      "proprietaire": "Ecurie Philippe DAUGEARD",
+      "ferrure": "D4",
+      "musique_pmu": "4aDaDa0a4aDa5aDaDaDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 21745.0,
+      "nom": "LAKOUNA DU DOME",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "LILY BECO-AUSTRALIA BECO-COQUIN BEBE",
+      "driver_jockey": "P.A. DELACOUR",
+      "entraineur": "O. LECHARPENTIER",
+      "proprietaire": "O. LECHARPENTIER",
+      "musique_pmu": "0aDaDa5a3a6a7a9a0a9a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 33340.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "nom": "LILY BECO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "LEXI BIRDIE-QUAMANA-ECU PIERJI",
+      "driver_jockey": "P.CH. JEAN",
+      "entraineur": "P.CH. JEAN",
+      "proprietaire": "P.CH. JEAN",
+      "ferrure": "D4",
+      "musique_pmu": "0a4a3a0a0aDa3a6aDa3a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 39135.0,
+      "nom": "LEXI BIRDIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "LUDMILLA HAUFOR-DORNELLA DE JANZE-GOTLAND",
+      "driver_jockey": "Y. SALIOT",
+      "entraineur": "Y. SALIOT",
+      "proprietaire": "Y. SALIOT",
+      "ferrure": "D4",
+      "musique_pmu": "Da6a7a4aDa2a6a3a4a(25)",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 36490.0,
+      "nom": "LUDMILLA HAUFOR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "LOULOUTE DE BOUERE-NANA DE BOUERE-UNICLOVE",
+      "driver_jockey": "S. POILANE",
+      "entraineur": "S. POILANE",
+      "proprietaire": "Ecurie Sébastien POILANE",
+      "ferrure": "DP",
+      "musique_pmu": "3a7a9a8a1a6aDa8a9aDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 37035.0,
+      "nom": "LOULOUTE DE BOUERE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "LEONORA-ALHAMILLA-UZO JOSSELYN",
+      "driver_jockey": "R. MARTY",
+      "entraineur": "J.PH. GUIBOUT",
+      "proprietaire": "J.PH. GUIBOUT",
+      "musique_pmu": "Da9a0a0a2a5aDa4a4a0a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 40740.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+          "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+        }
+      },
+      "nom": "LEONORA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 14,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/10122026/R4/C3/participants",
+        "capture_utc": "2026-12-09T06:06:16.540587+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    }
+  }
+}
