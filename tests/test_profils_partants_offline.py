@@ -74,7 +74,7 @@ class TestProfils(unittest.TestCase):
         sorties = sorties_verifiees(COURSE, liaison(doc), NOW)
         self.assertIsNone(detecter_haut_potentiel(sorties, 5))
 
-    def test_rendez_vous_groupes_espaces_et_recents(self):
+    def test_rendez_vous_groupes_espaces_et_fenetre_longue(self):
         doc = historique()
         for i, sortie in enumerate(doc['performances']):
             groupe = 'Groupe 3' if i == 0 else 'Gr. III' if i == 5 else 'Crse A'
@@ -91,7 +91,15 @@ class TestProfils(unittest.TestCase):
             doc['performances'].append({**doc['performances'][-1], 'date': jour,
                                         'texte_source': 'Date | Vincennes | Attelé | 2 500 | Gr. III'})
         sorties = sorties_verifiees(COURSE, liaison(doc), NOW)
+        # V4 : les deux sorties de groupe anciennes restent admissibles sur 730 jours.
+        self.assertIn('2 sorties en Groupe I–III', detecter_haut_potentiel(sorties, 5))
+        # En revanche, deux sorties au-delà de la fenêtre ne suffisent pas.
+        for i, sortie in enumerate(doc['performances'][-2:]):
+            sortie['date'] = (date.fromisoformat(COURSE['date']) - timedelta(days=731 + 40 * i)).isoformat()
+        sorties = sorties_verifiees(COURSE, liaison(doc), NOW)
         self.assertIsNone(detecter_haut_potentiel(sorties, 5))
+        doc['performances'][-2]['date'] = '2026-06-18'
+        doc['performances'][-1]['date'] = '2026-03-30'
         doc['performances'][0]['texte_source'] = doc['performances'][0]['texte_source'].replace(
             'Crse A', 'Gr. II')
         sorties = sorties_verifiees(COURSE, liaison(doc), NOW)
