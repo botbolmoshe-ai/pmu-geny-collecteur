@@ -7,7 +7,7 @@ import plotly.express as px
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 from trot_analytics.logic import records, selected, number, result_matching, timestamp
-from trot_analytics.dates import PARIS, afficher_instant
+from trot_analytics.dates import PARIS, afficher_instant, lire_date
 from trot_analytics.profils import COLONNE_PROFIL, COLONNE_INDICES, PALETTE, libelles_profils
 from trot_analytics.quality import render_quality
 
@@ -65,16 +65,29 @@ except Exception:
     st.error("Registre inaccessible. Vérifier les secrets et les permissions Google Sheets.")
     st.stop()
 st.caption("Lecture du registre : "+afficher_instant(loaded)+" (Paris)")
-courses=data["Courses & Prévisions"]
-results=data["Résultats & Analyse"]
+def normalize_dates(rows):
+    return [dict(r, Date=parsed.isoformat()) if (parsed:=lire_date(str(r.get("Date","")).strip())) else r for r in rows]
+
+courses=normalize_dates(data["Courses & Prévisions"])
+results=normalize_dates(data["Résultats & Analyse"])
 today=datetime.now(PARIS).date()
 now=datetime.now(timezone.utc)
 with st.sidebar:
-    choice=st.radio("Date",["Aujourd’hui","Demain","Autre date"],horizontal=True)
-    day=st.date_input("Choisir la date",today) if choice=="Autre date" else today+timedelta(days=int(choice=="Demain"))
-    day=day.isoformat()
-    hips=sorted({str(r.get("Hippodrome")) for r in courses+results if str(r.get("Date"))==day and r.get("Hippodrome")})
-    hip=st.selectbox("Hippodrome",["Tous"]+hips)
+    daily_page=page in ("Accueil","Courses","Prévisions","Résultats","Cracks & potentiels")
+    if daily_page:
+        choice=st.radio("Date",["Aujourd’hui","Demain","Autre date"],horizontal=True,key="date_mode")
+        selected_day=st.date_input("Choisir la date",today,format="DD/MM/YYYY",key="custom_day") if choice=="Autre date" else today+timedelta(days=int(choice=="Demain"))
+        day=selected_day.isoformat()
+        hips=sorted({str(r.get("Hippodrome")) for r in courses+results if str(r.get("Date"))==day and r.get("Hippodrome")})
+        hip=st.selectbox("Hippodrome",["Tous"]+hips,key="hip_"+day)
+    else:
+        day=today.isoformat()
+        hip="Tous"
+        st.caption("Écran global : le filtre journalier ne s’applique pas.")
+if daily_page:
+    st.info("Date sélectionnée : "+selected_day.strftime("%d/%m/%Y")+" · Hippodrome : "+hip)
+else:
+    st.caption("Périmètre global — hors filtre journalier.")
 groups={}
 for r in courses:
     if str(r.get("Date"))==day and (hip=="Tous" or r.get("Hippodrome")==hip) and r.get("Clé course (technique)"):
@@ -127,9 +140,9 @@ if page=="Accueil":
 elif page in ("Courses","Prévisions"):
     st.header(page)
     if not groups:
-        st.info("Aucune course disponible.")
+        st.info("Aucune course publiée pour le "+selected_day.strftime("%d/%m/%Y")+" et cet hippodrome.")
     else:
-        key=st.selectbox("Course",list(groups),format_func=race_label)
+        key=st.selectbox("Course",list(groups),format_func=race_label,key="race_"+day+"_"+hip)
         rows=groups[key]
         first=rows[0]
         st.subheader(race_label(key))
@@ -145,7 +158,7 @@ elif page in ("Courses","Prévisions"):
         st.caption("Sélections publiées uniquement. Aucun recalcul.")
         st.subheader("Partants")
         table(rows,["N°","Cheval",COLONNE_PROFIL,"Cotes · Valeur","Ferrure · Course du jour","Musique PMU","Statut Geny","Non-partant (NP)"])
-        i=st.selectbox("Fiche cheval",range(len(rows)),format_func=lambda i:f"{rows[i].get('N°')} — {rows[i].get('Cheval')}")
+        i=st.selectbox("Fiche cheval",range(len(rows)),format_func=lambda i:f"{rows[i].get('N°')} — {rows[i].get('Cheval')}",key="horse_"+day+"_"+str(key))
         r=rows[i]
         for c,v in r.items():
             if v not in ("",None) and any(t in c.casefold() for t in ("avis","commentaire","zeturf","bruit","affinit","profil","score","historique","driver","entraîneur","gains")):
@@ -156,7 +169,11 @@ elif page=="Résultats":
 elif page=="Performance":
     st.header("Comparaison des modèles")
     st.caption("Direct et ML : courses évaluables par les deux méthodes, sur le même périmètre.")
-    period=st.date_input("Période",(today-timedelta(days=30),today))
+    period=st.date_input("Période",(today-timedelta(days=30),today),format="DD/MM/YYYY")
+    if len(period)==2:
+        st.info("Période sélectionnée : "+period[0].strftime("%d/%m/%Y")+" au "+period[1].strftime("%d/%m/%Y"))
+        period_hips=sorted({str(r.get("Hippodrome")) for r in results if period[0].isoformat()<=str(r.get("Date",""))<=period[1].isoformat() and r.get("Hippodrome")})
+        hip=st.selectbox("Hippodrome",["Tous"]+period_hips,key="performance_hip")
     if len(period)==2:
         rows=[]
         for r in results:
