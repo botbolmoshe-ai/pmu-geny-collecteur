@@ -6,13 +6,17 @@ import json
 import os
 from pathlib import Path
 
-from dashboard.trot_analytics.profils import NON_EVALUABLE
+from dashboard.trot_analytics.profils import AUCUN_PROFIL, CRACK_CONFIRME, HAUT_POTENTIEL, NON_EVALUABLE
 
 from .echeances_production import PARIS, instant
 from .historiques_incrementaux import course_geny_connue, lire
 from .identites_chevaux import IndexGeny, source_identifiant
 from .liaison_chevaux_v22 import nom_normalise
-from .profils_partants import afficher_profils
+from .profils_partants import (
+    DISQUALIFICATIONS_MAX_CRACK_PCT, DISQUALIFICATIONS_MAX_POTENTIEL_PCT,
+    ECART_MINIMUM_RENDEZ_VOUS_JOURS, GAINS_MINIMUM_CRACK_EUROS,
+    SORTIES_MAXIMUM_FIABILITE, SORTIES_MINIMUM_FIABILITE, VERSION_PROFILS, afficher_profils,
+)
 
 ONGLET = 'Référentiel chevaux'
 SHEET_ID = 810023
@@ -23,6 +27,25 @@ ENTETES = (
     'Dernier driver observé', 'Dernière ferrure observée', 'Dernier relevé PMU (Paris)',
     'Course du relevé PMU', 'État historique', 'Performances datées', 'Dernière sortie historique',
     'Capture historique (Paris)', 'Fiche Geny',
+)
+
+
+CRITERES = (
+    ('Nature du cheval', '', f'Critères de classement · {VERSION_PROFILS}'),
+    (CRACK_CONFIRME, '', f'Au moins {format(GAINS_MINIMUM_CRACK_EUROS, ',').replace(',', ' ')} € de gains carrière, deux podiums en Groupe I ou II '
+     f'dont une victoire, au moins un podium de ce niveau dans les 120 derniers jours et '
+     f'au plus {DISQUALIFICATIONS_MAX_CRACK_PCT} % de disqualifications récentes.'),
+    (HAUT_POTENTIEL, '', f'Âgé de 2 à 5 ans. Au moins deux sorties en Groupe I à III, espacées d’au moins '
+     f'{ECART_MINIMUM_RENDEZ_VOUS_JOURS} jours, dont la plus récente dans les 120 derniers jours. '
+     'Sur les trois dernières sorties (toutes dans les 120 jours), au moins deux podiums dont une victoire, '
+     'avec au moins un podium à distance comparable. Progression d’au moins 1 point sur 5 '
+     f'face aux trois sorties précédentes et au plus {DISQUALIFICATIONS_MAX_POTENTIEL_PCT} % de disqualifications récentes.'),
+    (AUCUN_PROFIL, '', 'Les deux profils ont pu être évalués et aucun ne remplit tous les critères.'),
+    (NON_EVALUABLE, '', 'Aucun profil positif établi et au moins un profil reste impossible à évaluer, '
+     'par exemple faute de relevé vérifié, d’historique suffisant ou d’un critère PMU indispensable.'),
+    ('Périmètre', '', 'Trot attelé, historique vérifié avant le départ et fenêtre de 365 jours. '
+     f'La fiabilité est évaluée sur {SORTIES_MINIMUM_FIABILITE} à {SORTIES_MAXIMUM_FIABILITE} sorties récentes. '
+     'Un cheval peut cumuler les deux profils. La date de référence figure dans « Profil · Relevé Paris ».'),
 )
 
 
@@ -131,14 +154,14 @@ def valeurs(rows, sheet_id, taille, *, debut=0):
 def structure(info, taille):
     props = {'sheetId': info['sheetId'] if info else SHEET_ID,
              'gridProperties': {'rowCount': taille, 'columnCount': len(ENTETES),
-                                'frozenRowCount': 1, 'frozenColumnCount': 2}}
+                                'frozenRowCount': len(CRITERES) + 1, 'frozenColumnCount': 2}}
     if not info:
         return {'addSheet': {'properties': {**props, 'title': ONGLET}}}
     return {'updateSheetProperties': {'properties': props, 'fields': 'gridProperties'}}
 
 
 def filtres(sheet_id, taille):
-    return {'setBasicFilter': {'filter': {'range': {'sheetId': sheet_id, 'startRowIndex': 0,
+    return {'setBasicFilter': {'filter': {'range': {'sheetId': sheet_id, 'startRowIndex': len(CRITERES),
             'endRowIndex': taille, 'startColumnIndex': 0, 'endColumnIndex': len(ENTETES)}}}}
 
 
@@ -147,8 +170,9 @@ def publier(engine, rows):
         raise ValueError('Référentiel chevaux vide')
     info = engine.metadata().get(ONGLET)
     ident = info['sheetId'] if info else SHEET_ID
-    taille = max(len(rows), info['gridProperties']['rowCount'] if info else 2)
-    requests = [structure(info, taille), valeurs(rows, ident, taille), filtres(ident, len(rows))]
+    grille = [*CRITERES, *rows]
+    taille = max(len(grille), info['gridProperties']['rowCount'] if info else 2)
+    requests = [structure(info, taille), valeurs(grille, ident, taille), filtres(ident, len(grille))]
     engine.check(engine.session.post(engine.base + ':batchUpdate', json={'requests': requests}, timeout=120))
 
 
