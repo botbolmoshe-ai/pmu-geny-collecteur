@@ -92,7 +92,7 @@ jobs:
           if [ "$WF03_MANUEL" != 'true' ]; then
             case "$(date +%H)" in
               23|0[0-6]) ;;
-              *) echo 'WF03_HORS_CRENEAU_23H_07H'; exit 0 ;;
+              *) echo 'WF03_HORS_CRENEAU_23H_07H'; echo 'actif=false' >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
           fi
           git config user.name 'github-actions[bot]'
@@ -130,6 +130,7 @@ jobs:
           python -m pip install -q -r requirements.txt google-auth==2.43.0 requests
           python -m playwright install chromium
       - name: Inventorier et reprendre les historiques et les avis Geny
+        id: collecte
         if: steps.etat.outputs.actif == 'true'
         env:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
@@ -145,6 +146,9 @@ jobs:
           PYTHONUNBUFFERED: '1'
         run: |
           set -o pipefail
+          mkdir -p resultats/rattrapage
+          diagnostic=resultats/rattrapage/diagnostics.log
+          python -c 'from datetime import datetime, timezone; print(datetime.now(timezone.utc).isoformat())' > resultats/rattrapage/demarrage-w03.txt
           args=(--dedie)
           if [ "$PILOTE_FERRURES" = 'true' ]; then args+=(--pilote-ferrures); fi
           if [ "$WF03_MANUEL" = 'true' ]; then
@@ -155,39 +159,45 @@ jobs:
             if [ "$budget" -lt "$MAX_MINUTES" ]; then MAX_MINUTES="$budget"; fi
           fi
           if [ "$MAX_MINUTES" -le 0 ]; then
-            echo 'RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU'
+            echo 'RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU' > "$diagnostic"
             exit 0
           fi
           if [ "$PILOTE_FERRURES" != 'true' ]; then args+=(--avis-registre); fi
-          printf 'RATTRAPAGE_DEDIE budget_minutes=%s options=%s\n' "$MAX_MINUTES" "${args[*]}"
           if [ "$ACTUALISER_INVENTAIRE" = 'true' ]; then args+=(--actualiser-inventaire); fi
           if [ -n "$ARCHIVES_DIAGNOSTICS" ]; then args+=(--archives-diagnostics "$ARCHIVES_DIAGNOSTICS"); fi
           if [ "$RECONCILIER_IDENTITES" = 'true' ]; then args+=(--reconcilier-identites); fi
-          python -m pmu_geny.rattrapage_historiques --cache cache_pmu --max-minutes "$MAX_MINUTES" --publier "${args[@]}" |
-            while IFS= read -r line; do
-              case "$line" in
-                'ORDONNANCEMENT_FOND '*|'CONTROLE_RATTRAPAGE '*|'BILAN_RATTRAPAGE '*|\
-                'RATTRAPAGE_PRIORITE_PARTANTS '*|'RATTRAPAGE_SYNCHRONISATION_SEULE '*|\
-                'INVENTAIRE_COURSES_PASSEES_PERSISTE '*|'BILAN_IDENTITES_COURSES '*)
-                  printf '%s\n' "$line" >> resultats/rattrapage/diagnostics.log ;;
-                *) printf '%s\n' "$line" ;;
-              esac
-            done
+          GITHUB_STEP_SUMMARY= python -m pmu_geny.rattrapage_historiques --cache cache_pmu --max-minutes "$MAX_MINUTES" --publier "${args[@]}" 2>&1 |
+            python -m pmu_geny.resume_w03 --masquer-diagnostic > "$diagnostic"
       - name: Actualiser le référentiel PMU–Geny
+        id: referentiel
         if: always() && !cancelled() && steps.etat.outputs.actif == 'true'
         env:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
           PMU_SUPERVISION_ONLY: 'referentiel'
         run: |
+          set -o pipefail
           if [ "$WF03_MANUEL" = 'true' ]; then
-            python -m pmu_geny.sync_google_sheets
+            python -m pmu_geny.sync_google_sheets 2>&1 | python -m pmu_geny.resume_w03 --masquer-diagnostic >> resultats/rattrapage/referentiel.log
           else
             case "$(date +%H)" in
-              23|0[0-6]) python -m pmu_geny.sync_google_sheets ;;
+              23|0[0-6]) python -m pmu_geny.sync_google_sheets 2>&1 | python -m pmu_geny.resume_w03 --masquer-diagnostic >> resultats/rattrapage/referentiel.log ;;
               *) echo 'WF03_HORS_CRENEAU_23H_07H' ;;
             esac
           fi
+      - name: Afficher les KPI du passage W03
+        if: always() && !cancelled() && hashFiles('pmu_geny/resume_w03.py') != ''
+        env:
+          COLLECTE_OUTCOME: ${{ steps.collecte.outcome }}
+          PREFLIGHT_ACTIF: ${{ steps.etat.outputs.actif }}
+          REFERENTIEL_OUTCOME: ${{ steps.referentiel.outcome }}
+        run: |
+          python -m pmu_geny.resume_w03 \
+            --etat cache_pmu/rattrapage_historiques/etat.json \
+            --diagnostic resultats/rattrapage/diagnostics.log \
+            --demarrage resultats/rattrapage/demarrage-w03.txt \
+            --collecte "$COLLECTE_OUTCOME" --preflight "$PREFLIGHT_ACTIF" \
+            --referentiel "$REFERENTIEL_OUTCOME" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Archiver le bilan et les controles
         if: always()
         uses: actions/upload-artifact@v4
