@@ -218611,7 +218611,20 @@
       "premier_depart_reunion_utc": "2026-12-10T15:32:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE GRAIGNES",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-09T15:15:45.954727+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-09T09:15:45.954742+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_NON_VERIFIABLE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2910748/1796807740900173292/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703754/partants-pronostics"
+      }
     },
     "2884760": {
       "nom": "NORTH WIND",
@@ -219654,13 +219667,13 @@
     }
   },
   "passage_utc": "2026-12-09T08:47:27.820931+00:00",
-  "maj_utc": "2026-12-09T09:15:37.455660+00:00",
+  "maj_utc": "2026-12-09T09:15:46.012687+00:00",
   "bilan": {
     "chevaux_suivis": 5719,
-    "tentatives_collecte": 51,
+    "tentatives_collecte": 52,
     "captures_validees": 50,
     "captures_partielles": 0,
-    "collectes_rejetees": 1,
+    "collectes_rejetees": 2,
     "synchronisations_en_attente": 74,
     "actualisations_en_attente": 5133
   },
@@ -221633,26 +221646,26 @@
   "sync_kpi_utc": "2026-12-09T08:43:17.852589+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-09T08:47:27.820931+00:00",
-    "controle_utc": "2026-12-09T09:15:37.455660+00:00",
+    "controle_utc": "2026-12-09T09:15:46.012687+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 50,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 348,
+    "requetes_http_geny": 351,
     "requetes_geny_par_ressource": {
-      "document": 61,
+      "document": 62,
       "stylesheet": 2,
       "script": 77,
       "font": 3,
-      "fetch": 103,
+      "fetch": 105,
       "image": 102
     },
-    "ressources_geny_servies_du_cache_http": 3131,
+    "ressources_geny_servies_du_cache_http": 3187,
     "attente_inter_chevaux_secondes": 909.57,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 349.07,
+    "duree_acces_geny_secondes": 354.1,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 106.53,
+    "carrieres_validees_par_heure_cycle": 106.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -221663,7 +221676,7 @@
       "429": 0
     },
     "avis_geny_tentes": 5,
-    "avis_geny_collectes": 17,
+    "avis_geny_collectes": 18,
     "avis_geny_courses": {
       "2026-12-09_R4C4": {
         "utc": "2026-12-09T08:48:16.184074+00:00",
