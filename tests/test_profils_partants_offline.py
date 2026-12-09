@@ -172,6 +172,24 @@ class TestProfils(unittest.TestCase):
         self.assertIsNone(signal['est_haut_potentiel'])
         self.assertEqual(signal['sorties_verifiees'], 0)
 
+    def test_publication_profils_sans_prevision_direct(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            day = COURSE['date']
+            sauver(cache / f'sources_pmu/programme_{day}.json', {'programme': [COURSE]})
+            fichier = cache / f'partants_actuels/{day}_R1C1.json'
+            sauver(fichier, {'source': 'PMU_API_PARTICIPANTS', 'date': day,
+                'course': 'R1C1', 'capture_utc': (NOW - timedelta(minutes=5)).isoformat(),
+                'chevaux': {'1': {'nom': 'Cheval', 'statut_np': 'PARTANT',
+                                  'age_ans': 5, 'gains_euros': 250_000}}})
+            with patch('pmu_geny.liaison_chevaux_v22.etablir', return_value={'1': liaison(historique(True))}):
+                lignes = list(source_rows(cache, now=NOW)['Courses & Prévisions'].values())
+                self.assertEqual(lignes[0]['profil_partant'], 'Crack confirmé + Haut potentiel')
+                self.assertIn('trot-attele-v4', lignes[0]['profil_partant_indices'])
+                self.assertFalse(list((cache / 'pronostics').glob('*.json')))
+                passe = list(source_rows(cache, now=NOW + timedelta(hours=3))['Courses & Prévisions'].values())
+                self.assertFalse(passe[0].get('profil_partant'))
+
     def test_prevision_source_sheets_et_retrait(self):
         with tempfile.TemporaryDirectory() as tmp:
             cache = Path(tmp)
