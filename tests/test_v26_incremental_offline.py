@@ -195,6 +195,23 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(result['chevaux']['123456']['sync'], 'OK')
         self.assertEqual(result['bilan']['tentatives_collecte'], 0)
 
+    def test_publication_priorise_j_j1_avant_le_stock_et_respecte_le_delai(self):
+        now = inc.instant('2026-12-09T10:00:00+00:00')
+        state = {'chevaux': {
+            'stock': {'sync': 'A_FAIRE', 'engagement': '2026-11-01_R1C1'},
+            'demain': {'sync': 'A_FAIRE', 'engagement_prioritaire': '2026-12-10_R1C1'},
+            'jour': {'sync': 'A_FAIRE', 'depart_a_venir_utc': '2026-12-09T13:00:00+00:00'},
+            'differe': {'sync': 'A_FAIRE', 'depart_a_venir_utc': '2026-12-09T11:00:00+00:00',
+                        'prochaine_sync_utc': '2026-12-09T10:05:00+00:00'},
+        }}
+        attempts = {}
+        for attendu in ('jour', 'demain', 'stock'):
+            key, action = inc.prochaine_tache(state, now, attempts, phase='publication')
+            self.assertEqual((key, action), (attendu, 'SYNC'))
+            attempts['SYNC', key] = 1
+        self.assertFalse(inc.publications_dues(
+            {'chevaux': {'differe': state['chevaux']['differe']}}, now))
+
     def test_deux_phases_reprennent_sheets_sans_recollecter_ni_effacer_la_mesure_geny(self):
         self.seed()
         checkpoints = []
