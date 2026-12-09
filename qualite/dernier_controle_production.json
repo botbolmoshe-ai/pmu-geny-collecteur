@@ -1,21 +1,17 @@
 {
-  "controle_utc": "2026-12-09T18:34:20.617871+00:00",
+  "controle_utc": "2026-12-09T18:50:57.495670+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-09T18:33:30.801868+00:00",
+    "plan_utc": "2026-12-09T18:48:50.099898+00:00",
     "date": "2026-12-09",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "PREPARATION_J1",
+    "mode": "GLOBAL",
     "date_preparation": null,
-    "preparation_j1": {
-      "date": "2026-12-10",
-      "creneau": "2026-12-09T19:30:00+01:00",
-      "controle_21h": false
-    },
+    "preparation_j1": null,
     "date_bilan": null,
-    "global_du": false,
+    "global_du": true,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-09T12:55:00+00:00",
     "selection": [],
@@ -23,10 +19,130 @@
     "jalons_dus": [],
     "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2026-12-09T19:45:00+00:00",
-    "prochain_besoin_utc": "2026-12-09T18:45:00+00:00"
+    "prochain_besoin_utc": "2026-12-09T19:30:00+00:00"
   },
-  "courses": [],
+  "courses": [
+    {
+      "course": "2026-12-09_R4C8",
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H3": {
+          "echeance": "2026-12-09T09:55:00+00:00",
+          "controle_utc": "2026-12-09T10:00:25.706971+00:00",
+          "reference_utc": "2026-12-09T12:55:00+00:00",
+          "demarrage_utc": "2026-12-09T09:58:41.957277+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-09T09:59:48.959784+00:00",
+          "publication_utc": "2026-12-09T10:00:25.562087+00:00",
+          "statut": "PUBLIE_EN_RETARD",
+          "retard_secondes": 325.562087,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-09T09:59:47.793000+00:00",
+              "publication_utc": "2026-12-09T10:00:25.562087+00:00",
+              "sha256": "0cd383418678e900febeeeb63d37e21957025d79207942fd7bea3d8c5a5a3ef5",
+              "fichier": "jalons/2026-12-09_R4C8/H3_direct_20261209T095947793000Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-09T10:00:25.562087+00:00",
+              "capture_partants_utc": "2026-12-09T09:58:56.147721+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-09",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE LYON LA SOIE",
+                  "nom": "PRIX DE LA PLAINE DES MAURES",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-09T20:15:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-09T09:59:48.959784+00:00",
+              "publication_utc": "2026-12-09T10:00:25.562087+00:00",
+              "sha256": "84759146e87d91611aed4a773aa0fb329dc710cce424679979cb47b87e5a1177",
+              "fichier": "jalons/2026-12-09_R4C8/H3_ml_20261209T095948959784Z.json",
+              "empreinte_modele": "fd7bff15764318376afae5af7de895d46bdf812996e57b9b39b0b34520c58385",
+              "lecture_sheets_utc": "2026-12-09T10:00:25.562087+00:00",
+              "capture_partants_utc": "2026-12-09T09:58:56.147721+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-09",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE LYON LA SOIE",
+                  "nom": "PRIX DE LA PLAINE DES MAURES",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-09T20:15:00+01:00"
+              }
+            }
+          }
+        },
+        "H2": {
+          "echeance": "2026-12-09T10:55:00+00:00",
+          "controle_utc": "2026-12-09T11:01:12.051563+00:00",
+          "reference_utc": "2026-12-09T12:55:00+00:00",
+          "demarrage_utc": "2026-12-09T10:59:24.094942+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-09T11:00:33.760825+00:00",
+          "publication_utc": "2026-12-09T11:01:11.903360+00:00",
+          "statut": "PUBLIE_EN_RETARD",
+          "retard_secondes": 371.90336,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-09T11:00:32.581853+00:00",
+              "publication_utc": "2026-12-09T11:01:11.903360+00:00",
+              "sha256": "0cf416842db2ac38b7853ba611d748e4de54461253a5580f4b1dc0e72f7d2e3b",
+              "fichier": "jalons/2026-12-09_R4C8/H2_direct_20261209T110032581853Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-09T11:01:11.903360+00:00",
+              "capture_partants_utc": "2026-12-09T10:59:40.046296+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-09",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE LYON LA SOIE",
+                  "nom": "PRIX DE LA PLAINE DES MAURES",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-09T20:15:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-09T11:00:33.760825+00:00",
+              "publication_utc": "2026-12-09T11:01:11.903360+00:00",
+              "sha256": "5c6d7fe147e74793b450554868f88b7af3c853de755c8a23c19e40bce7f35f12",
+              "fichier": "jalons/2026-12-09_R4C8/H2_ml_20261209T110033760825Z.json",
+              "empreinte_modele": "fd7bff15764318376afae5af7de895d46bdf812996e57b9b39b0b34520c58385",
+              "lecture_sheets_utc": "2026-12-09T11:01:11.903360+00:00",
+              "capture_partants_utc": "2026-12-09T10:59:40.046296+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-09",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE LYON LA SOIE",
+                  "nom": "PRIX DE LA PLAINE DES MAURES",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-09T20:15:00+01:00"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "erreurs": [],
+  "global": {
+    "statut": "PUBLIE",
+    "programmes": {
+      "2026-12-09": "2026-12-09T18:49:00.693684+00:00",
+      "2026-12-10": "2026-12-09T18:49:03.690518+00:00"
+    }
+  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-09",
@@ -125,6 +241,5 @@
     },
     "reference_utc": "2026-12-09T12:55:00+00:00"
   },
-  "ipr_jalons_figes": {},
-  "ipr_controle": "INDISPONIBLE"
+  "ipr_jalons_figes": {}
 }
