@@ -61613,7 +61613,6 @@
       "preuve_identite": "CAPTURE_GENY",
       "nombre_performances": 20,
       "historique_complet_au_utc": "2026-12-09T07:27:09.869835+00:00",
-      "partant_course_passee": true,
       "prochain_essai_utc": "2026-12-11T23:48:01.165108+00:00",
       "sync_details": {
         "Historique chevaux": {
@@ -61639,7 +61638,8 @@
       },
       "sync_utc": "2026-12-09T20:59:15.984187+00:00",
       "rattrapage_complet_au_utc": "2026-12-09T07:27:09.869835+00:00",
-      "ajouts_confirmes": 0
+      "ajouts_confirmes": 0,
+      "partant_course_passee": true
     },
     "contexte:861f198cecc3c7860b0dcc37": {
       "nom": "MAESTRO TEJY",
@@ -86257,11 +86257,11 @@
       "nombre_performances": 20,
       "historique_complet_au_utc": "2026-12-09T07:27:09.869835+00:00",
       "cible_equivalente_a": "contexte:6cdf1c0f5b9730c1a826b86a",
-      "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:6cdf1c0f5b9730c1a826b86a",
       "rattrapage_complet_au_utc": "2026-12-09T07:27:09.869835+00:00",
       "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
-      "erreur": ""
+      "erreur": "",
+      "partant_course_passee": true,
+      "autre_contexte_meme_nom": "contexte:6cdf1c0f5b9730c1a826b86a"
     },
     "contexte:e3ad807803c78a74cb65a70d": {
       "nom": "MAESTRO TEJY",
@@ -126247,7 +126247,7 @@
       "autre_contexte_meme_nom": "2812241"
     }
   },
-  "sync_kpi": "A_REPRENDRE",
+  "sync_kpi": "OK",
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
@@ -126273,10 +126273,10 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-09T20:58:09.262997+00:00",
-  "maj_utc": "2026-12-09T20:59:16.014297+00:00",
+  "maj_utc": "2026-12-09T21:00:13.794102+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
-      "indicateurs_actualises": 0,
+      "indicateurs_actualises": 56,
       "indicateurs_verifies": 56
     }
   },
@@ -126570,13 +126570,12 @@
     "bilan": {
       "ABSENT_DE_LA_FILE": 2994,
       "A_REPRENDRE": 8,
-      "COMPLET": 1803,
+      "COMPLET": 1804,
       "FERRURES_A_COMPLETER": 2,
-      "LIEN_GENY_A_RESOUDRE": 37,
-      "SYNCHRONISATION_A_REPRENDRE": 1
+      "LIEN_GENY_A_RESOUDRE": 37
     },
     "noms_distincts": 4845,
-    "controle_utc": "2026-12-09T20:58:09.262997+00:00"
+    "controle_utc": "2026-12-09T20:59:19.282550+00:00"
   },
   "cles_initiales": [
     "1717076",
@@ -128369,13 +128368,13 @@
   ],
   "collecte_tentee_utc": "2026-12-09T05:05:52.423738+00:00",
   "dernier_creneau_reserve_utc": "2026-11-19T20:07:22.244110+00:00",
-  "controle_ordonnancement_utc": "2026-12-09T11:18:11.932411+00:00",
-  "sync_kpi_utc": "2026-12-09T05:06:53.724517+00:00",
+  "controle_ordonnancement_utc": "2026-12-09T20:59:19.282538+00:00",
+  "sync_kpi_utc": "2026-12-09T21:00:13.792219+00:00",
   "causes_contextes_sans_geny": {
     "AUCUNE_PREUVE_LOCALE_SANS_COURSE": 37,
     "NOM_AMBIGU": 1
   },
-  "motif_ordonnancement": "ECHEANCE_PMU_PRIORITAIRE",
+  "motif_ordonnancement": "COOLDOWN",
   "dernier_controle_nocturne": {
     "utc": "2026-12-09T05:42:14.976124+00:00",
     "creneau": 998219,
@@ -128391,7 +128390,7 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-09T20:58:09.262997+00:00",
-    "controle_utc": "2026-12-09T20:59:16.014297+00:00",
+    "controle_utc": "2026-12-09T21:00:13.794102+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 1,
@@ -128404,7 +128403,7 @@
     "duree_acces_geny_secondes": 0.0,
     "refus_sans_validation": 12,
     "carrieres_validees_par_heure_cycle": 0.0,
-    "carrieres_publiees_par_heure_cycle": 53.93,
+    "carrieres_publiees_par_heure_cycle": 28.91,
     "refus_geny": {
       "403": 0,
       "429": 0
@@ -128419,5 +128418,6 @@
     "prochain_acces_geny_utc": "2026-12-09T21:27:37.071637+00:00"
   },
   "derniere_acquisition_validee_utc": "2026-12-06T22:34:43.429378+00:00",
-  "prochain_acces_geny_utc": "2026-12-09T21:27:37.071637+00:00"
+  "prochain_acces_geny_utc": "2026-12-09T21:27:37.071637+00:00",
+  "motif_fin_passage": "COOLDOWN"
 }
