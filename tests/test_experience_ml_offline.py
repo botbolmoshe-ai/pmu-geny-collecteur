@@ -64,7 +64,7 @@ class TestExperienceML(unittest.TestCase):
         for course in ('train', 'validation', 'test'):
             groupes.append([
                 {'course': course, 'numero': n, 'y': int(n >= 3),
-                 'features': {'est_crack': int(n >= 3)}} for n in range(1, 6)])
+                 'features': {'discipline_montee': 0, 'est_crack': int(n >= 3)}} for n in range(1, 6)])
         rapport = tester_profils_ml(modeles()['regression_logistique'], *groupes)
         self.assertEqual(rapport['sans']['chevaux_retrouves'], 1)
         self.assertEqual(rapport['variantes']['est_crack']['avec']['chevaux_retrouves'], 3)

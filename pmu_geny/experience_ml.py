@@ -102,33 +102,58 @@ def modeles():
 
 
 def tester_profils_ml(model, train, validation, test):
-    """Comparer les ajouts sur les mêmes partants, hors entraînement."""
+    """Ablation du schéma actif, sur captures attelées et périodes disjointes."""
     from sklearn.base import clone
     from .profils_partants import SIGNAUX_PROFILS
+    from .ml_v19 import ACTIVE_FEATURES
 
-    y_fit = [row['y'] for row in train + validation]
-    reference = clone(model).fit(matrix(train + validation), y_fit)
-    base = evaluate(test, reference.predict_proba(matrix(test))[:, 1])
+    groupes = [[row for row in group if row['features'].get('discipline_montee') == 0]
+               for group in (train, validation, test)]
+    train, validation, test = groupes
     couverture = {}
-    for nom, groupe in (('train', train), ('validation', validation), ('test', test)):
+    for nom, groupe in zip(('train', 'validation', 'test'), groupes):
         couverture[nom] = {}
         for champ in SIGNAUX_PROFILS:
-            valeurs = [row['features'].get(champ) for row in groupe]
+            valeurs = [numeric(row['features'].get(champ)) for row in groupe]
             couverture[nom][champ] = {'positifs': valeurs.count(1), 'negatifs': valeurs.count(0),
-                                      'non_evalues': valeurs.count(None)}
+                                      'non_evalues': sum(v not in (0, 1) for v in valeurs)}
+    if not all(groupes) or len({row['y'] for row in train + validation}) < 2:
+        return {'statut': 'DONNEES_INSUFFISANTES', 'couverture': couverture, 'variantes': {}}
+    base_fields = tuple(k for k in ACTIVE_FEATURES if k not in SIGNAUX_PROFILS)
+    y_fit = [row['y'] for row in train + validation]
+    reference = clone(model).fit(matrix(train + validation, base_fields), y_fit)
+    base_scores = reference.predict_proba(matrix(test, base_fields))[:, 1]
+    base = evaluate(test, base_scores)
+    par_course = defaultdict(list)
+    for i, row in enumerate(test):
+        par_course[row['course']].append(i)
+    indices = [i for group in par_course.values()
+               if len(group) >= 3 and all(numeric(test[j]['features'].get('pmu_score_direct')) is not None
+                                          for j in group) for i in group]
+    rows_h = [test[i] for i in indices]
+    direct_h = [numeric(row['features']['pmu_score_direct']) for row in rows_h]
+    base_h = evaluate_hybrid(rows_h, direct_h, base_scores[indices]) if indices else None
     variantes = {}
     for champs in [(champ,) for champ in SIGNAUX_PROFILS] + [SIGNAUX_PROFILS]:
         nom = '+'.join(champs)
         if not all(couverture[periode][champ]['positifs'] and couverture[periode][champ]['negatifs']
-                   for periode in couverture for champ in champs):
+                   for periode in ('train', 'validation') for champ in champs):
             variantes[nom] = {'statut': 'DONNEES_INSUFFISANTES'}
             continue
-        fields = FEATURES + champs
+        fields = base_fields + champs
         trial = clone(model).fit(matrix(train + validation, fields), y_fit)
-        mesure = evaluate(test, trial.predict_proba(matrix(test, fields))[:, 1])
+        scores = trial.predict_proba(matrix(test, fields))[:, 1]
+        mesure = evaluate(test, scores)
         variantes[nom] = {'statut': 'EVALUE', 'avec': mesure,
                           'ecart': paired_interval(mesure['hits_par_course'], base['hits_par_course'])}
-    return {'couverture': couverture, 'sans': base, 'variantes': variantes}
+        if base_h:
+            hybride = evaluate_hybrid(rows_h, direct_h, scores[indices])
+            variantes[nom]['hybride_forme_pmu'] = {
+                'avec': hybride, 'ecart': paired_interval(hybride['hits_par_course'], base_h['hits_par_course'])}
+    return {'statut': 'EXPERIMENTAL', 'couverture': couverture, 'sans': base,
+            'hybride_forme_pmu_sans': base_h, 'variantes': variantes,
+            'champs_reference': base_fields, 'promotion_production': False,
+            'limite_hybride': 'Forme PMU capturee, pas le Direct contextualise publie.'}
 
 
 def tester_profils_direct(cache, test):
@@ -164,7 +189,7 @@ def tester_profils_direct(cache, test):
             doc, top3_publie = prevision_publiee(cache, course, 'direct', preuve, depart)
             observation = instant(doc.get('donnees_observees_utc'))
             if (not observation or observation > calcul
-                    or doc.get('version_profils') not in ('trot-attele-v2', 'trot-attele-v3')):
+                    or doc.get('version_profils') not in ('trot-attele-v2', 'trot-attele-v3', 'trot-attele-v4')):
                 continue
             classement = doc['classement_complet']
             podium = {n for n, row in partants.items() if row['y']}
