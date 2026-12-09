@@ -29435,7 +29435,7 @@
       "verification_periodique": true,
       "course_url": "https://www.geny.com/course/1703373/partants-pronostics",
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2741419",
       "geny": {
         "id": "2741419",
@@ -29449,7 +29449,7 @@
       "derniere_verification_utc": "2026-12-08T06:07:49.938108+00:00",
       "prochaine_verification_utc": "2026-12-09T06:07:49.938108+00:00",
       "nombre_performances": 45,
-      "erreur": "",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "derniere_performance_date": "2026-11-14",
       "sync_details": {
         "Historique chevaux": {
@@ -29483,7 +29483,19 @@
       "nombre_annonce_geny": 45,
       "premier_depart_reunion_utc": "2026-12-09T12:55:00+00:00",
       "preparation_pmu_ok": true,
-      "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES"
+      "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
+      "prochain_essai_utc": "2026-12-09T18:08:59.937555+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-09T12:08:59.937574+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "diagnostic": "resultats/incremental/2741419/1796818138363632434/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703373/partants-pronostics"
+      }
     },
     "2775909": {
       "nom": "BIG LITTLE MAN",
@@ -223071,18 +223083,18 @@
     }
   },
   "passage_utc": "2026-12-09T12:08:47.812047+00:00",
-  "maj_utc": "2026-12-09T12:08:55.031866+00:00",
+  "maj_utc": "2026-12-09T12:09:00.121539+00:00",
   "bilan": {
     "chevaux_suivis": 5719,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5041
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -224238,22 +224250,25 @@
   "sync_kpi_utc": "2026-12-09T11:41:31.493487+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-09T12:08:47.812047+00:00",
-    "controle_utc": "2026-12-09T12:08:55.031866+00:00",
+    "controle_utc": "2026-12-09T12:09:00.121539+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 2,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "script": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 1,
+    "duree_acces_geny_secondes": 1.57,
+    "refus_sans_validation": 2,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -224263,8 +224278,8 @@
     "avis_geny_tentes": 0,
     "avis_geny_collectes": 0,
     "avis_geny_courses": {},
-    "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AUCUNE_TENTATIVE",
+    "prochain_acces_geny_utc": "2026-12-09T12:38:59.937383+00:00",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
@@ -224664,5 +224679,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-09T12:38:59.937383+00:00"
 }
