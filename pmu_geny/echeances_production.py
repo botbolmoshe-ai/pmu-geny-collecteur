@@ -1,8 +1,8 @@
-"""Planifier et attester les publications H-3/H-2, sans dépendance réseau."""
+"""Planifier et attester les publications H-4/H-3/H-2, sans dépendance réseau."""
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
 from collections import defaultdict
@@ -11,9 +11,10 @@ import re
 from pathlib import Path
 from dashboard.trot_analytics.dates import PARIS, instant_iso as instant
 
-PHASES = {'H3': timedelta(hours=3), 'H2': timedelta(hours=2)}
+PHASES = {'H4': timedelta(hours=4), 'H3': timedelta(hours=3), 'H2': timedelta(hours=2)}
 PHASES_LECTURE = (*PHASES, 'H1')
 VERSION_JALONS = 'H3_H2_QUOTIDIENS'
+DEBUT_JALON_H4 = date(2026, 12, 10)
 PERIODE_CONTROLE = timedelta(minutes=5)
 MARGE = timedelta(minutes=30)
 BUDGET_MAX_RATTRAPAGE_MINUTES = 30
@@ -167,6 +168,19 @@ def creneau_nocturne_geny(now):
     return not 7 <= now.astimezone(PARIS).hour < FIN_COLLECTE_GENY_JOUR
 
 
+def echeances_en_fenetre(first):
+    jour = first.astimezone(PARIS).date()
+    echeances = {phase: first - offset for phase, offset in PHASES.items()
+                 if phase != 'H4' or jour >= DEBUT_JALON_H4}
+    return {phase: deadline for phase, deadline in echeances.items()
+            if not creneau_nocturne_geny(deadline)}
+
+
+def phase_ulterieure_publiee(preuves, phase):
+    return any(PHASES[autre] < PHASES[phase] and preuves.get(autre, {}).get('statut') in STATUTS_PUBLIES
+               for autre in PHASES)
+
+
 FRAICHEUR_PREPARATION_NOCTURNE = timedelta(hours=24)
 PERIODE_PROGRAMME_JOUR = timedelta(minutes=30)
 PERIODE_CYCLE_GLOBAL = timedelta(minutes=45)
@@ -282,23 +296,27 @@ def planifier_jalons(cache, day, now, reunions=None):
                           key=lambda c: (instant(c['depart']), c['code']))
         preuves = {c['code']: lire(cache/'jalons'/f"{day}_{c['code']}.json") for c in ouvertes}
         priorite_finale = (now >= first - PHASES['H2'] and (
+            creneau_nocturne_geny(first - PHASES['H3']) or
             archive.get('jalons', {}).get('H3') or
             (ouvertes and instant(ouvertes[0]['depart']) <= now + PERIODE_CONTROLE)))
-        ordre = ('H2', 'H3') if priorite_finale else PHASES
+        echeances = echeances_en_fenetre(first)
+        ordre = ('H2', 'H3', 'H4') if priorite_finale else PHASES
         for phase in ordre:
-            deadline = first - PHASES[phase]
+            if phase not in echeances:
+                continue
+            deadline = echeances[phase]
             restantes = [
                 c for c in ouvertes
                 if statut_selection(programme, c['code'], deadline) == 'EXIGIBLE'
                 and preuves[c['code']].get(phase, {}).get('statut') not in STATUTS_PUBLIES
-                and not (phase == 'H3' and preuves[c['code']].get('H2', {}).get('statut') in STATUTS_PUBLIES)
+                and not phase_ulterieure_publiee(preuves[c['code']], phase)
             ]
             if not restantes:
                 continue
             if now < deadline:
                 upcoming.append(deadline)
             elif not needs:
-                # Un passage par version. Le prochain contrôle reprend H-2 après H-3.
+                # Un passage par version. Le prochain contrôle reprend les échéances restantes.
                 needs = [{'course': f"{day}_{c['code']}", 'phase': phase,
                           'echeance': deadline.isoformat(), 'reference_utc': first.isoformat(),
                           'depart': c['depart']}
@@ -652,14 +670,14 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
                 sauver(cache/'publications'/f'{key}.json',
                        {'course':key,'depart':depart.isoformat(),'versions':proofs})
             phases = lire(cache/'jalons'/f'{key}.json')
-            for phase, offset in PHASES.items():
+            for phase, attendue in (echeances_en_fenetre(first) if first else {}).items():
                 if phases.get(phase, {}).get('statut') in STATUTS_PUBLIES:
                     continue
                 item = phases_dues.get((key, phase))
                 deadline = instant(item.get('echeance')) if item else None
                 reference = instant(item.get('reference_utc')) if item else None
                 debut = instant(item.get('tentative_utc', plan.get('plan_utc'))) if item else None
-                if not (first and reference == first and debut and deadline == first-offset
+                if not (first and reference == first and debut and deadline == attendue
                         and deadline <= observation < depart
                         and statut_selection(programme, c['code'], deadline) == 'EXIGIBLE'):
                     continue
@@ -780,8 +798,7 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
     if first and attendues:
         phases = {}
         proofs = {code: lire(cache/'jalons'/f'{day}_{code}.json') for code in attendues}
-        for phase, offset in PHASES.items():
-            deadline = first - offset
+        for phase, deadline in echeances_en_fenetre(first).items():
             if now < deadline:
                 continue
             hors_echeance = {code: statut_selection(programme, code, deadline) for code in attendues}
@@ -793,7 +810,7 @@ def enregistrer_publication(cache, now, plan, publie, *, sheets=None):
             manque = sorted(exigibles - attestees.keys())
             ouvertes = [code for code in manque if course_ouverte(cache, day, attendues[code], now)
                         and proofs[code].get(phase, {}).get('statut') not in STATUTS_PUBLIES
-                        and not (phase == 'H3' and proofs[code].get('H2', {}).get('statut') in STATUTS_PUBLIES)]
+                        and not phase_ulterieure_publiee(proofs[code], phase)]
             complet = bool(exigibles) and not manque
             statut = ('PUBLIE_A_TEMPS' if max(dates) <= deadline+PERIODE_CONTROLE else 'PUBLIE_EN_RETARD'
                       ) if complet else 'INCOMPLET' if ouvertes else 'MANQUE' if exigibles else 'AUCUNE_COURSE_EXIGIBLE'

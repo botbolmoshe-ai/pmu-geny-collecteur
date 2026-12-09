@@ -189,13 +189,14 @@ def calculer_kpi(cache, source=None, now=None, *, sheets_courses=None):
             ('Courses avec au moins 2 sur 3', start.get('au_moins_2_sur_3'), 'Variante expérimentale, sur les courses appariées.'),
         ):
             operational.append(metric('Autostart prospectif · ' + label, '' if value is None else value, definition))
-    from .echeances_production import PARIS, PHASES, PERIODE_CONTROLE, instant, jalons_du_jour, preuve_jalon, statut_selection
+    from .echeances_production import PARIS, PHASES, PERIODE_CONTROLE, instant, echeances_en_fenetre, jalons_du_jour, preuve_jalon, statut_selection
     from .rapprochement_reunions import aggreger
     day = now.astimezone(PARIS).date().isoformat()
     first, courses, _ = jalons_du_jour(cache, day)
     programme = _load(cache/'sources_pmu'/f'programme_{day}.json')
-    for phase, offset in PHASES.items():
-        deadline = first - offset if first and courses else None
+    echeances = echeances_en_fenetre(first) if first and courses else {}
+    for phase in PHASES:
+        deadline = echeances.get(phase)
         ouverte = bool(deadline and now >= deadline)
         preuves = [_load(cache/'jalons'/f'{day}_{code}.json').get(phase, {}) for code in courses
                    if statut_selection(programme, code, deadline) == 'EXIGIBLE'] if ouverte else []

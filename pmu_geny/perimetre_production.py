@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
-from .echeances_production import PHASES, STATUTS_PUBLIES, course_annulee, course_ouverte, instant, inventaire_pmu, jalons_du_jour, lire, reunions_du_jour, selection_predictive, statut_selection
+from .echeances_production import PHASES, STATUTS_PUBLIES, course_annulee, course_ouverte, echeances_en_fenetre, instant, inventaire_pmu, jalons_du_jour, lire, reunions_du_jour, selection_predictive, statut_selection
 from .rapprochement_reunions import DELAI, rapprochement_termine
 
 
@@ -82,13 +82,13 @@ def perimetre_du_jour(cache, day, now):
             motifs.append('ELIGIBILITE_ATTESTEE_APRES_DEPART')
         exigibles = set()
         if attendue and reference:
-            for phase, offset in PHASES.items():
-                statut = statut_selection(programme, code, reference - offset)
+            for phase, deadline in echeances_en_fenetre(reference).items():
+                statut = statut_selection(programme, code, deadline)
                 if statut != 'EXIGIBLE':
                     motifs.append(f'{phase}_{statut}')
                     continue
                 exigibles.add(phase)
-                if phase not in figes and now >= reference - offset:
+                if phase not in figes and now >= deadline:
                     ouvert = course_ouverte(cache, day, course, now)
                     motifs.append(f"{phase}_{'REPRISE_AVANT_DEPART' if ouvert else 'DEPART_PASSE'}")
         if attendue and last and last + DELAI <= now and not rapprochement_termine(reunion_key, rapprochement, reunion['courses']):
