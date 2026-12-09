@@ -477,7 +477,15 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
             return result
         before,after=indexed(previous),indexed(doc)
         if not set(before).issubset(after):
-            raise ValueError('REGRESSION_HISTORIQUE_A_CONTROLER')
+            enrichi = None
+            if horse.get('motif_actualisation') == 'FERRURES_HISTORIQUES_A_COMPLETER':
+                from .ferrures_geny import completer_ferrures_capture
+
+                enrichi = completer_ferrures_capture(previous, doc, ident)
+            if not enrichi:
+                raise ValueError('REGRESSION_HISTORIQUE_A_CONTROLER')
+            doc = enrichi
+            after = indexed(doc)
         for key,rows in before.items():
             for old in rows:
                 ferrure=old.get('ferrure')
@@ -731,7 +739,60 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 'statut_reconciliation': state.get('sync_kpi', 'NON_EXECUTEE'),
             }
             if erreur_reconciliation:
-                state['publication_cyc…922 tokens truncated…nt[field] != value for field, value in previous.items()):
+                state['publication_cycle']['erreur_reconciliation'] = erreur_reconciliation
+        else:
+            state['collecte_cycle'] = {
+                'debut_utc': state['passage_utc'], 'controle_utc': state['maj_utc'], 'source': 'Geny',
+                'carrieres_completes_distinctes': len(captures_completes),
+                'chevaux_confirmes_sheets': len(sync_confirmees),
+                'performances_ajoutees_et_confirmees_sheets': ajouts_sheets_confirmes,
+                'requetes_http_geny': requetes_geny, 'requetes_geny_par_ressource': dict(requetes_par_ressource),
+                'ressources_geny_servies_du_cache_http': hits_cache_http,
+                'attente_inter_chevaux_secondes': round(attente_geny, 2),
+                'intervalle_inter_chevaux_secondes': cadence.intervalle if cadence else None,
+                'duree_acces_geny_secondes': round(duree_geny, 2),
+                'refus_sans_validation': cadence.etat.get('incidents_sans_validation', 0) if cadence else 0,
+                'carrieres_validees_par_heure_cycle': round(len(captures_completes) / heures, 2),
+                'carrieres_publiees_par_heure_cycle': round(len(sync_confirmees) / heures, 2),
+                'refus_geny': refus_geny, 'reponses_http_refusees_geny': refus_http,
+                'avis_geny_tentes': avis_tentes, 'avis_geny_collectes': avis_collectes,
+                'avis_geny_courses': avis_courses,
+                'prochain_acces_geny_utc': state.get('prochain_acces_geny_utc'),
+            }
+            if acquisition_seule:
+                state['collecte_cycle'].update(
+                    statut_acquisition=('AVEC_REJETS' if count > accepted + partials else
+                                        'VALIDEE' if count or avis_collectes else
+                                        'AVIS_EXAMINES' if avis_tentes else 'AUCUNE_TENTATIVE'),
+                    statut_sauvegarde='PERSISTEE_DANS_GIT' if distant else 'LOCALE',
+                    statut_publication='EN_ATTENTE' if any(h.get('sync') == 'A_FAIRE'
+                                                           for h in state['chevaux'].values()) else 'HORS_PHASE',
+                )
+            state.setdefault('bilan', {}).update(tentatives_collecte=count, captures_validees=accepted,
+                captures_partielles=partials, collectes_rejetees=count-accepted-partials)
+        if run_id := os.getenv('GITHUB_RUN_ID'):
+            local = now.astimezone(PARIS)
+            nuit = nuit_collecte(now)
+            jour = local.date() - timedelta(days=nuit and local.hour < 7)
+            path = cache / queue.parent / 'passages' / f'{jour}.json'
+            passages = lire(path)
+            key = f"{run_id}.{os.getenv('GITHUB_RUN_ATTEMPT', '1')}.{phase or ('recensement' if perimetre else 'groupe')}"
+            passages[key] = {
+                'periode': 'nuit' if nuit else 'jour',
+                'debut_utc': now.isoformat(), 'controle_utc': state['maj_utc'],
+                'carrieres_completes': sorted(captures_completes),
+                'lignes_relues': ajouts_sheets_confirmes, 'motif': state.get('motif_fin_passage', motif),
+                'chevaux_relus': sorted(sync_confirmees),
+                'requetes_http_geny': requetes_geny,
+                'duree_acces_geny_secondes': round(duree_geny, 2),
+            }
+            ecrire(path, passages)
+        if reprise:
+            previous = {field: state['bilan'].get(field) for field in (
+                'contextes_distincts_sans_identifiant', 'noms_distincts_sans_identifiant',
+                'identifiants_sans_carriere_complete')}
+            current = reprise.bilan(state)
+            if any(current[field] != value for field, value in previous.items()):
                 state['sync_kpi'] = 'A_REPRENDRE'
         elif not publication_seule:
             materialiser_manifestes(cache, state)

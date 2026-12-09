@@ -212,3 +212,40 @@ def enrichir(doc,html,ident,source_url,capture_utc=None):
     couverture(doc)
     return {'ferrures_ajoutees':added,'departs_ajoutes':departures_added,
             'conflits':conflicts,'ferrures_manquantes':doc['ferrures_manquantes']}
+
+def completer_ferrures_capture(ancienne, recente, ident):
+    """Compléter les ferrures sourcées à partir des recoupements univoques."""
+    from copy import deepcopy
+    from .identites_chevaux import source_identifiant
+
+    def indexer(doc):
+        lignes = defaultdict(list)
+        for row in doc['performances']:
+            cle = cle_performance(row)
+            rang = normaliser(row.get('classement'))
+            chrono = normaliser(row.get('chrono'))
+            if all(cle) and rang:
+                lignes[(*cle, rang, chrono)].append(row)
+        return lignes
+
+    completee = deepcopy(ancienne)
+    avant, apres = indexer(completee), indexer(recente)
+    stamp = instant(recente.get('extrait_utc'))
+    ajouts = 0
+    for cle, rows in avant.items():
+        correspondances = apres.get(cle, [])
+        if len(rows) != 1 or len(correspondances) != 1:
+            continue
+        old, new = rows[0], correspondances[0]
+        preuve = new.get('ferrure_source') or {}
+        date_preuve = instant(preuve.get('capture_utc'))
+        if (old.get('ferrure') or old.get('ferrure_qualification') == 'CONFLIT'
+                or new.get('ferrure') not in FERRURES or new.get('ferrure_qualification') != 'SOURCEE'
+                or str(preuve.get('identifiant_cheval')) != ident
+                or source_identifiant(ident, preuve.get('url')) != 'geny'
+                or not date_preuve or not stamp or date_preuve > stamp):
+            continue
+        for champ in ('ferrure', 'ferrure_source', 'ferrure_qualification'):
+            old[champ] = deepcopy(new[champ])
+        ajouts += 1
+    return completee if ajouts else None

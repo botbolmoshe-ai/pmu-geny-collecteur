@@ -38,6 +38,20 @@ def perf(date='2026-01-01',rank='3',chrono="1'15''0"):
             'classement':rank,'chrono':chrono,'texte_source':'preuve stable '+date}
 
 
+
+def test_completer_ferrure_sans_remplacer_carriere():
+    ancienne = {'performances': [perf(), perf(date='2025-12-01')]}
+    recente = {'performances': [perf()], 'extrait_utc': '2026-02-01T10:00:00+00:00'}
+    fg.enrichir(recente, html([participation()]), '123456',
+                'https://www.geny.com/cheval/123456-test', recente['extrait_utc'])
+    resultat = fg.completer_ferrures_capture(ancienne, recente, '123456')
+    assert resultat['performances'][0]['ferrure'] == 'F'
+    assert resultat['performances'][1] == ancienne['performances'][1]
+    assert 'ferrure' not in ancienne['performances'][0]
+    recente['performances'].append(copy.deepcopy(recente['performances'][0]))
+    assert fg.completer_ferrures_capture(ancienne, recente, '123456') is None
+
+
 def pmu(name='Test',**extra):
     return {'participants':[{'numPmu':1,'nom':name,'idCheval':'TEST-PERE-MERE',
             'allure':'TROT','statut':'PARTANT','driver':'Driver source',**extra}]}
