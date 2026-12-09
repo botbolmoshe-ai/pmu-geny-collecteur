@@ -7,7 +7,7 @@ import plotly.express as px
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 from trot_analytics.logic import records, selected, number, result_matching, timestamp
-from trot_analytics.dates import PARIS, afficher_instant, lire_date
+from trot_analytics.dates import PARIS, afficher_instant, lire_date, afficher_valeur_kpi
 from trot_analytics.profils import COLONNE_PROFIL, COLONNE_INDICES, PALETTE, libelles_profils
 from trot_analytics.quality import render_quality
 
@@ -252,7 +252,11 @@ elif page=="Performance":
         if rows:
             df=pd.DataFrame(rows)
             st.metric("Courses comparables",len(df))
-            st.plotly_chart(px.line(df.groupby("Date",as_index=False)[["Direct","ML"]].mean(),x="Date",y=["Direct","ML"],markers=True),use_container_width=True)
+            daily=df.groupby("Date",as_index=False)[["Direct","ML"]].mean()
+            daily["Date"]=pd.to_datetime(daily["Date"])
+            fig=px.line(daily,x="Date",y=["Direct","ML"],markers=True)
+            fig.update_xaxes(tickformat="%d/%m/%Y",hoverformat="%d/%m/%Y")
+            st.plotly_chart(fig,use_container_width=True)
         else: st.info("Aucune comparaison vérifiable.")
     st.caption("Hybride et cotes : comparaison non intégrée à cette version, en attente de validation des preuves archivées.")
 elif page=="Cracks & potentiels":
@@ -265,4 +269,6 @@ elif page=="Data Quality":
 else:
     st.header("Supervision des workflows")
     st.caption("Dernières preuves publiées dans PMU_DATA ; aucune interrogation GitHub en direct.")
-    table(data.get("PMU_DATA",[]))
+    supervision = [{field: afficher_valeur_kpi(field, value) if field in ("Dernière preuve (Paris)", "Prochaine échéance (Paris)") else value
+                    for field, value in row.items()} for row in data.get("PMU_DATA", [])]
+    table(supervision)
