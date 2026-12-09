@@ -208932,7 +208932,7 @@
     "2906108": {
       "nom": "NEMEE",
       "sync": "SANS_MODIFICATION",
-      "prochain_essai_utc": "2026-12-09T10:43:55.090584+00:00",
+      "prochain_essai_utc": "2026-12-09T17:38:18.080375+00:00",
       "numero": "1",
       "engagement": "2026-12-09_R1C4",
       "vu_utc": "2026-12-09T11:38:07.549345+00:00",
@@ -208965,16 +208965,16 @@
           "statut_geny_avis"
         ]
       },
-      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "dernier_echec_collecte": {
-        "utc": "2026-12-09T04:43:55.090597+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
+        "utc": "2026-12-09T11:38:18.080393+00:00",
+        "statut": "ACCES_REFUSE_403",
         "motifs": [
-          "NB_COURSES_NON_VERIFIABLE"
+          "ACCES_REFUSE_403"
         ],
-        "erreur": "HISTORIQUE_NON_VALIDE",
-        "identite_verifiee": true,
-        "diagnostic": "resultats/incremental/2906108/1796791429454692244/resultat.json",
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "diagnostic": "resultats/incremental/2906108/1796816296460935362/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1703376/partants-pronostics"
       }
     },
@@ -223033,18 +223033,18 @@
     }
   },
   "passage_utc": "2026-12-09T11:38:07.549345+00:00",
-  "maj_utc": "2026-12-09T11:38:13.427555+00:00",
+  "maj_utc": "2026-12-09T11:38:18.232619+00:00",
   "bilan": {
     "chevaux_suivis": 5719,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5041
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -224200,22 +224200,25 @@
   "sync_kpi_utc": "2026-12-09T11:32:02.100209+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-09T11:38:07.549345+00:00",
-    "controle_utc": "2026-12-09T11:38:13.427555+00:00",
+    "controle_utc": "2026-12-09T11:38:18.232619+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 2,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "script": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
-    "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 0,
+    "intervalle_inter_chevaux_secondes": 60,
+    "duree_acces_geny_secondes": 1.62,
+    "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -224225,8 +224228,8 @@
     "avis_geny_tentes": 0,
     "avis_geny_collectes": 0,
     "avis_geny_courses": {},
-    "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AUCUNE_TENTATIVE",
+    "prochain_acces_geny_utc": "2026-12-09T12:08:18.080279+00:00",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
@@ -224626,5 +224629,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-09T12:08:18.080279+00:00"
 }
