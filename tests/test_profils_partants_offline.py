@@ -38,6 +38,22 @@ def liaison(document):
 
 
 class TestProfils(unittest.TestCase):
+    def test_carriere_sans_engagement_ni_distance_cible(self):
+        from pmu_geny.profils_partants import evaluer_carriere
+        doc = historique(True)
+        signal = evaluer_carriere('1', 'Cheval', doc, 250_000, 5, NOW)
+        self.assertTrue(signal['est_crack'])
+        self.assertTrue(signal['est_haut_potentiel'])
+        self.assertEqual(signal['version_profils'], 'trot-attele-v4-carriere')
+        inconnu = evaluer_carriere('1', 'Cheval', doc, None, None, NOW)
+        self.assertIsNone(inconnu['est_crack'])
+        self.assertIsNone(inconnu['est_haut_potentiel'])
+        futur = evaluer_carriere('1', 'Cheval', {**doc, 'extrait_utc':
+            (NOW + timedelta(minutes=1)).isoformat()}, 250_000, 5, NOW)
+        self.assertIsNone(futur['est_crack'])
+        self.assertIsNone(futur['est_haut_potentiel'])
+        self.assertEqual(futur['sorties_observees'], 0)
+
     def test_regles_independantes_et_distance(self):
         elite = sorties_verifiees(COURSE, liaison(historique(True)), NOW)
         potentiel = sorties_verifiees(COURSE, liaison(historique()), NOW)

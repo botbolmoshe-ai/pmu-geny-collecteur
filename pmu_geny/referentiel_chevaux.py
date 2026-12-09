@@ -16,6 +16,7 @@ from .profils_partants import (
     DISQUALIFICATIONS_MAX_CRACK_PCT, DISQUALIFICATIONS_MAX_POTENTIEL_PCT,
     ECART_MINIMUM_RENDEZ_VOUS_JOURS, GAINS_MINIMUM_CRACK_EUROS,
     SORTIES_MAXIMUM_FIABILITE, SORTIES_MINIMUM_FIABILITE, VERSION_PROFILS, afficher_profils,
+    evaluer_carriere, FENETRE_CRACK_JOURS, FENETRE_POTENTIEL_JOURS,
 )
 
 ONGLET = 'Référentiel chevaux'
@@ -31,19 +32,19 @@ ENTETES = (
 
 
 CRITERES = (
-    ('Nature du cheval', '', f'Critères de classement · {VERSION_PROFILS}'),
+    ('Nature du cheval', '', f'Critères de classement · {VERSION_PROFILS}-carriere'),
     (CRACK_CONFIRME, '', f'Au moins {format(GAINS_MINIMUM_CRACK_EUROS, ',').replace(',', ' ')} € de gains carrière, deux podiums en Groupe I ou II '
-     f'dont une victoire, au moins un podium de ce niveau dans les 120 derniers jours et '
+     f'dont une victoire sur {FENETRE_CRACK_JOURS} jours et '
      f'au plus {DISQUALIFICATIONS_MAX_CRACK_PCT} % de disqualifications récentes.'),
     (HAUT_POTENTIEL, '', f'Âgé de 2 à 5 ans. Au moins deux sorties en Groupe I à III, espacées d’au moins '
-     f'{ECART_MINIMUM_RENDEZ_VOUS_JOURS} jours, dont la plus récente dans les 120 derniers jours. '
-     'Sur les trois dernières sorties (toutes dans les 120 jours), au moins deux podiums dont une victoire, '
-     'avec au moins un podium à distance comparable. Progression d’au moins 1 point sur 5 '
+     f'{ECART_MINIMUM_RENDEZ_VOUS_JOURS} jours sur {FENETRE_POTENTIEL_JOURS} jours. '
+     'Sur les trois dernières sorties, au moins deux podiums dont une victoire. '
+     'Sans condition de distance cible pour la carrière. Progression d’au moins 1 point sur 5 '
      f'face aux trois sorties précédentes et au plus {DISQUALIFICATIONS_MAX_POTENTIEL_PCT} % de disqualifications récentes.'),
     (AUCUN_PROFIL, '', 'Les deux profils ont pu être évalués et aucun ne remplit tous les critères.'),
     (NON_EVALUABLE, '', 'Aucun profil positif établi et au moins un profil reste impossible à évaluer, '
      'par exemple faute de relevé vérifié, d’historique suffisant ou d’un critère PMU indispensable.'),
-    ('Périmètre', '', 'Trot attelé, historique vérifié avant le départ et fenêtre de 365 jours. '
+    ('Périmètre', '', 'Trot attelé, historique vérifié à la date de qualification, hors engagement possible. '
      f'La fiabilité est évaluée sur {SORTIES_MINIMUM_FIABILITE} à {SORTIES_MAXIMUM_FIABILITE} sorties récentes. '
      'Un cheval peut cumuler les deux profils. La date de référence figure dans « Profil · Relevé Paris ».'),
 )
@@ -85,9 +86,9 @@ def lignes(cache, now):
             complet = doc.get('statut') == 'COMPLET'
             priority = (complet, stamp)
             if ident not in fiches or priority > fiches[ident][0]:
-                fiches[ident] = (priority, name, len(sorties), max(s[0] for s in sorties), url)
+                fiches[ident] = (priority, name, len(sorties), max(s[0] for s in sorties), url, doc)
 
-    observations, profils = {}, {}
+    observations = {}
     for path in sorted((cache / 'partants_actuels').glob('????-??-??_R*C*.json')):
         doc = lire(path)
         stamp = instant(doc.get('capture_utc'))
@@ -107,24 +108,17 @@ def lignes(cache, now):
             if ident in fiches and (ident not in observations or stamp > observations[ident][0]):
                 observations[ident] = (stamp, horse, naissance, path.stem)
 
-    for path in sorted((cache / 'pronostics').glob('*_direct.json')):
-        doc = lire(path)
-        depart = instant(doc.get('depart'))
-        for signal in doc.get('profils_partants', {}).values():
-            ident = str(signal.get('identifiant_historique') or '')
-            stamp = instant(signal.get('calcule_sur_releve_utc'))
-            if (ident not in fiches or not stamp or stamp > now or not depart or stamp >= depart
-                    or nom_normalise(signal.get('nom')) not in index.noms_par_id[ident]):
-                continue
-            if ident not in profils or stamp > profils[ident][0]:
-                profils[ident] = (stamp, *afficher_profils(signal))
-
     rows = [ENTETES]
-    for ident, (priorite, nom, count, derniere_sortie, url) in sorted(
+    for ident, (priorite, nom, count, derniere_sortie, url, document) in sorted(
             fiches.items(), key=lambda item: (nom_normalise(item[1][1]), item[0])):
         complet, capture = priorite
         stamp, horse, naissance, course = observations.get(ident, (None, {}, None, ''))
-        profil_stamp, nature, indices = profils.get(ident, (None, NON_EVALUABLE, ''))
+        # Qualification à la journée de Paris, stable entre passages identiques.
+        # Les captures du jour restent utilisables via leur horodatage réel.
+        profil_stamp = max(capture, stamp or capture, now.astimezone(PARIS).replace(hour=0, minute=0, second=0, microsecond=0))
+        age = now.astimezone(PARIS).year - naissance if naissance is not None else None
+        signal = evaluer_carriere(ident, nom, document, horse.get('gains_euros'), age, profil_stamp)
+        nature, indices = afficher_profils(signal)
         rows.append((
             ident, nom, nature or NON_EVALUABLE, indices, date_paris(profil_stamp),
             horse.get('id_pmu'), horse.get('sexe'), naissance, horse.get('age_ans'),

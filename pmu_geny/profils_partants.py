@@ -54,7 +54,10 @@ def sorties_verifiees(course, lien, observation):
             or document.get('statut') not in ('COMPLET', 'PARTIEL', 'PARTIEL_HISTORIQUE')
             or not document.get('source_url') or not capture or capture > observation):
         return []
-    jour_course = depart.astimezone(PARIS).date()
+    return _sorties_documentees(document, depart.astimezone(PARIS).date(), capture, course.get('distance_m'))
+
+
+def _sorties_documentees(document, jour_course, capture, distance_cible=None):
     jour_capture = capture.astimezone(PARIS).date()
     jours = {}
     for ligne in document.get('performances', []):
@@ -69,7 +72,7 @@ def sorties_verifiees(course, lien, observation):
         if not 1 <= anciennete <= FENETRE_CRACK_JOURS or jour > jour_capture or rang in ('np', 'non partant'):
             continue
         points = 0.0 if rang == 'tb' else _classement(rang)
-        distance, connue = _distance_factor(course.get('distance_m'), ligne.get('distance_m'))
+        distance, connue = _distance_factor(distance_cible, ligne.get('distance_m'))
         cellules = str(ligne.get('texte_source') or '').split('|')
         groupes = {NIVEAUX[match[1].upper()] for cellule in cellules[4:]
                    if (match := GROUPE.fullmatch(cellule.strip()))}
@@ -122,7 +125,7 @@ def detecter_crack(sorties, gains_euros):
     return None
 
 
-def detecter_haut_potentiel(sorties, age):
+def detecter_haut_potentiel(sorties, age, *, distance_requise=True):
     """Un jeune trotteur en progrès, avec des résultats proches de la distance cible."""
     if type(age) is not int or not 2 <= age <= 5:
         return None
@@ -143,7 +146,7 @@ def detecter_haut_potentiel(sorties, age):
                    - sum(sortie.points for sortie in precedentes)) / 3
     if (len(podiums) >= 2
             and any(sortie.points == 5 for sortie in recentes)
-            and any(sortie.proche for sortie in podiums) and progression >= 1):
+            and (not distance_requise or any(sortie.proche for sortie in podiums)) and progression >= 1):
         hausse = f'{progression:.1f}'.replace('.', ',')
         return (f'{len(podiums)} podiums sur 3, forme en hausse (+{hausse}/5)'
                 f' · {fiabilite} · {len(rendez_vous)} sorties en Groupe I–III')
@@ -224,6 +227,44 @@ def evaluer_profils(course, lien, profil, observation):
             source_historique=lien['historique']['source_url'],
             identifiant_historique=lien['cheval_id'],
         )
+    return signal
+
+
+def evaluer_carriere(ident, nom, document, gains, age, observation):
+    """Qualification intrinsèque, sans engagement ni distance cible.
+    Appel réservé aux historiques dont l'identité et la provenance sont vérifiées.
+    Ne fournit pas de variables aux modèles de course.
+    """
+    capture = instant(document.get('extrait_utc'))
+    sorties = []
+    if (ident and observation.tzinfo and capture and capture <= observation
+            and document.get('source_url')
+            and document.get('statut') in ('COMPLET', 'PARTIEL', 'PARTIEL_HISTORIQUE')):
+        sorties = _sorties_documentees(document, observation.astimezone(PARIS).date(), capture)
+    crack = detecter_crack(sorties, gains)
+    potentiel = detecter_haut_potentiel(sorties, age, distance_requise=False)
+    motif = ('Historique attelé vérifié indisponible' if not sorties else
+             'Six sorties interprétables et fiabilité documentée requises'
+             if not _fenetre_documentee(sorties) else None)
+    motif_crack = motif or (None if _gains_documentes(gains) else 'Gains PMU indisponibles')
+    motif_potentiel = motif or (
+        'Âge PMU indisponible' if type(age) is not int or age <= 0 else
+        'Six sorties interprétables sur 730 jours requises'
+        if not _fenetre_documentee([s for s in sorties if s.anciennete <= FENETRE_POTENTIEL_JOURS]) else None)
+    signal = {
+        'nom': nom, 'crack': crack, 'haut_potentiel': potentiel,
+        'est_crack': bool(crack) if motif_crack is None else None,
+        'est_haut_potentiel': bool(potentiel) if motif_potentiel is None else None,
+        'motif_crack': motif_crack, 'motif_haut_potentiel': motif_potentiel,
+        'version_profils': VERSION_PROFILS + '-carriere',
+        'calcule_sur_releve_utc': observation.isoformat(),
+        'sorties_verifiees': sum(s.points is not None for s in sorties),
+        'sorties_observees': len(sorties),
+    }
+    if sorties:
+        signal.update(contexte_carriere(sorties))
+        signal.update(source_historique=document['source_url'],
+                      historique_extrait_utc=document['extrait_utc'])
     return signal
 
 
