@@ -316,6 +316,82 @@ def preparer_noms_passes(cache, state, now):
     inc.ecrire(cache/QUEUE.parent/'courses_passees_par_nom.json', inventory)
 
 
+# Provenance : collecte_incrementale/etat.json au checkpoint pmu-data
+# b33767e837d727329ccedf474452ed948fa43b99. Ces reports de recherche nominative
+# ont été propagés à W03 avant le remplacement des contextes W02. Clé = ID Geny.
+REPORTS_NOMINATIFS_W02_ARCHIVES = {
+    '2660310': '2026-12-12T06:19:15.950615+00:00',
+    '2690544': '2026-12-12T06:19:30.013689+00:00',
+    '2700414': '2026-12-12T06:19:13.642741+00:00',
+    '2702420': '2026-12-12T06:19:11.220076+00:00',
+    '2728644': '2026-12-12T06:19:08.934776+00:00',
+    '2735479': '2026-12-12T06:19:20.787004+00:00',
+    '2843021': '2026-12-12T06:19:37.133849+00:00',
+    '2863285': '2026-12-12T06:19:44.114398+00:00',
+}
+
+
+def delai_recherche_geny_obsolete(horse, retry):
+    """Identifier uniquement le report de sept jours de la recherche nominative."""
+    failure = horse.get('dernier_echec_collecte') or {}
+    if failure.get('statut') != 'RECHERCHE_GENY_NON_AUTORISEE':
+        return False
+    stamp = inc.instant(failure.get('utc'))
+    # Le délai et l'événement sont horodatés séparément par le collecteur.
+    return bool(stamp and abs(retry - (stamp + timedelta(hours=168))) < timedelta(seconds=1))
+
+
+def lien_carte_geny_verifie(horse):
+    link = horse.get('geny') or {}
+    ident = str(horse.get('id') or '')
+    return bool(ident and str(link.get('id') or '') == ident
+                and link.get('preuve') == 'LIENS_COURSE_GENY'
+                and url_cheval(link.get('url_geny'), ident)
+                and not (horse.get('conflit_identite')
+                         or horse.get('identifiant_externe_non_reconcilie')))
+
+
+def retirer_delais_recherche_obsoletes(horses, production, initial, now):
+    """Libérer le seul délai de recherche prouvé, sans toucher au cooldown global."""
+    obsolete, protected, identities, production_retries = {}, {}, {}, {}
+    for horse in horses:
+        if lien_carte_geny_verifie(horse):
+            identities.setdefault(nom_normalise(horse.get('nom')), set()).add(str(horse['id']))
+    for records, is_production in ((initial, False), (horses, False), (production, True)):
+        for horse in records:
+            name = nom_normalise(horse.get('nom'))
+            retry = inc.instant(horse.get('prochain_essai_utc'))
+            if not name or not retry or retry <= now:
+                continue
+            if is_production:
+                production_retries.setdefault(name, set()).add(retry)
+            status = (horse.get('dernier_echec_collecte') or {}).get('statut')
+            if delai_recherche_geny_obsolete(horse, retry):
+                obsolete.setdefault(name, set()).add(retry)
+            elif status and status != 'RECHERCHE_GENY_NON_AUTORISEE':
+                protected.setdefault(name, set()).add(retry)
+    for name, ids in identities.items():
+        if len(ids) == 1:
+            stamp = inc.instant(REPORTS_NOMINATIFS_W02_ARCHIVES.get(next(iter(ids))))
+            if stamp and stamp > now:
+                obsolete.setdefault(name, set()).add(stamp)
+    obsolete = {name: dates - protected.get(name, set()) for name, dates in obsolete.items()
+                if len(identities.get(name, ())) == 1}
+
+    def ignores(horse):
+        return obsolete.get(nom_normalise(horse.get('nom')), ()) if lien_carte_geny_verifie(horse) else ()
+
+    for horse in horses:
+        if inc.instant(horse.get('prochain_essai_utc')) in ignores(horse):
+            horse.pop('prochain_essai_utc', None)
+
+    def delai_production(horse):
+        candidates = production_retries.get(nom_normalise(horse.get('nom')), set())
+        return max((retry for retry in candidates if retry not in ignores(horse)), default=None)
+
+    return delai_production
+
+
 def preparer(cache,now):
     cache=Path(cache)
     sheets=inc.lire(cache/INVENTAIRE)
@@ -349,11 +425,7 @@ def preparer(cache,now):
                 corrections.setdefault((nom_normalise(entry.get('nom')), ident), []).append(entry)
     # Un autre contexte de course ne doit pas contourner le délai du même cheval.
     production=inc.lire(cache/inc.QUEUE,{'chevaux':{}})['chevaux']
-    retries={}
-    for h in production.values():
-        retry=inc.instant(h.get('prochain_essai_utc'))
-        name=nom_normalise(h.get('nom'))
-        if retry and name:retries[name]=max(retries.get(name,retry),retry)
+    delais_initiaux = tuple(dict(h) for h in state['chevaux'].values() if h.get('prochain_essai_utc'))
 
     @lru_cache(maxsize=None)
     def capture(ident):
@@ -490,6 +562,8 @@ def preparer(cache,now):
             h['motif_actualisation']='FERRURES_HISTORIQUES_A_COMPLETER'
     for h in state['chevaux'].values():
         h.pop('priorite_lot_96', None)
+    delai_production = retirer_delais_recherche_obsoletes(
+        state['chevaux'].values(), production.values(), delais_initiaux, now)
     deadlines = {}
     for h in state['chevaux'].values():
         task = cle_travail_geny(h)
@@ -497,7 +571,7 @@ def preparer(cache,now):
         if retry and retry > now:
             deadlines[task] = max(deadlines.get(task, retry), retry)
     for h in state['chevaux'].values():
-        applicable = (retries.get(nom_normalise(h.get('nom'))), deadlines.get(cle_travail_geny(h)))
+        applicable = (delai_production(h), deadlines.get(cle_travail_geny(h)))
         retry = max((stamp for stamp in applicable if stamp), default=None)
         own = inc.instant(h.get('prochain_essai_utc'))
         if h.get('motif_actualisation') and retry and retry > now and (not own or retry > own):
