@@ -214238,7 +214238,24 @@
       "premier_depart_reunion_utc": "2026-12-10T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "avis_geny_a_collecter": "STATUT_A_LIRE",
-      "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES"
+      "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-16T06:14:22.473537+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-09T06:14:22.473558+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-10_R1C2_10/1796796862473284904/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-09T06:14:22.272199+00:00",
+        "reprise_utc": "2026-12-16T06:14:22.473537+00:00"
+      }
     },
     "2026-12-10_R1C2_11": {
       "nom": "OASIS DREAM",
@@ -217092,13 +217109,13 @@
     }
   },
   "passage_utc": "2026-12-09T06:09:00.769216+00:00",
-  "maj_utc": "2026-12-09T06:14:19.087760+00:00",
+  "maj_utc": "2026-12-09T06:14:22.473588+00:00",
   "bilan": {
     "chevaux_suivis": 5576,
-    "tentatives_collecte": 2,
+    "tentatives_collecte": 3,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "collectes_rejetees": 1,
+    "collectes_rejetees": 2,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 4949
   },
@@ -218635,7 +218652,7 @@
   "sync_kpi_utc": "2026-12-09T04:44:48.773392+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-09T06:09:00.769216+00:00",
-    "controle_utc": "2026-12-09T06:14:19.087760+00:00",
+    "controle_utc": "2026-12-09T06:14:22.473588+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "chevaux_confirmes_sheets": 0,
@@ -218654,7 +218671,7 @@
     "intervalle_inter_chevaux_secondes": 60,
     "duree_acces_geny_secondes": 14.62,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 11.31,
+    "carrieres_validees_par_heure_cycle": 11.19,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
