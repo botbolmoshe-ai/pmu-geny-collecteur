@@ -281,12 +281,13 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
 
     participants_by_course = {}
     publier_zeturf = os.getenv('ZETURF_COLLECTE_AUTORISEE') == 'true'
-    pilote_zeturf = date == os.getenv('ZETURF_PILOTE_JOUR') == now.astimezone(PARIS).date().isoformat()
+    pilote_zeturf = (os.getenv('ZETURF_PILOTE_ACTIF', 'false') == 'true'
+                     and date == now.astimezone(PARIS).date().isoformat())
     courses_zeturf = {
         course['code']: course for course in selected
         if course.get('discipline') == 'TROT_ATTELE'
         and course.get('hippodrome', '').strip().upper() == 'VINCENNES'
-        and (publier_zeturf or course['code'] in order)
+        and course['code'] in order
     } if production and (publier_zeturf or pilote_zeturf) else {}
 
     def charger_participants(code):
