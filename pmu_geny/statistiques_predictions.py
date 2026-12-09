@@ -30,3 +30,10 @@ def paired_interval(left, right):
             lower = int(x)
             bounds.append(samples[lower] + (samples[lower + 1] - samples[lower]) * (x - lower))
     return {'courses': n, 'ecart_moyen': sum(delta) / n, 'ic95_bootstrap_par_course': bounds}
+
+
+def top3_hybride(ordre_direct, ordre_ml):
+    """Combiner les rangs à poids égaux et départager avec l'ordre Direct."""
+    rang_ml = {n: i for i, n in enumerate(ordre_ml)}
+    return [n for _, n in sorted(enumerate(ordre_direct),
+                                  key=lambda item: item[0] + rang_ml[item[1]])[:3]]

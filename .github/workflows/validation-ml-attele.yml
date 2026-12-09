@@ -63,3 +63,17 @@ jobs:
           path: resultats/validation-ml-attele
           if-no-files-found: error
           retention-days: 30
+      - name: Mesurer les comparaisons et le calibrage hors production
+        run: |
+          arrete=$(date -u +%FT%TZ)
+          debut_test=$(date -u -d '7 days ago' +%F)
+          python -m scripts.audit_industrialisation_ml --cache reference_pmu \
+            --revision "$(git -C reference_pmu rev-parse HEAD)" --arrete "$arrete" \
+            --debut-test-final "$debut_test" --sortie resultats/suivi-ml-attele.json
+      - name: Archiver le suivi expérimental
+        uses: actions/upload-artifact@v4
+        with:
+          name: suivi-ml-attele
+          path: resultats/suivi-ml-attele.json
+          if-no-files-found: error
+          retention-days: 30

@@ -5,11 +5,11 @@ from statistics import median
 
 from .cotes_v19 import cote_valide
 from .echeances_production import PHASES, PHASES_LECTURE, STATUTS_PUBLIES, filtre_evaluation, identite_course, instant
-from .statistiques_predictions import paired_interval, summary
+from .statistiques_predictions import paired_interval, summary, top3_hybride
 from .liaison_chevaux_v22 import nom_normalise
 from .maturite_ml import CANDIDATE, CRITERIA, candidate_path, comparisons, coverage, prospective, thresholds
 from .ml_v19 import ACTIVE_FEATURES, dataset, load, numeric
-from .performance_prospective import prevision_publiee
+from .performance_prospective import prevision_publiee, selection_candidate_depart
 from .profils_partants import SIGNAUX_PROFILS
 from .rapprochement_reunions import depart_archive, podium_officiel
 from .signaux_geny import FIELDS as GENY_FIELDS
@@ -75,6 +75,27 @@ def bilan_paires(paires, gauche='direct', droite='ml'):
             droite: mesurer_selection(paires, droite),
             'ecart_apparie': paired_interval(hits(droite), hits(gauche))}
 
+
+
+def bilan_vincennes(paires, cohortes_ipr):
+    vincennes = [p for p in paires if 'VINCENNES' in (p['hippodrome'] or '').upper()
+                 and p['discipline'] == 'TROT_ATTELE']
+    marche = [{**p, 'hybride_rejoue': top3_hybride(p['direct'], p['ml'])}
+              for p in vincennes if p['marche']]
+    depart = [p for p in vincennes if p['forme_depart']]
+    cles = {p['course'] for p in vincennes}
+    return {
+        'paires_direct_ml': len(vincennes),
+        'comparatif_marche': {
+            'courses': len(marche),
+            'hybride': 'REJEU_RANGS_EGAUX_SUR_VERSIONS_PUBLIEES',
+            'methodes': {m: bilan_paires(marche, 'marche', m)
+                         for m in ('direct', 'ml', 'hybride_rejoue')},
+        },
+        'forme_depart': bilan_paires(depart, 'direct', 'forme_depart'),
+        'ipr': {version: bilan_paires([p for p in cohortes if p['course'] in cles], 'direct', 'ipr')
+                for version, cohortes in cohortes_ipr.items()}
+    }
 
 def qualite_ml(ml, observation):
     rows = ml.get('entrees_modele') or []
@@ -237,6 +258,7 @@ def audit_publications(cache, arrete, *, detail=True):
                 'course': cle, 'observation_utc': observation.isoformat(),
                 'hippodrome': course.get('hippodrome'), 'discipline': course.get('discipline'),
                 'podium': podium, **rangs, 'marche': marche_rangs,
+                'forme_depart': selection_candidate_depart(left),
                 'scores_direct': {int(h['numero']): numeric(h.get('score_direct'))
                                   for h in left['classement_complet']},
                 'noms_direct': noms['direct'],
@@ -290,6 +312,7 @@ def audit_publications(cache, arrete, *, detail=True):
                     cohortes_ipr[version].append({**p, 'ipr': top})
         rapports[phase] = {
             'certificats': len(certificats), 'bilan': bilan_paires(paires), 'segments': segments,
+            'vincennes_attele': bilan_vincennes(paires, cohortes_ipr),
             'rejets': dict(Counter(rejets.values())), 'courses_rejetees': rejets,
             'couverture_inference_ml': {
                 'courses_sans_schema_et_entrees_attestes': schemas_non_attestes,

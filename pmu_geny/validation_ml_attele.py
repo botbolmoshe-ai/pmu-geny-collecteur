@@ -22,7 +22,7 @@ from .liaison_chevaux_v22 import nom_normalise
 from .ml_v19 import MODEL_SCHEMA, dataset, numeric
 from .performance_prospective import prevision_publiee
 from .rapprochement_reunions import podium_officiel
-from .statistiques_predictions import paired_interval, summary
+from .statistiques_predictions import paired_interval, summary, top3_hybride
 
 CHAMPS = (
     'forme_pmu_discipline', 'age_ans', 'gains_euros', 'sexe_male', 'sexe_femelle', 'sexe_hongre',
@@ -109,13 +109,6 @@ def entrainer(lignes, identifiant, sortie, role):
         'dernier_label_utc': max(instant(r['verifie_utc']) for r in lignes).isoformat(),
         'couverture': dict(zip(CHAMPS, np.isfinite(x).sum(axis=0).tolist())),
     }
-
-
-def top3_hybride(ordre_direct, ordre_ml):
-    """Combiner les rangs à poids égaux et départager avec l'ordre Direct."""
-    rang_ml = {n: i for i, n in enumerate(ordre_ml)}
-    return [n for _, n in sorted(enumerate(ordre_direct),
-                                  key=lambda item: item[0] + rang_ml[item[1]])[:3]]
 
 
 def charger_modeles(modeles, sortie):
