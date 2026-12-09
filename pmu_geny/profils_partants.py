@@ -10,7 +10,11 @@ from dashboard.trot_analytics.profils import (
 from .echeances_production import PARIS, instant
 from .formes_contextuelles_v32 import _classement, _discipline, _distance_factor
 
-VERSION_PROFILS = 'trot-attele-v3'
+VERSION_PROFILS = 'trot-attele-v4'
+FENETRE_CRACK_JOURS = 1095
+FENETRE_POTENTIEL_JOURS = 730
+FENETRE_REGULARITE_JOURS = 730
+SEUIL_RENTREE_JOURS = 120
 SIGNAUX_PROFILS = ('est_crack', 'est_haut_potentiel')
 CRACK = 'Crack'
 PRIORITE = {CRACK: 2, HAUT_POTENTIEL: 1}
@@ -62,7 +66,7 @@ def sorties_verifiees(course, lien, observation):
             continue
         anciennete = (jour_course - jour).days
         rang = str(ligne.get('classement') or '').strip().casefold()
-        if not 1 <= anciennete <= 365 or jour > jour_capture or rang in ('np', 'non partant'):
+        if not 1 <= anciennete <= FENETRE_CRACK_JOURS or jour > jour_capture or rang in ('np', 'non partant'):
             continue
         points = 0.0 if rang == 'tb' else _classement(rang)
         distance, connue = _distance_factor(course.get('distance_m'), ligne.get('distance_m'))
@@ -103,14 +107,14 @@ def detecter_crack(sorties, gains_euros):
     """Un champion de Groupe I/II dont les gains et la fiabilité sont documentés."""
     if not _gains_documentes(gains_euros) or gains_euros < GAINS_MINIMUM_CRACK_EUROS:
         return None
+    sorties = [s for s in sorties if s.anciennete <= FENETRE_CRACK_JOURS]
     fiabilite = _fiabilite_recente(sorties, DISQUALIFICATIONS_MAX_CRACK_PCT)
     if fiabilite is None:
         return None
     podiums_elite = [sortie for sortie in sorties if sortie.groupe in (1, 2)
                      and sortie.points is not None and sortie.points >= 2.5]
     victoires = sum(sortie.points == 5 for sortie in podiums_elite)
-    if (len(podiums_elite) >= 2 and victoires >= 1
-            and any(sortie.anciennete <= 120 for sortie in podiums_elite)):
+    if len(podiums_elite) >= 2 and victoires >= 1:
         gains = f'{gains_euros:,.2f}'.removesuffix('.00').replace(',', '\u202f').replace('.', ',')
         victoires_libelle = 'victoire' if victoires == 1 else 'victoires'
         return (f'{len(podiums_elite)} podiums en Groupe I/II, dont {victoires} {victoires_libelle}'
@@ -122,25 +126,51 @@ def detecter_haut_potentiel(sorties, age):
     """Un jeune trotteur en progrès, avec des résultats proches de la distance cible."""
     if type(age) is not int or not 2 <= age <= 5:
         return None
+    sorties = [s for s in sorties if s.anciennete <= FENETRE_POTENTIEL_JOURS]
     fiabilite = _fiabilite_recente(sorties, DISQUALIFICATIONS_MAX_POTENTIEL_PCT)
     if fiabilite is None:
         return None
     rendez_vous = [sortie for sortie in sorties if sortie.groupe is not None
                    and sortie.points is not None]
-    if (len(rendez_vous) < 2 or rendez_vous[0].anciennete > 120
+    if (len(rendez_vous) < 2
             or rendez_vous[-1].anciennete - rendez_vous[0].anciennete < ECART_MINIMUM_RENDEZ_VOUS_JOURS):
         return None
     recentes, precedentes = sorties[:3], sorties[3:6]
+    if any(s.points is None for s in sorties[:6]):
+        return None
     podiums = [sortie for sortie in recentes if sortie.points >= 2.5]
     progression = (sum(sortie.points for sortie in recentes)
                    - sum(sortie.points for sortie in precedentes)) / 3
-    if (recentes[-1].anciennete <= 120 and len(podiums) >= 2
+    if (len(podiums) >= 2
             and any(sortie.points == 5 for sortie in recentes)
             and any(sortie.proche for sortie in podiums) and progression >= 1):
         hausse = f'{progression:.1f}'.replace('.', ',')
         return (f'{len(podiums)} podiums sur 3, forme en hausse (+{hausse}/5)'
                 f' · {fiabilite} · {len(rendez_vous)} sorties en Groupe I–III')
     return None
+
+
+def contexte_carriere(sorties):
+    """Diagnostics descriptifs, indépendants du classement Direct/ML."""
+    interpretees = [s for s in sorties if s.points is not None]
+    regulieres = [s for s in interpretees if s.anciennete <= FENETRE_REGULARITE_JOURS]
+    elite = [s for s in interpretees if s.groupe in (1, 2)]
+    podiums = sum(s.points >= 2.5 for s in regulieres)
+    victoires = sum(s.points == 5 for s in regulieres)
+    podiums_elite = sum(s.points >= 2.5 for s in elite)
+    disq = [s for s in sorties if s.disqualifie is not None]
+    return {
+        'jours_depuis_derniere_sortie': sorties[0].anciennete,
+        'rentree_apres_pause': sorties[0].anciennete >= SEUIL_RENTREE_JOURS,
+        'performeur_regulier': (len(regulieres) >= 10 and victoires >= 3
+                                and podiums * 2 >= len(regulieres)),
+        'specialiste_grands_rendez_vous': (len(elite) >= 3 and podiums_elite >= 2
+                                           and podiums_elite * 2 >= len(elite)),
+        'bilan_regularite': f'{victoires} victoires, {podiums} podiums / {len(regulieres)} sorties interprétables (730 j)',
+        'bilan_elite': f'{podiums_elite} podiums / {len(elite)} sorties Groupe I/II (1095 j)',
+        'bilan_disqualifications': f'{sum(s.disqualifie for s in disq)}/{len(disq)} sorties documentées (1095 j)',
+        'profondeur_observee_jours': sorties[-1].anciennete,
+    }
 
 
 def evaluer_profils(course, lien, profil, observation):
@@ -162,6 +192,8 @@ def evaluer_profils(course, lien, profil, observation):
     motif_crack = motif or (None if _gains_documentes(gains) else 'Gains PMU indisponibles')
     _, distance_connue = _distance_factor(course.get('distance_m'), course.get('distance_m'))
     motif_potentiel = motif
+    if not motif_potentiel and not _fenetre_documentee([s for s in sorties if s.anciennete <= FENETRE_POTENTIEL_JOURS]):
+        motif_potentiel = 'Six sorties interprétables sur 730 jours requises'
     if not motif_potentiel:
         if type(age) is not int or age <= 0:
             motif_potentiel = 'Âge PMU indisponible'
@@ -182,8 +214,11 @@ def evaluer_profils(course, lien, profil, observation):
         'calcule_sur_releve_utc': observation.isoformat(),
         'sorties_verifiees': sum(sortie.points is not None for sortie in sorties),
         'sorties_observees': len(sorties),
+        'fenetre_crack_jours': FENETRE_CRACK_JOURS,
+        'fenetre_potentiel_jours': FENETRE_POTENTIEL_JOURS,
     }
     if sorties:
+        signal.update(contexte_carriere(sorties))
         signal.update(
             historique_extrait_utc=lien['historique']['extrait_utc'],
             source_historique=lien['historique']['source_url'],
@@ -212,6 +247,15 @@ def afficher_profils(signal):
             ) else AUCUN_PROFIL)
         indices.extend((f"{signal['sorties_verifiees']}/{signal['sorties_observees']} sorties interprétables",
                         f"{signal['version_profils']} · relevé {signal['calcule_sur_releve_utc']}"))
+        if 'jours_depuis_derniere_sortie' in signal:
+            indices.append(f"Dernière sortie : {signal['jours_depuis_derniere_sortie']} j"
+                           + (' · rentrée après pause' if signal.get('rentree_apres_pause') else ''))
+            indices.append(f"Profondeur observée : {signal['profondeur_observee_jours']} j")
+            indices.append(('Performeur régulier : ' if signal.get('performeur_regulier') else 'Régularité : ')
+                           + signal['bilan_regularite'])
+            indices.append(('Spécialiste des grands rendez-vous : ' if signal.get('specialiste_grands_rendez_vous') else 'Élite : ')
+                           + signal['bilan_elite'])
+            indices.append('Disqualifications : ' + signal['bilan_disqualifications'])
         if signal.get('source_historique'):
             indices.append(f"Geny : {signal['source_historique']} · extrait {signal['historique_extrait_utc']}")
         if signal.get('calcul_utc'):

@@ -74,7 +74,7 @@ class TestProfils(unittest.TestCase):
         sorties = sorties_verifiees(COURSE, liaison(doc), NOW)
         self.assertIsNone(detecter_haut_potentiel(sorties, 5))
 
-    def test_rendez_vous_groupes_espaces_et_recents(self):
+    def test_rendez_vous_groupes_espaces_et_fenetre_longue(self):
         doc = historique()
         for i, sortie in enumerate(doc['performances']):
             groupe = 'Groupe 3' if i == 0 else 'Gr. III' if i == 5 else 'Crse A'
@@ -91,11 +91,48 @@ class TestProfils(unittest.TestCase):
             doc['performances'].append({**doc['performances'][-1], 'date': jour,
                                         'texte_source': 'Date | Vincennes | Attelé | 2 500 | Gr. III'})
         sorties = sorties_verifiees(COURSE, liaison(doc), NOW)
+        # V4 : les deux sorties de groupe anciennes restent admissibles sur 730 jours.
+        self.assertIn('2 sorties en Groupe I–III', detecter_haut_potentiel(sorties, 5))
+        # En revanche, deux sorties au-delà de la fenêtre ne suffisent pas.
+        for i, sortie in enumerate(doc['performances'][-2:]):
+            sortie['date'] = (date.fromisoformat(COURSE['date']) - timedelta(days=731 + 40 * i)).isoformat()
+        sorties = sorties_verifiees(COURSE, liaison(doc), NOW)
         self.assertIsNone(detecter_haut_potentiel(sorties, 5))
+        doc['performances'][-2]['date'] = '2026-06-18'
+        doc['performances'][-1]['date'] = '2026-03-30'
         doc['performances'][0]['texte_source'] = doc['performances'][0]['texte_source'].replace(
             'Crse A', 'Gr. II')
         sorties = sorties_verifiees(COURSE, liaison(doc), NOW)
         self.assertIsNotNone(detecter_haut_potentiel(sorties, 5))
+
+    def test_carriere_longue_et_repos(self):
+        doc = historique(True)
+        for i, sortie in enumerate(doc['performances']):
+            sortie['date'] = (date.fromisoformat(COURSE['date'])
+                              - timedelta(days=500 + 40 * i)).isoformat()
+        sorties = sorties_verifiees(COURSE, liaison(doc), NOW)
+        self.assertEqual(len(sorties), 6)
+        self.assertIsNotNone(detecter_crack(sorties, 250_000))
+        self.assertIsNotNone(detecter_haut_potentiel(sorties, 5))
+        signal = evaluer_profils(COURSE, liaison(doc),
+            {'nom': 'Cheval', 'statut_np': 'PARTANT', 'age_ans': 5,
+             'gains_euros': 250_000}, NOW)
+        self.assertTrue(signal['rentree_apres_pause'])
+        self.assertEqual(signal['jours_depuis_derniere_sortie'], 500)
+        self.assertEqual(signal['profondeur_observee_jours'], 700)
+
+    def test_limites_fenetres_distinctes(self):
+        doc = historique(True)
+        for i, sortie in enumerate(doc['performances']):
+            sortie['date'] = (date.fromisoformat(COURSE['date'])
+                              - timedelta(days=800 + 40 * i)).isoformat()
+        sorties = sorties_verifiees(COURSE, liaison(doc), NOW)
+        self.assertEqual(len(sorties), 6)
+        self.assertIsNotNone(detecter_crack(sorties, 250_000))
+        self.assertIsNone(detecter_haut_potentiel(sorties, 5))
+        doc['performances'].append({**doc['performances'][0],
+            'date': (date.fromisoformat(COURSE['date']) - timedelta(days=1096)).isoformat()})
+        self.assertEqual(len(sorties_verifiees(COURSE, liaison(doc), NOW)), 6)
 
     def test_fuite_temporelle_et_discipline(self):
         doc = historique(True)
@@ -156,7 +193,7 @@ class TestProfils(unittest.TestCase):
                 calculer(cache, COURSE, {'participants': chevaux}, NOW)
                 doc = lire(fichier_direct)
                 self.assertEqual([h['numero'] for h in doc['top3']], [4, 3, 1])
-                self.assertEqual(doc['version_profils'], 'trot-attele-v3')
+                self.assertEqual(doc['version_profils'], 'trot-attele-v4')
                 self.assertEqual(doc['profils_partants']['4']['gains_carriere_euros'], 250_000)
                 signal = doc['profils_partants']['4']
                 self.assertIs(signal['est_crack'], True)
