@@ -57,6 +57,31 @@ class EcheancesTests(unittest.TestCase):
                 'numeros': [h['numero'] for h in document['top3']]}
         return e.enregistrer_publication(self.cache, now, plan, True, sheets=proof)
 
+    def test_h4_est_planifie_et_certifie_dans_la_fenetre(self):
+        with patch.object(e, 'DEBUT_JALON_H4', self.now.date()):
+            plan = e.planifier(self.cache, self.now)
+            self.assertEqual([item['phase'] for item in plan['jalons_dus']], ['H4'])
+            self.predictions(self.now)
+            report = self.publish(self.now, plan)
+            jalons = report['jalons_quotidiens']['jalons']
+            self.assertEqual(jalons['H4']['statut'], 'PUBLIE_A_TEMPS')
+
+    def test_seuls_les_jalons_dans_la_fenetre_sont_planifies(self):
+        day = '2026-11-17'
+        with patch.object(e, 'DEBUT_JALON_H4', self.now.date()):
+            for hour, minute, attendu in [(9, 0, ['H2']), (10, 59, ['H3', 'H2']),
+                                          (11, 0, ['H4', 'H3', 'H2'])]:
+                with self.subTest(hour=hour, minute=minute):
+                    depart = datetime(2026, 11, 17, hour, minute, tzinfo=e.PARIS)
+                    e.sauver(self.cache/'sources_pmu'/f'programme_{day}.json', {
+                        'programme': [{'code': 'R3C1', 'depart': depart.isoformat()}]})
+                    now = depart.replace(hour=6, minute=59)
+                    _, dues, prochaines = e.planifier_jalons(self.cache, day, now)
+                    self.assertFalse(dues)
+                    self.assertEqual(prochaines, [depart - e.PHASES[phase] for phase in attendu])
+                    _, dues, _ = e.planifier_jalons(self.cache, day, prochaines[0])
+                    self.assertEqual([item['phase'] for item in dues], attendu[:1])
+
     def test_w02_publie_dabord_un_lot_j_j1_deja_collecte(self):
         queue = self.cache / 'collecte_incrementale/etat.json'
         chevaux = {

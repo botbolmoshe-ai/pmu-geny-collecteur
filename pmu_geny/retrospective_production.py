@@ -4,7 +4,7 @@ from datetime import date, datetime, timedelta, timezone
 import os
 from pathlib import Path
 
-from .echeances_production import PARIS, PERIODE_CONTROLE, PHASES, fichier_j1, filtre_evaluation, instant, lire, reunions_du_jour, sauver
+from .echeances_production import PARIS, PERIODE_CONTROLE, PHASES, echeances_en_fenetre, jalons_du_jour, fichier_j1, filtre_evaluation, instant, lire, reunions_du_jour, sauver
 from .rapprochement_reunions import rapprochement_termine, suivi_reunion
 
 DOSSIER = Path('qualite/retrospectives')
@@ -110,7 +110,9 @@ def cloturer(cache, jour, now):
     cert = lire(cache/'jalons/jours'/f'{jour}.json').get('jalons', {})
     alertes = []
     jalons = {}
-    for phase in PHASES:
+    reference, _, _ = jalons_du_jour(cache, jour)
+    phases = echeances_en_fenetre(reference) if reference else PHASES
+    for phase in phases:
         preuve = cert.get(phase, {})
         statut = preuve.get('statut', 'NON_PROUVE')
         jalons[phase] = statut

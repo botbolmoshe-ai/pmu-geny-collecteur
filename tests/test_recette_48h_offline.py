@@ -159,7 +159,7 @@ class Recette48h(TestCase):
             prod.planifier(cache, fin)
             print('RECETTE_48H', origine.isoformat(), fin.isoformat(), trace)
 
-    def test_jalon_avant_7h_et_global_restreint(self):
+    def test_jalon_avant_7h_ignore_et_global_restreint(self):
         with TemporaryDirectory() as tmp:
             cache = Path(tmp)
             now = datetime(2026, 11, 24, 5, 0, tzinfo=timezone.utc)
@@ -167,9 +167,11 @@ class Recette48h(TestCase):
             prod.sauver(cache/'sources_pmu'/f'programme_{date}.json', {'programme': [
                 {'code': 'R1C1', 'date': date, 'depart': f'{date}T09:00:00+01:00'}]})
             plan = prod.planifier(cache, now, force=True)
-            self.assertEqual(plan['mode'], 'JALONS')
-            self.assertEqual(plan['jalons_dus'][0]['phase'], 'H3')
-            self.assertTrue(prod.plan_collecte(cache, now, nocturne=True)['secours_pmu'])
+            self.assertEqual(plan['mode'], 'PREPARATION_JOUR')
+            self.assertFalse(plan['jalons_dus'])
+            self.assertFalse(plan['global_du'])
+            plan = prod.planifier(cache, now + timedelta(hours=1))
+            self.assertEqual(plan['jalons_dus'][0]['phase'], 'H2')
 
     def test_vrai_cycle_deux_jours_avec_panne_cron_et_arrivee_ex_aequo(self):
         from pmu_geny.auto_v18 import BASE
