@@ -558,7 +558,7 @@ def source_rows(cache, *, now=None):
                          enumerate(document.get('classement_complet',[]),start=1)}
         from .echeances_production import instant
         from .liaison_chevaux_v22 import etablir, nom_normalise
-        from .profils_partants import afficher_profils
+        from .profils_partants import afficher_profils, evaluer_profils
         calcul = instant(direct.get('calcul_utc'))
         depart = instant(info.get('depart'))
         from .engagement_ml import calculer as calculer_engagement
@@ -584,6 +584,13 @@ def source_rows(cache, *, now=None):
             {'numero':n,'nom':v.get('nom',''),'age_ans':v.get('age_ans'),'id_pmu':v.get('id_pmu')}
             for n,v in participants.items()
         ],index=identites_geny)
+        # Qualification courante séparée des prédictions archivées.
+        # Le relevé PMU reste attesté; les historiques peuvent avoir été enrichis
+        # depuis ce relevé, mais jamais après la date réelle de qualification.
+        liens_profils = etablir(cache, {'date':date,'code':code}, [
+            {'numero':n,'nom':v.get('nom',''),'age_ans':v.get('age_ans'),'id_pmu':v.get('id_pmu')}
+            for n,v in (participant.get('chevaux') or {}).items()
+        ], index=identites_geny, observation=now) if pmu_atteste and now < depart else {}
         for n,act in participants.items():
             act=profil_pmu_exclusif(act)
             krow=f'{k}|{n}'
@@ -702,6 +709,17 @@ def source_rows(cache, *, now=None):
             nom = nom_normalise(act.get('nom'))
             np = act.get('statut_np') == 'NON_PARTANT' or any(
                 str(numero) == str(n) for numero in direct.get('non_partants_confirmes', []))
+            if (pmu_atteste and now < depart and not np and statut_np == 'PARTANT'
+                    and nom and str(n) in liens_profils
+                    and str(n) in (participant.get('chevaux') or {})):
+                lien_profil = liens_profils[str(n)]
+                capture_historique = instant((lien_profil.get('historique') or {}).get('extrait_utc'))
+                # Horodater les preuves, pas le passage de synchronisation.
+                # A données identiques, la projection reste strictement identique.
+                observation_profil = max(observe, capture_historique) if (
+                    capture_historique and capture_historique <= now) else observe
+                signal = evaluer_profils({**info, 'date':date, 'code':code},
+                    lien_profil, {**act, 'statut_np':statut_np}, observation_profil)
             if np or (signal and nom):
                 identite_confirmee = signal and nom == nom_normalise(signal.get('nom'))
                 current['profil_partant'], current['profil_partant_indices'] = (
