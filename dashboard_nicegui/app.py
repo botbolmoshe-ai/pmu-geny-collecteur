@@ -155,8 +155,7 @@ async def index():
     async def change_hip(e):
         state.update(hip=e.value, race=None)
         await render()
-    with ui.left_drawer(value=False).classes('bg-slate-50'):
-        drawer = ui.context.slot.parent
+    with ui.left_drawer(value=False).classes('bg-slate-50') as drawer:
         for name in ('Accueil','Courses','Prévisions','Résultats','Cracks & potentiels','Data Quality'):
             async def nav(n=name):
                 await set_page(n)
@@ -264,6 +263,10 @@ async def index():
             else:
                 quality = data[TABS[2]]
                 table(quality, list(quality[0]) if quality else [])
+    with body:
+        ui.spinner(size='lg')
+        ui.label('Chargement du registre Google Sheets…')
+    await ui.context.client.connected()
     await render()
 
 ui.run(host='0.0.0.0', port=int(os.environ.get('PORT','10000')), storage_secret=SECRET, reload=False, show=False, title='PMU Intelligence')
