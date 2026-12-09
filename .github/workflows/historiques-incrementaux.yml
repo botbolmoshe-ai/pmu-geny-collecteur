@@ -60,6 +60,7 @@ concurrency:
 env:
   TZ: Europe/Paris
   PMU_LOG_COLLECTE: "1"
+  PMU_SHEETS_TAILLE_LOT_PUBLICATION: ${{ vars.PMU_SHEETS_TAILLE_LOT_PUBLICATION || 20 }}
   GENY_INTERVALLE_NORMAL_SECONDES: '20'
   PMU_SHEETS_TAILLE_LOT: ${{ vars.PMU_SHEETS_TAILLE_LOT || 8 }}
 
@@ -314,7 +315,7 @@ jobs:
         id: publier
         if: steps.file.outputs.publier == 'true'
         env:
-          PMU_SHEETS_TAILLE_LOT: ${{ vars.PMU_SHEETS_TAILLE_LOT_PUBLICATION || 20 }}
+          PMU_SHEETS_TAILLE_LOT: ${{ env.PMU_SHEETS_TAILLE_LOT_PUBLICATION }}
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
         run: |

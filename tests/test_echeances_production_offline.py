@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from pmu_geny import echeances_production as e
 
@@ -55,6 +56,26 @@ class EcheancesTests(unittest.TestCase):
                 'calcul_utc': document['calcul_utc'],
                 'numeros': [h['numero'] for h in document['top3']]}
         return e.enregistrer_publication(self.cache, now, plan, True, sheets=proof)
+
+    def test_w02_publie_dabord_un_lot_j_j1_deja_collecte(self):
+        queue = self.cache / 'collecte_incrementale/etat.json'
+        chevaux = {
+            'j': {'sync': 'A_FAIRE', 'engagement': '2026-11-17_R3C1'},
+            'demain': {'sync': 'A_FAIRE', 'engagement': '2026-11-18_R3C1'},
+            'stock': {'sync': 'A_FAIRE', 'engagement': '2026-11-01_R3C1'},
+            'differe': {'sync': 'A_FAIRE', 'engagement': '2026-11-17_R3C2',
+                        'prochaine_sync_utc': (self.now + timedelta(hours=1)).isoformat()},
+        }
+        e.sauver(queue, {'chevaux': chevaux})
+        with patch.dict('os.environ', {'PMU_SHEETS_TAILLE_LOT_PUBLICATION': '2'}):
+            plan = e.plan_collecte(self.cache, self.now, independante=True)
+            self.assertEqual(plan['motif'], 'PUBLICATION_GENY_J_J1_PRIORITAIRE')
+            self.assertEqual(plan['captures_j_j1_a_publier'], 2)
+            self.assertFalse(plan['geny'])
+            self.assertTrue(e.plan_collecte(self.cache, self.now)['geny'])
+            del chevaux['demain']
+            e.sauver(queue, {'chevaux': chevaux})
+            self.assertTrue(e.plan_collecte(self.cache, self.now, independante=True)['geny'])
 
     def test_tick_leger_puis_cycle_global_par_45_minutes(self):
         self.assertEqual(e.planifier(self.cache,self.now)['mode'],'ATTENTE')
