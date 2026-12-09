@@ -546,8 +546,8 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
 
 
 def suspendre_geny(cache, state, stamp, code, reprise_serveur=None):
-    from .echeances_production import pause_geny_active
-    deadline = stamp + timedelta(minutes=30)
+    from .echeances_production import PAUSE_GLOBALE_GENY, pause_geny_active
+    deadline = stamp + PAUSE_GLOBALE_GENY
     current = pause_geny_active(cache, stamp)
     serveur = instant(reprise_serveur)
     reprise = max(deadline, current or deadline, serveur or deadline)

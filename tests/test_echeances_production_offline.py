@@ -149,9 +149,10 @@ class EcheancesTests(unittest.TestCase):
                 self.assertTrue(active['executer'])
                 self.assertFalse(active['geny'])
                 self.assertEqual(active['prochain_acces_geny_utc'],
-                                 (now + timedelta(minutes=30)).isoformat())
+                                 (now + timedelta(minutes=20)).isoformat())
                 self.assertEqual(active['cooldown_geny']['etat'], 'ACTIF')
-                expired = e.plan_collecte(self.cache, now + timedelta(minutes=30), nocturne=True)
+                self.assertFalse(e.plan_collecte(self.cache, now + timedelta(minutes=19, seconds=59), nocturne=True)['geny'])
+                expired = e.plan_collecte(self.cache, now + timedelta(minutes=20), nocturne=True)
                 self.assertTrue(expired['executer'])
                 self.assertTrue(expired['geny'])
                 self.assertNotIn('prochain_acces_geny_utc', expired)

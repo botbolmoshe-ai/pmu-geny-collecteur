@@ -87,7 +87,7 @@ class ResolutionCoursesTests(unittest.TestCase):
         self.assertTrue(self.run_passage(refused))
         journal = inc.lire(self.cache/'etat_persistant.json')
         self.assertEqual(journal['dernier_blocage_geny']['code'], '403')
-        self.assertEqual(inc.instant(self.state['prochain_acces_geny_utc']), self.now+timedelta(minutes=30))
+        self.assertEqual(inc.instant(self.state['prochain_acces_geny_utc']), self.now+timedelta(minutes=20))
         self.assertFalse(self.run_passage(refused, stop=lambda: 'COOLDOWN_GENY_GLOBAL'))
         others = [self.course(n, [f'Cheval {n}']) for n in range(2, 14)]
         self.assertFalse(self.run_passage(refused))

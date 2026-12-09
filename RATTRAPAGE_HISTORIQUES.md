@@ -105,7 +105,8 @@ date de la capture. Les revalidations d'archives ont leurs propres compteurs
 
 Un sous-processus déjà commencé peut terminer après le budget ; sa limite reste
 240 secondes. Les 403/429 activent la
-pause partagée de 30 minutes ; aucun accès n'est contourné. Les autres échecs
+pause partagée d’au moins 20 minutes, prolongée si Geny indique une reprise
+plus tardive. Les autres échecs
 conservent un motif et une prochaine tentative après six heures.
 
 La nuit, le workflow 03 reprend d’abord la file du workflow 02 si des carrières

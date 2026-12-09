@@ -304,7 +304,7 @@ class RepriseTests(unittest.TestCase):
                     pause = etat_cooldown_geny(self.cache, at)
                     self.assertTrue(pause['actif'])
                     self.assertEqual(pause['dernier_incident']['code'], code)
-                    self.assertEqual(pause['echeance_utc'], (at + timedelta(minutes=30)).isoformat())
+                    self.assertEqual(pause['echeance_utc'], (at + timedelta(minutes=20)).isoformat())
                     self.assertEqual(refouled['collecte_tentee_utc'], at.isoformat())
                     self.assertEqual(refouled['derniere_acquisition_validee_utc'], stamp)
                     inc.run(self.cache, mode='rattrapage', collect=collect)
