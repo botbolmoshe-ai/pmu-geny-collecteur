@@ -159,8 +159,28 @@ async def index():
         with body:
             try:
                 data, loaded = await registry(force)
-            except Exception:
-                ui.label('Registre inaccessible. Vérifier les variables Render et les droits Google Sheets.').classes('text-red-700')
+            except Exception as exc:
+                status = getattr(getattr(exc, 'response', None), 'status_code', None)
+                if isinstance(exc, tomllib.TOMLDecodeError):
+                    reason = 'Format TOML invalide : recopier le bloc [google_service_account] complet.'
+                elif isinstance(exc, json.JSONDecodeError):
+                    reason = 'Format JSON du compte de service invalide.'
+                elif isinstance(exc, KeyError) and not os.environ.get('GOOGLE_SHEETS_SERVICE_ACCOUNT_TOML') and not os.environ.get('GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON'):
+                    reason = 'Variable du compte de service Google absente.'
+                elif status == 403:
+                    reason = 'Google Sheets HTTP 403 : vérifier le partage du registre avec le compte de service et activation API.'
+                elif status == 404:
+                    reason = 'Google Sheets HTTP 404 : vérifier identifiant et partage du registre.'
+                elif status == 400:
+                    reason = 'Google Sheets HTTP 400 : vérifier les noms des onglets et identifiant du registre.'
+                elif type(exc).__name__ in ('MalformedError', 'ValueError', 'DefaultCredentialsError'):
+                    reason = 'Configuration du compte de service ou clé privée invalide.'
+                elif type(exc).__name__ == 'RefreshError':
+                    reason = 'Authentification Google refusée : vérifier la validité du compte de service et de sa clé.'
+                else:
+                    reason = 'Erreur technique : ' + type(exc).__name__ + (f' (HTTP {status})' if status else '')
+                print('Google Sheets diagnostic:', reason, flush=True)
+                ui.label(reason).classes('text-red-700')
                 return
             rows = data[TABS[0]]
             hips = sorted({r.get('Hippodrome') for r in rows if day_of(r.get('Date')) == state['day'] and r.get('Hippodrome')})
