@@ -61583,7 +61583,7 @@
         "PMU:2026-11-15_R4C5"
       ],
       "engagement": "2026-11-15_R4C5",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "numero": "3",
@@ -61595,7 +61595,7 @@
       "course_url": "",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "erreur": "",
       "dernier_echec_collecte": {
         "utc": "2026-12-04T23:48:01.165123+00:00",
         "statut": "RECHERCHE_GENY_NON_AUTORISEE",
@@ -61614,7 +61614,32 @@
       "nombre_performances": 20,
       "historique_complet_au_utc": "2026-12-09T07:27:09.869835+00:00",
       "partant_course_passee": true,
-      "prochain_essai_utc": "2026-12-11T23:48:01.165108+00:00"
+      "prochain_essai_utc": "2026-12-11T23:48:01.165108+00:00",
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 0,
+          "cellules_actualisees": 0,
+          "lignes_source": 20,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 0,
+            "lignes_avant": 104636,
+            "cles_avant": 104636,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 10464,
+            "import_initial_explicite": false,
+            "lignes_attendues": 104636,
+            "lignes_apres": 104636,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-09T20:59:15.984187+00:00",
+      "rattrapage_complet_au_utc": "2026-12-09T07:27:09.869835+00:00",
+      "ajouts_confirmes": 0
     },
     "contexte:861f198cecc3c7860b0dcc37": {
       "nom": "MAESTRO TEJY",
@@ -86209,7 +86234,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C5",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C5",
@@ -86222,7 +86247,6 @@
       "course_url": "",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "prochain_essai_utc": "2026-12-11T23:48:01.165108+00:00",
       "id": "2832520",
       "geny": {
         "id": "2832520",
@@ -86234,7 +86258,10 @@
       "historique_complet_au_utc": "2026-12-09T07:27:09.869835+00:00",
       "cible_equivalente_a": "contexte:6cdf1c0f5b9730c1a826b86a",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:6cdf1c0f5b9730c1a826b86a"
+      "autre_contexte_meme_nom": "contexte:6cdf1c0f5b9730c1a826b86a",
+      "rattrapage_complet_au_utc": "2026-12-09T07:27:09.869835+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:e3ad807803c78a74cb65a70d": {
       "nom": "MAESTRO TEJY",
@@ -126224,12 +126251,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2507,
-    "cibles_restantes": 77,
+    "cibles_completees": 2509,
+    "cibles_restantes": 75,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 50,
+    "travaux_distincts_restants": 49,
     "historiques_ferrures_a_completer": 2,
-    "carrieres_distinctes_a_completer": 48,
+    "carrieres_distinctes_a_completer": 47,
     "identifiants_sans_carriere_complete": 9,
     "contextes_distincts_sans_identifiant": 38,
     "noms_distincts_sans_identifiant": 38,
@@ -126237,7 +126264,7 @@
     "identites_non_resolues": 63,
     "liens_a_resoudre": 61,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 2,
+    "synchronisations_en_attente": 0,
     "ajouts_confirmes": 29681,
     "tentatives_collecte": 0,
     "captures_validees": 0,
@@ -126246,7 +126273,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-09T20:58:09.262997+00:00",
-  "maj_utc": "2026-12-09T20:58:36.258681+00:00",
+  "maj_utc": "2026-12-09T20:59:16.014297+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -128364,10 +128391,10 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-09T20:58:09.262997+00:00",
-    "controle_utc": "2026-12-09T20:58:36.258681+00:00",
+    "controle_utc": "2026-12-09T20:59:16.014297+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
-    "chevaux_confirmes_sheets": 0,
+    "chevaux_confirmes_sheets": 1,
     "performances_ajoutees_et_confirmees_sheets": 0,
     "requetes_http_geny": 0,
     "requetes_geny_par_ressource": {},
@@ -128377,7 +128404,7 @@
     "duree_acces_geny_secondes": 0.0,
     "refus_sans_validation": 12,
     "carrieres_validees_par_heure_cycle": 0.0,
-    "carrieres_publiees_par_heure_cycle": 0.0,
+    "carrieres_publiees_par_heure_cycle": 53.93,
     "refus_geny": {
       "403": 0,
       "429": 0
