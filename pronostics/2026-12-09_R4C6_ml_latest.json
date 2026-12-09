@@ -1,16 +1,16 @@
 {
   "date": "2026-12-09",
   "course": "R4C6",
-  "calcul_utc": "2026-12-09T11:00:27.099947+00:00",
-  "depart": "2026-12-09T19:15:00+01:00",
-  "donnees_observees_utc": "2026-12-09T10:59:39.530200+00:00",
-  "modele": "regression_logistique",
+  "calcul_utc": "2026-12-09T18:10:38.529623+00:00",
+  "depart": "2026-12-09T19:17:00+01:00",
+  "donnees_observees_utc": "2026-12-09T18:10:34.069451+00:00",
+  "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-08T17:34:55.496093+00:00",
-  "dernier_label_entrainement_utc": "2026-12-08T17:33:18.197479+00:00",
-  "empreinte_modele": "fd7bff15764318376afae5af7de895d46bdf812996e57b9b39b0b34520c58385",
+  "entrainement_utc": "2026-12-09T17:34:45.869861+00:00",
+  "dernier_label_entrainement_utc": "2026-12-09T17:33:34.457170+00:00",
+  "empreinte_modele": "6042b8d6972c276ea8c28ed2bd0a7ba8da598f948e36bf1b0b9e8324d394cb8c",
   "features_schema": "pmu-podium-actif-v1",
   "variables_modele": [
     "courses_30j",
@@ -129,8 +129,8 @@
     "forme_geny_meme_depart": 0,
     "sorties_geny_meme_depart": 0,
     "recul_depart_m": 15,
-    "est_crack": 12,
-    "est_haut_potentiel": 12,
+    "est_crack": 14,
+    "est_haut_potentiel": 14,
     "sorties_geny_comparables_120j": 15,
     "ferrures_historiques_comparees": 15
   },
@@ -500,6 +500,8 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.4211,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
         "geny_forme_tandem": 1.25,
         "geny_forme_niveau": 0.0,
@@ -1100,6 +1102,8 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 2.0789,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
         "geny_forme_niveau": 0.0,
         "forme_ferrure_neutre": 2.1011,
@@ -1640,114 +1644,114 @@
   ],
   "top3": [
     {
-      "numero": 3,
-      "nom": "LATINO",
-      "cheval_id": "2805831",
-      "score_non_calibre": 0.68585
-    },
-    {
-      "numero": 11,
-      "nom": "LA RAMEE",
-      "cheval_id": "2819870",
-      "score_non_calibre": 0.62193
-    },
-    {
       "numero": 12,
       "nom": "L'ESPOIR DES BAUX",
       "cheval_id": "2802331",
-      "score_non_calibre": 0.61573
-    }
-  ],
-  "classement_complet": [
+      "score_non_calibre": 0.37106
+    },
     {
       "numero": 3,
       "nom": "LATINO",
       "cheval_id": "2805831",
-      "score_non_calibre": 0.68585
-    },
-    {
-      "numero": 11,
-      "nom": "LA RAMEE",
-      "cheval_id": "2819870",
-      "score_non_calibre": 0.62193
-    },
-    {
-      "numero": 12,
-      "nom": "L'ESPOIR DES BAUX",
-      "cheval_id": "2802331",
-      "score_non_calibre": 0.61573
+      "score_non_calibre": 0.31695
     },
     {
       "numero": 5,
       "nom": "LINEA DE CRENNES",
       "cheval_id": "2793714",
-      "score_non_calibre": 0.61184
+      "score_non_calibre": 0.28661
+    }
+  ],
+  "classement_complet": [
+    {
+      "numero": 12,
+      "nom": "L'ESPOIR DES BAUX",
+      "cheval_id": "2802331",
+      "score_non_calibre": 0.37106
     },
     {
-      "numero": 2,
-      "nom": "LEXO JELOCA",
-      "cheval_id": "2819807",
-      "score_non_calibre": 0.55349
+      "numero": 3,
+      "nom": "LATINO",
+      "cheval_id": "2805831",
+      "score_non_calibre": 0.31695
     },
     {
-      "numero": 14,
-      "nom": "LOLLIPOP THE BEST",
-      "cheval_id": "2812323",
-      "score_non_calibre": 0.54901
-    },
-    {
-      "numero": 13,
-      "nom": "LE MAGNIFIQUE DJOC",
-      "cheval_id": "2799556",
-      "score_non_calibre": 0.52785
-    },
-    {
-      "numero": 10,
-      "nom": "LOVAT",
-      "cheval_id": "2810508",
-      "score_non_calibre": 0.48092
+      "numero": 5,
+      "nom": "LINEA DE CRENNES",
+      "cheval_id": "2793714",
+      "score_non_calibre": 0.28661
     },
     {
       "numero": 9,
       "nom": "LUDO DES LUCAS",
       "cheval_id": "2797389",
-      "score_non_calibre": 0.45225
+      "score_non_calibre": 0.28344
+    },
+    {
+      "numero": 2,
+      "nom": "LEXO JELOCA",
+      "cheval_id": "2819807",
+      "score_non_calibre": 0.28166
+    },
+    {
+      "numero": 11,
+      "nom": "LA RAMEE",
+      "cheval_id": "2819870",
+      "score_non_calibre": 0.26944
     },
     {
       "numero": 15,
       "nom": "LE POULIGUEN",
       "cheval_id": "2821364",
-      "score_non_calibre": 0.42559
+      "score_non_calibre": 0.26422
     },
     {
-      "numero": 6,
-      "nom": "LOUNA CHIC",
-      "cheval_id": "2794289",
-      "score_non_calibre": 0.40783
+      "numero": 10,
+      "nom": "LOVAT",
+      "cheval_id": "2810508",
+      "score_non_calibre": 0.23424
     },
     {
       "numero": 4,
       "nom": "LOVELY GIRL ELGE",
       "cheval_id": "2782017",
-      "score_non_calibre": 0.40331
+      "score_non_calibre": 0.17093
     },
     {
-      "numero": 8,
-      "nom": "LOULOU DU SABLIER",
-      "cheval_id": "2837256",
-      "score_non_calibre": 0.3678
+      "numero": 14,
+      "nom": "LOLLIPOP THE BEST",
+      "cheval_id": "2812323",
+      "score_non_calibre": 0.15394
     },
     {
-      "numero": 1,
-      "nom": "LAIOS JULRY",
-      "cheval_id": "2803311",
-      "score_non_calibre": 0.31688
+      "numero": 13,
+      "nom": "LE MAGNIFIQUE DJOC",
+      "cheval_id": "2799556",
+      "score_non_calibre": 0.14442
     },
     {
       "numero": 7,
       "nom": "LEYLI DE LA VALLEE",
       "cheval_id": "2804654",
-      "score_non_calibre": 0.28458
+      "score_non_calibre": 0.11882
+    },
+    {
+      "numero": 1,
+      "nom": "LAIOS JULRY",
+      "cheval_id": "2803311",
+      "score_non_calibre": 0.10305
+    },
+    {
+      "numero": 6,
+      "nom": "LOUNA CHIC",
+      "cheval_id": "2794289",
+      "score_non_calibre": 0.09204
+    },
+    {
+      "numero": 8,
+      "nom": "LOULOU DU SABLIER",
+      "cheval_id": "2837256",
+      "score_non_calibre": 0.09163
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."
