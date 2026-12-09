@@ -12,6 +12,7 @@ from collections import defaultdict
 from google.oauth2.service_account import Credentials
 from google.auth.transport.requests import AuthorizedSession
 from nicegui import app, ui
+from performance import METHODS, evaluate, metrics, common
 
 PARIS = ZoneInfo('Europe/Paris')
 UTC = timezone.utc
@@ -137,7 +138,7 @@ async def index():
             ui.button('Connexion', on_click=login).classes('w-full')
             pwd.on('keydown.enter', login)
         return
-    state = {'page': 'Accueil', 'day': datetime.now(PARIS).date().isoformat(), 'hip': 'Tous', 'race': None}
+    state = {'page': 'Accueil', 'day': datetime.now(PARIS).date().isoformat(), 'hip': 'Tous', 'race': None, 'perf_days': '30', 'perf_hip': 'Tous', 'perf_jalon': 'Tous', 'perf_scope': 'Commun disponible'}
     methods = ('Direct','ML','Hybride','Cotes')
     with ui.header().classes('items-center justify-between bg-slate-900 text-white'):
         ui.button(icon='menu', on_click=lambda: drawer.toggle()).props('flat color=white')
@@ -156,7 +157,7 @@ async def index():
         state.update(hip=e.value, race=None)
         await render()
     with ui.left_drawer(value=False).classes('bg-slate-50') as drawer:
-        for name in ('Accueil','Courses','Prévisions','Résultats','Cracks & potentiels','Data Quality'):
+        for name in ('Accueil','Courses','Prévisions','Résultats','Performance','Cracks & potentiels','Data Quality'):
             async def nav(n=name):
                 await set_page(n)
             ui.button(name, on_click=nav).props('flat align=left').classes('w-full')
@@ -258,6 +259,60 @@ async def index():
             elif state['page'] == 'Résultats':
                 selected = [r for r in data[TABS[1]] if day_of(r.get('Date')) == state['day'] and (state['hip']=='Tous' or r.get('Hippodrome')==state['hip'])]
                 table(selected,['Course R/C','Hippodrome','Arrivée · N° officiels','TOP3 direct · Chevaux','TOP3 ML · Chevaux','Évaluation · Conclusion'])
+            elif state['page'] == 'Performance':
+                end = datetime.fromisoformat(state['day']).date()
+                start = end - timedelta(days=int(state['perf_days'])-1)
+                ui.label(f'Période : {start:%d/%m/%Y} – {end:%d/%m/%Y} · Trot attelé P1/P2').classes('font-bold')
+                ui.label('Résultats officiels et sélections pré-départ conservées. Les cotes peuvent provenir d’un relevé plus proche du départ que le jalon Direct/ML.').classes('text-sm text-grey')
+                async def perf_change(field, e):
+                    state[field] = e.value
+                    await render()
+                all_hips = ['Tous'] + sorted({r.get('Hippodrome') for r in data[TABS[1]] if r.get('Hippodrome')})
+                with ui.row().classes('w-full items-center'):
+                    ui.select({'7':'7 jours','30':'30 jours','60':'60 jours','90':'90 jours','365':'365 jours'}, value=state['perf_days'], label='Période', on_change=lambda e: perf_change('perf_days', e)).classes('w-36')
+                    ui.select(all_hips, value=state['perf_hip'], label='Hippodrome performance', on_change=lambda e: perf_change('perf_hip', e)).classes('min-w-40 grow')
+                    ui.select(['Tous','H-3','H-2'], value=state['perf_jalon'], label='Jalon Direct/ML', on_change=lambda e: perf_change('perf_jalon', e)).classes('w-36')
+                    ui.select(['Commun disponible','Commun 4 modèles','Individuel'], value=state['perf_scope'], label='Comparaison', on_change=lambda e: perf_change('perf_scope', e)).classes('min-w-48')
+                eligible = evaluate(data[TABS[1]], rows, start.isoformat(), end.isoformat(), state['perf_hip'], state['perf_jalon'])
+                available = [m for m in METHODS if any(m in r for r in eligible)]
+                scope = state['perf_scope']
+                compared = list(METHODS) if scope == 'Commun 4 modèles' else available
+                sample = common(eligible, compared) if compared and scope != 'Individuel' else eligible
+                ui.label(f'{len(eligible)} courses évaluées · {len(sample)} dans le périmètre affiché · {", ".join(compared) or "aucun modèle disponible"}').classes('text-sm')
+                if not any('Hybride' in r for r in eligible):
+                    ui.label('Hybride : aucune prévision certifiée publiée. Pas de score reconstitué après course.').classes('text-amber-800')
+                colors = {'Cotes':'#64748b','Direct':'#2563eb','ML':'#059669','Hybride':'#9333ea'}
+                with ui.row().classes('w-full gap-3'):
+                    for m in METHODS:
+                        k = metrics(sample,m)
+                        total = metrics(eligible,m)['n']
+                        with ui.card().classes('grow min-w-40'):
+                            ui.label('TOP3 '+m).classes('font-bold').style(f'color:{colors[m]}')
+                            ui.label(f"{k['mean']:.2f} / 3" if k['n'] else 'N/D').classes('text-2xl font-bold')
+                            ui.label(f"{k['n']} courses · {total} disponibles").classes('text-xs')
+                            if k['n']:
+                                ui.label(f"≥2/3 : {k['two']:.1f}% · 3/3 : {k['three']:.1f}%").classes('text-sm')
+                dates = sorted({r['date'] for r in sample})
+                series = []
+                for m in METHODS:
+                    if not any(m in r for r in sample):
+                        continue
+                    values = []
+                    for d in dates:
+                        k = metrics([r for r in sample if r['date']<=d],m)
+                        values.append(round(k['mean'],3) if k['n'] else None)
+                    series.append({'name':m,'type':'line','data':values,'connectNulls':False,'itemStyle':{'color':colors[m]}})
+                if series:
+                    ui.label('Évolution cumulée — chevaux retrouvés par course').classes('text-lg font-bold')
+                    ui.echart({'tooltip':{'trigger':'axis'},'legend':{'bottom':0},'grid':{'left':45,'right':20,'bottom':70},'xAxis':{'type':'category','data':dates},'yAxis':{'type':'value','min':0,'max':3},'series':series}).classes('w-full h-72')
+                    ui.label('Répartition des scores par modèle').classes('text-lg font-bold')
+                    ui.echart({'tooltip':{'trigger':'axis'},'legend':{'bottom':0},'grid':{'left':50,'right':20,'bottom':55},'xAxis':{'type':'category','data':['0/3','1/3','2/3','3/3']},'yAxis':{'type':'value','name':'Courses'},'series':[{'name':m,'type':'bar','data':metrics(sample,m)['distribution'],'itemStyle':{'color':colors[m]}} for m in METHODS if metrics(sample,m)['n']]}).classes('w-full h-64')
+                if scope == 'Individuel':
+                    ui.label('Attention : échantillons différents, classement des modèles non comparable.').classes('text-amber-800')
+                elif 'Cotes' in compared:
+                    ui.label('Comparaison sur les mêmes courses, mais pas nécessairement au même instant de capture des cotes.').classes('text-amber-800')
+                ui.label('Détail par course').classes('text-lg font-bold')
+                table([{**r, **{m:r.get(m,'N/D') for m in METHODS}} for r in reversed(sample)], ['date','hip','course','jalon','arrivee',*METHODS])
             elif state['page'] == 'Cracks & potentiels':
                 table([r for g in groups.values() for r in g if any(p in str(r.get('Profil du cheval','')) for p in ('Crack','Haut potentiel'))],['Course R/C','Hippodrome','N°','Cheval','Profil du cheval','Profil · Indices'])
             else:
