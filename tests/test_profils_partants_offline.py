@@ -97,6 +97,35 @@ class TestProfils(unittest.TestCase):
         sorties = sorties_verifiees(COURSE, liaison(doc), NOW)
         self.assertIsNotNone(detecter_haut_potentiel(sorties, 5))
 
+    def test_carriere_longue_et_repos(self):
+        doc = historique(True)
+        for i, sortie in enumerate(doc['performances']):
+            sortie['date'] = (date.fromisoformat(COURSE['date'])
+                              - timedelta(days=500 + 40 * i)).isoformat()
+        sorties = sorties_verifiees(COURSE, liaison(doc), NOW)
+        self.assertEqual(len(sorties), 6)
+        self.assertIsNotNone(detecter_crack(sorties, 250_000))
+        self.assertIsNotNone(detecter_haut_potentiel(sorties, 5))
+        signal = evaluer_profils(COURSE, liaison(doc),
+            {'nom': 'Cheval', 'statut_np': 'PARTANT', 'age_ans': 5,
+             'gains_euros': 250_000}, NOW)
+        self.assertTrue(signal['rentree_apres_pause'])
+        self.assertEqual(signal['jours_depuis_derniere_sortie'], 500)
+        self.assertEqual(signal['profondeur_observee_jours'], 700)
+
+    def test_limites_fenetres_distinctes(self):
+        doc = historique(True)
+        for i, sortie in enumerate(doc['performances']):
+            sortie['date'] = (date.fromisoformat(COURSE['date'])
+                              - timedelta(days=800 + 40 * i)).isoformat()
+        sorties = sorties_verifiees(COURSE, liaison(doc), NOW)
+        self.assertEqual(len(sorties), 6)
+        self.assertIsNotNone(detecter_crack(sorties, 250_000))
+        self.assertIsNone(detecter_haut_potentiel(sorties, 5))
+        doc['performances'].append({**doc['performances'][0],
+            'date': (date.fromisoformat(COURSE['date']) - timedelta(days=1096)).isoformat()})
+        self.assertEqual(len(sorties_verifiees(COURSE, liaison(doc), NOW)), 6)
+
     def test_fuite_temporelle_et_discipline(self):
         doc = historique(True)
         for champ, valeur in (('extrait_utc', '2026-11-18T10:01:00+00:00'),
@@ -156,7 +185,7 @@ class TestProfils(unittest.TestCase):
                 calculer(cache, COURSE, {'participants': chevaux}, NOW)
                 doc = lire(fichier_direct)
                 self.assertEqual([h['numero'] for h in doc['top3']], [4, 3, 1])
-                self.assertEqual(doc['version_profils'], 'trot-attele-v3')
+                self.assertEqual(doc['version_profils'], 'trot-attele-v4')
                 self.assertEqual(doc['profils_partants']['4']['gains_carriere_euros'], 250_000)
                 signal = doc['profils_partants']['4']
                 self.assertIs(signal['est_crack'], True)
