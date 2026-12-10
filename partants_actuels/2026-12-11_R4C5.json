@@ -1,0 +1,507 @@
+{
+  "date": "2026-12-11",
+  "course": "R4C5",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NOUCHKA DU PARC",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 207500,
+        "gainsVictoires": 0,
+        "gainsPlace": 207500,
+        "gainsAnneeEnCours": 207500,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NEMESIS VICI",
+      "deferre": "PROTEGE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 357500,
+        "gainsVictoires": 0,
+        "gainsPlace": 357500,
+        "gainsAnneeEnCours": 357500,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NADIA DU PARC",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 636000,
+        "gainsVictoires": 0,
+        "gainsPlace": 636000,
+        "gainsAnneeEnCours": 636000,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-10T06:05:47.848546+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NOUCHKA DU PARC-BASQUINE DARCHE-TONKIN DE BELLOUET",
+      "driver_jockey": "B. DANIELO",
+      "entraineur": "Mlle Estelle BRIALLON",
+      "proprietaire": "Mlle Estelle BRIALLON",
+      "musique_pmu": "Da5a7a9a5a7a6a6a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 2075.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "nom": "NOUCHKA DU PARC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NEMESIS VICI-CYNTHIA VICI-FIFTY KALOUMA",
+      "driver_jockey": "CHRISTOPHER CORBINEAU",
+      "entraineur": "F. LEDOUX",
+      "proprietaire": "Mme Célia FOUCHER",
+      "ferrure": "P4",
+      "musique_pmu": "5a8aDaDa6a4aDa4aDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 3575.0,
+      "nom": "NEMESIS VICI",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NADIA DU PARC-CETANE DU LOUVET-THEO JOSSELYN",
+      "driver_jockey": "ADRIEN BLANDIN",
+      "entraineur": "F. BLANDIN",
+      "proprietaire": "Ecurie Franck BLANDIN",
+      "musique_pmu": "2a0a7a8a9aDaDm5mDmDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 6360.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "nom": "NADIA DU PARC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NUIT SAUVAGE-THETIS DE VAUJOURS-HOHNECK",
+      "driver_jockey": "A. REBECHE",
+      "entraineur": "H.E. BONDO",
+      "proprietaire": "WE DO STRATEGY APS",
+      "musique_pmu": "Da1a5aDaDa5aDa7a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 7655.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "nom": "NUIT SAUVAGE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NEW LIFE CHARDET-VALINKA DE CHARDET-FAIRPLAY D'URZY",
+      "driver_jockey": "PH. DAUGEARD",
+      "entraineur": "PH. DAUGEARD",
+      "proprietaire": "Mme L. ADELINE DAUGEARD",
+      "musique_pmu": "7a7a7a4a1a3a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 9670.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "nom": "NEW LIFE CHARDET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NUIT DE FOLIE-DIOLIDA DE CELLAND-ALDO DES CHAMPS",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "A. RIPOLL RIGO",
+      "proprietaire": "J. COTTEL",
+      "ferrure": "PA",
+      "musique_pmu": "DaDaDa7a1a3aDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 9960.0,
+      "nom": "NUIT DE FOLIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NAVIGA DU RIB-RIVIGA DU RIB-FACE TIME BOURBON",
+      "driver_jockey": "N. PERRON",
+      "entraineur": "JOEL HALLAIS",
+      "proprietaire": "Ecurie RIB",
+      "musique_pmu": "1a3aDa(25)0a3a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 10110.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "nom": "NAVIGA DU RIB",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NAUSICAA PRIORY-VAGUE-DOBERMAN",
+      "driver_jockey": "K. DAVID",
+      "entraineur": "L.M. DAVID",
+      "proprietaire": "Mme Christelle J. DAVID",
+      "ferrure": "PA",
+      "musique_pmu": "5a1a4a0a5a5aDa5a(25)7a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 10610.0,
+      "nom": "NAUSICAA PRIORY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NANOU DE PADD-VITA DE PADD-NIKY",
+      "driver_jockey": "M. MONACO",
+      "entraineur": "M. MONACO",
+      "proprietaire": "Ecurie Philippe DAVID",
+      "musique_pmu": "Da5a1a7aDa2aDmDaDaDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 10645.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "nom": "NANOU DE PADD",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NYX DES BERTHES-SECRET NIGHT-GOSPEL PAT",
+      "driver_jockey": "D. BROHIER",
+      "entraineur": "D. BROHIER",
+      "proprietaire": "A. UNTERREINER",
+      "musique_pmu": "4a2a1a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 11040.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "nom": "NYX DES BERTHES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NOT GIVE UP GARDEN-DIVA DU GARDEN-ETONNANT",
+      "driver_jockey": "G. BLANDIN",
+      "entraineur": "Mlle Océane HERBINIERE",
+      "proprietaire": "Mlle Océane HERBINIERE",
+      "musique_pmu": "3mDa9a2a3aDa3a6a6a5a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 11050.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "nom": "NOT GIVE UP GARDEN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NEWJOY REVERIE-VISAYA SOMOLLI-GANAY DE BANVILLE",
+      "driver_jockey": "S. HOUYVET",
+      "entraineur": "S. HOUYVET",
+      "proprietaire": "Ecurie Sébastien HOUYVET",
+      "ferrure": "PA",
+      "musique_pmu": "3a4aDa2a7a4a4a5a(25)7a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 11135.0,
+      "nom": "NEWJOY REVERIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "NINA CHARENTAISE-STAR CHARENTAISE-UN CHARME FOU",
+      "driver_jockey": "A. VOISIN",
+      "entraineur": "E. VARIN",
+      "proprietaire": "Ecurie Régis MAURICE",
+      "ferrure": "P4",
+      "musique_pmu": "Dm6a9aDm7aDa5a2aDa6a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 11555.0,
+      "nom": "NINA CHARENTAISE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "NEIGE DE CHAMPIGNY-GRACE DE CHAMPIGNY-DJANGO RIFF",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "S. BOURLIER",
+      "proprietaire": "C. BOURDOUX",
+      "ferrure": "P4",
+      "musique_pmu": "1a2a(25)3a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 11990.0,
+      "nom": "NEIGE DE CHAMPIGNY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+        "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C5/participants",
+          "capture_utc": "2026-12-10T06:05:47.848546+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

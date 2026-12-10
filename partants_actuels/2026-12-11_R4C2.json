@@ -1,0 +1,553 @@
+{
+  "date": "2026-12-11",
+  "course": "R4C2",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "LUDO DU VEILLEROT",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 1464000,
+        "gainsVictoires": 0,
+        "gainsPlace": 1464000,
+        "gainsAnneeEnCours": 736000,
+        "gainsAnneePrecedente": 475000
+      }
+    },
+    {
+      "nom": "LEOPOLD DU BANNEY",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 3604000,
+        "gainsVictoires": 2632500,
+        "gainsPlace": 971500,
+        "gainsAnneeEnCours": 1653500,
+        "gainsAnneePrecedente": 1739000
+      }
+    },
+    {
+      "nom": "LORD DE FONTAINE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 3726000,
+        "gainsVictoires": 2767500,
+        "gainsPlace": 958500,
+        "gainsAnneeEnCours": 1076000,
+        "gainsAnneePrecedente": 1812500
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-10T06:05:27.079211+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "LUDO DU VEILLEROT-BRIOSA TEJY-ARPENT D'OSTAL",
+      "driver_jockey": "B. GALLON",
+      "entraineur": "B. GALLON",
+      "proprietaire": "B. GALLON",
+      "musique_pmu": "0a0a7a2a6aDa3a8a5a(25)",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 14640.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "nom": "LUDO DU VEILLEROT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "LEOPOLD DU BANNEY-AMORENA-BON COPAIN",
+      "driver_jockey": "R. SEVESTRE",
+      "entraineur": "R. SEVESTRE",
+      "proprietaire": "R. SEVESTRE",
+      "ferrure": "PA",
+      "musique_pmu": "0a0a8a4a1a0aDa9a7a5a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 36040.0,
+      "nom": "LEOPOLD DU BANNEY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "LORD DE FONTAINE-DESIRA DE VIVE-NICE LOVE",
+      "driver_jockey": "A. PACARY",
+      "entraineur": "A. PACARY",
+      "proprietaire": "A. PACARY",
+      "musique_pmu": "8a5a6a8a0a4a1a6aDa9a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 37260.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "nom": "LORD DE FONTAINE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "LE BEAU CIEL-QUELLE ACTION-ATLAS DE JOUDES",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "JEAN MORICE",
+      "proprietaire": "Mme J. MORICE",
+      "ferrure": "DP",
+      "musique_pmu": "4aDa8a7a1a5a1aDaDaDa",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 43230.0,
+      "nom": "LE BEAU CIEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "LOVE FEELING-VISION OF LOVE-FEELING CASH",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "S. BOURLIER",
+      "proprietaire": "Mme M. COMOLET",
+      "ferrure": "D4",
+      "musique_pmu": "5a2a9a4a3a3a1a6a0a(25)",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 44200.0,
+      "nom": "LOVE FEELING",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "LURISTAN-SAQUINA-COUP DE POKER",
+      "driver_jockey": "Y. LEBOURGEOIS",
+      "entraineur": "J. CONDETTE",
+      "proprietaire": "J. AUBREE",
+      "ferrure": "PA",
+      "musique_pmu": "6a1a1a3aDa7a9a9a5a4a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 44325.0,
+      "nom": "LURISTAN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "L'ECLAIR DE PLAY-FLAMME DE PLAY-DROLE DE JET",
+      "driver_jockey": "G. BLANDIN",
+      "entraineur": "F. BLANDIN",
+      "proprietaire": "Ecurie Franck BLANDIN",
+      "ferrure": "PA",
+      "musique_pmu": "0a0a0a6a3a5a4a3a0a2a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 45270.0,
+      "nom": "L'ECLAIR DE PLAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "LUTIN DE LA BASLE-CIA DE VILLENEUVE-VITTEL DE BREVOL",
+      "driver_jockey": "S. HARDY",
+      "entraineur": "S. HARDY",
+      "proprietaire": "Ecurie Sébastien HARDY",
+      "ferrure": "D4",
+      "musique_pmu": "3a3a2a5a7a6aDa9a9a0a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 45585.0,
+      "nom": "LUTIN DE LA BASLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "LE BIG JANJAN-ARYMA BLUE-FALCAO DE LAURMA",
+      "driver_jockey": "E. DE JESUS",
+      "entraineur": "S. LEBLOND",
+      "proprietaire": "Ecurie de LA FRENAIE",
+      "ferrure": "P4",
+      "musique_pmu": "8a3aDa3a2a3a5a9aDa8a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 45775.0,
+      "nom": "LE BIG JANJAN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "LAGON D'ORIENT-TOPAZE D'ORIENT-DOLLAR MACKER",
+      "driver_jockey": "F. LAMARE",
+      "entraineur": "F. LAMARE",
+      "proprietaire": "Mme M. DUJARDIN",
+      "ferrure": "DP",
+      "musique_pmu": "DmDm5m3mDm5m1m(25)8mDm",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 46225.0,
+      "nom": "LAGON D'ORIENT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "LAROUS-QUILABAMBA-BOCCADOR DE SIMM",
+      "driver_jockey": "PH. DAUGEARD",
+      "entraineur": "PH. DAUGEARD",
+      "proprietaire": "S. CHICHE",
+      "musique_pmu": "DaDa8aDaDa5a4a1a(25)5a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 46675.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "nom": "LAROUS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "LORD DU BUHOT-BEAUTE VERTE-EROS DU CHENE",
+      "driver_jockey": "J. GOSSELIN",
+      "entraineur": "J. GOSSELIN",
+      "proprietaire": "J. GOSSELIN",
+      "musique_pmu": "7a1a2a3a4aDaDaDa5aDa",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 46690.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "nom": "LORD DU BUHOT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "L'AIGLE PASS-CHEYENNE PASS-REACH DE VANDEL",
+      "driver_jockey": "ADRIEN BLANDIN",
+      "entraineur": "G. NION",
+      "proprietaire": "G. NION",
+      "ferrure": "D4",
+      "musique_pmu": "DaDm6aDaDa9a5aDa(25)2m",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 46745.0,
+      "nom": "L'AIGLE PASS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "LABORANTIN-TRUITE D'ASPE-COUP DE POKER",
+      "driver_jockey": "A.G. MAILLARD",
+      "entraineur": "A.G. MAILLARD",
+      "proprietaire": "Ecurie A.G. MAILLARD",
+      "ferrure": "DP/PA",
+      "musique_pmu": "8a7aDa7mDa7m7a8a7aDa",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 46855.0,
+      "nom": "LABORANTIN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "LORD THOMAS-VIOLINE DES LOUPS-URIEL SPEED",
+      "driver_jockey": "C. PARYS",
+      "entraineur": "Cédric PARYS",
+      "proprietaire": "M. SOULAS",
+      "ferrure": "DA",
+      "musique_pmu": "Da6a3a0a7a1aDa0a4a1a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 48565.0,
+      "nom": "LORD THOMAS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "16": {
+      "id_pmu": "L'EXPERT-EAU VIVE D'HAUFOR-ENINO DU POMMEREUX",
+      "driver_jockey": "C. CHENU",
+      "entraineur": "C. CHENU",
+      "proprietaire": "C. CHENU",
+      "ferrure": "D4",
+      "musique_pmu": "0a8a(25)2mDa2aDa5a3aDa",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 48790.0,
+      "nom": "L'EXPERT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+        "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026/R4/C2/participants",
+          "capture_utc": "2026-12-10T06:05:27.079211+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
