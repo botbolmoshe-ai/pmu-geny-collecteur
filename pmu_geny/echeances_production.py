@@ -159,19 +159,24 @@ def reunions_du_jour(cache, day, *, programme=None, inventaire=None):
 
 
 DEBUT_COLLECTE_GENY_JOUR = 6
-FIN_COLLECTE_GENY_JOUR = 23
+FIN_COLLECTE_GENY_JOUR = 24
+FIN_PRIORITE_GENY_JOUR = 23
 
 
 def creneau_nocturne(now):
     return not DEBUT_COLLECTE_GENY_JOUR <= now.astimezone(PARIS).hour < 21
 
 
+def creneau_w02(now):
+    return DEBUT_COLLECTE_GENY_JOUR <= now.astimezone(PARIS).hour < FIN_COLLECTE_GENY_JOUR
+
+
 def creneau_nocturne_geny(now):
-    return not DEBUT_COLLECTE_GENY_JOUR <= now.astimezone(PARIS).hour < FIN_COLLECTE_GENY_JOUR
+    return not DEBUT_COLLECTE_GENY_JOUR <= now.astimezone(PARIS).hour < FIN_PRIORITE_GENY_JOUR
 
 
 def hors_fenetre_jalons(now):
-    return not 7 <= now.astimezone(PARIS).hour < FIN_COLLECTE_GENY_JOUR
+    return not 7 <= now.astimezone(PARIS).hour < 23
 
 
 def echeances_en_fenetre(first):
@@ -437,7 +442,7 @@ def limite_collecte_nocturne(cache, now):
     local = now.astimezone(PARIS)
     if not creneau_nocturne_geny(now):
         return timedelta(), 'HORS_CRENEAU_NOCTURNE'
-    date_fin = local.date() + timedelta(days=int(local.hour >= FIN_COLLECTE_GENY_JOUR))
+    date_fin = local.date() + timedelta(days=int(local.hour >= FIN_PRIORITE_GENY_JOUR))
     fin = datetime.combine(date_fin, datetime.min.time(), PARIS).replace(hour=DEBUT_COLLECTE_GENY_JOUR)
     restant = fin.astimezone(timezone.utc) - now - MARGE_COLLECTE
     if restant <= timedelta():
