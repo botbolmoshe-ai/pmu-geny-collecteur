@@ -50,10 +50,10 @@
     "performances_revalidees": 3,
     "captures_ignorees": 8
   },
-  "passage_utc": "2026-12-09T20:58:09.262997+00:00",
-  "maj_utc": "2026-12-10T05:43:46.593169+00:00",
+  "passage_utc": "2026-12-10T23:05:21.821391+00:00",
+  "maj_utc": "2026-12-10T23:05:48.843116+00:00",
   "statut": "PARTIEL_REPRENABLE",
-  "priorite_collecte": "ENGAGEMENTS_JOUR",
+  "priorite_collecte": "STOCK_NOCTURNE",
   "sync_kpi": "OK",
   "bilan": {
     "cibles_inventoriees": 2584,
@@ -78,11 +78,11 @@
     "collectes_rejetees": 0
   },
   "collecte_cycle": {
-    "debut_utc": "2026-12-09T20:58:09.262997+00:00",
-    "controle_utc": "2026-12-09T21:00:13.794102+00:00",
+    "debut_utc": "2026-12-10T23:05:21.821391+00:00",
+    "controle_utc": "2026-12-10T23:05:48.843116+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
-    "chevaux_confirmes_sheets": 1,
+    "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
     "requetes_http_geny": 0,
     "requetes_geny_par_ressource": {},
@@ -90,9 +90,9 @@
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
     "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 12,
+    "refus_sans_validation": 14,
     "carrieres_validees_par_heure_cycle": 0.0,
-    "carrieres_publiees_par_heure_cycle": 28.91,
+    "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
       "429": 0
@@ -104,41 +104,40 @@
     "avis_geny_tentes": 0,
     "avis_geny_collectes": 0,
     "avis_geny_courses": {},
-    "prochain_acces_geny_utc": "2026-12-09T21:27:37.071637+00:00"
+    "prochain_acces_geny_utc": null
   },
-  "motif_fin_passage": "COOLDOWN",
   "lignes_historique_initiales": 15484,
   "dernier_controle_inventaire": {
-    "capture_utc": "2026-12-09T05:44:08.571035+00:00",
-    "lignes_historique": 101588,
+    "capture_utc": "2026-12-10T23:04:54.238471+00:00",
+    "lignes_historique": 104841,
     "controle": {
       "statut": "VALIDE",
       "phase": "APRES",
       "ajouts_prevus": 0,
-      "lignes_avant": 101588,
-      "cles_avant": 101588,
+      "lignes_avant": 104841,
+      "cles_avant": 104841,
       "doublons_valeurs_avant": 0,
       "cles_avec_variantes": 0,
-      "seuil_ajouts": 10159,
+      "seuil_ajouts": 10485,
       "import_initial_explicite": false,
-      "lignes_attendues": 101588,
-      "lignes_apres": 101588,
+      "lignes_attendues": 104841,
+      "lignes_apres": 104841,
       "doublons_valeurs_apres": 0,
       "motif": "COMPTAGES_ET_CLES_CONFORMES"
     }
   },
   "courses_passees_par_nom": {
-    "courses_avec_arrivee": 486,
+    "courses_avec_arrivee": 502,
     "courses_sans_liste_partants": 18,
     "participations_a_confirmer": 0,
     "bilan": {
-      "ABSENT_DE_LA_FILE": 2994,
+      "ABSENT_DE_LA_FILE": 3069,
       "A_REPRENDRE": 45,
-      "COMPLET": 1804,
+      "COMPLET": 1806,
       "FERRURES_A_COMPLETER": 2
     },
-    "noms_distincts": 4845,
-    "controle_utc": "2026-12-10T05:43:25.413485+00:00"
+    "noms_distincts": 4922,
+    "controle_utc": "2026-12-10T23:05:21.821391+00:00"
   },
   "cohortes": {
     "initiale": {
@@ -176,14 +175,14 @@
     "nouvelle_alerte": false
   },
   "cooldown_geny": {
-    "controle_utc": "2026-12-10T05:43:46.774273+00:00",
+    "controle_utc": "2026-12-10T23:05:48.951254+00:00",
     "dernier_incident": {
-      "utc": "2026-12-10T05:43:18.703202+00:00",
+      "utc": "2026-12-10T22:38:05.384013+00:00",
       "code": "403"
     },
-    "echeance_utc": "2026-12-10T06:03:18.703202+00:00",
-    "actif": true,
-    "etat": "ACTIF"
+    "echeance_utc": "2026-12-10T22:58:05.384013+00:00",
+    "actif": false,
+    "etat": "EXPIRE"
   },
   "derniere_ecriture_controlee": {
     "sync_utc": "2026-12-09T20:59:15.984187+00:00",
