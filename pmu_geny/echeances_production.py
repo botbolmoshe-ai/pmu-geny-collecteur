@@ -457,6 +457,14 @@ def budget_collecte_nocturne(cache, now):
     return min(BUDGET_MAX_RATTRAPAGE_MINUTES, restant // timedelta(minutes=1))
 
 
+def budget_w03(now):
+    """Limiter un passage automatique à la fenêtre et à son créneau de 20 min."""
+    paris = now.astimezone(PARIS)
+    if paris.hour != 23 and paris.hour >= 7:
+        return 0
+    return min(15, 20 - paris.minute % 20 - bool(paris.second or paris.microsecond))
+
+
 def etat_cooldown_geny(cache, now, *, prod=None, back=None):
     """Dater l'observation et conserver l'échéance, même après expiration."""
     cache = Path(cache)
