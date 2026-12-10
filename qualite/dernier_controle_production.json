@@ -1,36 +1,56 @@
 {
-  "controle_utc": "2026-12-10T19:50:14.338362+00:00",
+  "controle_utc": "2026-12-10T20:04:37.873603+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-10T19:48:25.981415+00:00",
+    "plan_utc": "2026-12-10T20:03:38.679295+00:00",
     "date": "2026-12-10",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "GLOBAL",
+    "mode": "RAPPROCHEMENT",
     "date_preparation": null,
-    "preparation_j1": null,
+    "preparation_j1": {
+      "date": "2026-12-11",
+      "creneau": "2026-12-10T21:00:00+01:00",
+      "controle_21h": true
+    },
     "date_bilan": null,
-    "global_du": true,
+    "global_du": false,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-10T12:55:00+00:00",
     "selection": [],
     "prochain_jalon_utc": null,
     "jalons_dus": [],
-    "rapprochements_dus": [],
-    "prochain_rapprochement_utc": "2026-12-10T20:02:00+00:00",
-    "prochain_besoin_utc": "2026-12-10T20:02:00+00:00"
+    "rapprochements_dus": [
+      {
+        "reunion": "2026-12-10_R4",
+        "date": "2026-12-10",
+        "hippodrome": "HIPPODROME DE GRAIGNES",
+        "echeance": "2026-12-10T20:02:00+00:00"
+      }
+    ],
+    "prochain_rapprochement_utc": "2026-12-11T19:20:00+00:00",
+    "prochain_besoin_utc": "2026-12-11T19:20:00+00:00"
   },
   "courses": [],
   "erreurs": [],
-  "global": {
-    "statut": "PUBLIE",
-    "programmes": {
-      "2026-12-10": "2026-12-10T19:48:35.872659+00:00",
-      "2026-12-11": "2026-12-10T19:48:37.325381+00:00"
+  "rapprochements": [
+    {
+      "lecture_confirmee": true,
+      "reunion": "2026-12-10_R4",
+      "echeance": "2026-12-10T20:02:00+00:00",
+      "declenchement_utc": "2026-12-10T20:03:41.682259+00:00",
+      "statut": "COMPLET",
+      "arrivees_a_reprendre": [],
+      "publication_sheets_utc": "2026-12-10T20:04:37.784278+00:00",
+      "premiere_lecture_sheets_utc": "2026-12-10T20:04:37.784278+00:00",
+      "hippodrome": "HIPPODROME DE GRAIGNES",
+      "fin_utc": "2026-12-10T20:03:47.173849+00:00",
+      "dernier_demarrage_utc": "2026-12-10T20:03:41.682259+00:00",
+      "retard_declenchement_secondes": 101.682259,
+      "prochaine_reprise_utc": null
     }
-  },
-  "rapprochements": [],
+  ],
   "jalons_quotidiens": {
     "date": "2026-12-10",
     "version_jalons": "H3_H2_QUOTIDIENS",
@@ -173,5 +193,5 @@
     },
     "reference_utc": "2026-12-10T12:55:00+00:00"
   },
-  "ipr_jalons_figes": {}
+  "ipr_controle": "INDISPONIBLE"
 }
