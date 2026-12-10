@@ -158,14 +158,19 @@ def reunions_du_jour(cache, day, *, programme=None, inventaire=None):
         }
 
 
-def creneau_nocturne(now):
-    return not 7 <= now.astimezone(PARIS).hour < 21
-
-
+DEBUT_COLLECTE_GENY_JOUR = 6
 FIN_COLLECTE_GENY_JOUR = 23
 
 
+def creneau_nocturne(now):
+    return not DEBUT_COLLECTE_GENY_JOUR <= now.astimezone(PARIS).hour < 21
+
+
 def creneau_nocturne_geny(now):
+    return not DEBUT_COLLECTE_GENY_JOUR <= now.astimezone(PARIS).hour < FIN_COLLECTE_GENY_JOUR
+
+
+def hors_fenetre_jalons(now):
     return not 7 <= now.astimezone(PARIS).hour < FIN_COLLECTE_GENY_JOUR
 
 
@@ -174,7 +179,7 @@ def echeances_en_fenetre(first):
     echeances = {phase: first - offset for phase, offset in PHASES.items()
                  if phase != 'H4' or jour >= DEBUT_JALON_H4}
     return {phase: deadline for phase, deadline in echeances.items()
-            if not creneau_nocturne_geny(deadline)}
+            if not hors_fenetre_jalons(deadline)}
 
 
 def phase_ulterieure_publiee(preuves, phase):
@@ -297,7 +302,7 @@ def planifier_jalons(cache, day, now, reunions=None):
                           key=lambda c: (instant(c['depart']), c['code']))
         preuves = {c['code']: lire(cache/'jalons'/f"{day}_{c['code']}.json") for c in ouvertes}
         priorite_finale = (now >= first - PHASES['H2'] and (
-            creneau_nocturne_geny(first - PHASES['H3']) or
+            hors_fenetre_jalons(first - PHASES['H3']) or
             archive.get('jalons', {}).get('H3') or
             (ouvertes and instant(ouvertes[0]['depart']) <= now + PERIODE_CONTROLE)))
         echeances = echeances_en_fenetre(first)
@@ -351,7 +356,9 @@ def planifier(cache, now, force=False, date_j1=None):
     nuit = creneau_nocturne(now)
     dernier_cycle = instant(previous.get('dernier_global_plan_utc')) or last
     origine = now.astimezone(PARIS).replace(hour=7, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
-    slot = origine + ((now - origine) // PERIODE_CYCLE_GLOBAL) * PERIODE_CYCLE_GLOBAL
+    ouverture = origine - timedelta(hours=1)
+    reprise_matin = ouverture <= now < origine
+    slot = ouverture if reprise_matin else origine + ((now - origine) // PERIODE_CYCLE_GLOBAL) * PERIODE_CYCLE_GLOBAL
     global_due = not nuit and (force or not dernier_cycle or not slot <= dernier_cycle <= now)
     preparation = preparation_nocturne(cache, now) if nuit else None
     secours_programme = False
@@ -372,7 +379,7 @@ def planifier(cache, now, force=False, date_j1=None):
     first, needs, upcoming = planifier_jalons(cache, day, now, reunions)
     prochain_jalon = min(upcoming).isoformat() if upcoming else None
     if not nuit:
-        upcoming.append(slot + PERIODE_CYCLE_GLOBAL)
+        upcoming.append(origine if reprise_matin else slot + PERIODE_CYCLE_GLOBAL)
     selection = list(dict.fromkeys(item['course'].split('_', 1)[1] for item in needs))
     from .rapprochement_reunions import planifier_rapprochements
     prochains_rapprochements = []
@@ -431,7 +438,7 @@ def limite_collecte_nocturne(cache, now):
     if not creneau_nocturne_geny(now):
         return timedelta(), 'HORS_CRENEAU_NOCTURNE'
     date_fin = local.date() + timedelta(days=int(local.hour >= FIN_COLLECTE_GENY_JOUR))
-    fin = datetime.combine(date_fin, datetime.min.time(), PARIS).replace(hour=7)
+    fin = datetime.combine(date_fin, datetime.min.time(), PARIS).replace(hour=DEBUT_COLLECTE_GENY_JOUR)
     restant = fin.astimezone(timezone.utc) - now - MARGE_COLLECTE
     if restant <= timedelta():
         return timedelta(), 'HORS_CRENEAU_NOCTURNE'
@@ -460,7 +467,7 @@ def budget_collecte_nocturne(cache, now):
 def budget_w03(now):
     """Limiter un passage automatique à la fenêtre et à son créneau de 20 min."""
     paris = now.astimezone(PARIS)
-    if paris.hour != 23 and paris.hour >= 7:
+    if paris.hour >= DEBUT_COLLECTE_GENY_JOUR:
         return 0
     return min(15, 20 - paris.minute % 20 - bool(paris.second or paris.microsecond))
 
