@@ -27,7 +27,7 @@ SUIVI_COURSES = 'rattrapage_historiques/resolution_identites_courses.json'
 TICKS_PMU = frozenset(range(0, 24 * 60, PERIODE_CONTROLE // timedelta(minutes=1)))
 TICKS_PMU_JOUR = frozenset(tick for tick in TICKS_PMU if 7 * 60 <= tick < 21 * 60)
 TICKS_GENY_02 = frozenset(range(7 * 60 + 5, FIN_COLLECTE_GENY_JOUR * 60, 30))
-TICKS_GENY_03 = frozenset([FIN_COLLECTE_GENY_JOUR * 60 + 20, *range(20, 7 * 60, 40)])
+TICKS_GENY_03 = frozenset([*range(23 * 60, 24 * 60, 20), *range(0, 7 * 60, 20)])
 
 SUPERVISION_HEADERS = (
     'Traitement', 'Indicateur', 'État', 'Dernière preuve (Paris)', 'Prochaine échéance (Paris)',
