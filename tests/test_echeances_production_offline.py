@@ -169,10 +169,10 @@ class EcheancesTests(unittest.TestCase):
         self.assertEqual(e.pause_geny_active(self.cache, now), deadline)
         self.assertIsNone(e.pause_geny_active(self.cache, deadline))
 
-    def test_global_perime_ne_bloque_pas_la_nuit_mais_reprend_a_7h(self):
+    def test_global_perime_ne_bloque_pas_la_nuit_mais_reprend_a_6h(self):
         for day in ('2026-03-29', '2026-10-25'):
             with self.subTest(day=day):
-                matin = datetime.fromisoformat(f'{day}T07:00').replace(tzinfo=e.PARIS).astimezone(timezone.utc)
+                matin = datetime.fromisoformat(f'{day}T06:00').replace(tzinfo=e.PARIS).astimezone(timezone.utc)
                 nuit = matin - timedelta(hours=1)
                 self.mark_preparation(nuit)
                 self.mark_global(nuit - timedelta(hours=8))
@@ -215,7 +215,7 @@ class EcheancesTests(unittest.TestCase):
         self.assertIsNone(e.obligation_j1(self.cache, now + timedelta(hours=10)))
 
     def test_creneau_nocturne_suit_paris_ete_hiver_et_garde_la_marge(self):
-        for month, hour_utc in ((1, 5), (7, 4)):
+        for month, hour_utc in ((1, 4), (7, 3)):
             with self.subTest(month=month):
                 now = datetime(2026, month, 17, hour_utc, 12, tzinfo=timezone.utc)
                 self.mark_preparation(now)
@@ -551,7 +551,6 @@ class EcheancesTests(unittest.TestCase):
         for name, jobs in {
             'pmu-v16.yml': ('traiter-course',),
             'historiques-incrementaux.yml': ('publication', 'recensement'),
-            'rattrapage-historiques.yml': ('rattrapage',),
             'validation-iterative-v21.yml': ('dates-registre',),
         }.items():
             config=yaml.load((root/name).read_text(),Loader=yaml.BaseLoader)

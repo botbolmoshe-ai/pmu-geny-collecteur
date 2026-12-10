@@ -355,12 +355,13 @@ class RepriseTests(unittest.TestCase):
         self.assertEqual(inventory['ids_couverts'],['123456'])
         self.assertEqual(inventory['controle']['statut'],'VALIDE')
 
-    def test_workflow_independant_file_distincte_et_verrou_commun(self):
+    def test_workflow_independant_file_distincte_et_verrou_manuel(self):
         import yaml
         root=Path(__file__).resolve().parents[1]
         config=yaml.load((root/'.github/workflows/rattrapage-historiques.yml').read_text(),Loader=yaml.BaseLoader)
-        self.assertEqual(config['concurrency'],{'group':'pmu-geny-acquisition','cancel-in-progress':'false','queue':'max'})
-        self.assertEqual(config['jobs']['rattrapage']['concurrency']['group'], 'pmu-donnees-production')
+        self.assertIn("'pmu-w03-nocturne' || 'pmu-geny-acquisition'", config['concurrency']['group'])
+        self.assertIn("format('w03-publication-{0}', github.run_id) || 'pmu-donnees-production'",
+                      config['jobs']['rattrapage']['concurrency']['group'])
         self.assertIn('workflow_dispatch',config['on'])
         self.assertNotEqual(back.QUEUE,inc.QUEUE)
 

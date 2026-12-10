@@ -52,14 +52,14 @@ class SupervisionTests(unittest.TestCase):
 
     def test_tick_paris_change_de_jour_et_suit_le_passage_a_l_heure_d_ete(self):
         spring = datetime(2026, 3, 29, 0, 59, tzinfo=timezone.utc)
-        self.assertEqual(prochain_tick(spring, TICKS_PMU), '2026-03-29T01:00:00+00:00')
-        self.assertEqual(prochain_tick(spring, TICKS_PMU_JOUR), '2026-03-29T05:00:00+00:00')
+        self.assertEqual(prochain_tick(spring, TICKS_PMU), '2026-03-29T04:00:00+00:00')
+        self.assertEqual(prochain_tick(spring, TICKS_PMU_JOUR), '2026-03-29T04:00:00+00:00')
 
     def test_echeances_geny_affichees_aux_transitions_et_apres_pause(self):
         soir = datetime(2026, 11, 27, 19, 36, tzinfo=timezone.utc)
         matin = datetime(2026, 11, 28, 5, 21, tzinfo=timezone.utc)
-        for now, incremental, stock in ((soir, soir + timedelta(minutes=29), soir + timedelta(hours=2, minutes=44)),
-                                         (matin, matin + timedelta(minutes=44), matin + timedelta(hours=16, minutes=59))):
+        for now, incremental, stock in ((soir, soir + timedelta(minutes=29), soir + timedelta(hours=3, minutes=24)),
+                                         (matin, matin + timedelta(minutes=14), matin + timedelta(hours=17, minutes=39))):
             rows = {row[0]: row[4] for row in lignes_supervision(self.cache, now)
                     if row[1] == 'Carrières acquises'}
             self.assertEqual(rows['Geny incrémental'], nombre_paris(incremental))

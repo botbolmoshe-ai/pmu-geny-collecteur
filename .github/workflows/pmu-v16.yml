@@ -7,7 +7,9 @@ on:
     paths:
       - 'pilotage/declencher-production-v21.txt'
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/5 6-22 * * *'
+      timezone: Europe/Paris
+    - cron: '0,5,10,15,20 23 * * *'
       timezone: Europe/Paris
   workflow_dispatch:
     inputs:
@@ -97,7 +99,11 @@ jobs:
             scripts
       - id: echeances
         name: Contrôler le programme et les obligations durables
-        run: bash scripts/controler_echeances_pmu.sh
+        run: |
+          case "$(date +%H)" in
+            0[0-5]) echo 'WF01_PAUSE_NOCTURNE'; exit 0 ;;
+          esac
+          bash scripts/controler_echeances_pmu.sh
 
   traiter-course:
     needs: controle-echeances
@@ -113,11 +119,23 @@ jobs:
       ZETURF_COLLECTE_AUTORISEE: ${{ vars.ZETURF_COLLECTE_AUTORISEE || 'false' }}
       IPR_SHADOW_ENABLED: ${{ vars.IPR_SHADOW_ENABLED || 'true' }}
     steps:
+      - name: Réserver la nuit à W03
+        id: fenetre
+        run: |
+          heure=$(date +%H%M)
+          # Un job de 35 minutes ne doit pas entamer la fenêtre de W03.
+          if (( 10#$heure >= 600 && 10#$heure < 2325 )); then
+            echo 'active=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'WF01_HORS_FENETRE_DE_PRODUCTION'
+          fi
       - uses: actions/checkout@v4
+        if: steps.fenetre.outputs.active == 'true'
         with:
           fetch-depth: 0
           persist-credentials: true
       - uses: actions/setup-python@v5
+        if: steps.fenetre.outputs.active == 'true'
         with:
           python-version: '3.12'
           cache: pip
@@ -125,6 +143,7 @@ jobs:
         env:
           COURSE_URL: ${{ inputs.course_url || 'https://www.geny.com/course/1697377-2026-11-10-vincennes-prix-de-beauvais/partants-pronostics' }}
           NOMBRE: ${{ inputs.nombre_partants || 18 }}
+        if: steps.fenetre.outputs.active == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -146,6 +165,7 @@ jobs:
           python -m pmu_geny.persistance_production --restaurer
       - name: Replanifier les obligations sous le verrou de publication
         id: plan
+        if: steps.fenetre.outputs.active == 'true'
         env:
           FORCER_AUTO: ${{ github.event_name != 'schedule' && !inputs.secours }}
           MODE_PRODUCTION: ${{ inputs.mode || 'auto' }}

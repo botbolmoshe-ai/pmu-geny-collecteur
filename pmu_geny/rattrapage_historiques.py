@@ -975,7 +975,9 @@ def main():
         if not all(os.environ.get(k) for k in ('GOOGLE_SHEETS_ID','GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON')):
             raise SystemExit('Secrets Sheets absents : aucune collecte lancee')
         from .preparation_prochaines import autoriser_fond
-        from .echeances_production import besoin_pmu, motif_pause_collecte_nocturne, pause_geny_active
+        from .echeances_production import (
+            besoin_pmu, budget_w03, motif_pause_collecte_nocturne, pause_geny_active,
+        )
         from .moteur_sheets import SynchroniseurSheets
         maintenance = args.actualiser_inventaire or args.archives_diagnostics or args.reconcilier_identites
         if args.manuel and not (args.dedie and os.getenv('GITHUB_ACTIONS') == 'true'
@@ -983,7 +985,11 @@ def main():
                                and os.getenv('WF03_MANUEL') == 'true'):
             raise SystemExit('Mode manuel réservé au workflow dédié sous verrou GitHub')
         verifier_echeances = motif_pause_collecte_nocturne if args.nocturne else besoin_pmu
+        w03_automatique = args.dedie and args.nocturne and os.getenv('GITHUB_EVENT_NAME') == 'schedule'
+
         def controle_pmu():
+            if w03_automatique:
+                return None if budget_w03(datetime.now(inc.UTC)) else 'HORS_CRENEAU_NOCTURNE'
             if args.manuel and not args.pilote_ferrures:
                 return None  # Les verrous de workflow et de publication sont déjà détenus.
             now = datetime.now(inc.UTC)
@@ -996,7 +1002,9 @@ def main():
             return verifier_echeances(cache, now)
 
         def controle_fond():
-            if args.manuel and not args.pilote_ferrures:
+            if w03_automatique or (args.manuel and not args.pilote_ferrures):
+                if motif := controle_pmu():
+                    return motif
                 return 'COOLDOWN_GENY_GLOBAL' if pause_geny_active(cache, datetime.now(inc.UTC)) else None
             return controle_pmu() or autoriser_fond(cache,datetime.now(inc.UTC), reserve=not (args.nocturne or args.pilote_ferrures),
                 nocturne=args.nocturne, diagnostic=Path('resultats/rattrapage/ordonnancement_fond.json'))

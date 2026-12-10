@@ -25,7 +25,7 @@ class NuitTests(unittest.TestCase):
 
     def test_nuit_paris_et_changements_d_heure(self):
         for day in ('2026-03-29','2026-10-25','2026-11-15'):
-            for hour,minute,expected in [(6,59,True),(7,0,False),(20,59,False),(21,0,False),(22,59,False),(23,0,True)]:
+            for hour,minute,expected in [(5,59,True),(6,0,False),(20,59,False),(21,0,False),(22,59,False),(23,0,True)]:
                 local=datetime.fromisoformat(f'{day}T{hour:02}:{minute:02}').replace(tzinfo=ZoneInfo('Europe/Paris'))
                 self.assertEqual(inc.nuit_collecte(local.astimezone(timezone.utc)),expected)
 
