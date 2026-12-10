@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '5,35 6-22 * * *'
       timezone: Europe/Paris
+    - cron: '5,35 23 * * *'
+      timezone: Europe/Paris
   workflow_dispatch:
     inputs:
       minuteur_externe:
@@ -59,6 +61,7 @@ concurrency:
   queue: max
 env:
   TZ: Europe/Paris
+  PASSAGE_COURT: ${{ github.event.schedule == '5,35 23 * * *' }}
   PMU_LOG_COLLECTE: "1"
   PMU_SHEETS_TAILLE_LOT_PUBLICATION: ${{ vars.PMU_SHEETS_TAILLE_LOT_PUBLICATION || 20 }}
   GENY_INTERVALLE_NORMAL_SECONDES: '20'
@@ -71,7 +74,7 @@ jobs:
       actions: write
     if: (github.event_name == 'schedule' || !inputs.minuteur_externe) && inputs.date_courses == '' && inputs.hippodrome == '' && !inputs.publication_seule
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: ${{ github.event.schedule == '5,35 23 * * *' && 15 || 45 }}
     concurrency:
       group: ${{ inputs.avis_date == '' && (inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && (github.event_name == 'schedule' || inputs.minuteur_externe))) && format('geny-lecture-{0}', github.run_id) || 'pmu-donnees-production' }}
       cancel-in-progress: false
@@ -94,8 +97,15 @@ jobs:
       - name: Restaurer les donnees durables
         id: restauration
         run: |
+          heure=$(date +%H%M)
+          fin=2315
+          if [[ "$PASSAGE_COURT" == true ]]; then fin=2345; fi
+          if (( 10#$heure >= fin )); then
+            echo 'WF02_DIFFERE_POUR_LIBERER_MINUIT'
+            exit 0
+          fi
           case "$(date +%H)" in
-            23|0[0-5]) echo 'WF02_HORS_CRENEAU_06H_23H'; exit 0 ;;
+            0[0-5]) echo 'WF02_HORS_CRENEAU_06H_00H'; exit 0 ;;
           esac
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -110,7 +120,7 @@ jobs:
           AVIS_ARCHIVES: ${{ inputs.avis_archives }}
         run: |
           case "$(date +%H)" in
-            23|0[0-5]) echo 'WF02_HORS_CRENEAU_06H_23H'; exit 0 ;;
+            0[0-5]) echo 'WF02_HORS_CRENEAU_06H_00H'; exit 0 ;;
           esac
           if python - <<'PY'
           from datetime import datetime, timezone
@@ -161,7 +171,7 @@ jobs:
         if: steps.restauration.outputs.active == 'true'
         run: |
           case "$(date +%H)" in
-            23|0[0-5]) echo 'WF02_HORS_CRENEAU_06H_23H'; exit 0 ;;
+            0[0-5]) echo 'WF02_HORS_CRENEAU_06H_00H'; exit 0 ;;
           esac
           if [ "$ACQUISITION_INDEPENDANTE" = 'true' ]; then
             echo 'publication_independante=true' >> "$GITHUB_OUTPUT"
@@ -201,14 +211,14 @@ jobs:
       - name: Acquérir les carrières et conserver les captures avant Sheets
         if: env.ACQUISITION_INDEPENDANTE == 'true' && steps.plan.outputs.geny == 'true'
         env:
-          MAX_MINUTES: ${{ inputs.max_minutes || 30 }}
+          MAX_MINUTES: ${{ inputs.max_minutes || (github.event.schedule == '5,35 23 * * *' && 8) || 30 }}
         run: |
           case "$MAX_MINUTES" in
             [1-9]|1[0-9]|2[0-9]|30) ;;
             *) exit 2 ;;
           esac
           case "$(date +%H)" in
-            23|0[0-5]) echo 'WF02_HORS_CRENEAU_06H_23H'; exit 0 ;;
+            0[0-5]) echo 'WF02_HORS_CRENEAU_06H_00H'; exit 0 ;;
           esac
           python -m pmu_geny.historiques_incrementaux --cache cache_pmu --acquisition-seule --max-minutes "$MAX_MINUTES"
       - name: Collecter, sauvegarder et synchroniser un cheval puis le suivant
@@ -216,7 +226,7 @@ jobs:
         env:
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
-          MAX_MINUTES: ${{ inputs.max_minutes || 30 }}
+          MAX_MINUTES: ${{ inputs.max_minutes || (github.event.schedule == '5,35 23 * * *' && 8) || 30 }}
           GH_TOKEN: ${{ github.token }}
           GENY_AUTORISE: ${{ steps.plan.outputs.geny }}
           AVIS_DATE: ${{ inputs.avis_date }}
@@ -231,7 +241,7 @@ jobs:
           assert 1 <= int(os.environ['MAX_MINUTES']) <= 30
           PY
           case "$(date +%H)" in
-            23|0[0-5]) echo 'WF02_HORS_CRENEAU_06H_23H'; exit 0 ;;
+            0[0-5]) echo 'WF02_HORS_CRENEAU_06H_00H'; exit 0 ;;
           esac
           python -m pmu_geny.historiques_incrementaux --cache cache_pmu --max-minutes "$MAX_MINUTES" --publier "${options[@]}"
       - name: Actualiser le référentiel après un passage groupé
@@ -262,7 +272,7 @@ jobs:
     needs: historiques
     if: always() && !cancelled() && (inputs.publication_seule || needs.historiques.outputs.publication_independante == 'true')
     runs-on: ubuntu-latest
-    timeout-minutes: 16
+    timeout-minutes: ${{ github.event.schedule == '5,35 23 * * *' && 8 || 16 }}
     concurrency:
       group: pmu-donnees-production
       cancel-in-progress: false
@@ -275,8 +285,15 @@ jobs:
       - name: Restaurer les captures et vérifier les échéances de publication
         id: file
         run: |
+          heure=$(date +%H%M)
+          fin=2344
+          if [[ "$PASSAGE_COURT" == true ]]; then fin=2352; fi
+          if (( 10#$heure >= fin )); then
+            echo 'WF02_DIFFERE_POUR_LIBERER_MINUIT'
+            exit 0
+          fi
           case "$(date +%H)" in
-            23|0[0-5]) echo 'WF02_HORS_CRENEAU_06H_23H'; exit 0 ;;
+            0[0-5]) echo 'WF02_HORS_CRENEAU_06H_00H'; exit 0 ;;
           esac
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -306,7 +323,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           case "$(date +%H)" in
-            23|0[0-5]) echo 'WF02_HORS_CRENEAU_06H_23H'; exit 0 ;;
+            0[0-5]) echo 'WF02_HORS_CRENEAU_06H_00H'; exit 0 ;;
           esac
           if python - <<'PY'
           from datetime import datetime, timezone
@@ -327,7 +344,7 @@ jobs:
         run: |
           python -m pip install -q google-auth==2.43.0 requests beautifulsoup4==4.14.3
           case "$(date +%H)" in
-            23|0[0-5]) echo 'WF02_HORS_CRENEAU_06H_23H'; exit 0 ;;
+            0[0-5]) echo 'WF02_HORS_CRENEAU_06H_00H'; exit 0 ;;
           esac
           python -m pmu_geny.historiques_incrementaux --cache cache_pmu --publication-seule --max-minutes 8
 
@@ -366,8 +383,15 @@ jobs:
       - name: Restaurer les données et vérifier le périmètre
         id: preflight
         run: |
+          heure=$(date +%H%M)
+          fin=2342
+          if [[ "$PASSAGE_COURT" == true ]]; then fin=2342; fi
+          if (( 10#$heure >= fin )); then
+            echo 'WF02_DIFFERE_POUR_LIBERER_MINUIT'
+            exit 0
+          fi
           case "$(date +%H)" in
-            23|0[0-5]) echo 'WF02_HORS_CRENEAU_06H_23H'; exit 0 ;;
+            0[0-5]) echo 'WF02_HORS_CRENEAU_06H_00H'; exit 0 ;;
           esac
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -414,7 +438,7 @@ jobs:
             options+=(--archive-recensement archives_recensement --archive-execution "$ARCHIVE_EXECUTION")
           fi
           case "$(date +%H)" in
-            23|0[0-5]) echo 'WF02_HORS_CRENEAU_06H_23H'; exit 0 ;;
+            0[0-5]) echo 'WF02_HORS_CRENEAU_06H_00H'; exit 0 ;;
           esac
           python -m pmu_geny.historiques_incrementaux --publier --date-courses "$DATE_COURSES" --hippodrome "$HIPPODROME" "${options[@]}"
       - name: Demander un cycle PMU réellement dû
