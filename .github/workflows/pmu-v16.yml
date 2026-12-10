@@ -11,6 +11,8 @@ on:
       timezone: Europe/Paris
     - cron: '0,5,10,15,20 23 * * *'
       timezone: Europe/Paris
+    - cron: '25,30,35,40,45,50,55 23 * * *'
+      timezone: Europe/Paris
   workflow_dispatch:
     inputs:
       mode:
@@ -109,7 +111,7 @@ jobs:
     needs: controle-echeances
     if: always() && !cancelled() && (needs.controle-echeances.result == 'skipped' || needs.controle-echeances.outputs.executer == 'true' || needs.controle-echeances.result == 'failure')
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: ${{ github.event.schedule == '25,30,35,40,45,50,55 23 * * *' && 4 || 35 }}
     concurrency:
       group: pmu-donnees-production
       cancel-in-progress: false
@@ -121,10 +123,13 @@ jobs:
     steps:
       - name: Réserver la nuit à W03
         id: fenetre
+        env:
+          PASSAGE_COURT: ${{ github.event.schedule == '25,30,35,40,45,50,55 23 * * *' }}
         run: |
           heure=$(date +%H%M)
-          # Un job de 35 minutes ne doit pas entamer la fenêtre de W03.
-          if (( 10#$heure >= 600 && 10#$heure < 2325 )); then
+          fin=2325
+          if [[ "$PASSAGE_COURT" == true ]]; then fin=2356; fi
+          if (( 10#$heure >= 600 && 10#$heure < fin )); then
             echo 'active=true' >> "$GITHUB_OUTPUT"
           else
             echo 'WF01_HORS_FENETRE_DE_PRODUCTION'
