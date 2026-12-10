@@ -9,6 +9,7 @@ from .avis_zeturf import DOSSIER, GENERIQUE
 from .echeances_production import PARIS, instant, lire, sauver
 from .liaison_chevaux_v22 import nom_normalise
 from .rapprochement_v20_6 import norm
+from .selection_metier_v20_4 import normaliser_hippodrome
 
 ORIGINE = 'https://www.zeturf.fr'
 ETAT = 'orchestration/collecte_zeturf.json'
@@ -34,10 +35,11 @@ def telecharger(url):
 def url_course(course):
     date, code = course.get('date', ''), course.get('code', '')
     nom = norm(course.get('nom'))
-    if nom and re.fullmatch(r'\d{4}-\d{2}-\d{2}', date) and re.fullmatch(r'R\d+C\d+', code):
-        hippodrome = norm(course['hippodrome']).replace(' ', '-')
+    hippodrome = normaliser_hippodrome(course.get('hippodrome'))
+    if nom and hippodrome and re.fullmatch(r'\d{4}-\d{2}-\d{2}', date) and re.fullmatch(r'R\d+C\d+', code):
+        site = hippodrome.replace(' ', '-')
         slug = nom.replace(' ', '-')
-        return f'{ORIGINE}/fr/course-du-jour/{date}/{code}-{hippodrome}-{slug}'
+        return f'{ORIGINE}/fr/course-du-jour/{date}/{code}-{site}-{slug}'
     return ''
 
 
@@ -49,8 +51,10 @@ def extraire(html, course, url, observation):
     titre = soup.select_one('h2.nom-course')
     depart = instant(course['depart'])
     date = depart.astimezone(PARIS).strftime('%d/%m/%Y')
-    if not (entete and titre
-            and norm(entete.get_text(' ', strip=True)) == norm(f"{course['hippodrome']} {date}")
+    hippodrome, _, date_source = (entete.get_text(' ', strip=True) if entete else '').rpartition(' ')
+    site = normaliser_hippodrome(course.get('hippodrome'))
+    if not (site and titre and date_source == date
+            and normaliser_hippodrome(hippodrome) == site
             and norm(titre.get_text(' ', strip=True)) == norm(course['nom'])):
         return 'COURSE_NON_CONCORDE', {}
     if any(norm(h.get_text(' ', strip=True)).startswith(DEPART_OU_RESULTAT) for h in soup.select('h3')):
