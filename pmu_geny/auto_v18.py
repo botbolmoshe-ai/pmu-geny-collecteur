@@ -529,7 +529,8 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
             if recalcul:
                 try:
                     from .top3_independants_v22 import calculer
-                    direct = calculer(cache, c, pmu_participants, now=observed, clock=clock, inclure_cotes=False, jalon=prioritaire)
+                    direct = calculer(cache, c, pmu_participants, now=observed, clock=clock,
+                                      inclure_cotes=False, jalon=prioritaire, observation_avis=clock())
                     if isinstance(direct, dict):
                         entry['paliers_independants'] = {**direct, 'cotes': entry.get('statut_top3_cotes')}
                 except Exception as exc:

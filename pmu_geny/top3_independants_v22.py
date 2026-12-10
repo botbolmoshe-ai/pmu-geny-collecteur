@@ -11,7 +11,7 @@ from .cotes_v19 import calculer_cotes, collecter
 from .departs_trot import POIDS_FORME_MEME_DEPART
 from .profils_partants import PRIORITE, VERSION_PROFILS, evaluer_profils
 
-VERSION_MOTEUR = 'direct-v32-contextuel-capture'
+VERSION_MOTEUR = 'direct-v33-avis-croises'
 
 def _musique(value):
     if isinstance(value,dict):
@@ -40,24 +40,26 @@ def _form_score(participant):
     ranks=[int(re.match(r'\d+',t).group()) if t[0].isdigit() else 0 for t in series]
     return round(sum(points.get(r,0.0)*(1-0.12*i) for i,r in enumerate(ranks)),3)
 
-def calculer(cache, course, raw, now=None, clock=None, *, inclure_cotes=True, jalon=False):
+def calculer(cache, course, raw, now=None, clock=None, *, inclure_cotes=True, jalon=False, observation_avis=None):
     """Compatibilité des appels existants, avec publication du marché séparée."""
     now = now or datetime.now(timezone.utc)
     output = {}
     if inclure_cotes:
         collecter(cache, course, raw, now)
         output['cotes'] = calculer_cotes(cache, course, now, clock)
-    output['direct'] = _calculer_direct(cache, course, raw, now, clock, jalon=jalon)
+    output['direct'] = _calculer_direct(cache, course, raw, now, clock, jalon=jalon,
+                                         observation_avis=observation_avis or now)
     return output
 
 
-def _calculer_direct(cache, course, raw, now, clock, *, jalon=False):
+def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation_avis):
     depart=datetime.fromisoformat(course['depart'])
     if now.tzinfo is None or depart.tzinfo is None:raise ValueError('Fuseau obligatoire')
     if now>=depart:return 'APRES_DEPART'
     participants=_list(raw,'participants','partants')
     if not participants:return 'PARTANTS_ABSENTS'
-    from .formes_contextuelles_v32 import forme_meme_depart, noter_partant
+    from .avis_direct import AvisDirect
+    from .formes_contextuelles_v32 import ECHELLE, forme_meme_depart, noter_partant
     from .liaison_chevaux_v22 import etablir
     from .partants_actuels_v21 import extraire_partants
     from .signaux_geny import candidat_classement, signaux as signaux_historiques
@@ -68,6 +70,7 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False):
     # Un nom exact unique ou un identifiant Geny confirme est obligatoire.
     liens=etablir(cache,course,identites,observation=now)
     base=Path(cache)/'pronostics'/f"{course['date']}_{course['code']}"
+    avis = AvisDirect(cache, course, depart, observation_avis)
     expected=course.get('nombre_declares')
     old = load(Path(str(base)+'_direct.json'), {}) or {}
     known_np = set()
@@ -101,7 +104,10 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False):
             signaux[str(n)] = evaluer_profils(course, lien, profil, now)
         if info['score'] is not None and label:
             historiques[n] = signaux_historiques(course, profil, lien, now)
-            direct.append({'numero':n,'nom':label,'score_direct':info['score'],
+            synthese = avis.synthese(n, profil)
+            score = round(max(0.0, min(ECHELLE, info['score'] + synthese['ajustement'])), 4)
+            direct.append({'numero':n,'nom':label,'score_direct':score,
+                           'score_direct_sans_avis':info['score'], 'avis_direct':synthese,
                            'source_forme':info['source_forme'],
                            'forme_pmu_direct':info.get('forme_pmu_direct'),
                            'forme_geny_direct':info.get('forme_geny_direct'),
@@ -141,13 +147,14 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False):
     sufficient = len(ranking) >= 3 and not (complete_list and len(eligible) < 3)
     doc = {'date':course['date'],'course':course['code'],'depart':course['depart'],
            'mode':'DIRECT','donnees_observees_utc':observed_at,
+           'avis_observes_utc':old.get('avis_observes_utc', observed_at) if reuse_previous else observation_avis.isoformat(),
            'version_moteur':VERSION_MOTEUR,'non_partants_confirmes':sorted(known_np),
            'statut':('COMPLET' if complete_list and len(ranking)==len(eligible) else 'PARTIEL') if sufficient else 'DONNEES_INSUFFISANTES',
            'observations':len(ranking),'partants_eligibles':len(eligible),
            'classement_complet':ranking if sufficient else [],'top3':ranking[:3] if sufficient else [],
            'note':'Direct heuristique: musique PMU et historiques Geny anterieurs'
                   ' ponderes par discipline, distance, hippodrome, ferrure documentee'
-                  ' et anciennete. Scores non calibres; facteurs manquants explicites.'}
+                  ' et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Scores non calibres; facteurs manquants explicites.'}
     if not reuse_previous or old.get('version_profils'):
         doc['version_profils'] = old['version_profils'] if reuse_previous else VERSION_PROFILS
         doc['profils_partants'] = signaux
@@ -155,7 +162,7 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False):
     # La forme du même mode est lissée dans le moteur contextuel.
     if sufficient and any('forme_geny_meme_depart' in horse for horse in ranking):
         def score_experimental(horse):
-            base_score = horse['score_direct']
+            base_score = horse.get('score_direct_sans_avis', horse['score_direct'])
             shape = horse.get('forme_geny_meme_depart', base_score)
             return base_score + POIDS_FORME_MEME_DEPART * (shape - base_score)
 
@@ -170,10 +177,12 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False):
             'partants_avec_forme_meme_depart': sum('forme_geny_meme_depart' in horse for horse in ranking),
         }
     if sufficient and complete_list and len(ranking) == len(eligible) and not reuse_previous:
-        candidat = candidat_classement([(h['numero'], h['score_direct']) for h in ranking], historiques)
+        candidat = candidat_classement([(h['numero'], h['score_direct_sans_avis']) for h in ranking], historiques)
         if candidat:
             doc['candidat_geny'] = candidat
     doc['couverture_sources'] = {
+        'avis_direct':{source: sum(source in h.get('avis_direct', {}).get('sources', []) for h in ranking)
+                       for source in ('PMU', 'Geny', 'ZEturf')},
         'pmu_musique':sum(h.get('musique_exploitable',0)>0 for h in ranking),
         'geny_historique':sum(h.get('historique_exploitable',0)>0 for h in ranking),
         'pmu_seul':sum(h.get('source_forme')=='PMU_MUSIQUE_SEULE' for h in ranking),

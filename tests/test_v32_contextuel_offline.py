@@ -146,6 +146,49 @@ class IntegrationV32(unittest.TestCase):
             self.assertTrue(ml["historique_ok"])
             self.assertGreater(ml["features"]["forme_geny_comparable"], 0)
 
+    def test_avis_croises_modifient_le_top3_sans_compter_deux_fois_un_theme(self):
+        from pmu_geny import avis_geny, avis_zeturf
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            engagement = "2026-11-15_R1C2"
+            capture = NOW.isoformat()
+            raw = {"participants": [
+                {"numPmu": n, "nomCheval": f"CHEVAL {n}", "musique": "2a",
+                 "nonPartant": False} for n in range(1, 5)
+            ]}
+            save(cache / "avis_experts" / f"{engagement}.json", {
+                "version": 23, "date": COURSE["date"], "course": COURSE["code"],
+                "sources": {"pmu": {"capture_utc": capture, "chevaux": {
+                    "4": {"nom": "CHEVAL 4", "commentaire": "Engagement idéal."},
+                }}},
+            })
+            save(cache / avis_geny.DOSSIER / f"{engagement}_4.json", {
+                "capture_utc": capture, "cheval": "CHEVAL 4", "statut_geny_avis": "Favori",
+                "avis_geny_synthetise": "Engagement idéal. Il a déjà gagné sur ce parcours.",
+            })
+            zeturf = {"version": 1, "engagement": engagement, "capture_utc": capture,
+                      "url": "https://www.zeturf.fr/fr/course-du-jour/2026-11-15/R1C2-prix",
+                      "chevaux": {
+                          "1": {"nom": "AUTRE CHEVAL", "commentaire": "Engagement idéal."},
+                          "4": {"nom": "CHEVAL 4", "bruit_ecurie": "S’il reste sage."},
+                      }}
+            dossier = cache / avis_zeturf.DOSSIER / engagement
+            save(dossier / "valide.json", zeturf)
+            save(dossier / "future.json", {
+                **zeturf, "capture_utc": "2026-11-15T10:00:00+00:00",
+                "chevaux": {"4": {"nom": "CHEVAL 4", "commentaire": "Course de préparation."}},
+            })
+            self.assertEqual(calculer(cache, COURSE, raw, NOW, inclure_cotes=False)["direct"],
+                             "CALCULE_COMPLET")
+            doc = json.loads((cache / "pronostics" / f"{engagement}_direct.json").read_text())
+            self.assertEqual([h["numero"] for h in doc["top3"]], [4, 1, 2])
+            avis = doc["top3"][0]["avis_direct"]
+            self.assertEqual(avis["ajustement"], 0.08)
+            self.assertEqual(avis["signaux"]["engagement"]["favorable"], ["PMU", "Geny"])
+            self.assertEqual(avis["signaux"]["faute"]["defavorable"], ["ZEturf"])
+            self.assertEqual(doc["top3"][1]["avis_direct"]["sources"], [])
+
     def test_pmu_geny_palimpseste_scores_sources_et_np(self):
         with tempfile.TemporaryDirectory() as tmp:
             cache = Path(tmp)
