@@ -10,7 +10,7 @@ from dashboard.trot_analytics.dates import (
 )
 from .perimetre_production import perimetre_du_jour
 from .echeances_production import (
-    DEBUT_COLLECTE_GENY_JOUR, FIN_COLLECTE_GENY_JOUR, PERIODE_CONTROLE, PHASES, creneau_nocturne, etat_cooldown_geny, fichier_j1, instant, jalons_du_jour, lire, planifier, reunions_du_jour,
+    DEBUT_COLLECTE_GENY_JOUR, FIN_COLLECTE_GENY_JOUR, FIN_PRIORITE_GENY_JOUR, PERIODE_CONTROLE, PHASES, creneau_nocturne, etat_cooldown_geny, fichier_j1, instant, jalons_du_jour, lire, planifier, reunions_du_jour,
 )
 from .retrospective_production import SUIVI_RECETTE, fichier
 from .rapprochement_reunions import ATTENTES, hippodrome_concordant, rapprochement_termine, suivi_reunion
@@ -24,7 +24,7 @@ INCREMENTAL = 'collecte_incrementale/etat.json'
 RATTRAPAGE = 'rattrapage_historiques/bilan.json'
 MAPPING = 'orchestration/correspondances_geny.json'
 SUIVI_COURSES = 'rattrapage_historiques/resolution_identites_courses.json'
-TICKS_PMU = frozenset(range(6 * 60, 23 * 60 + 25, PERIODE_CONTROLE // timedelta(minutes=1)))
+TICKS_PMU = frozenset(range(6 * 60, 24 * 60, PERIODE_CONTROLE // timedelta(minutes=1)))
 TICKS_PMU_JOUR = frozenset(tick for tick in TICKS_PMU if DEBUT_COLLECTE_GENY_JOUR * 60 <= tick < 21 * 60)
 TICKS_GENY_02 = frozenset(range(DEBUT_COLLECTE_GENY_JOUR * 60 + 5, FIN_COLLECTE_GENY_JOUR * 60, 30))
 TICKS_GENY_03 = frozenset(range(0, DEBUT_COLLECTE_GENY_JOUR * 60, 20))
@@ -322,7 +322,7 @@ def lignes_supervision(cache, now):
         add(domain, 'Requêtes Geny', 'Mesuré' if 'requetes_http_geny' in cycle else 'Non mesuré', path,
             'Requêtes réseau Geny observées lors du dernier passage, hors réponses servies du cache HTTP.',
             last=cycle.get('controle_utc'), mesure=cycle.get('requetes_http_geny', ''))
-    nuit_jour = local_day - timedelta(days=now.astimezone(PARIS).hour < FIN_COLLECTE_GENY_JOUR)
+    nuit_jour = local_day - timedelta(days=now.astimezone(PARIS).hour < FIN_PRIORITE_GENY_JOUR)
     for offset in range(3):
         for periode, reference_date in (('jour', local_day), ('nuit', nuit_jour)):
             date = reference_date - timedelta(days=offset)

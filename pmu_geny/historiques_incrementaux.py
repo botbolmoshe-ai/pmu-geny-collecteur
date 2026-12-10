@@ -22,6 +22,7 @@ from dashboard.trot_analytics.dates import PARIS
 from .cadence_geny import CadenceGeny, INTERVALLE_REPRISE, REFUS, TIMEOUT_COLLECTE
 from .controle_historique import classifier
 from .echeances_production import creneau_nocturne_geny as nuit_collecte
+from .echeances_production import creneau_w02
 from .liaison_chevaux_v22 import nom_geny_concordant, nom_normalise
 
 UTC = timezone.utc
@@ -1340,8 +1341,8 @@ def main():
             maintenant = datetime.now(UTC)
             if args.nocturne:
                 return motif_pause_collecte_nocturne(args.cache, maintenant)
-            if args.acquisition_seule and nuit_collecte(maintenant):
-                return 'WF02_HORS_CRENEAU_06H_23H'
+            if args.acquisition_seule and not creneau_w02(maintenant):
+                return 'WF02_HORS_CRENEAU_06H_00H'
             return 'ECHEANCE_PMU_PRIORITAIRE' if protection_jalons(args.cache, maintenant) else None
 
         erreur = None
@@ -1410,8 +1411,8 @@ def main():
     verifier_echeances = motif_pause_collecte_nocturne if args.nocturne else besoin_pmu
     state = run(cache, max_minutes=args.max_minutes, max_chevaux=0 if args.local else args.max_chevaux, publier=True,
                 prochains_depart=True, nocturne=args.nocturne, cible_avis=cible_avis,
-                stop_requested=lambda:(('WF02_HORS_CRENEAU_06H_23H'
-                    if not args.nocturne and nuit_collecte(datetime.now(UTC)) else None)
+                stop_requested=lambda:(('WF02_HORS_CRENEAU_06H_00H'
+                    if not args.nocturne and not creneau_w02(datetime.now(UTC)) else None)
                     or verifier_echeances(cache, datetime.now(UTC))
                     or (not nuit_collecte(datetime.now(UTC))
                         and priorite_production({'.github/workflows/pmu-v16.yml'}))))
