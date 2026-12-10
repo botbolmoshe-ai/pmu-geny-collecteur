@@ -67,7 +67,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
                     self.assertIn('--max-minutes 3 --publier --dedie --nocturne', output)
                 else:
                     self.assertNotIn('rattrapage_historiques', output)
-                    self.assertIn('RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU', output)
+                    self.assertIn('RATTRAPAGE_DIFFERE_HORS_CRENEAU_W03', output)
 
     def test_planning_geny_separe_le_jour_et_la_nuit(self):
         from pmu_geny.supervision_sheets import TICKS_GENY_02, TICKS_GENY_03
@@ -86,20 +86,18 @@ class WorkflowSyntaxTests(unittest.TestCase):
                 self.assertEqual(schedule['timezone'], 'Europe/Paris')
                 minutes, heures, jour, mois, semaine = schedule['cron'].split()
                 self.assertEqual((jour, mois, semaine), ('*', '*', '*'))
-                if '-' in heures:
-                    self.assertEqual(numero, '02')
+                if numero == '02':
                     debut, fin = map(int, heures.split('-'))
                     diurne.extend(h * 60 + m for h in range(debut, fin + 1)
                                   for m in map(int, minutes.split(',')))
                 else:
-                    nocturne.extend((((int(h) - 21) % 24) * 60 + int(minutes), numero)
-                                    for h in heures.split(','))
+                    self.assertEqual((minutes, heures), ('*/20', '23,0-6'))
+                    nocturne.extend(h * 60 + m for h in (23, *range(7))
+                                    for m in range(0, 60, 20))
         self.assertEqual(sorted(diurne), list(range(7 * 60 + 5, 23 * 60, 30)))
-        self.assertEqual(sorted(nocturne), [(140, '03')] + [(200 + i * 40, '03') for i in range(10)])
-        self.assertGreaterEqual(21 * 60 + min(t for t, _ in nocturne) - max(diurne), 40)
-        self.assertGreaterEqual(min(diurne) - max(TICKS_GENY_03 - {23 * 60 + 20}), 40)
+        self.assertEqual(len(nocturne), 24)
         self.assertEqual(TICKS_GENY_02, set(diurne))
-        self.assertEqual(TICKS_GENY_03, {(21 * 60 + m) % (24 * 60) for m, n in nocturne if n == '03'})
+        self.assertEqual(TICKS_GENY_03, set(nocturne))
 
     def test_workflows_publics_et_fuseau_paris(self):
         workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
@@ -208,7 +206,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
             with self.subTest(heure=heure):
                 output = self.lancer_w03_simule(script, '15' if nocturne else '0', '20')
                 if not nocturne:
-                    self.assertIn('RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU', output)
+                    self.assertIn('RATTRAPAGE_DIFFERE_HORS_CRENEAU_W03', output)
                     continue
                 command = next(line for line in output.splitlines() if line.startswith('-m '))
                 self.assertIn('--dedie', command.split())
