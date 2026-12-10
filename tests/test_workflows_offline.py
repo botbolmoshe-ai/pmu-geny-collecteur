@@ -79,7 +79,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
                 ('03', 'rattrapage-historiques.yml', 'rattrapage', '30', '45')):
             config = yaml.load((workflows / fichier).read_text(), Loader=yaml.BaseLoader)
             self.assertEqual(config['on']['workflow_dispatch']['inputs']['max_minutes']['default'], budget)
-            self.assertEqual(config['jobs'][job]['timeout-minutes'], timeout)
+            self.assertIn(timeout, config['jobs'][job]['timeout-minutes'])
             self.assertEqual(config['env'].get('GENY_INTERVALLE_NORMAL_SECONDES'),
                              '20' if numero == '02' else None)
             for schedule in config['on']['schedule']:
@@ -87,14 +87,14 @@ class WorkflowSyntaxTests(unittest.TestCase):
                 minutes, heures, jour, mois, semaine = schedule['cron'].split()
                 self.assertEqual((jour, mois, semaine), ('*', '*', '*'))
                 if numero == '02':
-                    debut, fin = map(int, heures.split('-'))
+                    debut, fin = map(int, heures.split('-')) if '-' in heures else (int(heures), int(heures))
                     diurne.extend(h * 60 + m for h in range(debut, fin + 1)
                                   for m in map(int, minutes.split(',')))
                 else:
                     self.assertEqual((minutes, heures), ('*/20', '0-5'))
                     nocturne.extend(h * 60 + m for h in range(6)
                                     for m in range(0, 60, 20))
-        self.assertEqual(sorted(diurne), list(range(6 * 60 + 5, 23 * 60, 30)))
+        self.assertEqual(sorted(diurne), list(range(6 * 60 + 5, 24 * 60, 30)))
         self.assertEqual(len(nocturne), 18)
         self.assertEqual(TICKS_GENY_02, set(diurne))
         self.assertEqual(TICKS_GENY_03, set(nocturne))
@@ -103,16 +103,18 @@ class WorkflowSyntaxTests(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / '.github/workflows/pmu-v16.yml'
         config = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
         self.assertEqual([tick['cron'] for tick in config['on']['schedule']],
-                         ['*/5 6-22 * * *', '0,5,10,15,20 23 * * *'])
+                         ['*/5 6-22 * * *', '0,5,10,15,20 23 * * *', '25,30,35,40,45,50,55 23 * * *'])
         job = config['jobs']['traiter-course']
-        self.assertEqual(job['timeout-minutes'], '35')
+        self.assertIn('&& 4 || 35', job['timeout-minutes'])
         guard = job['steps'][0]['run']
-        for heure, active in (('0000', False), ('0559', False), ('0600', True),
-                              ('2324', True), ('2325', False)):
+        for heure, court, active in (('0000', 'true', False), ('0559', 'false', False),
+                                     ('0600', 'false', True), ('2324', 'false', True),
+                                     ('2325', 'false', False), ('2355', 'true', True),
+                                     ('2356', 'true', False)):
             with self.subTest(heure=heure):
                 result = subprocess.check_output(
                     ['bash', '-e', '-c', 'date() { echo "$HEURE"; }\n' + guard],
-                    text=True, env={**os.environ, 'HEURE': heure, 'GITHUB_OUTPUT': '/dev/stdout'})
+                    text=True, env={**os.environ, 'HEURE': heure, 'PASSAGE_COURT': court, 'GITHUB_OUTPUT': '/dev/stdout'})
                 self.assertEqual('active=true' in result, active)
 
     def test_workflows_publics_et_fuseau_paris(self):
@@ -133,7 +135,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
         pmu = yaml.safe_load((root / 'pmu-v16.yml').read_text())
         fond = yaml.safe_load((root / 'rattrapage-historiques.yml').read_text())
         production = pmu['jobs']['traiter-course']
-        self.assertEqual(production['timeout-minutes'], 35)
+        self.assertIn('&& 4 || 35', production['timeout-minutes'])
         collecte = next(step for step in production['steps']
                          if step.get('name') == 'Collecter depuis la file incrementale persistante')
         self.assertRegex(collecte['run'], r'--max-minutes 25\b')
@@ -201,13 +203,13 @@ class WorkflowSyntaxTests(unittest.TestCase):
         steps = yaml.safe_load(path.read_text())['jobs']['historiques']['steps']
         script = next(step['run'] for step in steps if step.get('id') == 'plan')
         commandes = 'date() { echo "$HEURE_PARIS"; }\npython() { echo "$*"; }\n'
-        for heure, execute in (('06', True), ('07', True), ('21', True), ('22', True), ('23', False)):
+        for heure, execute in (('06', True), ('07', True), ('21', True), ('22', True), ('23', True)):
             with self.subTest(heure=heure):
                 stdout = subprocess.check_output(
                     ['bash', '-e', '-c', commandes + script], text=True,
                     env={**os.environ, 'HEURE_PARIS': heure, 'ACQUISITION_INDEPENDANTE': 'false'})
                 self.assertEqual('--collecte' in stdout, execute)
-                self.assertEqual('WF02_HORS_CRENEAU_06H_23H' in stdout, not execute)
+                self.assertEqual('WF02_HORS_CRENEAU_06H_00H' in stdout, not execute)
 
     def test_rattrapage_dedie_valide_budget_et_selectionne_le_mode_selon_paris(self):
         path = Path(__file__).resolve().parents[1] / '.github/workflows/rattrapage-historiques.yml'
