@@ -1003,7 +1003,6 @@ def main():
 
         debut = datetime.now(inc.UTC)
         limite = time.monotonic() + args.max_minutes * 60
-        enveloppe_avis = args.max_minutes * 60 / 3 if args.avis_registre else 0
         initial = inc.lire(cache / QUEUE)
         historiques_termines = (initial.get('statut') == 'TERMINE' and not maintenance
                                  and not args.pilote_ferrures)
@@ -1013,6 +1012,28 @@ def main():
 
         def budget_epuise():
             return 'BUDGET_TEMPS_ATTEINT' if time.monotonic() >= limite else None
+
+        def reprendre_avis():
+            if (not args.avis_registre or budget_epuise() or controle_pmu()
+                    or pause_geny_active(cache, datetime.now(inc.UTC))):
+                return
+            from .rattrapage_avis_geny import passage
+            from .revalider_diagnostics import archives_diagnostics
+
+            restant = max(0, limite - time.monotonic())
+            limite_avis = time.monotonic() + max(0, restant - min(45, restant / 4))
+            journal = cache / 'etat_persistant.json'
+            precedent = inc.lire(journal).get('dernier_blocage_geny')
+            engine = SynchroniseurSheets(cache, os.environ['GOOGLE_SHEETS_ID'])
+            try:
+                with archives_diagnostics(args.archives_diagnostics) as archives:
+                    passage(cache, engine, limite=limite_avis,
+                            stop=lambda: budget_epuise() or controle_pmu(), archives=archives)
+            finally:
+                engine.fermer()
+            incident = inc.lire(journal).get('dernier_blocage_geny')
+            if incident and incident != precedent and incident.get('code') in ('403', '429'):
+                print(f"RATTRAPAGE_AVIS_REFUS_GENY {incident['code']}", flush=True)
 
         def progression_locale(state):
             counts = state.get('bilan', {})
@@ -1047,9 +1068,8 @@ def main():
         reason = controle_pmu() if args.actualiser_inventaire else controle_fond()
         pause = pause_geny_active(cache, datetime.now(inc.UTC), back=initial)
         if (reason == 'HISTORIQUE_PARTANT_MANQUANT' and args.dedie and args.nocturne
-                and not maintenance and not args.local and args.max_chevaux is None and not pause
-                and not (historiques_termines and args.avis_registre)):
-            restant = (limite - time.monotonic() - enveloppe_avis) / 60
+                and not maintenance and not args.local and args.max_chevaux is None and not pause):
+            restant = (limite - time.monotonic()) / 60
             if restant > 0:
                 urgent = inc.run(cache, max_minutes=restant, publier=True, prochains_depart=True,
                                  nocturne=True, manquants_seulement=True,
@@ -1064,27 +1084,9 @@ def main():
                 }), flush=True)
                 if not budget_epuise():
                     reason = controle_fond()
-        if args.avis_registre and not (budget_epuise() or controle_pmu()):
-            from .rattrapage_avis_geny import passage
-            from .revalider_diagnostics import archives_diagnostics
-
-            # Réserver les deux tiers du budget initial aux historiques, urgences comprises.
-            maintenant = time.monotonic()
-            restant = max(0, limite - maintenant)
-            marge = min(45, restant / 4)
-            acquisition = min(restant, enveloppe_avis) if not historiques_termines else restant
-            limite_avis = maintenant + max(0, acquisition - marge)
-            engine = SynchroniseurSheets(cache, os.environ['GOOGLE_SHEETS_ID'])
-            try:
-                with archives_diagnostics(args.archives_diagnostics) as archives:
-                    passage(cache, engine, limite=limite_avis,
-                            stop=lambda: budget_epuise() or controle_pmu(), archives=archives)
-            finally:
-                engine.fermer()
-            if historiques_termines:
-                return
-            reason = controle_fond()
-            pause = pause_geny_active(cache, datetime.now(inc.UTC))
+        if historiques_termines and args.avis_registre and not reason:
+            reprendre_avis()
+            return
         if not reason and (args.local or pause):
             reason = 'COOLDOWN_GENY_GLOBAL' if pause else 'PASSAGE_LOCAL_SANS_GENY'
 
@@ -1192,6 +1194,8 @@ def main():
             persister_etat(cache, state)
             inc.checkpoint_distant(cache, queue=QUEUE)
             signaler_alerte_nocturne(state)
+        if state['motif_fin_passage'] == 'TERMINE_PASSAGE' and args.max_chevaux is None:
+            reprendre_avis()
     else:
         state=(actualiser_inventaire if args.actualiser_inventaire else preparer)(cache,datetime.now(inc.UTC))
     print('BILAN_RATTRAPAGE '+json.dumps({'statut':state['statut'],'inventaire_id':state['inventaire_id'],

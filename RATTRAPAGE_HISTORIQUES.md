@@ -115,7 +115,9 @@ au stock lorsque les priorités le permettent et cède si le workflow 02 attend.
 Il peut avancer pendant le délai de réessai d’un partant ou entre deux
 actualisations éligibles. Une pause Geny
 active suspend l’acquisition, et les captures en attente de publication sont
-reprises depuis Git.
+reprises depuis Git. W03 ne passe au rattrapage des avis que si la reprise
+des historiques a terminé son passage et qu'il reste du temps, hors pause
+Geny et hors priorité PMU. Le bilan signale séparément un refus sur les avis.
 
 **Priorité aux carrières manquantes** : en journée comme la nuit, une carrière
 absente ou partielle passe avant une carrière complète à enrichir en ferrures,

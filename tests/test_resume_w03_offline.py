@@ -40,6 +40,15 @@ class ResumeW03Tests(TestCase):
         self.assertIn("| Nouvelles lignes vérifiées dans Sheets | 145 |", sortie)
         self.assertIn("BUDGET_TEMPS_ATTEINT", sortie)
 
+    def test_refus_avis_distinct_des_compteurs_historiques(self):
+        self.etat["collecte_cycle"]["debut_utc"] = self.debut
+        self.etat["motif_fin_passage"] = "TERMINE_PASSAGE"
+        sortie = rapport(self.etat, "RATTRAPAGE_AVIS_REFUS_GENY 403\n",
+                         self.debut, "success", "true", "success")
+        self.assertIn("Avis Geny : refus `403`", sortie)
+        self.assertIn("| Nouvelles lignes vérifiées dans Sheets | 145 |", sortie)
+        self.assertNotIn("Collecte suspendue", sortie)
+
     def test_echec_ne_presente_pas_des_zeros_inventes(self):
         sortie = rapport(self.etat, "", self.debut, "failure", "true", "failure")
         self.assertIn("Échec de la collecte", sortie)
