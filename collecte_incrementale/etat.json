@@ -223441,7 +223441,24 @@
       "premier_depart_reunion_utc": "2026-12-11T14:45:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE CABOURG",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-17T06:51:02.899393+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-10T06:51:02.899409+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-11_R4C1_10/1796885462899165170/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-10T06:51:02.673356+00:00",
+        "reprise_utc": "2026-12-17T06:51:02.899393+00:00"
+      }
     },
     "2026-12-11_R4C1_11": {
       "nom": "KINGSTON DU MINON",
@@ -225172,13 +225189,13 @@
     }
   },
   "passage_utc": "2026-12-10T06:39:09.710959+00:00",
-  "maj_utc": "2026-12-10T06:50:59.573200+00:00",
+  "maj_utc": "2026-12-10T06:51:02.899445+00:00",
   "bilan": {
     "chevaux_suivis": 5817,
-    "tentatives_collecte": 4,
+    "tentatives_collecte": 5,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 4,
+    "collectes_rejetees": 5,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5198
   },
@@ -226228,7 +226245,7 @@
   "sync_kpi_utc": "2026-12-10T06:12:03.572558+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-10T06:39:09.710959+00:00",
-    "controle_utc": "2026-12-10T06:50:59.573200+00:00",
+    "controle_utc": "2026-12-10T06:51:02.899445+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
