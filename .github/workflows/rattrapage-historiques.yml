@@ -1,12 +1,7 @@
 name: 03 — Geny Rattrapage global
 on:
   schedule:
-    # Laisser 45 min depuis le dernier déclenchement de W02 à 22 h 35.
-    - cron: '40 1,3,5 * * *'
-      timezone: Europe/Paris
-    - cron: '0 1,3,5 * * *'
-      timezone: Europe/Paris
-    - cron: '20 0,2,4,6,23 * * *'
+    - cron: '*/20 23,0-6 * * *'
       timezone: Europe/Paris
   workflow_dispatch:
     inputs:
@@ -51,7 +46,7 @@ env:
 
 jobs:
   rattrapage:
-    if: github.event_name != 'schedule' || vars.PMU_W03_MINUTEUR_EXTERNE != 'true'
+    if: github.event_name == 'schedule' || !inputs.minuteur_externe
     runs-on: ubuntu-latest
     timeout-minutes: 45
     concurrency:
@@ -61,7 +56,7 @@ jobs:
     steps:
       - name: Valider le budget avant de charger la collecte
         env:
-          MAX_MINUTES: ${{ inputs.max_minutes || 30 }}
+          MAX_MINUTES: ${{ inputs.max_minutes || 15 }}
           PILOTE_FERRURES: ${{ inputs.pilote_ferrures || false }}
         run: |
           if [ "$PILOTE_FERRURES" = 'true' ]; then
@@ -87,7 +82,7 @@ jobs:
           ACTUALISER_INVENTAIRE: ${{ inputs.actualiser_inventaire || false }}
           RECONCILIER_IDENTITES: ${{ inputs.reconcilier_identites || false }}
           ARCHIVES_DIAGNOSTICS: ${{ inputs.archives_diagnostics || '' }}
-          MAX_MINUTES: ${{ inputs.max_minutes || 30 }}
+          MAX_MINUTES: ${{ inputs.max_minutes || 15 }}
         run: |
           if [ "$WF03_MANUEL" != 'true' ]; then
             case "$(date +%H)" in
@@ -103,7 +98,7 @@ jobs:
           import json, os
           from datetime import datetime, timezone
           from pathlib import Path
-          from pmu_geny.echeances_production import budget_collecte_nocturne
+          from pmu_geny.echeances_production import budget_w03
           path=Path('cache_pmu/rattrapage_historiques/etat.json')
           state=json.loads(path.read_text()) if path.exists() else {}
           done = state.get('statut') == 'TERMINE'
@@ -111,10 +106,10 @@ jobs:
           manuel = os.environ.get('WF03_MANUEL') == 'true'
           budget = int(os.environ['MAX_MINUTES'])
           if not manuel:
-              budget = min(budget, budget_collecte_nocturne('cache_pmu', now))
+              budget = min(budget, budget_w03(now))
           print(f'RATTRAPAGE_PREFLIGHT manuel={manuel} budget={budget} lot_termine={done}')
           if not budget:
-              print('RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU')
+              print('RATTRAPAGE_DIFFERE_HORS_CRENEAU_W03')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               f.write('actif='+('true' if budget else 'false')+'\n')
               f.write(f'budget={budget}\n')
@@ -155,11 +150,11 @@ jobs:
             args+=(--manuel)
           else
             args+=(--nocturne)
-            budget=$(python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import budget_collecte_nocturne; print(budget_collecte_nocturne("cache_pmu", datetime.now(timezone.utc)))')
+            budget=$(python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import budget_w03; print(budget_w03(datetime.now(timezone.utc)))')
             if [ "$budget" -lt "$MAX_MINUTES" ]; then MAX_MINUTES="$budget"; fi
           fi
           if [ "$MAX_MINUTES" -le 0 ]; then
-            echo 'RATTRAPAGE_DIFFERE_HORS_CRENEAU_OU_ECHEANCE_PMU' > "$diagnostic"
+            echo 'RATTRAPAGE_DIFFERE_HORS_CRENEAU_W03' > "$diagnostic"
             exit 0
           fi
           if [ "$PILOTE_FERRURES" != 'true' ]; then args+=(--avis-registre); fi
