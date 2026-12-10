@@ -66,6 +66,19 @@ class CollecteZeturfTests(unittest.TestCase):
                                  statut)
                 self.assertFalse((cache / avis.DOSSIER).exists())
 
+    def test_libelle_pmu_paris_vincennes_utilise_la_fiche_zeturf_canonique(self):
+        course = {**COURSE, 'hippodrome': 'HIPPODROME DE PARIS-VINCENNES'}
+        self.assertEqual(url_course(course), url_course(COURSE))
+        self.assertEqual(collecter(self.cache, course, lambda: NOW,
+                                  publier=True, lire_page=self.lire_page), 'AVIS_RECUS')
+
+    def test_meme_prix_avec_autre_hippodrome_ou_date_est_refuse(self):
+        for html in (HTML.replace('VINCENNES 09/12', 'ENGHIEN 09/12'),
+                     HTML.replace('VINCENNES 09/12', 'VINCENNES 08/12')):
+            with TemporaryDirectory() as dossier:
+                self.assertEqual(collecter(Path(dossier), COURSE, lambda: NOW,
+                    publier=True, lire_page=lambda _: html.encode()), 'COURSE_NON_CONCORDE')
+
     def test_tous_hippodromes_attele_et_monte(self):
         for discipline in ('TROT_ATTELE', 'TROT_MONTE'):
             with TemporaryDirectory() as dossier:
