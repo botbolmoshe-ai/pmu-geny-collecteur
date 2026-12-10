@@ -223511,7 +223511,24 @@
       "premier_depart_reunion_utc": "2026-12-11T14:45:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE CABOURG",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-17T06:55:22.480652+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-10T06:55:22.480676+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-11_R4C1_13/1796885722480393755/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-10T06:55:22.259021+00:00",
+        "reprise_utc": "2026-12-17T06:55:22.480652+00:00"
+      }
     },
     "2026-12-11_R4C1_15": {
       "nom": "KANEM",
@@ -225206,13 +225223,13 @@
     }
   },
   "passage_utc": "2026-12-10T06:39:09.710959+00:00",
-  "maj_utc": "2026-12-10T06:55:19.144463+00:00",
+  "maj_utc": "2026-12-10T06:55:22.480726+00:00",
   "bilan": {
     "chevaux_suivis": 5817,
-    "tentatives_collecte": 6,
+    "tentatives_collecte": 7,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 6,
+    "collectes_rejetees": 7,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5198
   },
@@ -226262,7 +226279,7 @@
   "sync_kpi_utc": "2026-12-10T06:12:03.572558+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-10T06:39:09.710959+00:00",
-    "controle_utc": "2026-12-10T06:55:19.144463+00:00",
+    "controle_utc": "2026-12-10T06:55:22.480726+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
