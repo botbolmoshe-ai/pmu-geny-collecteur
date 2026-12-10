@@ -107,5 +107,47 @@ class RattrapageAvisTests(unittest.TestCase):
         collecte.assert_not_called()
 
 
+    def test_w03_priorise_j_j1_puis_stock_et_ne_lance_les_avis_qu_en_repli(self):
+        from pmu_geny import rattrapage_historiques as histo
+
+        args = ['W03', '--cache', str(self.cache), '--nocturne', '--dedie', '--publier', '--avis-registre']
+        for motif, ordre_attendu in (
+                ('TERMINE_PASSAGE', ['J/J+1', 'STOCK', 'AVIS']),
+                ('COOLDOWN', ['J/J+1', 'STOCK']),
+                ('BUDGET_TEMPS_ATTEINT', ['J/J+1', 'STOCK']),
+                ('PARTANT_PRIORITAIRE_DISPONIBLE', ['J/J+1', 'STOCK'])):
+            with self.subTest(motif=motif):
+                ordre = []
+                state = {'statut': 'PARTIEL_REPRENABLE', 'inventaire_id': 'test',
+                         'phase_reprise': 'CARRIERES_MANQUANTES', 'chevaux': {}, 'bilan': {},
+                         'motif_fin_passage': motif}
+
+                def collecter(**options):
+                    if options.get('prochains_depart'):
+                        ordre.append('J/J+1')
+                        return {'collecte_cycle': {'carrieres_completes_distinctes': 1,
+                                                   'performances_ajoutees_et_confirmees_sheets': 0},
+                                'motif_fin_passage': 'TERMINE',
+                                'preparation_prochaines_courses': {'couverture_par_jour': {}}}
+                    ordre.append('STOCK')
+                    return state
+
+                sauver(self.cache / histo.QUEUE, state)
+                with patch('sys.argv', args), patch.dict('os.environ', {
+                        'GOOGLE_SHEETS_ID': 'sheet', 'GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON': '{}',
+                }), patch.object(histo.inc, 'nuit_collecte', return_value=True), \
+                     patch('pmu_geny.echeances_production.motif_pause_collecte_nocturne', return_value=None), \
+                     patch('pmu_geny.preparation_prochaines.autoriser_fond',
+                           side_effect=['HISTORIQUE_PARTANT_MANQUANT', None, None]), \
+                     patch('pmu_geny.moteur_sheets.SynchroniseurSheets', return_value=Mock(inventaire_rattrapage=Mock(return_value={}))), \
+                     patch.object(histo, 'preparer', return_value=state), \
+                     patch.object(histo, 'persister_etat'), patch.object(histo.inc, 'checkpoint_distant'), \
+                     patch('pmu_geny.resolution_identites_courses.passage', return_value=False), \
+                     patch.object(histo.inc, 'run', side_effect=lambda cache, **kw: collecter(**kw)), \
+                     patch.object(back, 'passage', side_effect=lambda *a, **kw: ordre.append('AVIS')):
+                    histo.main()
+                self.assertEqual(ordre, ordre_attendu)
+
+
 if __name__ == '__main__':
     unittest.main()

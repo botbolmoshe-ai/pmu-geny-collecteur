@@ -74,6 +74,9 @@ def rapport(etat, diagnostic, debut, collecte, preflight, referentiel):
     ]
     text = ["### W03 · Bilan du passage", "", status, "", "| KPI | Nombre |", "|:--|--:|"]
     text.extend(f"| {label} | {value} |" for label, value in rows)
+    refus_avis = re.findall(r"^RATTRAPAGE_AVIS_REFUS_GENY (403|429)\s*$", diagnostic, re.M)
+    if refus_avis:
+        text.extend(("", f"Avis Geny : refus `{refus_avis[-1]}` ; pause commune déclenchée."))
     if referentiel == "failure":
         text.extend(("", "Échec de l’actualisation du référentiel. Voir le diagnostic."))
     text.extend(("", "Détail par cheval et traces : artefact `rattrapage-historiques`."))
