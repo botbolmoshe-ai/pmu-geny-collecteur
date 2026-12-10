@@ -1,21 +1,17 @@
 {
-  "controle_utc": "2026-12-10T18:34:12.468376+00:00",
+  "controle_utc": "2026-12-10T18:50:54.500069+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-10T18:33:34.756421+00:00",
+    "plan_utc": "2026-12-10T18:48:50.909626+00:00",
     "date": "2026-12-10",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "PREPARATION_J1",
+    "mode": "GLOBAL",
     "date_preparation": null,
-    "preparation_j1": {
-      "date": "2026-12-11",
-      "creneau": "2026-12-10T19:30:00+01:00",
-      "controle_21h": false
-    },
+    "preparation_j1": null,
     "date_bilan": null,
-    "global_du": false,
+    "global_du": true,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-10T12:55:00+00:00",
     "selection": [],
@@ -23,10 +19,348 @@
     "jalons_dus": [],
     "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2026-12-10T20:01:00+00:00",
-    "prochain_besoin_utc": "2026-12-10T18:45:00+00:00"
+    "prochain_besoin_utc": "2026-12-10T19:30:00+00:00"
   },
-  "courses": [],
+  "courses": [
+    {
+      "course": "2026-12-10_R4C7",
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-10T08:55:00+00:00",
+          "controle_utc": "2026-12-10T09:06:17.890527+00:00",
+          "reference_utc": "2026-12-10T12:55:00+00:00",
+          "demarrage_utc": "2026-12-10T09:04:27.312065+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-10T09:05:34.673650+00:00",
+          "publication_utc": "2026-12-10T09:06:17.757046+00:00",
+          "statut": "PUBLIE_EN_RETARD",
+          "retard_secondes": 677.757046,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-10T09:05:33.420289+00:00",
+              "publication_utc": "2026-12-10T09:06:17.757046+00:00",
+              "sha256": "33bc67336b15e47e5a35f0f5bf56bf86b6842a1e009440e7fa03bee5b39c8b26",
+              "fichier": "jalons/2026-12-10_R4C7/H4_direct_20261210T090533420289Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-10T09:06:17.757046+00:00",
+              "capture_partants_utc": "2026-12-10T09:04:41.722915+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-10",
+                  "code": "R4C7",
+                  "hippodrome": "HIPPODROME DE GRAIGNES",
+                  "nom": "PRIX INTERMARCHE CARENTAN",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-10T19:59:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-10T09:05:34.673650+00:00",
+              "publication_utc": "2026-12-10T09:06:17.757046+00:00",
+              "sha256": "8f20f073eebba86aefc1879623efb7f37bea33e3442b33145bd19ab6c6e9d6b4",
+              "fichier": "jalons/2026-12-10_R4C7/H4_ml_20261210T090534673650Z.json",
+              "empreinte_modele": "8a0fb4d599d2652485e8f1e16e806039c0bbd84b67550a5c273bfdbb0b4318d3",
+              "lecture_sheets_utc": "2026-12-10T09:06:17.757046+00:00",
+              "capture_partants_utc": "2026-12-10T09:04:41.722915+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-10",
+                  "code": "R4C7",
+                  "hippodrome": "HIPPODROME DE GRAIGNES",
+                  "nom": "PRIX INTERMARCHE CARENTAN",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-10T19:59:00+01:00"
+              }
+            }
+          }
+        },
+        "H3": {
+          "echeance": "2026-12-10T09:55:00+00:00",
+          "controle_utc": "2026-12-10T10:06:29.141718+00:00",
+          "reference_utc": "2026-12-10T12:55:00+00:00",
+          "demarrage_utc": "2026-12-10T10:04:27.002088+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-10T10:05:39.637712+00:00",
+          "publication_utc": "2026-12-10T10:06:28.998224+00:00",
+          "statut": "PUBLIE_EN_RETARD",
+          "retard_secondes": 688.998224,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-10T10:05:38.311970+00:00",
+              "publication_utc": "2026-12-10T10:06:28.998224+00:00",
+              "sha256": "609c83555002f3252ff6113fd6269a04fc738973ca7b54f2d7bbf3ef92e8515c",
+              "fichier": "jalons/2026-12-10_R4C7/H3_direct_20261210T100538311970Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-10T10:06:28.998224+00:00",
+              "capture_partants_utc": "2026-12-10T10:04:43.762519+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-10",
+                  "code": "R4C7",
+                  "hippodrome": "HIPPODROME DE GRAIGNES",
+                  "nom": "PRIX INTERMARCHE CARENTAN",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-10T19:59:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-10T10:05:39.637712+00:00",
+              "publication_utc": "2026-12-10T10:06:28.998224+00:00",
+              "sha256": "c18dc10809c649097d8063baad6395b5fcdb1f3ace9efa632a6cbcb69d9e07b0",
+              "fichier": "jalons/2026-12-10_R4C7/H3_ml_20261210T100539637712Z.json",
+              "empreinte_modele": "8a0fb4d599d2652485e8f1e16e806039c0bbd84b67550a5c273bfdbb0b4318d3",
+              "lecture_sheets_utc": "2026-12-10T10:06:28.998224+00:00",
+              "capture_partants_utc": "2026-12-10T10:04:43.762519+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-10",
+                  "code": "R4C7",
+                  "hippodrome": "HIPPODROME DE GRAIGNES",
+                  "nom": "PRIX INTERMARCHE CARENTAN",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-10T19:59:00+01:00"
+              }
+            }
+          }
+        },
+        "H2": {
+          "echeance": "2026-12-10T10:55:00+00:00",
+          "controle_utc": "2026-12-10T11:06:38.427025+00:00",
+          "reference_utc": "2026-12-10T12:55:00+00:00",
+          "demarrage_utc": "2026-12-10T11:04:24.073738+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-10T11:05:48.897502+00:00",
+          "publication_utc": "2026-12-10T11:06:38.266442+00:00",
+          "statut": "PUBLIE_EN_RETARD",
+          "retard_secondes": 698.266442,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-10T11:05:47.214235+00:00",
+              "publication_utc": "2026-12-10T11:06:38.266442+00:00",
+              "sha256": "9ca5ae03d7f167c29f785ba7dd4fe9f7b7346f0d1df488542ff87ae90727f4ac",
+              "fichier": "jalons/2026-12-10_R4C7/H2_direct_20261210T110547214235Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-10T11:06:38.266442+00:00",
+              "capture_partants_utc": "2026-12-10T11:04:38.465372+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-10",
+                  "code": "R4C7",
+                  "hippodrome": "HIPPODROME DE GRAIGNES",
+                  "nom": "PRIX INTERMARCHE CARENTAN",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-10T19:59:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-10T11:05:48.897502+00:00",
+              "publication_utc": "2026-12-10T11:06:38.266442+00:00",
+              "sha256": "75c986ffccfa556b6a93c4b2ddfdca8400723b660a5625154869e2b74fa1652e",
+              "fichier": "jalons/2026-12-10_R4C7/H2_ml_20261210T110548897502Z.json",
+              "empreinte_modele": "8a0fb4d599d2652485e8f1e16e806039c0bbd84b67550a5c273bfdbb0b4318d3",
+              "lecture_sheets_utc": "2026-12-10T11:06:38.266442+00:00",
+              "capture_partants_utc": "2026-12-10T11:04:38.465372+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-10",
+                  "code": "R4C7",
+                  "hippodrome": "HIPPODROME DE GRAIGNES",
+                  "nom": "PRIX INTERMARCHE CARENTAN",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-10T19:59:00+01:00"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "course": "2026-12-10_R4C8",
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-10T08:55:00+00:00",
+          "controle_utc": "2026-12-10T09:06:17.890527+00:00",
+          "reference_utc": "2026-12-10T12:55:00+00:00",
+          "demarrage_utc": "2026-12-10T09:04:27.312065+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-10T09:05:38.078687+00:00",
+          "publication_utc": "2026-12-10T09:06:17.757046+00:00",
+          "statut": "PUBLIE_EN_RETARD",
+          "retard_secondes": 677.757046,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-10T09:05:36.827398+00:00",
+              "publication_utc": "2026-12-10T09:06:17.757046+00:00",
+              "sha256": "02dbd0e66078ae308fcad8a5774167e1b619ca1f6a3d3d09f81ae123e544e39e",
+              "fichier": "jalons/2026-12-10_R4C8/H4_direct_20261210T090536827398Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-10T09:06:17.757046+00:00",
+              "capture_partants_utc": "2026-12-10T09:04:42.095512+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-10",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE GRAIGNES",
+                  "nom": "PRIX OURASI",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-10T20:31:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-10T09:05:38.078687+00:00",
+              "publication_utc": "2026-12-10T09:06:17.757046+00:00",
+              "sha256": "1bd2dc554ef243926e4e5c75370b55c14dfb5407e06465f90c00bac82375af9f",
+              "fichier": "jalons/2026-12-10_R4C8/H4_ml_20261210T090538078687Z.json",
+              "empreinte_modele": "8a0fb4d599d2652485e8f1e16e806039c0bbd84b67550a5c273bfdbb0b4318d3",
+              "lecture_sheets_utc": "2026-12-10T09:06:17.757046+00:00",
+              "capture_partants_utc": "2026-12-10T09:04:42.095512+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-10",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE GRAIGNES",
+                  "nom": "PRIX OURASI",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-10T20:31:00+01:00"
+              }
+            }
+          }
+        },
+        "H3": {
+          "echeance": "2026-12-10T09:55:00+00:00",
+          "controle_utc": "2026-12-10T10:06:29.141718+00:00",
+          "reference_utc": "2026-12-10T12:55:00+00:00",
+          "demarrage_utc": "2026-12-10T10:04:27.002088+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-10T10:05:43.232022+00:00",
+          "publication_utc": "2026-12-10T10:06:28.998224+00:00",
+          "statut": "PUBLIE_EN_RETARD",
+          "retard_secondes": 688.998224,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-10T10:05:41.922752+00:00",
+              "publication_utc": "2026-12-10T10:06:28.998224+00:00",
+              "sha256": "3e5dfbd10c0b00b3e264431aaf9d7bc30c548efb398f9b33da84b788506d6abf",
+              "fichier": "jalons/2026-12-10_R4C8/H3_direct_20261210T100541922752Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-10T10:06:28.998224+00:00",
+              "capture_partants_utc": "2026-12-10T10:04:43.980636+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-10",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE GRAIGNES",
+                  "nom": "PRIX OURASI",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-10T20:31:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-10T10:05:43.232022+00:00",
+              "publication_utc": "2026-12-10T10:06:28.998224+00:00",
+              "sha256": "0506bd69773d3f792b7732d2043bfae04feebf6d5cf1bdf80415303f89dd6e12",
+              "fichier": "jalons/2026-12-10_R4C8/H3_ml_20261210T100543232022Z.json",
+              "empreinte_modele": "8a0fb4d599d2652485e8f1e16e806039c0bbd84b67550a5c273bfdbb0b4318d3",
+              "lecture_sheets_utc": "2026-12-10T10:06:28.998224+00:00",
+              "capture_partants_utc": "2026-12-10T10:04:43.980636+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-10",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE GRAIGNES",
+                  "nom": "PRIX OURASI",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-10T20:31:00+01:00"
+              }
+            }
+          }
+        },
+        "H2": {
+          "echeance": "2026-12-10T10:55:00+00:00",
+          "controle_utc": "2026-12-10T11:06:38.427025+00:00",
+          "reference_utc": "2026-12-10T12:55:00+00:00",
+          "demarrage_utc": "2026-12-10T11:04:24.073738+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-10T11:05:53.562369+00:00",
+          "publication_utc": "2026-12-10T11:06:38.266442+00:00",
+          "statut": "PUBLIE_EN_RETARD",
+          "retard_secondes": 698.266442,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-10T11:05:51.860321+00:00",
+              "publication_utc": "2026-12-10T11:06:38.266442+00:00",
+              "sha256": "ffaf3d7b81f3b0a1e1af24a5def5eda2dd78001275727714d95241aadd745571",
+              "fichier": "jalons/2026-12-10_R4C8/H2_direct_20261210T110551860321Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-10T11:06:38.266442+00:00",
+              "capture_partants_utc": "2026-12-10T11:04:38.751804+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-10",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE GRAIGNES",
+                  "nom": "PRIX OURASI",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-10T20:31:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-10T11:05:53.562369+00:00",
+              "publication_utc": "2026-12-10T11:06:38.266442+00:00",
+              "sha256": "bfab3b2d6b275225ba8ac68c30b013e90c000e98cd8f9d93f88530124fe8cf26",
+              "fichier": "jalons/2026-12-10_R4C8/H2_ml_20261210T110553562369Z.json",
+              "empreinte_modele": "8a0fb4d599d2652485e8f1e16e806039c0bbd84b67550a5c273bfdbb0b4318d3",
+              "lecture_sheets_utc": "2026-12-10T11:06:38.266442+00:00",
+              "capture_partants_utc": "2026-12-10T11:04:38.751804+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-10",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE GRAIGNES",
+                  "nom": "PRIX OURASI",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-10T20:31:00+01:00"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "erreurs": [],
+  "global": {
+    "statut": "PUBLIE",
+    "programmes": {
+      "2026-12-10": "2026-12-10T18:49:01.340538+00:00",
+      "2026-12-11": "2026-12-10T18:49:08.657613+00:00"
+    }
+  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-10",
@@ -170,6 +504,5 @@
     },
     "reference_utc": "2026-12-10T12:55:00+00:00"
   },
-  "ipr_jalons_figes": {},
-  "ipr_controle": "INDISPONIBLE"
+  "ipr_jalons_figes": {}
 }
