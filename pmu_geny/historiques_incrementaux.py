@@ -1341,7 +1341,7 @@ def main():
             if args.nocturne:
                 return motif_pause_collecte_nocturne(args.cache, maintenant)
             if args.acquisition_seule and nuit_collecte(maintenant):
-                return 'WF02_HORS_CRENEAU_07H_23H'
+                return 'WF02_HORS_CRENEAU_06H_23H'
             return 'ECHEANCE_PMU_PRIORITAIRE' if protection_jalons(args.cache, maintenant) else None
 
         erreur = None
@@ -1410,7 +1410,7 @@ def main():
     verifier_echeances = motif_pause_collecte_nocturne if args.nocturne else besoin_pmu
     state = run(cache, max_minutes=args.max_minutes, max_chevaux=0 if args.local else args.max_chevaux, publier=True,
                 prochains_depart=True, nocturne=args.nocturne, cible_avis=cible_avis,
-                stop_requested=lambda:(('WF02_HORS_CRENEAU_07H_23H'
+                stop_requested=lambda:(('WF02_HORS_CRENEAU_06H_23H'
                     if not args.nocturne and nuit_collecte(datetime.now(UTC)) else None)
                     or verifier_echeances(cache, datetime.now(UTC))
                     or (not nuit_collecte(datetime.now(UTC))
