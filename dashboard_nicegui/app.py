@@ -13,6 +13,7 @@ from google.oauth2.service_account import Credentials
 from google.auth.transport.requests import AuthorizedSession
 from nicegui import app, ui
 from performance import METHODS, evaluate, metrics, common
+from history_view import render_history
 
 PARIS = ZoneInfo('Europe/Paris')
 UTC = timezone.utc
@@ -157,7 +158,7 @@ async def index():
         state.update(hip=e.value, race=None)
         await render()
     with ui.left_drawer(value=False).classes('bg-slate-50') as drawer:
-        for name in ('Accueil','Courses','Prévisions','Résultats','Performance','Cracks & potentiels','Data Quality'):
+        for name in ('Accueil','Courses','Prévisions','Résultats','Performance','Historiques des chevaux','Cracks & potentiels','Data Quality'):
             async def nav(n=name):
                 await set_page(n)
             ui.button(name, on_click=nav).props('flat align=left').classes('w-full')
@@ -172,6 +173,10 @@ async def index():
     async def render(force=False):
         body.clear()
         with body:
+            if state['page'] == 'Historiques des chevaux':
+                ui.label(state['page']).classes('text-2xl font-bold')
+                await render_history(credentials, SID, force)
+                return
             try:
                 data, loaded = await registry(force)
             except Exception as exc:
