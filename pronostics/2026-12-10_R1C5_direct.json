@@ -1,10 +1,11 @@
 {
   "date": "2026-12-10",
   "course": "R1C5",
-  "depart": "2026-12-10T16:17:00+01:00",
+  "depart": "2026-12-10T16:19:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-10T12:49:02.835952+00:00",
-  "version_moteur": "direct-v32-contextuel-capture",
+  "donnees_observees_utc": "2026-12-10T15:04:43.425765+00:00",
+  "avis_observes_utc": "2026-12-10T15:04:45.894574+00:00",
+  "version_moteur": "direct-v33-avis-croises",
   "non_partants_confirmes": [
     1
   ],
@@ -15,7 +16,21 @@
     {
       "numero": 2,
       "nom": "MARTIN DOL",
-      "score_direct": 2.7147,
+      "score_direct": 2.7647,
+      "score_direct_sans_avis": 2.7147,
+      "avis_direct": {
+        "sources": [
+          "PMU",
+          "Geny",
+          "ZEturf"
+        ],
+        "signaux": {},
+        "soutien_editorial": [
+          "PMU",
+          "Geny"
+        ],
+        "ajustement": 0.05
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.6526,
       "forme_geny_direct": 2.7413,
@@ -33,6 +48,16 @@
       "numero": 12,
       "nom": "MUST DE VILLARD",
       "score_direct": 2.5082,
+      "score_direct_sans_avis": 2.5082,
+      "avis_direct": {
+        "sources": [
+          "PMU",
+          "ZEturf"
+        ],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.6842,
       "forme_geny_direct": 2.4327,
@@ -49,7 +74,20 @@
     {
       "numero": 11,
       "nom": "MOJI DE VANDEL",
-      "score_direct": 1.9376,
+      "score_direct": 1.9876,
+      "score_direct_sans_avis": 1.9376,
+      "avis_direct": {
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
+        "signaux": {},
+        "soutien_editorial": [
+          "PMU",
+          "Geny"
+        ],
+        "ajustement": 0.05
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.8263,
       "forme_geny_direct": 1.9853,
@@ -67,6 +105,15 @@
       "numero": 9,
       "nom": "MAJON",
       "score_direct": 1.8777,
+      "score_direct_sans_avis": 1.8777,
+      "avis_direct": {
+        "sources": [
+          "ZEturf"
+        ],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.0947,
       "forme_geny_direct": 1.7847,
@@ -84,6 +131,13 @@
       "numero": 14,
       "nom": "MISTRAL POURPRIX",
       "score_direct": 1.8534,
+      "score_direct_sans_avis": 1.8534,
+      "avis_direct": {
+        "sources": [],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.0474,
       "forme_geny_direct": 1.7702,
@@ -101,6 +155,13 @@
       "numero": 6,
       "nom": "MIRABEAU",
       "score_direct": 1.7769,
+      "score_direct_sans_avis": 1.7769,
+      "avis_direct": {
+        "sources": [],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.9737,
       "forme_geny_direct": 1.6925,
@@ -118,6 +179,13 @@
       "numero": 10,
       "nom": "MICKEY DE CRENNES",
       "score_direct": 1.7612,
+      "score_direct_sans_avis": 1.7612,
+      "avis_direct": {
+        "sources": [],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.8421,
       "forme_geny_direct": 1.7265,
@@ -135,6 +203,15 @@
       "numero": 8,
       "nom": "MALIGNO",
       "score_direct": 1.636,
+      "score_direct_sans_avis": 1.636,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.6158,
       "forme_geny_direct": 1.6446,
@@ -149,26 +226,22 @@
       "identifiant_historique": "2844311"
     },
     {
-      "numero": 13,
-      "nom": "MARCUS BERRY",
-      "score_direct": 1.3005,
-      "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 1.1684,
-      "forme_geny_direct": 1.3571,
-      "poids_geny_direct": 0.7,
-      "qualite_score": "CONTEXTE_DOCUMENTE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 16,
-      "distance_proche": 9,
-      "comparabilite_moyenne": 0.3936,
-      "ferrures_historiques_comparees": 16,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2843061"
-    },
-    {
       "numero": 3,
       "nom": "MANNINEN SEVEN",
-      "score_direct": 1.2715,
+      "score_direct": 1.3215,
+      "score_direct_sans_avis": 1.2715,
+      "avis_direct": {
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
+        "signaux": {},
+        "soutien_editorial": [
+          "PMU",
+          "Geny"
+        ],
+        "ajustement": 0.05
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 0.7947,
       "forme_geny_direct": 1.4758,
@@ -183,9 +256,42 @@
       "identifiant_historique": "2836121"
     },
     {
+      "numero": 13,
+      "nom": "MARCUS BERRY",
+      "score_direct": 1.3005,
+      "score_direct_sans_avis": 1.3005,
+      "avis_direct": {
+        "sources": [],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 1.1684,
+      "forme_geny_direct": 1.3571,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 16,
+      "distance_proche": 9,
+      "comparabilite_moyenne": 0.3936,
+      "ferrures_historiques_comparees": 16,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2843061"
+    },
+    {
       "numero": 5,
       "nom": "MAN IN LOVE",
       "score_direct": 1.2031,
+      "score_direct_sans_avis": 1.2031,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.1895,
       "forme_geny_direct": 1.2089,
@@ -203,6 +309,13 @@
       "numero": 4,
       "nom": "MALABAR MAGO",
       "score_direct": 1.1894,
+      "score_direct_sans_avis": 1.1894,
+      "avis_direct": {
+        "sources": [],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 0.7,
       "forme_geny_direct": 1.3991,
@@ -220,6 +333,15 @@
       "numero": 7,
       "nom": "MOZART SAUTONNE",
       "score_direct": 1.0085,
+      "score_direct_sans_avis": 1.0085,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 0.4789,
       "forme_geny_direct": 1.2355,
@@ -237,6 +359,13 @@
       "numero": 15,
       "nom": "MAMBO PLANCHETTE",
       "score_direct": 0.874,
+      "score_direct_sans_avis": 0.874,
+      "avis_direct": {
+        "sources": [],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 0.4789,
       "forme_geny_direct": 1.0433,
@@ -255,7 +384,21 @@
     {
       "numero": 2,
       "nom": "MARTIN DOL",
-      "score_direct": 2.7147,
+      "score_direct": 2.7647,
+      "score_direct_sans_avis": 2.7147,
+      "avis_direct": {
+        "sources": [
+          "PMU",
+          "Geny",
+          "ZEturf"
+        ],
+        "signaux": {},
+        "soutien_editorial": [
+          "PMU",
+          "Geny"
+        ],
+        "ajustement": 0.05
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.6526,
       "forme_geny_direct": 2.7413,
@@ -273,6 +416,16 @@
       "numero": 12,
       "nom": "MUST DE VILLARD",
       "score_direct": 2.5082,
+      "score_direct_sans_avis": 2.5082,
+      "avis_direct": {
+        "sources": [
+          "PMU",
+          "ZEturf"
+        ],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.6842,
       "forme_geny_direct": 2.4327,
@@ -289,7 +442,20 @@
     {
       "numero": 11,
       "nom": "MOJI DE VANDEL",
-      "score_direct": 1.9376,
+      "score_direct": 1.9876,
+      "score_direct_sans_avis": 1.9376,
+      "avis_direct": {
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
+        "signaux": {},
+        "soutien_editorial": [
+          "PMU",
+          "Geny"
+        ],
+        "ajustement": 0.05
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.8263,
       "forme_geny_direct": 1.9853,
@@ -304,7 +470,7 @@
       "identifiant_historique": "2833038"
     }
   ],
-  "note": "Direct heuristique: musique PMU et historiques Geny anterieurs ponderes par discipline, distance, hippodrome, ferrure documentee et anciennete. Scores non calibres; facteurs manquants explicites.",
+  "note": "Direct heuristique: musique PMU et historiques Geny anterieurs ponderes par discipline, distance, hippodrome, ferrure documentee et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Scores non calibres; facteurs manquants explicites.",
   "version_profils": "trot-attele-v4",
   "profils_partants": {
     "2": {
@@ -319,7 +485,7 @@
       "gains_carriere_euros": 51170.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -335,7 +501,7 @@
       "historique_extrait_utc": "2026-12-09T07:41:14.531672+00:00",
       "source_historique": "https://www.geny.com/cheval/2847502-martin-dol",
       "identifiant_historique": "2847502",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     },
     "3": {
       "nom": "MANNINEN SEVEN",
@@ -349,7 +515,7 @@
       "gains_carriere_euros": 51380.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 16,
       "sorties_observees": 16,
       "fenetre_crack_jours": 1095,
@@ -365,7 +531,7 @@
       "historique_extrait_utc": "2026-12-09T07:37:07.457652+00:00",
       "source_historique": "https://www.geny.com/cheval/2836121-manninen-seven",
       "identifiant_historique": "2836121",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     },
     "4": {
       "nom": "MALABAR MAGO",
@@ -379,7 +545,7 @@
       "gains_carriere_euros": 54505.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 20,
       "sorties_observees": 20,
       "fenetre_crack_jours": 1095,
@@ -395,7 +561,7 @@
       "historique_extrait_utc": "2026-12-09T07:27:09.869835+00:00",
       "source_historique": "https://www.geny.com/cheval/2832520-malabar-mago",
       "identifiant_historique": "2832520",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     },
     "5": {
       "nom": "MAN IN LOVE",
@@ -409,7 +575,7 @@
       "gains_carriere_euros": 54540.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 19,
       "sorties_observees": 19,
       "fenetre_crack_jours": 1095,
@@ -425,7 +591,7 @@
       "historique_extrait_utc": "2026-12-09T07:35:45.017102+00:00",
       "source_historique": "https://www.geny.com/cheval/2816820-man-in-love",
       "identifiant_historique": "2816820",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     },
     "6": {
       "nom": "MIRABEAU",
@@ -439,7 +605,7 @@
       "gains_carriere_euros": 54625.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 22,
       "sorties_observees": 22,
       "fenetre_crack_jours": 1095,
@@ -455,7 +621,7 @@
       "historique_extrait_utc": "2026-12-09T07:36:12.245038+00:00",
       "source_historique": "https://www.geny.com/cheval/2828241-mirabeau",
       "identifiant_historique": "2828241",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     },
     "7": {
       "nom": "MOZART SAUTONNE",
@@ -469,7 +635,7 @@
       "gains_carriere_euros": 54950.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 14,
       "sorties_observees": 14,
       "fenetre_crack_jours": 1095,
@@ -485,7 +651,7 @@
       "historique_extrait_utc": "2026-12-09T07:38:29.752431+00:00",
       "source_historique": "https://www.geny.com/cheval/2843196-mozart-sautonne",
       "identifiant_historique": "2843196",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     },
     "8": {
       "nom": "MALIGNO",
@@ -499,7 +665,7 @@
       "gains_carriere_euros": 55310.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 15,
       "sorties_observees": 15,
       "fenetre_crack_jours": 1095,
@@ -515,7 +681,7 @@
       "historique_extrait_utc": "2026-12-09T07:38:57.231953+00:00",
       "source_historique": "https://www.geny.com/cheval/2844311-maligno",
       "identifiant_historique": "2844311",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     },
     "9": {
       "nom": "MAJON",
@@ -529,7 +695,7 @@
       "gains_carriere_euros": 55550.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 18,
       "sorties_observees": 18,
       "fenetre_crack_jours": 1095,
@@ -545,7 +711,7 @@
       "historique_extrait_utc": "2026-12-09T07:40:19.185719+00:00",
       "source_historique": "https://www.geny.com/cheval/2846216-majon",
       "identifiant_historique": "2846216",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     },
     "10": {
       "nom": "MICKEY DE CRENNES",
@@ -559,7 +725,7 @@
       "gains_carriere_euros": 55765.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 31,
       "sorties_observees": 31,
       "fenetre_crack_jours": 1095,
@@ -575,7 +741,7 @@
       "historique_extrait_utc": "2026-12-09T07:37:34.801545+00:00",
       "source_historique": "https://www.geny.com/cheval/2843006-mickey-de-crennes",
       "identifiant_historique": "2843006",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     },
     "11": {
       "nom": "MOJI DE VANDEL",
@@ -589,7 +755,7 @@
       "gains_carriere_euros": 56615.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 21,
       "sorties_observees": 21,
       "fenetre_crack_jours": 1095,
@@ -605,7 +771,7 @@
       "historique_extrait_utc": "2026-12-09T07:36:39.727864+00:00",
       "source_historique": "https://www.geny.com/cheval/2833038-moji-de-vandel",
       "identifiant_historique": "2833038",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     },
     "12": {
       "nom": "MUST DE VILLARD",
@@ -619,7 +785,7 @@
       "gains_carriere_euros": 57225.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 15,
       "sorties_observees": 15,
       "fenetre_crack_jours": 1095,
@@ -635,7 +801,7 @@
       "historique_extrait_utc": "2026-12-09T07:39:24.580741+00:00",
       "source_historique": "https://www.geny.com/cheval/2844315-must-de-villard",
       "identifiant_historique": "2844315",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     },
     "13": {
       "nom": "MARCUS BERRY",
@@ -649,7 +815,7 @@
       "gains_carriere_euros": 57470.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 30,
       "sorties_observees": 30,
       "fenetre_crack_jours": 1095,
@@ -665,7 +831,7 @@
       "historique_extrait_utc": "2026-12-09T07:38:02.360333+00:00",
       "source_historique": "https://www.geny.com/cheval/2843061-marcus-berry",
       "identifiant_historique": "2843061",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     },
     "14": {
       "nom": "MISTRAL POURPRIX",
@@ -679,7 +845,7 @@
       "gains_carriere_euros": 57590.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 15,
       "sorties_observees": 15,
       "fenetre_crack_jours": 1095,
@@ -695,7 +861,7 @@
       "historique_extrait_utc": "2026-12-09T07:40:47.025815+00:00",
       "source_historique": "https://www.geny.com/cheval/2846239-mistral-pourprix",
       "identifiant_historique": "2846239",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     },
     "15": {
       "nom": "MAMBO PLANCHETTE",
@@ -709,7 +875,7 @@
       "gains_carriere_euros": 57665.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-10T12:49:02.835952+00:00",
+      "calcule_sur_releve_utc": "2026-12-10T15:04:43.425765+00:00",
       "sorties_verifiees": 16,
       "sorties_observees": 16,
       "fenetre_crack_jours": 1095,
@@ -725,7 +891,7 @@
       "historique_extrait_utc": "2026-12-09T07:39:51.878669+00:00",
       "source_historique": "https://www.geny.com/cheval/2846186-mambo-planchette",
       "identifiant_historique": "2846186",
-      "calcul_utc": "2026-12-10T12:49:26.252888+00:00"
+      "calcul_utc": "2026-12-10T15:04:47.456755+00:00"
     }
   },
   "candidat_geny": {
@@ -738,12 +904,17 @@
     "partants_avec_signaux": 12
   },
   "couverture_sources": {
+    "avis_direct": {
+      "PMU": 7,
+      "Geny": 3,
+      "ZEturf": 3
+    },
     "pmu_musique": 14,
     "geny_historique": 14,
     "pmu_seul": 0,
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-10T12:49:26.252888+00:00",
+  "calcul_utc": "2026-12-10T15:04:47.456755+00:00",
   "premier_calcul_utc": "2026-12-10T09:04:59.052019+00:00"
 }
