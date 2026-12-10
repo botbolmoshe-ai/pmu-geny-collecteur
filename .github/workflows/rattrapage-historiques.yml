@@ -1,8 +1,5 @@
 name: 03 — Geny Rattrapage global
 on:
-  schedule:
-    - cron: '*/20 0-5 * * *'
-      timezone: Europe/Paris
   workflow_dispatch:
     inputs:
       minuteur_externe:
@@ -37,7 +34,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: ${{ github.event_name == 'schedule' && 'pmu-w03-nocturne' || 'pmu-geny-acquisition' }}
+  group: pmu-geny-acquisition
   cancel-in-progress: false
   queue: max
 env:
@@ -46,11 +43,10 @@ env:
 
 jobs:
   rattrapage:
-    if: github.event_name == 'schedule' || !inputs.minuteur_externe
     runs-on: ubuntu-latest
     timeout-minutes: 45
     concurrency:
-      group: ${{ github.event_name == 'schedule' && format('w03-publication-{0}', github.run_id) || 'pmu-donnees-production' }}
+      group: pmu-donnees-production
       cancel-in-progress: false
       queue: max
     steps:

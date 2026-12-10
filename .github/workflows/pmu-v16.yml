@@ -1,18 +1,6 @@
 name: 01 — PMU Production
 
 on:
-  # Declenchement de production controle par commit du marqueur uniquement.
-  push:
-    branches: [main]
-    paths:
-      - 'pilotage/declencher-production-v21.txt'
-  schedule:
-    - cron: '*/5 6-22 * * *'
-      timezone: Europe/Paris
-    - cron: '0,5,10,15,20 23 * * *'
-      timezone: Europe/Paris
-    - cron: '25,30,35,40,45,50,55 23 * * *'
-      timezone: Europe/Paris
   workflow_dispatch:
     inputs:
       mode:
@@ -73,7 +61,7 @@ on:
 
 permissions:
   contents: write
-  actions: write
+  actions: read
 
 concurrency:
   group: ${{ (inputs.mode == 'decouvrir' || inputs.mode == 'collecter') && 'pmu-geny-acquisition' || format('cycle-pmu-{0}', github.run_id) }}
@@ -85,13 +73,14 @@ env:
 
 jobs:
   controle-echeances:
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'auto' && inputs.secours && inputs.minuteur_externe && inputs.date_j1 == '')
+    if: inputs.mode == 'auto' && inputs.secours && inputs.minuteur_externe && inputs.date_j1 == ''
     permissions:
       contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 3
     outputs:
       executer: ${{ steps.echeances.outputs.executer }}
+      passage_court: ${{ steps.echeances.outputs.passage_court }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -105,13 +94,15 @@ jobs:
           case "$(date +%H)" in
             0[0-5]) echo 'WF01_PAUSE_NOCTURNE'; exit 0 ;;
           esac
+          heure=$(date +%H%M)
+          if (( 10#$heure >= 2325 )); then echo 'passage_court=true' >> "$GITHUB_OUTPUT"; fi
           bash scripts/controler_echeances_pmu.sh
 
   traiter-course:
     needs: controle-echeances
     if: always() && !cancelled() && (needs.controle-echeances.result == 'skipped' || needs.controle-echeances.outputs.executer == 'true' || needs.controle-echeances.result == 'failure')
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ github.event.schedule == '25,30,35,40,45,50,55 23 * * *' && 4 || 35 }}
+    timeout-minutes: ${{ needs.controle-echeances.outputs.passage_court == 'true' && 4 || 35 }}
     concurrency:
       group: pmu-donnees-production
       cancel-in-progress: false
@@ -124,7 +115,7 @@ jobs:
       - name: Réserver la nuit à W03
         id: fenetre
         env:
-          PASSAGE_COURT: ${{ github.event.schedule == '25,30,35,40,45,50,55 23 * * *' }}
+          PASSAGE_COURT: ${{ needs.controle-echeances.outputs.passage_court == 'true' }}
         run: |
           heure=$(date +%H%M)
           fin=2325
@@ -172,9 +163,9 @@ jobs:
         id: plan
         if: steps.fenetre.outputs.active == 'true'
         env:
-          FORCER_AUTO: ${{ github.event_name != 'schedule' && !inputs.secours }}
+          FORCER_AUTO: ${{ !inputs.secours }}
           MODE_PRODUCTION: ${{ inputs.mode || 'auto' }}
-          CONTROLE_PLANIFIE: ${{ github.event_name == 'schedule' || inputs.secours }}
+          CONTROLE_PLANIFIE: ${{ inputs.secours }}
           DATE_J1: ${{ inputs.date_j1 }}
         run: |
           args=()
@@ -211,10 +202,8 @@ jobs:
         run: python -m pip install -q -r requirements-ml.txt
       - name: Cycle automatique quotidien PMU et prévisions
         id: cycle_auto
-        if: steps.plan.outputs.executer == 'true' && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'auto')
+        if: steps.plan.outputs.executer == 'true' && inputs.mode == 'auto'
         shell: bash
-        env:
-          IS_SCHEDULED: ${{ github.event_name == 'schedule' }}
         run: |
           set -euo pipefail
           python - <<'PYRUN'
@@ -224,7 +213,7 @@ jobs:
           PYRUN
       - name: Traiter aussi les rapprochements dus pendant les autres cycles
         id: rapprochements_complementaires
-        if: always() && steps.plan.outputs.executer == 'true' && steps.plan.outputs.mode != 'BILAN' && !cancelled() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.mode == 'auto')
+        if: always() && steps.plan.outputs.executer == 'true' && steps.plan.outputs.mode != 'BILAN' && !cancelled() && inputs.mode == 'auto'
         run: |
           python - <<'PYRESULTATS'
           from pathlib import Path
@@ -390,15 +379,12 @@ jobs:
         id: persistance_preuves
         if: always() && steps.plan.outputs.executer == 'true'
         run: python -m pmu_geny.persistance_production --cache cache_pmu
-      - name: Demander la suite des obligations après relecture
+      - name: Signaler les obligations dues au prochain passage
         if: always() && !cancelled() && github.ref == 'refs/heads/main' && contains(fromJSON('["JALONS", "RAPPROCHEMENT"]'), steps.perimetre.outputs.mode) && steps.publication.conclusion == 'success' && steps.persistance_preuves.conclusion == 'success'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PMU_RUN_SOURCE: ${{ github.run_id }}
         run: |
           if python -m pmu_geny.cycle_production --suite-jalon ||
              python -m pmu_geny.cycle_production --suite-rapprochement; then
-            bash scripts/demander_secours_pmu.sh
+            echo '::notice::Obligations en attente du prochain passage de cron-job.org.'
           fi
       - name: Relever la couverture historique du jour
         if: always() && steps.perimetre.outputs.mode == 'GLOBAL' && steps.persistance_preuves.conclusion == 'success'

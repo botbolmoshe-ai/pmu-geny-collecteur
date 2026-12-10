@@ -985,7 +985,9 @@ def main():
                                and os.getenv('WF03_MANUEL') == 'true'):
             raise SystemExit('Mode manuel réservé au workflow dédié sous verrou GitHub')
         verifier_echeances = motif_pause_collecte_nocturne if args.nocturne else besoin_pmu
-        w03_automatique = args.dedie and args.nocturne and os.getenv('GITHUB_EVENT_NAME') == 'schedule'
+        w03_automatique = (args.dedie and args.nocturne and os.getenv('GITHUB_ACTIONS') == 'true'
+                           and os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch'
+                           and os.getenv('WF03_MANUEL') == 'false')
 
         def controle_pmu():
             if w03_automatique:

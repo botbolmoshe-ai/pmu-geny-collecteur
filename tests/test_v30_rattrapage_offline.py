@@ -359,10 +359,9 @@ class RepriseTests(unittest.TestCase):
         import yaml
         root=Path(__file__).resolve().parents[1]
         config=yaml.load((root/'.github/workflows/rattrapage-historiques.yml').read_text(),Loader=yaml.BaseLoader)
-        self.assertIn("'pmu-w03-nocturne' || 'pmu-geny-acquisition'", config['concurrency']['group'])
-        self.assertIn("format('w03-publication-{0}', github.run_id) || 'pmu-donnees-production'",
-                      config['jobs']['rattrapage']['concurrency']['group'])
-        self.assertIn('workflow_dispatch',config['on'])
+        self.assertEqual(config['concurrency']['group'], 'pmu-geny-acquisition')
+        self.assertEqual(config['jobs']['rattrapage']['concurrency']['group'], 'pmu-donnees-production')
+        self.assertEqual(set(config['on']), {'workflow_dispatch'})
         self.assertNotEqual(back.QUEUE,inc.QUEUE)
 
     def test_identite_de_capture_contradictoire_n_est_pas_declaree_complete(self):

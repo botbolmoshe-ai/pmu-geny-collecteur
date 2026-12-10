@@ -57,7 +57,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
     def test_rattrapage_automatique_reverifie_la_marge_avant_geny(self):
         path = Path(__file__).resolve().parents[1] / '.github/workflows/rattrapage-historiques.yml'
         config = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
-        self.assertIn('schedule', config['on'])
+        self.assertEqual(set(config['on']), {'workflow_dispatch'})
         steps = config['jobs']['rattrapage']['steps']
         script = next(step['run'] for step in steps if step.get('name', '').startswith('Inventorier'))
         for budget in ('3', '0'):
@@ -73,7 +73,6 @@ class WorkflowSyntaxTests(unittest.TestCase):
         from pmu_geny.supervision_sheets import TICKS_GENY_02, TICKS_GENY_03
 
         workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
-        diurne, nocturne = [], []
         for numero, fichier, job, budget, timeout in (
                 ('02', 'historiques-incrementaux.yml', 'historiques', '30', '45'),
                 ('03', 'rattrapage-historiques.yml', 'rattrapage', '30', '45')):
@@ -82,28 +81,14 @@ class WorkflowSyntaxTests(unittest.TestCase):
             self.assertIn(timeout, config['jobs'][job]['timeout-minutes'])
             self.assertEqual(config['env'].get('GENY_INTERVALLE_NORMAL_SECONDES'),
                              '20' if numero == '02' else None)
-            for schedule in config['on']['schedule']:
-                self.assertEqual(schedule['timezone'], 'Europe/Paris')
-                minutes, heures, jour, mois, semaine = schedule['cron'].split()
-                self.assertEqual((jour, mois, semaine), ('*', '*', '*'))
-                if numero == '02':
-                    debut, fin = map(int, heures.split('-')) if '-' in heures else (int(heures), int(heures))
-                    diurne.extend(h * 60 + m for h in range(debut, fin + 1)
-                                  for m in map(int, minutes.split(',')))
-                else:
-                    self.assertEqual((minutes, heures), ('*/20', '0-5'))
-                    nocturne.extend(h * 60 + m for h in range(6)
-                                    for m in range(0, 60, 20))
-        self.assertEqual(sorted(diurne), list(range(6 * 60 + 5, 24 * 60, 30)))
-        self.assertEqual(len(nocturne), 18)
-        self.assertEqual(TICKS_GENY_02, set(diurne))
-        self.assertEqual(TICKS_GENY_03, set(nocturne))
+            self.assertEqual(set(config['on']), {'workflow_dispatch'})
+        self.assertEqual(TICKS_GENY_02, set(range(6 * 60 + 5, 24 * 60, 30)))
+        self.assertEqual(TICKS_GENY_03, set(range(0, 6 * 60, 20)))
 
     def test_w01_reserve_la_fenetre_00h_06h_et_termine_avant_minuit(self):
         path = Path(__file__).resolve().parents[1] / '.github/workflows/pmu-v16.yml'
         config = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
-        self.assertEqual([tick['cron'] for tick in config['on']['schedule']],
-                         ['*/5 6-22 * * *', '0,5,10,15,20 23 * * *', '25,30,35,40,45,50,55 23 * * *'])
+        self.assertEqual(set(config['on']), {'workflow_dispatch'})
         job = config['jobs']['traiter-course']
         self.assertIn('&& 4 || 35', job['timeout-minutes'])
         guard = job['steps'][0]['run']
@@ -141,12 +126,10 @@ class WorkflowSyntaxTests(unittest.TestCase):
         self.assertRegex(collecte['run'], r'--max-minutes 25\b')
         collecter = historique['jobs']['historiques']
         publier = historique['jobs']['publication']
-        self.assertIn("github.event_name == 'schedule' && 'pmu-w03-nocturne'", fond['concurrency']['group'])
-        self.assertEqual(historique['concurrency']['group'], 'pmu-geny-acquisition')
+        self.assertEqual(fond['concurrency'], historique['concurrency'])
+        self.assertEqual(fond['jobs']['rattrapage']['concurrency'], publier['concurrency'])
         self.assertIn('pmu-geny-acquisition', pmu['concurrency']['group'])
-        self.assertEqual(pmu['jobs']['traiter-course']['concurrency'], publier['concurrency'])
-        self.assertIn("github.event_name == 'schedule' && format('w03-publication-{0}'",
-                      fond['jobs']['rattrapage']['concurrency']['group'])
+        self.assertEqual(production['concurrency'], publier['concurrency'])
         self.assertEqual(publier['concurrency']['group'], 'pmu-donnees-production')
         self.assertIn('geny-lecture-', collecter['concurrency']['group'])
         self.assertIn('pmu-donnees-production', collecter['concurrency']['group'])
@@ -156,47 +139,23 @@ class WorkflowSyntaxTests(unittest.TestCase):
         acquisition = next(s for s in collecter['steps'] if '--acquisition-seule' in s.get('run', ''))
         self.assertNotIn('GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON', acquisition['env'])
         self.assertTrue(any('--publication-seule' in step.get('run', '') for step in publier['steps']))
-        self.assertEqual(historique['jobs']['historiques']['permissions']['actions'], 'write')
-        self.assertEqual(pmu['permissions']['actions'], 'write')
-        secours = next(step for step in historique['jobs']['historiques']['steps']
-                       if step.get('name', '').startswith('Demander un cycle'))
-        self.assertIn("steps.plan.outputs.secours_pmu == 'true'", secours['if'])
+        self.assertEqual(pmu['permissions']['actions'], 'read')
         recensement = historique['jobs']['recensement']
-        secours_recensement = next(step for step in recensement['steps']
-                                  if step.get('name', '').startswith('Demander un cycle'))
-        self.assertIn("steps.collecte.outputs.secours_pmu == 'true'", secours_recensement['if'])
-        self.assertIn("github.ref == 'refs/heads/main'", secours_recensement['if'])
-        self.assertEqual(recensement['permissions']['actions'], 'write')
-        self.assertEqual(secours['run'], secours_recensement['run'])
         self.assertEqual(recensement['concurrency'], publier['concurrency'])
         maj_referentiel = next(step for step in recensement['steps']
                               if step.get('env', {}).get('PMU_SUPERVISION_ONLY') == 'referentiel')
-        self.assertGreater(recensement['steps'].index(maj_referentiel),
-                           recensement['steps'].index(secours_recensement))
         self.assertIn("steps.collecte.outputs.priorite_pmu != 'true'", maj_referentiel['if'])
         self.assertIn('needs.historiques.outputs.recensement_date', recensement['if'])
         self.assertEqual(recensement['needs'], ['historiques', 'publication'])
         self.assertIn('inputs.publication_seule', publier['if'])
         self.assertNotIn('reprendre_recensement', historique['jobs'])
-        self.assertIn({'cron': '5,35 6-22 * * *', 'timezone': 'Europe/Paris'},
-                      historique.get('on', historique.get(True))['schedule'])
-        script_secours = Path(__file__).resolve().parents[1] / secours['run'].removeprefix('bash ')
         for config in (historique, fond, pmu):
+            self.assertEqual(set(config[True]), {'workflow_dispatch'})
             scripts = [s.get('run', '') for job in config['jobs'].values() for s in job['steps']]
-            self.assertFalse(any(re.search(r'workflow run (rattrapage-historiques|historiques-incrementaux)\.yml', run)
+            self.assertFalse(any('workflow run' in run or 'demander_secours_pmu' in run
                                  for run in scripts))
-        self.assertFalse(any('demander_secours_pmu' in s.get('run', '')
-                             for s in fond['jobs']['rattrapage']['steps']))
-        commandes = '''gh() {
-          if [[ "$1" == api ]]; then printf '%s' "$RUN_ACTIF"; else echo "$*"; fi
-        }
-        '''
-        for actif in ('', '123'):
-            with self.subTest(actif=actif):
-                stdout = subprocess.check_output(
-                    ['bash', '-e', '-c', commandes + script_secours.read_text()], text=True,
-                    env={**os.environ, 'RUN_ACTIF': actif, 'GITHUB_REPOSITORY': 'exemple/pmu'})
-                self.assertEqual(stdout.count('workflow run pmu-v16.yml'), int(not actif))
+        self.assertNotIn('minuteur_externe', collecter['if'])
+        self.assertNotIn('if', fond['jobs']['rattrapage'])
 
     def test_collecte_planifiee_retardee_ne_change_pas_de_creneau(self):
         path = Path(__file__).resolve().parents[1] / '.github/workflows/historiques-incrementaux.yml'
