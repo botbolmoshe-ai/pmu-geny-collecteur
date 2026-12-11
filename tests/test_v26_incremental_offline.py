@@ -271,6 +271,32 @@ class IncrementalTests(unittest.TestCase):
         sync.assert_called_once()
         collect.assert_called_once()
 
+    def test_acquisition_persiste_le_report_local_sans_tentative_geny(self):
+        queued = {'chevaux': {'sans-lien': {
+            'nom': 'Test', 'numero': '1', 'engagement': self.engagement,
+            'motif_actualisation': 'HISTORIQUE_ABSENT_OU_NON_DATE', 'recherche_geny_par_nom': True,
+        }}}
+
+        def alimenter(cache, now):
+            queued['chevaux']['sans-lien']['vu_utc'] = now.isoformat()
+            return queued
+
+        checkpoints = []
+        with (patch.object(inc, 'alimenter', side_effect=alimenter),
+              patch('pmu_geny.historique_individuel.recherche_autorisee', return_value=False),
+              patch.object(inc, 'executer_enfant') as executer):
+            etat = inc.run(self.cache, phase='acquisition',
+                           checkpoint=lambda cache: checkpoints.append(inc.lire(cache / inc.QUEUE)))
+        executer.assert_not_called()
+        self.assertEqual(etat['bilan']['tentatives_collecte'], 0)
+        self.assertEqual(etat['collecte_cycle']['chevaux_differes_sans_lien_geny'], 1)
+        cheval = checkpoints[-1]['chevaux']['sans-lien']
+        report = cheval['recherche_identite_geny']
+        self.assertEqual(report['motif'], RECHERCHE_NON_AUTORISEE)
+        self.assertEqual(report['utc'], cheval['dernier_echec_collecte']['utc'])
+        self.assertEqual(inc.instant(report['reprise_utc']) - inc.instant(report['utc']),
+                         timedelta(days=7))
+
     def test_refus_global_403_et_429(self):
         for code in ('403', '429'):
             with self.subTest(code=code):
