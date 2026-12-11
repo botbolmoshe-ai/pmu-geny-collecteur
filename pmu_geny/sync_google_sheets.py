@@ -1358,15 +1358,16 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
                             if row.get('date_course') == date and row.get('rncn') in codes}
         tables[courses] = {key: {field: val for field, val in row.items() if field not in restitution}
                            for key, row in participants.items()}
-    if not publie_partants and mode != 'RAPPROCHEMENT':
+    if not publie_partants and mode != 'RAPPROCHEMENT' and not reunions:
         engine.synchroniser_cycle(include_kpi=False)
         return set()
     if mode == 'GLOBAL':
         tables[resultats] = source[resultats]
     elif scope:
         tables[resultats] = scope
-    if mode in ('GLOBAL', 'RAPPROCHEMENT'):
-        courses_pmu = {f"{row['date_course']}_{row['rncn']}" for row in scope.values()}
+    if reunions or mode == 'GLOBAL':
+        courses_pmu = {f"{row['date_course']}_{row['rncn']}" for row in scope.values()
+                       if row.get('rapprochement_arrivee_statut') == 'ARRIVEE_OFFICIELLE'}
         jour_global = plan.get('date') if mode == 'GLOBAL' else None
         deltas = {key: row for key, row in source.get(historique, {}).items()
                   if (stable := row.get('cle_sortie_pmu'))
@@ -1417,7 +1418,18 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
     if publications is not None and publications.get(resultats) is False:
         return set()
     try:
-        return verifier_rapprochements_sheets(engine, resultats, reunions, scope, erreurs=erreurs_rapprochements)
+        relues = verifier_rapprochements_sheets(engine, resultats, reunions, scope,
+                                               erreurs=erreurs_rapprochements)
+        if publications is not None and publications.get(historique) is False:
+            courses_en_echec = {row['cle_sortie_pmu'].split('|', 2)[1]
+                               for row in tables[historique].values()}
+            for row in scope.values():
+                if f"{row['date_course']}_{row['rncn']}" in courses_en_echec:
+                    reunion = row['reunion_pmu']
+                    relues.discard(reunion)
+                    if erreurs_rapprochements is not None:
+                        erreurs_rapprochements[reunion] = 'Publication des sorties PMU à reprendre'
+        return relues
     except (ErreurSynchronisation, ValueError, RuntimeError, OSError) as exc:
         if publications is None:
             raise

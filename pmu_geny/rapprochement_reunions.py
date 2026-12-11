@@ -251,6 +251,7 @@ def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
     from .analyse_ecarts_podium import arrivee_documentee
     from .auto_v18 import BASE, get_json, programme_diagnostic
     from .resultats_v18 import enregistrer_resultats
+    from .sorties_pmu import SORTIES
 
     cache = Path(cache)
     programmes = {}
@@ -308,11 +309,12 @@ def rapprocher(cache, plan, clock=lambda: datetime.now(timezone.utc)):
             depart = instant(course['depart'])
             podium = podium_officiel(cache, course_key, depart, clock())
             status = 'ARRIVEE_MANQUANTE'
-            if not podium:
+            if not podium or not (cache / SORTIES / f'{course_key}.json').is_file():
                 try:
                     if verified_inventory:
                         raw = get_json(url + '/' + code.replace('C', '/C', 1) + '/participants')
-                        status = 'ARRIVEE_NON_VERIFIEE'
+                        if not podium:
+                            status = 'ARRIVEE_NON_VERIFIEE'
                         if course.get('podium_definitif_pmu'):
                             enregistrer_resultats(cache, course, raw, observe=clock())
                         podium = podium_officiel(cache, course_key, depart, clock())

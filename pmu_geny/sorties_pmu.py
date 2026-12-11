@@ -4,7 +4,7 @@ from datetime import timezone
 import re
 
 from .historiques_incrementaux import ecrire, instant, lire
-from .liaison_chevaux_v22 import nom_geny_concordant
+from .liaison_chevaux_v22 import nom_geny_concordant, nom_normalise
 from .selection_metier_v20_4 import normaliser_hippodrome
 from .structure_geny import FIELDS, structurer
 
@@ -33,8 +33,7 @@ def enregistrer(cache, course, raw, rows, statuts, source, observe, *, liste_com
 
     race = f"{course['date']}_{course['code']}"
     path = cache / SORTIES / f'{race}.json'
-    if path.exists():
-        return
+    previous = lire(path)
     if not all(course.get(field) for field in ('hippodrome', 'discipline', 'distance_m')):
         return
     ranks = {row['numero']: row['rang'] for row in rows}
@@ -42,7 +41,11 @@ def enregistrer(cache, course, raw, rows, statuts, source, observe, *, liste_com
     numeros = Counter(_num(item, 'numPmu', 'num', 'numero', 'numeroPmu') for item in raw)
     index = IndexGeny(cache, lire_carrieres=False)
     contexte = course_geny_connue(cache, race, observation=observe)
-    sorties = []
+    sorties = {row['cle']: row for row in previous.get('sorties', [])}
+    anciens = len(sorties)
+    noms = Counter(nom_normalise(item.get('nom')) for item in raw
+                   if statuts.get(str(_num(item, 'numPmu', 'num', 'numero', 'numeroPmu'))) != 'NON_PARTANT'
+                   and item.get('incident') != 'NON_PARTANT')
     for item in raw:
         numero = _num(item, 'numPmu', 'num', 'numero', 'numeroPmu')
         pmu_id = identifiant_pmu(item)
@@ -57,36 +60,54 @@ def enregistrer(cache, course, raw, rows, statuts, source, observe, *, liste_com
         if participation != 'PARTANT' and rang is None and statut is None:
             continue
         nom = item.get('nom') or ''
-        geny, methode = index.resoudre(nom, contexte, numero, id_pmu=pmu_id)
-        ident = geny.get('id')
-        if not ident or not (cache / 'historiques' / ident / 'historique_geny.json').is_file():
+        cle = f'PMU|{race}|{pmu_id}'
+        if not nom_normalise(nom) or cle in sorties:
             continue
-        sorties.append({'cle': f'PMU|{race}|{pmu_id}', 'id_pmu': pmu_id, 'id_geny': ident,
+        age = _num(item, 'age', 'ageCheval', 'ageParticipant')
+        annee = int(course['date'][:4]) - age if age and 2 <= age <= 30 else None
+        geny, methode = index.resoudre(nom, contexte, numero, id_pmu=pmu_id,
+                                       nom_repris=noms[nom_normalise(nom)] > 1, annee=annee)
+        sorties[cle] = {'cle': cle, 'id_pmu': pmu_id, 'id_geny': geny.get('id', ''),
                         'nom': nom, 'methode_identite': methode, 'numero': numero,
                         'rang': rang, 'statut': statut if rang is None else None, 'incident_pmu': incident,
-                        'distance_m': _num(item, 'handicapDistance') or course['distance_m']})
-    if sorties:
+                        'distance_m': _num(item, 'handicapDistance') or course['distance_m'],
+                        'verifie_utc': observe.astimezone(timezone.utc).isoformat()}
+    if len(sorties) > anciens:
+        nombre_partants = (sum(s == 'PARTANT' for s in statuts.values()) if liste_complete
+                           else previous.get('nombre_partants_effectifs'))
         ecrire(path, {'course': race, 'date': course['date'], 'hippodrome': course['hippodrome'],
                       'discipline': course['discipline'], 'depart': course['depart'],
-                      'source': source, 'verifie_utc': observe.astimezone(timezone.utc).isoformat(),
-                      'nombre_partants_effectifs': sum(s == 'PARTANT' for s in statuts.values()) if liste_complete else None,
-                      'sorties': sorties})
+                      'source': source, 'verifie_utc': previous.get('verifie_utc') or observe.astimezone(timezone.utc).isoformat(),
+                      'nombre_partants_effectifs': nombre_partants,
+                      'sorties': sorted(sorties.values(), key=lambda row: row['numero'])})
 
 
 def charger(cache, courses=None):
     paths = (sorted((cache / SORTIES).glob('*.json')) if courses is None
              else (cache / SORTIES / f'{race}.json' for race in sorted(courses)))
+    index = None
     for path in paths:
         doc = lire(path)
         sorties = doc.pop('sorties', [])
         for sortie in sorties:
+            if not sortie['id_geny']:
+                if index is None:
+                    from .identites_chevaux import IndexGeny
+
+                    index = IndexGeny(cache, lire_carrieres=False)
+                # Seule une correspondance ajoutée avec l'identifiant PMU
+                # autorise la promotion d'une sortie auparavant non liée.
+                geny, methode = index.resoudre(sortie['nom'], id_pmu=sortie['id_pmu'], nom_repris=True)
+                if methode == 'ID_PMU_VERIFIE':
+                    sortie = {**sortie, 'id_geny': geny['id'], 'methode_identite': methode}
             yield {**doc, **sortie}
 
 
 def par_cheval(cache):
     index = defaultdict(list)
     for sortie in charger(cache):
-        index[sortie['id_geny']].append(sortie)
+        if sortie['id_geny']:
+            index[sortie['id_geny']].append(sortie)
     return index
 
 
@@ -173,7 +194,7 @@ def projeter(cache, sorties, geny=None):
     for sortie in sorties:
         key = sortie['cle']
         ident = sortie['id_geny']
-        observations = lire(chemin_preuve(cache, sortie)).get('observations', [])
+        observations = lire(chemin_preuve(cache, sortie)).get('observations', []) if ident else []
         preuve = next((p for p in reversed(observations) if p['cle_sortie_pmu'] == key), {})
         motif = preuve.get('motif', '')
         proches = bases[(ident, contexte_sortie(sortie))]
@@ -195,7 +216,8 @@ def projeter(cache, sorties, geny=None):
                             if field in ('chrono', 'ferrure', 'texte_source', *FIELDS) and value not in ('', None)})
         discipline = {'TROT_MONTE': 'Monté', 'TROT_ATTELE': 'Attelé'}.get(sortie['discipline'], sortie['discipline'])
         deltas[key] = {'cle_performance': key, 'cle_sortie_pmu': key, 'id_cheval_pmu': sortie['id_pmu'],
-                       'identifiant_cheval': ident, 'cheval': sortie['nom'], 'date_course_historique': sortie['date'],
+                       'identifiant_cheval': ident or f"PMU:{sortie['id_pmu']}",
+                       'cheval': sortie['nom'], 'date_course_historique': sortie['date'],
                        'hippodrome': sortie['hippodrome'], 'discipline': discipline,
                        'distance_m': sortie['distance_m'], 'classement': resultat(sortie),
                        **row,

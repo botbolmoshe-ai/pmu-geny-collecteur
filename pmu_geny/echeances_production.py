@@ -507,6 +507,18 @@ def pause_geny_active(cache, now, *, prod=None, back=None):
     return instant(state['echeance_utc']) if state['actif'] else None
 
 
+def attente_prochaine_reprise_w03(cache, now):
+    """Attendre une pause proche, seulement si le créneau laisse un budget utile."""
+    from math import ceil
+
+    reprise = pause_geny_active(cache, now)
+    if reprise and budget_w03(now) and budget_w03(reprise) >= 6:
+        secondes = ceil((reprise - now).total_seconds())
+        if secondes <= 8 * 60:
+            return secondes
+    return 0
+
+
 def plan_collecte(cache, now, *, nocturne=False, independante=False):
     """Contrôle léger avant installation du navigateur et des dépendances."""
     cache = Path(cache)

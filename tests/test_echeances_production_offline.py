@@ -23,6 +23,23 @@ class EcheancesTests(unittest.TestCase):
                     {'code':'R3C1','depart':self.depart.isoformat()}] if day=='2026-11-17' else []})
         self.mark_global(self.now)
 
+    def test_w03_attend_le_cooldown_dans_le_meme_creneau(self):
+        now = datetime(2026, 12, 11, 4, 21, tzinfo=timezone.utc)
+        path = self.cache / 'etat_persistant.json'
+        incident = {'utc': (now - timedelta(minutes=17)).isoformat(), 'code': '403'}
+        e.sauver(path, {'dernier_blocage_geny': incident})
+        self.assertEqual(e.attente_prochaine_reprise_w03(self.cache, now), 180)
+        self.assertEqual(e.attente_prochaine_reprise_w03(self.cache, now + timedelta(minutes=3)), 0)
+
+        incident['reprise_au_plus_tot_utc'] = (now + timedelta(minutes=25)).isoformat()
+        e.sauver(path, {'dernier_blocage_geny': incident})
+        self.assertEqual(e.attente_prochaine_reprise_w03(self.cache, now), 0)
+
+        fin = now.replace(hour=4, minute=53)
+        incident['reprise_au_plus_tot_utc'] = (fin + timedelta(minutes=7)).isoformat()
+        e.sauver(path, {'dernier_blocage_geny': incident})
+        self.assertEqual(e.attente_prochaine_reprise_w03(self.cache, fin), 0)
+
     def mark_global(self, now):
         e.sauver(self.cache/'orchestration/production_etat.json',{'dernier_global_publie_utc':now.isoformat()})
 

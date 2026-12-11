@@ -2,13 +2,14 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from pmu_geny import historiques_incrementaux as inc
 from pmu_geny.moteur_sheets import SynchroniseurSheets
 from pmu_geny.resultats_v18 import enregistrer_resultats
 from pmu_geny.sorties_pmu import ATTENTE, CONFIRME, ECART, charger, chemin_preuve, projeter
-from pmu_geny.sync_google_sheets import SHEET_TABS, plan_sheet, reconcilier_cles_historiques, source_rows
+from pmu_geny.sync_google_sheets import (SHEET_TABS, plan_sheet, publier_plan,
+                                        reconcilier_cles_historiques, source_rows)
 from test_v26_chaine_offline import Response, SheetsSession
 
 
@@ -62,10 +63,42 @@ class SortiesPMU(unittest.TestCase):
         self.assertEqual(path.read_bytes(), before)
         rows = list(charger(self.cache))
         self.assertEqual([(r['numero'], r['rang'], r['statut']) for r in rows],
-                         [(1, 1, None), (5, None, None), (6, None, 'Dai')])
+                         [(1, 1, None), (2, 2, None), (3, 3, None), (5, None, None), (6, None, 'Dai')])
         self.assertEqual({r['nombre_partants_effectifs'] for r in rows}, {5})
         self.assertEqual(inc.lire(self.carriere), self.doc)
-        self.assertEqual({r['discipline'] for r in projeter(self.cache, rows).values()}, {'Monté'})
+        projection = projeter(self.cache, rows)
+        self.assertEqual({r['discipline'] for r in projection.values()}, {'Monté'})
+        self.assertEqual(projection[f'PMU|{self.race}|PMU-2']['identifiant_cheval'], 'PMU:PMU-2')
+
+    def test_publication_historique_avec_rapprochement_pendant_jalons(self):
+        self.w01()
+        courses, historique, resultats = SHEET_TABS
+        reunion = f'{self.day}_R1'
+        rapport = {'date_course': self.day, 'rncn': 'R1C3', 'reunion_pmu': reunion,
+                   'rapprochement_arrivee_statut': 'ARRIVEE_OFFICIELLE'}
+        plan = {'mode': 'JALONS', 'date': self.day, 'selection': ['R1C3'],
+                'rapprochements_dus': [{'reunion': reunion}]}
+        engine = MagicMock(cache=self.cache)
+        engine.source.return_value = {courses: {}, historique: projeter(self.cache, charger(self.cache)),
+                                      resultats: {'course': rapport}}
+
+        with patch('pmu_geny.sync_google_sheets.verifier_rapprochements_sheets', return_value={reunion}):
+            self.assertEqual(publier_plan(engine, plan), {reunion})
+            expected = f'PMU|{self.race}|PMU-2'
+            publication = next(call.args[0][historique] for call in engine.synchroniser_tables.call_args_list
+                               if historique in call.args[0])
+            self.assertEqual(publication[expected]['classement'], '2')
+
+            def refuser(tables, **kwargs):
+                if historique in tables:
+                    raise ValueError('Écriture indisponible')
+
+            engine.synchroniser_tables.side_effect = refuser
+            publications, erreurs = {}, {}
+            self.assertEqual(publier_plan(engine, plan, publications=publications,
+                                          erreurs_rapprochements=erreurs), set())
+            self.assertFalse(publications[historique])
+            self.assertIn(reunion, erreurs)
 
     def test_preuve_podium_et_liste_incomplete(self):
         self.course['podium_definitif_pmu'] = []
@@ -94,8 +127,10 @@ class SortiesPMU(unittest.TestCase):
                 return {'geny': self.geny, 'statut': 'PARTIEL_HISTORIQUE', 'identite_verifiee': True,
                         'dossier': str(out)}
 
-            with patch.object(inc, 'prochaine_tache',
-                              side_effect=[('123456', 'COLLECTE'), (None, None)]):
+            state = inc.alimenter(self.cache, self.stamp.replace(hour=21), sauvegarder=False)
+            with (patch.object(inc, 'alimenter', return_value=state),
+                  patch.object(inc, 'prochaine_tache',
+                               side_effect=[('123456', 'COLLECTE'), (None, None)])):
                 inc.run(self.cache, collect=collect, max_chevaux=1)
 
         lire_geny(perf, '2026-12-03T18:00:00+00:00')
