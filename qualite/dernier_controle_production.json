@@ -1,52 +1,33 @@
 {
-  "controle_utc": "2026-12-11T19:24:34.136674+00:00",
+  "controle_utc": "2026-12-11T19:31:50.235267+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-11T19:23:20.513767+00:00",
+    "plan_utc": "2026-12-11T19:31:10.210687+00:00",
     "date": "2026-12-11",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "RAPPROCHEMENT",
-    "date_preparation": "2026-12-11",
-    "preparation_j1": null,
+    "mode": "PREPARATION_J1",
+    "date_preparation": null,
+    "preparation_j1": {
+      "date": "2026-12-12",
+      "creneau": "2026-12-11T20:30:00+01:00",
+      "controle_21h": false
+    },
     "date_bilan": null,
-    "global_du": false,
+    "global_du": true,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-11T14:45:00+00:00",
     "selection": [],
     "prochain_jalon_utc": null,
     "jalons_dus": [],
-    "rapprochements_dus": [
-      {
-        "reunion": "2026-12-11_R4",
-        "date": "2026-12-11",
-        "hippodrome": "HIPPODROME DE CABOURG",
-        "echeance": "2026-12-11T19:23:00+00:00"
-      }
-    ],
+    "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2026-12-12T14:20:00+00:00",
-    "prochain_besoin_utc": "2026-12-11T19:30:00+00:00"
+    "prochain_besoin_utc": "2026-12-11T20:15:00+00:00"
   },
   "courses": [],
   "erreurs": [],
-  "rapprochements": [
-    {
-      "lecture_confirmee": true,
-      "reunion": "2026-12-11_R4",
-      "echeance": "2026-12-11T19:23:00+00:00",
-      "declenchement_utc": "2026-12-11T19:23:21.650332+00:00",
-      "statut": "COMPLET",
-      "arrivees_a_reprendre": [],
-      "publication_sheets_utc": "2026-12-11T19:24:34.008166+00:00",
-      "premiere_lecture_sheets_utc": "2026-12-11T19:24:34.008166+00:00",
-      "hippodrome": "HIPPODROME DE CABOURG",
-      "fin_utc": "2026-12-11T19:23:28.340110+00:00",
-      "dernier_demarrage_utc": "2026-12-11T19:23:21.650332+00:00",
-      "retard_declenchement_secondes": 21.650332,
-      "prochaine_reprise_utc": null
-    }
-  ],
+  "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-11",
     "version_jalons": "H3_H2_QUOTIDIENS",
@@ -141,5 +122,6 @@
     },
     "reference_utc": "2026-12-11T14:45:00+00:00"
   },
+  "ipr_jalons_figes": {},
   "ipr_controle": "INDISPONIBLE"
 }
