@@ -77,7 +77,7 @@ jobs:
     permissions:
       contents: read
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 8
     outputs:
       executer: ${{ steps.echeances.outputs.executer }}
       passage_court: ${{ steps.echeances.outputs.passage_court }}
@@ -94,9 +94,9 @@ jobs:
           case "$(date +%H)" in
             0[0-5]) echo 'WF01_PAUSE_NOCTURNE'; exit 0 ;;
           esac
+          bash scripts/controler_echeances_pmu.sh
           heure=$(date +%H%M)
           if (( 10#$heure >= 2325 )); then echo 'passage_court=true' >> "$GITHUB_OUTPUT"; fi
-          bash scripts/controler_echeances_pmu.sh
 
   traiter-course:
     needs: controle-echeances
@@ -128,7 +128,7 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.fenetre.outputs.active == 'true'
         with:
-          fetch-depth: 0
+          fetch-depth: 1
           persist-credentials: true
       - uses: actions/setup-python@v5
         if: steps.fenetre.outputs.active == 'true'
@@ -165,13 +165,9 @@ jobs:
         env:
           FORCER_AUTO: ${{ !inputs.secours }}
           MODE_PRODUCTION: ${{ inputs.mode || 'auto' }}
-          CONTROLE_PLANIFIE: ${{ inputs.secours }}
           DATE_J1: ${{ inputs.date_j1 }}
         run: |
           args=()
-          if [[ "$CONTROLE_PLANIFIE" == 'true' ]]; then
-            args+=(--attendre-jalon)
-          fi
           if [[ -n "$DATE_J1" ]]; then
             [[ "$MODE_PRODUCTION" == auto ]] || exit 2
             args+=(--date-j1 "$DATE_J1")

@@ -139,6 +139,9 @@ class WorkflowSyntaxTests(unittest.TestCase):
         self.assertEqual(publier['needs'], 'historiques')
         acquisition = next(s for s in collecter['steps'] if '--acquisition-seule' in s.get('run', ''))
         self.assertNotIn('GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON', acquisition['env'])
+        index_geny = next(s for s in collecter['steps'] if 'pmu_geny.index_programmes_geny' in s.get('run', ''))
+        self.assertGreater(collecter['steps'].index(index_geny), collecter['steps'].index(acquisition))
+        self.assertIn('--respecter-jalons', index_geny['run'])
         self.assertTrue(any('--publication-seule' in step.get('run', '') for step in publier['steps']))
         self.assertEqual(pmu['permissions']['actions'], 'read')
         recensement = historique['jobs']['recensement']
@@ -149,6 +152,15 @@ class WorkflowSyntaxTests(unittest.TestCase):
         self.assertIn('needs.historiques.outputs.recensement_date', recensement['if'])
         self.assertEqual(recensement['needs'], ['historiques', 'publication'])
         self.assertIn('inputs.publication_seule', publier['if'])
+        self.assertNotIn('needs.historiques.outputs', publier['if'])
+        self.assertIn("vars.GENY_ACQUISITION_INDEPENDANTE != 'false'", publier['if'])
+        plan_pmu = next(s for s in production['steps'] if s.get('id') == 'plan')
+        self.assertNotIn('--attendre-jalon', plan_pmu['run'])
+        controle = root.parents[1] / 'scripts/controler_echeances_pmu.sh'
+        self.assertIn('--attendre-jalon', controle.read_text())
+        etat_fond = next(s for s in fond['jobs']['rattrapage']['steps'] if s.get('id') == 'etat')
+        self.assertIn('navigateur_w03_utile', etat_fond['run'])
+        self.assertIn('navigateur={', etat_fond['run'])
         self.assertNotIn('reprendre_recensement', historique['jobs'])
         for config in (historique, fond, pmu):
             self.assertEqual(set(config[True]), {'workflow_dispatch'})

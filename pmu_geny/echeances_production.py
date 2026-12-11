@@ -469,12 +469,19 @@ def budget_collecte_nocturne(cache, now):
     return min(BUDGET_MAX_RATTRAPAGE_MINUTES, restant // timedelta(minutes=1))
 
 
+def fin_creneau_w03(now):
+    paris = now.astimezone(PARIS)
+    if paris.hour < DEBUT_COLLECTE_GENY_JOUR:
+        restant = timedelta(minutes=20 - paris.minute % 20,
+                            seconds=-paris.second, microseconds=-paris.microsecond)
+        return now.astimezone(timezone.utc) + restant
+    return None
+
+
 def budget_w03(now):
     """Limiter un passage automatique à la fenêtre et à son créneau de 20 min."""
-    paris = now.astimezone(PARIS)
-    if paris.hour >= DEBUT_COLLECTE_GENY_JOUR:
-        return 0
-    return min(15, 20 - paris.minute % 20 - bool(paris.second or paris.microsecond))
+    fin = fin_creneau_w03(now)
+    return min(15, (fin - now) // timedelta(minutes=1)) if fin else 0
 
 
 def etat_cooldown_geny(cache, now, *, prod=None, back=None):
@@ -505,6 +512,13 @@ def etat_cooldown_geny(cache, now, *, prod=None, back=None):
 def pause_geny_active(cache, now, *, prod=None, back=None):
     state = etat_cooldown_geny(cache, now, prod=prod, back=back)
     return instant(state['echeance_utc']) if state['actif'] else None
+
+
+def navigateur_w03_utile(cache, now, *, manuel=False):
+    """Autoriser l'installation si le navigateur peut encore servir pendant ce passage."""
+    fin = fin_creneau_w03(now)
+    reprise = pause_geny_active(cache, now)
+    return manuel or not reprise or bool(fin and reprise < fin)
 
 
 def attente_prochaine_reprise_w03(cache, now):

@@ -76,14 +76,13 @@ jobs:
     env:
       ACQUISITION_INDEPENDANTE: ${{ inputs.avis_date == '' && (inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && inputs.minuteur_externe)) }}
     outputs:
-      publication_independante: ${{ steps.plan.outputs.publication_independante }}
       recensement_date: ${{ steps.reprise.outputs.date_courses }}
       recensement_hippodrome: ${{ steps.reprise.outputs.hippodrome }}
       recensement_archive: ${{ steps.reprise.outputs.archive_execution }}
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -168,7 +167,6 @@ jobs:
             0[0-5]) echo 'WF02_HORS_CRENEAU_06H_00H'; exit 0 ;;
           esac
           if [ "$ACQUISITION_INDEPENDANTE" = 'true' ]; then
-            echo 'publication_independante=true' >> "$GITHUB_OUTPUT"
             python -m pmu_geny.echeances_production --cache cache_pmu --collecte-independante
           else
             python -m pmu_geny.echeances_production --cache cache_pmu --collecte
@@ -191,9 +189,6 @@ jobs:
           if [ "${{ steps.plan.outputs.geny }}" = 'true' ]; then
             python -m playwright install chromium
           fi
-      - name: Actualiser les index du programme Geny échus
-        if: steps.plan.outputs.geny == 'true' && inputs.avis_date == ''
-        run: timeout 60s python -m pmu_geny.index_programmes_geny --cache cache_pmu
       - name: Enrichir les historiques depuis les archives Geny
         if: steps.plan.outputs.geny == 'true' && inputs.avis_date == ''
         run: |
@@ -237,6 +232,13 @@ jobs:
           esac
           if [[ "$(date +%H)" == 23 ]] && (( MAX_MINUTES > 8 )); then MAX_MINUTES=8; fi
           python -m pmu_geny.historiques_incrementaux --cache cache_pmu --max-minutes "$MAX_MINUTES" --publier "${options[@]}"
+      - name: Actualiser les index Geny après les carrières
+        if: steps.plan.outputs.geny == 'true' && inputs.avis_date == ''
+        continue-on-error: true
+        run: |
+          heure=$(date +%H%M)
+          if (( 10#$heure < 600 || 10#$heure >= 2344 )); then exit 0; fi
+          timeout 60s python -m pmu_geny.index_programmes_geny --cache cache_pmu --respecter-jalons
       - name: Actualiser le référentiel après un passage groupé
         if: always() && !cancelled() && env.ACQUISITION_INDEPENDANTE != 'true' && steps.plan.outputs.executer == 'true'
         env:
@@ -263,7 +265,11 @@ jobs:
       contents: write
       actions: read
     needs: historiques
-    if: always() && !cancelled() && (inputs.publication_seule || needs.historiques.outputs.publication_independante == 'true')
+    if: >-
+      always() && !cancelled() &&
+      (inputs.publication_seule ||
+       (inputs.date_courses == '' && inputs.hippodrome == '' && inputs.avis_date == '' &&
+        (inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && inputs.minuteur_externe))))
     runs-on: ubuntu-latest
     timeout-minutes: 16
     concurrency:
@@ -349,7 +355,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -40,6 +40,15 @@ class EcheancesTests(unittest.TestCase):
         e.sauver(path, {'dernier_blocage_geny': incident})
         self.assertEqual(e.attente_prochaine_reprise_w03(self.cache, fin), 0)
 
+    def test_w03_n_installe_pas_le_navigateur_si_la_pause_couvre_le_creneau(self):
+        now = datetime(2026, 12, 11, 4, 22, tzinfo=timezone.utc)
+        path = self.cache / 'etat_persistant.json'
+        incident = {'utc': now.isoformat(), 'code': '403'}
+        e.sauver(path, {'dernier_blocage_geny': incident})
+        self.assertFalse(e.navigateur_w03_utile(self.cache, now))
+        self.assertTrue(e.navigateur_w03_utile(self.cache, now, manuel=True))
+        self.assertTrue(e.navigateur_w03_utile(self.cache, now + timedelta(minutes=20)))
+
     def mark_global(self, now):
         e.sauver(self.cache/'orchestration/production_etat.json',{'dernier_global_publie_utc':now.isoformat()})
 
