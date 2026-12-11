@@ -207,11 +207,25 @@ class PreparationTests(unittest.TestCase):
                 data.pop('prochain_acces_geny_utc');inc.ecrire(self.cache/queue,data)
         self.assertIsNone(autoriser_fond(self.cache,self.now))
 
-    def test_publication_en_attente_bloque_meme_si_delai_sync_non_ecoule(self):
-        e,k,s=self.attente()
-        s['chevaux'][k].update(sync='A_FAIRE',prochaine_sync_utc=(self.now+timedelta(minutes=10)).isoformat())
-        inc.ecrire(self.cache/inc.QUEUE,s)
-        self.assertIsNotNone(autoriser_fond(self.cache,self.now))
+    def test_publication_en_attente_ne_reserve_pas_un_creneau_geny(self):
+        engagement, cle = self.course('R1C8', '2026-11-16T18:00:00+01:00')
+        state = self.state(engagement, cle)
+        cheval = state['chevaux'][cle]
+        cheval.update(sync='A_FAIRE', prochain_essai_utc=(self.now + timedelta(minutes=5)).isoformat())
+
+        for delai in (0, 10):
+            with self.subTest(delai=delai):
+                cheval['prochaine_sync_utc'] = (self.now + timedelta(minutes=delai)).isoformat()
+                inc.ecrire(self.cache / inc.QUEUE, state)
+                decision = decision_fond(self.cache, self.now)
+                self.assertTrue(decision['autorise'])
+                self.assertFalse(decision['preparation_complete'])
+                self.assertEqual(inc.lire(self.cache / inc.QUEUE)['chevaux'][cle]['sync'], 'A_FAIRE')
+
+        _, autre = self.course('R3C1', '2026-11-17T14:00:00+01:00', nom='Demain')
+        decision = decision_fond(self.cache, self.now)
+        self.assertEqual(decision['tache_prioritaire'], {'cle': autre, 'action': 'COLLECTE'})
+        self.assertFalse(decision['autorise'])
 
     def test_attente_locale_ne_masque_pas_profil_perime_ou_prevision_absente(self):
         e,k,s=self.attente()
