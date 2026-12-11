@@ -39,7 +39,8 @@ class WorkflowSyntaxTests(unittest.TestCase):
 
     def lancer_w03_simule(self, script, budget, max_minutes):
         mock = """python() {
-          if [[ "$1" == -c ]]; then echo "$PMU_BUDGET";
+          if [[ "$2" == *attente_prochaine_reprise_w03* ]]; then echo 0;
+          elif [[ "$1" == -c ]]; then echo "$PMU_BUDGET";
           elif [[ "$2" == pmu_geny.resume_w03 ]]; then cat;
           else echo "$*"; fi;
         }

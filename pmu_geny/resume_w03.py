@@ -74,6 +74,15 @@ def rapport(etat, diagnostic, debut, collecte, preflight, referentiel):
     ]
     text = ["### W03 · Bilan du passage", "", status, "", "| KPI | Nombre |", "|:--|--:|"]
     text.extend(f"| {label} | {value} |" for label, value in rows)
+    if fresh:
+        refus = cycle.get("refus_geny", {})
+        http = cycle.get("reponses_http_refusees_geny", {})
+        for code in ("403", "429"):
+            if refus.get(code, 0) > 0:
+                transport = http.get(code, 0)
+                detail = (f"{transport} réponse(s) HTTP {code}" if transport else
+                          f"code {code} lu dans le contenu de la page, aucune réponse HTTP {code}")
+                text.extend(("", f"Geny inaccessible sur la tentative · {detail}."))
     refus_avis = re.findall(r"^RATTRAPAGE_AVIS_REFUS_GENY (403|429)\s*$", diagnostic, re.M)
     if refus_avis:
         text.extend(("", f"Avis Geny : refus `{refus_avis[-1]}` ; pause commune déclenchée."))

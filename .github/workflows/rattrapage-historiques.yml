@@ -146,6 +146,11 @@ jobs:
             args+=(--manuel)
           else
             args+=(--nocturne)
+            attente=$(python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import attente_prochaine_reprise_w03; print(attente_prochaine_reprise_w03("cache_pmu", datetime.now(timezone.utc)))')
+            if [ "$attente" -gt 0 ]; then
+              echo "W03 : reprise Geny dans ${attente}s, pendant ce passage."
+              sleep "$attente"
+            fi
             budget=$(python -c 'from datetime import datetime, timezone; from pmu_geny.echeances_production import budget_w03; print(budget_w03(datetime.now(timezone.utc)))')
             if [ "$budget" -lt "$MAX_MINUTES" ]; then MAX_MINUTES="$budget"; fi
           fi
