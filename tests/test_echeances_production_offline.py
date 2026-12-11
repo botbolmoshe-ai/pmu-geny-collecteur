@@ -99,7 +99,7 @@ class EcheancesTests(unittest.TestCase):
                     _, dues, _ = e.planifier_jalons(self.cache, day, prochaines[0])
                     self.assertEqual([item['phase'] for item in dues], attendu[:1])
 
-    def test_w02_publie_dabord_un_lot_j_j1_deja_collecte(self):
+    def test_w02_collecte_meme_si_un_lot_j_j1_est_a_publier(self):
         queue = self.cache / 'collecte_incrementale/etat.json'
         chevaux = {
             'j': {'sync': 'A_FAIRE', 'engagement': '2026-11-17_R3C1'},
@@ -111,13 +111,16 @@ class EcheancesTests(unittest.TestCase):
         e.sauver(queue, {'chevaux': chevaux})
         with patch.dict('os.environ', {'PMU_SHEETS_TAILLE_LOT_PUBLICATION': '2'}):
             plan = e.plan_collecte(self.cache, self.now, independante=True)
-            self.assertEqual(plan['motif'], 'PUBLICATION_GENY_J_J1_PRIORITAIRE')
-            self.assertEqual(plan['captures_j_j1_a_publier'], 2)
-            self.assertFalse(plan['geny'])
-            self.assertTrue(e.plan_collecte(self.cache, self.now)['geny'])
-            del chevaux['demain']
-            e.sauver(queue, {'chevaux': chevaux})
-            self.assertTrue(e.plan_collecte(self.cache, self.now, independante=True)['geny'])
+        self.assertTrue(plan['executer'])
+        self.assertTrue(plan['geny'])
+
+        e.sauver(self.cache / 'etat_persistant.json', {
+            'dernier_blocage_geny': {'utc': self.now.isoformat(), 'code': '403'},
+        })
+        plan = e.plan_collecte(self.cache, self.now, independante=True)
+        self.assertTrue(plan['executer'])
+        self.assertFalse(plan['geny'])
+        self.assertEqual(plan['motif'], 'COOLDOWN_GENY_GLOBAL')
 
     def test_tick_leger_puis_cycle_global_par_45_minutes(self):
         self.assertEqual(e.planifier(self.cache,self.now)['mode'],'ATTENTE')
