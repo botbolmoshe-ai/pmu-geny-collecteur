@@ -193,15 +193,14 @@ def decision_fond(cache,now,*,reserve=False,nocturne=False):
     # le stock des créneaux sans préparation PMU réellement due.
     historical={'HISTORIQUE_ABSENT_OU_NON_DATE','PUBLICATION_GENY_EN_ATTENTE',
                 'NOUVELLE_COURSE_OFFICIELLE','FERRURES_HISTORIQUES_A_COMPLETER',
-                'VERIFICATION_PERIODIQUE'}
+                'VERIFICATION_PERIODIQUE','PUBLICATION_HISTORIQUE_EN_ATTENTE'}
     issues=[b for b in report['blocages'] if b['motif'] not in historical]
     if issues:
         result['blocages']=issues
         if not nocturne:
             return refuser('PREPARATION_PROCHAINES_COURSES_INCOMPLETE')
-    if not nocturne and any(h.get('sync')=='A_FAIRE' for h in state['chevaux'].values()):
-        return refuser('PUBLICATION_HISTORIQUE_EN_ATTENTE')
-    key,action=inc.prochaine_tache(state,now,{}, phase='acquisition' if nocturne else None,
+    # La file d'écriture Sheets ne réserve pas un créneau de lecture Geny.
+    key,action=inc.prochaine_tache(state,now,{}, phase='acquisition',
                                   manquants_seulement=nocturne)
     if key is not None:
         result['tache_prioritaire']={'cle':key,'action':action}
@@ -225,7 +224,7 @@ def decision_fond(cache,now,*,reserve=False,nocturne=False):
     for h in state['chevaux'].values():
         depart=inc.instant(h.get('depart_a_venir_utc'))
         retry=inc.instant(h.get('prochain_essai_utc'))
-        if (depart and depart>now and h.get('preparation_pmu_ok')
+        if (depart and depart>now and h.get('preparation_pmu_ok') and h.get('sync') != 'A_FAIRE'
                 and h.get('motif_actualisation') and (h.get('geny') or h.get('course_url') or h.get('recherche_geny_par_nom'))
                 and retry and now<retry<depart):retries.append(retry)
     if retries:
