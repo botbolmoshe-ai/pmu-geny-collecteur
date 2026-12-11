@@ -5,7 +5,7 @@ from pathlib import Path
 from dashboard.trot_analytics.dates import PARIS
 
 from .cadence_geny import CadenceGeny
-from .echeances_production import instant, lire, pause_geny_active, sauver
+from .echeances_production import instant, lire, pause_geny_active, protection_jalons, sauver
 from .persistance_production import publier
 
 DELAI_REPRISE = timedelta(minutes=25)
@@ -77,7 +77,11 @@ def run(cache, clock=None, fetch=None, checkpoint=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", required=True)
+    parser.add_argument("--respecter-jalons", action="store_true")
     args = parser.parse_args()
+    if args.respecter_jalons and protection_jalons(args.cache, datetime.now(timezone.utc)):
+        print("INDEX_GENY_DIFFERE_PRIORITE_JALON", flush=True)
+        return
 
     def checkpoint(date):
         publier(args.cache, chemins=(f"sources_geny/index_{date}.json", "etat_persistant.json"),
