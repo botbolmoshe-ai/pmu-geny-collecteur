@@ -51,4 +51,4 @@ if dates:
     subprocess.run(['git', '-C', str(cache), 'sparse-checkout', 'add', '--no-cone', '--stdin'],
                    input=patterns, text=True, check=True)
 PY
-python -m pmu_geny.echeances_production --cache "$cache" --anticiper-jalon
+python -m pmu_geny.echeances_production --cache "$cache" --attendre-jalon

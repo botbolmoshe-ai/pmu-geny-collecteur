@@ -25,7 +25,8 @@ def git(root, *args, **kwargs):
 
 
 def distant(root):
-    git(root, 'fetch', '--no-tags', 'origin', REF)
+    profondeur = ('--depth=1',) if git(root, 'rev-parse', '--is-shallow-repository').strip() == b'true' else ()
+    git(root, 'fetch', '--no-tags', *profondeur, 'origin', REF)
     return git(root, 'rev-parse', 'FETCH_HEAD').decode().strip()
 
 

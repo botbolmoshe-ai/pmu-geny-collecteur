@@ -58,6 +58,33 @@ class PersistanceTests(unittest.TestCase):
         self.git('fetch', '-q', 'origin', 'pmu-data')
         self.assertEqual(self.git('show','origin/pmu-data:garde.json'),'écriture concurrente')
 
+    def test_runner_clone_peu_profond_restaure_et_publie_sur_le_dernier_checkpoint(self):
+        self.git('push', '-q', 'origin', 'HEAD:main')
+        (self.root / 'garde.json').write_text('données déjà publiées')
+        self.git('commit', '-qam', 'checkpoint distant')
+        self.git('push', '-q', 'origin', 'HEAD:pmu-data')
+
+        runner = self.root.with_name('runner')
+        subprocess.run(['git', 'clone', '-q', '--depth=1', '--branch', 'main',
+                        self.remote.as_uri(), str(runner)], check=True)
+        for key, value in (('user.name', 'Test'), ('user.email', 'test@example.invalid')):
+            persistance.git(runner, 'config', key, value)
+        cache = self.cache.with_name('cache-runner')
+        persistance.restaurer(cache, runner)
+        self.assertEqual((cache / 'garde.json').read_text(), 'données déjà publiées')
+        (self.root / 'concurrent.json').write_text('{}')
+        self.git('add', 'concurrent.json')
+        self.git('commit', '-qm', 'checkpoint concurrent')
+        self.git('push', '-q', 'origin', 'HEAD:pmu-data')
+        (cache / 'preuve.json').write_text('{}')
+        self.assertEqual(persistance.publier(cache, runner), 'SAUVEGARDE')
+        (cache / 'autre.json').write_text('{}')
+        self.assertEqual(persistance.publier(cache, runner), 'SAUVEGARDE')
+        self.git('fetch', '-q', 'origin', 'pmu-data')
+        for filename in ('concurrent.json', 'preuve.json', 'autre.json'):
+            self.assertEqual(self.git('show', f'origin/pmu-data:{filename}'), '{}')
+        self.assertEqual(self.git('show', 'origin/pmu-data:garde.json'), 'données déjà publiées')
+
     def test_deux_ecritures_du_meme_fichier_sont_signalees(self):
         (self.cache/'garde.json').write_text('modification locale')
         autre = self.cache.with_name('autre-cache')
