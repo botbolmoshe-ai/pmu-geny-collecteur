@@ -543,15 +543,6 @@ def plan_collecte(cache, now, *, nocturne=False, independante=False):
             and (not (retry := instant(h.get('prochaine_sync_utc'))) or retry <= now)
             for h in prod.get('chevaux', {}).values())
         return {**result, 'executer': nocturne or pending, 'motif': 'COOLDOWN_GENY_GLOBAL'}
-    if independante and not nocturne:
-        from .historiques_incrementaux import echeances_publication
-
-        taille_lot = int(os.getenv('PMU_SHEETS_TAILLE_LOT_PUBLICATION', '20'))
-        file = lire(cache / 'collecte_incrementale/etat.json')
-        proches = sum(not hors_horizon for hors_horizon, *_ in echeances_publication(file, now, {}))
-        if proches >= taille_lot > 0:
-            return {**result, 'executer': False, 'geny': False,
-                    'motif': 'PUBLICATION_GENY_J_J1_PRIORITAIRE', 'captures_j_j1_a_publier': proches}
     return result
 
 
