@@ -90468,7 +90468,7 @@
         "nom_pmu": "KINO DE LAUMIERE"
       },
       "id": "2763303",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "derniere_course_officielle_utc": "2026-12-06T14:40:00+00:00",
       "rapprochement_geny": "NOM_EXACT_UNIQUE",
       "annee_naissance_pmu": 2020,
@@ -90492,7 +90492,7 @@
       },
       "derniere_verification_utc": "2026-12-06T14:04:50.878587+00:00",
       "prochaine_verification_utc": "2026-12-07T14:04:50.878587+00:00",
-      "erreur": "",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "sync_details": {
         "Historique chevaux": {
           "controle": {
@@ -90515,7 +90515,19 @@
         }
       },
       "sync_utc": "2026-12-06T14:30:02.575628+00:00",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "prochain_essai_utc": "2026-12-11T19:38:22.676213+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-11T13:38:22.676231+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "diagnostic": "resultats/incremental/2763303/1796996300305365903/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702765/partants-pronostics"
+      }
     },
     "2781637": {
       "nom": "KAELLE TURGOT",
@@ -229173,13 +229185,13 @@
     }
   },
   "passage_utc": "2026-12-11T13:35:57.049064+00:00",
-  "maj_utc": "2026-12-11T13:38:16.935801+00:00",
+  "maj_utc": "2026-12-11T13:38:22.829447+00:00",
   "bilan": {
     "chevaux_suivis": 5984,
-    "tentatives_collecte": 38,
+    "tentatives_collecte": 39,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 38,
+    "collectes_rejetees": 39,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5586
   },
@@ -231287,22 +231299,25 @@
   "sync_kpi_utc": "2026-12-11T13:11:22.127501+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-11T13:35:57.049064+00:00",
-    "controle_utc": "2026-12-11T13:38:16.935801+00:00",
+    "controle_utc": "2026-12-11T13:38:22.829447+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 2,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "script": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 37,
+    "duree_acces_geny_secondes": 2.37,
+    "refus_sans_validation": 38,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -231312,7 +231327,7 @@
     "avis_geny_tentes": 0,
     "avis_geny_collectes": 0,
     "avis_geny_courses": {},
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-11T13:58:22.676121+00:00",
     "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -231713,5 +231728,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-11T13:58:22.676121+00:00"
 }
