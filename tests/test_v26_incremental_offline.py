@@ -9,6 +9,7 @@ from pmu_geny.controle_historique import classifier
 from unittest.mock import patch,Mock
 
 from pmu_geny import historiques_incrementaux as inc
+from pmu_geny.historique_individuel import RECHERCHE_NON_AUTORISEE
 
 UTC = timezone.utc
 
@@ -24,6 +25,27 @@ def doc(stamp, rows=None):
 
 
 class IncrementalTests(unittest.TestCase):
+    def test_identite_prouvee_reprend_avant_delai_local_mais_respecte_pause_geny(self):
+        maintenant = datetime(2026, 12, 11, 12, tzinfo=UTC)
+        pause = (maintenant + timedelta(minutes=20)).isoformat()
+        cheval = {
+            'nom': 'Test', 'motif_actualisation': 'FERRURES_HISTORIQUES_A_COMPLETER',
+            'engagement': '2026-12-11_R1C1', 'depart_a_venir_utc': pause,
+            'preparation_pmu_ok': True, 'vu_utc': maintenant.isoformat(),
+            'prochain_essai_utc': (maintenant + timedelta(days=7)).isoformat(),
+            'dernier_echec_collecte': {'statut': RECHERCHE_NON_AUTORISEE},
+        }
+        etat = {'chevaux': {'123456': cheval}, 'passage_utc': cheval['vu_utc'],
+                'politique_collecte': 'PROCHAINS_DEPARTS_SEULEMENT'}
+        self.assertIsNone(inc.prochaine_tache(etat, maintenant, {})[0])
+        cheval['geny'] = {'id': '123456', 'nom': 'Test',
+                          'url_geny': 'https://www.geny.com/cheval/123456-test'}
+        self.assertEqual(inc.prochaine_tache(etat, maintenant, {}), ('123456', 'COLLECTE'))
+        self.assertEqual(inc.prochaine_tache({**etat, 'prochain_acces_geny_utc': pause},
+                                            maintenant, {}), (None, 'COOLDOWN'))
+        cheval['dernier_echec_collecte']['statut'] = 'HTTP_403'
+        self.assertIsNone(inc.prochaine_tache(etat, maintenant, {})[0])
+
     def test_resultat_tb_explicite_ne_bloque_pas_une_carriere_complete(self):
         row='09/06/25 | Rânes | Attelé | 2 150 | D | - | Herbe | Crse H | 12 000 € | C. Testard | Tb'
         parsed=parse_career('CARRIÈRE\nsur 1 courses',[row])

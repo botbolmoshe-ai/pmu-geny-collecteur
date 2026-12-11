@@ -63,7 +63,7 @@ def _historique_observe(cache, ident, complete, partial, observation):
     return captures[0] if all(doc == captures[0] for doc in captures) else {}
 
 
-def etablir(cache, course, participants=None, *, index=None, observation=None):
+def etablir(cache, course, participants=None, *, index=None, observation=None, secours_pmu=False):
     from collections import Counter
     from .identites_chevaux import IndexGeny
     from .historiques_incrementaux import course_geny_connue
@@ -112,4 +112,15 @@ def etablir(cache, course, participants=None, *, index=None, observation=None):
                     or not isinstance(doc.get('performances'), list)):
                 doc = {}
         matches[number] = {'cheval_id': ident, 'historique': doc, 'methode': method}
+    if secours_pmu and observation:
+        from .sorties_pmu import performances_officielles
+
+        sans_historique = {number: (ids_pmu[number], nom_normalise(names[number]))
+                           for number, lien in matches.items()
+                           if ids_pmu[number] and not lien['historique'].get('performances')}
+        if sans_historique:
+            pmu = performances_officielles(cache, set(sans_historique.values()), observation)
+            for number, identite in sans_historique.items():
+                if lignes := pmu.get(identite):
+                    matches[number]['historique_pmu'] = {'performances': lignes}
     return matches

@@ -1,13 +1,15 @@
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from pmu_geny import historiques_incrementaux as inc
 from pmu_geny.moteur_sheets import SynchroniseurSheets
 from pmu_geny.resultats_v18 import enregistrer_resultats
-from pmu_geny.sorties_pmu import ATTENTE, CONFIRME, ECART, charger, chemin_preuve, projeter
+from pmu_geny.sorties_pmu import (ATTENTE, CONFIRME, ECART, charger, chemin_preuve,
+                                  performances_officielles, projeter, reprendre_archives,
+                                  reprise_archivee_a_publier)
 from pmu_geny.sync_google_sheets import (SHEET_TABS, plan_sheet, publier_plan,
                                         reconcilier_cles_historiques, source_rows)
 from test_v26_chaine_offline import Response, SheetsSession
@@ -108,6 +110,38 @@ class SortiesPMU(unittest.TestCase):
         self.raw['participants'].pop()
         self.assertEqual(self.w01(), 'ARRIVEE_ENREGISTREE')
         self.assertEqual({r['nombre_partants_effectifs'] for r in charger(self.cache)}, {None})
+
+    def test_reprise_archivee_rejouable_et_publiee_apres_echec(self):
+        self.w01()
+        (self.cache / 'sorties_pmu' / f'{self.race}.json').unlink()
+        inc.ecrire(self.cache / 'partants_actuels' / f'{self.race}.json', {
+            'date': self.day, 'course': 'R1C3', 'source': 'PMU_API_PARTICIPANTS',
+            'capture_utc': (self.stamp + timedelta(minutes=5)).isoformat(),
+            'chevaux': {'1': {'id_pmu': 'PMU-1', 'nom': 'Test', 'statut_np': 'PARTANT'},
+                        '2': {'id_pmu': 'PMU-2', 'nom': 'Homonyme', 'statut_np': 'PARTANT'},
+                        '6': {'id_pmu': 'PMU-6', 'nom': 'Dernier', 'statut_np': 'PARTANT'}},
+        })
+        now = self.stamp + timedelta(days=1)
+        with patch('pmu_geny.sync_google_sheets.course_info', return_value=self.course):
+            self.assertEqual(reprendre_archives(self.cache, now), 2)
+            self.assertEqual(reprendre_archives(self.cache, now), 0)
+        identites = {('PMU-1', 'TEST'), ('PMU-6', 'DERNIER')}
+        self.assertFalse(performances_officielles(self.cache, identites, self.stamp))
+        lignes = performances_officielles(self.cache, identites, now)
+        self.assertEqual({ident: rows[0]['classement'] for ident, rows in lignes.items()},
+                         {('PMU-1', 'TEST'): '1', ('PMU-6', 'DERNIER'): 'Dai'})
+
+        courses, historique, resultats = SHEET_TABS
+        engine = MagicMock(cache=self.cache)
+        engine.source.return_value = {courses: {}, historique: projeter(self.cache, charger(self.cache)),
+                                      resultats: {}}
+        plan = {'mode': 'GLOBAL', 'date': now.date().isoformat()}
+        engine.synchroniser_tables.side_effect = [None, None, ValueError('indisponible')]
+        publier_plan(engine, plan, publications={})
+        self.assertEqual(len(reprise_archivee_a_publier(self.cache)), 2)
+        engine.synchroniser_tables.side_effect = None
+        publier_plan(engine, plan)
+        self.assertFalse(reprise_archivee_a_publier(self.cache))
 
     def test_lecture_existante_publie_sur_la_meme_cle_et_conserve_les_ecarts(self):
         self.w01()

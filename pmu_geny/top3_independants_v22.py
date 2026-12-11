@@ -11,7 +11,7 @@ from .cotes_v19 import calculer_cotes, collecter
 from .departs_trot import POIDS_FORME_MEME_DEPART
 from .profils_partants import PRIORITE, VERSION_PROFILS, evaluer_profils
 
-VERSION_MOTEUR = 'direct-v33-avis-croises'
+VERSION_MOTEUR = 'direct-v34-secours-pmu'
 
 def _musique(value):
     if isinstance(value,dict):
@@ -68,7 +68,7 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
     identites=[{'numero':numero, **profil}
                for numero,profil in profils.items() if profil.get('nom')]
     # Un nom exact unique ou un identifiant Geny confirme est obligatoire.
-    liens=etablir(cache,course,identites,observation=now)
+    liens=etablir(cache,course,identites,observation=now,secours_pmu=True)
     base=Path(cache)/'pronostics'/f"{course['date']}_{course['code']}"
     avis = AvisDirect(cache, course, depart, observation_avis)
     expected=course.get('nombre_declares')
@@ -111,6 +111,8 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
                            'source_forme':info['source_forme'],
                            'forme_pmu_direct':info.get('forme_pmu_direct'),
                            'forme_geny_direct':info.get('forme_geny_direct'),
+                           **({'forme_pmu_historique': info['forme_pmu_historique']}
+                              if 'forme_pmu_historique' in info else {}),
                            'poids_geny_direct':info.get('poids_geny_direct'),
                            'qualite_score':info['qualite'],
                            'musique_exploitable':info['musique_exploitable'],
