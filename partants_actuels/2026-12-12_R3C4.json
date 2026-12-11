@@ -1,0 +1,607 @@
+{
+  "date": "2026-12-12",
+  "course": "R3C4",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NOSY BE D'HERFRAIE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 1070000,
+        "gainsVictoires": 630000,
+        "gainsPlace": 440000,
+        "gainsAnneeEnCours": 1070000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NAOMIE FAMILY",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 1030000,
+        "gainsVictoires": 0,
+        "gainsPlace": 1030000,
+        "gainsAnneeEnCours": 1030000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NINIVICI WIND",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 1077500,
+        "gainsVictoires": 675000,
+        "gainsPlace": 402500,
+        "gainsAnneeEnCours": 1077500,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-11T05:04:01.132639+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NOSY BE D'HERFRAIE-ABBAYE D'ERABLE-GU D'HERIPRE",
+      "driver_jockey": "Mlle CL. LELIEVRE",
+      "entraineur": "P. LELIEVRE",
+      "proprietaire": "Ecurie du HARAS D'ERABLE",
+      "musique_pmu": "4aDa4a1aDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 10700.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "nom": "NOSY BE D'HERFRAIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NAOMIE FAMILY-ULTIME SEVEN-UNICLOVE",
+      "driver_jockey": "F.J. PELTIER",
+      "entraineur": "F.J. PELTIER",
+      "proprietaire": "Ecurie Laurent GUELERAUD",
+      "ferrure": "PA",
+      "musique_pmu": "3a9a6aDa4a2a5a5a6a0a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 10300.0,
+      "nom": "NAOMIE FAMILY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NINIVICI WIND-CENTURI-ORLANDO VICI",
+      "driver_jockey": "B. RUET",
+      "entraineur": "B. RUET",
+      "proprietaire": "François Eric FEDRY",
+      "musique_pmu": "5a1a2a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 10775.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "nom": "NINIVICI WIND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NAVY DE CAPONET-IVORY DE CAPONET-EUGENITO DU NOYER",
+      "driver_jockey": "A. ANDRE",
+      "entraineur": "D. JAMARD",
+      "proprietaire": "D. JAMARD",
+      "musique_pmu": "4a5a8aDa5a1a9a3a5a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 10975.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "nom": "NAVY DE CAPONET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NIAGARA DE MARZY-CARLA DE MARZY-EARL SIMON",
+      "driver_jockey": "R. GROSBOT",
+      "entraineur": "Mme N. DESPRES",
+      "proprietaire": "Mme N. DESPRES",
+      "musique_pmu": "6a4a7a4a8aDa5a1a7a7a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 10055.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "nom": "NIAGARA DE MARZY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NEWTON CASTELETS-STREET GIRL-GU D'HERIPRE",
+      "driver_jockey": "L. LAMAZIERE",
+      "entraineur": "R. DESPRES",
+      "proprietaire": "Sébastien DUMAS",
+      "ferrure": "P4",
+      "musique_pmu": "6a7a3a6a3a(25)3a4a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 10670.0,
+      "nom": "NEWTON CASTELETS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NICIAS-HOME DU RIL-GO ON BOY",
+      "driver_jockey": "R. DERIEUX",
+      "entraineur": "R. DERIEUX",
+      "proprietaire": "Ecurie SERENITE",
+      "musique_pmu": "1a2aDa",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 11250.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "nom": "NICIAS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NUIT MAGIQUE-VALEUR ABSOLUE-NI HO PED D'OMBREE",
+      "driver_jockey": "JULIEN RAFFESTIN",
+      "entraineur": "Julien RAFFESTIN",
+      "proprietaire": "Ecurie WARRIORS",
+      "musique_pmu": "4a8a4a2a2a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 10495.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "nom": "NUIT MAGIQUE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NEO WYNN-IVY CROWN-READY CASH",
+      "driver_jockey": "ALEXIS LERENARD",
+      "entraineur": "MICKAEL CORMY",
+      "proprietaire": "Mme V. BOUDIER-CORMY",
+      "musique_pmu": "8a5a7aDa5a5a4aDaDa3a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 9075.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "nom": "NEO WYNN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NEW DESTIN-GALILEA DES BOSC-FIFTY KALOUMA",
+      "driver_jockey": "NICOLAS GERMAIN LEFEVRE",
+      "entraineur": "D. ALEXANDRE",
+      "proprietaire": "J.P. JACQUES",
+      "ferrure": "P4",
+      "musique_pmu": "1a6a6aDa8a9a(25)8a8a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 9285.0,
+      "nom": "NEW DESTIN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NELLY DE BERTRANGE-HASA DE BERTRANGE-TITAN D'OCCAGNES",
+      "driver_jockey": "Mlle N. DESPRES",
+      "entraineur": "Mme N. DESPRES",
+      "proprietaire": "Mme N. DESPRES",
+      "musique_pmu": "6a4a2a5a3a4aDa9aDa(25)",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 9560.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "nom": "NELLY DE BERTRANGE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NEBULEUSE LOUANGES-ELITE DES LOUANGES-VIVALDO BELLO",
+      "driver_jockey": "PH. DANTHU",
+      "entraineur": "O. MERLE",
+      "proprietaire": "O. MERLE",
+      "musique_pmu": "Da1a4a5a5a8a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 8585.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "nom": "NEBULEUSE LOUANGES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "NEW GIRL-ELITE DU LYS-VERY NICE MARCEAUX",
+      "driver_jockey": "F. OUVRIE",
+      "entraineur": "F. OUVRIE",
+      "proprietaire": "G. PICQ",
+      "musique_pmu": "2a1a6a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 9680.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "nom": "NEW GIRL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "NELSON D'ECOTAY-BAHAMA JET-FACE TIME BOURBON",
+      "driver_jockey": "Q. CHAUVE-LAFFAY",
+      "entraineur": "H. CHAUVE-LAFFAY",
+      "proprietaire": "Ecurie Guy BAROU",
+      "ferrure": "P4",
+      "musique_pmu": "3a2a6a6a4a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 8720.0,
+      "nom": "NELSON D'ECOTAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 14,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "NELSON VOLTIGEUR-SONATE DE BOMO-VOLTIGEUR DE MYRT",
+      "driver_jockey": "A. TINTILLIER",
+      "entraineur": "Sté. Ent. Anthony TINTILLIER",
+      "proprietaire": "G. RUSSO",
+      "musique_pmu": "7a0a5a2aDa4a4aDa",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 9165.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "nom": "NELSON VOLTIGEUR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 15,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "16": {
+      "id_pmu": "NICKEL DE VAUVILLE-ULINE DE VAUVILLE-DOBERMAN",
+      "driver_jockey": "T. BOILLEREAU",
+      "entraineur": "Mme N. DESPRES",
+      "proprietaire": "Mme N. DESPRES",
+      "ferrure": "P4",
+      "musique_pmu": "8a6a0a1a3a8a7aDa8a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 8890.0,
+      "nom": "NICKEL DE VAUVILLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 16,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+        "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C4/participants",
+          "capture_utc": "2026-12-11T05:04:01.132639+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

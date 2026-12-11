@@ -1,0 +1,492 @@
+{
+  "date": "2026-12-12",
+  "course": "R3C7",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "MIMI DE L'ENCLOS",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 575000,
+        "gainsVictoires": 562500,
+        "gainsPlace": 12500,
+        "gainsAnneeEnCours": 575000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "MONA DES GENIEVRES",
+      "deferre": "DEFERRE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 856000,
+        "gainsVictoires": 0,
+        "gainsPlace": 856000,
+        "gainsAnneeEnCours": 296000,
+        "gainsAnneePrecedente": 560000
+      }
+    },
+    {
+      "nom": "MERCI RAFALE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 1500000,
+        "gainsVictoires": 562500,
+        "gainsPlace": 937500,
+        "gainsAnneeEnCours": 1500000,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-11T05:04:23.539459+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "MIMI DE L'ENCLOS-BELLE ISLOISE-CAHAL DES RIOULTS",
+      "driver_jockey": "M. DUJMIC",
+      "entraineur": "M. DUJMIC",
+      "proprietaire": "D. BERTHAUD",
+      "musique_pmu": "Da7a0a1aDa",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 5750.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "nom": "MIMI DE L'ENCLOS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "MONA DES GENIEVRES-UNA DES GENIEVRES-EXIT MONEY",
+      "driver_jockey": "L. VERRIERE",
+      "entraineur": "O. CHENE",
+      "proprietaire": "O. CHENE",
+      "ferrure": "DA",
+      "musique_pmu": "DaDa0aDmDm8a6aDa7m6a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 8560.0,
+      "nom": "MONA DES GENIEVRES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "MERCI RAFALE-RAFALE DU RIB-ROYAL DREAM",
+      "driver_jockey": "J.P. GAUVIN",
+      "entraineur": "J.P. GAUVIN",
+      "proprietaire": "Ecurie JULRY",
+      "musique_pmu": "Da5a2a2a3a1aDa(25)Da",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 15000.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "nom": "MERCI RAFALE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "MISS HAPPY-HAPPY DES CHARRONS-ATLAS DE JOUDES",
+      "driver_jockey": "P. CALLIER",
+      "entraineur": "G. NAKACHE",
+      "proprietaire": "G. NAKACHE",
+      "musique_pmu": "5a3a0a3aDa2a4a2a4a7a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 19815.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "nom": "MISS HAPPY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "MYRIADA-ASMERALDA-HOHNECK",
+      "driver_jockey": "J.F. SENET",
+      "entraineur": "P. HAWAS",
+      "proprietaire": "P. HAWAS",
+      "ferrure": "DP",
+      "musique_pmu": "0a0a1a5a6aDa3aDa5a0a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 20440.0,
+      "nom": "MYRIADA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "MANON DE BUSSET-GLORIA DE TILLARD-BRILLANTISSIME",
+      "driver_jockey": "Q. CHAUVE-LAFFAY",
+      "entraineur": "E. BOUYER",
+      "proprietaire": "Ecurie G.E. BOUYER",
+      "ferrure": "DP",
+      "musique_pmu": "9a4a3a0a2a3a7a4a6a4a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 20915.0,
+      "nom": "MANON DE BUSSET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "MISS DU CHASTANG-CISA DU MOUCHEL-BOLERO LOVE",
+      "driver_jockey": "TH. BRIAND",
+      "entraineur": "R. BUFFAVAND",
+      "proprietaire": "R. BUFFAVAND",
+      "ferrure": "D4",
+      "musique_pmu": "2a3a8aDa8a7a4aDaDaDa",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 21145.0,
+      "nom": "MISS DU CHASTANG",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "MUSE LIGERIENNE-CHOSE PROMISE-EROS DU CHENE",
+      "driver_jockey": "G. NAKACHE",
+      "entraineur": "G. NAKACHE",
+      "proprietaire": "G. NAKACHE",
+      "ferrure": "D4",
+      "musique_pmu": "4a0a2a4a6a3a4a4a9a6a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 21445.0,
+      "nom": "MUSE LIGERIENNE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "MY STAR HIGHLAND-UMA STAR HIGHLAND-ERIDAN",
+      "driver_jockey": "L. LAMAZIERE",
+      "entraineur": "M. BONNEFOY",
+      "proprietaire": "Ecurie SIDERE",
+      "ferrure": "DP/PA",
+      "musique_pmu": "Da3aDa4aDaDa(25)3a1a1a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 21465.0,
+      "nom": "MY STAR HIGHLAND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "MOON DE MONTCIANT-DARLING MAZA-DOBERMAN",
+      "driver_jockey": "A. TINTILLIER",
+      "entraineur": "Sté. Ent. Anthony TINTILLIER",
+      "proprietaire": "Mme G. MARNIQUET",
+      "ferrure": "D4",
+      "musique_pmu": "1a0a7aDa4a7a4a2a8a(25)",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 21775.0,
+      "nom": "MOON DE MONTCIANT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "MARTINA GIO-APHRODITE CHILD-FACE TIME BOURBON",
+      "driver_jockey": "G. VIDAL",
+      "entraineur": "Sté. Ent. Anthony TINTILLIER",
+      "proprietaire": "Ec. du haras de La VALLEE",
+      "ferrure": "D4",
+      "musique_pmu": "2a6a4a4a(25)8a7a5aAa2a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 21920.0,
+      "nom": "MARTINA GIO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "MINARELLE DE CEREY-FEE DE MARVIC-OISEAU DE FEUX",
+      "driver_jockey": "B. RUET",
+      "entraineur": "TH. LEMOINE",
+      "proprietaire": "S. ANDREONI",
+      "ferrure": "D4",
+      "musique_pmu": "6a6a7a1a1aDa6a8a(25)1a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 22435.0,
+      "nom": "MINARELLE DE CEREY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "MISS SAGA-SAGA D'HARMONIE-LAETENTER DIEM",
+      "driver_jockey": "ALEXIS LERENARD",
+      "entraineur": "J.M. BOUVARD",
+      "proprietaire": "J.M. BOUVARD",
+      "ferrure": "D4",
+      "musique_pmu": "8a5aDa9aDa3a3a4a5a1a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 22440.0,
+      "nom": "MISS SAGA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "MISSION DU CHOQUEL-VIRGIN JET-DJANGO RIFF",
+      "driver_jockey": "M. GRUMETZ",
+      "entraineur": "Maxime GRUMETZ",
+      "proprietaire": "Maxime GRUMETZ",
+      "ferrure": "D4",
+      "musique_pmu": "Da9a9a0a1a2a0a1a7a6a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 22450.0,
+      "nom": "MISSION DU CHOQUEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+        "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R3/C7/participants",
+          "capture_utc": "2026-12-11T05:04:23.539459+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

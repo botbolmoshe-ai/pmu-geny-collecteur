@@ -1,0 +1,348 @@
+{
+  "date": "2026-12-12",
+  "course": "R1C9",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "handicapPoids",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NINA DES VALLEES",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 120000,
+        "gainsVictoires": 0,
+        "gainsPlace": 120000,
+        "gainsAnneeEnCours": 120000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NANIELLE D'AVEL",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 294000,
+        "gainsVictoires": 0,
+        "gainsPlace": 294000,
+        "gainsAnneeEnCours": 294000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NAYA D'AGICE",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 565000,
+        "gainsVictoires": 0,
+        "gainsPlace": 565000,
+        "gainsAnneeEnCours": 565000,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-11T05:04:50.614385+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NINA DES VALLEES-ANAIS DES VALLEES-BRUTUS DE BAILLY",
+      "driver_jockey": "B. CHAUVE-LAFFAY",
+      "entraineur": "A. GAUDIN",
+      "proprietaire": "A. GAUDIN",
+      "musique_pmu": "DaDaDaDaDa4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 1200.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+          "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+        }
+      },
+      "nom": "NINA DES VALLEES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+        "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NANIELLE D'AVEL-QUALAS D'HERIPRE-EARL SIMON",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "M. HELBERT",
+      "proprietaire": "Ecurie Hervé GUERIN",
+      "musique_pmu": "3m",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 2940.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+          "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+        }
+      },
+      "nom": "NANIELLE D'AVEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+        "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NAYA D'AGICE-HERA D'AGICE-FADO DU CHENE",
+      "driver_jockey": "J.Y. RICART",
+      "entraineur": "L. LE TEXIER",
+      "proprietaire": "J. DELAVALLE",
+      "ferrure": "PA",
+      "musique_pmu": "7m5m7m4mDm",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 5650.0,
+      "nom": "NAYA D'AGICE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+        "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+          "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NICOTIANA BERRY-APOTHEOSE D'EM-OURAGAN DE CELLAND",
+      "driver_jockey": "Mlle E. LACOMBLEZ",
+      "entraineur": "S. BOURLIER",
+      "proprietaire": "Ecurie Stéphane BOURLIER",
+      "ferrure": "P4",
+      "musique_pmu": "1aDa3a7aDa6a4a7a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 9270.0,
+      "nom": "NICOTIANA BERRY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+        "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+          "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NAPOLI DU CEBE-CARESSE DU CEBE-NEUTRON DU CEBE",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "K. LEBLANC",
+      "proprietaire": "K. LEBLANC",
+      "ferrure": "PA",
+      "musique_pmu": "2mDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 11500.0,
+      "nom": "NAPOLI DU CEBE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+        "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+          "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NINA-OCTOPUS-VIGOVE",
+      "driver_jockey": "A. LAMY",
+      "entraineur": "G. SALLES",
+      "proprietaire": "N. ROUSSEL",
+      "ferrure": "PA",
+      "musique_pmu": "3m4m1m",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 14450.0,
+      "nom": "NINA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+        "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+          "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NOISETTE MIKA-VALSE MIKA-CLIF DU POMMEREUX",
+      "driver_jockey": "M. CHAMPENOIS",
+      "entraineur": "S. ROGER",
+      "proprietaire": "Ecurie La PETTEVINIERE",
+      "ferrure": "P4",
+      "musique_pmu": "4m8a5a4a8aDaDa6aDaDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 14525.0,
+      "nom": "NOISETTE MIKA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+        "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+          "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NETIQUETTE-HASTIARAS-ROCKFELLER CENTER",
+      "driver_jockey": "V. SAUSSAYE",
+      "entraineur": "C. GODARD",
+      "proprietaire": "Luigi DE LUCA",
+      "musique_pmu": "3mDm1mDa3aDmDmDa7a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 16250.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+          "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+        }
+      },
+      "nom": "NETIQUETTE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+        "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NONALISA-UDINESE-ITALIANO VERO",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "CH.A. MARY",
+      "proprietaire": "Ecurie CH. A. MARY",
+      "ferrure": "P4",
+      "musique_pmu": "1m4mDm",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 16910.0,
+      "nom": "NONALISA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+        "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R1/C9/participants",
+          "capture_utc": "2026-12-11T05:04:50.614385+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
