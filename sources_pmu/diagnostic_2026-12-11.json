@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "horodatage_utc": "2026-12-11T14:16:02.259048+00:00",
+  "horodatage_utc": "2026-12-11T14:51:03.092785+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 8,
@@ -72,7 +72,6 @@
         "offresInternet",
         "parisEvenement",
         "pays",
-        "prochaineCourse",
         "regionHippique",
         "specialites",
         "statut",
@@ -539,7 +538,7 @@
       "date": "2026-12-11",
       "hippodrome": "HIPPODROME DE DEAUVILLE",
       "depart": "2026-12-11T16:03:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -702,9 +701,13 @@
       "date": "2026-12-11",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
       "depart": "2026-12-11T15:28:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        9,
+        7,
+        11
+      ]
     },
     {
       "code": "R3C1",
@@ -942,9 +945,13 @@
       "date": "2026-12-11",
       "hippodrome": "HIPPODROME D'ANGERS EVENTARD",
       "depart": "2026-12-11T15:10:00+01:00",
-      "statut_pmu": "DEPART_CONFIRME",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        13,
+        11,
+        7
+      ],
       "priorite_metier": null,
       "motif_selection": "HIPPODROME_HORS_SELECTION",
       "allocation_eur": 26000,
@@ -971,7 +978,7 @@
       "date": "2026-12-11",
       "hippodrome": "HIPPODROME DE CABOURG",
       "depart": "2026-12-11T15:45:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P2",
@@ -1209,7 +1216,7 @@
       "hippodrome": "HIPPODROME DE CABOURG",
       "nom": "PRIX D'ANISY",
       "depart": "2026-12-11T15:45:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
       "nombre_declares": 16,
       "num_reunion": 4,
       "num_course": 1,
@@ -1432,5 +1439,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
