@@ -223780,7 +223780,24 @@
       "premier_depart_reunion_utc": "2026-12-11T14:45:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE CABOURG",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-18T13:36:48.604429+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-11T13:36:48.604445+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-11_R4C2_6/1796996208604262286/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-11T13:36:48.423384+00:00",
+        "reprise_utc": "2026-12-18T13:36:48.604429+00:00"
+      }
     },
     "2026-12-11_R4C2_7": {
       "nom": "L'ECLAIR DE PLAY",
@@ -228748,13 +228765,13 @@
     }
   },
   "passage_utc": "2026-12-11T13:35:57.049064+00:00",
-  "maj_utc": "2026-12-11T13:36:45.295941+00:00",
+  "maj_utc": "2026-12-11T13:36:48.604472+00:00",
   "bilan": {
     "chevaux_suivis": 5984,
-    "tentatives_collecte": 13,
+    "tentatives_collecte": 14,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 13,
+    "collectes_rejetees": 14,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5586
   },
@@ -230862,7 +230879,7 @@
   "sync_kpi_utc": "2026-12-11T13:11:22.127501+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-11T13:35:57.049064+00:00",
-    "controle_utc": "2026-12-11T13:36:45.295941+00:00",
+    "controle_utc": "2026-12-11T13:36:48.604472+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
