@@ -223590,7 +223590,24 @@
       "premier_depart_reunion_utc": "2026-12-11T14:45:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE CABOURG",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-18T13:36:03.260920+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-11T13:36:03.260934+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2026-12-11_R4C1_16/1796996163259345058/resultat.json"
+      },
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-11T13:36:03.075466+00:00",
+        "reprise_utc": "2026-12-18T13:36:03.260920+00:00"
+      }
     },
     "2026-12-11_R4C2_1": {
       "nom": "LUDO DU VEILLEROT",
@@ -228527,18 +228544,18 @@
     }
   },
   "passage_utc": "2026-12-11T13:35:57.049064+00:00",
-  "maj_utc": "2026-12-11T13:35:59.575900+00:00",
+  "maj_utc": "2026-12-11T13:36:03.260973+00:00",
   "bilan": {
     "chevaux_suivis": 5984,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5586
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -230641,7 +230658,7 @@
   "sync_kpi_utc": "2026-12-11T13:11:22.127501+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-11T13:35:57.049064+00:00",
-    "controle_utc": "2026-12-11T13:35:59.575900+00:00",
+    "controle_utc": "2026-12-11T13:36:03.260973+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
@@ -230667,7 +230684,7 @@
     "avis_geny_collectes": 0,
     "avis_geny_courses": {},
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AUCUNE_TENTATIVE",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
