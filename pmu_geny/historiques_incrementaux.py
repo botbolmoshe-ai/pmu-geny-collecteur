@@ -907,7 +907,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             horse['prochain_essai_utc'] = (maintenant + timedelta(days=7)).isoformat()
             horse['dernier_echec_collecte'] = {'utc': maintenant.isoformat(), 'statut': RECHERCHE_NON_AUTORISEE}
             horse['collecte'] = 'A_REPRENDRE'
-            memoriser_tentative(horse, {'statut': RECHERCHE_NON_AUTORISEE}, maintenant, acces=False)
+            memoriser_tentative(horse, {'statut': RECHERCHE_NON_AUTORISEE}, maintenant.isoformat(), acces=False)
             state['sync_kpi'] = 'A_REPRENDRE'
             identites_differees.add(key)
             continue
