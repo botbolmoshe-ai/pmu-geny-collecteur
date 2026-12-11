@@ -156862,7 +156862,7 @@
       "nombre_performances": 9,
       "nombre_annonce_geny": 9,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2854278",
         "nom": "Newjoy Reverie",
@@ -156883,7 +156883,20 @@
       },
       "derniere_course_officielle_utc": "2026-12-05T15:15:00+00:00",
       "hippodrome_avis": "HIPPODROME DE CABOURG",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
+      "prochain_essai_utc": "2026-12-11T22:36:04.572684+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-11T16:36:04.572701+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "diagnostic": "resultats/incremental/2854278/1797006963000947832/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702552/partants-pronostics"
+      }
     },
     "2808833": {
       "nom": "LEDETROIT CHENOU",
@@ -231511,18 +231524,18 @@
     }
   },
   "passage_utc": "2026-12-11T16:35:52.964921+00:00",
-  "maj_utc": "2026-12-11T16:35:59.536006+00:00",
+  "maj_utc": "2026-12-11T16:36:04.753343+00:00",
   "bilan": {
     "chevaux_suivis": 5984,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5586
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -233270,22 +233283,25 @@
   "sync_kpi_utc": "2026-12-11T16:07:43.177497+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-11T16:35:52.964921+00:00",
-    "controle_utc": "2026-12-11T16:35:59.536006+00:00",
+    "controle_utc": "2026-12-11T16:36:04.753343+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 2,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "script": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 41,
+    "duree_acces_geny_secondes": 1.57,
+    "refus_sans_validation": 42,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -233296,8 +233312,8 @@
     "avis_geny_tentes": 0,
     "avis_geny_collectes": 0,
     "avis_geny_courses": {},
-    "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AUCUNE_TENTATIVE",
+    "prochain_acces_geny_utc": "2026-12-11T16:56:04.572579+00:00",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
@@ -233697,5 +233713,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-11T16:56:04.572579+00:00"
 }
