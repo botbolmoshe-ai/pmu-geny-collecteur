@@ -1327,6 +1327,7 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
     from time import sleep
     from requests.exceptions import ConnectionError, Timeout
     from .moteur_sheets import ErreurSheetsTemporaire, ErreurSynchronisation
+    from .sorties_pmu import confirmer_reprise_archivee, reprise_archivee_a_publier
 
     mode = plan.get('mode')
     courses, historique, resultats = SHEET_TABS
@@ -1365,13 +1366,18 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
         tables[resultats] = source[resultats]
     elif scope:
         tables[resultats] = scope
+    lignes_historiques = source.get(historique, {})
+    reprises_archivees = set()
+    if mode == 'GLOBAL' and any(row.get('cle_sortie_pmu') for row in lignes_historiques.values()):
+        reprises_archivees = reprise_archivee_a_publier(engine.cache)
     if reunions or mode == 'GLOBAL':
         courses_pmu = {f"{row['date_course']}_{row['rncn']}" for row in scope.values()
                        if row.get('rapprochement_arrivee_statut') == 'ARRIVEE_OFFICIELLE'}
         jour_global = plan.get('date') if mode == 'GLOBAL' else None
-        deltas = {key: row for key, row in source.get(historique, {}).items()
+        deltas = {key: row for key, row in lignes_historiques.items()
                   if (stable := row.get('cle_sortie_pmu'))
-                  and (stable.split('|', 2)[1] in courses_pmu or row['date_course_historique'] == jour_global)}
+                  and (stable in reprises_archivees or stable.split('|', 2)[1] in courses_pmu
+                       or row['date_course_historique'] == jour_global)}
         if deltas:
             tables[historique] = deltas
     def publier_onglet(tab, rows, instant_publication):
@@ -1413,6 +1419,9 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
             publications[tab] = False
             print(f'::error title=Publication Sheets::{tab} : {exc}', flush=True)
         else:
+            if tab == historique and reprises_archivees:
+                confirmees = reprises_archivees & {row['cle_sortie_pmu'] for row in rows.values()}
+                confirmer_reprise_archivee(engine.cache, confirmees)
             if publications is not None:
                 publications[tab] = True
     if publications is not None and publications.get(resultats) is False:

@@ -238,8 +238,16 @@ def noter_partant(participant, course, lien, profil):
         if document.get("statut") in ("COMPLET", "PARTIEL", "PARTIEL_HISTORIQUE",
                                       "DONNEES_INCOMPLETES"):
             hist = _historique_contextuel(document, course, profil)
+    contexte_pmu = False
+    if not hist and lien.get('historique_pmu'):
+        candidat = _historique_contextuel(lien['historique_pmu'], course, profil)
+        if candidat and (pmu is None or candidat['performances_valides'] >= 2):
+            hist, contexte_pmu = candidat, True
     poids_histo = 1.0 if hist else 0.0
-    if hist and pmu is not None:
+    if contexte_pmu:
+        score = hist['score']
+        source = 'PMU_HISTORIQUE_OFFICIEL'
+    elif hist and pmu is not None:
         # Plus la profondeur du contexte est grande, moins la musique non-contextuelle pese.
         poids_histo = 0.70 if hist["performances_valides"] >= 3 else 0.45
         score = poids_histo * hist["score"] + (1 - poids_histo) * pmu
@@ -258,12 +266,13 @@ def noter_partant(participant, course, lien, profil):
                and (not profil.get("ferrure") or hist["ferrures_comparees"] >= 2)
                else "CONTEXTE_PARTIEL" if hist else "PMU_NON_CONTEXTUALISE")
     return {"score": round(score, 4), "source_forme": source,
-            "forme_pmu_direct": pmu, "forme_geny_direct": hist["score"] if hist else None,
-            "poids_geny_direct": poids_histo,
+            "forme_pmu_direct": pmu, "forme_geny_direct": hist["score"] if hist and not contexte_pmu else None,
+            "poids_geny_direct": poids_histo if not contexte_pmu else 0.0,
+            **({"forme_pmu_historique": hist["score"]} if contexte_pmu else {}),
             "musique_exploitable": n_pmu, "historique_exploitable": n_histo,
             "distance_proche": hist["courses_distance_proche"] if hist else 0,
             "comparabilite_moyenne": hist["comparabilite_moyenne"] if hist else None,
             "ferrures_historiques_comparees": hist["ferrures_comparees"] if hist else 0,
             "niveaux_historiques_documentes": hist["niveaux_documentes"] if hist else 0,
             "qualite": qualite,
-            "identifiant_historique": lien.get("cheval_id") if hist else None}
+            "identifiant_historique": lien.get("cheval_id") if hist and not contexte_pmu else None}

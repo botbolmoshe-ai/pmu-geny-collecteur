@@ -71,6 +71,10 @@ def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
 
     # Un global peut révéler un jalon en rafraîchissant le programme J.
     if global_du:
+        from .sorties_pmu import reprendre_archives
+
+        if ajouts := reprendre_archives(cache, clock()):
+            print(f'SORTIES_PMU_RECONSTRUITES {ajouts}', flush=True)
         plan['mode'] = 'GLOBAL'
         sauver(plan_path, plan)
 

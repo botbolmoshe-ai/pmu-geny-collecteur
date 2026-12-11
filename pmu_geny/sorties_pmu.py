@@ -1,7 +1,10 @@
 """Sorties officielles ajoutées aux carrières déjà collectées."""
 from collections import Counter, defaultdict
-from datetime import timezone
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 import re
+
+from dashboard.trot_analytics.dates import PARIS
 
 from .historiques_incrementaux import ecrire, instant, lire
 from .liaison_chevaux_v22 import nom_geny_concordant, nom_normalise
@@ -10,6 +13,7 @@ from .structure_geny import FIELDS, structurer
 
 SORTIES = 'sorties_pmu'
 PREUVES = 'sorties_pmu_geny'
+REPRISE_ARCHIVES = 'sorties_pmu_archivees_a_publier.json'
 ATTENTE = 'PMU confirmé · En attente de Geny'
 CONFIRME = 'Confirmé par Geny'
 ECART = 'PMU confirmé · À vérifier'
@@ -82,6 +86,123 @@ def enregistrer(cache, course, raw, rows, statuts, source, observe, *, liste_com
                       'sorties': sorted(sorties.values(), key=lambda row: row['numero'])})
 
 
+def reprendre_archives(cache, now, *, jours=45):
+    """Compléter les sorties depuis les arrivées et profils PMU déjà vérifiés."""
+    from .auto_v18 import BASE
+    from .departs_trot import entier, mode_pmu
+    from .historiques_incrementaux import course_geny_connue
+    from .identites_chevaux import IndexGeny
+    from .resultats_v18 import classement_podium
+    from .sync_google_sheets import course_info
+
+    cache = Path(cache)
+    debut = (now.astimezone(PARIS).date() - timedelta(days=jours)).isoformat()
+    chemin_file = cache / REPRISE_ARCHIVES
+    restants = lire(chemin_file)
+    ajouts = 0
+    index = None
+    for path in sorted((cache / 'arrivees').glob('????-??-??_R*C*.json'), reverse=True):
+        if path.stem[:10] < debut:
+            break
+        date, code = path.stem.split('_')
+        arrivee = lire(path)
+        rangs = arrivee.get('arrivee', [])
+        podium = classement_podium(rangs)
+        if (arrivee.get('source') != 'PMU_API_PARTICIPANTS' or arrivee.get('date') != date
+                or arrivee.get('course') != code or not podium or podium != arrivee.get('podium_definitif_pmu')):
+            continue
+        rangs = {str(row['numero']): row['rang'] for row in rangs if row.get('rang')}
+        incidents = {n: statut for n, incident in arrivee.get('incidents_pmu', {}).items()
+                     if (statut := INCIDENTS.get(incident))}
+        cible = cache / SORTIES / path.name
+        precedent = lire(cible)
+        sorties = {row['cle']: row for row in precedent.get('sorties', [])}
+        numeros_connus = {str(row['numero']) for row in sorties.values()}
+        numeros_manquants = (rangs.keys() | incidents.keys()) - numeros_connus
+        if not numeros_manquants:
+            continue
+        course = course_info(cache, code, date)
+        depart = instant(course.get('depart'))
+        observe = instant(arrivee.get('verifie_utc'))
+        profil = lire(cache / 'partants_actuels' / path.name)
+        capture = instant(profil.get('capture_utc'))
+        if (not depart or not observe or not capture or not depart < observe <= now or capture > now
+                or profil.get('source') != 'PMU_API_PARTICIPANTS'
+                or profil.get('date') != date or profil.get('course') != code
+                or not course.get('hippodrome') or course.get('discipline') not in ('TROT_ATTELE', 'TROT_MONTE')):
+            continue
+        source = f"{BASE}{datetime.fromisoformat(date):%d%m%Y}/{code.replace('C', '/C', 1)}/participants"
+        if precedent and precedent.get('source') != source:
+            continue
+        partants = profil.get('chevaux', {})
+        identifiants = Counter(h.get('id_pmu') for h in partants.values())
+        noms_partants = Counter(nom_normalise(h.get('nom')) for h in partants.values())
+        contexte = course_geny_connue(cache, path.stem, observation=now)
+        statuts = arrivee.get('statuts_participation', {})
+        noms = arrivee.get('noms_pmu', {})
+        ajoutes = []
+        for numero in sorted(numeros_manquants, key=int):
+            cheval = partants.get(numero, {})
+            ident = cheval.get('id_pmu')
+            nom = cheval.get('nom')
+            if (not ident or identifiants[ident] != 1 or not nom_normalise(nom)
+                    or nom_normalise(nom) != nom_normalise(noms.get(numero))
+                    or statuts.get(numero) == 'NON_PARTANT' or cheval.get('statut_np') != 'PARTANT'):
+                continue
+            cle = f'PMU|{path.stem}|{ident}'
+            if cle in sorties:
+                continue
+            distance = entier(course.get('distance_m'))
+            depart_pmu = cheval.get('depart_trot', {})
+            recul = entier(depart_pmu.get('recul_m'), minimum=0)
+            if distance and recul is not None and depart_pmu.get('champ_recul') == 'handicapDistance' and depart_pmu.get('url') == source:
+                distance = entier(distance + recul)
+            elif mode_pmu(course)[0] != 'Autostart':
+                distance = None
+            if index is None:
+                index = IndexGeny(cache, lire_carrieres=False)
+            geny, methode = index.resoudre(nom, contexte, numero, id_pmu=ident,
+                                           nom_repris=noms_partants[nom_normalise(nom)] > 1)
+            if methode not in ('ID_PMU_VERIFIE', 'NOM_EXACT_ET_ID_GENY_CONFIRME'):
+                geny, methode = {}, 'ARCHIVE_PMU_NOM_ET_NUMERO'
+            sorties[cle] = {
+                'cle': cle, 'id_pmu': ident, 'id_geny': geny.get('id', ''), 'nom': nom,
+                'methode_identite': methode, 'numero': int(numero),
+                'rang': rangs.get(numero), 'statut': incidents.get(numero),
+                'incident_pmu': arrivee.get('incidents_pmu', {}).get(numero),
+                'distance_m': distance, 'verifie_utc': max(observe, capture).isoformat(),
+            }
+            ajoutes.append(cle)
+        if ajoutes:
+            # La file est écrite avant les sorties. Un rejeu répare une interruption.
+            restants[path.stem] = sorted(set(restants.get(path.stem, ())) | set(ajoutes))
+            ecrire(chemin_file, restants)
+            ecrire(cible, {**precedent, 'course': path.stem, 'date': date,
+                           'hippodrome': course['hippodrome'], 'discipline': course['discipline'],
+                           'source': source, 'depart': course['depart'],
+                           'verifie_utc': precedent.get('verifie_utc') or observe.isoformat(),
+                           'nombre_partants_effectifs': (sum(s == 'PARTANT' for s in statuts.values())
+                                                        if statuts else precedent.get('nombre_partants_effectifs')),
+                           'sorties': sorted(sorties.values(), key=lambda row: row['numero'])})
+            ajouts += len(ajoutes)
+    return ajouts
+
+
+def reprise_archivee_a_publier(cache, *, limite=250):
+    en_attente = lire(cache / REPRISE_ARCHIVES)
+    cles = [cle for course in sorted(en_attente, reverse=True) for cle in en_attente[course]]
+    return set(cles[:limite])
+
+
+def confirmer_reprise_archivee(cache, cles):
+    path = cache / REPRISE_ARCHIVES
+    ancien = lire(path)
+    restant = {course: sorted(non_publiees) for course, keys in ancien.items()
+               if (non_publiees := set(keys) - cles)}
+    if restant != ancien:
+        ecrire(path, restant)
+
+
 def charger(cache, courses=None):
     paths = (sorted((cache / SORTIES).glob('*.json')) if courses is None
              else (cache / SORTIES / f'{race}.json' for race in sorted(courses)))
@@ -101,6 +222,31 @@ def charger(cache, courses=None):
                 if methode == 'ID_PMU_VERIFIE':
                     sortie = {**sortie, 'id_geny': geny['id'], 'methode_identite': methode}
             yield {**doc, **sortie}
+
+
+def performances_officielles(cache, identites, observation):
+    """Index PMU pour la forme sportive, en se limitant aux preuves disponibles à l'instant demandé."""
+    performances = defaultdict(list)
+    debut = (observation.astimezone(PARIS).date() - timedelta(days=365)).isoformat()
+    for path in sorted((cache / SORTIES).glob('????-??-??_R*C*.json'), reverse=True):
+        if path.stem[:10] < debut:
+            break
+        doc = lire(path)
+        depart = instant(doc.get('depart'))
+        if (not depart or depart >= observation or doc.get('date') != path.stem[:10]
+                or not doc.get('source', '').startswith('https://online.turfinfo.api.pmu.fr/')):
+            continue
+        for row in doc.get('sorties', []):
+            cle = (row.get('id_pmu'), nom_normalise(row.get('nom')))
+            stamp = instant(row.get('verifie_utc') or doc.get('verifie_utc'))
+            classement = resultat(row)
+            if cle in identites and classement and stamp and depart < stamp <= observation:
+                performances[cle].append({
+                    'date': doc['date'], 'hippodrome': doc['hippodrome'],
+                    'discipline': doc['discipline'], 'distance_m': row.get('distance_m'),
+                    'classement': classement,
+                })
+    return performances
 
 
 def par_cheval(cache):

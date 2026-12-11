@@ -90,6 +90,18 @@ class ScoresV32(unittest.TestCase):
         self.assertEqual(item["source_forme"], "GENY_CONTEXTUEL_SEUL")
         self.assertEqual(item["historique_exploitable"], 2)
 
+    def test_historique_officiel_pmu_puis_priorite_geny(self):
+        lien = {"historique_pmu": {"performances": [
+            perf("2026-11-01", "2", discipline="TROT_ATTELE", ferrure=""),
+            perf("2026-10-10", "3", discipline="TROT_ATTELE", ferrure=""),
+        ]}}
+        item = noter_partant({"musique": "3a"}, COURSE, lien, {})
+        self.assertEqual(item["source_forme"], "PMU_HISTORIQUE_OFFICIEL")
+        self.assertEqual(item["historique_exploitable"], 2)
+        self.assertIsNone(item["forme_geny_direct"])
+        lien.update(cheval_id="42", methode="NOM_EXACT_UNIQUE", historique=hist([perf()]))
+        self.assertEqual(noter_partant({}, COURSE, lien, {})["source_forme"], "GENY_CONTEXTUEL_SEUL")
+
     def test_homonyme_ambigu_interdit_historique(self):
         lien = {"cheval_id": "", "methode": "NOM_AMBIGU", "historique": hist([perf()])}
         self.assertEqual(noter_partant({}, COURSE, lien, {})["score"], None)
@@ -102,6 +114,34 @@ class ScoresV32(unittest.TestCase):
 
 
 class IntegrationV32(unittest.TestCase):
+    def test_direct_utilise_les_sorties_pmu_du_bon_cheval_uniquement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            for date, verification, ident in (
+                ("2026-11-01", "2026-11-01T18:00:00+00:00", "ET-PMU"),
+                ("2026-11-02", "2026-11-16T18:00:00+00:00", "ET-PMU"),
+                ("2026-11-03", "2026-11-03T18:00:00+00:00", "AUTRE-ID"),
+            ):
+                save(cache / "sorties_pmu" / f"{date}_R1C2.json", {
+                    "date": date, "hippodrome": "Vincennes", "discipline": "TROT_ATTELE",
+                    "depart": f"{date}T13:00:00+00:00",
+                    "source": "https://online.turfinfo.api.pmu.fr/rest/client/7/programme/",
+                    "sorties": [{"id_pmu": ident, "nom": "ÉTOILE", "rang": 2,
+                                 "distance_m": 2700, "verifie_utc": verification}],
+                })
+            raw = {"participants": [
+                {"numPmu": n, "nomCheval": "ÉTOILE" if n == 1 else f"CHEVAL {n}",
+                 "idCheval": "ET-PMU" if n == 1 else f"ID-{n}",
+                 "musique": "" if n == 1 else "3a", "nonPartant": False}
+                for n in range(1, 5)
+            ]}
+            self.assertEqual(calculer(cache, COURSE, raw, NOW, inclure_cotes=False)["direct"],
+                             "CALCULE_COMPLET")
+            doc = json.loads((cache / "pronostics/2026-11-15_R1C2_direct.json").read_text())
+            direct = next(h for h in doc["classement_complet"] if h["numero"] == 1)
+            self.assertEqual(direct["source_forme"], "PMU_HISTORIQUE_OFFICIEL")
+            self.assertEqual(direct["historique_exploitable"], 1)
+
     def test_direct_et_ml_reutilisent_la_capture_disponible_du_bon_homonyme(self):
         with tempfile.TemporaryDirectory() as tmp:
             cache = Path(tmp)

@@ -271,11 +271,17 @@ def materialiser_manifestes(cache, state):
 
 
 def nouvelle_source_course_apres_recherche_bloquee(horse):
-    """Le délai de recherche nominative ne s'applique pas à une page de course vérifiée."""
+    """Reprendre dès qu'une preuve permet une collecte sans recherche nominative."""
+    from .identites_chevaux import source_identifiant
+
     echec = horse.get('dernier_echec_collecte') or {}
+    if echec.get('statut') != 'RECHERCHE_GENY_NON_AUTORISEE':
+        return False
+    fiche = horse.get('geny') or {}
+    if source_identifiant(fiche.get('id'), fiche.get('url_geny')) == 'geny':
+        return nom_geny_concordant(horse.get('nom'), fiche)
     url = horse.get('course_url')
-    return bool(echec.get('statut') == 'RECHERCHE_GENY_NON_AUTORISEE'
-                and url and horse.get('numero') and not horse.get('course_geny_deja_lue')
+    return bool(url and horse.get('numero') and not horse.get('course_geny_deja_lue')
                 and url != echec.get('course_url_essayee'))
 
 
@@ -326,7 +332,7 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
         if attempts.get(('COLLECTE', key), 0) >= 1:
             continue
         if retry and now < retry and not (
-            missing and state.get('politique_collecte') == 'PROCHAINS_DEPARTS_SEULEMENT'
+            state.get('politique_collecte') == 'PROCHAINS_DEPARTS_SEULEMENT'
             and nouvelle_source_course_apres_recherche_bloquee(h)
         ):
             continue
@@ -687,6 +693,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         journal_metier = JournalCollecte(cache, state, now, phase=phase, suivi=suivi,
                                         associations=associations, rattrapage=bool(reprise))
     attempts, count, accepted, partials = {}, 0, 0, 0
+    identites_differees = set()
     avis_tentes = avis_collectes = 0
     avis_courses = {}
     sheets_engine = None
@@ -759,6 +766,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 'carrieres_validees_par_heure_cycle': round(len(captures_completes) / heures, 2),
                 'carrieres_publiees_par_heure_cycle': round(len(sync_confirmees) / heures, 2),
                 'refus_geny': refus_geny, 'reponses_http_refusees_geny': refus_http,
+                'chevaux_differes_sans_lien_geny': len(identites_differees),
                 'avis_geny_tentes': avis_tentes, 'avis_geny_collectes': avis_collectes,
                 'avis_geny_courses': avis_courses,
                 'prochain_acces_geny_utc': state.get('prochain_acces_geny_utc'),
@@ -883,8 +891,26 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 captures_du_passage.add(key)
             save()
             continue
+        if acquisition and not horse.get('geny') and horse.get('course_url'):
+            from .liens_geny_course import pour_cheval
+
+            link = pour_cheval(cache, horse['engagement'], horse['numero'],
+                               horse['nom'], datetime.now(UTC), horse['course_url'])
+            if link and (not horse.get('id') or str(horse['id']) == link['id']):
+                horse['geny'] = {**link, 'preuve': 'COURSE_GENY_VERIFIEE'}
         recherche_bloquee = (action == 'COLLECTE' and executor_reel and not capture_archivee
                              and recherche_bloquee_avant_navigation(horse))
+        if recherche_bloquee and acquisition_seule:
+            from .identites_chevaux import memoriser_tentative
+
+            maintenant = datetime.now(UTC)
+            horse['prochain_essai_utc'] = (maintenant + timedelta(days=7)).isoformat()
+            horse['dernier_echec_collecte'] = {'utc': maintenant.isoformat(), 'statut': RECHERCHE_NON_AUTORISEE}
+            horse['collecte'] = 'A_REPRENDRE'
+            memoriser_tentative(horse, {'statut': RECHERCHE_NON_AUTORISEE}, maintenant, acces=False)
+            state['sync_kpi'] = 'A_REPRENDRE'
+            identites_differees.add(key)
+            continue
         if acquisition and cadence and not capture_archivee and not recherche_bloquee:
             delai = cadence.delai(datetime.now(UTC))
             if delai:
@@ -908,12 +934,6 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             statut_initial = 'ECHEC_COLLECTE' if capture_archivee else 'A_EXAMINER'
             lignes = recensement.lignes_associees(suivi, associations, key, statut_initial) if perimetre else ()
             debut_tentative = datetime.now(UTC).isoformat()
-            if not horse.get('geny') and horse.get('course_url'):
-                from .liens_geny_course import pour_cheval
-                link = pour_cheval(cache, horse.get('engagement'), horse.get('numero'),
-                                   horse['nom'], datetime.now(UTC), horse['course_url'])
-                if link and (not horse.get('id') or str(horse['id']) == link['id']):
-                    horse['geny'] = {**link, 'preuve': 'COURSE_GENY_VERIFIEE'}
             if reprise:
                 stamp = datetime.now(UTC).isoformat()
                 state.update(collecte_tentee_utc=stamp, sync_kpi='A_REPRENDRE')
@@ -1220,6 +1240,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             if sheets_engine:
                 sheets_engine.fermer()
             raise incident_bloquant
+    if identites_differees:
+        print(f'GENY_IDENTITES_DIFFEREES chevaux={len(identites_differees)}', flush=True)
     if not publication_seule:
         state.setdefault('motif_fin_passage', 'BUDGET_TEMPS_ATTEINT')
     if perimetre:
