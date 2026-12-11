@@ -186,7 +186,7 @@
     "R4C8": {
       "identifiant_geny": null,
       "etat": "GENY_NON_ASSOCIE",
-      "depart": "2026-12-11T19:50:00+01:00",
+      "depart": "2026-12-11T19:53:00+01:00",
       "nom": "PRIX DES PEUPLIERS",
       "hippodrome": "HIPPODROME DE CABOURG",
       "nombre_declares": 16,
@@ -199,7 +199,7 @@
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "paliers_independants": {
@@ -212,10 +212,10 @@
   },
   "alertes": [],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-11T18:05:59.058640+00:00",
+  "dernier_controle_pmu": "2026-12-11T18:46:01.333180+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-11",
-    "horodatage_utc": "2026-12-11T18:05:59.058640+00:00",
+    "horodatage_utc": "2026-12-11T18:46:01.333180+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/11122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 8,
@@ -818,16 +818,20 @@
         "date": "2026-12-11",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
         "depart": "2026-12-11T18:58:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          6,
+          7,
+          8
+        ]
       },
       {
         "code": "R1C7",
         "date": "2026-12-11",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
-        "depart": "2026-12-11T19:33:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-11T19:37:00+01:00",
+        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -1411,9 +1415,13 @@
         "date": "2026-12-11",
         "hippodrome": "HIPPODROME DE CABOURG",
         "depart": "2026-12-11T19:15:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          13,
+          5,
+          3
+        ],
         "priorite_metier": "P2",
         "motif_selection": "HIPPODROME_MAJEUR_P2",
         "allocation_eur": 17500,
@@ -1439,8 +1447,8 @@
         "code": "R4C8",
         "date": "2026-12-11",
         "hippodrome": "HIPPODROME DE CABOURG",
-        "depart": "2026-12-11T19:50:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-11T19:53:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P2",
@@ -1673,13 +1681,17 @@
         "hippodrome": "HIPPODROME DE CABOURG",
         "nom": "PRIX D'AMBRIERES",
         "depart": "2026-12-11T19:15:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 14,
         "num_reunion": 4,
         "num_course": 7,
         "distance_m": 2750,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          13,
+          5,
+          3
+        ],
         "parametres_pmu": {
           "distance": 2750,
           "discipline": "ATTELE",
@@ -1701,8 +1713,8 @@
         "code": "R4C8",
         "hippodrome": "HIPPODROME DE CABOURG",
         "nom": "PRIX DES PEUPLIERS",
-        "depart": "2026-12-11T19:50:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-11T19:53:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 16,
         "num_reunion": 4,
         "num_course": 8,
