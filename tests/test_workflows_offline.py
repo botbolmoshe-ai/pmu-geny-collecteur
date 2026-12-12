@@ -10,6 +10,16 @@ import yaml
 
 
 class WorkflowSyntaxTests(unittest.TestCase):
+    def test_syntaxe_bash_sans_execution(self):
+        for path in (Path(__file__).resolve().parents[1] / '.github/workflows').glob('*.yml'):
+            for job in yaml.safe_load(path.read_text()).get('jobs', {}).values():
+                for step in job.get('steps', []):
+                    if 'run' in step and step.get('shell', 'bash') == 'bash':
+                        with self.subTest(workflow=path.name, step=step.get('name')):
+                            script = re.sub(r'\$\{\{.*?\}\}', 'valeur', step['run'])
+                            result = subprocess.run(['bash', '-n'], input=script, text=True, capture_output=True)
+                            self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_python_embarque_compile_sans_execution(self):
         total = 0
         for path in (Path(__file__).resolve().parents[1] / '.github/workflows').glob('*.yml'):

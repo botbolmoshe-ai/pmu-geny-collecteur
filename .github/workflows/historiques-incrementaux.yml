@@ -93,7 +93,6 @@ jobs:
           mkdir -p resultats/incremental
           python -m pmu_geny.persistance_production --restaurer
           echo 'active=true' >> "$GITHUB_OUTPUT"
-          fi
       - name: Sélectionner un recensement arrivé à échéance
         id: reprise
         if: steps.restauration.outputs.active == 'true' && inputs.minuteur_externe
