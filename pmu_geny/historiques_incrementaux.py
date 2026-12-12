@@ -145,6 +145,8 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
         counts = Counter(nom_normalise(h.get('nom')) for h in participants.values())
         date, rncn = code.split('_')
         course = lire(cache/'orchestration'/f'{date}.json').get('courses', {}).get(rncn, {})
+        from .geny_public import liens_course
+        reperes = liens_course(cache, code, course, now)
         cid = course_geny_connue(cache,code)
         manifest = lire(cache/'manifestes'/f'{cid}.json') if cid else {}
         blocks = manifest.get('courses') or []
@@ -164,6 +166,13 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
             year = day.year - int(age) if age.isdigit() else None
             pmu_id = participant.get('id_pmu')
             link, method = index.resoudre(name, cid, number, nom_repris=count > 1, annee=year, id_pmu=pmu_id)
+            fiche = reperes.get(str(number))
+            if (fiche and method != 'NOM_AMBIGU' and participant.get('statut_np') == 'PARTANT' and count == 1
+                    and nom_geny_concordant(name, fiche)
+                    and (not cid or cid == 'GENY-' + fiche['course'])
+                    and (not link or link.get('id') == fiche['id'])
+                    and (not mapped.get('id') or str(mapped['id']) == fiche['id'])):
+                link, method = fiche, 'REPERTOIRE_GENY'
             ident = link.get('id', '')
             if not ident and method != 'NOM_AMBIGU' and count == 1:
                 # Les anciens manifestes de la course peuvent manquer d'URL.
@@ -198,6 +207,7 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
                 # Date de la capture source, jamais date de migration ou mtime du fichier.
                 if doc:
                     horse['historique_complet_au_utc'] = doc.get('extrait_utc')
+                    horse['format_structure_geny'] = bool(doc['performances'] and doc['performances'][0].get('course_geny'))
                     horse['derniere_performance_date'] = max((r.get('date', '') for r in doc['performances']), default='')
                     horse['nombre_performances'] = len(doc['performances'])
                     horse['nombre_annonce_geny'] = doc['nombre_annonce_geny']
@@ -226,7 +236,10 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
                 if retry and retry > (instant(horse.get('prochain_essai_utc')) or now):
                     horse['prochain_essai_utc'] = retry.isoformat()
             elif ident and link:
-                horse.pop('recherche_identite_geny', None)
+                ancienne = horse.pop('recherche_identite_geny', {}) or {}
+                if (ancienne.get('motif') == 'RECHERCHE_GENY_NON_AUTORISEE'
+                        and ancienne.get('reprise_utc') == horse.get('prochain_essai_utc')):
+                    horse.pop('prochain_essai_utc', None)
             horse['motif_actualisation'] = actualisation_requise(horse, now)
             if horse.get('collecte') == 'EN_COURS':
                 horse['collecte'] = 'A_REPRENDRE'
@@ -306,8 +319,7 @@ def echeances_publication(state, now, attempts):
     return echeances
 
 
-def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=False,
-                    inclure_avis=False, cible_avis=None):
+def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=False):
     if phase != 'acquisition' and (echeances := echeances_publication(state, now, attempts)):
         return min(echeances)[-1], 'SYNC'
     if phase == 'publication':
@@ -348,46 +360,6 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
             order = (enrichment, priorite_engagement(h, now, manquant=missing), h['engagement'], key)
         candidates.append((order,key))
     if candidates:
-        ordre, cle = min(candidates)
-        prioritaire = state['chevaux'][cle]
-        missing = prioritaire['motif_actualisation'] == 'HISTORIQUE_ABSENT_OU_NON_DATE'
-        depart = instant(prioritaire.get('depart_a_venir_utc'))
-        urgence = depart and depart - now <= timedelta(hours=3)
-        engagement = prioritaire.get('engagement')
-        if (inclure_avis and not cible_avis and missing and not prioritaire.get('geny')
-                and prioritaire.get('avis_geny_course_a_lire')
-                and not attempts.get(('AVIS_COURSE', engagement))):
-            return cle, 'AVIS_COURSE'
-        if not cible_avis and (not inclure_avis or (missing and (urgence or not any(
-                action == 'COLLECTE' for action, _ in attempts)))):
-            return cle, 'COLLECTE'
-    if inclure_avis:
-        collectives = [
-            (depart.astimezone(PARIS).date(), h.get('premier_depart_reunion_utc') or depart.isoformat(), depart, cle)
-            for cle, h in state['chevaux'].items()
-            if h.get('avis_geny_course_a_lire') and not attempts.get(('AVIS_COURSE', h['engagement']))
-            and (depart := instant(h.get('depart_a_venir_utc'))) and depart > now
-        ]
-        priorites_avis = {'STATUT_A_LIRE': 0, 'STATUT_A_REVERIFIER': 1, 'COMMENTAIRE_MANQUANT': 2}
-        avis = [(depart.astimezone(PARIS).date(), priorites_avis.get(motif, 0), depart, cle)
-                for cle, h in state['chevaux'].items()
-                if (motif := h.get('avis_geny_a_collecter')) and h.get('geny')
-                and (depart := instant(h.get('depart_a_venir_utc'))) and depart > now
-                and not attempts.get(('AVIS', cle)) and not attempts.get(('COLLECTE', cle))]
-        fiche = min(avis, default=None)
-        course = min(collectives, default=None)
-        if course and (fiche is None or course[0] <= fiche[0]):
-            if cible_avis or not candidates or sum(action == 'AVIS_COURSE' for action, _ in attempts) < 2 * sum(
-                    action == 'COLLECTE' for action, _ in attempts):
-                return course[-1], 'AVIS_COURSE'
-            return min(candidates)[1], 'COLLECTE'
-        if fiche:
-            cle = fiche[-1]
-            # Une carrière déjà due fournit aussi le HTML de l'avis pour le même partant.
-            if not cible_avis and any(cle == candidat for _, candidat in candidates):
-                return cle, 'COLLECTE'
-            return cle, 'AVIS'
-    if candidates and not cible_avis:
         return min(candidates)[1], 'COLLECTE'
     return None, 'TERMINE'
 
@@ -574,7 +546,7 @@ def checkpoint_distant(cache, *, queue=QUEUE, root=None):
     paths = (queue, queue.parent / 'recensements', queue.parent / 'passages') if queue == QUEUE else (queue.parent,)
     return publier(cache, root, chemins=(*paths, 'historiques', 'historiques_partiels',
                                   'historiques_versions', 'manifestes', 'sources_geny/liens',
-                                  'sources_geny/identites', 'avis_geny', 'etat_persistant.json', PREUVES),
+                                  'sources_geny/identites', 'etat_persistant.json', PREUVES),
                    message='PMU : checkpoint collecte incrementale')
 
 
@@ -609,8 +581,7 @@ def reinscrire_publications(cache, state, identifiants):
 def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         collect=None, checkpoint=None, sync=None, mode='production', stop_requested=None,
         prochains_depart=False, creneau_reserve=None, nocturne=False, perimetre=None, archive_recensement=None,
-        cadence_geny=None, phase=None, archive_execution=None, manquants_seulement=False, ferrures_seules=False,
-        cible_avis=None):
+        cadence_geny=None, phase=None, archive_execution=None, manquants_seulement=False, ferrures_seules=False):
     cache = Path(cache)
     now = datetime.now(UTC)
     reprise=None
@@ -667,13 +638,10 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             state['sync_kpi'] = 'A_REPRENDRE'
     else:
         state = reprise.preparer(cache,now) if reprise else alimenter(cache, now)
-    inclure_avis = (prochains_depart and not reprise and not nocturne and not perimetre
-                    and max_chevaux != 0 and collect is None)
-    options_avis = {'inclure_avis': True, 'cible_avis': cible_avis} if inclure_avis else {}
     if not publication_seule:
         if prochains_depart and not reprise:
             from .preparation_prochaines import appliquer
-            appliquer(cache,state,now,nocturne=nocturne,**options_avis)
+            appliquer(cache,state,now,nocturne=nocturne, inclure_avis=True)
         elif not reprise:
             state.pop('politique_collecte', None)
         state['passage_utc'] = now.isoformat()
@@ -694,8 +662,6 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                                         associations=associations, rattrapage=bool(reprise))
     attempts, count, accepted, partials = {}, 0, 0, 0
     identites_differees = set()
-    avis_tentes = avis_collectes = 0
-    avis_courses = {}
     sheets_engine = None
     publie_par_lot = publier and sync is None and not reprise
     taille_lot = int(os.getenv('PMU_SHEETS_TAILLE_LOT', '8')) if publie_par_lot else 1
@@ -767,15 +733,12 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 'carrieres_publiees_par_heure_cycle': round(len(sync_confirmees) / heures, 2),
                 'refus_geny': refus_geny, 'reponses_http_refusees_geny': refus_http,
                 'chevaux_differes_sans_lien_geny': len(identites_differees),
-                'avis_geny_tentes': avis_tentes, 'avis_geny_collectes': avis_collectes,
-                'avis_geny_courses': avis_courses,
                 'prochain_acces_geny_utc': state.get('prochain_acces_geny_utc'),
             }
             if acquisition_seule:
                 state['collecte_cycle'].update(
                     statut_acquisition=('AVEC_REJETS' if count > accepted + partials else
-                                        'VALIDEE' if count or avis_collectes else
-                                        'AVIS_EXAMINES' if avis_tentes else 'AUCUNE_TENTATIVE'),
+                                        'VALIDEE' if count else 'AUCUNE_TENTATIVE'),
                     statut_sauvegarde='PERSISTEE_DANS_GIT' if distant else 'LOCALE',
                     statut_publication='EN_ATTENTE' if any(h.get('sync') == 'A_FAIRE'
                                                            for h in state['chevaux'].values()) else 'HORS_PHASE',
@@ -865,17 +828,17 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             key, action = reprise.prochaine_tache(state, datetime.now(UTC), attempts, ferrures_seules=ferrures_seules)
         elif phase:
             key, action = prochaine_tache(state, datetime.now(UTC), attempts, phase=phase,
-                                           manquants_seulement=manquants_seulement, **options_avis)
+                                           manquants_seulement=manquants_seulement)
         else:
             key, action = prochaine_tache(state, datetime.now(UTC), attempts,
-                                           manquants_seulement=manquants_seulement, **options_avis)
+                                           manquants_seulement=manquants_seulement)
         if key is None:
             motif = action
             if not publication_seule:
                 state['motif_fin_passage'] = action
             break
-        acquisition = action in ('COLLECTE', 'AVIS', 'AVIS_COURSE')
-        if acquisition and max_chevaux is not None and count + avis_tentes >= max_chevaux:
+        acquisition = action == 'COLLECTE'
+        if acquisition and max_chevaux is not None and count >= max_chevaux:
             state['motif_fin_passage'] = ('SYNCHRONISATION_SEULE' if max_chevaux == 0
                                          else 'MAX_CHEVAUX_ATTEINT')
             break
@@ -904,7 +867,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             from .identites_chevaux import memoriser_tentative
 
             maintenant = datetime.now(UTC)
-            horse['prochain_essai_utc'] = (maintenant + timedelta(days=7)).isoformat()
+            horse['prochain_essai_utc'] = (maintenant + timedelta(minutes=30)).isoformat()
             horse['dernier_echec_collecte'] = {'utc': maintenant.isoformat(), 'statut': RECHERCHE_NON_AUTORISEE}
             horse['collecte'] = 'A_REPRENDRE'
             memoriser_tentative(horse, {'statut': RECHERCHE_NON_AUTORISEE}, maintenant.isoformat(), acces=False)
@@ -924,13 +887,9 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 time.sleep(min(delai, 10))
                 attente_geny += time.monotonic() - debut_attente
                 continue
-        collective = action == 'AVIS_COURSE'
-        cle_tentative = horse['engagement'] if collective else key
+        cle_tentative = key
         attempts[(action, cle_tentative)] = attempts.get((action, cle_tentative), 0)+1
         if acquisition:
-            avis_seul = action != 'COLLECTE'
-            if avis_seul:
-                avis_tentes += 1
             statut_initial = 'ECHEC_COLLECTE' if capture_archivee else 'A_EXAMINER'
             lignes = recensement.lignes_associees(suivi, associations, key, statut_initial) if perimetre else ()
             debut_tentative = datetime.now(UTC).isoformat()
@@ -945,8 +904,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             if cadence and requete_reelle:
                 cadence.reserver(datetime.now(UTC))
                 save()  # Réserver avant de lancer le processus réseau.
-            if not avis_seul:
-                horse['collecte'] = 'EN_COURS'
+            horse['collecte'] = 'EN_COURS'
             # Le checkpoint précédent permet de reprendre une capture interrompue.
             save(distant=bool(reprise) and not cadence)
             # Une clé de contexte peut contenir « : », interdit dans un artefact Actions.
@@ -961,16 +919,17 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     elif capture_archivee:
                         report = capture_archivee
                     elif executor_reel:
-                        if profil is None:
-                            profil = tempfile.TemporaryDirectory(prefix='pmu-geny-session-')
-                        tache = {**horse, 'avis_geny_seul': True} if avis_seul else horse
-                        if collective:
-                            tache.update(avis_geny_course=True, course_url=horse['avis_geny_course_a_lire'])
-                        elif avis_seul:
-                            cid = course_geny_connue(cache, horse['engagement'])
-                            if cid:
-                                tache['avis_geny_course_id'] = cid.removeprefix('GENY-')
-                        report = collect(tache, out, profil=profil.name)
+                        # Les archives DOM conservent leur format et leur contrôle anti-régression.
+                        if (horse.get('geny') and not horse.get('lien_candidat')
+                                and re.search(r'/cheval/\d+-', horse['geny'].get('url_geny', ''))
+                                and (not horse.get('historique_complet_au_utc')
+                                     or horse.get('format_structure_geny'))):
+                            from .geny_public import collecter
+                            report = collecter(horse, out)
+                        else:
+                            if profil is None:
+                                profil = tempfile.TemporaryDirectory(prefix='pmu-geny-session-')
+                            report = collect(horse, out, profil=profil.name)
                     else:
                         report = collect(horse, out)
                 finally:
@@ -991,43 +950,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     report['statut'] = next(statut for statut, code in REFUS.items() if code == refus)
                 if refus:
                     raise PermissionError(report['statut'])
-                if not avis_seul:
-                    memoriser_resolution(horse,report,out,cache=cache)
-                if prochains_depart and not reprise and not perimetre and executor_reel and not capture_archivee:
-                    from .avis_geny import capturer, capturer_course, champs_sheet
-
-                    try:
-                        if collective:
-                            from .liens_geny_course import pour_cheval
-
-                            avis_collectes += capturer_course(cache, tache, report)
-                            for h in state['chevaux'].values():
-                                if h.get('engagement') != horse['engagement']:
-                                    continue
-                                if not h.get('geny'):
-                                    lien = pour_cheval(cache, h['engagement'], h['numero'], h.get('nom'),
-                                                       datetime.now(UTC), tache['course_url'])
-                                    if lien and (not h.get('id') or str(h['id']) == lien['id']):
-                                        h['geny'] = {**lien, 'preuve': 'COURSE_GENY_VERIFIEE'}
-                                        if (h.get('dernier_echec_collecte') or {}).get('statut') == 'RECHERCHE_GENY_NON_AUTORISEE':
-                                            h.pop('prochain_essai_utc', None)
-                                if not h.get('avis_geny_a_collecter'):
-                                    continue
-                                depart = instant(h.get('depart_a_venir_utc'))
-                                champs = champs_sheet(cache, h['engagement'], h['numero'], h, depart, fin_requete)
-                                if len(champs) == 2:
-                                    h.pop('avis_geny_a_collecter', None)
-                                    h.pop('avis_geny_course_a_lire', None)
-                        else:
-                            avis_collectes += int(capturer(cache, horse, report))
-                            champs = report.get('avis_geny_champs', [])
-                            if len(champs) == 2:
-                                horse.pop('avis_geny_a_collecter', None)
-                                horse.pop('avis_geny_course_a_lire', None)
-                    except OSError as exc:
-                        print(f'::warning::Avis Geny non enregistré ({type(exc).__name__})', flush=True)
-                if avis_seul:
-                    continue
+                memoriser_resolution(horse,report,out,cache=cache)
                 if reprise and horse.get('preuve_identite'):
                     reprise.propager_identite(state,horse)
                 if report.get('complet'):
@@ -1036,6 +959,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     origine = 'RATTRAPAGE_GLOBAL' if reprise else 'COLLECTE_INCREMENTALE_PRODUCTION'
                     doc = accepter(cache, horse, report, origine=origine)
                     stamp = horse['historique_complet_au_utc']
+                    horse['format_structure_geny'] = bool(doc and doc['performances'] and doc['performances'][0].get('course_geny'))
                     state['derniere_acquisition_validee_utc'] = max(
                         (value for value in (last, stamp) if instant(value)), key=instant)
                     accepted+=1
@@ -1079,15 +1003,9 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 if isinstance(exc, subprocess.TimeoutExpired) and profil:
                     profil.cleanup()
                     profil = None
-                if avis_seul:
-                    if refus:
-                        refus_geny[refus] += 1
-                        suspendre_geny(cache, state, fin_requete, refus, mesure.get('reprise_au_plus_tot_utc'))
-                    print(f'::warning::Avis Geny différé ({type(exc).__name__})', flush=True)
-                    continue
                 horse.update(collecte='A_REPRENDRE', erreur=f'{type(exc).__name__}: {exc}',
-                             prochain_essai_utc=(datetime.now(UTC)+timedelta(hours=168 if
-                                 report.get('statut') == 'RECHERCHE_GENY_NON_AUTORISEE' else 6)).isoformat())
+                             prochain_essai_utc=(datetime.now(UTC)+timedelta(minutes=30 if
+                                refus or report.get('statut') == 'RECHERCHE_GENY_NON_AUTORISEE' else 360)).isoformat())
                 horse['dernier_echec_collecte']={'utc':datetime.now(UTC).isoformat(),
                     'statut':report.get('statut') or type(exc).__name__,
                     'motifs':report.get('motifs',[]),'erreur':str(exc),
@@ -1107,27 +1025,9 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 if requete_reelle or recherche_bloquee:
                     state['sync_kpi'] = 'A_REPRENDRE'
                     from .identites_chevaux import memoriser_tentative
-                    if not avis_seul:
-                        memoriser_tentative(horse, report, debut_tentative,
-                                            acces=bool(mesure), refus=refus)
+                    memoriser_tentative(horse, report, debut_tentative, acces=bool(mesure), refus=refus)
                 if cadence and requete_reelle:
-                    lecture_validee = (report.get('avis_geny_lu') in
-                                       {'SOURCE_STRUCTUREE', 'SOURCE_CARTOUCHE', 'SOURCE_COLLECTIVE'}
-                                       if avis_seul else valide)
-                    cadence.terminer(fin_requete, valide=lecture_validee, refus=bool(refus))
-                if collective:
-                    bilan_course = {'utc': datetime.now(UTC).isoformat(),
-                                    'resultat': report.get('avis_geny_lu') or report.get('statut'),
-                                    'partants_lus': report.get('avis_geny_partants_lus', 0)}
-                    avis_courses[horse['engagement']] = bilan_course
-                    lectures = state.setdefault('dernieres_lectures_avis_courses', {})
-                    lectures[horse['engagement']] = bilan_course
-                    save()
-                elif avis_seul:
-                    horse['dernier_avis_geny'] = {'engagement': horse['engagement'],
-                                                 'utc': datetime.now(UTC).isoformat(),
-                                                 'resultat': report.get('avis_geny_lu') or report.get('statut'),
-                                                 'champs': report.get('avis_geny_champs', [])}
+                    cadence.terminer(fin_requete, valide=valide, refus=bool(refus))
                     save()
             if reprise:
                 attempts[reprise.cle_travail_geny(horse)] = 1
@@ -1250,7 +1150,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         suivi['reprise_utc'] = recensement.date_reprise(suivi, datetime.now(UTC))
     if prochains_depart and not reprise:
         from .preparation_prochaines import appliquer
-        appliquer(cache,state,datetime.now(UTC),nocturne=nocturne,**options_avis)
+        appliquer(cache,state,datetime.now(UTC),nocturne=nocturne, inclure_avis=True)
     if not publication_seule:
         state['bilan'] = {'chevaux_suivis': len(state['chevaux']), 'tentatives_collecte': count,
                           'captures_validees': accepted, 'captures_partielles': partials,
@@ -1328,20 +1228,7 @@ def main():
     parser.add_argument('--hippodrome')
     parser.add_argument('--archive-recensement', type=Path)
     parser.add_argument('--archive-execution')
-    parser.add_argument('--avis-date', help='Cibler les avis W02 à cette date PMU')
-    parser.add_argument('--avis-hippodrome')
     args = parser.parse_args()
-    if args.avis_date:
-        from datetime import date
-        try:
-            assert date.fromisoformat(args.avis_date).isoformat() == args.avis_date
-        except (ValueError, AssertionError):
-            parser.error('--avis-date exige AAAA-MM-JJ')
-        if not (args.publier or args.acquisition_seule) or args.nocturne or args.date_courses:
-            parser.error('--avis-date est réservé au passage W02 d’avis')
-    elif args.avis_hippodrome:
-        parser.error('--avis-hippodrome exige --avis-date')
-    cible_avis = (args.avis_date, args.avis_hippodrome) if args.avis_date else None
     if args.archive_recensement and not args.date_courses:
         parser.error('--archive-recensement exige le périmètre du recensement')
     if args.archive_execution and (not args.archive_recensement or not args.archive_execution.isdigit()):
@@ -1372,7 +1259,7 @@ def main():
             state = run(Path(args.cache), max_minutes=args.max_minutes, max_chevaux=args.max_chevaux,
                         publier=args.publication_seule, prochains_depart=args.acquisition_seule, phase=phase,
                         nocturne=args.nocturne, manquants_seulement=args.nocturne,
-                        stop_requested=garder_echeance, cible_avis=cible_avis)
+                        stop_requested=garder_echeance)
         except PublicationsSheetsAReprendre as exc:
             state, erreur = exc.state, exc
         cycle = 'publication_cycle' if args.publication_seule else 'collecte_cycle'
@@ -1386,6 +1273,10 @@ def main():
                      'couverture_par_jour': state['preparation_prochaines_courses']['couverture_par_jour'],
                      'couverture_avis_geny': state['preparation_prochaines_courses'].get('couverture_avis_geny', {})}
         print('BILAN_INCREMENTAL ' + json.dumps({'phase': phase, **bilan, **state.get(cycle, {})}), flush=True)
+        if args.acquisition_seule and not bilan.get('captures_validees') and (
+                bilan.get('tentatives_collecte') or state.get('motif_fin_passage') == 'COOLDOWN'
+                or state.get(cycle, {}).get('chevaux_differes_sans_lien_geny')):
+            print('::warning::Aucune carrière complète validée. Voir le bilan des accès et identités.')
         if args.acquisition_seule and args.nocturne and state['motif_fin_passage'] == 'TERMINE':
             if output := os.getenv('GITHUB_OUTPUT'):
                 with open(output, 'a', encoding='utf-8') as stream:
@@ -1432,7 +1323,7 @@ def main():
     cache = Path(args.cache)
     verifier_echeances = motif_pause_collecte_nocturne if args.nocturne else besoin_pmu
     state = run(cache, max_minutes=args.max_minutes, max_chevaux=0 if args.local else args.max_chevaux, publier=True,
-                prochains_depart=True, nocturne=args.nocturne, cible_avis=cible_avis,
+                prochains_depart=True, nocturne=args.nocturne,
                 stop_requested=lambda:(('WF02_HORS_CRENEAU_06H_00H'
                     if not args.nocturne and not creneau_w02(datetime.now(UTC)) else None)
                     or verifier_echeances(cache, datetime.now(UTC))

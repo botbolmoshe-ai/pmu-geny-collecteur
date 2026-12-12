@@ -8,20 +8,27 @@ validés et synchronisés. La collecte valide chaque fiche et sauvegarde la capt
 écrites par lot. La taille du lot est configurable dans `PMU_SHEETS_TAILLE_LOT`
 et vaut 8 par défaut.
 
-Le workflow `historiques-incrementaux.yml` est planifié aux minutes 05 et 35
-de 7 h à 20 h, heure de Paris. La nuit, les workflows 02 et 03 alternent toutes
-les 40 minutes, de 21 h (02) à 6 h 20 (02). Un passage planifié 02 qui démarre
-dans l'autre plage horaire est ignoré. Le budget de collecte par défaut et le
-plafond manuel du workflow 02 sont de 30 minutes.
+Le minuteur externe déclenche W02 en journée aux minutes 05 et 35 et
+W03 la nuit. W02 commence par recenser les liens publics des chevaux de J
+ou J+1 avant de traiter la file. Le plafond de W02 reste de 30 minutes.
+
+Sur main, GitHub Actions planifie les avis Geny aux minutes 17 et 47
+et ZEturf aux minutes 26 et 56, de 7 h à 22 h incluses, heure de Paris.
+Les départs effectifs peuvent varier. Chaque source dispose de son propre
+groupe de concurrence et de ses propres délais de reprise. Seules les courses
+du jour dans les trois heures avant départ sont éligibles. Un passage traite
+au plus huit fiches Geny ou six courses ZEturf. Le choix manuel « source »
+permet de relancer une seule collecte. Les avis sont sauvegardés sur pmu-data
+sans écriture directe dans Sheets.
+
 L’entrée manuelle `publication_seule` rejoue les écritures Sheets depuis Git.
 Les recensements ciblés gardent leur échéance dans leur checkpoint et reprennent
 au premier passage planifié éligible, après les traitements prioritaires.
 
 Le jour, le workflow **02 — Geny Collecte incrémentale** sauvegarde d’abord
 les captures dans sa file durable. Un job distinct reprend cette file pour la
-publication Sheets sous le verrou commun. La nuit, le workflow 02 donne la
-priorité aux engagements J/J+1 et cède si une obligation PMU doit être traitée.
-Le workflow 03 exécute le rattrapage global sur son propre créneau nocturne.
+publication Sheets sous le verrou commun. W03 exécute le rattrapage global
+sur son créneau nocturne. Aucun des deux ne collecte les avis.
 
 Le cycle global PMU est dû toutes les heures en journée. Les jalons H-3 et H-2,
 les arrivées et les acquisitions J/J+1 gardent leurs preuves propres. Le secours
@@ -79,9 +86,9 @@ Geny : seule la synchronisation est reprise. Les ajouts sont idempotents et les
 de disponibilité de l'historique. Les sélections et les formules de référence en
 colonne E des KPI sont préservées.
 
-Les refus 403/429 imposent une suspension globale d'au moins 30 minutes, prolongée
-si l'en-tête `Retry-After` l'exige. Le journal partagé impose 30 secondes entre
-deux chevaux, ou 60 secondes après un refus jusqu'à dix validations consécutives.
+Les refus 403/429 sur les fiches historiques suspendent les historiques
+au moins 20 minutes, davantage si Retry-After le demande. Après un refus,
+la cadence passe à 60 secondes jusqu’à trois validations consécutives.
 La sauvegarde et la publication consomment ce délai. Une attente longue reporte
 l'accès et libère le verrou. Le sous-processus de collecte est borné à 240 secondes.
 Les bilans enregistrent les requêtes HTTP Geny, les refus, les délais et les

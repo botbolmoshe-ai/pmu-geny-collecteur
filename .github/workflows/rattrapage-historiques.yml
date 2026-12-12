@@ -124,7 +124,7 @@ jobs:
       - name: Installer Chromium si une acquisition reste possible
         if: steps.etat.outputs.navigateur == 'true'
         run: python -m playwright install chromium
-      - name: Inventorier et reprendre les historiques et les avis Geny
+      - name: Inventorier et reprendre les historiques
         id: collecte
         if: steps.etat.outputs.actif == 'true'
         env:
@@ -165,8 +165,6 @@ jobs:
           fi
           if [ "$NAVIGATEUR" = 'false' ]; then
             args+=(--local)
-          elif [ "$PILOTE_FERRURES" != 'true' ]; then
-            args+=(--avis-registre)
           fi
           if [ "$ACTUALISER_INVENTAIRE" = 'true' ]; then args+=(--actualiser-inventaire); fi
           if [ -n "$ARCHIVES_DIAGNOSTICS" ]; then args+=(--archives-diagnostics "$ARCHIVES_DIAGNOSTICS"); fi
@@ -213,5 +211,4 @@ jobs:
             resultats/rattrapage/
             resultats/synchronisation/
             cache_pmu/rattrapage_historiques/
-            cache_pmu/rattrapage_avis_geny/etat.json
           retention-days: 30

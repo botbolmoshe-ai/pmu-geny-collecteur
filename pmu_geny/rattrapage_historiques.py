@@ -316,21 +316,6 @@ def preparer_noms_passes(cache, state, now):
     inc.ecrire(cache/QUEUE.parent/'courses_passees_par_nom.json', inventory)
 
 
-# Provenance : collecte_incrementale/etat.json au checkpoint pmu-data
-# b33767e837d727329ccedf474452ed948fa43b99. Ces reports de recherche nominative
-# ont été propagés à W03 avant le remplacement des contextes W02. Clé = ID Geny.
-REPORTS_NOMINATIFS_W02_ARCHIVES = {
-    '2660310': '2026-12-12T06:19:15.950615+00:00',
-    '2690544': '2026-12-12T06:19:30.013689+00:00',
-    '2700414': '2026-12-12T06:19:13.642741+00:00',
-    '2702420': '2026-12-12T06:19:11.220076+00:00',
-    '2728644': '2026-12-12T06:19:08.934776+00:00',
-    '2735479': '2026-12-12T06:19:20.787004+00:00',
-    '2843021': '2026-12-12T06:19:37.133849+00:00',
-    '2863285': '2026-12-12T06:19:44.114398+00:00',
-}
-
-
 def delai_recherche_geny_obsolete(horse, retry):
     """Identifier uniquement le report de sept jours de la recherche nominative."""
     failure = horse.get('dernier_echec_collecte') or {}
@@ -345,7 +330,7 @@ def lien_carte_geny_verifie(horse):
     link = horse.get('geny') or {}
     ident = str(horse.get('id') or '')
     return bool(ident and str(link.get('id') or '') == ident
-                and link.get('preuve') == 'LIENS_COURSE_GENY'
+                and link.get('preuve') in ('LIENS_COURSE_GENY', 'REPERTOIRE_GENY')
                 and url_cheval(link.get('url_geny'), ident)
                 and not (horse.get('conflit_identite')
                          or horse.get('identifiant_externe_non_reconcilie')))
@@ -370,11 +355,6 @@ def retirer_delais_recherche_obsoletes(horses, production, initial, now):
                 obsolete.setdefault(name, set()).add(retry)
             elif status and status != 'RECHERCHE_GENY_NON_AUTORISEE':
                 protected.setdefault(name, set()).add(retry)
-    for name, ids in identities.items():
-        if len(ids) == 1:
-            stamp = inc.instant(REPORTS_NOMINATIFS_W02_ARCHIVES.get(next(iter(ids))))
-            if stamp and stamp > now:
-                obsolete.setdefault(name, set()).add(stamp)
     obsolete = {name: dates - protected.get(name, set()) for name, dates in obsolete.items()
                 if len(identities.get(name, ())) == 1}
 
@@ -951,8 +931,6 @@ def main():
                         help='WF03 manuel : verrou GitHub effectif, sans réservation théorique PMU')
     parser.add_argument('--dedie', action='store_true',
                         help='Préserver aussi la priorité de la collecte incrémentale en attente')
-    parser.add_argument('--avis-registre', action='store_true',
-                        help='Compléter les avis Geny dans le registre sous le verrou W03.')
     parser.add_argument('--local',action='store_true', help='Réconciliation et publication sans requête Geny')
     parser.add_argument('--actualiser-inventaire',action='store_true')
     parser.add_argument('--archives-diagnostics',default='')
@@ -969,9 +947,6 @@ def main():
             and not (args.local or args.nocturne or args.actualiser_inventaire
                      or args.archives_diagnostics or args.reconcilier_identites)):
         parser.error('Le pilote ferrures utilise W03 manuel, seul, durant quatre minutes au maximum.')
-    if args.avis_registre and not (args.publier and args.dedie and (args.nocturne or args.manuel)
-                                  and not args.local and not args.pilote_ferrures):
-        parser.error('Le rattrapage des avis est réservé au passage W03 de production.')
     cache=Path(args.cache)
     if args.publier:
         if not all(os.environ.get(k) for k in ('GOOGLE_SHEETS_ID','GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON')):
@@ -1018,34 +993,12 @@ def main():
         initial = inc.lire(cache / QUEUE)
         historiques_termines = (initial.get('statut') == 'TERMINE' and not maintenance
                                  and not args.pilote_ferrures)
-        if historiques_termines and args.nocturne and not args.avis_registre:
+        if historiques_termines and args.nocturne:
             print('RATTRAPAGE_DEJA_TERMINE', flush=True)
             return
 
         def budget_epuise():
             return 'BUDGET_TEMPS_ATTEINT' if time.monotonic() >= limite else None
-
-        def reprendre_avis():
-            if (not args.avis_registre or budget_epuise() or controle_pmu()
-                    or pause_geny_active(cache, datetime.now(inc.UTC))):
-                return
-            from .rattrapage_avis_geny import passage
-            from .revalider_diagnostics import archives_diagnostics
-
-            restant = max(0, limite - time.monotonic())
-            limite_avis = time.monotonic() + max(0, restant - min(45, restant / 4))
-            journal = cache / 'etat_persistant.json'
-            precedent = inc.lire(journal).get('dernier_blocage_geny')
-            engine = SynchroniseurSheets(cache, os.environ['GOOGLE_SHEETS_ID'])
-            try:
-                with archives_diagnostics(args.archives_diagnostics) as archives:
-                    passage(cache, engine, limite=limite_avis,
-                            stop=lambda: budget_epuise() or controle_pmu(), archives=archives)
-            finally:
-                engine.fermer()
-            incident = inc.lire(journal).get('dernier_blocage_geny')
-            if incident and incident != precedent and incident.get('code') in ('403', '429'):
-                print(f"RATTRAPAGE_AVIS_REFUS_GENY {incident['code']}", flush=True)
 
         def progression_locale(state):
             counts = state.get('bilan', {})
@@ -1097,9 +1050,6 @@ def main():
                 }), flush=True)
                 if not budget_epuise():
                     reason = controle_fond()
-        if historiques_termines and args.avis_registre and not reason:
-            reprendre_avis()
-            return
         if not reason and (args.local or pause):
             reason = 'COOLDOWN_GENY_GLOBAL' if pause else 'PASSAGE_LOCAL_SANS_GENY'
 
@@ -1207,8 +1157,6 @@ def main():
             persister_etat(cache, state)
             inc.checkpoint_distant(cache, queue=QUEUE)
             signaler_alerte_nocturne(state)
-        if state['motif_fin_passage'] == 'TERMINE_PASSAGE' and args.max_chevaux is None:
-            reprendre_avis()
     else:
         state=(actualiser_inventaire if args.actualiser_inventaire else preparer)(cache,datetime.now(inc.UTC))
     print('BILAN_RATTRAPAGE '+json.dumps({'statut':state['statut'],'inventaire_id':state['inventaire_id'],

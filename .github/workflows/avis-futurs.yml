@@ -1,0 +1,41 @@
+name: Avis avant départ
+env:
+  TZ: Europe/Paris
+on:
+  schedule:
+    - cron: '17,47 7-22 * * *'
+      timezone: Europe/Paris
+    - cron: '26,56 7-22 * * *'
+      timezone: Europe/Paris
+  workflow_dispatch:
+    inputs:
+      source:
+        required: true
+        type: choice
+        options: [geny, zeturf]
+permissions:
+  contents: write
+jobs:
+  avis:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      SOURCE: ${{ inputs.source || (github.event.schedule == '17,47 7-22 * * *' && 'geny' || 'zeturf') }}
+      ZETURF_PILOTE_ACTIF: ${{ vars.ZETURF_PILOTE_ACTIF || 'true' }}
+      ZETURF_COLLECTE_AUTORISEE: ${{ vars.ZETURF_COLLECTE_AUTORISEE || 'false' }}
+    concurrency:
+      group: avis-${{ inputs.source || (github.event.schedule == '17,47 7-22 * * *' && 'geny' || 'zeturf') }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python -m pip install -q -r requirements.txt
+          python -m pmu_geny.persistance_production --restaurer
+          python -m pmu_geny.avis_futurs "$SOURCE"

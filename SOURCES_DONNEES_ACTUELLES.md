@@ -10,7 +10,7 @@ Une absence reste signalée ; aucune valeur n'est fabriquée.
 | **Geny** | Programme et correspondance des courses PMU/Geny ; fiche et identifiant du cheval ; carrière détaillée : dates, hippodromes, discipline, distance, classement/disqualification, chrono et ferrure historique lorsqu'ils sont accessibles. | Source principale des historiques complets, via le collecteur individuel incrémental commun à la production et au rattrapage. Vérification du nombre de performances, de l'identité, des dates et des champs. Respect des refus 403/429 et des délais de reprise. |
 | **Open-Meteo** | Prévisions horaires de température, humidité, vent et précipitations ; géocodage si la localisation est univoque. | Captures avant départ seulement, avec URL et horodatage. Une prévision n'est ni une mesure constatée ni l'état officiel de la piste. La précision piste/ville est conservée. |
 | **Equidia — retirée du cycle actif** | Anciennes captures d'avis et de profils conservées pour traçabilité. | L'audit ci-dessous ne montre pas de commentaire détaillé supplémentaire par rapport à PMU. Aucun nouvel appel automatique ; aucun complément des critères courants ou des nouvelles variables ML. |
-| **ZEturf — pilote désactivé par défaut** | Dernières minutes et bruits d’écurie des fiches de Vincennes, voir « Avis ZEturf en expérimentation ». | La collecte historique ramenait surtout des étiquettes génériques. Le pilote reste dépendant des droits de réutilisation et les nouveaux signaux attendent une évaluation. |
+| **ZEturf** | Avis avant départ des courses de trot éligibles. | Compteurs par défaut, textes sur autorisation uniquement. |
 | **Zone-Turf — données héritées** | Anciennes lignes d'historique et anciens avis déjà enregistrés. | Le cycle actuel ne l'utilise plus comme collecteur principal. Ses identifiants restent distincts des identifiants Geny. Une correspondance vérifiée est nécessaire pour raccorder les anciennes lignes à une carrière Geny. |
 
 **LeTROT** est une source officielle recommandée, mais aucun collecteur LeTROT
@@ -91,16 +91,12 @@ arrivées et les commentaires d'après-course, même s'ils figurent sous la
 rubrique d'un cheval. Un bruit d'écurie éditorial peut exprimer l'avis du
 journaliste. Seule une attribution explicite signale une parole de l'entourage.
 
-Le pilote du 9 décembre 2026 relève uniquement des compteurs de disponibilité
-pour les courses sélectionnées aux jalons H-3 et H-2. Le journal du workflow
-publie les nombres de partants avec commentaire et avec bruit d'écurie. Le
-pilote ne conserve aucun texte, et peut être daté via `ZETURF_PILOTE_JOUR`.
-
-La publication des textes est désactivée par défaut. Activer la variable
+Le workflow autonome relève par défaut les compteurs de disponibilité avant
+départ. Définir `ZETURF_PILOTE_ACTIF=false` pour désactiver le pilote.
+La collecte des textes reste désactivée par défaut. Activer la variable
 GitHub `ZETURF_COLLECTE_AUTORISEE=true` lorsque les droits couvrent la collecte,
 le stockage sur `pmu-data`, la publication Sheets et l'expérimentation ML.
-Le pilote couvre les courses PMU retenues à Vincennes au trot attelé. Il lit la
-fiche publique sans compte, vérifie la date, l'hippodrome, le titre et les
+Le collecteur lit la fiche publique sans compte, vérifie les
 identités, puis relève les avis nominatifs horodatés des « Dernières minutes »
 et la rubrique « Bruits d’écurie ». Un départ ou une arrivée détecté invalide le
 relevé. Une adresse non concordante est ignorée. Il espace les tentatives de

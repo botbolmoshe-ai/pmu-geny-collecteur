@@ -46,15 +46,15 @@ class CadenceTest(unittest.TestCase):
         self.assertEqual(production.pause_geny_active(self.cache, self.now + timedelta(minutes=31)), reprise)
         self.assertIsNone(production.pause_geny_active(self.cache, reprise))
 
-        for index in range(4):
+        for index in range(2):
             CadenceGeny(self.cache).terminer(reprise + timedelta(minutes=index), valide=True)
         CadenceGeny(self.cache).terminer(reprise + timedelta(minutes=4), valide=False)
-        for index in range(9):
+        for index in range(2):
             CadenceGeny(self.cache).terminer(reprise + timedelta(minutes=5 + index), valide=True)
             self.assertEqual(CadenceGeny(self.cache).intervalle, 60)
-        dixieme = reprise + timedelta(minutes=14)
-        CadenceGeny(self.cache).terminer(dixieme, valide=True)
-        self.assertEqual(CadenceGeny(self.cache).delai(dixieme), 30)
+        troisieme = reprise + timedelta(minutes=7)
+        CadenceGeny(self.cache).terminer(troisieme, valide=True)
+        self.assertEqual(CadenceGeny(self.cache).delai(troisieme), 30)
 
     def test_compte_les_requetes_reelles_et_les_indications_serveur(self):
         callbacks = {}

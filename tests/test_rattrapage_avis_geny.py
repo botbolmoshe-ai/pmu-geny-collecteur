@@ -48,7 +48,7 @@ class RattrapageAvisTests(unittest.TestCase):
                    'dossier': str(self.cache), 'fin_utc': NOW.isoformat(),
                    'url_fiche': 'https://www.geny.com/cheval/12345/course/4321'}
         cible = PARTANT | {'engagement': ENGAGEMENT, 'numero': '8'}
-        with patch.object(back.inc, 'course_geny_connue', return_value='GENY-4321'), \
+        with patch('pmu_geny.historiques_incrementaux.course_geny_connue', return_value='GENY-4321'), \
              patch.object(avis, 'extraire_fiche_structuree', return_value=valeurs):
             self.assertFalse(avis.capturer(self.cache, cible, rapport, html=''))
             self.assertTrue(avis.capturer(self.cache, cible, rapport, html='', retrospectif=True))
@@ -90,29 +90,29 @@ class RattrapageAvisTests(unittest.TestCase):
         _, _, besoins = back.bilan(self.cache, cibles, {}, depart + timedelta(minutes=1))
         self.assertEqual(besoins[ENGAGEMENT, '8'], list(avis.COLONNES))
 
-    def test_w03_lance_les_avis_apres_la_fin_des_historiques(self):
+    def test_w03_ne_lance_pas_les_avis_apres_la_fin_des_historiques(self):
         from pmu_geny import rattrapage_historiques as histo
 
         sauver(self.cache / histo.QUEUE, {'statut': 'TERMINE'})
-        args = ['W03', '--cache', str(self.cache), '--nocturne', '--dedie', '--publier', '--avis-registre']
+        args = ['W03', '--cache', str(self.cache), '--nocturne', '--dedie', '--publier']
         with patch('sys.argv', args), patch.dict('os.environ', {
                 'GOOGLE_SHEETS_ID': 'sheet', 'GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON': '{}',
         }), patch.object(histo.inc, 'nuit_collecte', return_value=True), \
              patch('pmu_geny.echeances_production.motif_pause_collecte_nocturne', return_value=None), \
              patch('pmu_geny.preparation_prochaines.autoriser_fond', return_value=None), \
              patch('pmu_geny.moteur_sheets.SynchroniseurSheets', return_value=Mock()), \
-             patch.object(back, 'passage') as passage, patch.object(histo.inc, 'run') as collecte:
+             patch('pmu_geny.avis_futurs.geny') as passage, patch.object(histo.inc, 'run') as collecte:
             histo.main()
-        passage.assert_called_once()
+        passage.assert_not_called()
         collecte.assert_not_called()
 
 
-    def test_w03_priorise_j_j1_puis_stock_et_ne_lance_les_avis_qu_en_repli(self):
+    def test_w03_priorise_j_j1_puis_stock_sans_lancer_les_avis(self):
         from pmu_geny import rattrapage_historiques as histo
 
-        args = ['W03', '--cache', str(self.cache), '--nocturne', '--dedie', '--publier', '--avis-registre']
+        args = ['W03', '--cache', str(self.cache), '--nocturne', '--dedie', '--publier']
         for motif, ordre_attendu in (
-                ('TERMINE_PASSAGE', ['J/J+1', 'STOCK', 'AVIS']),
+                ('TERMINE_PASSAGE', ['J/J+1', 'STOCK']),
                 ('COOLDOWN', ['J/J+1', 'STOCK']),
                 ('BUDGET_TEMPS_ATTEINT', ['J/J+1', 'STOCK']),
                 ('PARTANT_PRIORITAIRE_DISPONIBLE', ['J/J+1', 'STOCK'])):
@@ -144,7 +144,7 @@ class RattrapageAvisTests(unittest.TestCase):
                      patch.object(histo, 'persister_etat'), patch.object(histo.inc, 'checkpoint_distant'), \
                      patch('pmu_geny.resolution_identites_courses.passage', return_value=False), \
                      patch.object(histo.inc, 'run', side_effect=lambda cache, **kw: collecter(**kw)), \
-                     patch.object(back, 'passage', side_effect=lambda *a, **kw: ordre.append('AVIS')):
+                     patch('pmu_geny.avis_futurs.geny', side_effect=lambda *a, **kw: ordre.append('AVIS')):
                     histo.main()
                 self.assertEqual(ordre, ordre_attendu)
 

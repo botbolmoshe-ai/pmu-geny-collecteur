@@ -151,7 +151,10 @@ def collecter(cache, course, clock, *, publier, lire_page=telecharger):
     except HTTPError as exc:
         statut = f'HTTP_{exc.code}'
         if exc.code in (403, 429):
-            etat['pause_jusque'] = (clock() + PAUSE_REFUS).isoformat()
+            from .cadence_geny import reprise_serveur
+            fin = clock()
+            serveur = reprise_serveur((exc.headers or {}).get('Retry-After'), fin)
+            etat['pause_jusque'] = max(fin + PAUSE_REFUS, serveur or fin).isoformat()
     except (TimeoutError, URLError):
         statut = 'SOURCE_INDISPONIBLE'
 

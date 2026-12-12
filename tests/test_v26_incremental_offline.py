@@ -295,7 +295,7 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(report['motif'], RECHERCHE_NON_AUTORISEE)
         self.assertEqual(report['utc'], cheval['dernier_echec_collecte']['utc'])
         self.assertEqual(inc.instant(report['reprise_utc']) - inc.instant(report['utc']),
-                         timedelta(days=7))
+                         timedelta(minutes=30))
 
     def test_refus_global_403_et_429(self):
         for code in ('403', '429'):

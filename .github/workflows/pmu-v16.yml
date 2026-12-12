@@ -108,8 +108,6 @@ jobs:
       cancel-in-progress: false
       queue: max
     env:
-      ZETURF_PILOTE_ACTIF: ${{ vars.ZETURF_PILOTE_ACTIF || 'true' }}
-      ZETURF_COLLECTE_AUTORISEE: ${{ vars.ZETURF_COLLECTE_AUTORISEE || 'false' }}
       IPR_SHADOW_ENABLED: ${{ vars.IPR_SHADOW_ENABLED || 'true' }}
     steps:
       - name: Réserver la nuit à W03

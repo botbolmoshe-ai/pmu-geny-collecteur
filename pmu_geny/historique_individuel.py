@@ -269,6 +269,11 @@ def observer_http_geny(context, out=None, *, filtrage=False):
         if response.status in (403, 429):
             code = str(response.status)
             mesure['reponses_refusees'][code] += 1
+            # Un fichier statique indisponible ne prouve pas un refus de la fiche.
+            if (code == '403' and timing and entry['type'] in {'image', 'stylesheet', 'font', 'media', 'script'}
+                    and not response.header_value('Retry-After')):
+                persister_mesure()
+                return
             mesure.setdefault('refus', code)
             now = datetime.now(timezone.utc)
             reprise = reprise_serveur(response.header_value('Retry-After'), now)
