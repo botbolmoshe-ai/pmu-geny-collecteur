@@ -899,14 +899,15 @@ def synchroniser_kpi(engine, state, cache):
     inc.checkpoint_distant(cache, queue=QUEUE)
 
 
-def suivre_creneau_nocturne(previous, now, *, reason, pause, progress):
+def suivre_creneau_nocturne(previous, now, *, reason, pause, progress, refus_geny_observe=False):
     # Les demi-heures UTC restent distinctes même au changement d'heure.
     from .echeances_production import PARIS
 
     slot = int(now.timestamp()) // 1800
     local = now.astimezone(PARIS)
     night = (local.date() - timedelta(days=int(local.hour < 7))).isoformat()
-    eligible = not (pause or reason in {
+    # Un refus réel déclenche une pause, mais ce créneau a bien été tenté.
+    eligible = refus_geny_observe or not (pause or reason in {
         'COOLDOWN', 'COOLDOWN_GENY_GLOBAL', 'PASSAGE_LOCAL_SANS_GENY', 'MAX_CHEVAUX_ATTEINT',
         'PRIORITE_PRODUCTION_EN_ATTENTE', 'PRIORITE_PRODUCTION_NON_VERIFIABLE',
         'ECHEANCE_PMU_PRIORITAIRE', 'HORS_CRENEAU_NOCTURNE',
@@ -929,6 +930,7 @@ def suivre_creneau_nocturne(previous, now, *, reason, pause, progress):
     return {'utc': now.isoformat(), 'creneau': slot, 'nuit': night, 'motif': reason,
             'prochain_acces_geny_utc': pause.isoformat() if pause else None,
             'progression': progress, 'creneau_eligible': eligible, 'consecutifs_sans_progression': count,
+            'refus_geny_observe': refus_geny_observe,
             'dernier_creneau_compte': counted_slot,
             'alerte_emise': (already_alerted or alert) and not progress, 'nouvelle_alerte': alert}
 
@@ -1071,7 +1073,8 @@ def main():
             previous = initial.get('dernier_controle_nocturne', {})
             record = suivre_creneau_nocturne(
                 previous, debut, reason=reason,
-                pause=pause_geny_active(cache, now, back=state), progress=progress)
+                pause=pause_geny_active(cache, now, back=state), progress=progress,
+                refus_geny_observe=any((fresh.get('refus_geny') or {}).values()))
             state['dernier_controle_nocturne'] = record
             print('CONTROLE_RATTRAPAGE ' + json.dumps(record, ensure_ascii=False), flush=True)
 
