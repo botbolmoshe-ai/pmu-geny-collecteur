@@ -11,7 +11,8 @@ def classement_podium(rows):
     except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
         return []
     numbers = [number for _, number in podium]
-    if len(numbers) != 3 or len(set(numbers)) != 3 or not all(1 <= n <= 30 for n in numbers):
+    # Un ex æquo à la frontière de la 3e place peut donner plus de trois classés.
+    if len(numbers) < 3 or len(set(numbers)) != len(numbers) or not all(1 <= n <= 30 for n in numbers):
         return []
     ranks = [rank for rank, _ in podium]
     if any(rank != ranks.index(rank) + 1 for rank in ranks):
