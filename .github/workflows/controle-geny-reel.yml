@@ -1,0 +1,56 @@
+name: Contrôle réel Geny sans publication
+on:
+  push:
+    branches: [refonte/collecte-geny-simplifiee]
+    paths: [.github/workflows/controle-geny-reel.yml]
+permissions:
+  contents: read
+concurrency:
+  group: pmu-geny-acquisition
+  cancel-in-progress: false
+  queue: max
+jobs:
+  acquisition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Europe/Paris
+      GENY_INTERVALLE_NORMAL_SECONDES: '20'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: pmu-data
+          path: cache_pmu
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -q -r requirements.txt
+          python -m playwright install chromium
+      - name: Exécuter le moteur de production sur un instantané
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from pmu_geny import geny_public, historiques_incrementaux
+          from pmu_geny.echeances_production import sauver
+          cache = Path('cache_pmu')
+          geny_public.actualiser(cache, datetime.now(timezone.utc))
+          etat = historiques_incrementaux.run(cache, phase='acquisition', prochains_depart=True,
+              max_minutes=6, max_chevaux=3, checkpoint=lambda cache: None)
+          rapport = etat.get('collecte_cycle', {})
+          print('BILAN', etat.get('motif_fin_passage'), rapport)
+          sauver(Path('bilan.json'), rapport)
+          if not rapport.get('captures_validees') and not rapport.get('captures_partielles'):
+              raise SystemExit('Aucune capture exploitable')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bilan-geny
+          path: bilan.json
+          retention-days: 7
