@@ -36420,21 +36420,21 @@
       "geny": {
         "id": "2894260",
         "nom": "Nicky des Landes",
-        "url_geny": "https://www.geny.com/cheval/2894260-nicky-des-landes/course/1697688",
+        "url_geny": "https://www.geny.com/cheval/2894260-nicky-des-landes",
         "preuve": "LIENS_COURSE_GENY"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "erreur": "PermissionError: ACCES_REFUSE_403",
-      "prochain_essai_utc": "2026-12-12T06:07:45.919014+00:00",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-13T05:06:12.564670+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-12T00:07:45.919036+00:00",
-        "statut": "ACCES_REFUSE_403",
+        "utc": "2026-12-12T23:06:12.564680+00:00",
+        "statut": "DONNEES_INCOHERENTES",
         "motifs": [
-          "ACCES_REFUSE_403"
+          "LIGNES_IDENTIQUES_REPETEES:1"
         ],
-        "erreur": "ACCES_REFUSE_403",
-        "identite_verifiee": false,
-        "diagnostic": "resultats/incremental/contexte_aac6e1ae6f8d57872840a3c0/1797034064248837619/resultat.json",
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/contexte_aac6e1ae6f8d57872840a3c0/1797116772039703273/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1697688/partants-pronostics"
       },
       "partant_course_passee": true
@@ -126662,7 +126662,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-12T23:02:27.096458+00:00",
-  "maj_utc": "2026-12-12T23:06:08.936885+00:00",
+  "maj_utc": "2026-12-12T23:06:12.608337+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -128785,19 +128785,19 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-12T23:02:27.096458+00:00",
-    "controle_utc": "2026-12-12T23:06:08.936885+00:00",
+    "controle_utc": "2026-12-12T23:06:12.608337+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 3,
+    "requetes_http_geny": 4,
     "requetes_geny_par_ressource": {
-      "document": 3
+      "document": 4
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 160.97,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 1.54,
+    "duree_acces_geny_secondes": 2.06,
     "refus_sans_validation": 2,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
