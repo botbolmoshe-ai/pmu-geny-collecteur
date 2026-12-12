@@ -41806,9 +41806,9 @@
         "PMU:2026-11-14_R3C3"
       ],
       "engagement": "2026-11-14_R3C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "numero": "1",
       "numero_reconcilie_depuis_snapshot": true,
       "engagement_prioritaire": "2026-11-14_R3C3",
@@ -41822,7 +41822,7 @@
       "geny": {
         "id": "2827402",
         "nom": "Malice Bleue",
-        "url_geny": "https://www.geny.com/cheval/2827402-malice-bleue/course/1698471",
+        "url_geny": "https://www.geny.com/cheval/2827402-malice-bleue",
         "preuve": "LIENS_COURSE_GENY",
         "nationalite_geny": null,
         "nom_pmu": "MALICE BLEUE"
@@ -41830,7 +41830,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:43232fd5c28f45f7d9f38e62",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:43232fd5c28f45f7d9f38e62"
+      "autre_contexte_meme_nom": "contexte:43232fd5c28f45f7d9f38e62",
+      "rattrapage_complet_au_utc": "2026-12-12T23:26:31.587891+00:00",
+      "historique_complet_au_utc": "2026-12-12T23:26:31.587891+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:dc7d6eb84c25963aae11a833": {
       "nom": "MIGUEL DU CHERISAY",
@@ -65774,7 +65778,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C3",
@@ -65813,7 +65817,32 @@
       "nombre_performances": 25,
       "nombre_annonce_geny": 25,
       "derniere_performance_date": "2026-11-14",
-      "format_structure_geny": true
+      "format_structure_geny": true,
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 25,
+          "cellules_actualisees": 0,
+          "lignes_source": 25,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 25,
+            "lignes_avant": 108814,
+            "cles_avant": 108814,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 10882,
+            "import_initial_explicite": false,
+            "lignes_attendues": 108839,
+            "lignes_apres": 108839,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-12T23:27:26.495670+00:00",
+      "rattrapage_complet_au_utc": "2026-12-12T23:26:31.587891+00:00",
+      "ajouts_confirmes": 25
     },
     "contexte:d9a496253d13f4db3c2454ac": {
       "nom": "MIGUEL DU CHERISAY",
@@ -127053,12 +127082,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2531,
-    "cibles_restantes": 53,
+    "cibles_completees": 2533,
+    "cibles_restantes": 51,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 38,
+    "travaux_distincts_restants": 37,
     "historiques_ferrures_a_completer": 2,
-    "carrieres_distinctes_a_completer": 36,
+    "carrieres_distinctes_a_completer": 35,
     "identifiants_sans_carriere_complete": 34,
     "contextes_distincts_sans_identifiant": 1,
     "noms_distincts_sans_identifiant": 1,
@@ -127066,8 +127095,8 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 29844,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 29869,
     "tentatives_collecte": 5,
     "captures_validees": 4,
     "captures_partielles": 1,
@@ -127075,7 +127104,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-12T23:21:50.519154+00:00",
-  "maj_utc": "2026-12-12T23:26:34.342910+00:00",
+  "maj_utc": "2026-12-12T23:27:26.520799+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -129199,11 +129228,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-12T23:21:50.519154+00:00",
-    "controle_utc": "2026-12-12T23:26:34.342910+00:00",
+    "controle_utc": "2026-12-12T23:27:26.520799+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
-    "chevaux_confirmes_sheets": 4,
-    "performances_ajoutees_et_confirmees_sheets": 91,
+    "chevaux_confirmes_sheets": 5,
+    "performances_ajoutees_et_confirmees_sheets": 116,
     "requetes_http_geny": 5,
     "requetes_geny_par_ressource": {
       "document": 5
@@ -129213,8 +129242,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 3.6,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 50.74,
-    "carrieres_publiees_par_heure_cycle": 50.74,
+    "carrieres_validees_par_heure_cycle": 42.86,
+    "carrieres_publiees_par_heure_cycle": 53.57,
     "refus_geny": {
       "403": 0,
       "429": 0
