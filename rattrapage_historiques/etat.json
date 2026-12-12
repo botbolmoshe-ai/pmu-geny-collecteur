@@ -41443,7 +41443,7 @@
         "PMU:2026-11-14_R3C2"
       ],
       "engagement": "2026-11-14_R3C2",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "numero": "5",
@@ -41484,7 +41484,32 @@
       "nombre_performances": 13,
       "nombre_annonce_geny": 13,
       "derniere_performance_date": "2026-12-12",
-      "format_structure_geny": true
+      "format_structure_geny": true,
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 13,
+          "cellules_actualisees": 0,
+          "lignes_source": 14,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 13,
+            "lignes_avant": 108647,
+            "cles_avant": 108647,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 10865,
+            "import_initial_explicite": false,
+            "lignes_attendues": 108660,
+            "lignes_apres": 108660,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-12T23:10:17.835237+00:00",
+      "rattrapage_complet_au_utc": "2026-12-12T23:09:24.600948+00:00",
+      "ajouts_confirmes": 13
     },
     "contexte:92845a13582361269e620136": {
       "nom": "NORMAND VILLETOT",
@@ -65225,9 +65250,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C2",
       "numero": "5",
       "numero_reconcilie_depuis_snapshot": true,
@@ -65242,16 +65267,19 @@
       "geny": {
         "id": "2854746",
         "nom": "Nickel Chrome",
-        "url_geny": "https://www.geny.com/cheval/2854746-nickel-chrome/course/1698475",
+        "url_geny": "https://www.geny.com/cheval/2854746-nickel-chrome",
         "preuve": "LIENS_COURSE_GENY",
         "nationalite_geny": null,
         "nom_pmu": "NICKEL CHROME"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "prochain_essai_utc": "2026-12-12T07:23:39.055250+00:00",
       "cible_equivalente_a": "contexte:1ed29a279b332f16a09e20fa",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:1ed29a279b332f16a09e20fa"
+      "autre_contexte_meme_nom": "contexte:1ed29a279b332f16a09e20fa",
+      "rattrapage_complet_au_utc": "2026-12-12T23:09:24.600948+00:00",
+      "historique_complet_au_utc": "2026-12-12T23:09:24.600948+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:7eea9c5d18701f0188e30130": {
       "nom": "NORMAND VILLETOT",
@@ -126680,12 +126708,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2511,
-    "cibles_restantes": 73,
+    "cibles_completees": 2513,
+    "cibles_restantes": 71,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 48,
+    "travaux_distincts_restants": 47,
     "historiques_ferrures_a_completer": 2,
-    "carrieres_distinctes_a_completer": 46,
+    "carrieres_distinctes_a_completer": 45,
     "identifiants_sans_carriere_complete": 44,
     "contextes_distincts_sans_identifiant": 1,
     "noms_distincts_sans_identifiant": 1,
@@ -126693,8 +126721,8 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 29698,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 29711,
     "tentatives_collecte": 7,
     "captures_validees": 2,
     "captures_partielles": 0,
@@ -126702,7 +126730,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-12T23:02:27.096458+00:00",
-  "maj_utc": "2026-12-12T23:09:27.749958+00:00",
+  "maj_utc": "2026-12-12T23:10:17.865813+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -128825,11 +128853,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-12T23:02:27.096458+00:00",
-    "controle_utc": "2026-12-12T23:09:27.749958+00:00",
+    "controle_utc": "2026-12-12T23:10:17.865813+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
-    "chevaux_confirmes_sheets": 1,
-    "performances_ajoutees_et_confirmees_sheets": 17,
+    "chevaux_confirmes_sheets": 2,
+    "performances_ajoutees_et_confirmees_sheets": 30,
     "requetes_http_geny": 7,
     "requetes_geny_par_ressource": {
       "document": 7
@@ -128839,8 +128867,8 @@
     "intervalle_inter_chevaux_secondes": 60,
     "duree_acces_geny_secondes": 3.79,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 17.12,
-    "carrieres_publiees_par_heure_cycle": 8.56,
+    "carrieres_validees_par_heure_cycle": 15.29,
+    "carrieres_publiees_par_heure_cycle": 15.29,
     "refus_geny": {
       "403": 0,
       "429": 0
