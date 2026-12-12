@@ -3582,7 +3582,7 @@
       "verification_periodique": true,
       "course_url": "https://www.geny.com/course/1697661/partants-pronostics",
       "id": "2818683",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2818683",
         "nom": "Martina Gio",
@@ -3604,7 +3604,20 @@
       "premier_depart_reunion_utc": "2026-12-12T09:55:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE LYON-PARILLY",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
+      "prochain_essai_utc": "2026-12-12T19:06:11.905665+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-12T13:06:11.905684+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "diagnostic": "resultats/incremental/2818683/1797080768731982551/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1697661/partants-pronostics"
+      }
     },
     "2837251": {
       "nom": "MAELYS DES BORDES",
@@ -237693,18 +237706,18 @@
     }
   },
   "passage_utc": "2026-12-12T13:06:01.063362+00:00",
-  "maj_utc": "2026-12-12T13:06:06.097342+00:00",
+  "maj_utc": "2026-12-12T13:06:12.035711+00:00",
   "bilan": {
     "chevaux_suivis": 6218,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5872
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -239837,22 +239850,25 @@
   "sync_kpi_utc": "2026-12-12T12:38:19.728102+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-12T13:06:01.063362+00:00",
-    "controle_utc": "2026-12-12T13:06:06.097342+00:00",
+    "controle_utc": "2026-12-12T13:06:12.035711+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 2,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "script": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 85,
+    "duree_acces_geny_secondes": 3.17,
+    "refus_sans_validation": 86,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -239863,8 +239879,8 @@
     "avis_geny_tentes": 0,
     "avis_geny_collectes": 0,
     "avis_geny_courses": {},
-    "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AUCUNE_TENTATIVE",
+    "prochain_acces_geny_utc": "2026-12-12T13:26:11.905577+00:00",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
@@ -240264,5 +240280,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-12T13:26:11.905577+00:00"
 }
