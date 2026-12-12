@@ -63902,17 +63902,17 @@
       },
       "id": "2907571",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
-      "erreur": "PermissionError: ACCES_REFUSE_403",
-      "prochain_essai_utc": "2026-12-12T05:24:30.134124+00:00",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-13T05:04:04.969228+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-11T23:24:30.134142+00:00",
-        "statut": "ACCES_REFUSE_403",
+        "utc": "2026-12-12T23:04:04.969244+00:00",
+        "statut": "STRUCTURE_NON_VALIDEE",
         "motifs": [
-          "ACCES_REFUSE_403"
+          "AUCUNE_PERFORMANCE"
         ],
-        "erreur": "ACCES_REFUSE_403",
-        "identite_verifiee": false,
-        "diagnostic": "resultats/incremental/contexte_e72507907b58f940336037e0/1797031468713370685/resultat.json",
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/contexte_e72507907b58f940336037e0/1797116644748621358/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1697679/partants-pronostics"
       }
     },
@@ -126662,7 +126662,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-12T23:02:27.096458+00:00",
-  "maj_utc": "2026-12-12T23:04:01.794229+00:00",
+  "maj_utc": "2026-12-12T23:04:05.010473+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -128785,19 +128785,19 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-12T23:02:27.096458+00:00",
-    "controle_utc": "2026-12-12T23:04:01.794229+00:00",
+    "controle_utc": "2026-12-12T23:04:05.010473+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 1,
+    "requetes_http_geny": 2,
     "requetes_geny_par_ressource": {
-      "document": 1
+      "document": 2
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 53.71,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.8,
+    "duree_acces_geny_secondes": 1.02,
     "refus_sans_validation": 2,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
