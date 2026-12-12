@@ -65918,7 +65918,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "PARTIEL_HISTORIQUE",
       "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C3",
@@ -65931,7 +65931,7 @@
       "course_url": "https://www.geny.com/course/1698471/partants-pronostics",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "erreur": "",
       "dernier_echec_collecte": {
         "utc": "2026-12-04T23:47:30.406669+00:00",
         "statut": "RECHERCHE_GENY_NON_AUTORISEE",
@@ -65956,7 +65956,30 @@
       "nombre_annonce_geny": 23,
       "motifs_incompletude": [
         "NB_COURSES_DIFFERENT:22/23"
-      ]
+      ],
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 22,
+          "cellules_actualisees": 0,
+          "lignes_source": 23,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 22,
+            "lignes_avant": 108912,
+            "cles_avant": 108912,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 10892,
+            "import_initial_explicite": false,
+            "lignes_attendues": 108934,
+            "lignes_apres": 108934,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-12T23:31:30.539796+00:00"
     },
     "contexte:09a7934e2795a48da4fec3ba": {
       "nom": "MADE IN CARLESS",
@@ -127209,7 +127232,7 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
+    "synchronisations_en_attente": 0,
     "ajouts_confirmes": 29942,
     "tentatives_collecte": 9,
     "captures_validees": 7,
@@ -127218,7 +127241,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-12T23:21:50.519154+00:00",
-  "maj_utc": "2026-12-12T23:30:39.310768+00:00",
+  "maj_utc": "2026-12-12T23:31:30.539981+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -129342,11 +129365,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-12T23:21:50.519154+00:00",
-    "controle_utc": "2026-12-12T23:30:39.310768+00:00",
+    "controle_utc": "2026-12-12T23:31:30.539981+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
-    "chevaux_confirmes_sheets": 8,
-    "performances_ajoutees_et_confirmees_sheets": 189,
+    "chevaux_confirmes_sheets": 9,
+    "performances_ajoutees_et_confirmees_sheets": 211,
     "requetes_http_geny": 9,
     "requetes_geny_par_ressource": {
       "document": 9
@@ -129356,8 +129379,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 5.48,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 47.66,
-    "carrieres_publiees_par_heure_cycle": 54.46,
+    "carrieres_validees_par_heure_cycle": 43.45,
+    "carrieres_publiees_par_heure_cycle": 55.86,
     "refus_geny": {
       "403": 0,
       "429": 0
