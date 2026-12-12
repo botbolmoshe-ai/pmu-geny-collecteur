@@ -1,0 +1,520 @@
+{
+  "date": "2026-12-12",
+  "course": "R5C6",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "ecurie",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "KAZAR",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 12940000,
+        "gainsVictoires": 6885000,
+        "gainsPlace": 6055000,
+        "gainsAnneeEnCours": 2563000,
+        "gainsAnneePrecedente": 1295000
+      }
+    },
+    {
+      "nom": "KELYO DU SOLNAN",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 11692000,
+        "gainsVictoires": 7290000,
+        "gainsPlace": 4402000,
+        "gainsAnneeEnCours": 467000,
+        "gainsAnneePrecedente": 6177000
+      }
+    },
+    {
+      "nom": "KEPI DU HOME",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 12033500,
+        "gainsVictoires": 5602500,
+        "gainsPlace": 6431000,
+        "gainsAnneeEnCours": 1130500,
+        "gainsAnneePrecedente": 1306000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-12T05:01:30.920234+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "KAZAR-VIA MALA-FACE TIME BOURBON",
+      "driver_jockey": "N. PACHA",
+      "entraineur": "Nils PACHA",
+      "proprietaire": "A. PACHA",
+      "ferrure": "D4",
+      "musique_pmu": "4a7a6a6a9a6a4a5a6a3a",
+      "sexe": "Mâle",
+      "age_ans": 6,
+      "gains_euros": 129400.0,
+      "nom": "KAZAR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "KELYO DU SOLNAN-OPALE DU SOLNAN-EVER PRIDE",
+      "driver_jockey": "J.J. BELLEVEAUX",
+      "entraineur": "Nils PACHA",
+      "proprietaire": "A. PACHA",
+      "musique_pmu": "4a0aDa6a5a7a9aDa5a7a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 116920.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "nom": "KELYO DU SOLNAN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "KEPI DU HOME-UTIANE DU HOME-BIRD PARKER",
+      "driver_jockey": "M. CINIER",
+      "entraineur": "D. CINIER",
+      "proprietaire": "P. BACCHERINI",
+      "ferrure": "D4",
+      "musique_pmu": "1a6a0a8a7a4a5a5aDa9a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 120335.0,
+      "nom": "KEPI DU HOME",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "KING CRIMSON-ALLEZ DARLING-BOLD EAGLE",
+      "driver_jockey": "L. GOETZ",
+      "entraineur": "B. GOETZ",
+      "proprietaire": "B. GOETZ",
+      "ferrure": "D4",
+      "musique_pmu": "2a2a1a2a2a8a1a1a6a1a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 119105.0,
+      "nom": "KING CRIMSON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "KLEMS DE JAVIE-TARA DE JAVIE-ENINO DU POMMEREUX",
+      "driver_jockey": "D. BEKAERT",
+      "entraineur": "S. ROGER",
+      "proprietaire": "J. GINESTE",
+      "ferrure": "D4",
+      "musique_pmu": "1a1a1aDa5a5a5a6a4a4a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 121675.0,
+      "nom": "KLEMS DE JAVIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "KOOL GEORGES-ANINE-EROS DU CHENE",
+      "driver_jockey": "N. MORTAGNE",
+      "entraineur": "R. LE VEXIER",
+      "proprietaire": "G.M. BRAMI",
+      "ferrure": "D4",
+      "musique_pmu": "7aDa0a7a2a9a6a0a0aDa",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 127980.0,
+      "nom": "KOOL GEORGES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "KATIM DU GOUTIER-URANIE DU GOUTIER-TIMOKO",
+      "driver_jockey": "J.CH. FERON",
+      "entraineur": "J.PH. RAFFEGEAU",
+      "proprietaire": "Joseph VITELLO",
+      "ferrure": "DP/PA",
+      "musique_pmu": "Da0aDa7a4a1a(25)7a0a7m",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 130900.0,
+      "nom": "KATIM DU GOUTIER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "KATSUMOTO-NORTH AMERICA-VILLAGE MYSTIC",
+      "driver_jockey": "PIERRICK LE MOEL",
+      "entraineur": "Pierrick LE MOEL",
+      "proprietaire": "Steve FARRUGIA",
+      "ferrure": "DP/PA",
+      "musique_pmu": "2a9a7a5a7aDa3a4a7a2a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 123415.0,
+      "nom": "KATSUMOTO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "KING HEUVELLAND-URCA BOKO-BRILLANTISSIME",
+      "driver_jockey": "D. BROUWER",
+      "entraineur": "D. BROUWER",
+      "proprietaire": "D. BROUWER",
+      "ferrure": "DP/PA",
+      "musique_pmu": "1aDa1a2a(25)1a1aDaDa2a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 80225.0,
+      "nom": "KING HEUVELLAND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "KYSKO DE FAEL-AQUARELLE DE FAEL-CHARLY DU NOYER",
+      "driver_jockey": "TH. BRIAND",
+      "entraineur": "M. SASSIER",
+      "proprietaire": "J. FERNANDES",
+      "ferrure": "D4",
+      "musique_pmu": "4a5a4a4a3a1a2a3aDa3a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 115295.0,
+      "nom": "KYSKO DE FAEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "KING CASH CEKE-ALEXANDRA MAUZUN-READY CASH",
+      "driver_jockey": "CH. MARTENS",
+      "entraineur": "Sté. Ent. Christophe MARTENS",
+      "proprietaire": "CEKE FARM BVBA",
+      "ferrure": "D4",
+      "musique_pmu": "9a4a6a2aDa0aAa2a4a(25)",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 75380.0,
+      "nom": "KING CASH CEKE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "KALGARY-ANNABELLA SMILING-LOVE YOU",
+      "driver_jockey": "N. ENSCH",
+      "entraineur": "N. ENSCH",
+      "proprietaire": "Ecurie Bernard SANCHO",
+      "ferrure": "DA",
+      "musique_pmu": "DaDa9aDa1aDaDa1aDaDa",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 105980.0,
+      "nom": "KALGARY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "KALAGA DU CADRAN-SLAMBADA-VERY NICE MARCEAUX",
+      "driver_jockey": "M. GRASSET",
+      "entraineur": "Sté. Ent. Bernard GRASSET",
+      "proprietaire": "Ecurie COEUR DE GALOP",
+      "ferrure": "D4",
+      "musique_pmu": "2a1a2a4a3a3a2a2a2a3a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 111405.0,
+      "nom": "KALAGA DU CADRAN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "KATMAI-ENA DE LAUMAC-UN MEC D'HERIPRE",
+      "driver_jockey": "TH. GOUT",
+      "entraineur": "CHARLES BOUVIER",
+      "proprietaire": "CHARLES BOUVIER",
+      "musique_pmu": "1a1a7aDaDaDa1a1a2a4a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 104065.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+          "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+        }
+      },
+      "nom": "KATMAI",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 14,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C6/participants",
+        "capture_utc": "2026-12-12T05:01:30.920234+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    }
+  }
+}

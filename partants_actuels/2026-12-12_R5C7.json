@@ -1,0 +1,501 @@
+{
+  "date": "2026-12-12",
+  "course": "R5C7",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "MEMORY STAR ELGE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 7617000,
+        "gainsVictoires": 2610000,
+        "gainsPlace": 5007000,
+        "gainsAnneeEnCours": 5991000,
+        "gainsAnneePrecedente": 1258000
+      }
+    },
+    {
+      "nom": "LOOKING SIXTY ONE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 8418000,
+        "gainsVictoires": 5670000,
+        "gainsPlace": 2748000,
+        "gainsAnneeEnCours": 3314000,
+        "gainsAnneePrecedente": 3139000
+      }
+    },
+    {
+      "nom": "MISTRAL LOMIG",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 8564000,
+        "gainsVictoires": 2722500,
+        "gainsPlace": 5841500,
+        "gainsAnneeEnCours": 3220000,
+        "gainsAnneePrecedente": 5014500
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-12T05:01:32.956578+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "MEMORY STAR ELGE-ULOHA D'ERONVILLE-DOLLAR MACKER",
+      "driver_jockey": "B. GOETZ",
+      "entraineur": "B. GOETZ",
+      "proprietaire": "B. GOETZ",
+      "musique_pmu": "5a1a1aDa2a2a2a5a2a4a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 76170.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "nom": "MEMORY STAR ELGE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "LOOKING SIXTY ONE-CITY STAR-FALCAO DE LAURMA",
+      "driver_jockey": "D. BEKAERT",
+      "entraineur": "D. BEKAERT",
+      "proprietaire": "H. TASSET",
+      "musique_pmu": "1aDa4a6a6a5a5aDa4a1a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 84180.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "nom": "LOOKING SIXTY ONE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "MISTRAL LOMIG-ORCHIDEE DU PONT-HOOKER BERRY",
+      "driver_jockey": "TH. GOUT",
+      "entraineur": "L. GOUT",
+      "proprietaire": "J. LEAL",
+      "ferrure": "D4",
+      "musique_pmu": "2a3a6a5a5a7a5a2a6a4a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 85640.0,
+      "nom": "MISTRAL LOMIG",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "LA VIE EST BELLE-QUIMBAYA D'EM-ALTO DE VIETTE",
+      "driver_jockey": "P. VERCRUYSSE",
+      "entraineur": "T. LE BELLER",
+      "proprietaire": "Mme Christine ESSARTIAL",
+      "ferrure": "DA",
+      "musique_pmu": "0a8aDa2aDa3aDa(25)3a6a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 86360.0,
+      "nom": "LA VIE EST BELLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "LOTHBROCK-FILIA PIERJI-READY CASH",
+      "driver_jockey": "PIERRICK LE MOEL",
+      "entraineur": "Pierrick LE MOEL",
+      "proprietaire": "Ecurie MZ",
+      "musique_pmu": "7a4a7a3a3aDa1a3a5a5a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 86460.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "nom": "LOTHBROCK",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "LASKO DES FORGES-VICTOIRE DE FORGES-GU D'HERIPRE",
+      "driver_jockey": "N. MORTAGNE",
+      "entraineur": "N. MORTAGNE",
+      "proprietaire": "Ecurie LOUIS D'AUR",
+      "musique_pmu": "6a3a4aDa3aDa9aDa4a1a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 87645.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "nom": "LASKO DES FORGES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "LOOK D'HERMES-URFEE DU MOUCHEL-LOVE YOU",
+      "driver_jockey": "S. STEFANO",
+      "entraineur": "J.M. ROUBAUD",
+      "proprietaire": "Ecurie MARECHAL",
+      "ferrure": "DP/PA",
+      "musique_pmu": "3a9aAaDm6a9a2a6m3m6a",
+      "sexe": "Mâle",
+      "age_ans": 5,
+      "gains_euros": 93970.0,
+      "nom": "LOOK D'HERMES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "LAKARA-ECLIPSE DE KARA-VILLAGE MYSTIC",
+      "driver_jockey": "J.CH. FERON",
+      "entraineur": "J.CH. FERON",
+      "proprietaire": "Ecurie J.C. FERON",
+      "ferrure": "D4",
+      "musique_pmu": "0a9a2a3a7a7a2a1a1aDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 103895.0,
+      "nom": "LAKARA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "LOGAN JIEL-QUILEA JIEL-VILLAGE MYSTIC",
+      "driver_jockey": "G. TUGEND",
+      "entraineur": "R. MOURICE",
+      "proprietaire": "Ecurie Romuald MOURICE",
+      "ferrure": "D4",
+      "musique_pmu": "8aDa7aDa3a4a5a5a4aDa",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 107900.0,
+      "nom": "LOGAN JIEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "MIDNIGHT EXPRESS-VIVOLTA JET-EXPRESS JET",
+      "driver_jockey": "N. ENSCH",
+      "entraineur": "N. ENSCH",
+      "proprietaire": "Ecurie Jean-Pierre MICHOLET",
+      "musique_pmu": "Da1a4a4a2a3a3aDa4a4a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 108000.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "nom": "MIDNIGHT EXPRESS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "LORKY RED-FRANCA MARIA SLY-DROLE DE JET",
+      "driver_jockey": "L. GOETZ",
+      "entraineur": "B. GOETZ",
+      "proprietaire": "P. BREVUNE",
+      "ferrure": "D4",
+      "musique_pmu": "7a8a1a7a6a1a2a9a1a5a",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 108500.0,
+      "nom": "LORKY RED",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "LUTECIA ELLIS-TERRA AMATA-BOOSTER WINNER",
+      "driver_jockey": "R. BOUVIER",
+      "entraineur": "B. GOETZ",
+      "proprietaire": "D. BENCHETRIT",
+      "musique_pmu": "1a1aDa1a2a8a3a6m5a2a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 131965.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "nom": "LUTECIA ELLIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "LOVER MAUZUN-FREGATE MAUZUN-ROYAL DREAM",
+      "driver_jockey": "H. CHAUVE-LAFFAY",
+      "entraineur": "H. CHAUVE-LAFFAY",
+      "proprietaire": "Ecurie Hervé CHAUVE-LAFFAY",
+      "ferrure": "DP",
+      "musique_pmu": "3a1aAa2a3a3a3a5a5aDa",
+      "sexe": "Hongre",
+      "age_ans": 5,
+      "gains_euros": 141720.0,
+      "nom": "LOVER MAUZUN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "LARA CROFT-DRYADE-UN MEC D'HERIPRE",
+      "driver_jockey": "TH. BRIAND",
+      "entraineur": "T. LE BELLER",
+      "proprietaire": "Ecurie Tony LE BELLER",
+      "ferrure": "D4",
+      "musique_pmu": "7m9a7a6a2a(25)4aDa2a4a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 142415.0,
+      "nom": "LARA CROFT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+        "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026/R5/C7/participants",
+          "capture_utc": "2026-12-12T05:01:32.956578+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
