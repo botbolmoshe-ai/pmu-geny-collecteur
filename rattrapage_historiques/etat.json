@@ -41769,9 +41769,9 @@
         "PMU:2026-11-14_R3C2"
       ],
       "engagement": "2026-11-14_R3C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "numero": "10",
       "numero_reconcilie_depuis_snapshot": true,
       "engagement_prioritaire": "2026-11-14_R3C2",
@@ -41785,16 +41785,19 @@
       "geny": {
         "id": "2876327",
         "nom": "Night of Carless",
-        "url_geny": "https://www.geny.com/cheval/2876327-night-of-carless/course/1698475",
+        "url_geny": "https://www.geny.com/cheval/2876327-night-of-carless",
         "preuve": "LIENS_COURSE_GENY",
         "nationalite_geny": null,
         "nom_pmu": "NIGHT OF CARLESS"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "prochain_essai_utc": "2026-12-12T10:27:32.107355+00:00",
       "cible_equivalente_a": "contexte:e5b430b88d99ffcbb141745a",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:e5b430b88d99ffcbb141745a"
+      "autre_contexte_meme_nom": "contexte:e5b430b88d99ffcbb141745a",
+      "rattrapage_complet_au_utc": "2026-12-12T23:22:20.251907+00:00",
+      "historique_complet_au_utc": "2026-12-12T23:22:20.251907+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:8763d70391b0d75f8ced2458": {
       "nom": "MALICE BLEUE",
@@ -65660,7 +65663,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C2",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C2",
@@ -65702,7 +65705,32 @@
       "nombre_performances": 12,
       "nombre_annonce_geny": 12,
       "derniere_performance_date": "2026-11-14",
-      "format_structure_geny": true
+      "format_structure_geny": true,
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 12,
+          "cellules_actualisees": 0,
+          "lignes_source": 12,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 12,
+            "lignes_avant": 108723,
+            "cles_avant": 108723,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 10873,
+            "import_initial_explicite": false,
+            "lignes_attendues": 108735,
+            "lignes_apres": 108735,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-12T23:23:17.685537+00:00",
+      "rattrapage_complet_au_utc": "2026-12-12T23:22:20.251907+00:00",
+      "ajouts_confirmes": 12
     },
     "contexte:43232fd5c28f45f7d9f38e62": {
       "nom": "MALICE BLEUE",
@@ -126918,12 +126946,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2525,
-    "cibles_restantes": 59,
+    "cibles_completees": 2527,
+    "cibles_restantes": 57,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 41,
+    "travaux_distincts_restants": 40,
     "historiques_ferrures_a_completer": 2,
-    "carrieres_distinctes_a_completer": 39,
+    "carrieres_distinctes_a_completer": 38,
     "identifiants_sans_carriere_complete": 37,
     "contextes_distincts_sans_identifiant": 1,
     "noms_distincts_sans_identifiant": 1,
@@ -126931,8 +126959,8 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 29774,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 29786,
     "tentatives_collecte": 1,
     "captures_validees": 1,
     "captures_partielles": 0,
@@ -126940,7 +126968,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-12T23:21:50.519154+00:00",
-  "maj_utc": "2026-12-12T23:22:23.476531+00:00",
+  "maj_utc": "2026-12-12T23:23:17.712258+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -129064,11 +129092,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-12T23:21:50.519154+00:00",
-    "controle_utc": "2026-12-12T23:22:23.476531+00:00",
+    "controle_utc": "2026-12-12T23:23:17.712258+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
-    "chevaux_confirmes_sheets": 0,
-    "performances_ajoutees_et_confirmees_sheets": 0,
+    "chevaux_confirmes_sheets": 1,
+    "performances_ajoutees_et_confirmees_sheets": 12,
     "requetes_http_geny": 1,
     "requetes_geny_par_ressource": {
       "document": 1
@@ -129078,8 +129106,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 0.59,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 109.23,
-    "carrieres_publiees_par_heure_cycle": 0.0,
+    "carrieres_validees_par_heure_cycle": 41.29,
+    "carrieres_publiees_par_heure_cycle": 41.29,
     "refus_geny": {
       "403": 0,
       "429": 0
