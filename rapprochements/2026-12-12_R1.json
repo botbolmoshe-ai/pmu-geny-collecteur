@@ -8,13 +8,11 @@
   "inventaire_pmu_verifie": true,
   "declenchement_utc": "2026-12-12T17:40:17.276588+00:00",
   "retard_declenchement_secondes": 17.276588,
-  "dernier_demarrage_utc": "2026-12-12T19:01:24.339121+00:00",
-  "fin_utc": "2026-12-12T19:01:25.564939+00:00",
-  "statut": "INCOMPLET",
-  "arrivees_a_reprendre": [
-    "R1C8"
-  ],
-  "prochaine_reprise_utc": "2026-12-12T19:05:00+00:00",
+  "dernier_demarrage_utc": "2026-12-12T19:05:43.714638+00:00",
+  "fin_utc": "2026-12-12T19:05:45.073646+00:00",
+  "statut": "COMPLET",
+  "arrivees_a_reprendre": [],
+  "prochaine_reprise_utc": null,
   "courses": {
     "R1C1": {
       "statut": "ARRIVEE_OFFICIELLE",
@@ -5663,11 +5661,1085 @@
       "lecture_sheets_utc": "2026-12-12T17:41:17.626059+00:00"
     },
     "R1C8": {
-      "statut": "ARRIVEE_NON_VERIFIEE",
-      "rapproche_utc": null,
-      "podium": null,
+      "statut": "ARRIVEE_OFFICIELLE",
+      "rapproche_utc": "2026-12-12T19:05:45.073629+00:00",
+      "podium": [
+        15,
+        10,
+        5,
+        12
+      ],
       "top3_attendu": true,
-      "scores": {},
+      "scores": {
+        "H4_direct": {
+          "hits_top3": 0,
+          "sha256": "36e07e653495277bec8ff2edd9223697a9dab3aac01e7e4f1f0324bf63a6074c",
+          "numeros": [
+            7,
+            9,
+            6
+          ],
+          "calcul_utc": "2026-12-12T06:28:20.707540+00:00",
+          "statut_modele": "COMPLET",
+          "diagnostic": {
+            "troisieme": 6,
+            "ecarts": [
+              {
+                "numero": 7,
+                "nom": "GOGGIA",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 1,
+                "rang_pmu": 10,
+                "ecart_score_au_3e": 0.7,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    4.0421,
+                    3.3421
+                  ]
+                }
+              },
+              {
+                "numero": 9,
+                "nom": "PEGGY BOKO",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 2,
+                "rang_pmu": 6,
+                "ecart_score_au_3e": 0.0211,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    3.3632,
+                    3.3421
+                  ]
+                }
+              },
+              {
+                "numero": 6,
+                "nom": "GEBER'S DREAM",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 3,
+                "rang_pmu": 8,
+                "ecart_score_au_3e": 0.0,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {}
+              },
+              {
+                "numero": 15,
+                "nom": "MAGIC NIGHT",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 11,
+                "rang_pmu": 1,
+                "ecart_score_au_3e": -1.9142,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "source de forme": [
+                    "PMU+GENY_CONTEXTUEL",
+                    "PMU_MUSIQUE_SEULE"
+                  ],
+                  "score de forme PMU": [
+                    0.9211,
+                    3.3421
+                  ],
+                  "score de forme Geny": [
+                    1.5737,
+                    null
+                  ],
+                  "poids Geny dans le Direct": [
+                    0.7,
+                    0.0
+                  ],
+                  "sorties Geny exploitables": [
+                    10,
+                    0
+                  ],
+                  "sorties à distance proche": [
+                    6,
+                    0
+                  ],
+                  "ferrures comparées": [
+                    10,
+                    0
+                  ]
+                }
+              },
+              {
+                "numero": 10,
+                "nom": "MIDWAY LADY",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 13,
+                "rang_pmu": 2,
+                "ecart_score_au_3e": -2.1553,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "source de forme": [
+                    "PMU+GENY_CONTEXTUEL",
+                    "PMU_MUSIQUE_SEULE"
+                  ],
+                  "score de forme PMU": [
+                    0.8902,
+                    3.3421
+                  ],
+                  "score de forme Geny": [
+                    1.3139,
+                    null
+                  ],
+                  "poids Geny dans le Direct": [
+                    0.7,
+                    0.0
+                  ],
+                  "sorties Geny exploitables": [
+                    8,
+                    0
+                  ],
+                  "sorties à distance proche": [
+                    4,
+                    0
+                  ],
+                  "ferrures comparées": [
+                    8,
+                    0
+                  ]
+                }
+              },
+              {
+                "numero": 5,
+                "nom": "MYSTERY QUEEN",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 14,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -2.9947,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    0.3474,
+                    3.3421
+                  ]
+                }
+              },
+              {
+                "numero": 12,
+                "nom": "BONSSE GARDE",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 5,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -0.2184,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    3.0737,
+                    3.3421
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "H4_ml": {
+          "hits_top3": 0,
+          "sha256": "783c12b9eab6227c2370d5b6bf4c6d549a363b18e24b13812fc6e7421ee8a3e7",
+          "numeros": [
+            13,
+            7,
+            9
+          ],
+          "calcul_utc": "2026-12-12T06:28:21.850971+00:00",
+          "statut_modele": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
+          "diagnostic": {
+            "troisieme": 9,
+            "ecarts": [
+              {
+                "numero": 13,
+                "nom": "MADRID HAUFOR",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 1,
+                "rang_pmu": 5,
+                "ecart_score_au_3e": 0.18124,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    1.75,
+                    null
+                  ],
+                  "forme PMU": [
+                    2.8842,
+                    3.3632
+                  ],
+                  "disqualifications sur 120 j": [
+                    0,
+                    null
+                  ],
+                  "forme avec cette ferrure": [
+                    2.5253,
+                    null
+                  ],
+                  "taux podium à la distance": [
+                    0.5,
+                    null
+                  ]
+                }
+              },
+              {
+                "numero": 7,
+                "nom": "GOGGIA",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 2,
+                "rang_pmu": 10,
+                "ecart_score_au_3e": 0.0547,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme PMU": [
+                    4.0421,
+                    3.3632
+                  ]
+                }
+              },
+              {
+                "numero": 9,
+                "nom": "PEGGY BOKO",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 3,
+                "rang_pmu": 6,
+                "ecart_score_au_3e": 0.0,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {}
+              },
+              {
+                "numero": 15,
+                "nom": "MAGIC NIGHT",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 13,
+                "rang_pmu": 1,
+                "ecart_score_au_3e": -0.30391,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    2.5,
+                    null
+                  ],
+                  "forme PMU": [
+                    0.9211,
+                    3.3632
+                  ],
+                  "disqualifications sur 120 j": [
+                    1,
+                    null
+                  ],
+                  "forme avec cette ferrure": [
+                    1.5737,
+                    null
+                  ],
+                  "taux podium à la distance": [
+                    0.5625,
+                    null
+                  ]
+                }
+              },
+              {
+                "numero": 10,
+                "nom": "MIDWAY LADY",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 11,
+                "rang_pmu": 2,
+                "ecart_score_au_3e": -0.21622,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    0.0,
+                    null
+                  ],
+                  "forme PMU": [
+                    0.8902,
+                    3.3632
+                  ],
+                  "disqualifications sur 120 j": [
+                    0,
+                    null
+                  ],
+                  "forme avec cette ferrure": [
+                    1.3139,
+                    null
+                  ],
+                  "taux podium à la distance": [
+                    0.4,
+                    null
+                  ]
+                }
+              },
+              {
+                "numero": 5,
+                "nom": "MYSTERY QUEEN",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 12,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -0.27102,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme PMU": [
+                    0.3474,
+                    3.3632
+                  ]
+                }
+              },
+              {
+                "numero": 12,
+                "nom": "BONSSE GARDE",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 4,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -0.0322,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme PMU": [
+                    3.0737,
+                    3.3632
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "H3_direct": {
+          "hits_top3": 0,
+          "sha256": "a0a77ffb57f89f9668fc9e0f5bb4a60f17551929b63a837aecc8551ceab6d380",
+          "numeros": [
+            7,
+            9,
+            6
+          ],
+          "calcul_utc": "2026-12-12T07:28:22.056788+00:00",
+          "statut_modele": "COMPLET",
+          "diagnostic": {
+            "troisieme": 6,
+            "ecarts": [
+              {
+                "numero": 7,
+                "nom": "GOGGIA",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 1,
+                "rang_pmu": 10,
+                "ecart_score_au_3e": 0.7,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    4.0421,
+                    3.3421
+                  ]
+                }
+              },
+              {
+                "numero": 9,
+                "nom": "PEGGY BOKO",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 2,
+                "rang_pmu": 6,
+                "ecart_score_au_3e": 0.0211,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    3.3632,
+                    3.3421
+                  ]
+                }
+              },
+              {
+                "numero": 6,
+                "nom": "GEBER'S DREAM",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 3,
+                "rang_pmu": 8,
+                "ecart_score_au_3e": 0.0,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {}
+              },
+              {
+                "numero": 15,
+                "nom": "MAGIC NIGHT",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 11,
+                "rang_pmu": 1,
+                "ecart_score_au_3e": -1.9142,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "source de forme": [
+                    "PMU+GENY_CONTEXTUEL",
+                    "PMU_MUSIQUE_SEULE"
+                  ],
+                  "score de forme PMU": [
+                    0.9211,
+                    3.3421
+                  ],
+                  "score de forme Geny": [
+                    1.5737,
+                    null
+                  ],
+                  "poids Geny dans le Direct": [
+                    0.7,
+                    0.0
+                  ],
+                  "sorties Geny exploitables": [
+                    10,
+                    0
+                  ],
+                  "sorties à distance proche": [
+                    6,
+                    0
+                  ],
+                  "ferrures comparées": [
+                    10,
+                    0
+                  ]
+                }
+              },
+              {
+                "numero": 10,
+                "nom": "MIDWAY LADY",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 13,
+                "rang_pmu": 2,
+                "ecart_score_au_3e": -2.1553,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "source de forme": [
+                    "PMU+GENY_CONTEXTUEL",
+                    "PMU_MUSIQUE_SEULE"
+                  ],
+                  "score de forme PMU": [
+                    0.8902,
+                    3.3421
+                  ],
+                  "score de forme Geny": [
+                    1.3139,
+                    null
+                  ],
+                  "poids Geny dans le Direct": [
+                    0.7,
+                    0.0
+                  ],
+                  "sorties Geny exploitables": [
+                    8,
+                    0
+                  ],
+                  "sorties à distance proche": [
+                    4,
+                    0
+                  ],
+                  "ferrures comparées": [
+                    8,
+                    0
+                  ]
+                }
+              },
+              {
+                "numero": 5,
+                "nom": "MYSTERY QUEEN",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 14,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -2.9947,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    0.3474,
+                    3.3421
+                  ]
+                }
+              },
+              {
+                "numero": 12,
+                "nom": "BONSSE GARDE",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 5,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -0.2184,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    3.0737,
+                    3.3421
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "H3_ml": {
+          "hits_top3": 0,
+          "sha256": "4d9f558a347b0b9b89fb1c123d4f406d05136f6f9d36efb7fe92bd05cd2c60be",
+          "numeros": [
+            13,
+            7,
+            9
+          ],
+          "calcul_utc": "2026-12-12T07:28:23.049409+00:00",
+          "statut_modele": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
+          "diagnostic": {
+            "troisieme": 9,
+            "ecarts": [
+              {
+                "numero": 13,
+                "nom": "MADRID HAUFOR",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 1,
+                "rang_pmu": 5,
+                "ecart_score_au_3e": 0.18124,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    1.75,
+                    null
+                  ],
+                  "forme PMU": [
+                    2.8842,
+                    3.3632
+                  ],
+                  "disqualifications sur 120 j": [
+                    0,
+                    null
+                  ],
+                  "forme avec cette ferrure": [
+                    2.5253,
+                    null
+                  ],
+                  "taux podium à la distance": [
+                    0.5,
+                    null
+                  ]
+                }
+              },
+              {
+                "numero": 7,
+                "nom": "GOGGIA",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 2,
+                "rang_pmu": 10,
+                "ecart_score_au_3e": 0.0547,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme PMU": [
+                    4.0421,
+                    3.3632
+                  ]
+                }
+              },
+              {
+                "numero": 9,
+                "nom": "PEGGY BOKO",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 3,
+                "rang_pmu": 6,
+                "ecart_score_au_3e": 0.0,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {}
+              },
+              {
+                "numero": 15,
+                "nom": "MAGIC NIGHT",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 13,
+                "rang_pmu": 1,
+                "ecart_score_au_3e": -0.30391,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    2.5,
+                    null
+                  ],
+                  "forme PMU": [
+                    0.9211,
+                    3.3632
+                  ],
+                  "disqualifications sur 120 j": [
+                    1,
+                    null
+                  ],
+                  "forme avec cette ferrure": [
+                    1.5737,
+                    null
+                  ],
+                  "taux podium à la distance": [
+                    0.5625,
+                    null
+                  ]
+                }
+              },
+              {
+                "numero": 10,
+                "nom": "MIDWAY LADY",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 11,
+                "rang_pmu": 2,
+                "ecart_score_au_3e": -0.21622,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    0.0,
+                    null
+                  ],
+                  "forme PMU": [
+                    0.8902,
+                    3.3632
+                  ],
+                  "disqualifications sur 120 j": [
+                    0,
+                    null
+                  ],
+                  "forme avec cette ferrure": [
+                    1.3139,
+                    null
+                  ],
+                  "taux podium à la distance": [
+                    0.4,
+                    null
+                  ]
+                }
+              },
+              {
+                "numero": 5,
+                "nom": "MYSTERY QUEEN",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 12,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -0.27102,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme PMU": [
+                    0.3474,
+                    3.3632
+                  ]
+                }
+              },
+              {
+                "numero": 12,
+                "nom": "BONSSE GARDE",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 4,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -0.0322,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme PMU": [
+                    3.0737,
+                    3.3632
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "H2_direct": {
+          "hits_top3": 0,
+          "sha256": "36b3582cf8c96f11784c5fd7b2e101782475bbc2aa509d0f21c6ed497de7ba79",
+          "numeros": [
+            7,
+            9,
+            6
+          ],
+          "calcul_utc": "2026-12-12T08:28:17.948999+00:00",
+          "statut_modele": "COMPLET",
+          "diagnostic": {
+            "troisieme": 6,
+            "ecarts": [
+              {
+                "numero": 7,
+                "nom": "GOGGIA",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 1,
+                "rang_pmu": 10,
+                "ecart_score_au_3e": 0.7,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    4.0421,
+                    3.3421
+                  ]
+                }
+              },
+              {
+                "numero": 9,
+                "nom": "PEGGY BOKO",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 2,
+                "rang_pmu": 6,
+                "ecart_score_au_3e": 0.0211,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    3.3632,
+                    3.3421
+                  ]
+                }
+              },
+              {
+                "numero": 6,
+                "nom": "GEBER'S DREAM",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 3,
+                "rang_pmu": 8,
+                "ecart_score_au_3e": 0.0,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {}
+              },
+              {
+                "numero": 15,
+                "nom": "MAGIC NIGHT",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 11,
+                "rang_pmu": 1,
+                "ecart_score_au_3e": -1.9142,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "source de forme": [
+                    "PMU+GENY_CONTEXTUEL",
+                    "PMU_MUSIQUE_SEULE"
+                  ],
+                  "score de forme PMU": [
+                    0.9211,
+                    3.3421
+                  ],
+                  "score de forme Geny": [
+                    1.5737,
+                    null
+                  ],
+                  "poids Geny dans le Direct": [
+                    0.7,
+                    0.0
+                  ],
+                  "sorties Geny exploitables": [
+                    10,
+                    0
+                  ],
+                  "sorties à distance proche": [
+                    6,
+                    0
+                  ],
+                  "ferrures comparées": [
+                    10,
+                    0
+                  ]
+                }
+              },
+              {
+                "numero": 10,
+                "nom": "MIDWAY LADY",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 13,
+                "rang_pmu": 2,
+                "ecart_score_au_3e": -2.1553,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "source de forme": [
+                    "PMU+GENY_CONTEXTUEL",
+                    "PMU_MUSIQUE_SEULE"
+                  ],
+                  "score de forme PMU": [
+                    0.8902,
+                    3.3421
+                  ],
+                  "score de forme Geny": [
+                    1.3139,
+                    null
+                  ],
+                  "poids Geny dans le Direct": [
+                    0.7,
+                    0.0
+                  ],
+                  "sorties Geny exploitables": [
+                    8,
+                    0
+                  ],
+                  "sorties à distance proche": [
+                    4,
+                    0
+                  ],
+                  "ferrures comparées": [
+                    8,
+                    0
+                  ]
+                }
+              },
+              {
+                "numero": 5,
+                "nom": "MYSTERY QUEEN",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 14,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -2.9947,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    0.3474,
+                    3.3421
+                  ]
+                }
+              },
+              {
+                "numero": 12,
+                "nom": "BONSSE GARDE",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 5,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -0.2184,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU_MUSIQUE_SEULE",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    3.0737,
+                    3.3421
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "H2_ml": {
+          "hits_top3": 0,
+          "sha256": "296ffedc1d6481750485fe7eaaeae8e400963858548b4326b31c80bd1d6d1b68",
+          "numeros": [
+            13,
+            7,
+            9
+          ],
+          "calcul_utc": "2026-12-12T08:28:19.037587+00:00",
+          "statut_modele": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
+          "diagnostic": {
+            "troisieme": 9,
+            "ecarts": [
+              {
+                "numero": 13,
+                "nom": "MADRID HAUFOR",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 1,
+                "rang_pmu": 5,
+                "ecart_score_au_3e": 0.17968,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    1.75,
+                    null
+                  ],
+                  "forme PMU": [
+                    2.8842,
+                    3.3632
+                  ],
+                  "disqualifications sur 120 j": [
+                    0,
+                    null
+                  ],
+                  "forme avec cette ferrure": [
+                    2.5253,
+                    null
+                  ],
+                  "taux podium à la distance": [
+                    0.5,
+                    null
+                  ]
+                }
+              },
+              {
+                "numero": 7,
+                "nom": "GOGGIA",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 2,
+                "rang_pmu": 10,
+                "ecart_score_au_3e": 0.05431,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme PMU": [
+                    4.0421,
+                    3.3632
+                  ]
+                }
+              },
+              {
+                "numero": 9,
+                "nom": "PEGGY BOKO",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 3,
+                "rang_pmu": 6,
+                "ecart_score_au_3e": 0.0,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {}
+              },
+              {
+                "numero": 15,
+                "nom": "MAGIC NIGHT",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 13,
+                "rang_pmu": 1,
+                "ecart_score_au_3e": -0.303,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    2.5,
+                    null
+                  ],
+                  "forme PMU": [
+                    0.9211,
+                    3.3632
+                  ],
+                  "disqualifications sur 120 j": [
+                    1,
+                    null
+                  ],
+                  "forme avec cette ferrure": [
+                    1.5737,
+                    null
+                  ],
+                  "taux podium à la distance": [
+                    0.5625,
+                    null
+                  ]
+                }
+              },
+              {
+                "numero": 10,
+                "nom": "MIDWAY LADY",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 11,
+                "rang_pmu": 2,
+                "ecart_score_au_3e": -0.21536,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    0.0,
+                    null
+                  ],
+                  "forme PMU": [
+                    0.8902,
+                    3.3632
+                  ],
+                  "disqualifications sur 120 j": [
+                    0,
+                    null
+                  ],
+                  "forme avec cette ferrure": [
+                    1.3139,
+                    null
+                  ],
+                  "taux podium à la distance": [
+                    0.4,
+                    null
+                  ]
+                }
+              },
+              {
+                "numero": 5,
+                "nom": "MYSTERY QUEEN",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 12,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -0.2701,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme PMU": [
+                    0.3474,
+                    3.3632
+                  ]
+                }
+              },
+              {
+                "numero": 12,
+                "nom": "BONSSE GARDE",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 4,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -0.032,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme PMU": [
+                    3.0737,
+                    3.3632
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
       "rejets": {}
     },
     "R1C9": {
@@ -6059,35 +7131,34 @@
   },
   "performances": {
     "H4_direct": {
-      "courses": 8,
-      "moyenne_sur_3": 0.875,
+      "courses": 9,
+      "moyenne_sur_3": 0.7777777777777778,
       "exact_3_sur_3": 0
     },
     "H4_ml": {
-      "courses": 8,
-      "moyenne_sur_3": 0.875,
+      "courses": 9,
+      "moyenne_sur_3": 0.7777777777777778,
       "exact_3_sur_3": 0
     },
     "H3_direct": {
-      "courses": 8,
-      "moyenne_sur_3": 0.875,
+      "courses": 9,
+      "moyenne_sur_3": 0.7777777777777778,
       "exact_3_sur_3": 0
     },
     "H3_ml": {
-      "courses": 8,
-      "moyenne_sur_3": 1.0,
+      "courses": 9,
+      "moyenne_sur_3": 0.8888888888888888,
       "exact_3_sur_3": 0
     },
     "H2_direct": {
-      "courses": 8,
-      "moyenne_sur_3": 0.875,
+      "courses": 9,
+      "moyenne_sur_3": 0.7777777777777778,
       "exact_3_sur_3": 0
     },
     "H2_ml": {
-      "courses": 8,
-      "moyenne_sur_3": 1.0,
+      "courses": 9,
+      "moyenne_sur_3": 0.8888888888888888,
       "exact_3_sur_3": 0
     }
-  },
-  "publication_sheets_utc": "2026-12-12T19:02:08.084781+00:00"
+  }
 }
