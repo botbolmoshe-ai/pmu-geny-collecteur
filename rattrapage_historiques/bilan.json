@@ -51,7 +51,7 @@
     "captures_ignorees": 8
   },
   "passage_utc": "2026-12-12T02:27:37.027792+00:00",
-  "maj_utc": "2026-12-12T02:28:08.650552+00:00",
+  "maj_utc": "2026-12-12T02:28:13.562926+00:00",
   "statut": "PARTIEL_REPRENABLE",
   "priorite_collecte": "STOCK_NOCTURNE",
   "sync_kpi": "A_REPRENDRE",
@@ -72,29 +72,32 @@
     "identites_a_verifier": 0,
     "synchronisations_en_attente": 0,
     "ajouts_confirmes": 29681,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0
+    "collectes_rejetees": 1
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-12T02:27:37.027792+00:00",
-    "controle_utc": "2026-12-12T02:28:08.650552+00:00",
+    "controle_utc": "2026-12-12T02:28:13.562926+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 2,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "script": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 63,
+    "duree_acces_geny_secondes": 1.67,
+    "refus_sans_validation": 64,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -105,7 +108,7 @@
     "avis_geny_tentes": 0,
     "avis_geny_collectes": 0,
     "avis_geny_courses": {},
-    "prochain_acces_geny_utc": null
+    "prochain_acces_geny_utc": "2026-12-12T02:48:13.370183+00:00"
   },
   "lignes_historique_initiales": 15484,
   "dernier_controle_inventaire": {
@@ -176,14 +179,14 @@
     "nouvelle_alerte": false
   },
   "cooldown_geny": {
-    "controle_utc": "2026-12-12T02:28:08.765299+00:00",
+    "controle_utc": "2026-12-12T02:28:13.676716+00:00",
     "dernier_incident": {
-      "utc": "2026-12-12T02:06:15.632284+00:00",
+      "utc": "2026-12-12T02:28:13.370183+00:00",
       "code": "403"
     },
-    "echeance_utc": "2026-12-12T02:26:15.632284+00:00",
-    "actif": false,
-    "etat": "EXPIRE"
+    "echeance_utc": "2026-12-12T02:48:13.370183+00:00",
+    "actif": true,
+    "etat": "ACTIF"
   },
   "derniere_ecriture_controlee": {
     "sync_utc": "2026-12-09T20:59:15.984187+00:00",
