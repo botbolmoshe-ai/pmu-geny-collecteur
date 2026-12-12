@@ -1,0 +1,24 @@
+name: Essai isolé Geny R1C1
+on:
+  push:
+    branches: ['essai/geny-r1c1-20261213']
+    paths: ['experiments/geny_r1c1.py', '.github/workflows/essai-geny-r1c1.yml']
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: experiments
+      - name: Comparer les fiches publiques du 13 décembre aux résultats locaux
+        run: python3 -I experiments/geny_r1c1.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: controle-geny-r1c1
+          path: rapport/controle.json
+          retention-days: 7
