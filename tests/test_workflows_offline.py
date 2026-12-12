@@ -10,6 +10,16 @@ import yaml
 
 
 class WorkflowSyntaxTests(unittest.TestCase):
+    def test_syntaxe_bash_sans_execution(self):
+        for path in (Path(__file__).resolve().parents[1] / '.github/workflows').glob('*.yml'):
+            for job in yaml.safe_load(path.read_text()).get('jobs', {}).values():
+                for step in job.get('steps', []):
+                    if 'run' in step and step.get('shell', 'bash') == 'bash':
+                        with self.subTest(workflow=path.name, step=step.get('name')):
+                            script = re.sub(r'\$\{\{.*?\}\}', 'valeur', step['run'])
+                            result = subprocess.run(['bash', '-n'], input=script, text=True, capture_output=True)
+                            self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_python_embarque_compile_sans_execution(self):
         total = 0
         for path in (Path(__file__).resolve().parents[1] / '.github/workflows').glob('*.yml'):
@@ -107,6 +117,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
         workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
         configs = [yaml.load(path.read_text(), Loader=yaml.BaseLoader) for path in workflows.glob('*.yml')]
         self.assertEqual({config['name'] for config in configs}, {
+            'Avis avant départ',
             '01 — PMU Production', '02 — Geny Collecte incrémentale', '03 — Geny Rattrapage global',
             '04 — Validation moteur PMU', '05 — Validation TROT Analytics', 'Validation ML trot attelé',
         })
@@ -140,7 +151,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
         acquisition = next(s for s in collecter['steps'] if '--acquisition-seule' in s.get('run', ''))
         self.assertNotIn('GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON', acquisition['env'])
         index_geny = next(s for s in collecter['steps'] if 'pmu_geny.index_programmes_geny' in s.get('run', ''))
-        self.assertGreater(collecter['steps'].index(index_geny), collecter['steps'].index(acquisition))
+        self.assertLess(collecter['steps'].index(index_geny), collecter['steps'].index(acquisition))
         self.assertIn('--respecter-jalons', index_geny['run'])
         self.assertTrue(any('--publication-seule' in step.get('run', '') for step in publier['steps']))
         self.assertEqual(pmu['permissions']['actions'], 'read')

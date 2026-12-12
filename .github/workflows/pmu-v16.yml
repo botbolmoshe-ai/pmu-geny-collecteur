@@ -84,6 +84,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 9d18dda184b98939369b9e74b457414964165512 # refonte/collecte-geny-simplifiee
           sparse-checkout: |
             pmu_geny
             dashboard/trot_analytics
@@ -108,8 +109,6 @@ jobs:
       cancel-in-progress: false
       queue: max
     env:
-      ZETURF_PILOTE_ACTIF: ${{ vars.ZETURF_PILOTE_ACTIF || 'true' }}
-      ZETURF_COLLECTE_AUTORISEE: ${{ vars.ZETURF_COLLECTE_AUTORISEE || 'false' }}
       IPR_SHADOW_ENABLED: ${{ vars.IPR_SHADOW_ENABLED || 'true' }}
     steps:
       - name: Réserver la nuit à W03
@@ -128,6 +127,7 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.fenetre.outputs.active == 'true'
         with:
+          ref: 9d18dda184b98939369b9e74b457414964165512 # refonte/collecte-geny-simplifiee
           fetch-depth: 1
           persist-credentials: true
       - uses: actions/setup-python@v5
