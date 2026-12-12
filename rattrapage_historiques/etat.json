@@ -41277,7 +41277,7 @@
         "PMU:2026-11-14_R3C2"
       ],
       "engagement": "2026-11-14_R3C2",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "numero": "1",
@@ -41318,7 +41318,32 @@
       "nombre_performances": 19,
       "nombre_annonce_geny": 19,
       "derniere_performance_date": "2026-12-12",
-      "format_structure_geny": true
+      "format_structure_geny": true,
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 19,
+          "cellules_actualisees": 0,
+          "lignes_source": 20,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 19,
+            "lignes_avant": 108689,
+            "cles_avant": 108689,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 10869,
+            "import_initial_explicite": false,
+            "lignes_attendues": 108708,
+            "lignes_apres": 108708,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-12T23:14:49.336496+00:00",
+      "rattrapage_complet_au_utc": "2026-12-12T23:13:57.489587+00:00",
+      "ajouts_confirmes": 19
     },
     "contexte:daa10addd4afe7903c914bd6": {
       "nom": "NUMERO DE LAUMONT",
@@ -65119,9 +65144,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C2",
       "numero": "1",
       "numero_reconcilie_depuis_snapshot": true,
@@ -65136,16 +65161,19 @@
       "geny": {
         "id": "2876527",
         "nom": "Nolann des Agets",
-        "url_geny": "https://www.geny.com/cheval/2876527-nolann-des-agets/course/1698475",
+        "url_geny": "https://www.geny.com/cheval/2876527-nolann-des-agets",
         "preuve": "LIENS_COURSE_GENY",
         "nationalite_geny": null,
         "nom_pmu": "NOLANN DES AGETS"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "prochain_essai_utc": "2026-12-12T09:22:42.394303+00:00",
       "cible_equivalente_a": "contexte:9c805e0d3bb9ad4201055e8b",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:9c805e0d3bb9ad4201055e8b"
+      "autre_contexte_meme_nom": "contexte:9c805e0d3bb9ad4201055e8b",
+      "rattrapage_complet_au_utc": "2026-12-12T23:13:57.489587+00:00",
+      "historique_complet_au_utc": "2026-12-12T23:13:57.489587+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:561ea93b01698416de5a91fe": {
       "nom": "NUMERO DE LAUMONT",
@@ -126816,12 +126844,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2519,
-    "cibles_restantes": 65,
+    "cibles_completees": 2521,
+    "cibles_restantes": 63,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 44,
+    "travaux_distincts_restants": 43,
     "historiques_ferrures_a_completer": 2,
-    "carrieres_distinctes_a_completer": 42,
+    "carrieres_distinctes_a_completer": 41,
     "identifiants_sans_carriere_complete": 40,
     "contextes_distincts_sans_identifiant": 1,
     "noms_distincts_sans_identifiant": 1,
@@ -126829,8 +126857,8 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 29740,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 29759,
     "tentatives_collecte": 12,
     "captures_validees": 6,
     "captures_partielles": 0,
@@ -126838,7 +126866,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-12T23:02:27.096458+00:00",
-  "maj_utc": "2026-12-12T23:14:00.440703+00:00",
+  "maj_utc": "2026-12-12T23:14:49.368304+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -128961,11 +128989,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-12T23:02:27.096458+00:00",
-    "controle_utc": "2026-12-12T23:14:00.440703+00:00",
+    "controle_utc": "2026-12-12T23:14:49.368304+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
-    "chevaux_confirmes_sheets": 5,
-    "performances_ajoutees_et_confirmees_sheets": 59,
+    "chevaux_confirmes_sheets": 6,
+    "performances_ajoutees_et_confirmees_sheets": 78,
     "requetes_http_geny": 12,
     "requetes_geny_par_ressource": {
       "document": 12
@@ -128975,8 +129003,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 5.71,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 31.15,
-    "carrieres_publiees_par_heure_cycle": 25.96,
+    "carrieres_validees_par_heure_cycle": 29.1,
+    "carrieres_publiees_par_heure_cycle": 29.1,
     "refus_geny": {
       "403": 0,
       "429": 0
