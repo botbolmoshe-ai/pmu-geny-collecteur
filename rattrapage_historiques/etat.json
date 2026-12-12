@@ -67535,14 +67535,14 @@
       "geny": {
         "id": "2577759",
         "nom": "Gys",
-        "url_geny": "https://www.geny.com/cheval/2577759-gys/course/1698470",
+        "url_geny": "https://www.geny.com/cheval/2577759-gys",
         "preuve": "LIENS_COURSE_GENY",
         "nationalite_geny": null,
         "nom_pmu": "GYS"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
       "nombre_performances_partielles": 112,
-      "prochain_essai_utc": "2026-12-09T11:00:07.225874+00:00",
+      "prochain_essai_utc": "2026-12-13T05:31:37.028581+00:00",
       "nombre_annonce_geny": 113,
       "motifs_incompletude": [
         "CHAMP_MANQUANT:classement:1"
@@ -67570,8 +67570,19 @@
         }
       },
       "sync_utc": "2026-12-09T05:00:57.026308+00:00",
-      "erreur": "",
-      "partant_course_passee": true
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "partant_course_passee": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-12T23:31:37.028597+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:110/113"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/contexte_4433ea09f16bc6b8c6a596e5/1797118296133654822/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698470/partants-pronostics"
+      }
     },
     "contexte:9037e255079b7836abbccdad": {
       "nom": "IMPULSE JULRY",
@@ -127241,7 +127252,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-12T23:21:50.519154+00:00",
-  "maj_utc": "2026-12-12T23:31:33.337512+00:00",
+  "maj_utc": "2026-12-12T23:31:37.066893+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -129365,22 +129376,22 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-12T23:21:50.519154+00:00",
-    "controle_utc": "2026-12-12T23:31:33.337512+00:00",
+    "controle_utc": "2026-12-12T23:31:37.066893+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "chevaux_confirmes_sheets": 9,
     "performances_ajoutees_et_confirmees_sheets": 211,
-    "requetes_http_geny": 9,
+    "requetes_http_geny": 10,
     "requetes_geny_par_ressource": {
-      "document": 9
+      "document": 10
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 5.48,
+    "duree_acces_geny_secondes": 6.37,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 43.24,
-    "carrieres_publiees_par_heure_cycle": 55.59,
+    "carrieres_validees_par_heure_cycle": 42.96,
+    "carrieres_publiees_par_heure_cycle": 55.24,
     "refus_geny": {
       "403": 0,
       "429": 0
