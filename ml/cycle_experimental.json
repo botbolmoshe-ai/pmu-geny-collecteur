@@ -1,25 +1,25 @@
 {
   "version_cycle": 1,
-  "empreinte_donnees": "bf4685951daf34596d09b51d2091d94c38ba9ef5bb5a9b7c0c576e102c8b7d38",
-  "execute_utc": "2026-12-12T19:06:46.138678+00:00",
+  "empreinte_donnees": "e7557dffe61a68edf0d9d37d9e4f7a6096f714336a69d2f5135fdc4068dd04a3",
+  "execute_utc": "2026-12-12T20:33:53.604121+00:00",
   "statut": "EXPERIMENTAL_NON_CALIBRE_NON_DEPLOYE",
-  "courses_admissibles": 470,
-  "lignes_admissibles": 6328,
+  "courses_admissibles": 471,
+  "lignes_admissibles": 6344,
   "promotion_production": false,
-  "rapport": "ml/experiences/automatique-bf4685951daf34596d09/rapport.json",
+  "rapport": "ml/experiences/automatique-e7557dffe61a68edf0d9/rapport.json",
   "validation_day": "2026-12-11",
   "test_day": "2026-12-12",
   "modele": "gradient_boosting",
   "test_ml": {
-    "courses": 15,
-    "chevaux_retrouves": 16,
-    "moyenne": 1.0666666666666667,
-    "au_moins_2_sur_3": 4,
+    "courses": 16,
+    "chevaux_retrouves": 18,
+    "moyenne": 1.125,
+    "au_moins_2_sur_3": 5,
     "exact_3_sur_3": 0,
     "distribution": {
       "0": 3,
       "1": 8,
-      "2": 4
+      "2": 5
     },
     "hits_par_course": {
       "2026-12-12_R1C1": 1,
@@ -36,7 +36,8 @@
       "2026-12-12_R3C5": 2,
       "2026-12-12_R3C6": 1,
       "2026-12-12_R3C7": 1,
-      "2026-12-12_R3C8": 1
+      "2026-12-12_R3C8": 1,
+      "2026-12-12_R5C4": 2
     },
     "selections": {
       "2026-12-12_R1C1": [
@@ -113,15 +114,20 @@
         11,
         4,
         3
+      ],
+      "2026-12-12_R5C4": [
+        6,
+        5,
+        14
       ]
     }
   },
   "comparaison": {
-    "courses": 15,
-    "ecart_moyen": -0.13333333333333333,
+    "courses": 16,
+    "ecart_moyen": -0.0625,
     "ic95_bootstrap_par_course": [
-      -0.4666666666666667,
-      0.2
+      -0.4375,
+      0.3125
     ]
   },
   "decoupage": {
@@ -138,10 +144,10 @@
       "dernier_depart": "2026-12-11T19:50:00+01:00"
     },
     "test": {
-      "courses": 15,
-      "lignes": 206,
+      "courses": 16,
+      "lignes": 222,
       "premier_depart": "2026-12-12T11:27:00+01:00",
-      "dernier_depart": "2026-12-12T18:10:00+01:00"
+      "dernier_depart": "2026-12-12T18:44:00+01:00"
     }
   }
 }

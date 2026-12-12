@@ -1,12 +1,12 @@
 {
   "nature": "PREVISIONS_PUBLIEES_AVANT_DEPART",
-  "controle_utc": "2026-12-12T19:37:09.155365+00:00",
-  "courses": 356,
-  "moyenne_ml": 1.0702247191011236,
-  "moyenne_direct": 1.0758426966292134,
-  "ecart_ml_direct": -0.0056179775280898875,
+  "controle_utc": "2026-12-12T20:33:53.604121+00:00",
+  "courses": 357,
+  "moyenne_ml": 1.072829131652661,
+  "moyenne_direct": 1.0756302521008403,
+  "ecart_ml_direct": -0.0028011204481792717,
   "exact_3_sur_3_ml": 5,
-  "au_moins_2_sur_3_ml": 100,
+  "au_moins_2_sur_3_ml": 101,
   "resultats": [
     {
       "course": "2026-11-17_R3C6",
@@ -4991,6 +4991,20 @@
         "ml": "ab6374b93897f6eb7fa11c1cb43d0155a40be48779fe48381bf63a2dfa7be8c1"
       },
       "empreinte_modele": "9dd21460002e192ba69124b5ec52849c0c0200c847cce900a1cde3223cd7bb97"
+    },
+    {
+      "course": "2026-12-12_R5C4",
+      "depart": "2026-12-12T18:44:00+01:00",
+      "arrivee_verifiee_utc": "2026-12-12T20:32:29.908595+00:00",
+      "scores": {
+        "direct": 1,
+        "ml": 2
+      },
+      "versions": {
+        "direct": "0bbb3aa4cab8f1998f94cc6c9bd7b437c127b4b89ff7a79971cbab2a591d584e",
+        "ml": "998f298574a4c45b2d182fa153060e1e72d1b7aa3b95bd6bb4323c329d459eb6"
+      },
+      "empreinte_modele": "9dd21460002e192ba69124b5ec52849c0c0200c847cce900a1cde3223cd7bb97"
     }
   ],
   "rejets": [
@@ -5009,17 +5023,17 @@
   ],
   "regle_ajustement": "Réentraînement sur nouveaux labels admissibles ; choix sur validation temporelle, sans promotion sur ces seuls scores.",
   "candidat_depart": {
-    "courses": 41,
-    "direct_evaluable": 340,
+    "courses": 42,
+    "direct_evaluable": 341,
     "rejets": [],
     "statut": "EXPERIMENTAL",
-    "moyenne": 1.048780487804878,
-    "moyenne_direct": 1.048780487804878,
+    "moyenne": 1.0476190476190477,
+    "moyenne_direct": 1.0476190476190477,
     "ecart_moyen": 0.0,
     "exact_3_sur_3": 1,
     "au_moins_2_sur_3": 11,
     "comparaison": {
-      "courses": 41,
+      "courses": 42,
       "ecart_moyen": 0.0,
       "ic95_bootstrap_par_course": [
         0.0,
@@ -5067,7 +5081,8 @@
       "2026-12-12_R1C3": 1,
       "2026-12-12_R1C6": 2,
       "2026-12-12_R3C4": 1,
-      "2026-12-12_R3C8": 1
+      "2026-12-12_R3C8": 1,
+      "2026-12-12_R5C4": 1
     },
     "scores_direct_par_course": {
       "2026-11-19_R4C2": 2,
@@ -5110,7 +5125,8 @@
       "2026-12-12_R1C3": 1,
       "2026-12-12_R1C6": 2,
       "2026-12-12_R3C4": 1,
-      "2026-12-12_R3C8": 1
+      "2026-12-12_R3C8": 1,
+      "2026-12-12_R5C4": 1
     }
   }
 }
