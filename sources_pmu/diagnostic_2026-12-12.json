@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "horodatage_utc": "2026-12-12T13:31:24.988787+00:00",
+  "horodatage_utc": "2026-12-12T14:05:54.483209+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 17,
@@ -74,7 +74,6 @@
         "offresInternet",
         "parisEvenement",
         "pays",
-        "prochaineCourse",
         "specialites",
         "statut",
         "timezoneOffset"
@@ -105,7 +104,6 @@
         "offresInternet",
         "parisEvenement",
         "pays",
-        "prochaineCourse",
         "regionHippique",
         "specialites",
         "statut",
@@ -620,9 +618,13 @@
       "date": "2026-12-12",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-12T14:33:00+01:00",
-      "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        6,
+        1,
+        4
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 46000,
@@ -649,7 +651,7 @@
       "date": "2026-12-12",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-12T15:15:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -678,7 +680,7 @@
       "date": "2026-12-12",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-12T15:50:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -1061,9 +1063,13 @@
       "date": "2026-12-12",
       "hippodrome": "HIPPODROME DE LYON-PARILLY",
       "depart": "2026-12-12T14:50:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        1,
+        4,
+        10
+      ],
       "priorite_metier": "P2",
       "motif_selection": "HIPPODROME_MAJEUR_P2",
       "allocation_eur": 35000,
@@ -1467,13 +1473,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX D'HENNEBONT",
       "depart": "2026-12-12T14:33:00+01:00",
-      "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 15,
       "num_reunion": 1,
       "num_course": 3,
       "distance_m": 2100,
       "discipline": "TROT_ATTELE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        6,
+        1,
+        4
+      ],
       "parametres_pmu": {
         "distance": 2100,
         "discipline": "ATTELE",
@@ -1496,7 +1506,7 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX OCTAVE DOUESNEL",
       "depart": "2026-12-12T15:15:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 16,
       "num_reunion": 1,
       "num_course": 4,
@@ -1525,7 +1535,7 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX NARQUOIS",
       "depart": "2026-12-12T15:50:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 13,
       "num_reunion": 1,
       "num_course": 5,
@@ -1874,13 +1884,17 @@
       "hippodrome": "HIPPODROME DE LYON-PARILLY",
       "nom": "PRIX DE PARILLY",
       "depart": "2026-12-12T14:50:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 13,
       "num_reunion": 3,
       "num_course": 8,
       "distance_m": 2600,
       "discipline": "TROT_ATTELE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        1,
+        4,
+        10
+      ],
       "parametres_pmu": {
         "distance": 2600,
         "discipline": "ATTELE",
@@ -1924,5 +1938,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
