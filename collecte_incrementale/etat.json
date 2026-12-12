@@ -44993,7 +44993,7 @@
       "motif_actualisation": "PUBLICATION_GENY_EN_ATTENTE",
       "depart_a_venir_utc": "2026-12-12T10:59:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2894209",
       "geny": {
         "id": "2894209",
@@ -45005,7 +45005,7 @@
       "derniere_verification_utc": "2026-11-17T07:51:49.677239+00:00",
       "prochaine_verification_utc": "2026-11-18T07:51:49.677239+00:00",
       "nombre_performances": 9,
-      "erreur": "",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-01",
       "sync_details": {
@@ -45044,7 +45044,19 @@
       "nombre_annonce_geny": 9,
       "premier_depart_reunion_utc": "2026-12-12T09:55:00+00:00",
       "hippodrome_avis": "HIPPODROME DE LYON-PARILLY",
-      "avis_geny_a_collecter": "STATUT_A_LIRE"
+      "avis_geny_a_collecter": "STATUT_A_LIRE",
+      "prochain_essai_utc": "2026-12-12T11:36:10.122252+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-12T05:36:10.122271+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "diagnostic": "resultats/incremental/2894209/1797053766196662669/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698831/partants-pronostics"
+      }
     },
     "2894247": {
       "nom": "OBOY BILOU",
@@ -237657,13 +237669,13 @@
     }
   },
   "passage_utc": "2026-12-12T05:35:52.773527+00:00",
-  "maj_utc": "2026-12-12T05:36:02.691209+00:00",
+  "maj_utc": "2026-12-12T05:36:10.309532+00:00",
   "bilan": {
     "chevaux_suivis": 5984,
-    "tentatives_collecte": 0,
+    "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5586
   },
@@ -240424,22 +240436,25 @@
   "sync_kpi_utc": "2026-12-12T05:07:35.388155+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-12T05:35:52.773527+00:00",
-    "controle_utc": "2026-12-12T05:36:02.691209+00:00",
+    "controle_utc": "2026-12-12T05:36:10.309532+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 2,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "script": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 70,
+    "duree_acces_geny_secondes": 3.93,
+    "refus_sans_validation": 71,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -240450,8 +240465,8 @@
     "avis_geny_tentes": 0,
     "avis_geny_collectes": 0,
     "avis_geny_courses": {},
-    "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AUCUNE_TENTATIVE",
+    "prochain_acces_geny_utc": "2026-12-12T05:56:10.122118+00:00",
+    "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
@@ -240851,5 +240866,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-12T05:56:10.122118+00:00"
 }
