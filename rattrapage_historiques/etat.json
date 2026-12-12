@@ -112374,12 +112374,15 @@
       "course_geny_deja_lue": false,
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
       "dernier_echec_collecte": {
-        "utc": "2026-12-04T23:48:15.956888+00:00",
-        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
-        "motifs": [],
+        "utc": "2026-12-12T23:46:33.037957+00:00",
+        "statut": "STRUCTURE_NON_VALIDEE",
+        "motifs": [
+          "PERFORMANCE_NON_VERIFIEE"
+        ],
         "erreur": "HISTORIQUE_NON_VALIDE",
         "identite_verifiee": null,
-        "diagnostic": "resultats/incremental/contexte_25b03647640a1ca29b23c801/1796428095956681559/resultat.json"
+        "diagnostic": "resultats/incremental/contexte_25b03647640a1ca29b23c801/1797119192015162169/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698926/partants-pronostics"
       },
       "id": "2653549",
       "geny": {
@@ -112391,7 +112394,8 @@
         "nom_pmu": "HIDALGO DES NOES"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "prochain_essai_utc": "2026-12-13T05:46:33.037943+00:00"
     },
     "contexte:87f23e0ce25fa7d19b264907": {
       "nom": "JINGLE DU PONT",
@@ -127474,7 +127478,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-12T23:41:50.750315+00:00",
-  "maj_utc": "2026-12-12T23:46:29.059828+00:00",
+  "maj_utc": "2026-12-12T23:46:33.072098+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -129598,22 +129602,22 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-12T23:41:50.750315+00:00",
-    "controle_utc": "2026-12-12T23:46:29.059828+00:00",
+    "controle_utc": "2026-12-12T23:46:33.072098+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "chevaux_confirmes_sheets": 3,
     "performances_ajoutees_et_confirmees_sheets": 43,
-    "requetes_http_geny": 5,
+    "requetes_http_geny": 6,
     "requetes_geny_par_ressource": {
-      "document": 5
+      "document": 6
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 48.79,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 3.42,
+    "duree_acces_geny_secondes": 4.43,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 38.81,
-    "carrieres_publiees_par_heure_cycle": 38.81,
+    "carrieres_validees_par_heure_cycle": 38.25,
+    "carrieres_publiees_par_heure_cycle": 38.25,
     "refus_geny": {
       "403": 0,
       "429": 0
