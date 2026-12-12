@@ -424,6 +424,33 @@ def memoriser_resolution(horse, report, out, *, cache=None):
             horse['rapprochement_geny'] = 'NOM_AMBIGU'
 
 
+def conserver_lignes_archivees(ident, anciennes, nouvelles):
+    from .controle_sync_sheets import cle_sportive
+
+    def par_signature(lignes):
+        index = {}
+        for ligne in lignes:
+            cle = cle_sportive(dict(ligne, identifiant_cheval=ident,
+                                    date_course_historique=ligne['date']))
+            if cle:
+                index[cle] = ligne if cle not in index else None
+        return index
+
+    recentes = par_signature(nouvelles)
+    for cle, ancienne in par_signature(anciennes).items():
+        recente = recentes.get(cle)
+        if not ancienne or not recente or ancienne.get('course_geny'):
+            continue
+        if any(ancienne.get(k) and recente.get(k) and ancienne[k] != recente[k]
+               for k in ('ferrure', 'depart_trot')):
+            raise ValueError('REGRESSION_HISTORIQUE_A_CONTROLER')
+        # La comparaison stricte qui suit doit encore valider toutes les lignes.
+        enrichissement = {k: recente[k] for k in ('ferrure', 'depart_trot')
+                          if recente.get(k) and not ancienne.get(k)}
+        recente.clear()
+        recente.update(ancienne, **enrichissement)
+
+
 def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'):
     """Ne jamais remplacer un historique complet par un partiel ou une régression."""
     if not report.get('complet') or not report.get('identite_verifiee'):
@@ -457,6 +484,12 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
                                              '',str(clean.get('texte_source','')))
                 result.setdefault(json.dumps(clean, sort_keys=True, ensure_ascii=False),[]).append(row)
             return result
+        # Une fiche JSON ne reproduit pas le texte de l'ancien tableau.
+        # Conserver la ligne archivée seulement si sa signature est unique.
+        if doc['performances'] and all(r.get('course_geny') for r in doc['performances']):
+            conserver_lignes_archivees(ident, previous['performances'], doc['performances'])
+            if classifier(doc)[0] != 'COMPLET':
+                raise ValueError('REGRESSION_HISTORIQUE_A_CONTROLER')
         before,after=indexed(previous),indexed(doc)
         if not set(before).issubset(after):
             enrichi = None
@@ -508,6 +541,7 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
     # Une collecte validée annule le délai d'échec précédent. Une nouvelle
     # lacune de ferrure ou publication peut ensuite poser son propre délai.
     horse.pop('prochain_essai_utc',None)
+    horse.pop('prochaine_sync_utc', None)
     horse['ferrures_manquantes']=doc['ferrures_manquantes']
     if doc['ferrures_manquantes']:
         horse['motif_actualisation']='FERRURES_HISTORIQUES_A_COMPLETER'
@@ -923,7 +957,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                         if (horse.get('geny') and not horse.get('lien_candidat')
                                 and re.search(r'/cheval/\d+-', horse['geny'].get('url_geny', ''))
                                 and (not horse.get('historique_complet_au_utc')
-                                     or horse.get('format_structure_geny'))):
+                                     or horse.get('format_structure_geny')
+                                     or horse['geny'].get('preuve') == 'REPERTOIRE_GENY')):
                             from .geny_public import collecter
                             report = collecter(horse, out)
                         else:
@@ -1180,7 +1215,15 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             else:
                 options = {'avis_geny': True} if (cache / 'avis_geny').is_dir() else {}
                 controle = sheets_engine.synchroniser_correspondances(include_kpi=True, reprises=True, **options)
-                reinscrire_publications(cache, state, controle.pop('publications_a_reprendre', []))
+                a_reprendre = controle.pop('publications_a_reprendre', [])
+                reinscrire_publications(cache, state, a_reprendre)
+                for ident in set(a_reprendre) & sync_confirmees:
+                    h = state['chevaux'].get(ident)
+                    if h and h.get('sync') == 'A_FAIRE':
+                        details = h.get('sync_details', {}).get('Historique chevaux', {})
+                        if details.get('lignes_ajoutees') == 0 and not details.get('cellules_actualisees'):
+                            h['prochaine_sync_utc'] = (datetime.now(UTC) + timedelta(hours=6)).isoformat()
+                            print(f'::warning::Sheets : écart persistant sans modification pour {ident}, reprise dans 6 h.')
                 publication_avis = controle.pop('Courses & Prévisions', {}).get('avis_geny')
                 if publication_avis is not None:
                     controle['avis_geny'] = publication_avis

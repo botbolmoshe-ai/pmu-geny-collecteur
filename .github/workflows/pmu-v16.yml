@@ -79,9 +79,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     outputs:
+      source_avis: ${{ steps.horloge.outputs.source }}
       executer: ${{ steps.echeances.outputs.executer }}
       passage_court: ${{ steps.echeances.outputs.passage_court }}
     steps:
+      - id: horloge
+        name: Sélectionner la source avant le contrôle PMU
+        run: |
+          heure=$(date +%H%M)
+          if (( 10#$heure >= 700 && 10#$heure < 2300 )); then
+            case "${heure:2}" in
+              1[5-9]|4[5-9]) echo 'source=geny' >> "$GITHUB_OUTPUT" ;;
+              2[5-9]|5[5-9]) echo 'source=zeturf' >> "$GITHUB_OUTPUT" ;;
+            esac
+          fi
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
@@ -97,6 +108,13 @@ jobs:
           bash scripts/controler_echeances_pmu.sh
           heure=$(date +%H%M)
           if (( 10#$heure >= 2325 )); then echo 'passage_court=true' >> "$GITHUB_OUTPUT"; fi
+
+  avis:
+    needs: controle-echeances
+    if: always() && !cancelled() && needs.controle-echeances.outputs.source_avis != ''
+    uses: ./.github/workflows/avis-futurs.yml
+    with:
+      source: ${{ needs.controle-echeances.outputs.source_avis }}
 
   traiter-course:
     needs: controle-echeances

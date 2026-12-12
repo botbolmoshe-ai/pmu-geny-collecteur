@@ -2,11 +2,11 @@ name: Avis avant départ
 env:
   TZ: Europe/Paris
 on:
-  schedule:
-    - cron: '17,47 7-22 * * *'
-      timezone: Europe/Paris
-    - cron: '26,56 7-22 * * *'
-      timezone: Europe/Paris
+  workflow_call:
+    inputs:
+      source:
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
       source:
@@ -21,11 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 7
     env:
-      SOURCE: ${{ inputs.source || (github.event.schedule == '17,47 7-22 * * *' && 'geny' || 'zeturf') }}
+      SOURCE: ${{ inputs.source }}
       ZETURF_PILOTE_ACTIF: ${{ vars.ZETURF_PILOTE_ACTIF || 'true' }}
       ZETURF_COLLECTE_AUTORISEE: ${{ vars.ZETURF_COLLECTE_AUTORISEE || 'false' }}
     concurrency:
-      group: avis-${{ inputs.source || (github.event.schedule == '17,47 7-22 * * *' && 'geny' || 'zeturf') }}
+      group: avis-${{ inputs.source }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4

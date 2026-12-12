@@ -103,6 +103,21 @@ class Collectes(unittest.TestCase):
             self.assertEqual(gp.charger('chevaux/' + self.jour)[1]['statut'], 'HTTP_502')
             appel.assert_called_once()
 
+    def test_ancienne_ligne_unique_conservee_sans_ecraser_les_conflits(self):
+        avant = dict(date='2026-11-19', hippodrome='Vincennes', discipline='Monté',
+                     distance_m='2700', classement='Dai', chrono='', texte_source='archive', ferrure='F')
+        ligne = dict(avant, texte_source='json', course_geny=12345)
+        for champ, valeur in [('classement', '2'), ('chrono', "1'15"), ('distance_m', '2750')]:
+            autre = dict(ligne, **{champ: valeur})
+            inc.conserver_lignes_archivees('12345', [avant], [autre])
+            self.assertEqual(autre['texte_source'], 'json')
+        inc.conserver_lignes_archivees('12345', [avant], [ligne, dict(ligne)])
+        self.assertEqual(ligne['texte_source'], 'json')
+        with self.assertRaises(ValueError):
+            inc.conserver_lignes_archivees('12345', [avant], [dict(ligne, ferrure='D4')])
+        inc.conserver_lignes_archivees('12345', [avant], [ligne])
+        self.assertEqual(ligne, avant)
+
     def test_historique_complet_puis_projection_et_partiel(self):
         course = dict(id=11111, etatCourse='ARRIVEE_DEFINITIVE', dateHeureCourse='2026-12-10T12:15:00',
                       specialite='ATTELE', nomPrix='Prix test', distance=2700)
@@ -123,3 +138,23 @@ class Collectes(unittest.TestCase):
             data['performances'][1] = sortie
             with self.assertRaises(ValueError):
                 gp.historique('fiche', self.link, self.now)
+
+    def test_publication_confirmee_sans_progres_ne_boucle_pas(self):
+        import os
+        from test_v26_incremental_offline import doc
+        now = datetime.now(timezone.utc)
+        sauver(self.cache/'historiques/123456/historique_geny.json', doc(now-timedelta(days=1)))
+        sauver(self.cache/'etat_persistant.json', {'chevaux': {'123456': {'nom': 'Test'}}})
+        state = {'version': 1, 'chevaux': {}}
+        self.assertEqual(inc.reinscrire_publications(self.cache, state, ['123456']), 1)
+        sauver(self.cache/inc.QUEUE, state)
+        moteur = Mock()
+        moteur.synchroniser_lot.return_value = {'123456': {'Historique chevaux': {
+            'controle': {'statut': 'VALIDE'}, 'lignes_ajoutees': 0, 'cellules_actualisees': 0}}}
+        moteur.synchroniser_correspondances.return_value = {'publications_a_reprendre': ['123456']}
+        with patch.dict(os.environ, GOOGLE_SHEETS_ID='test'), patch(
+                'pmu_geny.moteur_sheets.SynchroniseurSheets', return_value=moteur):
+            etat = inc.run(self.cache, publier=True, phase='publication', checkpoint=lambda cache: None)
+        self.assertEqual(etat['chevaux']['123456']['sync'], 'A_FAIRE')
+        self.assertFalse(inc.publications_dues(etat, now + timedelta(minutes=30)))
+        self.assertTrue(inc.publications_dues(etat, now + timedelta(hours=7)))

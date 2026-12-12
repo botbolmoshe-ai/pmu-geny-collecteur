@@ -121,6 +121,9 @@ def main():
     def clock():
         return datetime.now(timezone.utc)
     courses = list(programme(cache, clock()))
+    print('AVIS_AVANT_DEPART', source, 'courses_eligibles', len(courses), flush=True)
+    if not courses:
+        return
     if source == 'geny':
         geny(cache, courses, clock)
         chemins = (ETAT, avis_geny.DOSSIER)

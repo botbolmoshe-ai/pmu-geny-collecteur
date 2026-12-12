@@ -12,9 +12,9 @@ Le minuteur externe déclenche W02 en journée aux minutes 05 et 35 et
 W03 la nuit. W02 commence par recenser les liens publics des chevaux de J
 ou J+1 avant de traiter la file. Le plafond de W02 reste de 30 minutes.
 
-Sur main, GitHub Actions planifie les avis Geny aux minutes 17 et 47
-et ZEturf aux minutes 26 et 56, de 7 h à 22 h incluses, heure de Paris.
-Les départs effectifs peuvent varier. Chaque source dispose de son propre
+Sur main, le signal externe de W01 sélectionne les avis Geny aux minutes 15 et 45
+et ZEturf aux minutes 25 et 55, de 7 h à 22 h incluses, heure de Paris.
+Le job des avis démarre après le contrôle initial de W01, indépendamment du traitement PMU. Un retard du minuteur peut décaler ou faire manquer un créneau. Chaque source dispose de son propre
 groupe de concurrence et de ses propres délais de reprise. Seules les courses
 du jour dans les trois heures avant départ sont éligibles. Un passage traite
 au plus huit fiches Geny ou six courses ZEturf. Le choix manuel « source »
