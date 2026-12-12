@@ -61883,7 +61883,7 @@
         "PMU:2026-11-15_R4C5"
       ],
       "engagement": "2026-11-15_R4C5",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "numero": "1",
@@ -61921,7 +61921,32 @@
       "nombre_performances": 11,
       "nombre_annonce_geny": 11,
       "derniere_performance_date": "2026-11-15",
-      "format_structure_geny": true
+      "format_structure_geny": true,
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 11,
+          "cellules_actualisees": 0,
+          "lignes_source": 11,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 11,
+            "lignes_avant": 109006,
+            "cles_avant": 109006,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 10901,
+            "import_initial_explicite": false,
+            "lignes_attendues": 109017,
+            "lignes_apres": 109017,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-12T23:44:17.020808+00:00",
+      "rattrapage_complet_au_utc": "2026-12-12T23:43:21.380125+00:00",
+      "ajouts_confirmes": 11
     },
     "contexte:13e24e1bdb44acb1348b7a47": {
       "nom": "MAESTRO MUSIC",
@@ -87174,9 +87199,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-15_R4C5",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-15|LAVAL|R4C5",
       "numero": "1",
       "numero_reconcilie_depuis_snapshot": true,
@@ -87191,7 +87216,7 @@
       "geny": {
         "id": "2844558",
         "nom": "Miya de Joudes",
-        "url_geny": "https://www.geny.com/cheval/2844558-miya-de-joudes/course/1698678",
+        "url_geny": "https://www.geny.com/cheval/2844558-miya-de-joudes",
         "preuve": "LIENS_COURSE_GENY",
         "nationalite_geny": null,
         "nom_pmu": "MIYA DE JOUDES"
@@ -87199,7 +87224,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:5cf68b9d8a2ae33d49888d33",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:5cf68b9d8a2ae33d49888d33"
+      "autre_contexte_meme_nom": "contexte:5cf68b9d8a2ae33d49888d33",
+      "rattrapage_complet_au_utc": "2026-12-12T23:43:21.380125+00:00",
+      "historique_complet_au_utc": "2026-12-12T23:43:21.380125+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:6ca3e6586518cd61d47eec1b": {
       "nom": "MAESTRO MUSIC",
@@ -127383,12 +127412,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2547,
-    "cibles_restantes": 37,
+    "cibles_completees": 2549,
+    "cibles_restantes": 35,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 30,
+    "travaux_distincts_restants": 29,
     "historiques_ferrures_a_completer": 2,
-    "carrieres_distinctes_a_completer": 28,
+    "carrieres_distinctes_a_completer": 27,
     "identifiants_sans_carriere_complete": 26,
     "contextes_distincts_sans_identifiant": 1,
     "noms_distincts_sans_identifiant": 1,
@@ -127396,8 +127425,8 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 30014,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 30025,
     "tentatives_collecte": 2,
     "captures_validees": 2,
     "captures_partielles": 0,
@@ -127405,7 +127434,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-12T23:41:50.750315+00:00",
-  "maj_utc": "2026-12-12T23:43:24.258077+00:00",
+  "maj_utc": "2026-12-12T23:44:17.046181+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -129529,11 +129558,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-12T23:41:50.750315+00:00",
-    "controle_utc": "2026-12-12T23:43:24.258077+00:00",
+    "controle_utc": "2026-12-12T23:44:17.046181+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
-    "chevaux_confirmes_sheets": 1,
-    "performances_ajoutees_et_confirmees_sheets": 16,
+    "chevaux_confirmes_sheets": 2,
+    "performances_ajoutees_et_confirmees_sheets": 27,
     "requetes_http_geny": 2,
     "requetes_geny_par_ressource": {
       "document": 2
@@ -129543,8 +129572,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 1.49,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 77.0,
-    "carrieres_publiees_par_heure_cycle": 38.5,
+    "carrieres_validees_par_heure_cycle": 49.22,
+    "carrieres_publiees_par_heure_cycle": 49.22,
     "refus_geny": {
       "403": 0,
       "429": 0
