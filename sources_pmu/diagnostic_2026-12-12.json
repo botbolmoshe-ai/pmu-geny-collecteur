@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "horodatage_utc": "2026-12-12T16:31:13.172483+00:00",
+  "horodatage_utc": "2026-12-12T17:05:50.578824+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 17,
@@ -783,7 +783,7 @@
       "date": "2026-12-12",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-12T17:36:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -812,7 +812,7 @@
       "date": "2026-12-12",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-12T18:10:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -1152,16 +1152,20 @@
       "date": "2026-12-12",
       "hippodrome": "HIPPODROME DE DEAUVILLE",
       "depart": "2026-12-12T17:17:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        13,
+        6,
+        7
+      ]
     },
     {
       "code": "R4C5",
       "date": "2026-12-12",
       "hippodrome": "HIPPODROME DE DEAUVILLE",
-      "depart": "2026-12-12T17:52:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "depart": "2026-12-12T17:53:00+01:00",
+      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -1170,7 +1174,7 @@
       "date": "2026-12-12",
       "hippodrome": "HIPPODROME DE DEAUVILLE",
       "depart": "2026-12-12T18:27:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -1197,9 +1201,13 @@
       "date": "2026-12-12",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
       "depart": "2026-12-12T17:15:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        1,
+        6,
+        2
+      ],
       "priorite_metier": null,
       "motif_selection": "HIPPODROME_HORS_SELECTION",
       "allocation_eur": 16000,
@@ -1225,10 +1233,14 @@
       "code": "R5C2",
       "date": "2026-12-12",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
-      "depart": "2026-12-12T17:45:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "depart": "2026-12-12T17:47:00+01:00",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        6,
+        7,
+        2
+      ],
       "priorite_metier": null,
       "motif_selection": "HIPPODROME_HORS_SELECTION",
       "allocation_eur": 8000,
@@ -1255,7 +1267,7 @@
       "date": "2026-12-12",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
       "depart": "2026-12-12T18:15:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": [],
       "priorite_metier": null,
@@ -1666,7 +1678,7 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX ARISTE HEMARD",
       "depart": "2026-12-12T17:36:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 15,
       "num_reunion": 1,
       "num_course": 8,
@@ -1695,7 +1707,7 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE MARANS",
       "depart": "2026-12-12T18:10:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 9,
       "num_reunion": 1,
       "num_course": 9,
@@ -1982,5 +1994,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
