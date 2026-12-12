@@ -443,10 +443,10 @@
   },
   "alertes": [],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-12T17:16:09.002076+00:00",
+  "dernier_controle_pmu": "2026-12-12T19:15:58.724030+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-12",
-    "horodatage_utc": "2026-12-12T17:16:09.002076+00:00",
+    "horodatage_utc": "2026-12-12T19:15:58.724030+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/12122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 17,
@@ -459,7 +459,8 @@
       "pays_etranger": 4,
       "metier_allocation_inferieure_seuil_p2": 1,
       "metier_hors_trot": 8,
-      "metier_hippodrome_hors_selection": 7
+      "metier_hippodrome_hors_selection": 6,
+      "depart_hors_plage_07_21": 1
     },
     "pays_observes": {
       "FRA": 4,
@@ -580,7 +581,6 @@
           "offresInternet",
           "parisEvenement",
           "pays",
-          "prochaineCourse",
           "specialites",
           "statut",
           "timezoneOffset"
@@ -978,17 +978,6 @@
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "hippodrome_normalise": "cagnes mer",
         "nombre_partants": 14
-      },
-      {
-        "code": "R5C8",
-        "niveau": "EXCLU",
-        "motif": "HIPPODROME_HORS_SELECTION",
-        "discipline": "TROT_ATTELE",
-        "allocation_eur": 26000,
-        "groupe": false,
-        "hippodrome": "HIPPODROME DE CAGNES/MER",
-        "hippodrome_normalise": "cagnes mer",
-        "nombre_partants": 16
       }
     ],
     "inventaire_reunions": [
@@ -1230,7 +1219,12 @@
         "depart": "2026-12-12T17:36:00+01:00",
         "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          15,
+          10,
+          5,
+          12
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 120000,
@@ -1257,9 +1251,13 @@
         "date": "2026-12-12",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-12T18:10:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          6,
+          8,
+          9
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 35000,
@@ -1623,27 +1621,39 @@
         "date": "2026-12-12",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
         "depart": "2026-12-12T18:27:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          8,
+          6,
+          2
+        ]
       },
       {
         "code": "R4C7",
         "date": "2026-12-12",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
-        "depart": "2026-12-12T19:02:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-12T19:14:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          10,
+          8,
+          2
+        ]
       },
       {
         "code": "R4C8",
         "date": "2026-12-12",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
-        "depart": "2026-12-12T19:34:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-12T19:46:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          11,
+          10,
+          6
+        ]
       },
       {
         "code": "R5C1",
@@ -1716,9 +1726,13 @@
         "date": "2026-12-12",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-12T18:15:00+01:00",
-        "statut_pmu": "CHEVAUX_SOUS_ORDRES",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          6,
+          7,
+          10
+        ],
         "priorite_metier": null,
         "motif_selection": "HIPPODROME_HORS_SELECTION",
         "allocation_eur": 26000,
@@ -1744,10 +1758,14 @@
         "code": "R5C4",
         "date": "2026-12-12",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
-        "depart": "2026-12-12T18:44:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-12T18:56:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          5,
+          6,
+          7
+        ],
         "priorite_metier": "P1",
         "motif_selection": "ALLOCATION_ELEVEE",
         "allocation_eur": 43000,
@@ -1773,10 +1791,14 @@
         "code": "R5C5",
         "date": "2026-12-12",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
-        "depart": "2026-12-12T19:18:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-12T19:30:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          6,
+          10,
+          7
+        ],
         "priorite_metier": null,
         "motif_selection": "HIPPODROME_HORS_SELECTION",
         "allocation_eur": 33000,
@@ -1802,8 +1824,8 @@
         "code": "R5C6",
         "date": "2026-12-12",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
-        "depart": "2026-12-12T19:50:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-12T20:00:00+01:00",
+        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
         "top3_attendu": false,
         "podium_definitif_pmu": [],
         "priorite_metier": null,
@@ -1831,8 +1853,8 @@
         "code": "R5C7",
         "date": "2026-12-12",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
-        "depart": "2026-12-12T20:20:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-12T20:34:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": [],
         "priorite_metier": null,
@@ -1860,7 +1882,7 @@
         "code": "R5C8",
         "date": "2026-12-12",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
-        "depart": "2026-12-12T20:45:00+01:00",
+        "depart": "2026-12-12T21:02:00+01:00",
         "statut_pmu": "PROGRAMMEE",
         "top3_attendu": false,
         "podium_definitif_pmu": [],
@@ -2133,7 +2155,12 @@
         "num_course": 8,
         "distance_m": 2700,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          15,
+          10,
+          5,
+          12
+        ],
         "parametres_pmu": {
           "distance": 2700,
           "discipline": "ATTELE",
@@ -2156,13 +2183,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE MARANS",
         "depart": "2026-12-12T18:10:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 9,
         "num_reunion": 1,
         "num_course": 9,
         "distance_m": 2700,
         "discipline": "TROT_MONTE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          6,
+          8,
+          9
+        ],
         "parametres_pmu": {
           "distance": 2700,
           "discipline": "MONTE",
@@ -2422,14 +2453,18 @@
         "code": "R5C4",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "nom": "PRIX VISA INFINITE CLUB (PRIX VARENNE)",
-        "depart": "2026-12-12T18:44:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-12T18:56:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 16,
         "num_reunion": 5,
         "num_course": 4,
         "distance_m": 2150,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          5,
+          6,
+          7
+        ],
         "parametres_pmu": {
           "distance": 2150,
           "discipline": "ATTELE",
