@@ -113,6 +113,22 @@ class WorkflowSyntaxTests(unittest.TestCase):
                     text=True, env={**os.environ, 'HEURE': heure, 'PASSAGE_COURT': court, 'GITHUB_OUTPUT': '/dev/stdout'})
                 self.assertEqual('active=true' in result, active)
 
+    def test_avis_sur_minuteur_externe(self):
+        root = Path(__file__).resolve().parents[1] / '.github/workflows'
+        jobs = yaml.safe_load((root / 'pmu-v16.yml').read_text())['jobs']
+        self.assertEqual(jobs['avis']['needs'], 'controle-echeances')
+        self.assertEqual(jobs['avis']['uses'], './.github/workflows/avis-futurs.yml')
+        self.assertEqual(set(yaml.safe_load((root / 'avis-futurs.yml').read_text())[True]),
+                         {'workflow_dispatch', 'workflow_call'})
+        script = next(s['run'] for s in jobs['controle-echeances']['steps'] if s.get('id') == 'horloge')
+        for heure, source in [('0655', ''), ('0705', ''), ('0715', 'geny'), ('0719', 'geny'),
+                              ('0725', 'zeturf'), ('1035', ''), ('2245', 'geny'),
+                              ('2255', 'zeturf'), ('2315', '')]:
+            result = subprocess.check_output(
+                ['bash', '-e', '-c', 'date() { echo "$HEURE"; }\n' + script],
+                text=True, env={**os.environ, 'HEURE': heure, 'GITHUB_OUTPUT': '/dev/stdout'})
+            self.assertEqual(result.strip(), 'source=' + source if source else '')
+
     def test_workflows_publics_et_fuseau_paris(self):
         workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
         configs = [yaml.load(path.read_text(), Loader=yaml.BaseLoader) for path in workflows.glob('*.yml')]
@@ -175,7 +191,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
         self.assertNotIn('reprendre_recensement', historique['jobs'])
         for config in (historique, fond, pmu):
             self.assertEqual(set(config[True]), {'workflow_dispatch'})
-            scripts = [s.get('run', '') for job in config['jobs'].values() for s in job['steps']]
+            scripts = [s.get('run', '') for job in config['jobs'].values() for s in job.get('steps', [])]
             self.assertFalse(any('workflow run' in run or 'demander_secours_pmu' in run
                                  for run in scripts))
         self.assertNotIn('minuteur_externe', collecter['if'])
