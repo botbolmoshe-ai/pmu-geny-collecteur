@@ -42127,7 +42127,7 @@
         "PMU:2026-11-14_R3C3"
       ],
       "engagement": "2026-11-14_R3C3",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "numero": "8",
@@ -42165,7 +42165,32 @@
       "nombre_performances": 27,
       "nombre_annonce_geny": 27,
       "derniere_performance_date": "2026-11-28",
-      "format_structure_geny": true
+      "format_structure_geny": true,
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 27,
+          "cellules_actualisees": 0,
+          "lignes_source": 27,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 27,
+            "lignes_avant": 108885,
+            "cles_avant": 108885,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 10889,
+            "import_initial_explicite": false,
+            "lignes_attendues": 108912,
+            "lignes_apres": 108912,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-12T23:30:30.417675+00:00",
+      "rattrapage_complet_au_utc": "2026-12-12T23:29:34.012493+00:00",
+      "ajouts_confirmes": 27
     },
     "contexte:c22155b5d86a8e020564c6ee": {
       "nom": "KAPTA JELOCA",
@@ -66223,9 +66248,9 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C3",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C3",
       "numero": "8",
       "numero_reconcilie_depuis_snapshot": true,
@@ -66240,7 +66265,7 @@
       "geny": {
         "id": "2821346",
         "nom": "Matignon",
-        "url_geny": "https://www.geny.com/cheval/2821346-matignon/course/1698471",
+        "url_geny": "https://www.geny.com/cheval/2821346-matignon",
         "preuve": "LIENS_COURSE_GENY",
         "nationalite_geny": null,
         "nom_pmu": "MATIGNON"
@@ -66248,7 +66273,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "cible_equivalente_a": "contexte:b7c87057948267253730b008",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:b7c87057948267253730b008"
+      "autre_contexte_meme_nom": "contexte:b7c87057948267253730b008",
+      "rattrapage_complet_au_utc": "2026-12-12T23:29:34.012493+00:00",
+      "historique_complet_au_utc": "2026-12-12T23:29:34.012493+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:7269c4b47b0e05d09f014cfb": {
       "nom": "KAPTA JELOCA",
@@ -127161,12 +127190,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2537,
-    "cibles_restantes": 47,
+    "cibles_completees": 2539,
+    "cibles_restantes": 45,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 35,
+    "travaux_distincts_restants": 34,
     "historiques_ferrures_a_completer": 2,
-    "carrieres_distinctes_a_completer": 33,
+    "carrieres_distinctes_a_completer": 32,
     "identifiants_sans_carriere_complete": 31,
     "contextes_distincts_sans_identifiant": 1,
     "noms_distincts_sans_identifiant": 1,
@@ -127174,8 +127203,8 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 29915,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 29942,
     "tentatives_collecte": 8,
     "captures_validees": 7,
     "captures_partielles": 1,
@@ -127183,7 +127212,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-12T23:21:50.519154+00:00",
-  "maj_utc": "2026-12-12T23:29:37.130605+00:00",
+  "maj_utc": "2026-12-12T23:30:30.441702+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -129307,11 +129336,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-12T23:21:50.519154+00:00",
-    "controle_utc": "2026-12-12T23:29:37.130605+00:00",
+    "controle_utc": "2026-12-12T23:30:30.441702+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
-    "chevaux_confirmes_sheets": 7,
-    "performances_ajoutees_et_confirmees_sheets": 162,
+    "chevaux_confirmes_sheets": 8,
+    "performances_ajoutees_et_confirmees_sheets": 189,
     "requetes_http_geny": 8,
     "requetes_geny_par_ressource": {
       "document": 8
@@ -129321,8 +129350,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 5.07,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 54.01,
-    "carrieres_publiees_par_heure_cycle": 54.01,
+    "carrieres_validees_par_heure_cycle": 48.47,
+    "carrieres_publiees_par_heure_cycle": 55.39,
     "refus_geny": {
       "403": 0,
       "429": 0
