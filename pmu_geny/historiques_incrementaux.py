@@ -28,6 +28,7 @@ from .liaison_chevaux_v22 import nom_geny_concordant, nom_normalise
 UTC = timezone.utc
 QUEUE = Path('collecte_incrementale/etat.json')
 REPRISE_FERRURES = timedelta(hours=2)
+ALERTE_REFUS_PERSISTANTS = 6
 
 
 class PublicationsSheetsAReprendre(RuntimeError):
@@ -553,13 +554,14 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
 
 
 def suspendre_geny(cache, state, stamp, code, reprise_serveur=None):
-    from .echeances_production import PAUSE_GLOBALE_GENY, pause_geny_active
-    deadline = stamp + PAUSE_GLOBALE_GENY
+    from .echeances_production import pause_geny_active, pause_refus_geny
+    journal = lire(cache/'etat_persistant.json', {'version': 1, 'chevaux': {}})
+    deadline = stamp + pause_refus_geny(
+        (journal.get('cadence_historiques') or {}).get('incidents_sans_validation'))
     current = pause_geny_active(cache, stamp)
     serveur = instant(reprise_serveur)
     reprise = max(deadline, current or deadline, serveur or deadline)
     state['prochain_acces_geny_utc'] = reprise.isoformat()
-    journal = lire(cache/'etat_persistant.json', {'version': 1, 'chevaux': {}})
     journal['dernier_blocage_geny'] = {'utc': stamp.isoformat(), 'code': code}
     if serveur:
         journal['dernier_blocage_geny']['reprise_au_plus_tot_utc'] = reprise.isoformat()
@@ -1386,6 +1388,12 @@ def main():
                      'couverture_par_jour': state['preparation_prochaines_courses']['couverture_par_jour'],
                      'couverture_avis_geny': state['preparation_prochaines_courses'].get('couverture_avis_geny', {})}
         print('BILAN_INCREMENTAL ' + json.dumps({'phase': phase, **bilan, **state.get(cycle, {})}), flush=True)
+        refus_persistants = state.get(cycle, {}).get('refus_sans_validation', 0)
+        if args.acquisition_seule and refus_persistants >= ALERTE_REFUS_PERSISTANTS:
+            # Un run « vert » ne doit pas masquer l'arrêt de la collecte.
+            print(f"::warning title=Geny bloque la collecte::{refus_persistants} refus consécutifs "
+                  f"sans carrière validée ; prochain accès "
+                  f"{state.get('prochain_acces_geny_utc') or 'non planifié'}", flush=True)
         if args.acquisition_seule and args.nocturne and state['motif_fin_passage'] == 'TERMINE':
             if output := os.getenv('GITHUB_OUTPUT'):
                 with open(output, 'a', encoding='utf-8') as stream:

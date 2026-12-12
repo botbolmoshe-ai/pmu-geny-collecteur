@@ -40,6 +40,35 @@ class CadenceTest(unittest.TestCase):
             cadence.terminer(self.now, refus=True)
             self.assertEqual(cadence.delai(self.now), 60)
 
+    def test_pause_progressive_sur_refus_persistant_puis_retour_a_20_minutes(self):
+        minutes = [production.pause_refus_geny(n) // timedelta(minutes=1) for n in (0, 1, 2, 3, 4, 5, 6, 90)]
+        self.assertEqual(minutes, [20, 20, 20, 40, 80, 160, 180, 180])
+        self.assertEqual(production.pause_refus_geny(None), timedelta(minutes=20))
+        self.assertEqual(production.pause_refus_geny('x'), timedelta(minutes=20))
+
+        # Le compteur réellement persisté par la cadence pilote la pause : un refus
+        # isolé reste à 20 minutes, un refus persistant espace les relances.
+        for _ in range(2):
+            CadenceGeny(self.cache).terminer(self.now, refus=True)
+        incremental.suspendre_geny(self.cache, {}, self.now, '403')
+        self.assertIsNone(production.pause_geny_active(self.cache, self.now + timedelta(minutes=20)))
+        for _ in range(4):
+            CadenceGeny(self.cache).terminer(self.now, refus=True)
+        incremental.suspendre_geny(self.cache, {}, self.now, '403')
+        self.assertEqual(production.pause_geny_active(self.cache, self.now + timedelta(minutes=179)),
+                         self.now + timedelta(minutes=180))
+        # L'état dérivé du seul incident journalisé applique la même pause.
+        self.assertTrue(production.etat_cooldown_geny(self.cache, self.now + timedelta(minutes=100))['actif'])
+        self.assertFalse(production.etat_cooldown_geny(self.cache, self.now + timedelta(minutes=181))['actif'])
+
+        # Une carrière validée remet le compteur à zéro : retour à 20 minutes.
+        CadenceGeny(self.cache).terminer(self.now, valide=True)
+        later = self.now + timedelta(hours=4)
+        incremental.suspendre_geny(self.cache, {}, later, '429')
+        self.assertEqual(production.pause_geny_active(self.cache, later + timedelta(minutes=19)),
+                         later + timedelta(minutes=20))
+        self.assertIsNone(production.pause_geny_active(self.cache, later + timedelta(minutes=20)))
+
     def test_retry_after_precede_la_reprise_a_60_puis_30(self):
         reprise = self.now + timedelta(hours=2)
         incremental.suspendre_geny(self.cache, {}, self.now, '429', reprise.isoformat())

@@ -19,6 +19,19 @@ PERIODE_CONTROLE = timedelta(minutes=5)
 MARGE = timedelta(minutes=30)
 BUDGET_MAX_RATTRAPAGE_MINUTES = 30
 PAUSE_GLOBALE_GENY = timedelta(minutes=20)
+# Un refus persistant n'est pas relancé à cadence fixe : au-delà de deux refus
+# consécutifs sans carrière validée, la pause double jusqu'à ce plafond.
+INCIDENTS_AVANT_ESCALADE = 2
+PAUSE_MAX_REFUS_PERSISTANT = timedelta(hours=3)
+
+
+def pause_refus_geny(incidents):
+    """20 min au plus tôt, doublée à chaque refus consécutif au-delà de deux, plafonnée à 3 h."""
+    try:
+        exces = max(0, int(incidents or 0) - INCIDENTS_AVANT_ESCALADE)
+    except (TypeError, ValueError):
+        exces = 0
+    return min(PAUSE_GLOBALE_GENY * 2 ** min(exces, 10), PAUSE_MAX_REFUS_PERSISTANT)
 
 
 def lire(path):
@@ -496,7 +509,8 @@ def etat_cooldown_geny(cache, now, *, prod=None, back=None):
     blocked = instant(incident.get('utc'))
     pauses = [instant(state.get('prochain_acces_geny_utc')) for state in (prod, back)]
     if blocked:
-        pauses.append(blocked + PAUSE_GLOBALE_GENY)
+        pauses.append(blocked + pause_refus_geny(
+            (journal.get('cadence_historiques') or {}).get('incidents_sans_validation')))
         pauses.append(instant(incident.get('reprise_au_plus_tot_utc')))
     deadline = max((pause for pause in pauses if pause), default=None)
     active = bool(deadline and deadline > now)
