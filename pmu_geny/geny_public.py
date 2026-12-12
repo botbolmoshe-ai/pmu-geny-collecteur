@@ -1,8 +1,10 @@
 """Lecture bornée des données publiques Geny. Aucune navigation supplémentaire en cas de refus."""
 from datetime import datetime, timedelta, timezone
 import re
-from urllib.error import HTTPError
-from urllib.request import build_opener, HTTPRedirectHandler
+from email.parser import BytesParser
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
 
 from .avis_geny import hippodrome_geny, requetes
 from .cadence_geny import reprise_serveur
@@ -16,27 +18,31 @@ DOSSIER = 'sources_geny/repertoires'
 UTC = timezone.utc
 
 
-class SansRedirection(HTTPRedirectHandler):
-    def redirect_request(self, *args):
-        return None
-
-
 def charger(chemin):
+    """Client de l'essai R1C1. Une seule requête, sans relance ni redirection."""
     from .collecte_geny_v4 import diagnostic_acces
     meta = {'requetes': 1, 'par_ressource': {'document': 1}}
     try:
-        try:
-            response = build_opener(SansRedirection).open('https://www.geny.com/' + chemin, timeout=15)
-        except HTTPError as exc:
-            response = exc
-        with response:
-            brut = response.read(8_000_001)
-            code = response.code
+        with TemporaryDirectory() as dossier:
+            page = Path(dossier) / 'page'
+            proc = subprocess.run([
+                'curl', '-q', '--silent', '--show-error', '--globoff', '--max-time', '25',
+                '--max-filesize', '8000000', '--dump-header', '-', '--output', str(page),
+                '--write-out', '%{http_code}', 'https://www.geny.com/' + chemin,
+            ], capture_output=True, timeout=30)
+            code = int(proc.stdout[-3:] or b'0')
             meta['http'] = code
-            retry = reprise_serveur(response.headers.get('Retry-After'), datetime.now(UTC))
+            headers = proc.stdout[:-3].strip().split(b'\r\n\r\n')[-1]
+            retry = reprise_serveur(BytesParser().parsebytes(headers.partition(b'\n')[2]).get('Retry-After'),
+                                   datetime.now(UTC))
             if retry:
                 meta['reprise_au_plus_tot_utc'] = retry.isoformat()
-    except OSError:
+            if proc.returncode and code not in (403, 429):
+                return '', dict(meta, statut='PAGE_TROP_GRANDE' if proc.returncode == 63 else 'ERREUR_RESEAU',
+                                curl=proc.returncode)
+            brut = page.read_bytes()[:8_000_001] if page.exists() else b''
+            meta['octets'] = len(brut)
+    except (OSError, ValueError, subprocess.TimeoutExpired):
         return '', dict(meta, statut='ERREUR_RESEAU')
     html = brut.decode('utf-8', 'replace')
     titre = re.search('<title[^>]*>(.*?)</title>', html, re.I | re.S)
@@ -45,8 +51,10 @@ def charger(chemin):
         if code in (403, 429):
             meta['reponses_refusees'] = {str(code): 1}
         return '', dict(meta, refus=verdict[-3:], statut=verdict)
-    if code != 200 or len(brut) > 8_000_000:
-        return '', dict(meta, statut='REPONSE_INVALIDE')
+    if code != 200:
+        return '', dict(meta, statut=f'HTTP_{code}')
+    if not brut or len(brut) > 8_000_000:
+        return '', dict(meta, statut='PAGE_TROP_GRANDE' if brut else 'PAGE_VIDE')
     return html, dict(meta, statut='OK')
 
 
@@ -124,7 +132,7 @@ def actualiser(cache, now, fetch=charger):
         doc.update(reprise=(fin + timedelta(minutes=120 if liens else 30)).isoformat(), dernier_acces=meta)
         sauver(fichier, doc)
         cadence.terminer(fin, refus=bool(meta.get('refus')))
-        print('REPERTOIRE_GENY', jour, meta['statut'], len(liens), flush=True)
+        print('REPERTOIRE_GENY', jour, meta['statut'], len(liens), meta, flush=True)
         return
 
 
@@ -200,7 +208,6 @@ def collecter(horse, out):
 
 
 if __name__ == '__main__':
-    from pathlib import Path
     from .echeances_production import protection_jalons
     from .persistance_production import publier
     cache = Path('cache_pmu')

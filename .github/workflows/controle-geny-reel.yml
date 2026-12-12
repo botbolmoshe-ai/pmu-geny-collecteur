@@ -3,6 +3,8 @@ on:
   push:
     branches: [refonte/collecte-geny-simplifiee]
     paths: [.github/workflows/controle-geny-reel.yml]
+env:
+  TZ: Europe/Paris
 permissions:
   contents: read
 concurrency:
@@ -14,7 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      TZ: Europe/Paris
       GENY_INTERVALLE_NORMAL_SECONDES: '20'
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +43,8 @@ jobs:
           geny_public.actualiser(cache, datetime.now(timezone.utc))
           etat = historiques_incrementaux.run(cache, phase='acquisition', prochains_depart=True,
               max_minutes=6, max_chevaux=3, checkpoint=lambda cache: None)
-          rapport = etat.get('collecte_cycle', {})
+          rapport = {**etat['collecte_cycle'], **etat['bilan'], 'statut_sauvegarde': 'LOCALE',
+                     'motif': etat['motif_fin_passage']}
           print('BILAN', etat.get('motif_fin_passage'), rapport)
           sauver(Path('bilan.json'), rapport)
           if not rapport.get('captures_validees') and not rapport.get('captures_partielles'):

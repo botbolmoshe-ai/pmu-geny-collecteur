@@ -89,13 +89,19 @@ class Collectes(unittest.TestCase):
         self.assertFalse((self.cache/avis.ETAT).exists())
 
     def test_429_masque_dans_http_200(self):
-        from io import BytesIO
-        reponse = BytesIO(b'<title>Trop de requetes - Geny</title>')
-        reponse.code, reponse.headers = 200, {}
-        with patch.object(gp, 'build_opener') as opener:
-            opener.return_value.open.return_value = reponse
+        def reponse(args, **kwargs):
+            Path(args[args.index('--output') + 1]).write_bytes(b'<title>Trop de requetes - Geny</title>')
+            return Mock(stdout=b'HTTP/2 200\r\nRetry-After: 120\r\n\r\n200', returncode=0)
+        with patch.object(gp.subprocess, 'run', side_effect=reponse) as appel:
             html, meta = gp.charger('cheval/12345-exemple')
             self.assertEqual((html, meta['http'], meta['refus']), ('', 200, '429'))
+            self.assertIn('reprise_au_plus_tot_utc', meta)
+            appel.assert_called_once()
+
+    def test_erreur_repertoire_sans_relance(self):
+        with patch.object(gp.subprocess, 'run', return_value=Mock(stdout=b'502', returncode=0)) as appel:
+            self.assertEqual(gp.charger('chevaux/' + self.jour)[1]['statut'], 'HTTP_502')
+            appel.assert_called_once()
 
     def test_historique_complet_puis_projection_et_partiel(self):
         course = dict(id=11111, etatCourse='ARRIVEE_DEFINITIVE', dateHeureCourse='2026-12-10T12:15:00',

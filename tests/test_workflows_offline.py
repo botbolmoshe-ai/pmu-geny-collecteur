@@ -117,7 +117,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
         workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
         configs = [yaml.load(path.read_text(), Loader=yaml.BaseLoader) for path in workflows.glob('*.yml')]
         self.assertEqual({config['name'] for config in configs}, {
-            'Avis avant départ',
+            'Avis avant départ', 'Contrôle réel Geny sans publication',
             '01 — PMU Production', '02 — Geny Collecte incrémentale', '03 — Geny Rattrapage global',
             '04 — Validation moteur PMU', '05 — Validation TROT Analytics', 'Validation ML trot attelé',
         })
