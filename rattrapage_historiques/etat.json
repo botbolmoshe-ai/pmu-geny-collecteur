@@ -41627,9 +41627,9 @@
         "PMU:2026-11-14_R3C2"
       ],
       "engagement": "2026-11-14_R3C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "numero": "8",
       "numero_reconcilie_depuis_snapshot": true,
       "engagement_prioritaire": "2026-11-14_R3C2",
@@ -41643,16 +41643,19 @@
       "geny": {
         "id": "2864500",
         "nom": "Novelty",
-        "url_geny": "https://www.geny.com/cheval/2864500-novelty/course/1698475",
+        "url_geny": "https://www.geny.com/cheval/2864500-novelty",
         "preuve": "LIENS_COURSE_GENY",
         "nationalite_geny": null,
         "nom_pmu": "NOVELTY"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "prochain_essai_utc": "2026-12-12T07:44:55.559718+00:00",
       "cible_equivalente_a": "contexte:25373b1082992b1aae41daeb",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:25373b1082992b1aae41daeb"
+      "autre_contexte_meme_nom": "contexte:25373b1082992b1aae41daeb",
+      "rattrapage_complet_au_utc": "2026-12-12T23:10:28.123730+00:00",
+      "historique_complet_au_utc": "2026-12-12T23:10:28.123730+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "erreur": ""
     },
     "contexte:f8c3da34b52385d55b34ea6c": {
       "nom": "NATALIA JAMES",
@@ -65368,7 +65371,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R3C2",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|MARSEILLE BORELY|R3C2",
@@ -65410,7 +65413,32 @@
       "nombre_performances": 9,
       "nombre_annonce_geny": 9,
       "derniere_performance_date": "2026-12-08",
-      "format_structure_geny": true
+      "format_structure_geny": true,
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 9,
+          "cellules_actualisees": 0,
+          "lignes_source": 9,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 9,
+            "lignes_avant": 108660,
+            "cles_avant": 108660,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 10866,
+            "import_initial_explicite": false,
+            "lignes_attendues": 108669,
+            "lignes_apres": 108669,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-12T23:11:20.911674+00:00",
+      "rattrapage_complet_au_utc": "2026-12-12T23:10:28.123730+00:00",
+      "ajouts_confirmes": 9
     },
     "contexte:d0aad2a1b87698c41f293247": {
       "nom": "NATALIA JAMES",
@@ -126714,12 +126742,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2513,
-    "cibles_restantes": 71,
+    "cibles_completees": 2515,
+    "cibles_restantes": 69,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 47,
+    "travaux_distincts_restants": 46,
     "historiques_ferrures_a_completer": 2,
-    "carrieres_distinctes_a_completer": 45,
+    "carrieres_distinctes_a_completer": 44,
     "identifiants_sans_carriere_complete": 43,
     "contextes_distincts_sans_identifiant": 1,
     "noms_distincts_sans_identifiant": 1,
@@ -126727,8 +126755,8 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 29711,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 29720,
     "tentatives_collecte": 8,
     "captures_validees": 3,
     "captures_partielles": 0,
@@ -126736,7 +126764,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-12T23:02:27.096458+00:00",
-  "maj_utc": "2026-12-12T23:10:31.105222+00:00",
+  "maj_utc": "2026-12-12T23:11:20.939693+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -128859,11 +128887,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-12T23:02:27.096458+00:00",
-    "controle_utc": "2026-12-12T23:10:31.105222+00:00",
+    "controle_utc": "2026-12-12T23:11:20.939693+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
-    "chevaux_confirmes_sheets": 2,
-    "performances_ajoutees_et_confirmees_sheets": 30,
+    "chevaux_confirmes_sheets": 3,
+    "performances_ajoutees_et_confirmees_sheets": 39,
     "requetes_http_geny": 8,
     "requetes_geny_par_ressource": {
       "document": 8
@@ -128873,8 +128901,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 4.12,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 22.31,
-    "carrieres_publiees_par_heure_cycle": 14.88,
+    "carrieres_validees_par_heure_cycle": 20.23,
+    "carrieres_publiees_par_heure_cycle": 20.23,
     "refus_geny": {
       "403": 0,
       "429": 0
