@@ -238965,14 +238965,14 @@
     },
     "2726552": {
       "nom": "JANA D'ARMOR",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "15",
       "engagement": "2026-12-13_R11C5",
       "vu_utc": "2026-12-13T09:05:58.720506+00:00",
       "id_pmu": "JANA D'ARMOR-SLAVE DE JAVENE-ALTO DE VIETTE",
       "verification_periodique": true,
       "id": "2726552",
-      "collecte": "A_REPRENDRE",
+      "collecte": "PARTIEL_HISTORIQUE",
       "geny": {
         "id": "2726552",
         "nom": "Jana d'Armor",
@@ -238988,7 +238988,7 @@
       "premier_depart_reunion_utc": "2026-12-13T12:20:00+00:00",
       "preparation_pmu_ok": true,
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-13T11:11:20.796150+00:00",
+      "prochain_essai_utc": "2026-12-13T15:08:45.271937+00:00",
       "dernier_echec_collecte": {
         "utc": "2026-12-13T05:11:20.796161+00:00",
         "statut": "STRUCTURE_NON_VALIDEE",
@@ -238998,7 +238998,13 @@
         "erreur": "HISTORIQUE_NON_VALIDE",
         "identite_verifiee": null,
         "diagnostic": "resultats/incremental/2726552/1797138679568655174/resultat.json"
-      }
+      },
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 72,
+      "nombre_annonce_geny": 73,
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:72/73"
+      ]
     },
     "2734915": {
       "nom": "JUST REMEMBER",
@@ -247264,13 +247270,13 @@
     }
   },
   "passage_utc": "2026-12-13T09:05:58.720506+00:00",
-  "maj_utc": "2026-12-13T09:08:40.112620+00:00",
+  "maj_utc": "2026-12-13T09:08:45.350471+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 3,
     "captures_validees": 3,
-    "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "captures_partielles": 1,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5794
   },
@@ -248558,21 +248564,21 @@
   "sync_kpi_utc": "2026-12-13T08:38:04.169800+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T09:05:58.720506+00:00",
-    "controle_utc": "2026-12-13T09:08:40.112620+00:00",
+    "controle_utc": "2026-12-13T09:08:45.350471+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 3,
+    "requetes_http_geny": 4,
     "requetes_geny_par_ressource": {
-      "document": 3
+      "document": 4
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 117.79,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 2.6,
+    "duree_acces_geny_secondes": 4.08,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 66.92,
+    "carrieres_validees_par_heure_cycle": 64.81,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
