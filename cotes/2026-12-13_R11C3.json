@@ -3,7 +3,7 @@
   "date": "2026-12-13",
   "course": "R11C3",
   "depart": "2026-12-13T14:20:00+01:00",
-  "controle_utc": "2026-12-13T10:31:20.534037+00:00",
+  "controle_utc": "2026-12-13T11:16:11.228358+00:00",
   "chevaux": [
     {
       "numero": 1,
@@ -86,12 +86,12 @@
       "numero": 8,
       "nom": "MYSTIC FISH",
       "statut_np": "PARTANT",
-      "cote": null,
-      "source": "",
-      "champ_pmu": "",
-      "heure_utc": "",
-      "date_rapport_utc": "",
-      "statut": "NON_DISPONIBLE"
+      "cote": 3.0,
+      "source": "PMU_API_PARTICIPANTS",
+      "champ_pmu": "dernierRapportDirect",
+      "heure_utc": "2026-12-13T11:16:11.228358+00:00",
+      "date_rapport_utc": "2026-12-13T11:15:50+00:00",
+      "statut": "RELEVE_HORODATE"
     },
     {
       "numero": 9,
@@ -119,11 +119,11 @@
       "numero": 11,
       "nom": "MAESTRO DES HETRES",
       "statut_np": "PARTANT",
-      "cote": 1.1,
+      "cote": 1.2,
       "source": "PMU_API_PARTICIPANTS",
       "champ_pmu": "dernierRapportDirect",
-      "heure_utc": "2026-12-13T10:31:20.534037+00:00",
-      "date_rapport_utc": "2026-12-13T10:30:50+00:00",
+      "heure_utc": "2026-12-13T11:16:11.228358+00:00",
+      "date_rapport_utc": "2026-12-13T11:15:50+00:00",
       "statut": "RELEVE_HORODATE"
     },
     {
@@ -313,19 +313,46 @@
           "statut": "RELEVE_HORODATE"
         }
       ]
+    },
+    {
+      "heure_utc": "2026-12-13T11:16:11.228358+00:00",
+      "chevaux": [
+        {
+          "numero": 8,
+          "nom": "MYSTIC FISH",
+          "statut_np": "PARTANT",
+          "cote": 3.0,
+          "source": "PMU_API_PARTICIPANTS",
+          "champ_pmu": "dernierRapportDirect",
+          "heure_utc": "2026-12-13T11:16:11.228358+00:00",
+          "date_rapport_utc": "2026-12-13T11:15:50+00:00",
+          "statut": "RELEVE_HORODATE"
+        },
+        {
+          "numero": 11,
+          "nom": "MAESTRO DES HETRES",
+          "statut_np": "PARTANT",
+          "cote": 1.2,
+          "source": "PMU_API_PARTICIPANTS",
+          "champ_pmu": "dernierRapportDirect",
+          "heure_utc": "2026-12-13T11:16:11.228358+00:00",
+          "date_rapport_utc": "2026-12-13T11:15:50+00:00",
+          "statut": "RELEVE_HORODATE"
+        }
+      ]
     }
   ],
   "diagnostic_derniere_lecture": {
-    "chevaux_sans_champ_rapport": 12,
-    "chevaux_sans_cote_valide": 12,
-    "champ_present:dernierRapportDirect": 1,
-    "chevaux_avec_cote_valide": 1
+    "chevaux_sans_champ_rapport": 11,
+    "chevaux_sans_cote_valide": 11,
+    "champ_present:dernierRapportDirect": 2,
+    "chevaux_avec_cote_valide": 2
   },
   "liste_complete": true,
   "partants_eligibles": 13,
-  "cotes_extraites": 1,
-  "cotes_manquantes": 12,
-  "couverture": 0.07692307692307693,
+  "cotes_extraites": 2,
+  "cotes_manquantes": 11,
+  "couverture": 0.15384615384615385,
   "statut": "COTES_PARTIELLES",
-  "derniere_cote_utc": "2026-12-13T10:31:20.534037+00:00"
+  "derniere_cote_utc": "2026-12-13T11:16:11.228358+00:00"
 }
