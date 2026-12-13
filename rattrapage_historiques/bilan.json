@@ -50,8 +50,8 @@
     "performances_revalidees": 3,
     "captures_ignorees": 8
   },
-  "passage_utc": "2026-12-13T04:43:45.669803+00:00",
-  "maj_utc": "2026-12-13T04:45:03.380362+00:00",
+  "passage_utc": "2026-12-13T23:02:19.322607+00:00",
+  "maj_utc": "2026-12-13T23:02:37.281896+00:00",
   "statut": "PARTIEL_REPRENABLE",
   "priorite_collecte": "STOCK_NOCTURNE",
   "sync_kpi": "OK",
@@ -72,32 +72,29 @@
     "identites_a_verifier": 0,
     "synchronisations_en_attente": 0,
     "ajouts_confirmes": 30553,
-    "tentatives_collecte": 1,
+    "tentatives_collecte": 0,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "collectes_rejetees": 1
+    "collectes_rejetees": 0
   },
   "collecte_cycle": {
-    "debut_utc": "2026-12-13T04:43:45.669803+00:00",
-    "controle_utc": "2026-12-13T04:45:03.380362+00:00",
+    "debut_utc": "2026-12-13T23:02:19.322607+00:00",
+    "controle_utc": "2026-12-13T23:02:37.281896+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 2,
-    "requetes_geny_par_ressource": {
-      "document": 1,
-      "script": 1
-    },
+    "requetes_http_geny": 0,
+    "requetes_geny_par_ressource": {},
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 1.42,
-    "refus_sans_validation": 11,
+    "duree_acces_geny_secondes": 0.0,
+    "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 1,
+      "403": 0,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -105,41 +102,40 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 0,
-    "prochain_acces_geny_utc": "2026-12-13T05:04:09.857051+00:00"
+    "prochain_acces_geny_utc": null
   },
-  "motif_fin_passage": "COOLDOWN_GENY_GLOBAL",
   "lignes_historique_initiales": 15484,
   "dernier_controle_inventaire": {
-    "capture_utc": "2026-12-13T04:43:28.810070+00:00",
-    "lignes_historique": 109545,
+    "capture_utc": "2026-12-13T23:02:01.358729+00:00",
+    "lignes_historique": 112253,
     "controle": {
       "statut": "VALIDE",
       "phase": "APRES",
       "ajouts_prevus": 0,
-      "lignes_avant": 109545,
-      "cles_avant": 109545,
+      "lignes_avant": 112253,
+      "cles_avant": 112253,
       "doublons_valeurs_avant": 0,
       "cles_avec_variantes": 0,
-      "seuil_ajouts": 10955,
+      "seuil_ajouts": 11226,
       "import_initial_explicite": false,
-      "lignes_attendues": 109545,
-      "lignes_apres": 109545,
+      "lignes_attendues": 112253,
+      "lignes_apres": 112253,
       "doublons_valeurs_apres": 0,
       "motif": "COMPTAGES_ET_CLES_CONFORMES"
     }
   },
   "courses_passees_par_nom": {
-    "courses_avec_arrivee": 535,
+    "courses_avec_arrivee": 552,
     "courses_sans_liste_partants": 18,
     "participations_a_confirmer": 0,
     "bilan": {
-      "ABSENT_DE_LA_FILE": 3309,
+      "ABSENT_DE_LA_FILE": 3410,
       "A_REPRENDRE": 16,
-      "COMPLET": 1840,
+      "COMPLET": 1842,
       "FERRURES_A_COMPLETER": 2
     },
-    "noms_distincts": 5167,
-    "controle_utc": "2026-12-13T04:44:15.201578+00:00"
+    "noms_distincts": 5270,
+    "controle_utc": "2026-12-13T23:02:19.322607+00:00"
   },
   "cohortes": {
     "initiale": {
@@ -178,14 +174,14 @@
     "nouvelle_alerte": false
   },
   "cooldown_geny": {
-    "controle_utc": "2026-12-13T04:45:06.288107+00:00",
+    "controle_utc": "2026-12-13T23:02:37.353400+00:00",
     "dernier_incident": {
-      "utc": "2026-12-13T04:44:09.857051+00:00",
+      "utc": "2026-12-13T16:35:49.500458+00:00",
       "code": "403"
     },
-    "echeance_utc": "2026-12-13T05:04:09.857051+00:00",
-    "actif": true,
-    "etat": "ACTIF"
+    "echeance_utc": "2026-12-13T16:55:49.500458+00:00",
+    "actif": false,
+    "etat": "EXPIRE"
   },
   "derniere_ecriture_controlee": {
     "sync_utc": "2026-12-12T23:56:48.700862+00:00",
