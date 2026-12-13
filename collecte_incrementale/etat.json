@@ -12874,7 +12874,7 @@
       "verification_periodique": true,
       "course_url": "https://www.geny.com/course/1700980/partants-pronostics",
       "id": "2805029",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2805029",
         "nom": "Laska du Levant",
@@ -12887,7 +12887,7 @@
       "derniere_verification_utc": "2026-11-13T17:31:57.840293+00:00",
       "prochaine_verification_utc": "2026-11-14T17:31:57.840293+00:00",
       "nombre_performances": 32,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "derniere_performance_date": "2026-11-28",
       "sync_details": {
         "Historique chevaux": {
@@ -12916,7 +12916,17 @@
       "derniere_course_officielle_utc": "2026-11-28T16:35:00+00:00",
       "nombre_annonce_geny": 32,
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "prochain_essai_utc": "2026-12-13T14:03:15.881907+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T08:03:15.881920+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2805029/1797148995235611879/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1700980/partants-pronostics"
+      }
     },
     "2806492": {
       "nom": "LAKANA DE FELLIERE",
@@ -246873,7 +246883,7 @@
     }
   },
   "passage_utc": "2026-12-13T07:35:59.346655+00:00",
-  "maj_utc": "2026-12-13T08:03:11.908796+00:00",
+  "maj_utc": "2026-12-13T08:03:15.919890+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 54,
@@ -248316,21 +248326,21 @@
   "sync_kpi_utc": "2026-12-13T06:13:06.276411+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T07:35:59.346655+00:00",
-    "controle_utc": "2026-12-13T08:03:11.908796+00:00",
+    "controle_utc": "2026-12-13T08:03:15.919890+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 17,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 54,
+    "requetes_http_geny": 55,
     "requetes_geny_par_ressource": {
-      "document": 54
+      "document": 55
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 1074.24,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 31.07,
+    "duree_acces_geny_secondes": 31.72,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 37.49,
+    "carrieres_validees_par_heure_cycle": 37.4,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
