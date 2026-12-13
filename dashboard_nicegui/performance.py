@@ -1,6 +1,6 @@
 """Read-only performance: compare stored selections, never fabricate forecasts."""
 from collections import Counter, defaultdict
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 
 METHODS = ('Cotes', 'Direct', 'ML', 'Hybride')
 PREFIXES = {'Direct': 'TOP3 direct', 'ML': 'TOP3 ML', 'Hybride': 'TOP3 hybride'}
@@ -14,10 +14,10 @@ def stamp(v):
 
 def trio(v):
     try:
-        ns = [int(x.strip()) for x in str(v).split(',')]
-        return set(ns) if len(ns) == len(set(ns)) == 3 and min(ns) > 0 else set()
+        ns = tuple(int(x.strip()) for x in str(v).split(','))
+        return ns if len(ns) == len(set(ns)) == 3 and min(ns) > 0 else ()
     except (ValueError, TypeError):
-        return set()
+        return ()
 
 def number(v):
     try:
@@ -48,16 +48,19 @@ def evaluate(results, courses, start, end, hip='Tous', jalon='Tous', now=None):
         actual = trio(r.get('Arrivée · N° officiels'))
         if not actual or not depart or not arrival or not depart < arrival <= now or r.get('État de l’arrivée PMU') != 'ARRIVEE_OFFICIELLE':
             continue
-        item = {'date': day, 'course': r.get('Course R/C'), 'hip': r.get('Hippodrome'), 'jalon': r.get('Jalon comparé'), 'arrivee': r.get('Arrivée · N° officiels')}
+        winner = actual[0]
+        podium = set(actual)
+        item = {'vainqueur': winner, 'selections': {}, 'date': day, 'course': r.get('Course R/C'), 'hip': r.get('Hippodrome'), 'jalon': r.get('Jalon comparé'), 'arrivee': r.get('Arrivée · N° officiels')}
         for method, prefix in PREFIXES.items():
             selected = trio(r.get(prefix+' · Chevaux'))
             at = stamp(r.get(prefix+' · Heure calcul UTC'))
             hits = number(r.get(prefix+' · Chevaux à l’arrivée (0–3)'))
             matching = number(r.get(prefix+' · Matching (%)'))
-            if selected and at and at < depart and hits == len(selected & actual) and (matching is None or abs(matching-hits*100/3)<.03):
+            if selected and at and at < depart and hits == len(podium.intersection(selected)) and (matching is None or abs(matching-hits*100/3)<.03):
                 if method == 'ML' and 'ENTRAINE' not in str(r.get('ML · Statut','')):
                     continue
                 item[method] = int(hits)
+                item['selections'][method] = selected
         # Cotes: latest stored predeparture selection; not necessarily same H-3/H-2 timestamp.
         picked = [x for x in group if str(x.get('Cotes · Sélection','')).upper() == 'OUI']
         try:
@@ -69,7 +72,10 @@ def evaluate(results, courses, start, end, hip='Tous', jalon='Tous', now=None):
                     and len(stamps)==len(calculated)==1 and None not in stamps|calculated
                     and max(stamps)<=min(calculated)<depart
                     and all(x.get('Non-partant (NP)') != 'NON_PARTANT' for x in picked)):
-                item['Cotes'] = len(nums & actual)
+                item['Cotes'] = len(nums & podium)
+                item['selections']['Cotes'] = tuple(
+                    int(x['N°']) for x in sorted(picked, key=lambda x: int(x['Cotes · Rang']))
+                )
         except (ValueError, TypeError, KeyError):
             pass
         out.append(item)
@@ -85,3 +91,13 @@ def metrics(rows, method):
 
 def common(rows, methods):
     return [r for r in rows if all(m in r for m in methods)]
+
+
+def winner_metrics(rows, method):
+    comparisons = [(r['vainqueur'], r['selections'][method])
+                   for r in rows if method in r['selections']]
+    return {
+        'n': len(comparisons),
+        'first': sum(winner == selection[0] for winner, selection in comparisons),
+        'top3': sum(winner in selection for winner, selection in comparisons),
+    }

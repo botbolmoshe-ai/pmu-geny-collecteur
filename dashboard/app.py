@@ -9,7 +9,7 @@ from trot_analytics.dates import DATETIME_DISPLAY, EPOCH, PARIS, afficher_instan
 from trot_analytics.logic import couverture_reunions, records, selected, number, timestamp, result_matching
 from trot_analytics.quality import render_quality
 from trot_analytics.correspondance_geny import COLONNE as COLONNE_GENY, STATUTS as STATUTS_GENY, libelle_historique, statut_ligne
-from trot_analytics.performance import performance_rows, render_performance
+from trot_analytics.performance import performance_rows, render_performance, render_winners
 from trot_analytics.couverture_historique import lire_couverture, lire_serie, render_couverture
 from trot_analytics.observations import tableau_geny, tableau_observations
 from trot_analytics.avis_pmu import relever_mentions
@@ -453,6 +453,8 @@ elif page=="Performance":
         st.info("Sélectionner les deux dates de la période.")
     else:
         render_couverture(coverage, period)
+        if period:
+            render_winners(results, courses, period, now)
         render_performance(comparison, period)
 elif page=="Historique":
     render_geny(page)

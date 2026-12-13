@@ -178,6 +178,25 @@ def tableau(cache, source, now, history=(), *, sheets_courses=None):
         add(4, f"{phase} · écart ML − Direct", comparison.get("ecart_moyen"),
             unit="/3", total=count, note="Écart moyen apparié. Bootstrap par course.",
             blocker=f"IC 95 % [{bounds[0]:+.3f} ; {bounds[1]:+.3f}]" if bounds else "")
+    from dashboard_nicegui.performance import METHODS, evaluate, winner_metrics
+    from .sync_google_sheets import DISPLAY_NAMES, SHEET_TABS
+
+    def labels(records):
+        return ({DISPLAY_NAMES.get(key, key): value for key, value in row.items()} for row in records)
+
+    evaluated = evaluate(
+        labels(source.get(SHEET_TABS[2], {}).values()), labels(publiees),
+        "0001-01-01", day.isoformat(), now=now,
+    )
+    for method in METHODS:
+        kpi = winner_metrics(evaluated, method)
+        for field, caption in (("first", "classé 1er"), ("top3", "dans le TOP3")):
+            count = kpi[field]
+            total = kpi["n"]
+            add(4, f"{method} · Vainqueur {caption}", ratio(count, total), unit="%", total=total,
+                note="Trot attelé P1/P2. Sélection pré-départ vérifiée et arrivée officielle. Historique par méthode.",
+                blocker=f"{count} / {total}" if total else "Aucune course évaluable")
+
     return [rows[0], *sorted(rows[1:], key=lambda row: AXES.index(row[0]))]
 
 
