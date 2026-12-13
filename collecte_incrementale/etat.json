@@ -80725,7 +80725,7 @@
         "course": "1704535"
       },
       "id": "2609226",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "derniere_course_officielle_utc": "2026-11-22T14:15:00+00:00",
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2017,
@@ -80735,7 +80735,7 @@
       "derniere_verification_utc": "2026-11-22T23:39:08.563828+00:00",
       "prochaine_verification_utc": "2026-11-23T23:39:08.563828+00:00",
       "nombre_performances": 94,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-22",
       "sync_details": {
@@ -80768,10 +80768,20 @@
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
       "format_structure_geny": false,
       "nombre_performances_partielles": 92,
-      "prochain_essai_utc": "2026-12-13T14:04:52.318874+00:00",
+      "prochain_essai_utc": "2026-12-13T20:10:17.200461+00:00",
       "motifs_incompletude": [
         "NB_COURSES_DIFFERENT:92/94"
-      ]
+      ],
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T14:10:17.200473+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2609226/1797171015277492292/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699522/partants-pronostics"
+      }
     },
     "2788947": {
       "nom": "FAR WEST BI",
@@ -248670,7 +248680,7 @@
     }
   },
   "passage_utc": "2026-12-13T14:05:59.199411+00:00",
-  "maj_utc": "2026-12-13T14:10:11.927086+00:00",
+  "maj_utc": "2026-12-13T14:10:17.236573+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 10,
@@ -249543,19 +249553,19 @@
   "sync_kpi_utc": "2026-12-13T13:39:05.721250+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T14:05:59.199411+00:00",
-    "controle_utc": "2026-12-13T14:10:11.927086+00:00",
+    "controle_utc": "2026-12-13T14:10:17.236573+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 10,
+    "requetes_http_geny": 11,
     "requetes_geny_par_ressource": {
-      "document": 10
+      "document": 11
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 135.25,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 11.72,
+    "duree_acces_geny_secondes": 13.64,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
