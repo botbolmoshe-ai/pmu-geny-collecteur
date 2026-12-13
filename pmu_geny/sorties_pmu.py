@@ -280,6 +280,38 @@ def resultat_geny(row):
     return match[1] if match else value.casefold()
 
 
+def distance_base_attestee(cache, sortie):
+    from .departs_trot import entier
+    from .sync_google_sheets import course_info
+
+    race = sortie['course']
+    date, code = race.split('_')
+    source = sortie.get('source', '')
+    profil = lire(cache / 'partants_actuels' / f'{race}.json')
+    cheval = profil.get('chevaux', {}).get(str(sortie.get('numero')), {})
+    preuve = cheval.get('depart_trot', {})
+    capture = instant(preuve.get('capture_utc'))
+    observe = instant(sortie.get('verifie_utc'))
+    if (profil.get('date') != date or profil.get('course') != code
+            or profil.get('source') != 'PMU_API_PARTICIPANTS'
+            or preuve.get('source') != 'PMU_API_PARTICIPANTS'
+            or preuve.get('champ_recul') != 'handicapDistance'
+            or not source.startswith('https://online.turfinfo.api.pmu.fr/')
+            or preuve.get('url') != source
+            or cheval.get('id_pmu') != sortie.get('id_pmu')
+            or nom_normalise(sortie['nom']) != nom_normalise(cheval.get('nom'))
+            or not capture or not observe or capture > observe):
+        return None
+    recul = entier(preuve.get('recul_m'))
+    course = course_info(cache, code, date)
+    base = entier(course.get('distance_m'))
+    if (base and recul and base + recul == entier(sortie.get('distance_m'))
+            and course.get('discipline') == sortie['discipline']
+            and contexte_sortie(course) == contexte_sortie(sortie)):
+        return str(base)
+    return None
+
+
 def candidats(sortie, rows):
     return [row for row in rows if contexte_sortie(row) == contexte_sortie(sortie)]
 
@@ -288,8 +320,11 @@ def chemin_preuve(cache, sortie):
     return cache / PREUVES / sortie['id_geny'] / f"{sortie['course']}.json"
 
 
-def rapprocher_geny(cache, sorties, cheval, doc, *, id_pmu=None):
+def rapprocher_geny(cache, sorties, cheval, doc, *, id_pmu=None, confirmations_seules=False, ecriture=True):
+    confirmations = []
     stamp = instant(doc.get('extrait_utc'))
+    sorties = list(sorties)
+    jours_lieux = Counter(contexte_sortie(sortie) for sortie in sorties)
     contextes = Counter((contexte_sortie(sortie), conditions(sortie)) for sortie in sorties)
     for sortie in sorties:
         depart = instant(sortie['depart'])
@@ -299,6 +334,13 @@ def rapprocher_geny(cache, sorties, cheval, doc, *, id_pmu=None):
         if not matches:
             continue
         exacts = [row for row in matches if conditions(row) == conditions(sortie)]
+        distance_base = None
+        if not exacts and len(matches) == 1 and jours_lieux[contexte_sortie(sortie)] == 1:
+            discipline, distance = conditions(matches[0])
+            if discipline == conditions(sortie)[0] and distance:
+                base = distance_base_attestee(cache, sortie)
+                if base == distance:
+                    exacts, distance_base = matches, base
         if id_pmu and str(id_pmu) != sortie['id_pmu']:
             motif = 'Identifiant PMU différent pour la fiche Geny'
         elif contextes[contexte_sortie(sortie), conditions(sortie)] > 1:
@@ -318,11 +360,22 @@ def rapprocher_geny(cache, sorties, cheval, doc, *, id_pmu=None):
         preuve = {'cle_sortie_pmu': sortie['cle'], 'source': doc['source_url'],
                   'verifie_utc': doc['extrait_utc'], 'motif': motif,
                   'performances': exacts or matches}
+        if distance_base and not motif:
+            preuve['distance_base_pmu'] = distance_base
+        if confirmations_seules and (motif or any(
+                not p.get('motif') and p.get('cle_sortie_pmu') == sortie['cle'] for p in previous)
+                or (previous and stamp < instant(previous[-1]['verifie_utc']))):
+            continue
         if previous and all(previous[-1].get(k) == v for k, v in preuve.items() if k != 'verifie_utc'):
             continue
-        ecrire(path, {'observations': sorted([*previous, preuve], key=lambda row: instant(row['verifie_utc']))})
-        if motif:
+        if not motif:
+            confirmations.append(sortie['cle'])
+        if ecriture:
+            ecrire(path, {'observations': sorted([*previous, preuve], key=lambda row: instant(row['verifie_utc']))})
+        if motif and ecriture:
             print(f"::warning::Sortie PMU/Geny à vérifier {sortie['cle']} ({motif})", flush=True)
+
+    return confirmations
 
 
 def projeter(cache, sorties, geny=None):
@@ -346,6 +399,11 @@ def projeter(cache, sorties, geny=None):
         motif = preuve.get('motif', '')
         proches = bases[(ident, contexte_sortie(sortie))]
         exacts = [k for k, row in proches.items() if conditions(row) == conditions(sortie)]
+        if not exacts and not motif and preuve.get('distance_base_pmu') and len(proches) == 1:
+            discipline, _ = conditions(sortie)
+            exacts = [k for k, row in proches.items()
+                      if conditions(row) == (discipline, preuve['distance_base_pmu'])
+                      and resultat_geny(row) == resultat(sortie).casefold()]
         if len(exacts) == 1:
             historique.pop(exacts[0], None)
         elif len(proches) == 1 and motif:
@@ -357,6 +415,8 @@ def projeter(cache, sorties, geny=None):
             row = {field: perf[field] for field in
                    ('chrono', 'ferrure', 'texte_source', 'hippodrome', 'discipline', 'distance_m', 'classement', *FIELDS)
                    if field in perf}
+            if preuve.get('distance_base_pmu'):
+                row.pop('distance_m', None)
             row.update(structurer(row.get('texte_source')))
             if len(exacts) == 1 and resultat_geny(proches[exacts[0]]) == resultat_geny(perf):
                 row.update({field: value for field, value in proches[exacts[0]].items()
