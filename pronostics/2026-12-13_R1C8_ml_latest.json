@@ -1,16 +1,16 @@
 {
   "date": "2026-12-13",
   "course": "R1C8",
-  "calcul_utc": "2026-12-13T10:21:29.909241+00:00",
-  "depart": "2026-12-13T17:35:00+01:00",
-  "donnees_observees_utc": "2026-12-13T10:20:34.291000+00:00",
-  "modele": "gradient_boosting",
+  "calcul_utc": "2026-12-13T16:31:20.400165+00:00",
+  "depart": "2026-12-13T17:40:00+01:00",
+  "donnees_observees_utc": "2026-12-13T16:31:15.087618+00:00",
+  "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-12T20:33:53.604121+00:00",
-  "dernier_label_entrainement_utc": "2026-12-12T20:32:29.908595+00:00",
-  "empreinte_modele": "7d674cce9807cff1398ce6293a02bc931c5cb8223ca26b587102417d77ab8345",
+  "entrainement_utc": "2026-12-13T16:21:50.076596+00:00",
+  "dernier_label_entrainement_utc": "2026-12-13T16:20:23.872346+00:00",
+  "empreinte_modele": "9291b05ff550cbca111ff9e71b41f27c492e12fb25ef9287ff2bd10008f9c170",
   "features_schema": "pmu-podium-actif-v1",
   "variables_modele": [
     "courses_30j",
@@ -71,7 +71,19 @@
     "est_crack",
     "est_haut_potentiel",
     "sorties_geny_comparables_120j",
-    "ferrures_historiques_comparees"
+    "ferrures_historiques_comparees",
+    "duo_sorties",
+    "duo_victoires_pct",
+    "duo_podiums_pct",
+    "parcours_sorties",
+    "parcours_victoires_pct",
+    "parcours_podiums_pct",
+    "objectif_course_annonce",
+    "course_transition_annoncee",
+    "preparation_longue_attestee",
+    "confrontations_classees",
+    "adversaires_devances",
+    "confrontations_gagnees_pct"
   ],
   "couverture_variables": {
     "courses_30j": 14,
@@ -87,13 +99,13 @@
     "jours_repos": 14,
     "distance_m": 14,
     "distance_ecart_m": 14,
-    "aptitude_hippodrome": 0,
+    "aptitude_hippodrome": 14,
     "taux_podium_distance": 14,
     "nb_partants": 14,
-    "meteo_pluie_mm": 14,
-    "meteo_vent_kmh": 14,
-    "meteo_temperature_c": 14,
-    "meteo_humidite_pct": 14,
+    "meteo_pluie_mm": 0,
+    "meteo_vent_kmh": 0,
+    "meteo_temperature_c": 0,
+    "meteo_humidite_pct": 0,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
     "driver_score": 12,
@@ -132,7 +144,19 @@
     "est_crack": 14,
     "est_haut_potentiel": 14,
     "sorties_geny_comparables_120j": 14,
-    "ferrures_historiques_comparees": 14
+    "ferrures_historiques_comparees": 14,
+    "duo_sorties": 8,
+    "duo_victoires_pct": 8,
+    "duo_podiums_pct": 8,
+    "parcours_sorties": 13,
+    "parcours_victoires_pct": 13,
+    "parcours_podiums_pct": 13,
+    "objectif_course_annonce": 0,
+    "course_transition_annoncee": 0,
+    "preparation_longue_attestee": 0,
+    "confrontations_classees": 0,
+    "adversaires_devances": 0,
+    "confrontations_gagnees_pct": 0
   },
   "entrees_modele": [
     {
@@ -178,14 +202,14 @@
         "discipline_montee": 0,
         "forme_geny_comparable": 1.66667,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.0,
         "taux_podium_distance": 0.53846,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 3,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2222222222222222,
@@ -230,7 +254,17 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 9065.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 14
+        "rang_gains_lot": 14,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 1,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
+        "parcours_sorties": 1,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     },
     {
@@ -276,14 +310,14 @@
         "discipline_montee": 0,
         "forme_geny_comparable": 1.5,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.3,
         "taux_podium_distance": 0.31579,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 4,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2247191011235955,
@@ -334,7 +368,13 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 7450.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 13
+        "rang_gains_lot": 13,
+        "duo_sorties": 2,
+        "duo_victoires_pct": 0.0,
+        "duo_podiums_pct": 0.5,
+        "parcours_sorties": 5,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.4
       }
     },
     {
@@ -380,18 +420,18 @@
         "discipline_montee": 0,
         "forme_geny_comparable": 1.875,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.33333,
         "taux_podium_distance": 0.75,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 4,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.36065573770491804,
-        "entraineur_score": 0.3333333333333333,
+        "entraineur_score": 0.3157894736842105,
         "pmu_score_direct": 5.1,
         "age_ans": 4.0,
         "gains_euros": 50775.0,
@@ -435,7 +475,13 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 7225.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 12
+        "rang_gains_lot": 12,
+        "duo_sorties": 1,
+        "duo_victoires_pct": 0.0,
+        "duo_podiums_pct": 1.0,
+        "parcours_sorties": 1,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     },
     {
@@ -481,14 +527,14 @@
         "discipline_montee": 0,
         "forme_geny_comparable": 1.0,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.22222,
         "taux_podium_distance": 0.25,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 5,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.27586206896551724,
@@ -536,7 +582,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 6295.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 11
+        "rang_gains_lot": 11,
+        "parcours_sorties": 3,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     },
     {
@@ -582,14 +631,14 @@
         "discipline_montee": 0,
         "forme_geny_comparable": 0.0,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.3,
         "taux_podium_distance": 0.33333,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 1,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.33962264150943394,
@@ -636,7 +685,16 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 4385.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 10
+        "rang_gains_lot": 10,
+        "zeturf_ecurie_parcours": 0,
+        "zeturf_ecurie_faute": 0,
+        "zeturf_ecurie_engagement": 0,
+        "duo_sorties": 1,
+        "duo_victoires_pct": 0.0,
+        "duo_podiums_pct": 1.0,
+        "parcours_sorties": 3,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     },
     {
@@ -682,14 +740,14 @@
         "discipline_montee": 0,
         "forme_geny_comparable": 2.5,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.0,
         "taux_podium_distance": 0.75,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 2,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.1875,
@@ -733,7 +791,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 3960.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 9
+        "rang_gains_lot": 9,
+        "parcours_sorties": 1,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     },
     {
@@ -780,14 +841,14 @@
         "discipline_montee": 0,
         "forme_geny_comparable": null,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.0,
         "taux_podium_distance": 0.2,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 0,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": null,
@@ -829,7 +890,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 3705.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 8
+        "rang_gains_lot": 8,
+        "parcours_sorties": 1,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     },
     {
@@ -875,14 +939,14 @@
         "discipline_montee": 0,
         "forme_geny_comparable": 0.0,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.16667,
         "taux_podium_distance": 0.30769,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 3,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.3026315789473684,
@@ -928,7 +992,13 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 3425.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 7
+        "rang_gains_lot": 7,
+        "duo_sorties": 7,
+        "duo_victoires_pct": 0.0,
+        "duo_podiums_pct": 0.14285714285714285,
+        "parcours_sorties": 5,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     },
     {
@@ -974,14 +1044,14 @@
         "discipline_montee": 0,
         "forme_geny_comparable": 0.0,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.0,
         "taux_podium_distance": 0.5,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 1,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": null,
@@ -1030,7 +1100,13 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 3350.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 6
+        "rang_gains_lot": 6,
+        "duo_sorties": 7,
+        "duo_victoires_pct": 0.0,
+        "duo_podiums_pct": 0.5714285714285714,
+        "parcours_sorties": 2,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     },
     {
@@ -1076,14 +1152,14 @@
         "discipline_montee": 0,
         "forme_geny_comparable": 0.0,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.8,
         "taux_podium_distance": 0.375,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 1,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.28125,
@@ -1126,7 +1202,17 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 2945.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 5
+        "rang_gains_lot": 5,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
+        "parcours_sorties": 2,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.5
       }
     },
     {
@@ -1172,14 +1258,14 @@
         "discipline_montee": 0,
         "forme_geny_comparable": 2.33333,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.5,
         "taux_podium_distance": 0.58333,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 3,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.44339622641509435,
@@ -1224,7 +1310,17 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 2590.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 4
+        "rang_gains_lot": 4,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
+        "parcours_sorties": 2,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.5
       }
     },
     {
@@ -1270,14 +1366,14 @@
         "discipline_montee": 0,
         "forme_geny_comparable": 2.5,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.28571,
         "taux_podium_distance": 0.25,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 1,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.17105263157894737,
@@ -1320,7 +1416,20 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 1705.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 3
+        "rang_gains_lot": 3,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
+        "duo_sorties": 1,
+        "duo_victoires_pct": 0.0,
+        "duo_podiums_pct": 1.0,
+        "parcours_sorties": 1,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 1.0
       }
     },
     {
@@ -1366,14 +1475,14 @@
         "discipline_montee": 0,
         "forme_geny_comparable": 3.4,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.0,
         "taux_podium_distance": 0.5,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 5,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.18518518518518517,
@@ -1418,7 +1527,17 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 1430.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 2
+        "rang_gains_lot": 2,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
+        "duo_sorties": 7,
+        "duo_victoires_pct": 0.2857142857142857,
+        "duo_podiums_pct": 0.5714285714285714
       }
     },
     {
@@ -1464,14 +1583,14 @@
         "discipline_montee": 0,
         "forme_geny_comparable": 0.0,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.33333,
         "taux_podium_distance": 0.3,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 3,
-        "meteo_pluie_mm": 0.0,
-        "meteo_vent_kmh": 10.4,
-        "meteo_temperature_c": 10.2,
-        "meteo_humidite_pct": 70.0,
+        "meteo_pluie_mm": null,
+        "meteo_vent_kmh": null,
+        "meteo_temperature_c": null,
+        "meteo_humidite_pct": null,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2222222222222222,
@@ -1520,114 +1639,123 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 1245.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 1
+        "rang_gains_lot": 1,
+        "zeturf_commentaire_parcours": 0,
+        "zeturf_commentaire_faute": 0,
+        "zeturf_commentaire_engagement": 1,
+        "duo_sorties": 5,
+        "duo_victoires_pct": 0.2,
+        "duo_podiums_pct": 0.4,
+        "parcours_sorties": 1,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     }
   ],
   "top3": [
     {
+      "numero": 12,
+      "nom": "MAGIC GIRL",
+      "cheval_id": "2823441",
+      "score_non_calibre": 0.8383
+    },
+    {
       "numero": 11,
       "nom": "MOON NORMANDY",
       "cheval_id": "2851014",
-      "score_non_calibre": 0.31255
-    },
-    {
-      "numero": 8,
-      "nom": "MALVINA MADRIK",
-      "cheval_id": "2844574",
-      "score_non_calibre": 0.28947
+      "score_non_calibre": 0.81488
     },
     {
       "numero": 13,
       "nom": "MAYA DE MAHEY",
       "cheval_id": "2833059",
-      "score_non_calibre": 0.2826
+      "score_non_calibre": 0.77589
     }
   ],
   "classement_complet": [
     {
+      "numero": 12,
+      "nom": "MAGIC GIRL",
+      "cheval_id": "2823441",
+      "score_non_calibre": 0.8383
+    },
+    {
       "numero": 11,
       "nom": "MOON NORMANDY",
       "cheval_id": "2851014",
-      "score_non_calibre": 0.31255
-    },
-    {
-      "numero": 8,
-      "nom": "MALVINA MADRIK",
-      "cheval_id": "2844574",
-      "score_non_calibre": 0.28947
+      "score_non_calibre": 0.81488
     },
     {
       "numero": 13,
       "nom": "MAYA DE MAHEY",
       "cheval_id": "2833059",
-      "score_non_calibre": 0.2826
-    },
-    {
-      "numero": 6,
-      "nom": "MARIE CHARLOTTE",
-      "cheval_id": "2859540",
-      "score_non_calibre": 0.26826
-    },
-    {
-      "numero": 12,
-      "nom": "MAGIC GIRL",
-      "cheval_id": "2823441",
-      "score_non_calibre": 0.26452
-    },
-    {
-      "numero": 14,
-      "nom": "MAGIQUE HAUFOR",
-      "cheval_id": "2860284",
-      "score_non_calibre": 0.24708
-    },
-    {
-      "numero": 3,
-      "nom": "MOON DU VIVIER",
-      "cheval_id": "2853358",
-      "score_non_calibre": 0.22668
-    },
-    {
-      "numero": 4,
-      "nom": "MELLYNGA",
-      "cheval_id": "2833645",
-      "score_non_calibre": 0.21598
-    },
-    {
-      "numero": 10,
-      "nom": "MELVIANA",
-      "cheval_id": "2834839",
-      "score_non_calibre": 0.21014
+      "score_non_calibre": 0.77589
     },
     {
       "numero": 5,
       "nom": "MA AM CHENU",
       "cheval_id": "2847801",
-      "score_non_calibre": 0.16961
+      "score_non_calibre": 0.75219
     },
     {
-      "numero": 1,
-      "nom": "MALINE DU PLESSIS",
-      "cheval_id": "2822410",
-      "score_non_calibre": 0.14909
+      "numero": 6,
+      "nom": "MARIE CHARLOTTE",
+      "cheval_id": "2859540",
+      "score_non_calibre": 0.73521
+    },
+    {
+      "numero": 4,
+      "nom": "MELLYNGA",
+      "cheval_id": "2833645",
+      "score_non_calibre": 0.67621
+    },
+    {
+      "numero": 10,
+      "nom": "MELVIANA",
+      "cheval_id": "2834839",
+      "score_non_calibre": 0.66455
+    },
+    {
+      "numero": 3,
+      "nom": "MOON DU VIVIER",
+      "cheval_id": "2853358",
+      "score_non_calibre": 0.59938
+    },
+    {
+      "numero": 8,
+      "nom": "MALVINA MADRIK",
+      "cheval_id": "2844574",
+      "score_non_calibre": 0.58479
     },
     {
       "numero": 2,
       "nom": "MALINE DES ARRIS",
       "cheval_id": "2844530",
-      "score_non_calibre": 0.12223
+      "score_non_calibre": 0.58411
+    },
+    {
+      "numero": 14,
+      "nom": "MAGIQUE HAUFOR",
+      "cheval_id": "2860284",
+      "score_non_calibre": 0.53057
     },
     {
       "numero": 9,
       "nom": "MUSE DE MONTCEAU",
       "cheval_id": "2820639",
-      "score_non_calibre": 0.10054
+      "score_non_calibre": 0.48826
+    },
+    {
+      "numero": 1,
+      "nom": "MALINE DU PLESSIS",
+      "cheval_id": "2822410",
+      "score_non_calibre": 0.3882
     },
     {
       "numero": 7,
       "nom": "MONA D'AVRIL",
       "cheval_id": "2817567",
-      "score_non_calibre": 0.0687
+      "score_non_calibre": 0.14953
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."
