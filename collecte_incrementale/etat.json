@@ -245970,14 +245970,14 @@
     },
     "2686515": {
       "nom": "IDEAL D'ATTAQUE",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "5",
       "engagement": "2026-12-14_R5C6",
       "vu_utc": "2026-12-13T09:35:53.140356+00:00",
       "id_pmu": "IDEAL D'ATTAQUE-QUAYTANE-VIGOVE",
       "verification_periodique": true,
       "id": "2686515",
-      "collecte": "A_REPRENDRE",
+      "collecte": "PARTIEL_HISTORIQUE",
       "geny": {
         "id": "2686515",
         "nom": "Idéal d'Attaque",
@@ -245993,7 +245993,7 @@
       "premier_depart_reunion_utc": "2026-12-14T11:00:00+00:00",
       "preparation_pmu_ok": true,
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-13T12:05:01.372943+00:00",
+      "prochain_essai_utc": "2026-12-13T15:46:02.826008+00:00",
       "dernier_echec_collecte": {
         "utc": "2026-12-13T06:05:01.372954+00:00",
         "statut": "STRUCTURE_NON_VALIDEE",
@@ -246003,7 +246003,13 @@
         "erreur": "HISTORIQUE_NON_VALIDE",
         "identite_verifiee": null,
         "diagnostic": "resultats/incremental/2686515/1797141900464631696/resultat.json"
-      }
+      },
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 88,
+      "nombre_annonce_geny": 91,
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:88/91"
+      ]
     },
     "2718931": {
       "nom": "ISA TILLAYE",
@@ -247430,13 +247436,13 @@
     }
   },
   "passage_utc": "2026-12-13T09:35:53.140356+00:00",
-  "maj_utc": "2026-12-13T09:45:58.742543+00:00",
+  "maj_utc": "2026-12-13T09:46:02.885596+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 25,
     "captures_validees": 18,
-    "captures_partielles": 7,
-    "collectes_rejetees": 0,
+    "captures_partielles": 8,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 13,
     "actualisations_en_attente": 5791
   },
@@ -248753,21 +248759,21 @@
   "sync_kpi_utc": "2026-12-13T08:38:04.169800+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T09:35:53.140356+00:00",
-    "controle_utc": "2026-12-13T09:45:58.742543+00:00",
+    "controle_utc": "2026-12-13T09:46:02.885596+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 18,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 25,
+    "requetes_http_geny": 26,
     "requetes_geny_par_ressource": {
-      "document": 25
+      "document": 26
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 358.31,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 22.41,
+    "duree_acces_geny_secondes": 23.44,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 107.0,
+    "carrieres_validees_par_heure_cycle": 106.27,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
