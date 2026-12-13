@@ -235437,7 +235437,7 @@
       "nombre_performances": 37,
       "nombre_annonce_geny": 37,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2796637",
         "nom": "Lady Victory",
@@ -235453,7 +235453,17 @@
       "premier_depart_reunion_utc": "2026-12-13T12:20:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE MAUQUENCHY",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-13T13:52:51.838550+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T07:52:51.838562+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2796637/1797148371142327165/resultat.json"
+      }
     },
     "2808000": {
       "nom": "LIOR DE SASSY",
@@ -246667,7 +246677,7 @@
     }
   },
   "passage_utc": "2026-12-13T07:35:59.346655+00:00",
-  "maj_utc": "2026-12-13T07:52:47.660490+00:00",
+  "maj_utc": "2026-12-13T07:52:51.877478+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 28,
@@ -248110,21 +248120,21 @@
   "sync_kpi_utc": "2026-12-13T06:13:06.276411+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T07:35:59.346655+00:00",
-    "controle_utc": "2026-12-13T07:52:47.660490+00:00",
+    "controle_utc": "2026-12-13T07:52:51.877478+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 16,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 28,
+    "requetes_http_geny": 29,
     "requetes_geny_par_ressource": {
-      "document": 28
+      "document": 29
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 715.29,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 15.82,
+    "duree_acces_geny_secondes": 16.51,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 57.13,
+    "carrieres_validees_par_heure_cycle": 56.89,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
