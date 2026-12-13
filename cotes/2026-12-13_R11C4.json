@@ -3,18 +3,18 @@
   "date": "2026-12-13",
   "course": "R11C4",
   "depart": "2026-12-13T14:50:00+01:00",
-  "controle_utc": "2026-12-13T12:01:29.407758+00:00",
+  "controle_utc": "2026-12-13T12:46:07.414715+00:00",
   "chevaux": [
     {
       "numero": 1,
       "nom": "MALICIOSO",
       "statut_np": "PARTANT",
-      "cote": null,
-      "source": "",
-      "champ_pmu": "",
-      "heure_utc": "",
-      "date_rapport_utc": "",
-      "statut": "NON_DISPONIBLE"
+      "cote": 1.2,
+      "source": "PMU_API_PARTICIPANTS",
+      "champ_pmu": "dernierRapportDirect",
+      "heure_utc": "2026-12-13T12:46:07.414715+00:00",
+      "date_rapport_utc": "2026-12-13T12:45:08+00:00",
+      "statut": "RELEVE_HORODATE"
     },
     {
       "numero": 2,
@@ -31,11 +31,11 @@
       "numero": 3,
       "nom": "MYSTIC PURPLE",
       "statut_np": "PARTANT",
-      "cote": 1.1,
+      "cote": 9.0,
       "source": "PMU_API_PARTICIPANTS",
       "champ_pmu": "dernierRapportDirect",
-      "heure_utc": "2026-12-13T12:01:29.407758+00:00",
-      "date_rapport_utc": "2026-12-13T12:00:08+00:00",
+      "heure_utc": "2026-12-13T12:46:07.414715+00:00",
+      "date_rapport_utc": "2026-12-13T12:45:08+00:00",
       "statut": "RELEVE_HORODATE"
     },
     {
@@ -108,12 +108,12 @@
       "numero": 10,
       "nom": "MOZART DAB",
       "statut_np": "PARTANT",
-      "cote": null,
-      "source": "",
-      "champ_pmu": "",
-      "heure_utc": "",
-      "date_rapport_utc": "",
-      "statut": "NON_DISPONIBLE"
+      "cote": 9.0,
+      "source": "PMU_API_PARTICIPANTS",
+      "champ_pmu": "dernierRapportDirect",
+      "heure_utc": "2026-12-13T12:46:07.414715+00:00",
+      "date_rapport_utc": "2026-12-13T12:45:08+00:00",
+      "statut": "RELEVE_HORODATE"
     },
     {
       "numero": 11,
@@ -130,12 +130,12 @@
       "numero": 12,
       "nom": "MACKER DU SCION",
       "statut_np": "PARTANT",
-      "cote": null,
-      "source": "",
-      "champ_pmu": "",
-      "heure_utc": "",
-      "date_rapport_utc": "",
-      "statut": "NON_DISPONIBLE"
+      "cote": 9.0,
+      "source": "PMU_API_PARTICIPANTS",
+      "champ_pmu": "dernierRapportDirect",
+      "heure_utc": "2026-12-13T12:46:07.414715+00:00",
+      "date_rapport_utc": "2026-12-13T12:45:08+00:00",
+      "statut": "RELEVE_HORODATE"
     }
   ],
   "releves": [
@@ -307,19 +307,68 @@
           "statut": "RELEVE_HORODATE"
         }
       ]
+    },
+    {
+      "heure_utc": "2026-12-13T12:46:07.414715+00:00",
+      "chevaux": [
+        {
+          "numero": 1,
+          "nom": "MALICIOSO",
+          "statut_np": "PARTANT",
+          "cote": 1.2,
+          "source": "PMU_API_PARTICIPANTS",
+          "champ_pmu": "dernierRapportDirect",
+          "heure_utc": "2026-12-13T12:46:07.414715+00:00",
+          "date_rapport_utc": "2026-12-13T12:45:08+00:00",
+          "statut": "RELEVE_HORODATE"
+        },
+        {
+          "numero": 3,
+          "nom": "MYSTIC PURPLE",
+          "statut_np": "PARTANT",
+          "cote": 9.0,
+          "source": "PMU_API_PARTICIPANTS",
+          "champ_pmu": "dernierRapportDirect",
+          "heure_utc": "2026-12-13T12:46:07.414715+00:00",
+          "date_rapport_utc": "2026-12-13T12:45:08+00:00",
+          "statut": "RELEVE_HORODATE"
+        },
+        {
+          "numero": 10,
+          "nom": "MOZART DAB",
+          "statut_np": "PARTANT",
+          "cote": 9.0,
+          "source": "PMU_API_PARTICIPANTS",
+          "champ_pmu": "dernierRapportDirect",
+          "heure_utc": "2026-12-13T12:46:07.414715+00:00",
+          "date_rapport_utc": "2026-12-13T12:45:08+00:00",
+          "statut": "RELEVE_HORODATE"
+        },
+        {
+          "numero": 12,
+          "nom": "MACKER DU SCION",
+          "statut_np": "PARTANT",
+          "cote": 9.0,
+          "source": "PMU_API_PARTICIPANTS",
+          "champ_pmu": "dernierRapportDirect",
+          "heure_utc": "2026-12-13T12:46:07.414715+00:00",
+          "date_rapport_utc": "2026-12-13T12:45:08+00:00",
+          "statut": "RELEVE_HORODATE"
+        }
+      ]
     }
   ],
   "diagnostic_derniere_lecture": {
-    "chevaux_sans_champ_rapport": 10,
-    "chevaux_sans_cote_valide": 10,
-    "champ_present:dernierRapportDirect": 1,
-    "chevaux_avec_cote_valide": 1
+    "champ_present:dernierRapportDirect": 4,
+    "chevaux_avec_cote_valide": 4,
+    "chevaux_sans_champ_rapport": 7,
+    "chevaux_sans_cote_valide": 7
   },
   "liste_complete": true,
   "partants_eligibles": 11,
-  "cotes_extraites": 1,
-  "cotes_manquantes": 10,
-  "couverture": 0.09090909090909091,
+  "cotes_extraites": 4,
+  "cotes_manquantes": 7,
+  "couverture": 0.36363636363636365,
   "statut": "COTES_PARTIELLES",
-  "derniere_cote_utc": "2026-12-13T12:01:29.407758+00:00"
+  "derniere_cote_utc": "2026-12-13T12:46:07.414715+00:00"
 }
