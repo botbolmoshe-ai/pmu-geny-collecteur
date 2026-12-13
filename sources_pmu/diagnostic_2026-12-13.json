@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "horodatage_utc": "2026-12-13T16:31:13.563388+00:00",
+  "horodatage_utc": "2026-12-13T17:06:00.007747+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/13122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 16,
@@ -1056,9 +1056,13 @@
       "date": "2026-12-13",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-13T17:40:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        13,
+        11,
+        10
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 40000,
@@ -1084,8 +1088,8 @@
       "code": "R1C9",
       "date": "2026-12-13",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-      "depart": "2026-12-13T18:10:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-13T18:13:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -1244,16 +1248,20 @@
       "date": "2026-12-13",
       "hippodrome": "HIPPODROME DE LYON LA SOIE",
       "depart": "2026-12-13T17:22:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE_AVEC_PHOTO",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        3,
+        8,
+        10
+      ]
     },
     {
       "code": "R5C4",
       "date": "2026-12-13",
       "hippodrome": "HIPPODROME DE LYON LA SOIE",
       "depart": "2026-12-13T17:56:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -1261,7 +1269,7 @@
       "code": "R5C5",
       "date": "2026-12-13",
       "hippodrome": "HIPPODROME DE LYON LA SOIE",
-      "depart": "2026-12-13T18:27:00+01:00",
+      "depart": "2026-12-13T18:29:00+01:00",
       "statut_pmu": "PROGRAMMEE",
       "top3_attendu": false,
       "podium_definitif_pmu": []
@@ -2648,13 +2656,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE MARCILLY",
       "depart": "2026-12-13T17:40:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 14,
       "num_reunion": 1,
       "num_course": 8,
       "distance_m": 2700,
       "discipline": "TROT_ATTELE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        13,
+        11,
+        10
+      ],
       "parametres_pmu": {
         "distance": 2700,
         "discipline": "ATTELE",
@@ -2676,8 +2688,8 @@
       "code": "R1C9",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE LAMBERSART",
-      "depart": "2026-12-13T18:10:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-13T18:13:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 14,
       "num_reunion": 1,
       "num_course": 9,
@@ -2928,5 +2940,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
