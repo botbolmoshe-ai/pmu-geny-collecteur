@@ -80014,7 +80014,7 @@
     },
     "2746271": {
       "nom": "KEEP GOING",
-      "sync": "OK",
+      "sync": "A_FAIRE",
       "numero": "8",
       "engagement": "2026-12-13_R1C4",
       "vu_utc": "2026-12-13T09:35:53.140356+00:00",
@@ -80028,7 +80028,7 @@
         "course": "1704535"
       },
       "id": "2746271",
-      "collecte": "COMPLET",
+      "collecte": "PARTIEL_HISTORIQUE",
       "derniere_course_officielle_utc": "2026-11-22T14:15:00+00:00",
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2020,
@@ -80075,7 +80075,13 @@
       "premier_depart_reunion_utc": "2026-12-13T12:23:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 51,
+      "prochain_essai_utc": "2026-12-13T15:55:18.920719+00:00",
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:51/52"
+      ]
     },
     "2803299": {
       "nom": "FREE TIME JEPSON",
@@ -247595,13 +247601,13 @@
     }
   },
   "passage_utc": "2026-12-13T09:35:53.140356+00:00",
-  "maj_utc": "2026-12-13T09:55:14.414013+00:00",
+  "maj_utc": "2026-12-13T09:55:18.961782+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 48,
     "captures_validees": 30,
-    "captures_partielles": 15,
-    "collectes_rejetees": 3,
+    "captures_partielles": 16,
+    "collectes_rejetees": 2,
     "synchronisations_en_attente": 13,
     "actualisations_en_attente": 5791
   },
@@ -248918,21 +248924,21 @@
   "sync_kpi_utc": "2026-12-13T08:38:04.169800+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T09:35:53.140356+00:00",
-    "controle_utc": "2026-12-13T09:55:14.414013+00:00",
+    "controle_utc": "2026-12-13T09:55:18.961782+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 30,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 48,
+    "requetes_http_geny": 49,
     "requetes_geny_par_ressource": {
-      "document": 48
+      "document": 49
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 689.52,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 44.85,
+    "duree_acces_geny_secondes": 46.35,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 93.0,
+    "carrieres_validees_par_heure_cycle": 92.64,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
