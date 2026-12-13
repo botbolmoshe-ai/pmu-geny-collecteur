@@ -235520,7 +235520,7 @@
       "nombre_performances": 23,
       "nombre_annonce_geny": 23,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2808000",
         "nom": "Lior de Sassy",
@@ -235536,7 +235536,17 @@
       "premier_depart_reunion_utc": "2026-12-13T12:20:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE MAUQUENCHY",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-13T13:56:03.919540+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T07:56:03.919552+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2808000/1797148563056411194/resultat.json"
+      }
     },
     "2026-12-13_R1C1_9": {
       "nom": "MAHIZ DE GUEZ",
@@ -246718,7 +246728,7 @@
     }
   },
   "passage_utc": "2026-12-13T07:35:59.346655+00:00",
-  "maj_utc": "2026-12-13T07:55:59.801130+00:00",
+  "maj_utc": "2026-12-13T07:56:03.958962+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 36,
@@ -248161,21 +248171,21 @@
   "sync_kpi_utc": "2026-12-13T06:13:06.276411+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T07:35:59.346655+00:00",
-    "controle_utc": "2026-12-13T07:55:59.801130+00:00",
+    "controle_utc": "2026-12-13T07:56:03.958962+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 16,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 36,
+    "requetes_http_geny": 37,
     "requetes_geny_par_ressource": {
-      "document": 36
+      "document": 37
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 825.91,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 20.88,
+    "duree_acces_geny_secondes": 21.74,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 47.98,
+    "carrieres_validees_par_heure_cycle": 47.82,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
