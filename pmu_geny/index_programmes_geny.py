@@ -11,6 +11,34 @@ from .persistance_production import publier
 DELAI_REPRISE = timedelta(minutes=25)
 
 
+def repertoire_suffisant(cache, date, programme, now):
+    from .geny_public import liens_course
+    from .liaison_chevaux_v22 import nom_geny_concordant
+    from .echeances_production import course_annulee
+
+    verifies = 0
+    for course in programme:
+        if (instant(course.get('depart')) or now) <= now or course_annulee(course):
+            continue
+        code = course.get('code')
+        if not code or not course.get('hippodrome'):
+            return False
+        engagement = f'{date}_{code}'
+        partants = lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {})
+        liens = liens_course(cache, engagement, course, now)
+        if not partants:
+            return False
+        for numero, cheval in partants.items():
+            if cheval.get('statut_np') == 'NON_PARTANT':
+                continue
+            fiche = liens.get(str(numero))
+            if (not fiche or cheval.get('statut_np') != 'PARTANT'
+                    or not nom_geny_concordant(cheval.get('nom'), fiche)):
+                return False
+            verifies += 1
+    return verifies > 0
+
+
 def dates_a_traiter(cache, now):
     cache = Path(cache)
     if pause_geny_active(cache, now):
@@ -22,6 +50,9 @@ def dates_a_traiter(cache, now):
         date = day.isoformat()
         programme = lire(cache / "sources_pmu" / f"programme_{date}.json").get("programme", [])
         if not any((depart := instant(c.get("depart"))) and depart > now for c in programme):
+            continue
+        if repertoire_suffisant(cache, date, programme, now):
+            print('INDEX_GENY_INUTILE_REPERTOIRE_VERIFIE', date, flush=True)
             continue
         index = lire(cache / "sources_geny" / f"index_{date}.json")
         stamp = instant(index.get("consultation_utc"))

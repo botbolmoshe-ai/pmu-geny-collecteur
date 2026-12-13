@@ -95,7 +95,6 @@ jobs:
           fi
       - uses: actions/checkout@v4
         with:
-          ref: 69f6ce03e19a19c7bc390af19bc02ac1e98e4371 # refonte/collecte-geny-simplifiee
           sparse-checkout: |
             pmu_geny
             dashboard/trot_analytics
@@ -145,7 +144,6 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.fenetre.outputs.active == 'true'
         with:
-          ref: 69f6ce03e19a19c7bc390af19bc02ac1e98e4371 # refonte/collecte-geny-simplifiee
           fetch-depth: 1
           persist-credentials: true
       - uses: actions/setup-python@v5

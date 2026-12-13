@@ -1,0 +1,205 @@
+"""Contrats des trois collectes, hors réseau, hors registre."""
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+
+from pmu_geny import avis_futurs as avis, geny_public as gp, historiques_incrementaux as inc
+from pmu_geny.echeances_production import lire, sauver
+from pmu_geny.sync_google_sheets import source_historique
+
+
+class Collectes(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.cache = Path(tmp.name)
+        self.now = datetime(2026, 12, 12, 12, tzinfo=timezone.utc)
+        self.jour = '2026-12-12'
+        self.course = dict(code='R11C1', hippodrome='HIPPODROME DE MAUQUENCHY',
+                           date=self.jour, depart=(self.now + timedelta(hours=1)).isoformat(),
+                           discipline='TROT_ATTELE', nom='Prix du Test')
+        self.engagement = self.jour + '_R11C1'
+        self.cheval = dict(id=12345, nom='Exemple', discipline='TROT', slug='exemple')
+        self.part = dict(nomCheval='Exemple', idCheval=12345, numeroCheval=1, numeroCourse=1,
+                         nomReunion='Rouen-Mauquenchy', numeroPmu=9, heureCourse='14:00:00',
+                         etatParticipation='PARTANT', dateReunion=self.jour, idCourse=45678)
+        self.fichier = self.cache / 'partants_actuels' / (self.engagement + '.json')
+        sauver(self.fichier, {'chevaux': {'1': dict(nom='EXEMPLE', statut_np='PARTANT')}})
+        sauver(self.cache / 'orchestration' / (self.jour+'.json'), {'courses': {'R11C1': self.course}})
+        self.index = self.cache / gp.DOSSIER / (self.jour+'.json')
+        sauver(self.index, dict(capture=self.now.isoformat(), liens=self.indexer(self.cheval)))
+        self.link = gp.liens_course(self.cache, self.engagement, self.course, self.now)['1']
+
+    def indexer(self, *chevaux):
+        liste = [dict(cheval=c, participations=[dict(self.part, idCheval=c['id'])]) for c in chevaux]
+        with patch.object(gp, 'requetes', return_value=[([], liste)]):
+            return gp.repertoire('', self.jour)
+
+    def test_repertoire_ambigu_et_horaire_divergent(self):
+        self.assertIsNone(self.indexer(self.cheval, dict(self.cheval, id=99999))['mauquenchy|1|14:00:00']['1'])
+        self.assertFalse(gp.liens_course(self.cache, self.engagement, dict(self.course,
+                         depart=(self.now+timedelta(minutes=55)).isoformat()), self.now))
+
+    def test_le_repertoire_leve_un_ancien_report_sans_navigation(self):
+        retard = (self.now + timedelta(days=7)).isoformat()
+        ancien = dict(nom='Exemple', numero='1', engagement=self.engagement, prochain_essai_utc=retard,
+                      recherche_identite_geny=dict(motif='RECHERCHE_GENY_NON_AUTORISEE',
+                                                   utc=self.now.isoformat(), reprise_utc=retard))
+        sauver(self.cache/inc.QUEUE, dict(version=1, chevaux={self.engagement+'_1': ancien}))
+        q = inc.alimenter(self.cache, self.now)['chevaux']
+        self.assertEqual(list(q), ['12345'])
+        self.assertNotIn('prochain_essai_utc', q['12345'])
+
+    def test_non_partant_exclu_des_deux_files_geny(self):
+        sauver(self.fichier, {'chevaux': {'1': dict(nom='EXEMPLE', statut_np='NON_PARTANT')}})
+        self.assertFalse(inc.alimenter(self.cache, self.now)['chevaux'])
+        fetch = Mock()
+        avis.geny(self.cache, [self.course], lambda: self.now, fetch)
+        fetch.assert_not_called()
+
+    def test_refus_avis_isole_et_sans_boucle(self):
+        reprise = (self.now+timedelta(hours=3)).isoformat()
+        fetch = Mock(return_value=('', dict(refus='429', statut='ACCES_LIMITE_429',
+                                            reprise_au_plus_tot_utc=reprise)))
+        for _ in range(2):
+            avis.geny(self.cache, [self.course], lambda: self.now, fetch)
+        fetch.assert_called_once()
+        self.assertEqual(lire(self.cache/avis.ETAT)['pause'], reprise)
+        self.assertFalse((self.cache/'etat_persistant.json').exists())
+        self.assertFalse((self.cache/avis.collecte_zeturf.ETAT).exists())
+
+    def test_avis_parti_pendant_reponse(self):
+        horloge = iter([self.now, self.now, self.now + timedelta(hours=1)])
+        with patch.object(avis.avis_geny, 'enregistrer') as write:
+            avis.geny(self.cache, [self.course], lambda: next(horloge), lambda _: ('page', {}))
+            write.assert_not_called()
+
+    def test_avis_expire_ou_trop_lointain(self):
+        programme = [dict(self.course, code=f'R11C{i}', depart=(self.now+timedelta(hours=h)).isoformat())
+                     for i, h in enumerate([-1, 0, 1, 4], 1)]
+        sauver(self.cache/'sources_pmu'/f'programme_{self.jour}.json', dict(programme=programme))
+        self.assertEqual([x['code'] for x in avis.programme(self.cache, self.now)], ['R11C3'])
+
+    def test_zeturf_borne_sans_reprise_geny(self):
+        with patch.object(avis.collecte_zeturf, 'collecter', return_value='OK') as lire_page:
+            avis.zeturf(self.cache, [self.course]*9, lambda: self.now, False, sleep=Mock())
+            self.assertEqual(lire_page.call_count, 6)
+        self.assertFalse((self.cache/avis.ETAT).exists())
+
+    def test_429_masque_dans_http_200(self):
+        def reponse(args, **kwargs):
+            Path(args[args.index('--output') + 1]).write_bytes(b'<title>Trop de requetes - Geny</title>')
+            return Mock(stdout=b'HTTP/2 200\r\nRetry-After: 120\r\n\r\n200', returncode=0)
+        with patch.object(gp.subprocess, 'run', side_effect=reponse) as appel:
+            html, meta = gp.charger('cheval/12345-exemple')
+            self.assertEqual((html, meta['http'], meta['refus']), ('', 200, '429'))
+            self.assertIn('reprise_au_plus_tot_utc', meta)
+            appel.assert_called_once()
+
+    def test_erreur_repertoire_sans_relance(self):
+        with patch.object(gp.subprocess, 'run', return_value=Mock(stdout=b'502', returncode=0)) as appel:
+            self.assertEqual(gp.charger('chevaux/' + self.jour)[1]['statut'], 'HTTP_502')
+            appel.assert_called_once()
+
+    def test_ancienne_ligne_unique_conservee_sans_ecraser_les_conflits(self):
+        avant = dict(date='2026-11-19', hippodrome='Vincennes', discipline='Monté',
+                     distance_m='2700', classement='Dai', chrono='', texte_source='archive', ferrure='F')
+        ligne = dict(avant, texte_source='json', course_geny=12345)
+        for champ, valeur in [('classement', '2'), ('chrono', "1'15"), ('distance_m', '2750')]:
+            autre = dict(ligne, **{champ: valeur})
+            inc.conserver_lignes_archivees('12345', [avant], [autre])
+            self.assertEqual(autre['texte_source'], 'json')
+        inc.conserver_lignes_archivees('12345', [avant], [ligne, dict(ligne)])
+        self.assertEqual(ligne['texte_source'], 'json')
+        with self.assertRaises(ValueError):
+            inc.conserver_lignes_archivees('12345', [avant], [dict(ligne, ferrure='D4')])
+        inc.conserver_lignes_archivees('12345', [avant], [ligne])
+        self.assertEqual(ligne, avant)
+
+    def test_historique_complet_puis_projection_et_partiel(self):
+        course = dict(id=11111, etatCourse='ARRIVEE_DEFINITIVE', dateHeureCourse='2026-12-10T12:15:00',
+                      specialite='ATTELE', nomPrix='Prix test', distance=2700)
+        sortie = dict(course=course, reunion=dict(dateReunion='2026-12-10'), rang=2,
+                      cheval=self.cheval, etatParticipation='PARTANT', hippodrome=dict(nom='Caen'),
+                      jockey=dict(nom='Exemple'), recul=25)
+        data = dict(cheval=self.cheval, performances=[sortie], nbPerformances=1)
+        horse = dict(nom='EXEMPLE', geny=self.link)
+        with patch.object(gp, 'requetes', return_value=[([], data)]), patch.object(
+                gp, 'charger', return_value=('fiche', dict(statut='OK'))):
+            rapport = gp.collecter(horse, self.cache/'diagnostic')
+            inc.accepter(self.cache, horse, rapport)
+            ligne, = source_historique(self.cache).values()
+            self.assertEqual((ligne['driver_geny'], ligne['distance_m']), ('Exemple', '2725'))
+            data['nbPerformances'] = 2
+            data['performances'].append(dict(sortie, course=dict(course, id=22222), rang=None))
+            self.assertFalse(gp.collecter(horse, self.cache/'diagnostic')['complet'])
+            data['performances'][1] = sortie
+            with self.assertRaises(ValueError):
+                gp.historique('fiche', self.link, self.now)
+
+    def test_publication_confirmee_sans_progres_ne_boucle_pas(self):
+        import os
+        from test_v26_incremental_offline import doc
+        now = datetime.now(timezone.utc)
+        sauver(self.cache/'historiques/123456/historique_geny.json', doc(now-timedelta(days=1)))
+        sauver(self.cache/'etat_persistant.json', {'chevaux': {'123456': {'nom': 'Test'}}})
+        state = {'version': 1, 'chevaux': {}}
+        self.assertEqual(inc.reinscrire_publications(self.cache, state, ['123456']), 1)
+        sauver(self.cache/inc.QUEUE, state)
+        moteur = Mock()
+        moteur.synchroniser_lot.return_value = {'123456': {'Historique chevaux': {
+            'controle': {'statut': 'VALIDE'}, 'lignes_ajoutees': 0, 'cellules_actualisees': 0}}}
+        moteur.synchroniser_correspondances.return_value = {'publications_a_reprendre': ['123456']}
+        with patch.dict(os.environ, GOOGLE_SHEETS_ID='test'), patch(
+                'pmu_geny.moteur_sheets.SynchroniseurSheets', return_value=moteur):
+            etat = inc.run(self.cache, publier=True, phase='publication', checkpoint=lambda cache: None)
+        self.assertEqual(etat['chevaux']['123456']['sync'], 'A_FAIRE')
+        self.assertFalse(inc.publications_dues(etat, now + timedelta(minutes=30)))
+        self.assertTrue(inc.publications_dues(etat, now + timedelta(hours=7)))
+
+    def test_incidents_et_quarantaine(self):
+        def sortie(i, rang, incident=None, etat='ARRIVEE_DEFINITIVE'):
+            course = dict(id=i, etatCourse=etat, dateHeureCourse='2026-12-10T12:15:00',
+                          specialite='ATTELE', nomPrix=str(i), distance=2700)
+            return dict(course=course, reunion=dict(dateReunion='2026-12-10'), rang=rang,
+                        cheval=self.cheval, etatParticipation='PARTANT', hippodrome=dict(nom='Caen'),
+                        incident=incident)
+        rows = [sortie(i, 0, incident) for i, incident in enumerate(
+            ['DISQUALIFIE', 'ARRETE', 'DISTANCE', 'TOMBE', 'NON_CLASSE'], 1)]
+        rows += [sortie(6, None), sortie(7, 2, 'RETROGRADE'), sortie(8, 1, etat='AVANT_PARTANT'),
+                 sortie(9, 4), sortie(10, 4), sortie(11, 3)]
+        rows[-2]['course']['nomPrix'] = '9'
+        data = dict(cheval=self.cheval, performances=rows, nbPerformances=len(rows))
+        with patch.object(gp, 'requetes', return_value=[([], data)]):
+            doc = gp.historique('fiche', self.link, self.now)
+            self.assertEqual([x['classement'] for x in doc['performances']], ['Disq','Arr','Dist','Tb','Nc','3'])
+            self.assertEqual({x['course_geny'] for x in doc['performances_isolees']}, {6,7,8,9,10})
+            self.assertEqual(gp.classifier(doc)[0], 'PARTIEL_HISTORIQUE')
+            self.assertEqual(gp.classifier(dict(doc, nombre_annonce_geny=6))[0], 'PARTIEL_HISTORIQUE')
+            rows[-1]['cheval'] = {'id': '98765'}
+            with self.assertRaisesRegex(ValueError, 'IDENTITE_NON_CONCORDANTE'):
+                gp.historique('fiche', self.link, self.now)
+
+    def test_relecture_unique_sans_contourner_une_pause(self):
+        h = dict(rapprochement_geny='REPERTOIRE_GENY', motifs_incompletude=['NB_COURSES_DIFFERENT:2/14'])
+        self.assertTrue(inc.relecture_incidents_due(h))
+        self.assertFalse(inc.relecture_incidents_due(dict(h, lecture_incidents_v2=True)))
+        self.assertFalse(inc.relecture_incidents_due(dict(h, dernier_echec_collecte={'statut':'ACCES_REFUSE_403'})))
+        self.assertFalse(inc.relecture_incidents_due(dict(h, historique_complet_au_utc='2026-12-01')))
+
+    def test_index_inutile_uniquement_si_liens_confirmes(self):
+        from pmu_geny.index_programmes_geny import repertoire_suffisant
+        self.assertEqual(gp.hippodrome_geny('HIPPODROME DE CAGNES/MER'), gp.hippodrome_geny('Cagnes-sur-Mer'))
+        self.assertTrue(repertoire_suffisant(self.cache, self.jour, [self.course], self.now))
+        sauver(self.fichier, {'chevaux': {'1': dict(nom='Autre', statut_np='PARTANT')}})
+        self.assertFalse(repertoire_suffisant(self.cache, self.jour, [self.course], self.now))
+
+    def test_sans_depart_ne_devient_pas_une_carriere_complete(self):
+        data = dict(cheval=self.cheval, performances=[], nbPerformances=0)
+        with patch.object(gp, 'requetes', return_value=[([], data)]), patch.object(
+                gp, 'charger', return_value=('fiche', dict(statut='OK'))):
+            rapport = gp.collecter(dict(nom='EXEMPLE', geny=self.link), self.cache/'diagnostic')
+        self.assertEqual(rapport['statut'], 'AUCUN_DEPART_GENY')
+        self.assertFalse(rapport['complet'])

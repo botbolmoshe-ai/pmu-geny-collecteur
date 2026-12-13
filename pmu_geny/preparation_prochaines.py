@@ -106,7 +106,7 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
             'couverture_par_jour':by_day,'blocages':issues,'engagements':engagements}
 
 
-def appliquer(cache,state,now,*,nocturne=False,inclure_avis=False, cible_avis=None):
+def appliquer(cache,state,now,*,nocturne=False,inclure_avis=False):
     report=evaluer(cache,now,state,nocturne=nocturne)
     for h in state['chevaux'].values():
         h['depart_a_venir_utc'] = None
@@ -114,7 +114,7 @@ def appliquer(cache,state,now,*,nocturne=False,inclure_avis=False, cible_avis=No
         h.pop('avis_geny_course_a_lire', None)
     avis_couverture = {}
     if inclure_avis:
-        from .avis_geny import DOSSIER, champs_sheet, hippodrome_geny
+        from .avis_geny import DOSSIER, champs_sheet
 
     for row in sorted(report['engagements'], key=lambda r: (r['premier_depart_utc'], r['depart_utc'])):
         h=state['chevaux'].get(row['cle_file'])
@@ -144,26 +144,6 @@ def appliquer(cache,state,now,*,nocturne=False,inclure_avis=False, cible_avis=No
             stats['statuts_absents_source'] += not statut_present and controle.get('statut') == 'ABSENT_SOURCE'
             stats['commentaires_absents_source'] += not avis_complet and controle.get('commentaire') == 'ABSENT_SOURCE'
             stats['non_lus_ou_en_erreur'] += not bool(avis or controle)
-            if not row['preparation_pmu_ok'] or (cible_avis and (
-                    row['engagement'][:10] != cible_avis[0] or cible_avis[1] and
-                    hippodrome_geny(row['hippodrome']) != hippodrome_geny(cible_avis[1]))):
-                continue
-            if avis_complet and statut_present:
-                continue
-            dernier = h.get('dernier_avis_geny') or {}
-            essai = inc.instant(dernier.get('utc'))
-            deja_tente = bool(essai and dernier.get('engagement') == row['engagement'])
-            absence_recente = bool(controle and capture and now - capture < timedelta(hours=2))
-            if not absence_recente and (not deja_tente or now - essai >= timedelta(hours=2)):
-                h['avis_geny_a_collecter'] = (
-                    'COMMENTAIRE_MANQUANT' if statut_present else
-                    'STATUT_A_REVERIFIER' if deja_tente else 'STATUT_A_LIRE'
-                )
-                h['hippodrome_avis'] = row['hippodrome']
-                collective = state.get('dernieres_lectures_avis_courses', {}).get(row['engagement'], {})
-                derniere_course = inc.instant(collective.get('utc'))
-                if row['course_url'] and (not derniere_course or now - derniere_course >= timedelta(hours=2)):
-                    h['avis_geny_course_a_lire'] = row['course_url']
     if inclure_avis:
         report['couverture_avis_geny'] = avis_couverture
     state['politique_collecte']='PROCHAINS_DEPARTS_SEULEMENT'

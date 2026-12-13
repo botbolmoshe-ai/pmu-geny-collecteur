@@ -1044,7 +1044,10 @@ def source_historique(cache, identifiants=None):
                 doc['url_source_geny'] = url
             if legacy and not est_url(legacy):
                 doc['texte_source'] = legacy
-                doc.update(structurer(legacy))
+                if r.get('course_geny'):
+                    doc.update({k: r[k] for k in FIELDS if k in r})
+                else:
+                    doc.update(structurer(legacy))
             doc['cle_performance']=k
             doc['statut_verification']=r.get('_statut_verification','EXTRACTION_GENY')
             history[k]=doc

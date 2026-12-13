@@ -23,6 +23,8 @@ def classifier(result: dict[str, Any]) -> tuple[str, list[str]]:
     if extracted != expected:
         reasons.append(f"NB_COURSES_DIFFERENT:{extracted}/{expected}")
         return "PARTIEL_HISTORIQUE", reasons
+    if result.get('performances_isolees'):
+        return 'PARTIEL_HISTORIQUE', ['PERFORMANCES_ISOLEES']
     if not isinstance(rows, list) or len(rows) != extracted:
         reasons.append("LIGNES_DETAIL_INDISPONIBLES_OU_INCOHERENTES")
         return "DONNEES_INCOHERENTES", reasons

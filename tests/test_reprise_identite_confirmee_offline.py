@@ -42,7 +42,7 @@ class RepriseApresIdentiteConfirmee(TestCase):
             self.assertEqual(h["prochain_essai_utc"], RETRY.isoformat())
             self.assertIsNone(delai(h))
 
-    def test_archive_ne_leve_que_le_report_exact_du_bon_id(self):
+    def test_aucune_exception_par_identifiant_sans_preuve(self):
         stamp = "2026-12-12T06:19:08.934776+00:00"
         def jingle(retry, ident="2728644"):
             return horse(nom="Jingle du Pont", id=ident, prochain_essai_utc=retry,
@@ -54,7 +54,7 @@ class RepriseApresIdentiteConfirmee(TestCase):
         retirer_delais_recherche_obsoletes([archived, unrelated], [], [], NOW)
         self.assertIn("prochain_essai_utc", archived)  # two IDs, no guessing
         retirer_delais_recherche_obsoletes([archived, other], [], [], NOW)
-        self.assertNotIn("prochain_essai_utc", archived)
+        self.assertIn("prochain_essai_utc", archived)
         self.assertIn("prochain_essai_utc", other)
 
     def test_ignore_un_delai_sans_preuve_et_garde_les_priorites(self):

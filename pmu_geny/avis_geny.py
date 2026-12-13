@@ -21,7 +21,7 @@ GROUPES = dict(zip(
 DOSSIER = 'avis_geny'
 DOSSIER_RETROSPECTIF = 'rattrapage_avis_geny/observations'
 # Libellés éditoriaux attestés pour le même hippodrome.
-ALIAS_HIPPODROMES = {'rouen mauquenchy': 'mauquenchy'}
+ALIAS_HIPPODROMES = {'rouen mauquenchy': 'mauquenchy', 'cagnes mer': 'cagnes sur mer'}
 
 
 def hippodrome_geny(nom):
@@ -74,7 +74,7 @@ def extraire(html, *, jour, code, hippodrome, numero, nom):
     return resultat
 
 
-def requetes(html, type_requete, identifiant):
+def requetes(html, type_requete, identifiant, *, type_donnees=dict):
     """Lire les réponses Hydration de Geny déjà présentes dans le document."""
     pile = list(documents(html))
     while pile:
@@ -84,7 +84,7 @@ def requetes(html, type_requete, identifiant):
             etat = valeur.get('state')
             if (isinstance(cle, list) and len(cle) >= 2 and cle[0] == type_requete
                     and str(cle[1]) == identifiant and isinstance(etat, dict)
-                    and etat.get('status') == 'success' and isinstance(etat.get('data'), dict)):
+                    and etat.get('status') == 'success' and isinstance(etat.get('data'), type_donnees)):
                 yield cle, etat['data']
             pile.extend(valeur.values())
         elif isinstance(valeur, list):

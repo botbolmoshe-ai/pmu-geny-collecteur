@@ -1,0 +1,257 @@
+"""Lecture bornée des données publiques Geny. Aucune navigation supplémentaire en cas de refus."""
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+import re
+from email.parser import BytesParser
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+from .avis_geny import hippodrome_geny, requetes
+from .cadence_geny import reprise_serveur
+from .controle_historique import classifier
+from .echeances_production import PARIS, instant, lire, sauver
+from .ferrures_geny import CODES
+from .departs_trot import depart_historique_geny
+from .liaison_chevaux_v22 import nom_normalise
+
+DOSSIER = 'sources_geny/repertoires'
+UTC = timezone.utc
+
+
+def charger(chemin):
+    """Client de l'essai R1C1. Une seule requête, sans relance ni redirection."""
+    from .collecte_geny_v4 import diagnostic_acces
+    meta = {'requetes': 1, 'par_ressource': {'document': 1}}
+    try:
+        with TemporaryDirectory() as dossier:
+            page = Path(dossier) / 'page'
+            proc = subprocess.run([
+                'curl', '-q', '--silent', '--show-error', '--globoff', '--max-time', '25',
+                '--max-filesize', '8000000', '--dump-header', '-', '--output', str(page),
+                '--write-out', '%{http_code}', 'https://www.geny.com/' + chemin,
+            ], capture_output=True, timeout=30)
+            code = int(proc.stdout[-3:] or b'0')
+            meta['http'] = code
+            headers = proc.stdout[:-3].strip().split(b'\r\n\r\n')[-1]
+            retry = reprise_serveur(BytesParser().parsebytes(headers.partition(b'\n')[2]).get('Retry-After'),
+                                   datetime.now(UTC))
+            if retry:
+                meta['reprise_au_plus_tot_utc'] = retry.isoformat()
+            if proc.returncode and code not in (403, 429):
+                return '', dict(meta, statut='PAGE_TROP_GRANDE' if proc.returncode == 63 else 'ERREUR_RESEAU',
+                                curl=proc.returncode)
+            brut = page.read_bytes()[:8_000_001] if page.exists() else b''
+            meta['octets'] = len(brut)
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return '', dict(meta, statut='ERREUR_RESEAU')
+    html = brut.decode('utf-8', 'replace')
+    titre = re.search('<title[^>]*>(.*?)</title>', html, re.I | re.S)
+    verdict = diagnostic_acces(code, titre[1] if titre else '', re.sub('<[^>]+>', ' ', html[:5000]), html)
+    if verdict in ('ACCES_LIMITE_429', 'ACCES_REFUSE_403'):
+        if code in (403, 429):
+            meta['reponses_refusees'] = {str(code): 1}
+        return '', dict(meta, refus=verdict[-3:], statut=verdict)
+    if code != 200:
+        return '', dict(meta, statut=f'HTTP_{code}')
+    if not brut or len(brut) > 8_000_000:
+        return '', dict(meta, statut='PAGE_TROP_GRANDE' if brut else 'PAGE_VIDE')
+    return html, dict(meta, statut='OK')
+
+
+def repertoire(html, jour):
+    liens = {}
+    for _, liste in requetes(html, 'chevaux-du-jour', jour, type_donnees=list):
+        for ligne in liste:
+            cheval = ligne['cheval']
+            ident, slug = str(cheval['id']), cheval.get('slug') or ''
+            if cheval.get('discipline') != 'TROT' or not re.fullmatch(r'\d{4,15}', ident):
+                continue
+            if not re.fullmatch('[a-z0-9-]+', slug):
+                continue
+            for p in ligne['participations']:
+                if (p['dateReunion'] != jour or p['etatParticipation'] != 'PARTANT'
+                        or str(p['idCheval']) != ident or nom_normalise(p['nomCheval']) != nom_normalise(cheval['nom'])):
+                    continue
+                cle = cle_course(p['nomReunion'], p['numeroCourse'], p['heureCourse'])
+                numero = str(p['numeroCheval'])
+                fiche = dict(id=ident, nom=cheval['nom'], preuve='REPERTOIRE_GENY',
+                             url_geny=f'https://www.geny.com/cheval/{ident}-{slug}', course=str(p['idCourse']))
+                partants = liens.setdefault(cle, {})
+                if partants.setdefault(numero, fiche) != fiche:
+                    partants[numero] = None
+    return liens
+
+
+def cle_course(lieu, numero, heure):
+    # Le numéro de réunion Geny peut différer de celui du PMU.
+    return f'{hippodrome_geny(lieu)}|{numero}|{heure}'
+
+
+def liens_course(cache, engagement, course, now):
+    depart = instant(course.get('depart'))
+    if not depart or depart <= now:
+        return {}
+    local = depart.astimezone(PARIS)
+    jour, code = engagement.split('_')
+    if jour != local.date().isoformat():
+        return {}
+    doc = lire(cache / DOSSIER / f'{jour}.json')
+    stamp = instant(doc.get('capture'))
+    if not stamp or not timedelta(0) <= now - stamp < timedelta(hours=12):
+        return {}
+    cle = cle_course(course.get('hippodrome'), int(code.split('C')[1]), local.strftime('%H:%M:%S'))
+    return doc.get('liens', {}).get(cle, {})
+
+
+def actualiser(cache, now, fetch=charger):
+    from .echeances_production import pause_geny_active
+    from .historiques_incrementaux import suspendre_geny
+    from .cadence_geny import CadenceGeny
+    cadence = CadenceGeny(cache)
+    if pause_geny_active(cache, now) or cadence.delai(now):
+        return
+    for offset in (0, 1):
+        jour = (now.astimezone(PARIS).date() + timedelta(days=offset)).isoformat()
+        courses = lire(cache / 'orchestration' / f'{jour}.json').get('courses', {})
+        if not any((instant(c.get('depart')) or now) > now for c in courses.values()):
+            continue
+        fichier = cache / DOSSIER / f'{jour}.json'
+        doc = lire(fichier)
+        if (instant(doc.get('reprise')) or now) > now:
+            continue
+        html, meta = fetch('chevaux/' + jour)
+        fin = datetime.now(UTC)
+        if meta.get('refus'):
+            suspendre_geny(cache, {}, fin, meta['refus'], meta.get('reprise_au_plus_tot_utc'))
+        try:
+            liens = repertoire(html, jour) if html else {}
+        except (KeyError, ValueError, TypeError, AttributeError):
+            liens = {}
+        if liens:
+            doc.update(capture=fin.isoformat(), liens=liens)
+        doc.update(reprise=(fin + timedelta(minutes=120 if liens else 30)).isoformat(), dernier_acces=meta)
+        sauver(fichier, doc)
+        cadence.terminer(fin, refus=bool(meta.get('refus')))
+        print('REPERTOIRE_GENY', jour, meta['statut'], len(liens), meta, flush=True)
+        return
+
+
+def historique(html, cheval, stamp):
+    ident = str(cheval['id'])
+    (data,) = [data for _, data in requetes(html, 'ficheCheval', ident)]
+    source = data['cheval']
+    if str(source['id']) != ident or nom_normalise(source['nom']) != nom_normalise(cheval['nom']):
+        raise ValueError('IDENTITE_NON_CONCORDANTE')
+    from .sorties_pmu import INCIDENTS
+    codes = {k: INCIDENTS[k] for k in ('DISQUALIFIE', 'ARRETE', 'TOMBE', 'DISTANCE', 'NON_CLASSE')}
+    rows, ecarts = [], []
+    ids = Counter(x['course']['id'] for x in data['performances'])
+    for x in data['performances']:
+        c = x['course']
+        if str(x['cheval']['id']) != ident:
+            raise ValueError('IDENTITE_NON_CONCORDANTE')
+
+        def isoler(motif):
+            ecarts.append(dict(course_geny=c['id'], date=c.get('dateHeureCourse'),
+                               motif=motif, etat=c.get('etatCourse'), participation=x.get('etatParticipation'),
+                               incident=x.get('incident'), rang=x.get('rang')))
+
+        if not c['id'] or ids[c['id']] != 1:
+            isoler('IDENTIFIANT_COURSE_AMBIGU')
+            continue
+        if x.get('etatParticipation') != 'PARTANT' or not str(c.get('etatCourse')).startswith('ARRIVEE'):
+            isoler('ARRIVEE_NON_VERIFIEE')
+            continue
+        try:
+            depart = datetime.fromisoformat(c['dateHeureCourse'])
+        except (ValueError, KeyError, TypeError):
+            isoler('DATE_NON_VERIFIEE')
+            continue
+        if not depart.tzinfo:
+            depart = depart.replace(tzinfo=PARIS)
+        if depart >= stamp or x['reunion']['dateReunion'] != depart.date().isoformat():
+            isoler('DATE_NON_VERIFIEE')
+            continue
+        rang = x['rang']
+        incident = x.get('incident')
+        if incident == 'DISQUALIFIE_ALLURES_IRREGULIERES':
+            rang = 'Dai'
+        elif incident in codes and rang in (0, None):
+            rang = codes[incident]
+        elif incident or rang is None:
+            isoler('INCIDENT_A_VERIFIER' if incident else 'SANS_RANG_NI_INCIDENT')
+            continue
+        discipline = {'MONTE': 'Monté', 'ATTELE': 'Attelé'}[c['specialite']]
+        date = x['reunion']['dateReunion']
+        lieu = x['hippodrome']['nom']
+        if not lieu or not c['distance']:
+            isoler('PARCOURS_INCOMPLET')
+            continue
+        distance = c['distance'] + (x.get('recul') or 0)
+        if not isinstance(distance, int) or distance <= 0:
+            isoler('DISTANCE_NON_VERIFIEE')
+            continue
+        rows.append(dict(geny_parsing_version='JSON-1', date=date, hippodrome=lieu, discipline=discipline,
+                         distance_m=str(distance), depart_trot=depart_historique_geny(c, x), classement=str(rang), chrono=x.get('redKm') or '',
+                         ferrure=CODES.get(x.get('deferre'), ''), course_geny=c['id'],
+                         driver_geny=(x.get('jockey') or {}).get('nom') or '',
+                         allocation_geny_eur=(c.get('allocations') or {}).get('total') or '',
+                         cote_geny_historique=x.get('cote') or '', piste_geny=c.get('parcours') or '',
+                         corde_geny=c.get('corde') or '', categorie_geny=c.get('classe') or '',
+                         texte_source=f"{date} | {lieu} | {discipline} | {distance} | {c['nomPrix']} | {rang}"))
+    # Deux identifiants peuvent désigner une même ligne. Ne choisir ni l'un ni l'autre.
+    textes = Counter(' '.join(r['texte_source'].casefold().split()) for r in rows)
+    valides = []
+    for row in rows:
+        if textes[' '.join(row['texte_source'].casefold().split())] > 1:
+            ecarts.append(dict(course_geny=row['course_geny'], date=row['date'],
+                               motif='LIGNE_AMBIGUE', texte_source=row['texte_source']))
+        else:
+            valides.append(row)
+    rows = valides
+    if not rows:
+        if not ecarts and data.get('nbPerformances') == 0:
+            raise ValueError('AUCUN_DEPART_GENY')
+        raise ValueError('AUCUNE_PERFORMANCE')
+    return dict(naissance=source.get('dateNaissance'), identifiant_cheval=ident, nom=source['nom'], source_url=cheval['url_geny'],
+                extrait_utc=stamp.isoformat(), nombre_annonce_geny=data['nbPerformances'],
+                nombre_extrait=len(rows), performances=rows, performances_isolees=ecarts)
+
+
+def collecter(horse, out):
+    from .liens_geny_course import url_fiche_canonique
+    cheval = dict(horse['geny'])
+    url = cheval['url_geny'] = url_fiche_canonique(cheval['url_geny'])
+    html, meta = charger(url.split('.com/', 1)[1])
+    out.mkdir(parents=True, exist_ok=True)
+    sauver(out/'http_geny.json', meta)
+    rapport = dict(dossier=str(out), statut=meta['statut'], complet=False)
+    if not html:
+        return rapport
+    try:
+        doc = historique(html, cheval, datetime.now(UTC))
+    except (TypeError, KeyError, ValueError, AttributeError) as exc:
+        if str(exc) == 'AUCUN_DEPART_GENY':
+            return dict(rapport, statut='AUCUN_DEPART_GENY', nombre_annonce_geny=0,
+                        nombre_extrait=0, motifs=['AUCUN_DEPART_GENY'])
+        return dict(rapport, statut='STRUCTURE_NON_VALIDEE', motifs=[str(exc)[:100]])
+    annee = horse.get('annee_naissance_pmu')
+    if annee and doc.get('naissance') and str(annee) != doc['naissance'][:4]:
+        return dict(rapport, statut='ANNEE_NAISSANCE_NON_CONCORDANTE')
+    statut, motifs = classifier(doc)
+    doc.update(statut=statut, complet=statut == 'COMPLET')
+    sauver(out/'historique_geny.json', doc)
+    return dict(rapport, geny=cheval, identite_verifiee=True, statut=statut, motifs=motifs,
+                complet=doc['complet'], nombre_annonce_geny=doc['nombre_annonce_geny'],
+                nombre_extrait=doc['nombre_extrait'])
+
+
+if __name__ == '__main__':
+    from .echeances_production import protection_jalons
+    from .persistance_production import publier
+    cache = Path('cache_pmu')
+    now = datetime.now(UTC)
+    if not protection_jalons(cache, now):
+        actualiser(cache, now)
+        publier(cache, chemins=(DOSSIER, 'etat_persistant.json'), message='Geny : répertoire J ou J+1')

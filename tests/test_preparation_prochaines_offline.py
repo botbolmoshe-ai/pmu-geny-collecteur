@@ -58,7 +58,7 @@ class PreparationTests(unittest.TestCase):
         state['passage_utc'] = self.now.isoformat()
         appliquer(self.cache, state, self.now, inclure_avis=True)
         self.assertEqual(inc.prochaine_tache(state, self.now, {}), (cle, 'COLLECTE'))
-        self.assertTrue(state['chevaux'][cle]['avis_geny_a_collecter'])
+        self.assertNotIn('avis_geny_a_collecter', state['chevaux'][cle])
         self.assertEqual(set(state['preparation_prochaines_courses']['couverture_avis_geny']), {tardive, apres_23h})
 
     def test_nuit_historiques_manquants_j_puis_j_plus_un_avant_actualisation(self):

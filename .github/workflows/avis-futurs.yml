@@ -29,8 +29,6 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: 69f6ce03e19a19c7bc390af19bc02ac1e98e4371 # refonte/collecte-geny-simplifiee
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
