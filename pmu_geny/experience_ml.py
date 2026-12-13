@@ -317,6 +317,7 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
     from .maturite_ml import CRITERIA, coverage
     from .ml_v19 import DEPART_RESEARCH, FERRURE_RESEARCH
     from .avis_zeturf import GROUPES_ML
+    from .valorisation_ml import GROUPES as VALORISATION
     from .signaux_avis_geny import AVIS_FEATURES, STATUT_FEATURES
     report['ablation_validation'] = {}
     ablations = {**CRITERIA,
@@ -354,6 +355,7 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
         'Statut et avis Geny': STATUT_FEATURES + AVIS_FEATURES,
         **DEPART_RESEARCH,
         **GROUPES_ML,
+        **VALORISATION,
     }
     report['variantes_validation'] = {}
     chosen_fields = FEATURES
