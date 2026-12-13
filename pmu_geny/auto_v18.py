@@ -295,6 +295,22 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         return participants_by_course[code]
 
 
+    def bilan_participants_pmu():
+        """Compter les réponses de ce passage, y compris les courses en échec."""
+        lignes = [
+            raw.get('participants') for raw, _, error in participants_by_course.values()
+            if isinstance(raw, dict) and not error
+        ]
+        fiches = [participants for participants in lignes if isinstance(participants, list) and participants]
+        print(
+            f'PMU_PARTICIPANTS date={date} '
+            f'courses_tentees={len(participants_by_course)} '
+            f'fiches_recues={len(fiches)} '
+            f'fiches_absentes_ou_vides={len(participants_by_course) - len(fiches)} '
+            f'lignes_participants_recues={sum(len(fiche) for fiche in fiches)}',
+            flush=True,
+        )
+
     if preparation_seule:
         from .echeances_production import course_annulee, inventaire_pmu, profil_preparation_disponible
         from .partants_actuels_v21 import enregistrer, extraire_partants
@@ -331,6 +347,7 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                 save(path, {**load(path), 'empreinte_pmu': empreinte})
         controle['partants_a_reprendre'] = erreurs_partants
         save(cache/'sources_pmu'/f'diagnostic_{date}.json', controle)
+        bilan_participants_pmu()
         return controle
 
     if production and not prioritaire and date == now.astimezone(PARIS).date().isoformat():
@@ -620,6 +637,7 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
     if not production:
         from .historiques_incrementaux import alimenter
         alimenter(cache, now)
+    bilan_participants_pmu()
     print(json.dumps({'date':date,'courses_pmu':len(courses),'courses_selectionnees':len(selected),
                       'manifestes_associes':sum(e.get('identifiant_geny') is not None for e in state['courses'].values()),
                       'rapprochements_ambigus':sum(e.get('rapprochement_geny',{}).get('statut')=='CORRESPONDANCE_AMBIGUE' for e in state['courses'].values()),
