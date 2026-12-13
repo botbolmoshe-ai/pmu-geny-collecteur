@@ -1,9 +1,9 @@
 {
   "date": "2026-12-13",
   "course": "R11C6",
-  "calcul_utc": "2026-12-13T09:21:10.288023+00:00",
+  "calcul_utc": "2026-12-13T10:21:12.553878+00:00",
   "depart": "2026-12-13T15:50:00+01:00",
-  "donnees_observees_utc": "2026-12-13T09:20:33.209068+00:00",
+  "donnees_observees_utc": "2026-12-13T10:20:32.659534+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -447,6 +447,7 @@
       "nom": "LARGO FLIGNY",
       "qualite_criteres": {
         "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -461,10 +462,10 @@
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
-      "historique_complet": false,
+      "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2860217-largo-fligny",
-      "historique_extrait_utc": "2026-12-13T05:19:50.577645+00:00",
+      "historique_extrait_utc": "2026-12-13T09:36:02.588314+00:00",
       "intervenants_pmu": {
         "driver_score": "KDEPUYDT",
         "entraineur_score": "MMECDESOETE"
@@ -474,23 +475,23 @@
       "features": {
         "courses_30j": 0,
         "courses_60j": 1,
-        "courses_120j": 3,
+        "courses_120j": 4,
         "podiums_30j": null,
-        "podiums_120j": 0.66667,
+        "podiums_120j": 0.5,
         "victoires_120j": 2,
         "disqualifications_120j": 0,
-        "score_forme": 3.33333,
+        "score_forme": 2.5,
         "forme_30j": null,
-        "forme_ancien": 3.33333,
+        "forme_ancien": 2.5,
         "jours_repos": 35,
         "distance_m": 2150.0,
         "discipline_montee": 0,
-        "forme_geny_comparable": 2.5,
+        "forme_geny_comparable": 1.66667,
         "distance_ecart_m": 50.0,
         "aptitude_hippodrome": null,
-        "taux_podium_distance": 0.33333,
+        "taux_podium_distance": 0.25,
         "nb_partants": 15.0,
-        "sorties_geny_comparables_120j": 2,
+        "sorties_geny_comparables_120j": 3,
         "meteo_pluie_mm": null,
         "meteo_vent_kmh": null,
         "meteo_temperature_c": null,
@@ -517,11 +518,10 @@
         "depart_autostart": 1,
         "distance_autostart": 2150.0,
         "position_autostart_absolue": 4,
-        "forme_ferrure_neutre": 2.0476,
-        "ferrures_historiques_comparees": 10,
-        "forme_ferrure_moderee": 2.1529,
-        "forme_ferrure_actuelle": 2.2446,
-        "disqualifications_120j_documentees": 0,
+        "forme_ferrure_neutre": 1.7876,
+        "ferrures_historiques_comparees": 11,
+        "forme_ferrure_moderee": 1.9113,
+        "forme_ferrure_actuelle": 2.0225,
         "autostart_pmu_atteste": 1,
         "position_auto_pmu_attestee": 4,
         "groupe_pmu_1": 0,
@@ -1713,16 +1713,16 @@
       "score_non_calibre": 0.17459
     },
     {
-      "numero": 4,
-      "nom": "LARGO FLIGNY",
-      "cheval_id": "2860217",
-      "score_non_calibre": 0.1629
-    },
-    {
       "numero": 15,
       "nom": "LUCIFER MELOC",
       "cheval_id": "2818153",
       "score_non_calibre": 0.14436
+    },
+    {
+      "numero": 4,
+      "nom": "LARGO FLIGNY",
+      "cheval_id": "2860217",
+      "score_non_calibre": 0.13889
     },
     {
       "numero": 5,

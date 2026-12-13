@@ -1,9 +1,9 @@
 {
   "date": "2026-12-13",
   "course": "R11C7",
-  "calcul_utc": "2026-12-13T09:21:17.139782+00:00",
+  "calcul_utc": "2026-12-13T10:21:19.518582+00:00",
   "depart": "2026-12-13T16:20:00+01:00",
-  "donnees_observees_utc": "2026-12-13T09:20:33.964507+00:00",
+  "donnees_observees_utc": "2026-12-13T10:20:33.138556+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -74,22 +74,22 @@
     "ferrures_historiques_comparees"
   ],
   "couverture_variables": {
-    "courses_30j": 16,
-    "courses_60j": 16,
-    "courses_120j": 16,
-    "podiums_30j": 13,
-    "podiums_120j": 16,
-    "victoires_120j": 16,
-    "disqualifications_120j": 16,
-    "score_forme": 16,
-    "forme_30j": 13,
-    "forme_ancien": 16,
-    "jours_repos": 16,
-    "distance_m": 16,
-    "distance_ecart_m": 16,
+    "courses_30j": 15,
+    "courses_60j": 15,
+    "courses_120j": 15,
+    "podiums_30j": 12,
+    "podiums_120j": 15,
+    "victoires_120j": 15,
+    "disqualifications_120j": 15,
+    "score_forme": 15,
+    "forme_30j": 12,
+    "forme_ancien": 15,
+    "jours_repos": 15,
+    "distance_m": 15,
+    "distance_ecart_m": 15,
     "aptitude_hippodrome": 0,
-    "taux_podium_distance": 12,
-    "nb_partants": 16,
+    "taux_podium_distance": 11,
+    "nb_partants": 15,
     "meteo_pluie_mm": 0,
     "meteo_vent_kmh": 0,
     "meteo_temperature_c": 0,
@@ -97,42 +97,42 @@
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
     "driver_score": 8,
-    "entraineur_score": 4,
-    "pmu_score_direct": 15,
-    "age_ans": 16,
-    "gains_euros": 16,
-    "sexe_male": 16,
-    "sexe_femelle": 16,
-    "sexe_hongre": 16,
-    "ferrure_d4": 16,
-    "ferrure_dp": 16,
-    "ferrure_da": 16,
-    "ferrure_p4": 16,
-    "ferrure_pa": 16,
-    "ferrure_pp": 16,
-    "discipline_montee": 16,
-    "forme_pmu_discipline": 15,
-    "forme_geny_comparable": 3,
-    "forme_ferrure_neutre": 16,
-    "forme_ferrure_moderee": 16,
-    "forme_ferrure_actuelle": 16,
+    "entraineur_score": 3,
+    "pmu_score_direct": 14,
+    "age_ans": 15,
+    "gains_euros": 15,
+    "sexe_male": 15,
+    "sexe_femelle": 15,
+    "sexe_hongre": 15,
+    "ferrure_d4": 15,
+    "ferrure_dp": 15,
+    "ferrure_da": 15,
+    "ferrure_p4": 15,
+    "ferrure_pa": 15,
+    "ferrure_pp": 15,
+    "discipline_montee": 15,
+    "forme_pmu_discipline": 14,
+    "forme_geny_comparable": 2,
+    "forme_ferrure_neutre": 15,
+    "forme_ferrure_moderee": 15,
+    "forme_ferrure_actuelle": 15,
     "chrono_comparable_mediane_sec_km": 0,
     "chrono_comparable_nb_sorties": 0,
     "tandem_podium_lisse": 0,
     "tandem_courses": 0,
     "avis_pmu_structure": 0,
-    "position_autostart_absolue": 16,
-    "depart_autostart": 16,
-    "distance_autostart": 16,
+    "position_autostart_absolue": 15,
+    "depart_autostart": 15,
+    "distance_autostart": 15,
     "position_autostart_relative": 0,
     "ligne_autostart": 0,
     "forme_geny_meme_depart": 1,
     "sorties_geny_meme_depart": 1,
     "recul_depart_m": 0,
-    "est_crack": 16,
-    "est_haut_potentiel": 16,
-    "sorties_geny_comparables_120j": 16,
-    "ferrures_historiques_comparees": 16
+    "est_crack": 15,
+    "est_haut_potentiel": 15,
+    "sorties_geny_comparables_120j": 15,
+    "ferrures_historiques_comparees": 15
   },
   "entrees_modele": [
     {
@@ -141,6 +141,7 @@
       "nom": "L'OR BLANC",
       "qualite_criteres": {
         "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -155,10 +156,10 @@
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
-      "historique_complet": false,
+      "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2813255-l-or-blanc",
-      "historique_extrait_utc": "2026-12-13T05:25:09.682712+00:00",
+      "historique_extrait_utc": "2026-12-13T09:38:02.767574+00:00",
       "intervenants_pmu": {
         "driver_score": "RVILAULT",
         "entraineur_score": "MMEEMELINEDESMIGNEUX"
@@ -230,7 +231,7 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 3085.0,
-        "effectif_partants_releve": 16,
+        "effectif_partants_releve": 15,
         "rang_gains_lot": 8
       }
     },
@@ -330,7 +331,7 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 1475.0,
-        "effectif_partants_releve": 16,
+        "effectif_partants_releve": 15,
         "rang_gains_lot": 5
       }
     },
@@ -430,7 +431,7 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 660.0,
-        "effectif_partants_releve": 16,
+        "effectif_partants_releve": 15,
         "rang_gains_lot": 1
       }
     },
@@ -440,6 +441,7 @@
       "nom": "LEMON DE THABE",
       "qualite_criteres": {
         "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -454,10 +456,10 @@
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
-      "historique_complet": false,
+      "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2806517-lemon-de-thabe",
-      "historique_extrait_utc": "2026-12-13T05:24:05.999351+00:00",
+      "historique_extrait_utc": "2026-12-13T09:37:38.899200+00:00",
       "intervenants_pmu": {
         "driver_score": "GDHAENENS",
         "entraineur_score": "ARANDON"
@@ -529,7 +531,7 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 815.0,
-        "effectif_partants_releve": 16,
+        "effectif_partants_releve": 15,
         "rang_gains_lot": 3
       }
     },
@@ -556,7 +558,7 @@
       "historique_complet": false,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2804215-lacker-de-guez",
-      "historique_extrait_utc": "2026-12-13T05:23:01.888752+00:00",
+      "historique_extrait_utc": "2026-12-13T09:37:15.130076+00:00",
       "intervenants_pmu": {
         "driver_score": "VMMORIN",
         "entraineur_score": "ARNAUDMORIN"
@@ -628,7 +630,7 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 1265.0,
-        "effectif_partants_releve": 16,
+        "effectif_partants_releve": 15,
         "rang_gains_lot": 4
       }
     },
@@ -638,6 +640,7 @@
       "nom": "LOULOU DEL GREEN",
       "qualite_criteres": {
         "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -652,10 +655,10 @@
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
-      "historique_complet": false,
+      "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2816189-loulou-del-green",
-      "historique_extrait_utc": "2026-12-13T05:26:13.443346+00:00",
+      "historique_extrait_utc": "2026-12-13T09:38:27.058635+00:00",
       "intervenants_pmu": {
         "driver_score": "MEWENNBOURLIER",
         "entraineur_score": "JMGUILLOTTE"
@@ -708,10 +711,10 @@
         "depart_autostart": 1,
         "distance_autostart": 2150.0,
         "position_autostart_absolue": 6,
-        "forme_ferrure_neutre": 1.1439,
-        "ferrures_historiques_comparees": 16,
-        "forme_ferrure_moderee": 1.1572,
-        "forme_ferrure_actuelle": 1.1677,
+        "forme_ferrure_neutre": 1.1228,
+        "ferrures_historiques_comparees": 17,
+        "forme_ferrure_moderee": 1.1353,
+        "forme_ferrure_actuelle": 1.1451,
         "disqualifications_120j_documentees": 1,
         "autostart_pmu_atteste": 1,
         "position_auto_pmu_attestee": 6,
@@ -727,7 +730,7 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 770.0,
-        "effectif_partants_releve": 16,
+        "effectif_partants_releve": 15,
         "rang_gains_lot": 2
       }
     },
@@ -754,7 +757,7 @@
       "historique_complet": false,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2803006-lascar-de-beaum",
-      "historique_extrait_utc": "2026-12-13T05:21:58.313538+00:00",
+      "historique_extrait_utc": "2026-12-13T09:36:51.140179+00:00",
       "intervenants_pmu": {
         "driver_score": "GMONTHULE",
         "entraineur_score": "PMONTHULE"
@@ -826,7 +829,7 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 1995.0,
-        "effectif_partants_releve": 16,
+        "effectif_partants_releve": 15,
         "rang_gains_lot": 7
       }
     },
@@ -836,6 +839,7 @@
       "nom": "LABEL DADDY",
       "qualite_criteres": {
         "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -850,10 +854,10 @@
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
-      "historique_complet": false,
+      "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2846254-label-daddy",
-      "historique_extrait_utc": "2026-12-13T05:29:24.197932+00:00",
+      "historique_extrait_utc": "2026-12-13T09:39:39.867228+00:00",
       "intervenants_pmu": {
         "driver_score": "NPIERQUIN",
         "entraineur_score": "LVERVA"
@@ -925,7 +929,7 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 1660.0,
-        "effectif_partants_releve": 16,
+        "effectif_partants_releve": 15,
         "rang_gains_lot": 6
       }
     },
@@ -1025,8 +1029,8 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 14535.0,
-        "effectif_partants_releve": 16,
-        "rang_gains_lot": 13
+        "effectif_partants_releve": 15,
+        "rang_gains_lot": 12
       }
     },
     {
@@ -1127,8 +1131,8 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 14600.0,
-        "effectif_partants_releve": 16,
-        "rang_gains_lot": 14
+        "effectif_partants_releve": 15,
+        "rang_gains_lot": 13
       }
     },
     {
@@ -1227,8 +1231,8 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 21167.0,
-        "effectif_partants_releve": 16,
-        "rang_gains_lot": 16
+        "effectif_partants_releve": 15,
+        "rang_gains_lot": 15
       }
     },
     {
@@ -1254,7 +1258,7 @@
       "historique_complet": false,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2823531-lucky-parc",
-      "historique_extrait_utc": "2026-12-13T05:28:20.689160+00:00",
+      "historique_extrait_utc": "2026-12-13T09:39:15.800835+00:00",
       "intervenants_pmu": {
         "driver_score": "GDESPREZ",
         "entraineur_score": "MMECDESOETE"
@@ -1326,8 +1330,8 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 11070.0,
-        "effectif_partants_releve": 16,
-        "rang_gains_lot": 12
+        "effectif_partants_releve": 15,
+        "rang_gains_lot": 11
       }
     },
     {
@@ -1426,8 +1430,8 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 19345.0,
-        "effectif_partants_releve": 16,
-        "rang_gains_lot": 15
+        "effectif_partants_releve": 15,
+        "rang_gains_lot": 14
       }
     },
     {
@@ -1526,7 +1530,7 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 3550.0,
-        "effectif_partants_releve": 16,
+        "effectif_partants_releve": 15,
         "rang_gains_lot": 9
       }
     },
@@ -1536,6 +1540,7 @@
       "nom": "LOVERMAN D'HERTALS",
       "qualite_criteres": {
         "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -1550,10 +1555,10 @@
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
-      "historique_complet": false,
+      "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2779697-loverman-d-hertals",
-      "historique_extrait_utc": "2026-12-13T05:20:54.607339+00:00",
+      "historique_extrait_utc": "2026-12-13T09:36:27.016549+00:00",
       "intervenants_pmu": {
         "driver_score": "LPITON",
         "entraineur_score": "MAERTS"
@@ -1606,10 +1611,10 @@
         "depart_autostart": 1,
         "distance_autostart": 2150.0,
         "position_autostart_absolue": 15,
-        "forme_ferrure_neutre": 1.2679,
-        "ferrures_historiques_comparees": 14,
-        "forme_ferrure_moderee": 1.2951,
-        "forme_ferrure_actuelle": 1.3196,
+        "forme_ferrure_neutre": 1.2009,
+        "ferrures_historiques_comparees": 15,
+        "forme_ferrure_moderee": 1.2342,
+        "forme_ferrure_actuelle": 1.2646,
         "disqualifications_120j_documentees": 0,
         "autostart_pmu_atteste": 1,
         "position_auto_pmu_attestee": 15,
@@ -1625,107 +1630,8 @@
         "classe_pmu_g": 1,
         "classe_pmu_h": 0,
         "marge_plafond_gains_eur": 5475.0,
-        "effectif_partants_releve": 16,
+        "effectif_partants_releve": 15,
         "rang_gains_lot": 10
-      }
-    },
-    {
-      "numero": 16,
-      "cheval_id": "2816807",
-      "nom": "LOOK DES LANDES",
-      "qualite_criteres": {
-        "historique": "QUALIFIE",
-        "ferrure_courante": "QUALIFIE",
-        "tandem": "NON_VERIFIE",
-        "avis": "NON_VERIFIE",
-        "mode_depart": "QUALIFIE",
-        "recul": "NON_APPLICABLE",
-        "position_autostart": "QUALIFIE",
-        "groupe_pmu": "INEXISTANT",
-        "classe_pmu": "QUALIFIE",
-        "parcours_pmu": "NON_COLLECTE",
-        "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "QUALIFIE",
-        "categorie_pmu": "QUALIFIE"
-      },
-      "historique_ok": true,
-      "historique_complet": false,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
-      "source_historique": "https://www.geny.com/cheval/2816807-look-des-landes",
-      "historique_extrait_utc": "2026-12-13T05:27:17.008208+00:00",
-      "intervenants_pmu": {
-        "driver_score": "MATHEODUVAL",
-        "entraineur_score": "SHARDY"
-      },
-      "driver_pmu_libelle": "MATHEO DUVAL",
-      "score_direct_pmu": 0.64,
-      "features": {
-        "courses_30j": 2,
-        "courses_60j": 2,
-        "courses_120j": 6,
-        "podiums_30j": 0.0,
-        "podiums_120j": 0.0,
-        "victoires_120j": 0,
-        "disqualifications_120j": 1,
-        "score_forme": 0.16667,
-        "forme_30j": 0.0,
-        "forme_ancien": 0.25,
-        "jours_repos": 14,
-        "distance_m": 2150.0,
-        "discipline_montee": 0,
-        "forme_geny_comparable": 0.0,
-        "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": 0.0,
-        "nb_partants": 16.0,
-        "sorties_geny_comparables_120j": 1,
-        "meteo_pluie_mm": null,
-        "meteo_vent_kmh": null,
-        "meteo_temperature_c": null,
-        "meteo_humidite_pct": null,
-        "avis_experts_score": null,
-        "info_ecurie_score": null,
-        "driver_score": null,
-        "entraineur_score": 0.15789473684210525,
-        "pmu_score_direct": 0.64,
-        "age_ans": 5.0,
-        "gains_euros": 20945.0,
-        "sexe_male": 0.0,
-        "sexe_femelle": 0.0,
-        "sexe_hongre": 1.0,
-        "ferrure_d4": 1.0,
-        "ferrure_dp": 0.0,
-        "ferrure_da": 0.0,
-        "ferrure_p4": 0.0,
-        "ferrure_pa": 0.0,
-        "ferrure_pp": 0.0,
-        "forme_pmu_discipline": 0.1684,
-        "est_crack": 0,
-        "est_haut_potentiel": 0,
-        "depart_autostart": 1,
-        "distance_autostart": 2150.0,
-        "position_autostart_absolue": 16,
-        "forme_ferrure_neutre": 1.0121,
-        "ferrures_historiques_comparees": 21,
-        "forme_ferrure_moderee": 1.0204,
-        "forme_ferrure_actuelle": 1.0268,
-        "disqualifications_120j_documentees": 1,
-        "autostart_pmu_atteste": 1,
-        "position_auto_pmu_attestee": 16,
-        "groupe_pmu_1": 0,
-        "groupe_pmu_2": 0,
-        "groupe_pmu_3": 0,
-        "classe_pmu_a": 0,
-        "classe_pmu_b": 0,
-        "classe_pmu_c": 0,
-        "classe_pmu_d": 0,
-        "classe_pmu_e": 0,
-        "classe_pmu_f": 0,
-        "classe_pmu_g": 1,
-        "classe_pmu_h": 0,
-        "marge_plafond_gains_eur": 11055.0,
-        "effectif_partants_releve": 16,
-        "rang_gains_lot": 11
       }
     }
   ],
@@ -1805,16 +1711,16 @@
       "score_non_calibre": 0.13718
     },
     {
-      "numero": 15,
-      "nom": "LOVERMAN D'HERTALS",
-      "cheval_id": "2779697",
-      "score_non_calibre": 0.13409
-    },
-    {
       "numero": 3,
       "nom": "LANCELOT DU NORD",
       "cheval_id": "2819885",
       "score_non_calibre": 0.13191
+    },
+    {
+      "numero": 15,
+      "nom": "LOVERMAN D'HERTALS",
+      "cheval_id": "2779697",
+      "score_non_calibre": 0.13179
     },
     {
       "numero": 6,
@@ -1833,12 +1739,6 @@
       "nom": "LOORID SAINT CLAIR",
       "cheval_id": "2792391",
       "score_non_calibre": 0.07501
-    },
-    {
-      "numero": 16,
-      "nom": "LOOK DES LANDES",
-      "cheval_id": "2816807",
-      "score_non_calibre": 0.06493
     },
     {
       "numero": 8,
