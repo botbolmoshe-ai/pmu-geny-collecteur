@@ -235591,7 +235591,7 @@
       "nombre_performances": 34,
       "nombre_annonce_geny": 34,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2814709",
         "nom": "Miratissime",
@@ -235607,7 +235607,17 @@
       "premier_depart_reunion_utc": "2026-12-13T12:23:00+00:00",
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-13T13:56:27.972442+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T07:56:27.972454+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2814709/1797148587437865105/resultat.json"
+      }
     },
     "2822721": {
       "nom": "MELI MELO DE CHENU",
@@ -246728,7 +246738,7 @@
     }
   },
   "passage_utc": "2026-12-13T07:35:59.346655+00:00",
-  "maj_utc": "2026-12-13T07:56:24.007482+00:00",
+  "maj_utc": "2026-12-13T07:56:28.011450+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 37,
@@ -248171,21 +248181,21 @@
   "sync_kpi_utc": "2026-12-13T06:13:06.276411+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T07:35:59.346655+00:00",
-    "controle_utc": "2026-12-13T07:56:24.007482+00:00",
+    "controle_utc": "2026-12-13T07:56:28.011450+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 16,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 37,
+    "requetes_http_geny": 38,
     "requetes_geny_par_ressource": {
-      "document": 37
+      "document": 38
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 839.89,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 21.74,
+    "duree_acces_geny_secondes": 22.27,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 47.03,
+    "carrieres_validees_par_heure_cycle": 46.88,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
