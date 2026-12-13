@@ -158,3 +158,48 @@ class Collectes(unittest.TestCase):
         self.assertEqual(etat['chevaux']['123456']['sync'], 'A_FAIRE')
         self.assertFalse(inc.publications_dues(etat, now + timedelta(minutes=30)))
         self.assertTrue(inc.publications_dues(etat, now + timedelta(hours=7)))
+
+    def test_incidents_et_quarantaine(self):
+        def sortie(i, rang, incident=None, etat='ARRIVEE_DEFINITIVE'):
+            course = dict(id=i, etatCourse=etat, dateHeureCourse='2026-12-10T12:15:00',
+                          specialite='ATTELE', nomPrix=str(i), distance=2700)
+            return dict(course=course, reunion=dict(dateReunion='2026-12-10'), rang=rang,
+                        cheval=self.cheval, etatParticipation='PARTANT', hippodrome=dict(nom='Caen'),
+                        incident=incident)
+        rows = [sortie(i, 0, incident) for i, incident in enumerate(
+            ['DISQUALIFIE', 'ARRETE', 'DISTANCE', 'TOMBE', 'NON_CLASSE'], 1)]
+        rows += [sortie(6, None), sortie(7, 2, 'RETROGRADE'), sortie(8, 1, etat='AVANT_PARTANT'),
+                 sortie(9, 4), sortie(10, 4), sortie(11, 3)]
+        rows[-2]['course']['nomPrix'] = '9'
+        data = dict(cheval=self.cheval, performances=rows, nbPerformances=len(rows))
+        with patch.object(gp, 'requetes', return_value=[([], data)]):
+            doc = gp.historique('fiche', self.link, self.now)
+            self.assertEqual([x['classement'] for x in doc['performances']], ['Disq','Arr','Dist','Tb','Nc','3'])
+            self.assertEqual({x['course_geny'] for x in doc['performances_isolees']}, {6,7,8,9,10})
+            self.assertEqual(gp.classifier(doc)[0], 'PARTIEL_HISTORIQUE')
+            self.assertEqual(gp.classifier(dict(doc, nombre_annonce_geny=6))[0], 'PARTIEL_HISTORIQUE')
+            rows[-1]['cheval'] = {'id': '98765'}
+            with self.assertRaisesRegex(ValueError, 'IDENTITE_NON_CONCORDANTE'):
+                gp.historique('fiche', self.link, self.now)
+
+    def test_relecture_unique_sans_contourner_une_pause(self):
+        h = dict(rapprochement_geny='REPERTOIRE_GENY', motifs_incompletude=['NB_COURSES_DIFFERENT:2/14'])
+        self.assertTrue(inc.relecture_incidents_due(h))
+        self.assertFalse(inc.relecture_incidents_due(dict(h, lecture_incidents_v2=True)))
+        self.assertFalse(inc.relecture_incidents_due(dict(h, dernier_echec_collecte={'statut':'ACCES_REFUSE_403'})))
+        self.assertFalse(inc.relecture_incidents_due(dict(h, historique_complet_au_utc='2026-12-01')))
+
+    def test_index_inutile_uniquement_si_liens_confirmes(self):
+        from pmu_geny.index_programmes_geny import repertoire_suffisant
+        self.assertEqual(gp.hippodrome_geny('HIPPODROME DE CAGNES/MER'), gp.hippodrome_geny('Cagnes-sur-Mer'))
+        self.assertTrue(repertoire_suffisant(self.cache, self.jour, [self.course], self.now))
+        sauver(self.fichier, {'chevaux': {'1': dict(nom='Autre', statut_np='PARTANT')}})
+        self.assertFalse(repertoire_suffisant(self.cache, self.jour, [self.course], self.now))
+
+    def test_sans_depart_ne_devient_pas_une_carriere_complete(self):
+        data = dict(cheval=self.cheval, performances=[], nbPerformances=0)
+        with patch.object(gp, 'requetes', return_value=[([], data)]), patch.object(
+                gp, 'charger', return_value=('fiche', dict(statut='OK'))):
+            rapport = gp.collecter(dict(nom='EXEMPLE', geny=self.link), self.cache/'diagnostic')
+        self.assertEqual(rapport['statut'], 'AUCUN_DEPART_GENY')
+        self.assertFalse(rapport['complet'])

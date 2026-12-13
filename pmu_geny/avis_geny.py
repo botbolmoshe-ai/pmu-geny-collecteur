@@ -21,7 +21,7 @@ GROUPES = dict(zip(
 DOSSIER = 'avis_geny'
 DOSSIER_RETROSPECTIF = 'rattrapage_avis_geny/observations'
 # Libellés éditoriaux attestés pour le même hippodrome.
-ALIAS_HIPPODROMES = {'rouen mauquenchy': 'mauquenchy'}
+ALIAS_HIPPODROMES = {'rouen mauquenchy': 'mauquenchy', 'cagnes mer': 'cagnes sur mer'}
 
 
 def hippodrome_geny(nom):

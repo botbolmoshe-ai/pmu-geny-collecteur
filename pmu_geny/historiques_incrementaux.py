@@ -319,6 +319,19 @@ def echeances_publication(state, now, attempts):
     return echeances
 
 
+def relecture_incidents_due(horse):
+    """Une seule reprise des échecs de lecture corrigés, sans toucher aux refus réseau."""
+    if (horse.get('lecture_incidents_v2') or horse.get('historique_complet_au_utc')
+            or horse.get('rapprochement_geny') != 'REPERTOIRE_GENY'):
+        return False
+    echec = horse.get('dernier_echec_collecte') or {}
+    if echec:
+        return (echec.get('erreur') == 'HISTORIQUE_NON_VALIDE'
+                and any(m == 'PERFORMANCE_NON_VERIFIEE' or m.startswith('LIGNES_IDENTIQUES_REPETEES:')
+                        for m in echec.get('motifs', [])))
+    return any(m.startswith('NB_COURSES_DIFFERENT:') for m in horse.get('motifs_incompletude', []))
+
+
 def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=False):
     if phase != 'acquisition' and (echeances := echeances_publication(state, now, attempts)):
         return min(echeances)[-1], 'SYNC'
@@ -345,7 +358,8 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
             continue
         if retry and now < retry and not (
             state.get('politique_collecte') == 'PROCHAINS_DEPARTS_SEULEMENT'
-            and nouvelle_source_course_apres_recherche_bloquee(h)
+            and (nouvelle_source_course_apres_recherche_bloquee(h)
+                 or (phase == 'acquisition' and relecture_incidents_due(h)))
         ):
             continue
         if not (h.get('geny') or h.get('course_url') or h.get('recherche_geny_par_nom')):
@@ -960,6 +974,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                                      or horse.get('format_structure_geny')
                                      or horse['geny'].get('preuve') == 'REPERTOIRE_GENY')):
                             from .geny_public import collecter
+                            horse['lecture_incidents_v2'] = True
                             report = collecter(horse, out)
                         else:
                             if profil is None:

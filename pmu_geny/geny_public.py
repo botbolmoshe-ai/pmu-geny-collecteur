@@ -1,4 +1,5 @@
 """Lecture bornée des données publiques Geny. Aucune navigation supplémentaire en cas de refus."""
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 import re
 from email.parser import BytesParser
@@ -142,31 +143,55 @@ def historique(html, cheval, stamp):
     source = data['cheval']
     if str(source['id']) != ident or nom_normalise(source['nom']) != nom_normalise(cheval['nom']):
         raise ValueError('IDENTITE_NON_CONCORDANTE')
-    rows, seen = [], set()
+    from .sorties_pmu import INCIDENTS
+    codes = {k: INCIDENTS[k] for k in ('DISQUALIFIE', 'ARRETE', 'TOMBE', 'DISTANCE', 'NON_CLASSE')}
+    rows, ecarts = [], []
+    ids = Counter(x['course']['id'] for x in data['performances'])
     for x in data['performances']:
         c = x['course']
-        if (str(x['cheval']['id']) != ident or c['id'] in seen
-                or x['etatParticipation'] != 'PARTANT' or not c['etatCourse'].startswith('ARRIVEE')):
-            raise ValueError('PERFORMANCE_NON_VERIFIEE')
-        seen.add(c['id'])
-        depart = datetime.fromisoformat(c['dateHeureCourse'])
+        if str(x['cheval']['id']) != ident:
+            raise ValueError('IDENTITE_NON_CONCORDANTE')
+
+        def isoler(motif):
+            ecarts.append(dict(course_geny=c['id'], date=c.get('dateHeureCourse'),
+                               motif=motif, etat=c.get('etatCourse'), participation=x.get('etatParticipation'),
+                               incident=x.get('incident'), rang=x.get('rang')))
+
+        if not c['id'] or ids[c['id']] != 1:
+            isoler('IDENTIFIANT_COURSE_AMBIGU')
+            continue
+        if x.get('etatParticipation') != 'PARTANT' or not str(c.get('etatCourse')).startswith('ARRIVEE'):
+            isoler('ARRIVEE_NON_VERIFIEE')
+            continue
+        try:
+            depart = datetime.fromisoformat(c['dateHeureCourse'])
+        except (ValueError, KeyError, TypeError):
+            isoler('DATE_NON_VERIFIEE')
+            continue
         if not depart.tzinfo:
             depart = depart.replace(tzinfo=PARIS)
         if depart >= stamp or x['reunion']['dateReunion'] != depart.date().isoformat():
-            raise ValueError('DATE_NON_VERIFIEE')
+            isoler('DATE_NON_VERIFIEE')
+            continue
         rang = x['rang']
-        if x.get('incident') == 'DISQUALIFIE_ALLURES_IRREGULIERES':
+        incident = x.get('incident')
+        if incident == 'DISQUALIFIE_ALLURES_IRREGULIERES':
             rang = 'Dai'
-        elif x.get('incident') or rang is None:
-            continue  # L'écart au total annoncé reste visible pour classifier().
+        elif incident in codes and rang in (0, None):
+            rang = codes[incident]
+        elif incident or rang is None:
+            isoler('INCIDENT_A_VERIFIER' if incident else 'SANS_RANG_NI_INCIDENT')
+            continue
         discipline = {'MONTE': 'Monté', 'ATTELE': 'Attelé'}[c['specialite']]
         date = x['reunion']['dateReunion']
         lieu = x['hippodrome']['nom']
         if not lieu or not c['distance']:
-            raise ValueError('PARCOURS_INCOMPLET')
+            isoler('PARCOURS_INCOMPLET')
+            continue
         distance = c['distance'] + (x.get('recul') or 0)
         if not isinstance(distance, int) or distance <= 0:
-            raise ValueError('DISTANCE_NON_VERIFIEE')
+            isoler('DISTANCE_NON_VERIFIEE')
+            continue
         rows.append(dict(geny_parsing_version='JSON-1', date=date, hippodrome=lieu, discipline=discipline,
                          distance_m=str(distance), depart_trot=depart_historique_geny(c, x), classement=str(rang), chrono=x.get('redKm') or '',
                          ferrure=CODES.get(x.get('deferre'), ''), course_geny=c['id'],
@@ -175,11 +200,23 @@ def historique(html, cheval, stamp):
                          cote_geny_historique=x.get('cote') or '', piste_geny=c.get('parcours') or '',
                          corde_geny=c.get('corde') or '', categorie_geny=c.get('classe') or '',
                          texte_source=f"{date} | {lieu} | {discipline} | {distance} | {c['nomPrix']} | {rang}"))
+    # Deux identifiants peuvent désigner une même ligne. Ne choisir ni l'un ni l'autre.
+    textes = Counter(' '.join(r['texte_source'].casefold().split()) for r in rows)
+    valides = []
+    for row in rows:
+        if textes[' '.join(row['texte_source'].casefold().split())] > 1:
+            ecarts.append(dict(course_geny=row['course_geny'], date=row['date'],
+                               motif='LIGNE_AMBIGUE', texte_source=row['texte_source']))
+        else:
+            valides.append(row)
+    rows = valides
     if not rows:
+        if not ecarts and data.get('nbPerformances') == 0:
+            raise ValueError('AUCUN_DEPART_GENY')
         raise ValueError('AUCUNE_PERFORMANCE')
     return dict(naissance=source.get('dateNaissance'), identifiant_cheval=ident, nom=source['nom'], source_url=cheval['url_geny'],
                 extrait_utc=stamp.isoformat(), nombre_annonce_geny=data['nbPerformances'],
-                nombre_extrait=len(rows), performances=rows)
+                nombre_extrait=len(rows), performances=rows, performances_isolees=ecarts)
 
 
 def collecter(horse, out):
@@ -195,6 +232,9 @@ def collecter(horse, out):
     try:
         doc = historique(html, cheval, datetime.now(UTC))
     except (TypeError, KeyError, ValueError, AttributeError) as exc:
+        if str(exc) == 'AUCUN_DEPART_GENY':
+            return dict(rapport, statut='AUCUN_DEPART_GENY', nombre_annonce_geny=0,
+                        nombre_extrait=0, motifs=['AUCUN_DEPART_GENY'])
         return dict(rapport, statut='STRUCTURE_NON_VALIDEE', motifs=[str(exc)[:100]])
     annee = horse.get('annee_naissance_pmu')
     if annee and doc.get('naissance') and str(annee) != doc['naissance'][:4]:
