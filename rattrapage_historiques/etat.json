@@ -74233,8 +74233,8 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
+      "sync": "A_FAIRE",
+      "collecte": "PARTIEL_HISTORIQUE",
       "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
       "engagement_source": "2026-11-14|CAEN|R8C7",
       "numero": "4",
@@ -74257,7 +74257,7 @@
       },
       "preuve_identite": "LIENS_COURSE_GENY",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-13T05:32:44.042101+00:00",
+      "prochain_essai_utc": "2026-12-14T05:13:14.565950+00:00",
       "dernier_echec_collecte": {
         "utc": "2026-12-12T23:32:44.042114+00:00",
         "statut": "DONNEES_INCOHERENTES",
@@ -74269,7 +74269,13 @@
         "diagnostic": "resultats/incremental/contexte_82c9a053e806c5e7e57c1c20/1797118363576125910/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1698227/partants-pronostics"
       },
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 11,
+      "nombre_annonce_geny": 13,
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:11/13"
+      ]
     },
     "contexte:f8982d738a48f0bda8059ef8": {
       "nom": "MISTRAL DU REGENCY",
@@ -127974,16 +127980,16 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 30555,
     "tentatives_collecte": 10,
     "captures_validees": 2,
-    "captures_partielles": 6,
-    "collectes_rejetees": 2
+    "captures_partielles": 7,
+    "collectes_rejetees": 1
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-13T23:02:19.322607+00:00",
-  "maj_utc": "2026-12-13T23:13:11.684031+00:00",
+  "maj_utc": "2026-12-13T23:13:14.626200+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -130009,22 +130015,22 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-13T23:02:19.322607+00:00",
-    "controle_utc": "2026-12-13T23:13:11.684031+00:00",
+    "controle_utc": "2026-12-13T23:13:14.626200+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "chevaux_confirmes_sheets": 8,
     "performances_ajoutees_et_confirmees_sheets": 52,
-    "requetes_http_geny": 10,
+    "requetes_http_geny": 11,
     "requetes_geny_par_ressource": {
-      "document": 10
+      "document": 11
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 180.85,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 4.85,
+    "duree_acces_geny_secondes": 5.24,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 11.04,
-    "carrieres_publiees_par_heure_cycle": 44.15,
+    "carrieres_validees_par_heure_cycle": 10.99,
+    "carrieres_publiees_par_heure_cycle": 43.95,
     "refus_geny": {
       "403": 0,
       "429": 0
