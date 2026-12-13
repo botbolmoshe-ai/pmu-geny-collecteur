@@ -64304,18 +64304,19 @@
       "id": "2907573",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-13T05:03:01.652723+00:00",
+      "prochain_essai_utc": "2026-12-14T05:02:42.879901+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-12T23:03:01.652737+00:00",
-        "statut": "STRUCTURE_NON_VALIDEE",
+        "utc": "2026-12-13T23:02:42.879917+00:00",
+        "statut": "AUCUN_DEPART_GENY",
         "motifs": [
-          "AUCUNE_PERFORMANCE"
+          "AUCUN_DEPART_GENY"
         ],
         "erreur": "HISTORIQUE_NON_VALIDE",
         "identite_verifiee": null,
-        "diagnostic": "resultats/incremental/contexte_0dc55f960e01226d630b8d63/1797116580844586426/resultat.json",
+        "diagnostic": "resultats/incremental/contexte_0dc55f960e01226d630b8d63/1797202962650274201/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1697679/partants-pronostics"
-      }
+      },
+      "lecture_incidents_v2": true
     },
     "contexte:e72507907b58f940336037e0": {
       "nom": "OSTARA RENKA",
@@ -127813,7 +127814,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-13T23:02:19.322607+00:00",
-  "maj_utc": "2026-12-13T23:02:40.093259+00:00",
+  "maj_utc": "2026-12-13T23:02:42.910751+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -129839,17 +129840,19 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-13T23:02:19.322607+00:00",
-    "controle_utc": "2026-12-13T23:02:40.093259+00:00",
+    "controle_utc": "2026-12-13T23:02:42.910751+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 1,
+    "requetes_geny_par_ressource": {
+      "document": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 0.23,
     "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
