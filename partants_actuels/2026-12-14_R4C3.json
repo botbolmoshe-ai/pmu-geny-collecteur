@@ -1,0 +1,432 @@
+{
+  "date": "2026-12-14",
+  "course": "R4C3",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "JERICHO",
+      "deferre": "PROTEGE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 18249000,
+        "gainsVictoires": 9000000,
+        "gainsPlace": 9249000,
+        "gainsAnneeEnCours": 2661000,
+        "gainsAnneePrecedente": 6351000
+      }
+    },
+    {
+      "nom": "KAPORAL VISAIS",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 20331500,
+        "gainsVictoires": 9315000,
+        "gainsPlace": 11016500,
+        "gainsAnneeEnCours": 8814000,
+        "gainsAnneePrecedente": 5091000
+      }
+    },
+    {
+      "nom": "KALENCIO FLAC",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 21084500,
+        "gainsVictoires": 12960000,
+        "gainsPlace": 8124500,
+        "gainsAnneeEnCours": 5681500,
+        "gainsAnneePrecedente": 9543000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-13T05:03:25.743117+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "JERICHO-ABSINTHE-BOLD EAGLE",
+      "driver_jockey": "P. VERCRUYSSE",
+      "entraineur": "J. CORBANIE",
+      "proprietaire": "M. BRUYNEEL",
+      "ferrure": "P4",
+      "musique_pmu": "0a0a5a5a9a2a4a2a6a2a",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 182490.0,
+      "nom": "JERICHO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+        "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+          "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "KAPORAL VISAIS-REGATE DE VISAIS-FIGHTER SMART",
+      "driver_jockey": "M. CINIER",
+      "entraineur": "D. CINIER",
+      "proprietaire": "G. LHERPINIERE",
+      "musique_pmu": "3a5a1a0a0a2a2a4a2a2a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 203315.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+          "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+        }
+      },
+      "nom": "KAPORAL VISAIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+        "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "KALENCIO FLAC-DALENCIA-BOLD EAGLE",
+      "driver_jockey": "D. BROUWER",
+      "entraineur": "CH. DE GROOTE",
+      "proprietaire": "BVBA Lieven DE GROOTE",
+      "ferrure": "PA",
+      "musique_pmu": "Da3a1aDa4aDa5a6a3a5a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 210845.0,
+      "nom": "KALENCIO FLAC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+        "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+          "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "KENO PETTEVINIERE-BOMBE PETTEVINIERE-ENINO DU POMMEREUX",
+      "driver_jockey": "D. BEKAERT",
+      "entraineur": "S. ROGER",
+      "proprietaire": "Philippe FERIAUD",
+      "ferrure": "D4",
+      "musique_pmu": "8a0a0a2a9a5a7a5a1a7a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 223250.0,
+      "nom": "KENO PETTEVINIERE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+        "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+          "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "HERMES D'ECROVILLE-PLUME D'ECROVILLE-TAG WOOD",
+      "driver_jockey": "B. MARIE",
+      "entraineur": "B. MARIE",
+      "proprietaire": "R. JEAN",
+      "ferrure": "D4",
+      "musique_pmu": "9a0a0a7a0a7a3a0a8a0a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 225360.0,
+      "nom": "HERMES D'ECROVILLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+        "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+          "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "KOMPANY VINCENT-CANDISKA MAUZUN-LOVE YOU",
+      "driver_jockey": "CH. MARTENS",
+      "entraineur": "Sté. Ent. Christophe MARTENS",
+      "proprietaire": "Steve FARRUGIA",
+      "ferrure": "D4",
+      "musique_pmu": "6a3a3a6a1a1aDaDa1a3a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 227520.0,
+      "nom": "KOMPANY VINCENT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+        "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+          "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "KROONER D'HERIPRE-CLASSICAL SONG-ROLLING D'HERIPRE",
+      "driver_jockey": "R. DERIEUX",
+      "entraineur": "R. DERIEUX",
+      "proprietaire": "Ecurie d' HERIPRE",
+      "musique_pmu": "0a9a5aDa1a1a1a(25)0a0a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 230680.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+          "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+        }
+      },
+      "nom": "KROONER D'HERIPRE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+        "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "ICARE DE PHYT'S-RHADAMANTHE-CARAT WILLIAMS",
+      "driver_jockey": "S. LALOUM",
+      "entraineur": "S. LALOUM",
+      "proprietaire": "A. LALOUM",
+      "ferrure": "D4",
+      "musique_pmu": "5aDaDaDa4a3aDaDm6a7a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 236960.0,
+      "nom": "ICARE DE PHYT'S",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+        "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+          "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "INVISIBLE SAM-QUENA FROMENTRO-BOLERO LOVE",
+      "driver_jockey": "N. PACHA",
+      "entraineur": "Nils PACHA",
+      "proprietaire": "Mlle L. PACHA",
+      "ferrure": "D4",
+      "musique_pmu": "3a6a9a6a8a7a7a0a0a1a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 240265.0,
+      "nom": "INVISIBLE SAM",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+        "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+          "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "KINGSLAND DE SIMM-APRES LA PLUIE-CHARLY DU NOYER",
+      "driver_jockey": "L. GARCIA",
+      "entraineur": "L. GARCIA",
+      "proprietaire": "Y. MORINO",
+      "ferrure": "D4",
+      "musique_pmu": "1a4a1a7a4aDa2a2a4a1a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 242624.0,
+      "nom": "KINGSLAND DE SIMM",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+        "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+          "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "JOIE DE LA COTE-URANIE DES ELFES-CASH AND GO",
+      "driver_jockey": "L. GOETZ",
+      "entraineur": "S. LALOUM",
+      "proprietaire": "A. LALOUM",
+      "ferrure": "D4",
+      "musique_pmu": "4m0a4a5m2a3a6a5a8a3a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 253950.0,
+      "nom": "JOIE DE LA COTE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+        "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+          "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "JITANE VALLEE-MAJESTE-DOLLAR MACKER",
+      "driver_jockey": "TH. BRIAND",
+      "entraineur": "PH. GAILLARD",
+      "proprietaire": "Mme P. SAVIGNY",
+      "ferrure": "D4",
+      "musique_pmu": "1a3a3a1a2a2a3a1a3a6a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 254130.0,
+      "nom": "JITANE VALLEE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+        "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C3/participants",
+          "capture_utc": "2026-12-13T05:03:25.743117+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

@@ -1,0 +1,546 @@
+{
+  "date": "2026-12-14",
+  "course": "R5C2",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NASHIRA DANOVER",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 0,
+        "gainsVictoires": 0,
+        "gainsPlace": 0,
+        "gainsAnneeEnCours": 0,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NAIDA VILLETOT",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 0,
+        "gainsVictoires": 0,
+        "gainsPlace": 0,
+        "gainsAnneeEnCours": 0,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NASHIRA GEDE",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 0,
+        "gainsVictoires": 0,
+        "gainsPlace": 0,
+        "gainsAnneeEnCours": 0,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-13T05:02:40.542436+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NASHIRA DANOVER-QUALITY DANOVER-DERBY DU DOLLAR",
+      "driver_jockey": "J. TRAVERS",
+      "entraineur": "St. PROVOOST",
+      "proprietaire": "Ecurie DANOVER",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 0.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "nom": "NASHIRA DANOVER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NAIDA VILLETOT-SARAH DU DERBY-DISCOURS JOYEUX",
+      "driver_jockey": "E. BEUDARD",
+      "entraineur": "E. BEUDARD",
+      "proprietaire": "E. BEUDARD",
+      "musique_pmu": "DaDaDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 0.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "nom": "NAIDA VILLETOT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NASHIRA GEDE-FILANTE GEDE-PRINCE D'ESPACE",
+      "driver_jockey": "A. PILLON",
+      "entraineur": "A. PILLON",
+      "proprietaire": "Ecurie Alexandre PILLON",
+      "ferrure": "PA",
+      "musique_pmu": "Da",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 0.0,
+      "nom": "NASHIRA GEDE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NEWSTAR D'OURVILLE-FELA KUTI JEEP-COBRA BLEU",
+      "driver_jockey": "Mlle E. PRIVAT",
+      "entraineur": "Mme E. PRIVAT",
+      "proprietaire": "Mme E. PRIVAT",
+      "musique_pmu": "9a8aDa9a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 0.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "nom": "NEWSTAR D'OURVILLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NOTE DAIRPET-FAIRY CHILD-BOCCADOR DE SIMM",
+      "driver_jockey": "R. POJASEK",
+      "entraineur": "R. POJASEK",
+      "proprietaire": "Ecurie DAIRPET",
+      "musique_pmu": "0a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 0.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "nom": "NOTE DAIRPET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NIGHT QUEEN-FAMILY JOSSELYN-CRISTAL MONEY",
+      "driver_jockey": "L. BAUDOUIN",
+      "entraineur": "L. BAUDOUIN",
+      "proprietaire": "Franck Jean PETIT",
+      "ferrure": "PP",
+      "musique_pmu": "6a4aDaDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 1260.0,
+      "nom": "NIGHT QUEEN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NO LIMIT SENOVILLE-AGAINST ALL-EXCELLENT",
+      "driver_jockey": "W. MICHEL",
+      "entraineur": "W. MICHEL",
+      "proprietaire": "Didier VERNEUIL",
+      "musique_pmu": "4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 1320.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "nom": "NO LIMIT SENOVILLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NANA SAUTREUIL-ELISE DE CORVEIL-RICK DES SALES",
+      "driver_jockey": "O. POTIER",
+      "entraineur": "O. POTIER",
+      "proprietaire": "Sébastien MANLAY",
+      "musique_pmu": "5a5a7a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 1650.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "nom": "NANA SAUTREUIL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NALIE GIRL-DOUCEUR DU PONT-GIMY DU POMMEREUX",
+      "driver_jockey": "S. OLIVIER",
+      "entraineur": "Mme D. ODIENNE",
+      "proprietaire": "Mme Nathalie BLIN",
+      "musique_pmu": "6aDa3aDaDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 1960.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "nom": "NALIE GIRL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NAGOYA DES MONGES-ELLONA-TAG WOOD",
+      "driver_jockey": "J. GROIZEAU",
+      "entraineur": "J. GROIZEAU",
+      "proprietaire": "Laurent THUBIN",
+      "ferrure": "PA",
+      "musique_pmu": "9mDm6m2mDm",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 4925.0,
+      "nom": "NAGOYA DES MONGES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NARIANA BELLA-CYRIANA BELLA-HUSSARD DU LANDRET",
+      "driver_jockey": "A. WIELS",
+      "entraineur": "J.P. MARMION",
+      "proprietaire": "Ecurie Jean Paul MARMION",
+      "musique_pmu": "0a2a4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 5030.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "nom": "NARIANA BELLA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NANDERA BELLA-ANDREA BELLA-GELATI CUT",
+      "driver_jockey": "R. JAJOLET",
+      "entraineur": "R. JAJOLET",
+      "proprietaire": "R. JAJOLET",
+      "musique_pmu": "Da3aDa4a6aDa4a4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 5360.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "nom": "NANDERA BELLA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "NICOISE MOULVENT-ROSALINA-DIEGO DU GUELIER",
+      "driver_jockey": "R. CORBIN",
+      "entraineur": "R. CORBIN",
+      "proprietaire": "Ecurie René CORBIN",
+      "musique_pmu": "3a2a5aDaDaDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 5540.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "nom": "NICOISE MOULVENT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "NADJA TEJY-GANANCIA TEJY-GALA TEJY",
+      "driver_jockey": "CH. CHALON",
+      "entraineur": "CH. CHALON",
+      "proprietaire": "Ecurie CHALON",
+      "musique_pmu": "3a7a4a7a4aDa4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 5565.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "nom": "NADJA TEJY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "NAOMI DE CHENU-DRYADE DE CHENU-BOCCADOR DE SIMM",
+      "driver_jockey": "P. PELLEROT",
+      "entraineur": "P. PELLEROT",
+      "proprietaire": "Ecurie Pierre PELLEROT",
+      "musique_pmu": "0a3a2a8aDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 5855.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+          "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+        }
+      },
+      "nom": "NAOMI DE CHENU",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C2/participants",
+        "capture_utc": "2026-12-13T05:02:40.542436+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    }
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "date": "2026-12-14",
+  "course": "R5C4",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "MADEMOISELLE DJEMA",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 341500,
+        "gainsVictoires": 0,
+        "gainsPlace": 341500,
+        "gainsAnneeEnCours": 72500,
+        "gainsAnneePrecedente": 269000
+      }
+    },
+    {
+      "nom": "MALIKA DU RANCH",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 518500,
+        "gainsVictoires": 0,
+        "gainsPlace": 518500,
+        "gainsAnneeEnCours": 431500,
+        "gainsAnneePrecedente": 87000
+      }
+    },
+    {
+      "nom": "MERVEILLE A TROIS",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 728500,
+        "gainsVictoires": 562500,
+        "gainsPlace": 166000,
+        "gainsAnneeEnCours": 728500,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-13T05:02:59.481646+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "MADEMOISELLE DJEMA-DIVA DU PONT-PRINCE D'ESPACE",
+      "driver_jockey": "JEROME DAVID",
+      "entraineur": "F. TABESSE",
+      "proprietaire": "Mme A. PIERRE",
+      "ferrure": "D4",
+      "musique_pmu": "7aDa9a7a7aDaDa8aDa8a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 3415.0,
+      "nom": "MADEMOISELLE DJEMA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+        "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+          "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "MALIKA DU RANCH-FLEUR DE LA BASLE-EL VILLAGIO",
+      "driver_jockey": "K. WESKA",
+      "entraineur": "K. WESKA",
+      "proprietaire": "K. WESKA",
+      "ferrure": "D4",
+      "musique_pmu": "Da7a9aDa5aDa2aDa(25)7a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 5185.0,
+      "nom": "MALIKA DU RANCH",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+        "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+          "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "MERVEILLE A TROIS-BRUNE D'ORTIGE-COQUIN BEBE",
+      "driver_jockey": "PH. BOUTIN",
+      "entraineur": "Ph. BOUTIN",
+      "proprietaire": "Ph. BOUTIN",
+      "musique_pmu": "5a8a8a0a1a4aAa9aDa",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 7285.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+          "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+        }
+      },
+      "nom": "MERVEILLE A TROIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+        "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "MEGUINE DU CORBON-GALANTE DU CORBON-QUID DE CHAHAINS",
+      "driver_jockey": "ET. DELAUNAY",
+      "entraineur": "Mme A. BARTHELEMY",
+      "proprietaire": "Mme A. BARTHELEMY",
+      "ferrure": "PA",
+      "musique_pmu": "8aDmDm7a2m6mDm3m(25)3m",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 9155.0,
+      "nom": "MEGUINE DU CORBON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+        "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+          "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "MANIKAIA KERODA-ULTIMA KERODA-CARAT WILLIAMS",
+      "driver_jockey": "CH. BOISNARD",
+      "entraineur": "A. DAVID",
+      "proprietaire": "A. DAVID",
+      "musique_pmu": "4aDa1a0a2aDa9a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 9725.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+          "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+        }
+      },
+      "nom": "MANIKAIA KERODA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+        "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "MATHY DES YVETS-ULTIMA DES YVETS-TRESOR WIC",
+      "driver_jockey": "TH. BIZOUX",
+      "entraineur": "Mme E. PRIVAT",
+      "proprietaire": "Olivier PRIVAT",
+      "ferrure": "DA",
+      "musique_pmu": "6a7a5a4aDa4a7aDa4a4a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 10055.0,
+      "nom": "MATHY DES YVETS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+        "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+          "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "MUHLANE-FULL MUSIC-UHLAN DU VAL",
+      "driver_jockey": "R. PROST-BOUCLE",
+      "entraineur": "G. MOINON",
+      "proprietaire": "G. MOINON",
+      "ferrure": "D4",
+      "musique_pmu": "0a5a2aDa8a8aDaDa1a0a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 10535.0,
+      "nom": "MUHLANE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+        "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+          "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "MERCY DU MOULINET-PINKY DU MOULINET-PARIS HAUFOR",
+      "driver_jockey": "A. VOISIN",
+      "entraineur": "R. PALIERNE",
+      "proprietaire": "R. PALIERNE",
+      "ferrure": "D4",
+      "musique_pmu": "6mDm2m7aDaDa4mDm5a3a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 11310.0,
+      "nom": "MERCY DU MOULINET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+        "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+          "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "MAYANE PLENNERIE-VENUS DES MAUGES-CYPRIEN DES BORDES",
+      "driver_jockey": "R. JAJOLET",
+      "entraineur": "R. JAJOLET",
+      "proprietaire": "R. JAJOLET",
+      "musique_pmu": "Da1a2a7a1a3aDa5a0aAa",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 20015.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+          "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+        }
+      },
+      "nom": "MAYANE PLENNERIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+        "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "MADE IN AUTHISE-DUVETINE D'OSTAL-HOOKER BERRY",
+      "driver_jockey": "TH. PELTIER",
+      "entraineur": "CL. FRECELLE",
+      "proprietaire": "CL. FRECELLE",
+      "ferrure": "DP",
+      "musique_pmu": "Da1a6a7a1a3aDaDaDmDa",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 20585.0,
+      "nom": "MADE IN AUTHISE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+        "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+          "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "MOON PONT VAUTIER-CYBELE GENTILLE-HEAVEN'S PRIDE",
+      "driver_jockey": "G. LESSIEU",
+      "entraineur": "G. LESSIEU",
+      "proprietaire": "G. LESSIEU",
+      "ferrure": "D4",
+      "musique_pmu": "4a4a5a9a4aDa8a4aDa4a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 21260.0,
+      "nom": "MOON PONT VAUTIER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+        "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+          "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "MOME DU LUPIN-HARISIA DU LUPIN-DIJON",
+      "driver_jockey": "A. WIELS",
+      "entraineur": "J.P. MARMION",
+      "proprietaire": "Ecurie Jean Paul MARMION",
+      "ferrure": "D4",
+      "musique_pmu": "Aa2a1aDaDa8a2a(25)4a2a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 22150.0,
+      "nom": "MOME DU LUPIN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+        "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+          "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "MONA SAUTONNE-VOLYA SAUTONNE-PRODIGIOUS",
+      "driver_jockey": "J.ET. ABRIVARD",
+      "entraineur": "M. ABRIVARD",
+      "proprietaire": "Ecurie LD-M. ABRIVARD",
+      "ferrure": "D4",
+      "musique_pmu": "Da1a1a6aDa(25)6a3a3a4a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 22845.0,
+      "nom": "MONA SAUTONNE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 25,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+        "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R5/C4/participants",
+          "capture_utc": "2026-12-13T05:02:59.481646+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
