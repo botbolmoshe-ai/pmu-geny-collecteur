@@ -112951,7 +112951,7 @@
       ],
       "numero": "12",
       "engagement": "2026-11-18_R1C1",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "ferrures_manquantes": 0,
       "engagement_prioritaire": "2026-12-06_R1C4",
       "collecte": "PARTIEL_HISTORIQUE",
@@ -112961,7 +112961,7 @@
       "course_url": "https://www.geny.com/course/1698926/partants-pronostics",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "erreur": "",
       "dernier_echec_collecte": {
         "utc": "2026-12-12T23:51:39.230474+00:00",
         "statut": "STRUCTURE_NON_VALIDEE",
@@ -112990,7 +112990,30 @@
       "nombre_annonce_geny": 63,
       "motifs_incompletude": [
         "NB_COURSES_DIFFERENT:62/63"
-      ]
+      ],
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 62,
+          "cellules_actualisees": 0,
+          "lignes_source": 62,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 62,
+            "lignes_avant": 112587,
+            "cles_avant": 112587,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 11259,
+            "import_initial_explicite": false,
+            "lignes_attendues": 112649,
+            "lignes_apres": 112649,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-13T23:23:41.693772+00:00"
     },
     "contexte:8a5f9215c721325d61e8cd72": {
       "nom": "IDEAL DU ROCHER",
@@ -128096,7 +128119,7 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
+    "synchronisations_en_attente": 0,
     "ajouts_confirmes": 30555,
     "tentatives_collecte": 1,
     "captures_validees": 0,
@@ -128105,7 +128128,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-13T23:22:04.118888+00:00",
-  "maj_utc": "2026-12-13T23:22:41.057340+00:00",
+  "maj_utc": "2026-12-13T23:23:41.693911+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 64,
@@ -130131,11 +130154,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-13T23:22:04.118888+00:00",
-    "controle_utc": "2026-12-13T23:22:41.057340+00:00",
+    "controle_utc": "2026-12-13T23:23:41.693911+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
-    "chevaux_confirmes_sheets": 0,
-    "performances_ajoutees_et_confirmees_sheets": 0,
+    "chevaux_confirmes_sheets": 1,
+    "performances_ajoutees_et_confirmees_sheets": 62,
     "requetes_http_geny": 1,
     "requetes_geny_par_ressource": {
       "document": 1
@@ -130146,7 +130169,7 @@
     "duree_acces_geny_secondes": 1.68,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
-    "carrieres_publiees_par_heure_cycle": 0.0,
+    "carrieres_publiees_par_heure_cycle": 36.89,
     "refus_geny": {
       "403": 0,
       "429": 0
