@@ -64,6 +64,15 @@ class TestProfils(unittest.TestCase):
                 if motif_potentiel:
                     self.assertIn(motif_potentiel, indices)
 
+    def test_performeur_regulier_visible_dans_le_profil(self):
+        signal = {
+            'est_crack': False, 'est_haut_potentiel': False,
+            'performeur_regulier': True, 'version_profils': 'trot-attele-v4',
+            'calcule_sur_releve_utc': NOW.isoformat(),
+            'sorties_verifiees': 12, 'sorties_observees': 12,
+        }
+        self.assertEqual(afficher_profils(signal)[0], 'Performeur régulier')
+
     def test_carriere_sans_engagement_ni_distance_cible(self):
         from pmu_geny.profils_partants import evaluer_carriere
         doc = historique(True)
