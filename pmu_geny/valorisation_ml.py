@@ -10,12 +10,16 @@ from .statistiques_driver import _identite_statistique
 from .selection_metier_v20_4 import normaliser_hippodrome
 from .structure_geny import structurer
 
-CHAMPS = (
-    'duo_sorties', 'duo_victoires_pct', 'duo_podiums_pct',
-    'parcours_sorties', 'parcours_victoires_pct', 'parcours_podiums_pct',
-    'objectif_course_annonce', 'course_transition_annoncee', 'preparation_longue_attestee',
-    'confrontations_classees', 'adversaires_devances', 'confrontations_gagnees_pct',
-)
+GROUPES = {
+    'Tandem historique': ('duo_sorties', 'duo_victoires_pct', 'duo_podiums_pct'),
+    'Même hippodrome et distance': ('parcours_sorties', 'parcours_victoires_pct', 'parcours_podiums_pct'),
+    'Objectif et transition': ('objectif_course_annonce', 'course_transition_annoncee'),
+    'Préparation longue attestée': ('preparation_longue_attestee',),
+    'Confrontations à même distance': (
+        'confrontations_classees', 'adversaires_devances', 'confrontations_gagnees_pct',
+    ),
+}
+CHAMPS = tuple(champ for champs in GROUPES.values() for champ in champs)
 
 
 def _bilan(prefixe, rangs):
