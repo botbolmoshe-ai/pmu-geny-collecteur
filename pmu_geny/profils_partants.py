@@ -314,7 +314,10 @@ def afficher_profils(signal):
             indices.append(f'{label} : critères non atteints')
     if 'version_profils' in signal:
         if not etiquettes:
-            etiquettes.append(libelle_evaluation(signal))
+            if signal.get('performeur_regulier'):
+                etiquettes.append('Performeur régulier')
+            else:
+                etiquettes.append(libelle_evaluation(signal))
         indices.extend((f"{signal['sorties_verifiees']}/{signal['sorties_observees']} sorties interprétables",
                         f"{signal['version_profils']} · relevé {signal['calcule_sur_releve_utc']}"))
         if 'jours_depuis_derniere_sortie' in signal:
