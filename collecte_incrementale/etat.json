@@ -128070,7 +128070,7 @@
         "course": "1704587"
       },
       "id": "2862242",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2022,
       "recherche_geny_par_nom": false,
@@ -128083,7 +128083,7 @@
       "prochaine_verification_utc": "2026-12-01T02:14:49.023182+00:00",
       "nombre_performances": 17,
       "nombre_annonce_geny": 17,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-16",
       "sync_details": {
@@ -128109,7 +128109,18 @@
       },
       "sync_utc": "2026-11-30T02:15:14.953976+00:00",
       "derniere_course_officielle_utc": "2026-11-30T13:15:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-13T16:45:11.007976+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T10:45:11.007985+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2862242/1797158709780494059/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1701297/partants-pronostics"
+      }
     },
     "2847494": {
       "nom": "MY JIBAY",
@@ -248371,7 +248382,7 @@
     }
   },
   "passage_utc": "2026-12-13T10:36:08.855268+00:00",
-  "maj_utc": "2026-12-13T10:45:06.897580+00:00",
+  "maj_utc": "2026-12-13T10:45:11.036293+00:00",
   "bilan": {
     "chevaux_suivis": 6314,
     "tentatives_collecte": 22,
@@ -249489,21 +249500,21 @@
   "sync_kpi_utc": "2026-12-13T10:09:54.326648+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T10:36:08.855268+00:00",
-    "controle_utc": "2026-12-13T10:45:06.897580+00:00",
+    "controle_utc": "2026-12-13T10:45:11.036293+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 22,
+    "requetes_http_geny": 23,
     "requetes_geny_par_ressource": {
-      "document": 22
+      "document": 23
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 333.29,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 16.23,
+    "duree_acces_geny_secondes": 17.45,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 20.07,
+    "carrieres_validees_par_heure_cycle": 19.92,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
