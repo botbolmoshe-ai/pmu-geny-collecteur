@@ -56816,7 +56816,7 @@
       "course_url": "https://www.geny.com/course/1699037/partants-pronostics",
       "depart_a_venir_utc": "2026-12-14T14:30:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2781545",
         "nom": "Keepsake Mossa",
@@ -56830,7 +56830,7 @@
       "derniere_verification_utc": "2026-11-19T09:07:27.902688+00:00",
       "prochaine_verification_utc": "2026-11-20T09:07:27.902688+00:00",
       "nombre_performances": 60,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-26",
       "sync_details": {
@@ -56868,7 +56868,18 @@
       "id_pmu": "KEEPSAKE MOSSA-MOSSA BRASIL-EARL SIMON",
       "format_structure_geny": false,
       "nombre_annonce_geny": 60,
-      "premier_depart_reunion_utc": "2026-12-14T11:00:00+00:00"
+      "premier_depart_reunion_utc": "2026-12-14T11:00:00+00:00",
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-13T16:57:30.818972+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T10:57:30.818983+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2781545/1797159449866574780/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699037/partants-pronostics"
+      }
     },
     "2786829": {
       "nom": "KATINKA COTON",
@@ -248598,7 +248609,7 @@
     }
   },
   "passage_utc": "2026-12-13T10:36:08.855268+00:00",
-  "maj_utc": "2026-12-13T10:57:27.058860+00:00",
+  "maj_utc": "2026-12-13T10:57:30.846510+00:00",
   "bilan": {
     "chevaux_suivis": 6314,
     "tentatives_collecte": 53,
@@ -249716,21 +249727,21 @@
   "sync_kpi_utc": "2026-12-13T10:09:54.326648+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T10:36:08.855268+00:00",
-    "controle_utc": "2026-12-13T10:57:27.058860+00:00",
+    "controle_utc": "2026-12-13T10:57:30.846510+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 53,
+    "requetes_http_geny": 54,
     "requetes_geny_par_ressource": {
-      "document": 53
+      "document": 54
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 786.28,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 44.76,
+    "duree_acces_geny_secondes": 45.71,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 19.72,
+    "carrieres_validees_par_heure_cycle": 19.66,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
