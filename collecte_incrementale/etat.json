@@ -245070,14 +245070,14 @@
     },
     "2841813": {
       "nom": "MEGUINE DU CORBON",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "4",
       "engagement": "2026-12-14_R5C4",
       "vu_utc": "2026-12-13T09:35:53.140356+00:00",
       "id_pmu": "MEGUINE DU CORBON-GALANTE DU CORBON-QUID DE CHAHAINS",
       "verification_periodique": true,
       "id": "2841813",
-      "collecte": "A_REPRENDRE",
+      "collecte": "PARTIEL_HISTORIQUE",
       "geny": {
         "id": "2841813",
         "nom": "Meguine du Corbon",
@@ -245093,7 +245093,7 @@
       "premier_depart_reunion_utc": "2026-12-14T11:00:00+00:00",
       "preparation_pmu_ok": true,
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-13T11:57:04.327844+00:00",
+      "prochain_essai_utc": "2026-12-13T15:44:04.008429+00:00",
       "dernier_echec_collecte": {
         "utc": "2026-12-13T05:57:04.327854+00:00",
         "statut": "STRUCTURE_NON_VALIDEE",
@@ -245103,7 +245103,13 @@
         "erreur": "HISTORIQUE_NON_VALIDE",
         "identite_verifiee": null,
         "diagnostic": "resultats/incremental/2841813/1797141423636468022/resultat.json"
-      }
+      },
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 15,
+      "nombre_annonce_geny": 16,
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:15/16"
+      ]
     },
     "2876432": {
       "nom": "MANIKAIA KERODA",
@@ -247402,13 +247408,13 @@
     }
   },
   "passage_utc": "2026-12-13T09:35:53.140356+00:00",
-  "maj_utc": "2026-12-13T09:44:00.198991+00:00",
+  "maj_utc": "2026-12-13T09:44:04.072607+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 20,
     "captures_validees": 15,
-    "captures_partielles": 5,
-    "collectes_rejetees": 0,
+    "captures_partielles": 6,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 13,
     "actualisations_en_attente": 5791
   },
@@ -248725,21 +248731,21 @@
   "sync_kpi_utc": "2026-12-13T08:38:04.169800+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T09:35:53.140356+00:00",
-    "controle_utc": "2026-12-13T09:44:00.198991+00:00",
+    "controle_utc": "2026-12-13T09:44:04.072607+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 15,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 20,
+    "requetes_http_geny": 21,
     "requetes_geny_par_ressource": {
-      "document": 20
+      "document": 21
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 286.31,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 19.1,
+    "duree_acces_geny_secondes": 19.93,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 110.87,
+    "carrieres_validees_par_heure_cycle": 109.99,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
