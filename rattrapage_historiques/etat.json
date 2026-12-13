@@ -36574,8 +36574,8 @@
       "course_url": "https://www.geny.com/course/1697688/partants-pronostics",
       "numero": "11",
       "engagement": "2026-11-11_R13C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
+      "sync": "A_FAIRE",
+      "collecte": "PARTIEL_HISTORIQUE",
       "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
       "engagement_prioritaire": "2026-12-11_R4C8",
       "ferrures_manquantes": 0,
@@ -36594,7 +36594,7 @@
       "id": "2899334",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-13T05:05:08.785685+00:00",
+      "prochain_essai_utc": "2026-12-14T05:04:48.808881+00:00",
       "dernier_echec_collecte": {
         "utc": "2026-12-12T23:05:08.785696+00:00",
         "statut": "DONNEES_INCOHERENTES",
@@ -36606,7 +36606,13 @@
         "diagnostic": "resultats/incremental/contexte_0fc9de7078e490b2d2d6b3b4/1797116708256122129/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1697688/partants-pronostics"
       },
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 7,
+      "nombre_annonce_geny": 9,
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:7/9"
+      ]
     },
     "contexte:2586af8c33e728ddb79f8af2": {
       "nom": "NOROIT DU RIB",
@@ -127806,16 +127812,16 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 30553,
     "tentatives_collecte": 2,
     "captures_validees": 0,
-    "captures_partielles": 0,
-    "collectes_rejetees": 2
+    "captures_partielles": 1,
+    "collectes_rejetees": 1
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-13T23:02:19.322607+00:00",
-  "maj_utc": "2026-12-13T23:04:45.871537+00:00",
+  "maj_utc": "2026-12-13T23:04:48.866649+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -129841,19 +129847,19 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-13T23:02:19.322607+00:00",
-    "controle_utc": "2026-12-13T23:04:45.871537+00:00",
+    "controle_utc": "2026-12-13T23:04:48.866649+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 2,
+    "requetes_http_geny": 3,
     "requetes_geny_par_ressource": {
-      "document": 2
+      "document": 3
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 109.5,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.4,
+    "duree_acces_geny_secondes": 0.75,
     "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
