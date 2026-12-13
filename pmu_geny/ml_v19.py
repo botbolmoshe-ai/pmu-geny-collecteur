@@ -193,7 +193,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
         {'numero': numero, **({'nom': profil['nom']} if legacy else profil)}
         for numero, profil in profils.items() if profil.get('nom')
     ]
-    association = etablir(cache, course, identites, observation=None if legacy else now)
+    association = etablir(cache, course, identites, observation=None if legacy else now, secours_pmu=not legacy)
     context=_valid_context(cache,course,now,legacy=legacy)
     discipline = _discipline(course.get('discipline'))
     depart = instant(course.get('depart'))
@@ -296,7 +296,8 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
                 value = {'NEGATIF': -1, 'NEUTRE': 0, 'POSITIF': 1}.get(POSITIVE.get(label))
                 if value is not None:
                     research['avis_pmu_structure'] = value
-        features_values=features({'numero':numero,'nom':horse_name},histo,course,c,legacy=legacy)
+        historique_forme = histo if histo.get('performances') else link.get('historique_pmu', {})
+        features_values=features({'numero':numero,'nom':horse_name},historique_forme,course,c,legacy=legacy)
         qualification = {}
         if not legacy:
             candidates, etats = relever(course, preuve_programme, item, profil, link, now, champs=research)
