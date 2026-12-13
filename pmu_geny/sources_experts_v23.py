@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
+from .garde_avis import avant_depart
 from .ml_v19 import load, save
 from .liaison_chevaux_v22 import nom_normalise
 
@@ -61,7 +62,7 @@ def collecter(cache, course, raw, now=None, fetch=None):
     from .partants_actuels_v21 import extraire_partants
     clock=(lambda:now) if now is not None else (lambda:datetime.now(timezone.utc))
     started=clock();departure=datetime.fromisoformat(course['depart'])
-    if started>=departure:return 'APRES_DEPART'
+    if not avant_depart(cache, course, started):return 'APRES_DEPART'
     fetch=fetch or fetch_public
     cache=Path(cache);path=cache/'avis_experts'/f"{course['date']}_{course['code']}.json"
     old=load(path,{}) or {}
@@ -76,6 +77,8 @@ def collecter(cache, course, raw, now=None, fetch=None):
         if fresh:
             if prior.get('erreur'):raise RuntimeError(prior['erreur'])
             return prior['html'],prior['capture_utc']
+        if not avant_depart(cache, course, clock()):
+            raise ValueError('COLLECTE_APRES_DEPART')
         try:
             html=fetch(url)
             capture=clock().isoformat()
@@ -98,7 +101,7 @@ def collecter(cache, course, raw, now=None, fetch=None):
             doc['parametres']={**course.get('parametres_pmu',{}),**{k:course[k] for k in ('discipline','distance_m','depart','nom','hippodrome') if course.get(k) is not None}}
             for n,p in participants.items():
                 doc['chevaux'].setdefault(n,{'nom':p.get('nom','')})['profil']=p
-            if clock()>=departure:raise ValueError('COLLECTE_APRES_DEPART')
+            if not avant_depart(cache, course, clock()):raise ValueError('COLLECTE_APRES_DEPART')
             sources[source]={**doc,'url':url,'capture_utc':capture,
                              'statut':'RECUPERE' if doc['chevaux'] else 'AUCUN_PARTANT_ASSOCIE',
                              'statut_pronostic':'PUBLIE' if doc['pronostic'] else 'NON_PUBLIE_OU_NON_ACCESSIBLE',
@@ -118,7 +121,7 @@ def collecter(cache, course, raw, now=None, fetch=None):
             out['avis_'+source]=item.get('commentaire') or item.get('avis_entraineur','')
             out['profil_'+source]=item.get('profil',{})
             out[source+'_source']=doc['url'];out[source+'_collecte_utc']=doc['capture_utc']
-    if clock()>=departure:return 'APRES_DEPART'
+    if not avant_depart(cache, course, clock()):return 'APRES_DEPART'
     save(path,{'version':23,'date':course['date'],'course':course['code'],
                'capture_utc':clock().isoformat(),'sources':sources,'chevaux':results,
                'avis_identiques':[],'politique_sources':'PMU_SEUL',

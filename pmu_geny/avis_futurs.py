@@ -2,11 +2,13 @@
 import argparse
 from datetime import datetime, timedelta, timezone
 import os
+import re
 from pathlib import Path
 import time
 
 from . import avis_geny, collecte_zeturf, geny_public
-from .echeances_production import PARIS, course_annulee, instant, inventaire_pmu, lire, sauver
+from .echeances_production import PARIS, instant, inventaire_pmu, lire, sauver
+from .garde_avis import avant_depart
 from .liaison_chevaux_v22 import nom_geny_concordant
 
 ETAT = 'orchestration/avis_geny_futurs.json'
@@ -19,7 +21,7 @@ def programme(cache, now):
     for c in sorted(courses.values(), key=lambda c: c.get('depart') or ''):
         depart = instant(c.get('depart'))
         if (depart and now < depart <= now + timedelta(hours=3)
-                and depart.astimezone(PARIS).date().isoformat() == jour and not course_annulee(c)
+                and depart.astimezone(PARIS).date().isoformat() == jour and avant_depart(cache, dict(c, date=jour), now)
                 and c.get('discipline') in ('TROT_MONTE', 'TROT_ATTELE')):
             yield dict(c, date=jour)
 
@@ -29,8 +31,12 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
     path = cache / ETAT
     state = lire(path)
     now = clock()
-    courses = [c for c in courses if (instant(c.get('depart')) or now) > now]
-    if not courses or (instant(state.get('pause')) or now) > now:
+    courses = [c for c in courses if avant_depart(cache, c, now)]
+    # Le délai explicitement demandé par le fournisseur s'applique à ses deux flux.
+    # Aucun verrou, délai interne ni succès W02/W03 n'est requis pour les avis.
+    incident = lire(cache / 'etat_persistant.json').get('dernier_blocage_geny') or {}
+    if (not courses or (instant(state.get('pause')) or now) > now
+            or (instant(incident.get('reprise_au_plus_tot_utc')) or now) > now):
         return
     jour = courses[0]['date']
     if state.get('jour') != jour:
@@ -53,6 +59,8 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
     stamp = instant(index.get('capture'))
     frais = stamp and timedelta(0) <= now - stamp < timedelta(hours=2)
     if not frais:
+        if not any(avant_depart(cache, c, clock()) for c in courses):
+            return
         html = lire_page('chevaux/' + jour)
         if not html:
             return
@@ -73,18 +81,26 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
             precedent = essais.get(key, {})
             if precedent.get('termine') or (instant(precedent.get('reprise')) or now) > now:
                 continue
-            candidats.append((bool(precedent), depart, key, engagement, numero, p, fiche, c))
-    for i, (_, depart, key, engagement, numero, p, fiche, c) in enumerate(sorted(candidats)[:8]):
+            # La fiche générique porte la carrière, pas nécessairement la participation du jour.
+            # L'identifiant de course est attesté par le répertoire (même cheval, numéro et départ).
+            identifiant_course = str(fiche.get('course') or '')
+            base = re.fullmatch(r'https://www\.geny\.com/(cheval/\d+-[a-z0-9-]+)', fiche.get('url_geny') or '')
+            if not base or not re.fullmatch(r'\d{4,15}', identifiant_course):
+                continue
+            route = f'{base[1]}/course/{identifiant_course}'
+            priorite = {'P1': 0, 'P2': 1}.get(c.get('priorite_metier'), 2)
+            candidats.append((bool(precedent), priorite, depart, key, engagement, numero, p, fiche, c, route))
+    for i, (_, _, _, key, engagement, numero, p, fiche, c, route) in enumerate(sorted(candidats)[:8]):
         if i:
             sleep(10)
-        if clock() >= depart:
+        if not avant_depart(cache, c, clock()):
             continue
-        url = fiche['url_geny']
-        html = lire_page(url.split('.com/', 1)[1])
+        url = f'https://www.geny.com/{route}'
+        html = lire_page(route)
         fin = clock()
         if not html:
             return
-        if fin >= depart:
+        if not avant_depart(cache, c, fin):
             continue
         valeurs = avis_geny.extraire_fiche_structuree(
             html, identifiant=fiche['id'], course_id=fiche['course'], jour=jour,
@@ -94,7 +110,9 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
         essais[key] = dict(termine=bool(valeurs and len(valeurs) == 2),
                            reprise=(fin + timedelta(hours=1)).isoformat())
         sauver(path, state)
-        print('AVIS_GENY', key, len(valeurs or {}))
+        verdict = ('ENGAGEMENT_NON_CONFIRMÉ' if valeurs is None else
+                   'AVIS_LU' if valeurs else 'AUCUN_AVIS_DANS_LA_SOURCE')
+        print('AVIS_GENY', key, verdict, len(valeurs or {}))
 
 
 def zeturf(cache, courses, clock, publier, sleep=time.sleep):
@@ -104,6 +122,8 @@ def zeturf(cache, courses, clock, publier, sleep=time.sleep):
             break
         if total:
             sleep(5)
+        if not avant_depart(cache, course, clock()):
+            continue
         statut = collecte_zeturf.collecter(cache, course, clock, publier=publier)
         print('ZETURF', course['code'], statut)
         if statut.split()[0] in {'SOURCE_EN_PAUSE', 'HTTP_403', 'HTTP_429'}:

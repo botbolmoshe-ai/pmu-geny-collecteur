@@ -70,6 +70,44 @@ class Collectes(unittest.TestCase):
         self.assertFalse((self.cache/'etat_persistant.json').exists())
         self.assertFalse((self.cache/avis.collecte_zeturf.ETAT).exists())
 
+    def test_avis_geny_fiche_contextualisee_sans_dependance_aux_historiques(self):
+        # Un report local W02 ne bloque pas la file avis.
+        retard = (self.now + timedelta(hours=3)).isoformat()
+        sauver(self.cache / inc.QUEUE, {'prochain_acces_geny_utc': retard})
+        fetch = Mock(return_value=('page', dict(statut='OK')))
+        champs = dict(zip(avis.avis_geny.COLONNES, ['Outsider', 'Un avis contextualisé']))
+        with patch.object(avis.avis_geny, 'extraire_fiche_structuree', return_value=champs):
+            avis.geny(self.cache, [self.course], lambda: self.now, fetch)
+        fetch.assert_called_once_with('cheval/12345-exemple/course/45678')
+        archive = lire(self.cache / avis.avis_geny.DOSSIER / (self.engagement + '_1.json'))
+        self.assertEqual(archive[avis.avis_geny.COLONNES[1]], 'Un avis contextualisé')
+        # Un Retry-After du fournisseur, en revanche, s'applique aussi aux avis.
+        sauver(self.cache / 'etat_persistant.json',
+               {'dernier_blocage_geny': {'reprise_au_plus_tot_utc': retard}})
+        fetch.reset_mock()
+        (self.cache / avis.ETAT).unlink()
+        avis.geny(self.cache, [self.course], lambda: self.now, fetch)
+        fetch.assert_not_called()
+
+    def test_trois_sources_ne_contactent_pas_une_course_confirmee_partie(self):
+        from pmu_geny import sources_experts_v23 as pmu
+        from pmu_geny.collecte_zeturf import collecter as zeturf
+        for statut in ('DEPART_CONFIRME', 'COURSE_EN_COURS', 'ARRIVEE_DEFINITIVE_COMPLETE'):
+            with self.subTest(statut=statut):
+                course = dict(self.course, statut_pmu=statut)
+                fetch = Mock()
+                avis.geny(self.cache, [course], lambda: self.now, fetch)
+                zeturf(self.cache, course, lambda: self.now, publier=True, lire_page=fetch)
+                self.assertEqual(pmu.collecter(self.cache, course, {}, self.now, fetch), 'APRES_DEPART')
+                fetch.assert_not_called()
+
+    def test_geny_pas_de_repertoire_si_la_derniere_course_part_entre_deux_etapes(self):
+        self.index.unlink()
+        fetch = Mock()
+        horloge = iter([self.now, self.now + timedelta(hours=1)])
+        avis.geny(self.cache, [self.course], lambda: next(horloge), fetch)
+        fetch.assert_not_called()
+
     def test_avis_parti_pendant_reponse(self):
         horloge = iter([self.now, self.now, self.now + timedelta(hours=1)])
         with patch.object(avis.avis_geny, 'enregistrer') as write:
