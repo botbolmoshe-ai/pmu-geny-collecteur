@@ -112698,12 +112698,15 @@
       "course_geny_deja_lue": false,
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
       "dernier_echec_collecte": {
-        "utc": "2026-12-04T23:49:05.205325+00:00",
-        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
-        "motifs": [],
+        "utc": "2026-12-13T00:02:57.157159+00:00",
+        "statut": "STRUCTURE_NON_VALIDEE",
+        "motifs": [
+          "PERFORMANCE_NON_VERIFIEE"
+        ],
         "erreur": "HISTORIQUE_NON_VALIDE",
         "identite_verifiee": null,
-        "diagnostic": "resultats/incremental/contexte_f1dd2d6ea456140a5ef97776/1796428145205166140/resultat.json"
+        "diagnostic": "resultats/incremental/contexte_f1dd2d6ea456140a5ef97776/1797120176215571254/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698926/partants-pronostics"
       },
       "id": "2660310",
       "geny": {
@@ -112715,7 +112718,8 @@
         "nom_pmu": "HULYSSE DIGEO"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "prochain_essai_utc": "2026-12-13T06:02:57.157143+00:00"
     },
     "contexte:6fe093bda40d96dfed6ff40a": {
       "nom": "JUSTIN BOLD",
@@ -127742,7 +127746,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-13T00:02:26.689220+00:00",
-  "maj_utc": "2026-12-13T00:02:53.096760+00:00",
+  "maj_utc": "2026-12-13T00:02:57.196787+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 56,
@@ -129866,17 +129870,19 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-13T00:02:26.689220+00:00",
-    "controle_utc": "2026-12-13T00:02:53.096760+00:00",
+    "controle_utc": "2026-12-13T00:02:57.196787+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 1,
+    "requetes_geny_par_ressource": {
+      "document": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 0.94,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
