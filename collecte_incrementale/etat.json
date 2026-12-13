@@ -142181,7 +142181,7 @@
         "url_geny": "https://www.geny.com/cheval/2827816-madina-mesloise",
         "course": "1704534"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2827816",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-02T22:04:44.621868+00:00",
@@ -142189,7 +142189,7 @@
       "prochaine_verification_utc": "2026-12-03T22:04:44.621868+00:00",
       "nombre_performances": 20,
       "nombre_annonce_geny": 20,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-16",
       "sync_details": {
@@ -142216,7 +142216,17 @@
       "sync_utc": "2026-12-02T22:05:08.506725+00:00",
       "derniere_course_officielle_utc": "2026-12-03T13:37:00+00:00",
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "prochain_essai_utc": "2026-12-13T13:57:39.997004+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T07:57:39.997015+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2827816/1797148659399070461/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702105/partants-pronostics"
+      }
     },
     "2818682": {
       "nom": "MEA CULPA",
@@ -246751,7 +246761,7 @@
     }
   },
   "passage_utc": "2026-12-13T07:35:59.346655+00:00",
-  "maj_utc": "2026-12-13T07:57:35.721756+00:00",
+  "maj_utc": "2026-12-13T07:57:40.035181+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 40,
@@ -248194,21 +248204,21 @@
   "sync_kpi_utc": "2026-12-13T06:13:06.276411+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T07:35:59.346655+00:00",
-    "controle_utc": "2026-12-13T07:57:35.721756+00:00",
+    "controle_utc": "2026-12-13T07:57:40.035181+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 17,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 40,
+    "requetes_http_geny": 41,
     "requetes_geny_par_ressource": {
-      "document": 40
+      "document": 41
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 881.43,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 23.22,
+    "duree_acces_geny_secondes": 23.82,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 47.21,
+    "carrieres_validees_par_heure_cycle": 47.05,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
