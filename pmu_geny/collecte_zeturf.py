@@ -7,6 +7,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .avis_zeturf import DOSSIER, GENERIQUE
 from .echeances_production import PARIS, instant, lire, sauver
+from .garde_avis import avant_depart
 from .liaison_chevaux_v22 import nom_normalise
 from .rapprochement_v20_6 import norm
 from .selection_metier_v20_4 import normaliser_hippodrome
@@ -120,7 +121,7 @@ def collecter(cache, course, clock, *, publier, lire_page=telecharger):
     depart = instant(course.get('depart'))
     now = clock()
     url = url_course(course)
-    if not (url and depart and now < depart
+    if not (url and depart and avant_depart(cache, course, now)
             and course.get('discipline') in {'TROT_ATTELE', 'TROT_MONTE'}):
         return 'HORS_PERIMETRE'
 
@@ -140,9 +141,11 @@ def collecter(cache, course, clock, *, publier, lire_page=telecharger):
 
     chevaux = {}
     try:
+        if not avant_depart(cache, course, clock()):
+            return 'COURSE_PARTIE'
         html = lire_page(url)
         capture = clock()
-        if capture >= depart:
+        if not avant_depart(cache, course, capture):
             statut = 'COURSE_PARTIE'
         elif len(html) > TAILLE_MAX:
             statut = 'PAGE_TROP_VOLUMINEUSE'
