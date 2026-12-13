@@ -29051,7 +29051,7 @@
       "verification_periodique": true,
       "course_url": "https://www.geny.com/course/1699522/partants-pronostics",
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2741806",
       "geny": {
         "id": "2741806",
@@ -29064,7 +29064,7 @@
       "derniere_verification_utc": "2026-11-22T23:33:43.660703+00:00",
       "prochaine_verification_utc": "2026-11-23T23:33:43.660703+00:00",
       "nombre_performances": 55,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "derniere_performance_date": "2026-11-22",
       "sync_details": {
         "Historique chevaux": {
@@ -29105,7 +29105,18 @@
       "nombre_annonce_geny": 55,
       "id_pmu": "KING OPERA-UNLIMITED JET-READY CASH",
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-13T15:54:29.772125+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T09:54:29.772135+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2741806/1797155668836631363/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699522/partants-pronostics"
+      }
     },
     "2656482": {
       "nom": "HUBBLE DU VIVIER",
@@ -247573,7 +247584,7 @@
     }
   },
   "passage_utc": "2026-12-13T09:35:53.140356+00:00",
-  "maj_utc": "2026-12-13T09:54:25.854885+00:00",
+  "maj_utc": "2026-12-13T09:54:29.805865+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 46,
@@ -248896,21 +248907,21 @@
   "sync_kpi_utc": "2026-12-13T08:38:04.169800+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T09:35:53.140356+00:00",
-    "controle_utc": "2026-12-13T09:54:25.854885+00:00",
+    "controle_utc": "2026-12-13T09:54:29.805865+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 30,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 46,
+    "requetes_http_geny": 47,
     "requetes_geny_par_ressource": {
-      "document": 46
+      "document": 47
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 660.63,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 42.55,
+    "duree_acces_geny_secondes": 43.48,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 97.06,
+    "carrieres_validees_par_heure_cycle": 96.72,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
