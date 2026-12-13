@@ -81895,14 +81895,14 @@
         "url_geny": "https://www.geny.com/cheval/2868300-neo-de-joudes",
         "course": "1704529"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2868300",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-22T23:49:00.129893+00:00",
       "derniere_verification_utc": "2026-11-22T23:49:00.129893+00:00",
       "prochaine_verification_utc": "2026-11-23T23:49:00.129893+00:00",
       "nombre_performances": 10,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-22",
       "sync_details": {
@@ -81936,7 +81936,18 @@
       "nombre_annonce_geny": 10,
       "id_pmu": "NEO DE JOUDES-BRIANNA DE JOUDES-DJANGO RIFF",
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-13T16:03:41.986646+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T10:03:41.986656+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2868300/1797156221683494279/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699524/partants-pronostics"
+      }
     },
     "2661422": {
       "nom": "EDIBEAR",
@@ -247792,7 +247803,7 @@
     }
   },
   "passage_utc": "2026-12-13T09:35:53.140356+00:00",
-  "maj_utc": "2026-12-13T10:03:38.584181+00:00",
+  "maj_utc": "2026-12-13T10:03:42.020837+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 69,
@@ -249115,21 +249126,21 @@
   "sync_kpi_utc": "2026-12-13T08:38:04.169800+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T09:35:53.140356+00:00",
-    "controle_utc": "2026-12-13T10:03:38.584181+00:00",
+    "controle_utc": "2026-12-13T10:03:42.020837+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 31,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 69,
+    "requetes_http_geny": 70,
     "requetes_geny_par_ressource": {
-      "document": 69
+      "document": 70
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 991.65,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 63.63,
+    "duree_acces_geny_secondes": 63.93,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 67.01,
+    "carrieres_validees_par_heure_cycle": 66.87,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
