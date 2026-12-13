@@ -1271,6 +1271,31 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
     return suivi if perimetre else state
 
 
+def afficher_bilan_passage(phase, bilan):
+    """Afficher les compteurs du passage dans les logs et le résumé Actions."""
+    champs = (
+        ('Tentatives de collecte', 'tentatives_collecte'),
+        ('Requêtes HTTP Geny', 'requetes_http_geny'),
+        ('Carrières complètes validées', 'carrieres_completes_distinctes'),
+        ('Captures partielles', 'captures_partielles'),
+        ('Chevaux relus dans Sheets', 'chevaux_confirmes_sheets'),
+        ('Nouvelles lignes confirmées dans Sheets', 'performances_ajoutees_et_confirmees_sheets'),
+        ('Synchronisations en attente', 'synchronisations_en_attente'),
+        ('Motif de fin', 'motif_fin_passage'),
+    )
+    titre = f'### W02 · {phase}'
+    lignes = [titre, '', '| Indicateur | Valeur |', '| :-- | --: |']
+    lignes.extend(f'| {libelle} | {bilan.get(champ, "—")} |' for libelle, champ in champs)
+    rapport = '\n'.join(lignes)
+    print(rapport, flush=True)
+    if chemin := os.getenv('GITHUB_STEP_SUMMARY'):
+        try:
+            with open(chemin, 'a', encoding='utf-8') as flux:
+                print(rapport, file=flux, end='\n\n')
+        except OSError:
+            print('::warning::Le résumé Actions W02 est indisponible.', flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--cache', default='cache_pmu')
@@ -1330,7 +1355,9 @@ def main():
             bilan = {**bilan, 'motif_fin_passage': state['motif_fin_passage'],
                      'couverture_par_jour': state['preparation_prochaines_courses']['couverture_par_jour'],
                      'couverture_avis_geny': state['preparation_prochaines_courses'].get('couverture_avis_geny', {})}
-        print('BILAN_INCREMENTAL ' + json.dumps({'phase': phase, **bilan, **state.get(cycle, {})}), flush=True)
+        bilan_phase = {'phase': phase, **bilan, **state.get(cycle, {})}
+        afficher_bilan_passage(phase, bilan_phase)
+        print('BILAN_INCREMENTAL ' + json.dumps(bilan_phase), flush=True)
         if args.acquisition_seule and not bilan.get('captures_validees') and (
                 bilan.get('tentatives_collecte') or state.get('motif_fin_passage') == 'COOLDOWN'
                 or state.get(cycle, {}).get('chevaux_differes_sans_lien_geny')):
@@ -1387,6 +1414,9 @@ def main():
                     or verifier_echeances(cache, datetime.now(UTC))
                     or (not nuit_collecte(datetime.now(UTC))
                         and priorite_production({'.github/workflows/pmu-v16.yml'}))))
+    afficher_bilan_passage('collecte et publication', {
+        **state['bilan'], **state['collecte_cycle'], 'motif_fin_passage': state['motif_fin_passage'],
+    })
     print('BILAN_INCREMENTAL '+json.dumps({**state['bilan'],
         'motif_fin_passage':state['motif_fin_passage'],
         'couverture_par_jour':state['preparation_prochaines_courses']['couverture_par_jour'],

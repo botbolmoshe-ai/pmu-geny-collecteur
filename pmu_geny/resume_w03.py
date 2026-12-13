@@ -64,6 +64,7 @@ def rapport(etat, diagnostic, debut, collecte, preflight, referentiel):
 
     rows = [
         ("Tentatives de collecte historique", passage(stock, "tentatives_collecte")),
+        ("Requêtes HTTP Geny", passage(cycle, "requetes_http_geny")),
         ("Carrières complètes validées", passage(cycle, "carrieres_completes_distinctes")),
         ("Captures partielles", passage(stock, "captures_partielles")),
         ("Chevaux dont les données ont été vérifiées dans Sheets", passage(cycle, "chevaux_confirmes_sheets")),
