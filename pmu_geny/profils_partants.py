@@ -4,7 +4,7 @@ from datetime import date
 import re
 
 from dashboard.trot_analytics.profils import (
-    AUCUN_PROFIL, CRACK_CONFIRME, HAUT_POTENTIEL, NON_EVALUABLE, SEPARATEUR_PROFILS,
+    CRACK_CONFIRME, HAUT_POTENTIEL, NON_EVALUABLE, SEPARATEUR_PROFILS,
 )
 
 from .echeances_production import PARIS, instant
@@ -268,6 +268,37 @@ def evaluer_carriere(ident, nom, document, gains, age, observation):
     return signal
 
 
+PROFIL_EVALUE_SANS_QUALIFICATION = 'Évalué · aucun profil confirmé'
+
+
+def libelle_evaluation(signal):
+    """Résumer le verdict au même niveau que les libellés de qualification."""
+    cles = ('crack', 'haut_potentiel')
+    manquants = [cle for cle in cles if signal.get(f'est_{cle}') is None]
+    if not manquants:
+        return PROFIL_EVALUE_SANS_QUALIFICATION
+    if len(manquants) == 1:
+        profil = CRACK_CONFIRME if manquants[0] == 'crack' else HAUT_POTENTIEL
+        return f'Évaluation partielle · {profil.lower()} non évalué'
+
+    motif = signal.get('motif_crack')
+    if not motif or motif != signal.get('motif_haut_potentiel'):
+        return 'Non évaluable · voir les motifs'
+    if motif.startswith('Historique ') and motif.endswith(' indisponible'):
+        return 'Historique vérifié indisponible'
+    if motif == 'Règles réservées au trot attelé':
+        return 'Hors périmètre · attelé uniquement'
+    if motif in (
+        'Au moins six sorties récentes avec résultat interprétable sont requises',
+        'Six sorties interprétables et fiabilité documentée requises',
+    ):
+        total = signal.get('sorties_verifiees')
+        if type(total) is int and 0 <= total < SORTIES_MINIMUM_FIABILITE:
+            return f'Historique trop court · {total}/{SORTIES_MINIMUM_FIABILITE} sorties'
+        return 'Résultats récents insuffisamment documentés'
+    return motif
+
+
 def afficher_profils(signal):
     """Projeter les preuves enregistrées dans les deux colonnes existantes."""
     etiquettes, indices = [], []
@@ -283,9 +314,10 @@ def afficher_profils(signal):
             indices.append(f'{label} : critères non atteints')
     if 'version_profils' in signal:
         if not etiquettes:
-            etiquettes.append(NON_EVALUABLE if any(
-                signal.get(key) is None for key in ('est_crack', 'est_haut_potentiel')
-            ) else AUCUN_PROFIL)
+            if signal.get('performeur_regulier'):
+                etiquettes.append('Performeur régulier')
+            else:
+                etiquettes.append(libelle_evaluation(signal))
         indices.extend((f"{signal['sorties_verifiees']}/{signal['sorties_observees']} sorties interprétables",
                         f"{signal['version_profils']} · relevé {signal['calcule_sur_releve_utc']}"))
         if 'jours_depuis_derniere_sortie' in signal:

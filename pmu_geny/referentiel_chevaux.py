@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 
-from dashboard.trot_analytics.profils import AUCUN_PROFIL, CRACK_CONFIRME, HAUT_POTENTIEL, NON_EVALUABLE
+from dashboard.trot_analytics.profils import CRACK_CONFIRME, HAUT_POTENTIEL, NON_EVALUABLE
 
 from .echeances_production import PARIS, instant
 from .historiques_incrementaux import course_geny_connue, lire
@@ -16,7 +16,7 @@ from .profils_partants import (
     DISQUALIFICATIONS_MAX_CRACK_PCT, DISQUALIFICATIONS_MAX_POTENTIEL_PCT,
     ECART_MINIMUM_RENDEZ_VOUS_JOURS, GAINS_MINIMUM_CRACK_EUROS,
     SORTIES_MAXIMUM_FIABILITE, SORTIES_MINIMUM_FIABILITE, VERSION_PROFILS, afficher_profils,
-    evaluer_carriere, FENETRE_CRACK_JOURS, FENETRE_POTENTIEL_JOURS,
+    evaluer_carriere, FENETRE_CRACK_JOURS, FENETRE_POTENTIEL_JOURS, PROFIL_EVALUE_SANS_QUALIFICATION,
 )
 
 ONGLET = 'Référentiel chevaux'
@@ -41,9 +41,9 @@ CRITERES = (
      'Sur les trois dernières sorties, au moins deux podiums dont une victoire. '
      'Sans condition de distance cible pour la carrière. Progression d’au moins 1 point sur 5 '
      f'face aux trois sorties précédentes et au plus {DISQUALIFICATIONS_MAX_POTENTIEL_PCT} % de disqualifications récentes.'),
-    (AUCUN_PROFIL, '', 'Les deux profils ont pu être évalués et aucun ne remplit tous les critères.'),
-    (NON_EVALUABLE, '', 'Aucun profil positif établi et au moins un profil reste impossible à évaluer, '
-     'par exemple faute de relevé vérifié, d’historique suffisant ou d’un critère PMU indispensable.'),
+    (PROFIL_EVALUE_SANS_QUALIFICATION, '', 'Les deux profils ont été évalués. Aucun ne remplit tous les critères.'),
+    ('Motif de non-évaluation', '', 'Le statut précise si l’historique vérifié est indisponible, trop court '
+     'ou hors périmètre, ou si un seul profil a pu être évalué. Voir « Profil · Indices » pour le détail.'),
     ('Périmètre', '', 'Trot attelé, historique vérifié à la date de qualification, hors engagement possible. '
      f'La fiabilité est évaluée sur {SORTIES_MINIMUM_FIABILITE} à {SORTIES_MAXIMUM_FIABILITE} sorties récentes. '
      'Un cheval peut cumuler les deux profils. La date de référence figure dans « Profil · Relevé Paris ».'),

@@ -5,11 +5,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from dashboard.trot_analytics.profils import CRACK_CONFIRME, HAUT_POTENTIEL, NON_EVALUABLE, PALETTE
+from dashboard.trot_analytics.profils import CRACK_CONFIRME, HAUT_POTENTIEL, PALETTE
 from pmu_geny.echeances_production import lire, sauver
 from pmu_geny.moteur_sheets import SynchroniseurSheets
 from pmu_geny.profils_partants import (
-    detecter_crack, detecter_haut_potentiel, evaluer_profils, sorties_verifiees,
+    afficher_profils, detecter_crack, detecter_haut_potentiel, evaluer_profils, sorties_verifiees,
 )
 from pmu_geny.sync_google_sheets import source_rows
 from pmu_geny.top3_independants_v22 import calculer
@@ -38,6 +38,41 @@ def liaison(document):
 
 
 class TestProfils(unittest.TestCase):
+    def test_libelles_explicitent_les_raisons_de_non_evaluation(self):
+        commun = {
+            'version_profils': 'trot-attele-v4', 'calcule_sur_releve_utc': NOW.isoformat(),
+            'sorties_verifiees': 4, 'sorties_observees': 4,
+        }
+        court = 'Au moins six sorties récentes avec résultat interprétable sont requises'
+        cases = (
+            (False, False, None, None, 'Évalué · aucun profil confirmé'),
+            (None, None, court, court, 'Historique trop court · 4/6 sorties'),
+            (None, None, 'Historique pré-départ vérifié indisponible',
+             'Historique pré-départ vérifié indisponible', 'Historique vérifié indisponible'),
+            (None, None, 'Règles réservées au trot attelé',
+             'Règles réservées au trot attelé', 'Hors périmètre · attelé uniquement'),
+            (False, None, None, 'Âge PMU indisponible',
+             'Évaluation partielle · haut potentiel non évalué'),
+        )
+        for crack, potentiel, motif_crack, motif_potentiel, attendu in cases:
+            with self.subTest(attendu=attendu):
+                libelle, indices = afficher_profils({
+                    **commun, 'est_crack': crack, 'est_haut_potentiel': potentiel,
+                    'motif_crack': motif_crack, 'motif_haut_potentiel': motif_potentiel,
+                })
+                self.assertEqual(libelle, attendu)
+                if motif_potentiel:
+                    self.assertIn(motif_potentiel, indices)
+
+    def test_performeur_regulier_visible_dans_le_profil(self):
+        signal = {
+            'est_crack': False, 'est_haut_potentiel': False,
+            'performeur_regulier': True, 'version_profils': 'trot-attele-v4',
+            'calcule_sur_releve_utc': NOW.isoformat(),
+            'sorties_verifiees': 12, 'sorties_observees': 12,
+        }
+        self.assertEqual(afficher_profils(signal)[0], 'Performeur régulier')
+
     def test_carriere_sans_engagement_ni_distance_cible(self):
         from pmu_geny.profils_partants import evaluer_carriere
         doc = historique(True)
@@ -240,7 +275,7 @@ class TestProfils(unittest.TestCase):
                 self.assertIn('Haut potentiel : 2 podiums', lignes['4']['profil_partant_indices'])
                 self.assertIn('https://www.geny.com/test', lignes['4']['profil_partant_indices'])
                 self.assertIn('Groupe I–III', lignes['3']['profil_partant_indices'])
-                self.assertEqual(lignes['1']['profil_partant'], NON_EVALUABLE)
+                self.assertEqual(lignes['1']['profil_partant'], 'Historique vérifié indisponible')
                 # Un statut NP reçu entre deux calculs efface aussi le format.
                 publication = lire(fichier_partants)
                 publication['chevaux']['4']['statut_np'] = 'NON_PARTANT'
