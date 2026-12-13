@@ -182660,7 +182660,7 @@
     },
     "2856356": {
       "nom": "MONROI DU GERS",
-      "sync": "OK",
+      "sync": "A_FAIRE",
       "numero": "7",
       "engagement": "2026-12-14_R5C5",
       "vu_utc": "2026-12-13T15:35:50.158695+00:00",
@@ -182673,7 +182673,7 @@
       "depart_a_venir_utc": "2026-12-14T13:00:00+00:00",
       "premier_depart_reunion_utc": "2026-12-14T11:00:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "PARTIEL_HISTORIQUE",
       "erreur": "",
       "dernier_echec_collecte": {
         "utc": "2026-12-05T06:11:54.164919+00:00",
@@ -182697,7 +182697,7 @@
       "derniere_verification_utc": "2026-12-06T11:04:50.970037+00:00",
       "prochaine_verification_utc": "2026-12-07T11:04:50.970037+00:00",
       "nombre_performances": 22,
-      "nombre_annonce_geny": 22,
+      "nombre_annonce_geny": 23,
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-08",
       "sync_details": {
@@ -182733,7 +182733,7 @@
       "format_structure_geny": false,
       "lecture_incidents_v2": true,
       "nombre_performances_partielles": 22,
-      "prochain_essai_utc": "2026-12-13T21:06:02.564951+00:00",
+      "prochain_essai_utc": "2026-12-13T21:36:11.820349+00:00",
       "motifs_incompletude": [
         "NB_COURSES_DIFFERENT:22/23"
       ]
@@ -248610,18 +248610,18 @@
     }
   },
   "passage_utc": "2026-12-13T15:35:50.158695+00:00",
-  "maj_utc": "2026-12-13T15:36:07.633480+00:00",
+  "maj_utc": "2026-12-13T15:36:12.123996+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 0,
     "captures_validees": 0,
-    "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "captures_partielles": 1,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5752
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -249198,17 +249198,19 @@
   "sync_kpi_utc": "2026-12-13T15:08:45.686388+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T15:35:50.158695+00:00",
-    "controle_utc": "2026-12-13T15:36:07.633480+00:00",
+    "controle_utc": "2026-12-13T15:36:12.123996+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 1,
+    "requetes_geny_par_ressource": {
+      "document": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 12.64,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 0.69,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
