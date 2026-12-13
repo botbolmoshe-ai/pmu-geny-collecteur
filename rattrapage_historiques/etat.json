@@ -102020,10 +102020,10 @@
       "numero": "14",
       "course_url": "https://www.geny.com/course/1698723/partants-pronostics",
       "engagement": "2026-11-16_R6C5",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "ferrures_manquantes": 0,
       "engagement_prioritaire": "2026-11-16_R6C5",
-      "collecte": "A_REPRENDRE",
+      "collecte": "PARTIEL_HISTORIQUE",
       "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
       "annee_naissance_pmu": 2021,
       "rapprochement_geny": "NOM_EXACT_ET_ID_GENY_CONFIRME",
@@ -102040,7 +102040,7 @@
       },
       "preuve_identite": "LIENS_COURSE_GENY",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-13T05:45:25.100707+00:00",
+      "prochain_essai_utc": "2026-12-14T05:14:18.224747+00:00",
       "dernier_echec_collecte": {
         "utc": "2026-12-12T23:45:25.100716+00:00",
         "statut": "DONNEES_INCOHERENTES",
@@ -102052,7 +102052,13 @@
         "diagnostic": "resultats/incremental/contexte_99dba2f28c0ee16ac9b6b2e6/1797119124472560923/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1698723/partants-pronostics"
       },
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 30,
+      "nombre_annonce_geny": 32,
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:30/32"
+      ]
     },
     "contexte:4d05da78095ab2a687bb146c": {
       "nom": "LORD MIL",
@@ -128003,16 +128009,16 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 30555,
     "tentatives_collecte": 11,
     "captures_validees": 2,
-    "captures_partielles": 7,
-    "collectes_rejetees": 2
+    "captures_partielles": 8,
+    "collectes_rejetees": 1
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-13T23:02:19.322607+00:00",
-  "maj_utc": "2026-12-13T23:14:14.675849+00:00",
+  "maj_utc": "2026-12-13T23:14:18.285066+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -130038,22 +130044,22 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-13T23:02:19.322607+00:00",
-    "controle_utc": "2026-12-13T23:14:14.675849+00:00",
+    "controle_utc": "2026-12-13T23:14:18.285066+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "chevaux_confirmes_sheets": 9,
     "performances_ajoutees_et_confirmees_sheets": 63,
-    "requetes_http_geny": 11,
+    "requetes_http_geny": 12,
     "requetes_geny_par_ressource": {
-      "document": 11
+      "document": 12
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 186.26,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 5.24,
+    "duree_acces_geny_secondes": 6.2,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 10.06,
-    "carrieres_publiees_par_heure_cycle": 45.29,
+    "carrieres_validees_par_heure_cycle": 10.01,
+    "carrieres_publiees_par_heure_cycle": 45.06,
     "refus_geny": {
       "403": 0,
       "429": 0
