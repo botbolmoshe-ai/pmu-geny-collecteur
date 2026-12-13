@@ -243140,7 +243140,19 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-12-14T11:00:00+00:00",
       "premier_depart_reunion_utc": "2026-12-14T11:00:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-13T11:45:32.633390+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T05:45:32.633407+00:00",
+        "statut": "STRUCTURE_NON_VALIDEE",
+        "motifs": [
+          "AUCUNE_PERFORMANCE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2911000/1797140731843477800/resultat.json"
+      }
     },
     "2911177": {
       "nom": "ONLY GEDE",
@@ -244835,7 +244847,7 @@
     }
   },
   "passage_utc": "2026-12-13T05:39:51.769001+00:00",
-  "maj_utc": "2026-12-13T05:45:28.859674+00:00",
+  "maj_utc": "2026-12-13T05:45:32.668791+00:00",
   "bilan": {
     "chevaux_suivis": 6319,
     "tentatives_collecte": 5,
@@ -246493,21 +246505,21 @@
   "sync_kpi_utc": "2026-12-13T05:38:41.836234+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T05:39:51.769001+00:00",
-    "controle_utc": "2026-12-13T05:45:28.859674+00:00",
+    "controle_utc": "2026-12-13T05:45:32.668791+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 5,
+    "requetes_http_geny": 6,
     "requetes_geny_par_ressource": {
-      "document": 5
+      "document": 6
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 284.01,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 3.84,
+    "duree_acces_geny_secondes": 4.63,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 32.04,
+    "carrieres_validees_par_heure_cycle": 31.68,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
