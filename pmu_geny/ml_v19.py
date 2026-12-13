@@ -619,7 +619,7 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None):
     schema, fields = signature
     added = fields[len(FEATURES):]
     supported = (schema == MODEL_SCHEMA and fields[:len(FEATURES)] == FEATURES
-                 and len(set(added)) == len(added) and set(added) <= set(OPTIONAL_FEATURES)) or (
+                 and len(set(added)) == len(added) and set(added) <= set((*OPTIONAL_FEATURES, *VALORISATION))) or (
         signature == ('pmu-podium-v33', LEGACY_FEATURES)) or (
         experimental and schema == ACTIVE_MODEL_SCHEMA
         and fields in (PREVIOUS_ACTIVE_FEATURES, ACTIVE_FEATURES))
