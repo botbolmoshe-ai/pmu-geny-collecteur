@@ -87311,7 +87311,7 @@
       "verification_periodique": true,
       "course_url": "https://www.geny.com/course/1702784/partants-pronostics",
       "id": "2864006",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "derniere_course_officielle_utc": "2026-12-06T15:59:00+00:00",
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2022,
@@ -87340,7 +87340,19 @@
         "resultat": "SOURCE_STRUCTUREE",
         "champs": []
       },
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-13T16:48:44.361929+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T10:48:44.361938+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2864006/1797158923707261130/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702784/partants-pronostics"
+      }
     },
     "2844540": {
       "nom": "MIKAO DU BAS BOSQ",
@@ -248426,7 +248438,7 @@
     }
   },
   "passage_utc": "2026-12-13T10:36:08.855268+00:00",
-  "maj_utc": "2026-12-13T10:48:40.911806+00:00",
+  "maj_utc": "2026-12-13T10:48:44.388910+00:00",
   "bilan": {
     "chevaux_suivis": 6314,
     "tentatives_collecte": 31,
@@ -249544,21 +249556,21 @@
   "sync_kpi_utc": "2026-12-13T10:09:54.326648+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T10:36:08.855268+00:00",
-    "controle_utc": "2026-12-13T10:48:40.911806+00:00",
+    "controle_utc": "2026-12-13T10:48:44.388910+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 31,
+    "requetes_http_geny": 32,
     "requetes_geny_par_ressource": {
-      "document": 31
+      "document": 32
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 464.66,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 24.25,
+    "duree_acces_geny_secondes": 24.9,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 19.15,
+    "carrieres_validees_par_heure_cycle": 19.06,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
