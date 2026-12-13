@@ -223910,7 +223910,7 @@
     },
     "2891885": {
       "nom": "NANDERA BELLA",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "12",
       "engagement": "2026-12-14_R5C2",
       "vu_utc": "2026-12-13T09:35:53.140356+00:00",
@@ -223925,7 +223925,7 @@
         "course": "1704583"
       },
       "id": "2891885",
-      "collecte": "A_REPRENDRE",
+      "collecte": "PARTIEL_HISTORIQUE",
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2023,
       "recherche_geny_par_nom": false,
@@ -223935,7 +223935,7 @@
       "preparation_pmu_ok": true,
       "hippodrome_avis": "HIPPODROME DE GRAIGNES",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-13T11:49:54.795577+00:00",
+      "prochain_essai_utc": "2026-12-13T15:43:15.985252+00:00",
       "dernier_echec_collecte": {
         "utc": "2026-12-13T05:49:54.795585+00:00",
         "statut": "DONNEES_INCOHERENTES",
@@ -223947,7 +223947,13 @@
         "diagnostic": "resultats/incremental/2891885/1797140993630191042/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1703752/partants-pronostics"
       },
-      "derniere_course_officielle_utc": "2026-12-10T18:27:00+00:00"
+      "derniere_course_officielle_utc": "2026-12-10T18:27:00+00:00",
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 7,
+      "nombre_annonce_geny": 9,
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:7/9"
+      ]
     },
     "2895443": {
       "nom": "NASHIRA DE BOMO",
@@ -247389,13 +247395,13 @@
     }
   },
   "passage_utc": "2026-12-13T09:35:53.140356+00:00",
-  "maj_utc": "2026-12-13T09:43:12.440819+00:00",
+  "maj_utc": "2026-12-13T09:43:16.056240+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 18,
     "captures_validees": 14,
-    "captures_partielles": 4,
-    "collectes_rejetees": 0,
+    "captures_partielles": 5,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 13,
     "actualisations_en_attente": 5791
   },
@@ -248712,21 +248718,21 @@
   "sync_kpi_utc": "2026-12-13T08:38:04.169800+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T09:35:53.140356+00:00",
-    "controle_utc": "2026-12-13T09:43:12.440819+00:00",
+    "controle_utc": "2026-12-13T09:43:16.056240+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 14,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 18,
+    "requetes_http_geny": 19,
     "requetes_geny_par_ressource": {
-      "document": 18
+      "document": 19
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 257.36,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 17.65,
+    "duree_acces_geny_secondes": 18.13,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 114.73,
+    "carrieres_validees_par_heure_cycle": 113.79,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
