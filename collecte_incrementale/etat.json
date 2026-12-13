@@ -151711,15 +151711,16 @@
       "depart_a_venir_utc": "2026-12-13T14:50:00+00:00",
       "premier_depart_reunion_utc": "2026-12-13T12:20:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
-      "erreur": "",
+      "collecte": "A_REPRENDRE",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "dernier_echec_collecte": {
-        "utc": "2026-12-03T06:09:48.232830+00:00",
-        "statut": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-13T07:54:04.356764+00:00",
+        "statut": "COMPLET",
         "motifs": [],
-        "erreur": "HISTORIQUE_NON_VALIDE",
-        "identite_verifiee": null,
-        "diagnostic": "resultats/incremental/2026-12-04_R5C8_5/1796278188232618083/resultat.json"
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2802363/1797148443348870620/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702519/partants-pronostics"
       },
       "course_url": "https://www.geny.com/course/1702519/partants-pronostics",
       "geny": {
@@ -151766,7 +151767,8 @@
       },
       "derniere_course_officielle_utc": "2026-12-04T18:54:00+00:00",
       "hippodrome_avis": "HIPPODROME DE MAUQUENCHY",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "prochain_essai_utc": "2026-12-13T13:54:04.356751+00:00"
     },
     "2744235": {
       "nom": "KALISA DU GITE",
@@ -246692,7 +246694,7 @@
     }
   },
   "passage_utc": "2026-12-13T07:35:59.346655+00:00",
-  "maj_utc": "2026-12-13T07:54:00.164425+00:00",
+  "maj_utc": "2026-12-13T07:54:04.394004+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 31,
@@ -248135,21 +248137,21 @@
   "sync_kpi_utc": "2026-12-13T06:13:06.276411+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T07:35:59.346655+00:00",
-    "controle_utc": "2026-12-13T07:54:00.164425+00:00",
+    "controle_utc": "2026-12-13T07:54:04.394004+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 16,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 31,
+    "requetes_http_geny": 32,
     "requetes_geny_par_ressource": {
-      "document": 31
+      "document": 32
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 756.54,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 18.02,
+    "duree_acces_geny_secondes": 19.03,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 53.29,
+    "carrieres_validees_par_heure_cycle": 53.09,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
