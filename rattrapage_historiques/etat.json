@@ -38825,7 +38825,7 @@
       "course_url": "https://www.geny.com/course/1697684/partants-pronostics",
       "numero": "10",
       "engagement": "2026-11-11_R13C5",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "PARTIEL_HISTORIQUE",
       "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
       "engagement_prioritaire": "2026-11-11_R13C5",
@@ -38842,7 +38842,7 @@
         "preuve": "LIENS_COURSE_GENY"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "erreur": "",
       "prochain_essai_utc": "2026-12-14T05:06:55.210830+00:00",
       "dernier_echec_collecte": {
         "utc": "2026-12-12T23:07:16.334301+00:00",
@@ -38861,7 +38861,30 @@
       "nombre_annonce_geny": 16,
       "motifs_incompletude": [
         "NB_COURSES_DIFFERENT:14/16"
-      ]
+      ],
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 14,
+          "cellules_actualisees": 0,
+          "lignes_source": 14,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 14,
+            "lignes_avant": 112270,
+            "cles_avant": 112270,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 11227,
+            "import_initial_explicite": false,
+            "lignes_attendues": 112284,
+            "lignes_apres": 112284,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-13T23:07:42.039380+00:00"
     },
     "contexte:6f705d0ba41b67446a4d09c1": {
       "nom": "MYRIO PLENNERIE",
@@ -127870,7 +127893,7 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
+    "synchronisations_en_attente": 0,
     "ajouts_confirmes": 30553,
     "tentatives_collecte": 5,
     "captures_validees": 0,
@@ -127879,7 +127902,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-13T23:02:19.322607+00:00",
-  "maj_utc": "2026-12-13T23:06:57.601690+00:00",
+  "maj_utc": "2026-12-13T23:07:42.039515+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -129905,11 +129928,11 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-13T23:02:19.322607+00:00",
-    "controle_utc": "2026-12-13T23:06:57.601690+00:00",
+    "controle_utc": "2026-12-13T23:07:42.039515+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
-    "chevaux_confirmes_sheets": 2,
-    "performances_ajoutees_et_confirmees_sheets": 17,
+    "chevaux_confirmes_sheets": 3,
+    "performances_ajoutees_et_confirmees_sheets": 31,
     "requetes_http_geny": 5,
     "requetes_geny_par_ressource": {
       "document": 5
@@ -129920,7 +129943,7 @@
     "duree_acces_geny_secondes": 1.75,
     "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
-    "carrieres_publiees_par_heure_cycle": 25.87,
+    "carrieres_publiees_par_heure_cycle": 33.47,
     "refus_geny": {
       "403": 0,
       "429": 0
