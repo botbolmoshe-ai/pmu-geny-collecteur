@@ -11,6 +11,7 @@ from pathlib import Path
 from collections import defaultdict
 
 from .profils_partants import SIGNAUX_PROFILS
+from .valorisation_ml import CHAMPS as VALORISATION
 
 FEATURES = ('courses_30j','courses_60j','courses_120j','podiums_30j','podiums_120j',
             'victoires_120j','disqualifications_120j','score_forme','forme_30j','forme_ancien',
@@ -34,8 +35,9 @@ DEPART_RESEARCH = {
 }
 OPTIONAL_FEATURES = (*FERRURE_RESEARCH, *CHRONO_RESEARCH, 'tandem_podium_lisse', 'tandem_courses', 'avis_pmu_structure',
                      *(field for fields in DEPART_RESEARCH.values() for field in fields))
-ACTIVE_FEATURES = (*FEATURES, *OPTIONAL_FEATURES, *SIGNAUX_PROFILS,
+PREVIOUS_ACTIVE_FEATURES = (*FEATURES, *OPTIONAL_FEATURES, *SIGNAUX_PROFILS,
                    'sorties_geny_comparables_120j', 'ferrures_historiques_comparees')
+ACTIVE_FEATURES = (*PREVIOUS_ACTIVE_FEATURES, *VALORISATION)
 
 
 def load(path, default=None):
@@ -189,6 +191,8 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     from .echeances_production import instant
     from .signaux_avis_geny import variables as variables_avis_geny
     from .engagement_ml import calculer as calculer_engagement
+    from .selection_metier_v20_4 import normaliser_hippodrome
+    from . import valorisation_ml
     cache=Path(cache)
     participants=_list(raw,'participants','partants')
     if len(participants)<3:return 'PARTANTS_INSUFFISANTS',[],{}
@@ -203,6 +207,11 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     context=_valid_context(cache,course,now,legacy=legacy)
     discipline = _discipline(course.get('discipline'))
     depart = instant(course.get('depart'))
+    pilote = (not legacy and discipline == 'a' and depart and now < depart
+              and normaliser_hippodrome(course.get('hippodrome')) == 'vincennes')
+    ids_partants = {p['id_pmu'] for p in profils.values()
+                    if p.get('id_pmu') and p.get('statut_np') == 'PARTANT'}
+    confrontation = valorisation_ml.confrontations(cache, course, ids_partants, now) if pilote else {}
     engagement = f"{course.get('date', '')}_{course.get('code', '')}"
     observations_zeturf = avis_zeturf.observations(cache, engagement, depart, now) if not legacy else {}
     has_connections = any(p.get('driver_jockey') or p.get('entraineur') for p in profils.values())
@@ -312,8 +321,14 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
             if depart and course.get('date') and course.get('code'):
                 research.update(variables_avis_geny(champs_avis_geny(
                     cache, engagement, numero, profil, depart, now)))
-                research.update(avis_zeturf.variables(avis_zeturf.champs_partant(
-                    observations_zeturf, numero, horse_name)))
+                avis_partant = avis_zeturf.champs_partant(observations_zeturf, numero, horse_name)
+                research.update(avis_zeturf.variables(avis_partant))
+                if pilote:
+                    research.update(valorisation_ml.historique(
+                        course, profil, historique_forme.get('performances', []), now))
+                    research.update(confrontation.get(profil.get('id_pmu'), {}))
+                    research.update(valorisation_ml.intention_course(
+                        cache, engagement, course, numero, horse_name, avis_partant, now))
             qualification = {'qualite_criteres': etats}
         rows.append({'numero':numero,'cheval_id':ident,'nom':horse_name, **qualification,
                      'historique_ok':bool(histo),'historique_complet':bool(histo) and histo.get('statut')=='COMPLET',
@@ -604,9 +619,10 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None):
     schema, fields = signature
     added = fields[len(FEATURES):]
     supported = (schema == MODEL_SCHEMA and fields[:len(FEATURES)] == FEATURES
-                 and len(set(added)) == len(added) and set(added) <= set(OPTIONAL_FEATURES)) or (
+                 and len(set(added)) == len(added) and set(added) <= set((*OPTIONAL_FEATURES, *VALORISATION))) or (
         signature == ('pmu-podium-v33', LEGACY_FEATURES)) or (
-        experimental and signature == (ACTIVE_MODEL_SCHEMA, ACTIVE_FEATURES))
+        experimental and schema == ACTIVE_MODEL_SCHEMA
+        and fields in (PREVIOUS_ACTIVE_FEATURES, ACTIVE_FEATURES))
     if not supported:
         return 'MODELE_SCHEMA_OBSOLETE_REENTRAINEMENT_REQUIS'
     if experimental:
