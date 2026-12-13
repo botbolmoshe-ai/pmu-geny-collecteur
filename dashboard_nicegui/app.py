@@ -12,7 +12,7 @@ from collections import defaultdict
 from google.oauth2.service_account import Credentials
 from google.auth.transport.requests import AuthorizedSession
 from nicegui import app, ui
-from performance import METHODS, evaluate, metrics, common
+from performance import METHODS, evaluate, metrics, common, winner_metrics
 from history_view import render_history
 
 PARIS = ZoneInfo('Europe/Paris')
@@ -297,6 +297,11 @@ async def index():
                             ui.label(f"{k['n']} courses · {total} disponibles").classes('text-xs')
                             if k['n']:
                                 ui.label(f"≥2/3 : {k['two']:.1f}% · 3/3 : {k['three']:.1f}%").classes('text-sm')
+                                winner = winner_metrics(sample, m)
+                                n = winner['n']
+                                first, top3 = winner['first'], winner['top3']
+                                ui.label(f'Vainqueur classé 1er · {first}/{n} ({first/n:.1%})').classes('text-sm')
+                                ui.label(f'Vainqueur dans le TOP3 · {top3}/{n} ({top3/n:.1%})').classes('text-sm')
                 dates = sorted({r['date'] for r in sample})
                 series = []
                 for m in METHODS:
