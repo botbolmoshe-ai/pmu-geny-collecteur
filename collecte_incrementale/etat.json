@@ -238486,14 +238486,14 @@
     },
     "2746620": {
       "nom": "JIBILIE DU DAMIER",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "5",
       "engagement": "2026-12-13_R11C5",
       "vu_utc": "2026-12-13T09:05:58.720506+00:00",
       "id_pmu": "JIBILIE DU DAMIER-RAFALE DU GADE-BILIBILI",
       "verification_periodique": true,
       "id": "2746620",
-      "collecte": "A_REPRENDRE",
+      "collecte": "PARTIEL_HISTORIQUE",
       "geny": {
         "id": "2746620",
         "nom": "Jibilie du Damier",
@@ -238509,7 +238509,7 @@
       "premier_depart_reunion_utc": "2026-12-13T12:20:00+00:00",
       "preparation_pmu_ok": true,
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-13T11:16:39.412106+00:00",
+      "prochain_essai_utc": "2026-12-13T15:10:51.049208+00:00",
       "dernier_echec_collecte": {
         "utc": "2026-12-13T05:16:39.412117+00:00",
         "statut": "STRUCTURE_NON_VALIDEE",
@@ -238519,7 +238519,13 @@
         "erreur": "HISTORIQUE_NON_VALIDE",
         "identite_verifiee": null,
         "diagnostic": "resultats/incremental/2746620/1797138998639445187/resultat.json"
-      }
+      },
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 49,
+      "nombre_annonce_geny": 50,
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:49/50"
+      ]
     },
     "2734679": {
       "nom": "JABALLA",
@@ -247274,13 +247280,13 @@
     }
   },
   "passage_utc": "2026-12-13T09:05:58.720506+00:00",
-  "maj_utc": "2026-12-13T09:10:46.318452+00:00",
+  "maj_utc": "2026-12-13T09:10:51.128974+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 8,
     "captures_validees": 3,
-    "captures_partielles": 5,
-    "collectes_rejetees": 0,
+    "captures_partielles": 6,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5794
   },
@@ -248568,21 +248574,21 @@
   "sync_kpi_utc": "2026-12-13T08:38:04.169800+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T09:05:58.720506+00:00",
-    "controle_utc": "2026-12-13T09:10:46.318452+00:00",
+    "controle_utc": "2026-12-13T09:10:51.128974+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 8,
+    "requetes_http_geny": 9,
     "requetes_geny_par_ressource": {
-      "document": 8
+      "document": 9
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 182.05,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 9.58,
+    "duree_acces_geny_secondes": 10.67,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 37.55,
+    "carrieres_validees_par_heure_cycle": 36.93,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
