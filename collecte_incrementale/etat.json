@@ -192210,7 +192210,7 @@
     },
     "2740073": {
       "nom": "JAROD DE TRIOU",
-      "sync": "OK",
+      "sync": "A_FAIRE",
       "numero": "1",
       "engagement": "2026-12-14_R5C6",
       "vu_utc": "2026-12-13T10:36:08.855268+00:00",
@@ -192223,7 +192223,7 @@
       "depart_a_venir_utc": "2026-12-14T13:30:00+00:00",
       "premier_depart_reunion_utc": "2026-12-14T11:00:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "PARTIEL_HISTORIQUE",
       "erreur": "",
       "dernier_echec_collecte": {
         "utc": "2026-12-05T06:17:09.933082+00:00",
@@ -192247,7 +192247,7 @@
       "derniere_verification_utc": "2026-12-05T12:46:40.326467+00:00",
       "prochaine_verification_utc": "2026-12-06T12:46:40.326467+00:00",
       "nombre_performances": 41,
-      "nombre_annonce_geny": 41,
+      "nombre_annonce_geny": 42,
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-26",
       "sync_details": {
@@ -192274,7 +192274,13 @@
       "sync_utc": "2026-12-05T13:11:51.429749+00:00",
       "hippodrome_avis": "HIPPODROME DE LAVAL",
       "derniere_course_officielle_utc": "2026-12-06T15:30:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 41,
+      "prochain_essai_utc": "2026-12-13T16:52:20.184450+00:00",
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:41/42"
+      ]
     },
     "2728744": {
       "nom": "JAGUAR DE DALINE",
@@ -248485,13 +248491,13 @@
     }
   },
   "passage_utc": "2026-12-13T10:36:08.855268+00:00",
-  "maj_utc": "2026-12-13T10:52:16.530718+00:00",
+  "maj_utc": "2026-12-13T10:52:20.221448+00:00",
   "bilan": {
     "chevaux_suivis": 6314,
     "tentatives_collecte": 40,
     "captures_validees": 6,
-    "captures_partielles": 3,
-    "collectes_rejetees": 31,
+    "captures_partielles": 4,
+    "collectes_rejetees": 30,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5758
   },
@@ -249603,21 +249609,21 @@
   "sync_kpi_utc": "2026-12-13T10:09:54.326648+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T10:36:08.855268+00:00",
-    "controle_utc": "2026-12-13T10:52:16.530718+00:00",
+    "controle_utc": "2026-12-13T10:52:20.221448+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 40,
+    "requetes_http_geny": 41,
     "requetes_geny_par_ressource": {
-      "document": 40
+      "document": 41
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 596.53,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 33.24,
+    "duree_acces_geny_secondes": 34.04,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 22.32,
+    "carrieres_validees_par_heure_cycle": 22.24,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
