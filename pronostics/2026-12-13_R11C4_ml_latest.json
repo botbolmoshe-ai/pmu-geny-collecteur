@@ -1,9 +1,9 @@
 {
   "date": "2026-12-13",
   "course": "R11C4",
-  "calcul_utc": "2026-12-13T08:21:02.345616+00:00",
+  "calcul_utc": "2026-12-13T09:20:59.924688+00:00",
   "depart": "2026-12-13T14:50:00+01:00",
-  "donnees_observees_utc": "2026-12-13T08:20:33.100579+00:00",
+  "donnees_observees_utc": "2026-12-13T09:20:32.136675+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -74,45 +74,45 @@
     "ferrures_historiques_comparees"
   ],
   "couverture_variables": {
-    "courses_30j": 12,
-    "courses_60j": 12,
-    "courses_120j": 12,
-    "podiums_30j": 6,
-    "podiums_120j": 11,
-    "victoires_120j": 12,
-    "disqualifications_120j": 12,
-    "score_forme": 11,
-    "forme_30j": 6,
-    "forme_ancien": 10,
-    "jours_repos": 12,
-    "distance_m": 12,
-    "distance_ecart_m": 12,
+    "courses_30j": 11,
+    "courses_60j": 11,
+    "courses_120j": 11,
+    "podiums_30j": 5,
+    "podiums_120j": 10,
+    "victoires_120j": 11,
+    "disqualifications_120j": 11,
+    "score_forme": 10,
+    "forme_30j": 5,
+    "forme_ancien": 9,
+    "jours_repos": 11,
+    "distance_m": 11,
+    "distance_ecart_m": 11,
     "aptitude_hippodrome": 0,
-    "taux_podium_distance": 12,
-    "nb_partants": 12,
+    "taux_podium_distance": 11,
+    "nb_partants": 11,
     "meteo_pluie_mm": 0,
     "meteo_vent_kmh": 0,
     "meteo_temperature_c": 0,
     "meteo_humidite_pct": 0,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
-    "driver_score": 5,
-    "entraineur_score": 6,
-    "pmu_score_direct": 12,
-    "age_ans": 12,
-    "gains_euros": 12,
-    "sexe_male": 12,
-    "sexe_femelle": 12,
-    "sexe_hongre": 12,
-    "ferrure_d4": 12,
-    "ferrure_dp": 12,
-    "ferrure_da": 12,
-    "ferrure_p4": 12,
-    "ferrure_pa": 12,
-    "ferrure_pp": 12,
-    "discipline_montee": 12,
-    "forme_pmu_discipline": 12,
-    "forme_geny_comparable": 11,
+    "driver_score": 4,
+    "entraineur_score": 5,
+    "pmu_score_direct": 11,
+    "age_ans": 11,
+    "gains_euros": 11,
+    "sexe_male": 11,
+    "sexe_femelle": 11,
+    "sexe_hongre": 11,
+    "ferrure_d4": 11,
+    "ferrure_dp": 11,
+    "ferrure_da": 11,
+    "ferrure_p4": 11,
+    "ferrure_pa": 11,
+    "ferrure_pp": 11,
+    "discipline_montee": 11,
+    "forme_pmu_discipline": 11,
+    "forme_geny_comparable": 10,
     "forme_ferrure_neutre": 11,
     "forme_ferrure_moderee": 11,
     "forme_ferrure_actuelle": 11,
@@ -128,10 +128,10 @@
     "ligne_autostart": 0,
     "forme_geny_meme_depart": 0,
     "sorties_geny_meme_depart": 0,
-    "recul_depart_m": 12,
+    "recul_depart_m": 11,
     "est_crack": 10,
     "est_haut_potentiel": 10,
-    "sorties_geny_comparables_120j": 12,
+    "sorties_geny_comparables_120j": 11,
     "ferrures_historiques_comparees": 11
   },
   "entrees_modele": [
@@ -141,6 +141,8 @@
       "nom": "MALICIOSO",
       "qualite_criteres": {
         "historique": "QUALIFIE",
+        "disqualifications_documentees": "INEXISTANT",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -152,10 +154,10 @@
         "categorie_pmu": "NON_VERIFIE"
       },
       "historique_ok": true,
-      "historique_complet": false,
+      "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2837761-malicioso",
-      "historique_extrait_utc": "2026-12-13T05:09:13.015672+00:00",
+      "historique_extrait_utc": "2026-12-13T09:07:14.879081+00:00",
       "intervenants_pmu": {
         "driver_score": "PARYNWALTBOULARD",
         "entraineur_score": "PARYNWALTBOULARD"
@@ -173,11 +175,11 @@
         "score_forme": null,
         "forme_30j": null,
         "forme_ancien": null,
-        "jours_repos": 520,
+        "jours_repos": 332,
         "distance_m": 2850.0,
         "discipline_montee": 0,
         "forme_geny_comparable": null,
-        "distance_ecart_m": 100.0,
+        "distance_ecart_m": 25.0,
         "aptitude_hippodrome": null,
         "taux_podium_distance": 0.0,
         "nb_partants": 12.0,
@@ -203,10 +205,16 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 0.0,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 1.5974,
+        "ferrures_historiques_comparees": 3,
+        "forme_ferrure_moderee": 1.639,
+        "forme_ferrure_actuelle": 1.6716,
         "marge_plafond_gains_eur": 13000.0,
-        "effectif_partants_releve": 12,
-        "rang_gains_lot": 12
+        "effectif_partants_releve": 11,
+        "rang_gains_lot": 11
       }
     },
     {
@@ -289,8 +297,8 @@
         "forme_ferrure_actuelle": 0.7366,
         "disqualifications_120j_documentees": 1,
         "marge_plafond_gains_eur": 7410.0,
-        "effectif_partants_releve": 12,
-        "rang_gains_lot": 11
+        "effectif_partants_releve": 11,
+        "rang_gains_lot": 10
       }
     },
     {
@@ -371,8 +379,8 @@
         "forme_ferrure_actuelle": 1.9999,
         "disqualifications_120j_documentees": 1,
         "marge_plafond_gains_eur": 6150.0,
-        "effectif_partants_releve": 12,
-        "rang_gains_lot": 10
+        "effectif_partants_releve": 11,
+        "rang_gains_lot": 9
       }
     },
     {
@@ -453,8 +461,8 @@
         "forme_ferrure_actuelle": 1.2859,
         "disqualifications_120j_documentees": 0,
         "marge_plafond_gains_eur": 3775.0,
-        "effectif_partants_releve": 12,
-        "rang_gains_lot": 9
+        "effectif_partants_releve": 11,
+        "rang_gains_lot": 8
       }
     },
     {
@@ -533,89 +541,7 @@
         "forme_ferrure_actuelle": 1.8329,
         "disqualifications_120j_documentees": 0,
         "marge_plafond_gains_eur": 3310.0,
-        "effectif_partants_releve": 12,
-        "rang_gains_lot": 8
-      }
-    },
-    {
-      "numero": 6,
-      "cheval_id": "2849472",
-      "nom": "MAJOR DU COUDOU",
-      "qualite_criteres": {
-        "historique": "QUALIFIE",
-        "aptitude_hippodrome_normalisee": "INEXISTANT",
-        "ferrure_courante": "QUALIFIE",
-        "tandem": "NON_VERIFIE",
-        "avis": "NON_VERIFIE",
-        "groupe_pmu": "INVALIDE",
-        "classe_pmu": "INVALIDE",
-        "parcours_pmu": "NON_COLLECTE",
-        "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "QUALIFIE",
-        "categorie_pmu": "NON_VERIFIE"
-      },
-      "historique_ok": true,
-      "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
-      "source_historique": "https://www.geny.com/cheval/2849472-major-du-coudou",
-      "historique_extrait_utc": "2026-12-12T20:51:20.852355+00:00",
-      "intervenants_pmu": {
-        "driver_score": "LAURENTVERVA",
-        "entraineur_score": "LVERVA"
-      },
-      "driver_pmu_libelle": "LAURENT VERVA",
-      "score_direct_pmu": 0.96,
-      "features": {
-        "courses_30j": 1,
-        "courses_60j": 3,
-        "courses_120j": 8,
-        "podiums_30j": 0.0,
-        "podiums_120j": 0.0,
-        "victoires_120j": 0,
-        "disqualifications_120j": 3,
-        "score_forme": 0.2875,
-        "forme_30j": 0.0,
-        "forme_ancien": 0.32857,
-        "jours_repos": 22,
-        "distance_m": 2850.0,
-        "discipline_montee": 0,
-        "forme_geny_comparable": 0.2,
-        "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": 0.10526,
-        "nb_partants": 12.0,
-        "sorties_geny_comparables_120j": 5,
-        "meteo_pluie_mm": null,
-        "meteo_vent_kmh": null,
-        "meteo_temperature_c": null,
-        "meteo_humidite_pct": null,
-        "avis_experts_score": null,
-        "info_ecurie_score": null,
-        "driver_score": 0.1,
-        "entraineur_score": 0.13333333333333333,
-        "pmu_score_direct": 0.96,
-        "age_ans": 4.0,
-        "gains_euros": 10025.0,
-        "sexe_male": 0.0,
-        "sexe_femelle": 0.0,
-        "sexe_hongre": 1.0,
-        "ferrure_d4": 0.0,
-        "ferrure_dp": 0.0,
-        "ferrure_da": 0.0,
-        "ferrure_p4": 0.0,
-        "ferrure_pa": 0.0,
-        "ferrure_pp": 0.0,
-        "forme_pmu_discipline": 0.2526,
-        "est_crack": 0,
-        "est_haut_potentiel": 0,
-        "recul_depart_m": 0,
-        "forme_ferrure_neutre": 0.5888,
-        "ferrures_historiques_comparees": 15,
-        "forme_ferrure_moderee": 0.6068,
-        "forme_ferrure_actuelle": 0.6211,
-        "disqualifications_120j_documentees": 3,
-        "marge_plafond_gains_eur": 2975.0,
-        "effectif_partants_releve": 12,
+        "effectif_partants_releve": 11,
         "rang_gains_lot": 7
       }
     },
@@ -697,7 +623,7 @@
         "forme_ferrure_actuelle": 1.4701,
         "disqualifications_120j_documentees": 1,
         "marge_plafond_gains_eur": 2195.0,
-        "effectif_partants_releve": 12,
+        "effectif_partants_releve": 11,
         "rang_gains_lot": 6
       }
     },
@@ -779,7 +705,7 @@
         "forme_ferrure_actuelle": 0.965,
         "disqualifications_120j_documentees": 3,
         "marge_plafond_gains_eur": 1820.0,
-        "effectif_partants_releve": 12,
+        "effectif_partants_releve": 11,
         "rang_gains_lot": 5
       }
     },
@@ -789,6 +715,7 @@
       "nom": "MYLOVE D'AUVILLIER",
       "qualite_criteres": {
         "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -800,10 +727,10 @@
         "categorie_pmu": "NON_VERIFIE"
       },
       "historique_ok": true,
-      "historique_complet": false,
+      "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2856352-mylove-d-auvillier",
-      "historique_extrait_utc": "2026-12-13T05:10:16.720028+00:00",
+      "historique_extrait_utc": "2026-12-13T09:08:20.002198+00:00",
       "intervenants_pmu": {
         "driver_score": "THDROMIGNY",
         "entraineur_score": "BGUILLOT"
@@ -860,7 +787,7 @@
         "forme_ferrure_actuelle": 1.6836,
         "disqualifications_120j_documentees": 0,
         "marge_plafond_gains_eur": 1040.0,
-        "effectif_partants_releve": 12,
+        "effectif_partants_releve": 11,
         "rang_gains_lot": 4
       }
     },
@@ -942,7 +869,7 @@
         "forme_ferrure_actuelle": 1.7411,
         "disqualifications_120j_documentees": 0,
         "marge_plafond_gains_eur": 810.0,
-        "effectif_partants_releve": 12,
+        "effectif_partants_releve": 11,
         "rang_gains_lot": 3
       }
     },
@@ -1026,7 +953,7 @@
         "forme_ferrure_actuelle": 0.9149,
         "disqualifications_120j_documentees": 1,
         "marge_plafond_gains_eur": 510.0,
-        "effectif_partants_releve": 12,
+        "effectif_partants_releve": 11,
         "rang_gains_lot": 2
       }
     },
@@ -1108,7 +1035,7 @@
         "forme_ferrure_actuelle": 1.6078,
         "disqualifications_120j_documentees": 1,
         "marge_plafond_gains_eur": 150.0,
-        "effectif_partants_releve": 12,
+        "effectif_partants_releve": 11,
         "rang_gains_lot": 1
       }
     }
@@ -1192,13 +1119,7 @@
       "numero": 1,
       "nom": "MALICIOSO",
       "cheval_id": "2837761",
-      "score_non_calibre": 0.08768
-    },
-    {
-      "numero": 6,
-      "nom": "MAJOR DU COUDOU",
-      "cheval_id": "2849472",
-      "score_non_calibre": 0.08109
+      "score_non_calibre": 0.08557
     },
     {
       "numero": 2,

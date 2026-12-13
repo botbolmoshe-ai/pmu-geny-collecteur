@@ -3,8 +3,8 @@
   "course": "R11C5",
   "depart": "2026-12-13T15:20:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-13T08:20:33.506973+00:00",
-  "avis_observes_utc": "2026-12-13T08:21:07.320906+00:00",
+  "donnees_observees_utc": "2026-12-13T09:20:33.033130+00:00",
+  "avis_observes_utc": "2026-12-13T09:21:04.511300+00:00",
   "version_moteur": "direct-v34-secours-pmu",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -64,8 +64,8 @@
     {
       "numero": 15,
       "nom": "JANA D'ARMOR",
-      "score_direct": 1.8658,
-      "score_direct_sans_avis": 1.8158,
+      "score_direct": 2.1021,
+      "score_direct_sans_avis": 2.0521,
       "avis_direct": {
         "sources": [
           "PMU"
@@ -76,18 +76,18 @@
         ],
         "ajustement": 0.05
       },
-      "source_forme": "PMU_MUSIQUE_SEULE",
+      "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.8158,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
+      "forme_geny_direct": 2.1533,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
+      "historique_exploitable": 16,
+      "distance_proche": 15,
+      "comparabilite_moyenne": 0.6345,
+      "ferrures_historiques_comparees": 16,
       "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
+      "identifiant_historique": "2726552"
     },
     {
       "numero": 18,
@@ -370,6 +370,30 @@
       "identifiant_historique": "2734213"
     },
     {
+      "numero": 5,
+      "nom": "JIBILIE DU DAMIER",
+      "score_direct": 0.5582,
+      "score_direct_sans_avis": 0.5582,
+      "avis_direct": {
+        "sources": [],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 0.1368,
+      "forme_geny_direct": 0.7388,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 9,
+      "distance_proche": 7,
+      "comparabilite_moyenne": 0.5302,
+      "ferrures_historiques_comparees": 9,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2746620"
+    },
+    {
       "numero": 1,
       "nom": "JIVASO EFBE",
       "score_direct": 0.5498,
@@ -440,30 +464,6 @@
       "ferrures_historiques_comparees": 11,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2724417"
-    },
-    {
-      "numero": 5,
-      "nom": "JIBILIE DU DAMIER",
-      "score_direct": 0.1368,
-      "score_direct_sans_avis": 0.1368,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU_MUSIQUE_SEULE",
-      "forme_pmu_direct": 0.1368,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
     }
   ],
   "top3": [
@@ -520,8 +520,8 @@
     {
       "numero": 15,
       "nom": "JANA D'ARMOR",
-      "score_direct": 1.8658,
-      "score_direct_sans_avis": 1.8158,
+      "score_direct": 2.1021,
+      "score_direct_sans_avis": 2.0521,
       "avis_direct": {
         "sources": [
           "PMU"
@@ -532,18 +532,18 @@
         ],
         "ajustement": 0.05
       },
-      "source_forme": "PMU_MUSIQUE_SEULE",
+      "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.8158,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
+      "forme_geny_direct": 2.1533,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
+      "historique_exploitable": 16,
+      "distance_proche": 15,
+      "comparabilite_moyenne": 0.6345,
+      "ferrures_historiques_comparees": 16,
       "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
+      "identifiant_historique": "2726552"
     }
   ],
   "note": "Direct heuristique: musique PMU et historiques Geny anterieurs ponderes par discipline, distance, hippodrome, ferrure documentee et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Scores non calibres; facteurs manquants explicites.",
@@ -561,7 +561,7 @@
       "gains_carriere_euros": 43975.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 36,
       "sorties_observees": 36,
       "fenetre_crack_jours": 1095,
@@ -577,7 +577,7 @@
       "historique_extrait_utc": "2026-12-12T20:54:08.424581+00:00",
       "source_historique": "https://www.geny.com/cheval/2722363-jivaso-efbe",
       "identifiant_historique": "2722363",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "2": {
       "nom": "JACKARY D'OCQUE",
@@ -591,7 +591,7 @@
       "gains_carriere_euros": 45535.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 55,
       "sorties_observees": 55,
       "fenetre_crack_jours": 1095,
@@ -607,7 +607,7 @@
       "historique_extrait_utc": "2026-12-12T20:54:32.447649+00:00",
       "source_historique": "https://www.geny.com/cheval/2724415-jackary-d-ocque",
       "identifiant_historique": "2724415",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "3": {
       "nom": "JARDY DES LANDES",
@@ -621,7 +621,7 @@
       "gains_carriere_euros": 46100.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 35,
       "sorties_observees": 35,
       "fenetre_crack_jours": 1095,
@@ -634,10 +634,10 @@
       "bilan_elite": "0 podiums / 0 sorties Groupe I/II (1095 j)",
       "bilan_disqualifications": "15/35 sorties documentées (1095 j)",
       "profondeur_observee_jours": 1095,
-      "historique_extrait_utc": "2026-12-13T05:17:43.268249+00:00",
+      "historique_extrait_utc": "2026-12-13T09:11:16.055404+00:00",
       "source_historique": "https://www.geny.com/cheval/2770186-jardy-des-landes",
       "identifiant_historique": "2770186",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "4": {
       "nom": "JASMINE DU BOCAGE",
@@ -651,7 +651,7 @@
       "gains_carriere_euros": 47040.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 35,
       "sorties_observees": 35,
       "fenetre_crack_jours": 1095,
@@ -667,26 +667,37 @@
       "historique_extrait_utc": "2026-12-12T20:57:20.789031+00:00",
       "source_historique": "https://www.geny.com/cheval/2734236-jasmine-du-bocage",
       "identifiant_historique": "2734236",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "5": {
       "nom": "JIBILIE DU DAMIER",
       "statut": "",
-      "est_crack": null,
-      "est_haut_potentiel": null,
+      "est_crack": false,
+      "est_haut_potentiel": false,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": "Historique pré-départ vérifié indisponible",
-      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
+      "motif_crack": null,
+      "motif_haut_potentiel": null,
       "gains_carriere_euros": 47795.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
-      "sorties_verifiees": 0,
-      "sorties_observees": 0,
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
+      "sorties_verifiees": 30,
+      "sorties_observees": 30,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "jours_depuis_derniere_sortie": 63,
+      "rentree_apres_pause": false,
+      "performeur_regulier": false,
+      "specialiste_grands_rendez_vous": false,
+      "bilan_regularite": "0 victoires, 2 podiums / 25 sorties interprétables (730 j)",
+      "bilan_elite": "0 podiums / 0 sorties Groupe I/II (1095 j)",
+      "bilan_disqualifications": "11/30 sorties documentées (1095 j)",
+      "profondeur_observee_jours": 1088,
+      "historique_extrait_utc": "2026-12-13T09:10:50.955282+00:00",
+      "source_historique": "https://www.geny.com/cheval/2746620-jibilie-du-damier",
+      "identifiant_historique": "2746620",
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "6": {
       "nom": "JABALLA",
@@ -700,7 +711,7 @@
       "gains_carriere_euros": 48065.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 10,
       "sorties_observees": 10,
       "fenetre_crack_jours": 1095,
@@ -713,10 +724,10 @@
       "bilan_elite": "0 podiums / 0 sorties Groupe I/II (1095 j)",
       "bilan_disqualifications": "0/10 sorties documentées (1095 j)",
       "profondeur_observee_jours": 965,
-      "historique_extrait_utc": "2026-12-13T05:14:32.024584+00:00",
+      "historique_extrait_utc": "2026-12-13T09:10:00.739298+00:00",
       "source_historique": "https://www.geny.com/cheval/2734679-jaballa",
       "identifiant_historique": "2734679",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "7": {
       "nom": "JOVIAL DE VENEL",
@@ -730,7 +741,7 @@
       "gains_carriere_euros": 48485.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 34,
       "sorties_observees": 34,
       "fenetre_crack_jours": 1095,
@@ -746,7 +757,7 @@
       "historique_extrait_utc": "2026-12-12T20:58:56.679409+00:00",
       "source_historique": "https://www.geny.com/cheval/2735449-jovial-de-venel",
       "identifiant_historique": "2735449",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "8": {
       "nom": "JAVA DU VERTAIN",
@@ -760,7 +771,7 @@
       "gains_carriere_euros": 48808.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 32,
       "sorties_observees": 32,
       "fenetre_crack_jours": 1095,
@@ -776,7 +787,7 @@
       "historique_extrait_utc": "2026-12-12T20:53:43.648391+00:00",
       "source_historique": "https://www.geny.com/cheval/2715605-java-du-vertain",
       "identifiant_historique": "2715605",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "9": {
       "nom": "JAVA DES TIGARDS",
@@ -790,7 +801,7 @@
       "gains_carriere_euros": 48825.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 52,
       "sorties_observees": 52,
       "fenetre_crack_jours": 1095,
@@ -806,7 +817,7 @@
       "historique_extrait_utc": "2026-12-12T20:55:20.752278+00:00",
       "source_historique": "https://www.geny.com/cheval/2727473-java-des-tigards",
       "identifiant_historique": "2727473",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "10": {
       "nom": "JAMAIQUE DE HOERDT",
@@ -820,7 +831,7 @@
       "gains_carriere_euros": 84485.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 39,
       "sorties_observees": 39,
       "fenetre_crack_jours": 1095,
@@ -836,7 +847,7 @@
       "historique_extrait_utc": "2026-12-04T17:21:28.538114+00:00",
       "source_historique": "https://www.geny.com/cheval/2724417-jamaique-de-hoerdt",
       "identifiant_historique": "2724417",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "11": {
       "nom": "JAG DE ROZEVIC",
@@ -850,7 +861,7 @@
       "gains_carriere_euros": 86620.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 39,
       "sorties_observees": 39,
       "fenetre_crack_jours": 1095,
@@ -863,10 +874,10 @@
       "bilan_elite": "0 podiums / 0 sorties Groupe I/II (1095 j)",
       "bilan_disqualifications": "8/39 sorties documentées (1095 j)",
       "profondeur_observee_jours": 973,
-      "historique_extrait_utc": "2026-12-13T05:13:28.417216+00:00",
+      "historique_extrait_utc": "2026-12-13T09:09:36.080439+00:00",
       "source_historique": "https://www.geny.com/cheval/2734213-jag-de-rozevic",
       "identifiant_historique": "2734213",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "12": {
       "nom": "JACKPOT DE PLOMB",
@@ -880,9 +891,9 @@
       "gains_carriere_euros": 86715.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
-      "sorties_verifiees": 40,
-      "sorties_observees": 40,
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
+      "sorties_verifiees": 41,
+      "sorties_observees": 41,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
       "jours_depuis_derniere_sortie": 21,
@@ -891,12 +902,12 @@
       "specialiste_grands_rendez_vous": false,
       "bilan_regularite": "2 victoires, 5 podiums / 25 sorties interprétables (730 j)",
       "bilan_elite": "0 podiums / 0 sorties Groupe I/II (1095 j)",
-      "bilan_disqualifications": "3/40 sorties documentées (1095 j)",
+      "bilan_disqualifications": "3/41 sorties documentées (1095 j)",
       "profondeur_observee_jours": 1022,
-      "historique_extrait_utc": "2026-12-13T05:15:35.739258+00:00",
+      "historique_extrait_utc": "2026-12-13T09:10:26.144153+00:00",
       "source_historique": "https://www.geny.com/cheval/2734865-jackpot-de-plomb",
       "identifiant_historique": "2734865",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "13": {
       "nom": "JAGUAR DE ROZEVIC",
@@ -910,7 +921,7 @@
       "gains_carriere_euros": 86865.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 46,
       "sorties_observees": 46,
       "fenetre_crack_jours": 1095,
@@ -926,7 +937,7 @@
       "historique_extrait_utc": "2026-12-12T20:56:08.965691+00:00",
       "source_historique": "https://www.geny.com/cheval/2730694-jaguar-de-rozevic",
       "identifiant_historique": "2730694",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "14": {
       "nom": "JUNIOR DU CHERISAY",
@@ -940,7 +951,7 @@
       "gains_carriere_euros": 87335.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 29,
       "sorties_observees": 29,
       "fenetre_crack_jours": 1095,
@@ -956,26 +967,37 @@
       "historique_extrait_utc": "2026-12-12T20:53:19.819907+00:00",
       "source_historique": "https://www.geny.com/cheval/2711069-junior-du-cherisay",
       "identifiant_historique": "2711069",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "15": {
       "nom": "JANA D'ARMOR",
       "statut": "",
-      "est_crack": null,
-      "est_haut_potentiel": null,
+      "est_crack": false,
+      "est_haut_potentiel": false,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": "Historique pré-départ vérifié indisponible",
-      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
+      "motif_crack": null,
+      "motif_haut_potentiel": null,
       "gains_carriere_euros": 87935.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
-      "sorties_verifiees": 0,
-      "sorties_observees": 0,
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
+      "sorties_verifiees": 47,
+      "sorties_observees": 47,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "jours_depuis_derniere_sortie": 21,
+      "rentree_apres_pause": false,
+      "performeur_regulier": false,
+      "specialiste_grands_rendez_vous": false,
+      "bilan_regularite": "4 victoires, 13 podiums / 34 sorties interprétables (730 j)",
+      "bilan_elite": "0 podiums / 0 sorties Groupe I/II (1095 j)",
+      "bilan_disqualifications": "3/47 sorties documentées (1095 j)",
+      "profondeur_observee_jours": 1068,
+      "historique_extrait_utc": "2026-12-13T09:08:45.142154+00:00",
+      "source_historique": "https://www.geny.com/cheval/2726552-jana-d-armor",
+      "identifiant_historique": "2726552",
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "16": {
       "nom": "JUST REMEMBER",
@@ -989,7 +1011,7 @@
       "gains_carriere_euros": 90295.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 24,
       "sorties_observees": 24,
       "fenetre_crack_jours": 1095,
@@ -1005,7 +1027,7 @@
       "historique_extrait_utc": "2026-12-12T20:58:32.805154+00:00",
       "source_historique": "https://www.geny.com/cheval/2734915-just-remember",
       "identifiant_historique": "2734915",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "17": {
       "nom": "JALONA",
@@ -1019,7 +1041,7 @@
       "gains_carriere_euros": 90480.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 31,
       "sorties_observees": 31,
       "fenetre_crack_jours": 1095,
@@ -1032,10 +1054,10 @@
       "bilan_elite": "0 podiums / 0 sorties Groupe I/II (1095 j)",
       "bilan_disqualifications": "11/31 sorties documentées (1095 j)",
       "profondeur_observee_jours": 911,
-      "historique_extrait_utc": "2026-12-13T05:12:24.667018+00:00",
+      "historique_extrait_utc": "2026-12-13T09:09:10.476706+00:00",
       "source_historique": "https://www.geny.com/cheval/2728749-jalona",
       "identifiant_historique": "2728749",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     },
     "18": {
       "nom": "JANGO ELEVEN",
@@ -1049,7 +1071,7 @@
       "gains_carriere_euros": 92590.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-13T08:20:33.506973+00:00",
+      "calcule_sur_releve_utc": "2026-12-13T09:20:33.033130+00:00",
       "sorties_verifiees": 42,
       "sorties_observees": 42,
       "fenetre_crack_jours": 1095,
@@ -1065,7 +1087,7 @@
       "historique_extrait_utc": "2026-12-12T20:56:32.976007+00:00",
       "source_historique": "https://www.geny.com/cheval/2730743-jango-eleven",
       "identifiant_historique": "2730743",
-      "calcul_utc": "2026-12-13T08:21:08.490908+00:00"
+      "calcul_utc": "2026-12-13T09:21:05.576517+00:00"
     }
   },
   "candidat_geny": {
@@ -1084,11 +1106,11 @@
       "ZEturf": 0
     },
     "pmu_musique": 18,
-    "geny_historique": 16,
-    "pmu_seul": 2,
+    "geny_historique": 18,
+    "pmu_seul": 0,
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-13T08:21:08.490908+00:00",
+  "calcul_utc": "2026-12-13T09:21:05.576517+00:00",
   "premier_calcul_utc": "2026-12-13T08:21:08.490908+00:00"
 }
