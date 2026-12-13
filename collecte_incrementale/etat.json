@@ -108919,7 +108919,7 @@
       "id_pmu": "KENTUCKY VALLEY-AVADARA-ALL FEELING",
       "verification_periodique": true,
       "id": "2742908",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2742908",
         "nom": "Kentucky Valley",
@@ -108942,7 +108942,19 @@
       "nombre_annonce_geny": 37,
       "ferrures_manquantes": 0,
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-13T15:56:55.757342+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T09:56:55.757351+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2742908/1797155814445852013/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1701011/partants-pronostics"
+      }
     },
     "2789348": {
       "nom": "KROCANTO BELLO",
@@ -247629,7 +247641,7 @@
     }
   },
   "passage_utc": "2026-12-13T09:35:53.140356+00:00",
-  "maj_utc": "2026-12-13T09:56:51.447007+00:00",
+  "maj_utc": "2026-12-13T09:56:55.788335+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 52,
@@ -248952,21 +248964,21 @@
   "sync_kpi_utc": "2026-12-13T08:38:04.169800+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T09:35:53.140356+00:00",
-    "controle_utc": "2026-12-13T09:56:51.447007+00:00",
+    "controle_utc": "2026-12-13T09:56:55.788335+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 30,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 52,
+    "requetes_http_geny": 53,
     "requetes_geny_par_ressource": {
-      "document": 52
+      "document": 53
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 747.22,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 49.16,
+    "duree_acces_geny_secondes": 50.48,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 85.83,
+    "carrieres_validees_par_heure_cycle": 85.53,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
