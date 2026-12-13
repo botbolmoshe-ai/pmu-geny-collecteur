@@ -78267,7 +78267,7 @@
     },
     "2847801": {
       "nom": "MA AM CHENU",
-      "sync": "OK",
+      "sync": "A_FAIRE",
       "numero": "5",
       "engagement": "2026-12-13_R1C8",
       "vu_utc": "2026-12-13T10:36:08.855268+00:00",
@@ -78288,7 +78288,7 @@
         "url_geny": "https://www.geny.com/cheval/2847801-ma-am-chenu",
         "course": "1704533"
       },
-      "collecte": "COMPLET",
+      "collecte": "PARTIEL_HISTORIQUE",
       "id": "2847801",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-22T22:51:10.479991+00:00",
@@ -78329,7 +78329,13 @@
       "nombre_annonce_geny": 16,
       "id_pmu": "MA AM CHENU-SMALA DE CHENU-BOCCADOR DE SIMM",
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 15,
+      "prochain_essai_utc": "2026-12-13T16:38:52.649029+00:00",
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:15/16"
+      ]
     },
     "2830928": {
       "nom": "MA COPINE FLAC",
@@ -248238,13 +248244,13 @@
     }
   },
   "passage_utc": "2026-12-13T10:36:08.855268+00:00",
-  "maj_utc": "2026-12-13T10:38:49.019016+00:00",
+  "maj_utc": "2026-12-13T10:38:52.982873+00:00",
   "bilan": {
     "chevaux_suivis": 6314,
     "tentatives_collecte": 6,
     "captures_validees": 0,
-    "captures_partielles": 0,
-    "collectes_rejetees": 6,
+    "captures_partielles": 1,
+    "collectes_rejetees": 5,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5758
   },
@@ -249356,19 +249362,19 @@
   "sync_kpi_utc": "2026-12-13T10:09:54.326648+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T10:36:08.855268+00:00",
-    "controle_utc": "2026-12-13T10:38:49.019016+00:00",
+    "controle_utc": "2026-12-13T10:38:52.982873+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 6,
+    "requetes_http_geny": 7,
     "requetes_geny_par_ressource": {
-      "document": 6
+      "document": 7
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 100.17,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 5.28,
+    "duree_acces_geny_secondes": 5.97,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
