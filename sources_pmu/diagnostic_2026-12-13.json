@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "horodatage_utc": "2026-12-13T13:21:05.099010+00:00",
+  "horodatage_utc": "2026-12-13T13:31:23.407188+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/13122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 16,
@@ -892,7 +892,7 @@
       "date": "2026-12-13",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-13T14:33:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -1160,16 +1160,20 @@
       "date": "2026-12-13",
       "hippodrome": "HIPPODROME DE PAU",
       "depart": "2026-12-13T14:15:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        1,
+        5,
+        2
+      ]
     },
     {
       "code": "R4C7",
       "date": "2026-12-13",
       "hippodrome": "HIPPODROME DE PAU",
       "depart": "2026-12-13T14:50:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -1626,7 +1630,7 @@
       "date": "2026-12-13",
       "hippodrome": "HIPPODROME D'ARGENTAN",
       "depart": "2026-12-13T14:30:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "DEPART_CONFIRME",
       "top3_attendu": false,
       "podium_definitif_pmu": [],
       "priorite_metier": null,
@@ -1870,9 +1874,13 @@
       "date": "2026-12-13",
       "hippodrome": "HIPPODROME DE CHERBOURG",
       "depart": "2026-12-13T14:10:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        9,
+        12,
+        8
+      ],
       "priorite_metier": null,
       "motif_selection": "HIPPODROME_HORS_SELECTION",
       "allocation_eur": 13500,
@@ -1899,7 +1907,7 @@
       "date": "2026-12-13",
       "hippodrome": "HIPPODROME DE CHERBOURG",
       "depart": "2026-12-13T14:40:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": [],
       "priorite_metier": null,
@@ -2110,7 +2118,7 @@
       "date": "2026-12-13",
       "hippodrome": "HIPPODROME DE MAUQUENCHY",
       "depart": "2026-12-13T14:20:00+01:00",
-      "statut_pmu": "DEPART_CONFIRME",
+      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P2",
@@ -2139,7 +2147,7 @@
       "date": "2026-12-13",
       "hippodrome": "HIPPODROME DE MAUQUENCHY",
       "depart": "2026-12-13T14:50:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P2",
@@ -2356,7 +2364,7 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX RFM (PRIX DE GRENOBLE)",
       "depart": "2026-12-13T14:33:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
       "nombre_declares": 12,
       "num_reunion": 1,
       "num_course": 3,
@@ -2625,7 +2633,7 @@
       "hippodrome": "HIPPODROME DE MAUQUENCHY",
       "nom": "PRIX DES ESCARGOTS DU MONT REAL (GR A)",
       "depart": "2026-12-13T14:20:00+01:00",
-      "statut_pmu": "DEPART_CONFIRME",
+      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
       "nombre_declares": 13,
       "num_reunion": 11,
       "num_course": 3,
@@ -2654,7 +2662,7 @@
       "hippodrome": "HIPPODROME DE MAUQUENCHY",
       "nom": "PRIX DE LA FEDERATION REGIONALE (GR B)",
       "depart": "2026-12-13T14:50:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 12,
       "num_reunion": 11,
       "num_course": 4,
@@ -2761,6 +2769,5 @@
       },
       "top3_attendu": true
     }
-  ],
-  "partants_a_reprendre": []
+  ]
 }
