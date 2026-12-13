@@ -1356,8 +1356,8 @@ def main():
                      'couverture_par_jour': state['preparation_prochaines_courses']['couverture_par_jour'],
                      'couverture_avis_geny': state['preparation_prochaines_courses'].get('couverture_avis_geny', {})}
         bilan_phase = {'phase': phase, **bilan, **state.get(cycle, {})}
-        print('BILAN_INCREMENTAL ' + json.dumps(bilan_phase), flush=True)
         afficher_bilan_passage(phase, bilan_phase)
+        print('BILAN_INCREMENTAL ' + json.dumps(bilan_phase), flush=True)
         if args.acquisition_seule and not bilan.get('captures_validees') and (
                 bilan.get('tentatives_collecte') or state.get('motif_fin_passage') == 'COOLDOWN'
                 or state.get(cycle, {}).get('chevaux_differes_sans_lien_geny')):
