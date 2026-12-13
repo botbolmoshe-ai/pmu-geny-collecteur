@@ -244831,7 +244831,19 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-12-14T13:30:00+00:00",
       "premier_depart_reunion_utc": "2026-12-14T11:00:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "prochain_essai_utc": "2026-12-13T12:06:13.389182+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T06:06:13.389194+00:00",
+        "statut": "STRUCTURE_NON_VALIDEE",
+        "motifs": [
+          "PERFORMANCE_NON_VERIFIEE"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "diagnostic": "resultats/incremental/2702763/1797141972202067760/resultat.json"
+      }
     },
     "2608034": {
       "nom": "HUGH DE BANVILLE",
@@ -245304,7 +245316,7 @@
     }
   },
   "passage_utc": "2026-12-13T05:39:51.769001+00:00",
-  "maj_utc": "2026-12-13T06:06:09.080885+00:00",
+  "maj_utc": "2026-12-13T06:06:13.420106+00:00",
   "bilan": {
     "chevaux_suivis": 6319,
     "tentatives_collecte": 57,
@@ -246962,21 +246974,21 @@
   "sync_kpi_utc": "2026-12-13T05:38:41.836234+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T05:39:51.769001+00:00",
-    "controle_utc": "2026-12-13T06:06:09.080885+00:00",
+    "controle_utc": "2026-12-13T06:06:13.420106+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 38,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 57,
+    "requetes_http_geny": 58,
     "requetes_geny_par_ressource": {
-      "document": 57
+      "document": 58
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 1031.8,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 42.43,
+    "duree_acces_geny_secondes": 43.62,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 86.73,
+    "carrieres_validees_par_heure_cycle": 86.49,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
