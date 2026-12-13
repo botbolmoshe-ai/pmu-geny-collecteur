@@ -239519,14 +239519,14 @@
     },
     "2794290": {
       "nom": "LOUNA D'OR",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "11",
       "engagement": "2026-12-13_R11C6",
       "vu_utc": "2026-12-13T09:05:58.720506+00:00",
       "id_pmu": "LOUNA D'OR-ROCAMBOLESQUE-PASSWORD",
       "verification_periodique": true,
       "id": "2794290",
-      "collecte": "A_REPRENDRE",
+      "collecte": "PARTIEL_HISTORIQUE",
       "geny": {
         "id": "2794290",
         "nom": "Louna d'Or",
@@ -239542,7 +239542,7 @@
       "premier_depart_reunion_utc": "2026-12-13T12:20:00+00:00",
       "preparation_pmu_ok": true,
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-12-13T11:18:47.074724+00:00",
+      "prochain_essai_utc": "2026-12-13T15:11:41.365117+00:00",
       "dernier_echec_collecte": {
         "utc": "2026-12-13T05:18:47.074734+00:00",
         "statut": "DONNEES_INCOHERENTES",
@@ -239552,7 +239552,13 @@
         "erreur": "HISTORIQUE_NON_VALIDE",
         "identite_verifiee": true,
         "diagnostic": "resultats/incremental/2794290/1797139126199142860/resultat.json"
-      }
+      },
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 47,
+      "nombre_annonce_geny": 49,
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:47/49"
+      ]
     },
     "2821373": {
       "nom": "LISA DE BERGAULT",
@@ -247281,13 +247287,13 @@
     }
   },
   "passage_utc": "2026-12-13T09:05:58.720506+00:00",
-  "maj_utc": "2026-12-13T09:11:36.265537+00:00",
+  "maj_utc": "2026-12-13T09:11:41.438800+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 10,
     "captures_validees": 3,
-    "captures_partielles": 7,
-    "collectes_rejetees": 0,
+    "captures_partielles": 8,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5794
   },
@@ -248575,21 +248581,21 @@
   "sync_kpi_utc": "2026-12-13T08:38:04.169800+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T09:05:58.720506+00:00",
-    "controle_utc": "2026-12-13T09:11:36.265537+00:00",
+    "controle_utc": "2026-12-13T09:11:41.438800+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 10,
+    "requetes_http_geny": 11,
     "requetes_geny_par_ressource": {
-      "document": 10
+      "document": 11
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 208.08,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 11.73,
+    "duree_acces_geny_secondes": 12.99,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 32.0,
+    "carrieres_validees_par_heure_cycle": 31.51,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
