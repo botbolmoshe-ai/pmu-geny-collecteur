@@ -5892,7 +5892,7 @@
       "historique_complet_au_utc": "2026-11-22T23:55:36.692236+00:00",
       "derniere_performance_date": "2026-11-22",
       "nombre_performances": 14,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2860422",
         "nom": "Nacre du Mouthieux",
@@ -5911,7 +5911,7 @@
       "preparation_pmu_ok": true,
       "derniere_verification_utc": "2026-11-22T23:55:36.692236+00:00",
       "prochaine_verification_utc": "2026-11-23T23:55:36.692236+00:00",
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "sync_details": {
         "Historique chevaux": {
           "lignes_ajoutees": 1,
@@ -5943,7 +5943,18 @@
       "nombre_annonce_geny": 14,
       "id_pmu": "NACRE DU MOUTHIEUX-ESCALADE-READY CASH",
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-13T16:01:43.279667+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-13T10:01:43.279677+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2860422/1797156102752399673/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699521/partants-pronostics"
+      }
     },
     "2861476": {
       "nom": "NYMPHE D'ELLE",
@@ -247737,7 +247748,7 @@
     }
   },
   "passage_utc": "2026-12-13T09:35:53.140356+00:00",
-  "maj_utc": "2026-12-13T10:01:39.781740+00:00",
+  "maj_utc": "2026-12-13T10:01:43.312440+00:00",
   "bilan": {
     "chevaux_suivis": 6315,
     "tentatives_collecte": 64,
@@ -249060,21 +249071,21 @@
   "sync_kpi_utc": "2026-12-13T08:38:04.169800+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-13T09:35:53.140356+00:00",
-    "controle_utc": "2026-12-13T10:01:39.781740+00:00",
+    "controle_utc": "2026-12-13T10:01:43.312440+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 31,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 64,
+    "requetes_http_geny": 65,
     "requetes_geny_par_ressource": {
-      "document": 64
+      "document": 65
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 920.28,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 60.17,
+    "duree_acces_geny_secondes": 60.7,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 72.16,
+    "carrieres_validees_par_heure_cycle": 71.99,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
