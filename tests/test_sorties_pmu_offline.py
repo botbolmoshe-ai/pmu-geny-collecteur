@@ -102,6 +102,37 @@ class SortiesPMU(unittest.TestCase):
             self.assertFalse(publications[historique])
             self.assertIn(reunion, erreurs)
 
+    def test_forme_ml_fusionne_pmu_et_geny_sans_fuite_ni_doublon(self):
+        from pmu_geny.liaison_chevaux_v22 import etablir
+        from pmu_geny.ml_v19 import features
+
+        self.w01()
+        ancienne = {'date': '2026-12-01', 'hippodrome': 'Vincennes', 'discipline': 'Monté',
+                    'distance_m': 2175, 'classement': '5'}
+        inc.ecrire(self.carriere, {**self.doc, 'performances': [ancienne]})
+        course = {**self.course, 'date': '2026-12-04', 'code': 'R1C1',
+                  'hippodrome': 'HIPPODROME DE PARIS-VINCENNES',
+                  'depart': '2026-12-04T13:00:00+00:00'}
+        participants = [{'numero': 1, 'nom': 'Test', 'id_pmu': 'PMU-1'}]
+
+        def historique(observation):
+            return etablir(self.cache, course, participants, observation=observation,
+                           secours_pmu=True)['1']['historique']
+
+        self.assertEqual(historique(self.stamp - timedelta(seconds=1))['performances'], [ancienne])
+        observation = self.stamp + timedelta(hours=12)
+        fusion = historique(observation)
+        self.assertEqual([p['classement'] for p in fusion['performances']], ['1', '5'])
+        self.assertEqual(fusion['performances'][0]['course_pmu'], self.race)
+        forme = features(participants[0], fusion, course)
+        self.assertEqual(forme['jours_repos'], 1)
+        self.assertEqual(forme['aptitude_hippodrome'], 0.5)
+
+        confirmee = {**ancienne, 'date': self.day, 'classement': '1', 'ferrure': 'D4'}
+        inc.ecrire(self.carriere, {**self.doc, 'extrait_utc': observation.isoformat(),
+                                  'performances': [confirmee, ancienne]})
+        self.assertEqual(historique(observation)['performances'], [confirmee, ancienne])
+
     def test_preuve_podium_et_liste_incomplete(self):
         self.course['podium_definitif_pmu'] = []
         self.assertEqual(self.w01(), 'ARRIVEE_NON_VERIFIEE')

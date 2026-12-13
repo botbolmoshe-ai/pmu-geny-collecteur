@@ -244,7 +244,8 @@ def performances_officielles(cache, identites, observation):
                 performances[cle].append({
                     'date': doc['date'], 'hippodrome': doc['hippodrome'],
                     'discipline': doc['discipline'], 'distance_m': row.get('distance_m'),
-                    'classement': classement,
+                    'classement': classement, 'source_url': doc['source'],
+                    'course_pmu': path.stem, 'verifie_utc': stamp.isoformat(),
                 })
     return performances
 

@@ -55,6 +55,8 @@ def numeric(v):
 def features(horse, history, course, context=None, *, legacy=False):
     """Strictement les informations antérieures à la course; champs absents = None."""
     from .formes_contextuelles_v32 import _classement, _discipline
+    from .selection_metier_v20_4 import normaliser_hippodrome
+
     context=context or {}
     discipline = None if legacy else _discipline(course.get('discipline'))
     departure=datetime.fromisoformat(course['depart'])
@@ -89,7 +91,11 @@ def features(horse, history, course, context=None, *, legacy=False):
     target_dist=numeric(course.get('distance_m'))
     target_hip=str(course.get('hippodrome','')).casefold()
     comparable=[r for r in rows if target_dist is not None and r[3] is not None and abs(r[3]-target_dist)<=250]
-    hip=[r for r in rows if target_hip and target_hip in r[4]]
+    if legacy:
+        hip = [r for r in rows if target_hip and target_hip in r[4]]
+    else:
+        hippodrome = normaliser_hippodrome(target_hip)
+        hip = [r for r in rows if hippodrome and normaliser_hippodrome(r[4]) == hippodrome]
     def avg(seq):return round(sum(pts(r[1]) for r in seq)/len(seq),5) if seq else None
     def pct(seq):return round(sum(r[1] is not None and r[1]<=3 for r in seq)/len(seq),5) if seq else None
     # Données contextuelles acceptées uniquement si provenance et heure de collecte valides.
@@ -193,7 +199,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
         {'numero': numero, **({'nom': profil['nom']} if legacy else profil)}
         for numero, profil in profils.items() if profil.get('nom')
     ]
-    association = etablir(cache, course, identites, observation=None if legacy else now)
+    association = etablir(cache, course, identites, observation=None if legacy else now, secours_pmu=not legacy)
     context=_valid_context(cache,course,now,legacy=legacy)
     discipline = _discipline(course.get('discipline'))
     depart = instant(course.get('depart'))
@@ -296,7 +302,8 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
                 value = {'NEGATIF': -1, 'NEUTRE': 0, 'POSITIF': 1}.get(POSITIVE.get(label))
                 if value is not None:
                     research['avis_pmu_structure'] = value
-        features_values=features({'numero':numero,'nom':horse_name},histo,course,c,legacy=legacy)
+        historique_forme = histo if histo.get('performances') else link.get('historique_pmu', {})
+        features_values=features({'numero':numero,'nom':horse_name},historique_forme,course,c,legacy=legacy)
         qualification = {}
         if not legacy:
             candidates, etats = relever(course, preuve_programme, item, profil, link, now, champs=research)

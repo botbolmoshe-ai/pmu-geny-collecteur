@@ -113,14 +113,30 @@ def etablir(cache, course, participants=None, *, index=None, observation=None, s
                 doc = {}
         matches[number] = {'cheval_id': ident, 'historique': doc, 'methode': method}
     if secours_pmu and observation:
-        from .sorties_pmu import performances_officielles
+        from .sorties_pmu import conditions, contexte_sortie, performances_officielles
 
-        sans_historique = {number: (ids_pmu[number], nom_normalise(names[number]))
-                           for number, lien in matches.items()
-                           if ids_pmu[number] and not lien['historique'].get('performances')}
-        if sans_historique:
-            pmu = performances_officielles(cache, set(sans_historique.values()), observation)
-            for number, identite in sans_historique.items():
-                if lignes := pmu.get(identite):
-                    matches[number]['historique_pmu'] = {'performances': lignes}
+        identites_pmu = {number: (ids_pmu[number], nom_normalise(name))
+                         for number, name in names.items() if ids_pmu[number]}
+        if identites_pmu:
+            pmu = performances_officielles(cache, set(identites_pmu.values()), observation)
+            for number, identite in identites_pmu.items():
+                lignes = pmu.get(identite)
+                if not lignes:
+                    continue
+                lien = matches[number]
+                geny = lien['historique'].get('performances', [])
+                if not geny:
+                    lien['historique_pmu'] = {'performances': lignes}
+                    continue
+                # Une sortie Geny conserve ses détails (chrono, ferrure, driver).
+                deja_presentes = {(contexte_sortie(row), conditions(row)) for row in geny}
+                ajouts = []
+                for row in lignes:
+                    cle = (contexte_sortie(row), conditions(row))
+                    if cle not in deja_presentes:
+                        ajouts.append(row)
+                        deja_presentes.add(cle)
+                if ajouts:
+                    performances = sorted([*geny, *ajouts], key=lambda row: row.get('date') or '', reverse=True)
+                    lien['historique'] = {**lien['historique'], 'performances': performances}
     return matches
