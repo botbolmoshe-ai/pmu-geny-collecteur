@@ -91151,7 +91151,7 @@
       "depart_a_venir_utc": "2026-12-15T14:22:00+00:00",
       "premier_depart_reunion_utc": "2026-12-15T13:12:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2875000",
         "nom": "Nico Arctic",
@@ -91165,7 +91165,7 @@
       "derniere_verification_utc": "2026-11-24T09:35:32.378260+00:00",
       "prochaine_verification_utc": "2026-11-25T09:35:32.378260+00:00",
       "nombre_performances": 8,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-30",
       "sync_details": {
@@ -91199,7 +91199,18 @@
       "derniere_course_officielle_utc": "2026-11-24T12:27:00+00:00",
       "nombre_annonce_geny": 8,
       "id_pmu": "NICO ARCTIC-DIKAYA PRIDE-BOCCADOR DE SIMM",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T13:36:06.028241+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T07:36:06.028250+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2875000/1797233765434131492/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699663/partants-pronostics"
+      }
     },
     "2878838": {
       "nom": "NAVARONE",
@@ -257227,7 +257238,7 @@
     }
   },
   "passage_utc": "2026-12-14T07:06:06.356523+00:00",
-  "maj_utc": "2026-12-14T07:36:02.276547+00:00",
+  "maj_utc": "2026-12-14T07:36:06.058475+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 74,
@@ -258326,21 +258337,21 @@
   "sync_kpi_utc": "2026-12-14T06:14:05.663539+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:06:06.356523+00:00",
-    "controle_utc": "2026-12-14T07:36:02.276547+00:00",
+    "controle_utc": "2026-12-14T07:36:06.058475+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 15,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 74,
+    "requetes_http_geny": 75,
     "requetes_geny_par_ressource": {
-      "document": 74
+      "document": 75
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 1079.28,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 71.65,
+    "duree_acces_geny_secondes": 72.24,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 30.07,
+    "carrieres_validees_par_heure_cycle": 30.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
