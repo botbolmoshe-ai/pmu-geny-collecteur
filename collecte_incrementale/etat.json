@@ -159492,7 +159492,7 @@
       "nombre_performances": 22,
       "nombre_annonce_geny": 22,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2818052",
         "nom": "Mountain",
@@ -159513,7 +159513,19 @@
         "utc": "2026-12-04T16:34:11.702219+00:00"
       },
       "derniere_course_officielle_utc": "2026-12-05T16:00:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-15T03:04:52.753400+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T21:04:52.753412+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2818052/1797282292486614736/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702728/partants-pronostics"
+      }
     },
     "2844552": {
       "nom": "MILADY DE LA PIECE",
@@ -267720,7 +267732,7 @@
     }
   },
   "passage_utc": "2026-12-14T20:35:54.464570+00:00",
-  "maj_utc": "2026-12-14T21:04:48.887858+00:00",
+  "maj_utc": "2026-12-14T21:04:52.792237+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 71,
@@ -269022,22 +269034,22 @@
   "sync_kpi_utc": "2026-12-14T19:42:58.571892+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T20:35:54.464570+00:00",
-    "controle_utc": "2026-12-14T21:04:48.887858+00:00",
+    "controle_utc": "2026-12-14T21:04:52.792237+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 24,
     "premiere_carriere_validee_secondes": 203.84,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 71,
+    "requetes_http_geny": 72,
     "requetes_geny_par_ressource": {
-      "document": 71
+      "document": 72
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 917.96,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 41.78,
+    "duree_acces_geny_secondes": 42.05,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 49.81,
+    "carrieres_validees_par_heure_cycle": 49.7,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
