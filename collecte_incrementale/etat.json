@@ -26186,7 +26186,7 @@
       "verification_periodique": true,
       "course_url": "https://www.geny.com/course/1699663/partants-pronostics",
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2864799",
       "geny": {
         "id": "2864799",
@@ -26199,7 +26199,7 @@
       "derniere_verification_utc": "2026-11-14T15:08:22.364241+00:00",
       "prochaine_verification_utc": "2026-11-15T15:08:22.364241+00:00",
       "nombre_performances": 16,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "derniere_performance_date": "2026-11-24",
       "sync_details": {
         "Historique chevaux": {
@@ -26227,7 +26227,18 @@
       "preparation_pmu_ok": true,
       "nombre_annonce_geny": 16,
       "id_pmu": "NAKALOUN-BALI DU POUET DOUX-DRAGON DES RACQUES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T13:34:54.350109+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T07:34:54.350118+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2864799/1797233693121129912/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699663/partants-pronostics"
+      }
     },
     "2860313": {
       "nom": "NEW YORK D'OYSE",
@@ -257204,7 +257215,7 @@
     }
   },
   "passage_utc": "2026-12-14T07:06:06.356523+00:00",
-  "maj_utc": "2026-12-14T07:34:50.200020+00:00",
+  "maj_utc": "2026-12-14T07:34:54.380105+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 71,
@@ -258303,21 +258314,21 @@
   "sync_kpi_utc": "2026-12-14T06:14:05.663539+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:06:06.356523+00:00",
-    "controle_utc": "2026-12-14T07:34:50.200020+00:00",
+    "controle_utc": "2026-12-14T07:34:54.380105+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 14,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 71,
+    "requetes_http_geny": 72,
     "requetes_geny_par_ressource": {
-      "document": 71
+      "document": 72
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 1035.99,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 69.11,
+    "duree_acces_geny_secondes": 70.34,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 29.24,
+    "carrieres_validees_par_heure_cycle": 29.17,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
