@@ -159777,7 +159777,7 @@
       "nombre_performances": 8,
       "nombre_annonce_geny": 8,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2883979",
         "nom": "New Grass",
@@ -159799,7 +159799,7 @@
       },
       "derniere_verification_utc": "2026-12-04T19:38:49.136916+00:00",
       "prochaine_verification_utc": "2026-12-05T19:38:49.136916+00:00",
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "sync_details": {
         "Historique chevaux": {
           "controle": {
@@ -159823,7 +159823,18 @@
       },
       "sync_utc": "2026-12-04T19:52:34.494080+00:00",
       "derniere_course_officielle_utc": "2026-12-05T17:10:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-15T03:00:48.727310+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T21:00:48.727322+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2883979/1797282048305838439/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702735/partants-pronostics"
+      }
     },
     "2860886": {
       "nom": "NOTRE HISTOIRE",
@@ -267658,7 +267669,7 @@
     }
   },
   "passage_utc": "2026-12-14T20:35:54.464570+00:00",
-  "maj_utc": "2026-12-14T21:00:44.684318+00:00",
+  "maj_utc": "2026-12-14T21:00:48.769123+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 61,
@@ -268960,22 +268971,22 @@
   "sync_kpi_utc": "2026-12-14T19:42:58.571892+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T20:35:54.464570+00:00",
-    "controle_utc": "2026-12-14T21:00:44.684318+00:00",
+    "controle_utc": "2026-12-14T21:00:48.769123+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 16,
     "premiere_carriere_validee_secondes": 203.84,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 61,
+    "requetes_http_geny": 62,
     "requetes_geny_par_ressource": {
-      "document": 61
+      "document": 62
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 791.83,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 37.21,
+    "duree_acces_geny_secondes": 37.63,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 38.65,
+    "carrieres_validees_par_heure_cycle": 38.55,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
