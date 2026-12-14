@@ -73,3 +73,24 @@ class TableauQualiteTests(unittest.TestCase):
         self.assertEqual(reclasser_direct(p, rows, 'tandem'), ([1, 2, 4], 1))
         self.assertEqual(reclasser_direct(p, rows, 'ferrure'), (None, 0))
         self.assertEqual(p['direct'], [1, 2, 3, 4])
+
+    def test_vainqueur_depuis_resultats_publies_meme_si_archive_vide(self):
+        day = '2026-12-13'
+        key = f'{day}|VINCENNES|R1C1'
+        result = {
+            'course_key': key, 'statut_evaluation': 'EVALUE',
+            'rapprochement_arrivee_statut': 'ARRIVEE_OFFICIELLE',
+            'heure_depart_paris': f'{day}T13:00:00+01:00',
+            'arrivee_verifiee_utc': f'{day}T12:15:00Z',
+            'arrivee_officielle_numeros': '7,5,1',
+            'top3_direct_numeros': '7,5,9',
+            'top3_direct_calcule_utc': f'{day}T11:00:00Z', 'score_direct': 2,
+        }
+        courses = [{'course_key': key, 'discipline': 'TROT_ATTELE'}]
+        with TemporaryDirectory() as temp:
+            report = tableau(Path(temp), {'Courses & Prévisions': {}, 'Résultats & Analyse': {}},
+                             datetime(2026, 12, 14, tzinfo=timezone.utc),
+                             sheets_courses=courses, sheets_results=[result])
+        rows = {r[1]: r for r in report[1:]}
+        self.assertEqual(rows['Direct · Vainqueur classé 1er'][2:5:2], [1.0, 1])
+        self.assertEqual(rows['Hybride · Vainqueur classé 1er'][2:5:2], ['', 0])

@@ -9,7 +9,7 @@ from dashboard.trot_analytics.quality_schema import AXES, HEADERS
 from .kpi_registre import _load, _nombre, calculer_kpi
 
 
-def tableau(cache, source, now, history=(), *, sheets_courses=None):
+def tableau(cache, source, now, history=(), *, sheets_courses=None, sheets_results=None):
     """Réutilise les comptes existants, puis explicite unités, cibles et périmètres."""
     from .audit_ml import audit_publications
 
@@ -192,10 +192,12 @@ def tableau(cache, source, now, history=(), *, sheets_courses=None):
     from .sync_google_sheets import DISPLAY_NAMES, SHEET_TABS
 
     def labels(records):
-        return ({DISPLAY_NAMES.get(key, key): value for key, value in row.items()} for row in records)
+        return ({label: depuis_nombre(label, value) for key, value in row.items()
+                 for label in (DISPLAY_NAMES.get(key, key),)} for row in records)
 
     evaluated = evaluate(
-        labels(source.get(SHEET_TABS[2], {}).values()), labels(publiees),
+        labels(sheets_results if sheets_results is not None else source.get(SHEET_TABS[2], {}).values()),
+        labels(publiees),
         "0001-01-01", day.isoformat(), now=now,
     )
     for method in METHODS:
