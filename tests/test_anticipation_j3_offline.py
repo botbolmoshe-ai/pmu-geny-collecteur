@@ -51,6 +51,23 @@ class AnticipationTests(TestCase):
                 self.assertTrue(any(row[2] == f'{jour}_R1C1' and row[6] == 'Résolu'
                                     for row in lignes(cache, now)))
 
+    def test_historique_eligibilite_fraicheur_et_horizon(self):
+        from pmu_geny.historiques_incrementaux import historique_interrogeable
+
+        now = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
+        j3 = (now + timedelta(days=3)).isoformat()
+        j4 = (now + timedelta(days=4)).isoformat()
+        recent = (now - timedelta(hours=23, minutes=59)).isoformat()
+        ancien = (now - timedelta(hours=24)).isoformat()
+        self.assertFalse(historique_interrogeable({'historique_complet_au_utc': recent,
+                                                   'depart_a_venir_utc': j3}, now))
+        self.assertTrue(historique_interrogeable({'historique_complet_au_utc': ancien,
+                                                  'depart_a_venir_utc': j3}, now))
+        self.assertFalse(historique_interrogeable({'historique_complet_au_utc': ancien,
+                                                   'depart_a_venir_utc': j4}, now))
+        self.assertFalse(historique_interrogeable({'historique_complet_au_utc': ancien}, now))
+        self.assertTrue(historique_interrogeable({'depart_a_venir_utc': j4}, now))
+
     def test_fenetre_anticipation_j3_arret_strict_au_depart(self):
         now = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
         j3 = now + timedelta(days=3)

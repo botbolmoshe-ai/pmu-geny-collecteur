@@ -594,7 +594,7 @@ def cle_travail_geny(horse):
     return ('NOM', name)
 
 
-def prochaine_tache(state, now, attempts, *, ferrures_seules=False):
+def prochaine_tache(state, now, attempts, *, ferrures_seules=False, historiques_manquants=False):
     # Une publication en échec est reprise sans nouvelle consultation Geny.
     for key,h in state['chevaux'].items():
         if h.get('cible_equivalente_a') or h.get('autre_contexte_meme_nom') or h.get('nom_passe_en_conflit'):continue
@@ -609,6 +609,8 @@ def prochaine_tache(state, now, attempts, *, ferrures_seules=False):
         if h.get('cible_equivalente_a') or h.get('autre_contexte_meme_nom') or h.get('nom_passe_en_conflit'):continue
         if h.get('sync') == 'A_FAIRE' or nom_normalise(h.get('nom')) in protected:continue
         if (h.get('rattrapage_complet_au_utc') and not h.get('ferrures_manquantes')) or not h.get('motif_actualisation'):continue
+        if historiques_manquants and inc.instant(h.get('historique_complet_au_utc')):
+            continue
         if h.get('collecte') == 'IDENTITE_A_VERIFIER':continue
         if h.get('collecte') == 'LIEN_GENY_A_RESOUDRE' and not h.get('recherche_geny_par_nom'):continue
         retry=inc.instant(h.get('prochain_essai_utc'))

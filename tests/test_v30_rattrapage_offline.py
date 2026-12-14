@@ -292,9 +292,13 @@ class RepriseTests(unittest.TestCase):
             sync.assert_called_once()
             self.assertEqual(collect.call_count, 1)
 
-            # Un enrichissement distinct reste admissible après le premier délai.
+            # Un autre historique manquant reste admissible après le premier délai.
             horse = success['chevaux']['123456']
-            horse.update(motif_actualisation='FERRURES_HISTORIQUES_A_COMPLETER', ferrures_manquantes=1)
+            missing = {**horse, 'id': '234567', 'nom': 'Autre cheval',
+                       'collecte': 'A_REPRENDRE', 'motif_actualisation': 'HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE'}
+            for champ in ('historique_complet_au_utc', 'rattrapage_complet_au_utc', 'prochain_essai_utc'):
+                missing.pop(champ, None)
+            success['chevaux']['234567'] = missing
             inc.ecrire(self.cache / back.QUEUE, success)
             with patch.object(back, 'preparer', return_value=success):
                 for days, code in ((1, '403'), (2, '429')):

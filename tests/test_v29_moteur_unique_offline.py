@@ -213,6 +213,8 @@ class MoteurTests(unittest.TestCase):
         inc.ecrire(self.cache/'partants_actuels'/f'{engagement}.json',{'chevaux':{
             '1':{'nom':'Test','statut_np':'PARTANT'}}})
         inc.ecrire(self.cache/'orchestration/correspondances_geny.json',{engagement:'GENY-1698061'})
+        inc.ecrire(self.cache/'orchestration'/f'{engagement[:10]}.json', {'courses': {
+            'R1C1': {'depart': (now + timedelta(minutes=5)).isoformat()}}})
         def collect(horse,out):
             dest=self.cache/'extraction/123456';data=doc(datetime.now(timezone.utc),old['performances'])
             inc.ecrire(dest/'historique_geny.json',data)

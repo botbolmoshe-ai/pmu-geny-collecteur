@@ -67,6 +67,8 @@ class IncrementalTests(unittest.TestCase):
                    {'chevaux': {'1': {'nom': 'Test', 'statut_np': 'PARTANT'}}})
         inc.ecrire(self.cache/'orchestration/correspondances_geny.json',
                    {self.engagement: 'GENY-1698061'})
+        inc.ecrire(self.cache/'orchestration'/f'{self.day}.json', {'courses': {
+            'R1C1': {'depart': (self.now + timedelta(minutes=5)).isoformat()}}})
         self.sleep = patch.object(inc.time, 'sleep')
         self.sleep.start()
         self.addCleanup(self.sleep.stop)
@@ -170,18 +172,22 @@ class IncrementalTests(unittest.TestCase):
         self.assertIsNone(h['historique_complet_au_utc'])
         self.assertEqual(h['motif_actualisation'], 'HISTORIQUE_ABSENT_OU_NON_DATE')
 
-    def test_nouvelle_course_declenche_actualisation_avant_ttl(self):
+    def test_nouvelle_course_attend_expiration_du_ttl(self):
         h = {'historique_complet_au_utc': (self.now-timedelta(hours=2)).isoformat(),
              'derniere_course_officielle_utc': (self.now-timedelta(hours=1)).isoformat(),
              'derniere_performance_date': self.day}
-        self.assertEqual(inc.actualisation_requise(h, self.now), 'NOUVELLE_COURSE_OFFICIELLE')
+        self.assertEqual(inc.actualisation_requise(h, self.now), '')
+        self.assertEqual(inc.actualisation_requise(h, self.now + timedelta(hours=22)),
+                         'NOUVELLE_COURSE_OFFICIELLE')
 
     def test_publication_geny_retardee_reste_a_completer(self):
         now = datetime(2026, 11, 24, 12, tzinfo=UTC)
         h = {'historique_complet_au_utc': now.isoformat(),
              'derniere_course_officielle_utc': (now-timedelta(hours=1)).isoformat(),
              'derniere_performance_date': (now-timedelta(days=1)).date().isoformat()}
-        self.assertEqual(inc.actualisation_requise(h, now), 'PUBLICATION_GENY_EN_ATTENTE')
+        self.assertEqual(inc.actualisation_requise(h, now), '')
+        self.assertEqual(inc.actualisation_requise(h, now + timedelta(hours=24)),
+                         'PUBLICATION_GENY_EN_ATTENTE')
 
     def test_checkpoint_avant_sheets_et_sans_recollecte_au_second_passage(self):
         self.seed()
