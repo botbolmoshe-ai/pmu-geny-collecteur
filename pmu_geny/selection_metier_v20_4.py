@@ -17,12 +17,6 @@ HIPPODROMES_P2 = frozenset({
     'angers', 'bordeaux le bouscat', 'meslay du maine', 'pontchateau',
     'la capelle', 'le croise laroche', 'saint malo', 'vichy',
 })
-# Formes PMU après suppression du préfixe, limitées au classement métier P2.
-ALIAS_P2_ATTELE = {
-    'mans': 'le mans',
-    'croise laroche': 'le croise laroche',
-    'cagnes mer': 'cagnes sur mer',
-}
 ALLOCATION_P1_EUR = 40000
 ALLOCATION_MIN_P2_EUR = 12000
 PARTANTS_MIN_P2 = 8
@@ -39,6 +33,32 @@ def normaliser_hippodrome(value):
     hp=re.sub(r'^paris\s+', '', hp)
     # Les qualifications officielles demeurent : Lyon-Parilly != Lyon-La-Soie.
     return hp.strip()
+
+def signature_hippodrome(nom):
+    mots = nom.split()
+    if mots and mots[0] in {'le', 'la', 'les', 'l'}:
+        mots = mots[1:]
+    return ' '.join(mot for mot in mots if mot != 'sur')
+
+
+def construire_referentiel(hippodromes):
+    signatures = {}
+    for nom in hippodromes:
+        signatures.setdefault(signature_hippodrome(nom), set()).add(nom)
+    return signatures
+
+
+SIGNATURES_P2 = construire_referentiel(HIPPODROMES_P2)
+
+
+def resoudre_hippodrome_p2(nom):
+    if nom in HIPPODROMES_P2:
+        return nom, 'EXACT'
+    candidats = SIGNATURES_P2.get(signature_hippodrome(nom), ())
+    if len(candidats) == 1:
+        return next(iter(candidats)), 'VARIANTE_UNIVOQUE'
+    return None, 'AMBIGU' if candidats else 'INCONNU'
+
 
 def discipline_course(course, reunion):
     """Priorité au champ propre à la course ; réunion utilisable si unique."""
@@ -96,8 +116,14 @@ def niveau(course,reunion,hippodrome,nombre_partants):
         return None,reason,meta
     if hp=='vincennes' or groupe or allocation is not None and allocation>=ALLOCATION_P1_EUR:
         return 'P1','VINCENNES' if hp=='vincennes' else 'GROUPE' if groupe else 'ALLOCATION_ELEVEE',meta
-    hippodrome_p2 = ALIAS_P2_ATTELE.get(hp, hp) if discipline == 'TROT_ATTELE' else hp
-    if hippodrome_p2 not in HIPPODROMES_P2:
+    if discipline == 'TROT_ATTELE':
+        hp_p2, rapprochement = resoudre_hippodrome_p2(hp)
+        meta.update(hippodrome_p2=hp_p2, rapprochement_hippodrome=rapprochement)
+        if rapprochement == 'AMBIGU':
+            return None, 'HIPPODROME_AMBIGU', meta
+    else:
+        hp_p2 = hp
+    if hp_p2 not in HIPPODROMES_P2:
         return None,'HIPPODROME_HORS_SELECTION',meta
     if nombre_partants < PARTANTS_MIN_P2:return None,'EFFECTIF_INSUFFISANT_P2',meta
     if allocation is not None and allocation<ALLOCATION_MIN_P2_EUR:

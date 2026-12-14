@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from pmu_geny.selection_metier_v20_4 import niveau, normaliser_hippodrome
@@ -32,6 +33,22 @@ class CorrectionsV205(unittest.TestCase):
                                  (None, 'EFFECTIF_INSUFFISANT_P2'))
                 montee = {**self.course(1), 'specialite': 'TROT_MONTE'}
                 self.assertEqual(niveau(montee, {}, hip, 14)[0], None)
+
+    def test_variante_generique_unique_et_collision(self):
+        self.assertEqual(niveau(self.course(1), {}, 'HIPPODROME DE LAVAL', 14)[0], 'P2')
+        result = niveau(self.course(1), {}, 'HIPPODROME DE BOUSCAT', 14)
+        self.assertIsNone(result[0])
+        with patch.dict('pmu_geny.selection_metier_v20_4.SIGNATURES_P2',
+                        {'foo': {'le foo', 'la foo'}}):
+            self.assertEqual(niveau(self.course(1), {}, 'HIPPODROME DE FOO', 14)[:2],
+                             (None, 'HIPPODROME_AMBIGU'))
+
+    def test_diagnostic_signale_une_course_attelée_eligible_hors_referentiel(self):
+        r = {'numOfficiel': 2, 'pays': 'FRA', 'hippodrome': {'libelleLong': 'HIPPODROME DE FOO'},
+             'courses': [self.course(1), self.course(2, allocation=6000)]}
+        retained, diag = programme_diagnostic({'reunions': [r]}, '2026-11-10')
+        self.assertEqual(retained, [])
+        self.assertEqual([x['course'] for x in diag['hippodromes_a_verifier']], ['R2C1'])
 
     def test_lyon_sites_distincts(self):
         self.assertEqual(normaliser_hippodrome('Hippodrome de Lyon-Parilly'),'lyon parilly')

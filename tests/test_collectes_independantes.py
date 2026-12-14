@@ -37,6 +37,19 @@ class Collectes(unittest.TestCase):
         with patch.object(gp, 'requetes', return_value=[([], liste)]):
             return gp.repertoire('', self.jour)
 
+    def test_repertoire_ancien_alias_et_conflit(self):
+        course = dict(self.course, hippodrome='HIPPODROME DU CROISE LAROCHE')
+        depart = gp.instant(course['depart']).astimezone(gp.PARIS)
+        numero = self.engagement.split('C')[-1]
+        suffixe = f'|{numero}|{depart:%H:%M:%S}'
+        chemin = self.cache / gp.DOSSIER / f'{depart.date()}.json'
+        anciennes = {'croise laroche' + suffixe: {'1': self.link}}
+        gp.sauver(chemin, {'capture': self.now.isoformat(), 'liens': anciennes})
+        self.assertEqual(gp.liens_course(self.cache, self.engagement, course, self.now), {'1': self.link})
+        anciennes['le croise laroche' + suffixe] = {'1': None}
+        gp.sauver(chemin, {'capture': self.now.isoformat(), 'liens': anciennes})
+        self.assertEqual(gp.liens_course(self.cache, self.engagement, course, self.now), {})
+
     def test_repertoire_ambigu_et_horaire_divergent(self):
         self.assertIsNone(self.indexer(self.cheval, dict(self.cheval, id=99999))['mauquenchy|1|14:00:00']['1'])
         self.assertFalse(gp.liens_course(self.cache, self.engagement, dict(self.course,

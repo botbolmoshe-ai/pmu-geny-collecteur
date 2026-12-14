@@ -10,7 +10,7 @@ from .echeances_production import instant, lire, sauver
 from .ferrures_geny import documents
 from .liaison_chevaux_v22 import nom_normalise
 from .liens_geny_course import lien_valide
-from .selection_metier_v20_4 import normaliser_hippodrome
+from .selection_metier_v20_4 import normaliser_hippodrome, resoudre_hippodrome_p2
 
 COLONNES = ('statut_geny_avis', 'avis_geny_synthetise')
 STATUTS = frozenset({'Favori', 'Opposant', 'Outsider', 'Délaissé'})
@@ -26,7 +26,9 @@ ALIAS_HIPPODROMES = {'rouen mauquenchy': 'mauquenchy', 'cagnes mer': 'cagnes sur
 
 def hippodrome_geny(nom):
     normalise = normaliser_hippodrome(nom)
-    return ALIAS_HIPPODROMES.get(normalise, normalise)
+    nom_connu = ALIAS_HIPPODROMES.get(normalise, normalise)
+    p2, _ = resoudre_hippodrome_p2(nom_connu)
+    return p2 or nom_connu
 
 
 def extraire(html, *, jour, code, hippodrome, numero, nom):
