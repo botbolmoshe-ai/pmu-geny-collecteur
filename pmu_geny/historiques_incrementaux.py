@@ -1105,7 +1105,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     if premiere_carriere_validee is None:
                         premiere_carriere_validee = round((datetime.now(UTC) - now).total_seconds(), 2)
                     valide = True
-                    if doc.get('tolerance_ecart_unitaire'):
+                    if doc and doc.get('tolerance_ecart_unitaire'):
                         captures_avec_reserve.add(str(horse['id']))
                         print('ECART_UNITAIRE_TOLERE', horse['id'],
                               f"{doc['nombre_extrait']}/{doc['nombre_annonce_geny']}", flush=True)
