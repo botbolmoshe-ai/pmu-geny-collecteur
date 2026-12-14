@@ -130916,7 +130916,7 @@
         "url_geny": "https://www.geny.com/cheval/2727832-jazz-de-padd",
         "course": "1704768"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2727832",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-30T02:57:46.882050+00:00",
@@ -130924,7 +130924,7 @@
       "prochaine_verification_utc": "2026-12-01T02:57:46.882050+00:00",
       "nombre_performances": 44,
       "nombre_annonce_geny": 44,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-10",
       "sync_details": {
@@ -130950,7 +130950,18 @@
       },
       "sync_utc": "2026-11-30T02:58:13.805666+00:00",
       "derniere_course_officielle_utc": "2026-11-30T12:55:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T13:25:39.977808+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T07:25:39.977818+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2727832/1797233139093438339/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1701292/partants-pronostics"
+      }
     },
     "2871471": {
       "nom": "MEVOILA VIVANCIERE",
@@ -257070,7 +257081,7 @@
     }
   },
   "passage_utc": "2026-12-14T07:06:06.356523+00:00",
-  "maj_utc": "2026-12-14T07:25:36.113019+00:00",
+  "maj_utc": "2026-12-14T07:25:40.006868+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 48,
@@ -258169,21 +258180,21 @@
   "sync_kpi_utc": "2026-12-14T06:14:05.663539+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:06:06.356523+00:00",
-    "controle_utc": "2026-12-14T07:25:36.113019+00:00",
+    "controle_utc": "2026-12-14T07:25:40.006868+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 48,
+    "requetes_http_geny": 49,
     "requetes_geny_par_ressource": {
-      "document": 48
+      "document": 49
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 705.31,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 44.65,
+    "duree_acces_geny_secondes": 45.54,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 18.47,
+    "carrieres_validees_par_heure_cycle": 18.4,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
