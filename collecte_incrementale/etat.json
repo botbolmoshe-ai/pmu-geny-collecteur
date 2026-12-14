@@ -15538,7 +15538,7 @@
       "historique_complet_au_utc": "2026-12-05T04:10:40.427357+00:00",
       "derniere_performance_date": "2026-11-13",
       "nombre_performances": 51,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2745308",
         "nom": "Just Built",
@@ -15550,7 +15550,7 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "derniere_verification_utc": "2026-11-13T21:22:15.762512+00:00",
       "prochaine_verification_utc": "2026-11-14T21:22:15.762512+00:00",
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "sync_details": {
         "Historique chevaux": {
           "lignes_ajoutees": 1,
@@ -15576,7 +15576,18 @@
       "format_structure_geny": false,
       "nombre_annonce_geny": 51,
       "premier_depart_reunion_utc": "2026-12-14T15:34:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T23:10:40.072565+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T17:10:40.072577+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2745308/1797268239360608212/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698195/partants-pronostics"
+      }
     },
     "2717546": {
       "nom": "JOKER DE BELLOU",
@@ -265686,7 +265697,7 @@
     }
   },
   "passage_utc": "2026-12-14T17:06:03.802829+00:00",
-  "maj_utc": "2026-12-14T17:10:35.697521+00:00",
+  "maj_utc": "2026-12-14T17:10:40.113402+00:00",
   "bilan": {
     "chevaux_suivis": 6691,
     "tentatives_collecte": 4,
@@ -267460,20 +267471,20 @@
   "sync_kpi_utc": "2026-12-14T16:38:02.599647+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T17:06:03.802829+00:00",
-    "controle_utc": "2026-12-14T17:10:35.697521+00:00",
+    "controle_utc": "2026-12-14T17:10:40.113402+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 4,
+    "requetes_http_geny": 5,
     "requetes_geny_par_ressource": {
-      "document": 4
+      "document": 5
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 211.08,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 6.08,
+    "duree_acces_geny_secondes": 6.79,
     "refus_sans_validation": 3,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
