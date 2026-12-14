@@ -29281,7 +29281,7 @@
       "verification_periodique": true,
       "course_url": "https://www.geny.com/course/1700113/partants-pronostics",
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2713681",
       "geny": {
         "id": "2713681",
@@ -29294,7 +29294,7 @@
       "derniere_verification_utc": "2026-11-14T20:09:46.432774+00:00",
       "prochaine_verification_utc": "2026-11-15T20:09:46.432774+00:00",
       "nombre_performances": 69,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "derniere_performance_date": "2026-11-26",
       "sync_details": {
         "Historique chevaux": {
@@ -29337,7 +29337,18 @@
       "preparation_pmu_ok": true,
       "nombre_annonce_geny": 69,
       "id_pmu": "DIVA DEL RONCO-MAGIC VISION LF-VARENNE",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-15T03:25:15.414306+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T21:25:15.414320+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2713681/1797283514383392327/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1700113/partants-pronostics"
+      }
     },
     "2650981": {
       "nom": "HARLEM DE BUCY",
@@ -268499,7 +268510,7 @@
     }
   },
   "passage_utc": "2026-12-14T21:11:01.982949+00:00",
-  "maj_utc": "2026-12-14T21:25:11.070635+00:00",
+  "maj_utc": "2026-12-14T21:25:15.443928+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 35,
@@ -269637,22 +269648,22 @@
   "sync_kpi_utc": "2026-12-14T21:09:30.836400+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T21:11:01.982949+00:00",
-    "controle_utc": "2026-12-14T21:25:11.070635+00:00",
+    "controle_utc": "2026-12-14T21:25:15.443928+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "premiere_carriere_validee_secondes": 347.58,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 35,
+    "requetes_http_geny": 36,
     "requetes_geny_par_ressource": {
-      "document": 35
+      "document": 36
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 494.83,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 30.36,
+    "duree_acces_geny_secondes": 31.39,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 29.68,
+    "carrieres_validees_par_heure_cycle": 29.53,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
