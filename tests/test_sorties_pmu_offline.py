@@ -8,7 +8,7 @@ from pmu_geny import historiques_incrementaux as inc
 from pmu_geny.moteur_sheets import SynchroniseurSheets
 from pmu_geny.resultats_v18 import enregistrer_resultats
 from pmu_geny.sorties_pmu import (ATTENTE, CONFIRME, ECART, charger, chemin_preuve,
-                                  performances_officielles, projeter, reprendre_archives,
+                                  performances_officielles, projeter, rapprocher_geny, reprendre_archives,
                                   reprise_archivee_a_publier)
 from pmu_geny.sync_google_sheets import (SHEET_TABS, plan_sheet, publier_plan,
                                         reconcilier_cles_historiques, source_rows)
@@ -186,17 +186,18 @@ class SortiesPMU(unittest.TestCase):
                 'distance_m': '2175', 'classement': '2', 'chrono': "1'13''0"}
 
         def lire_geny(row, stamp):
-            def collect(horse, out):
-                inc.ecrire(out / 'historique_geny.json', {**self.doc, 'performances': [row],
-                    'extrait_utc': stamp, 'nombre_annonce_geny': 2, 'nombre_extrait': 1})
-                return {'geny': self.geny, 'statut': 'PARTIEL_HISTORIQUE', 'identite_verifiee': True,
-                        'dossier': str(out)}
-
-            state = inc.alimenter(self.cache, self.stamp.replace(hour=21), sauvegarder=False)
-            with (patch.object(inc, 'alimenter', return_value=state),
-                  patch.object(inc, 'prochaine_tache',
-                               side_effect=[('123456', 'COLLECTE'), (None, None)])):
-                inc.run(self.cache, collect=collect, max_chevaux=1)
+            # Une preuve partielle déjà archivée reste exploitable pendant la transition.
+            document = {**self.doc, 'performances': [row], 'extrait_utc': stamp,
+                        'nombre_annonce_geny': 2, 'nombre_extrait': 1}
+            from pmu_geny.historiques_partiels import conserver
+            dossier = self.cache / 'ancienne_capture'
+            inc.ecrire(dossier/'historique_geny.json', document)
+            cheval = {'id': '123456', 'nom': 'Test'}
+            rapport = {'geny': self.geny, 'statut': 'PARTIEL_HISTORIQUE',
+                       'identite_verifiee': True, 'dossier': str(dossier)}
+            self.assertTrue(conserver(self.cache, cheval, rapport))
+            capture = inc.lire(self.cache/'historiques_partiels/123456/historique_geny.json')
+            rapprocher_geny(self.cache, [sortie], self.geny, capture, id_pmu='PMU-1')
 
         lire_geny(perf, '2026-12-03T18:00:00+00:00')
         tab = SHEET_TABS[1]
