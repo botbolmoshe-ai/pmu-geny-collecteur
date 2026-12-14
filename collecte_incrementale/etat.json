@@ -12811,7 +12811,7 @@
       "verification_periodique": true,
       "course_url": "https://www.geny.com/course/1698185/partants-pronostics",
       "id": "2802343",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2802343",
         "nom": "Lovely Jenilou",
@@ -12820,8 +12820,8 @@
         "course": "1705033"
       },
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
-      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
-      "prochain_essai_utc": "2026-11-13T23:30:27.701514+00:00",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-15T03:18:49.684931+00:00",
       "historique_complet_au_utc": "2026-11-15T16:55:59.795133+00:00",
       "derniere_performance_date": "2026-11-13",
       "nombre_performances": 33,
@@ -12834,7 +12834,17 @@
       "format_structure_geny": false,
       "nombre_annonce_geny": 33,
       "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T21:18:49.684941+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2802343/1797283128884862086/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698185/partants-pronostics"
+      }
     },
     "2804970": {
       "nom": "LUTELLIA MONNERIE",
@@ -268372,7 +268382,7 @@
     }
   },
   "passage_utc": "2026-12-14T21:11:01.982949+00:00",
-  "maj_utc": "2026-12-14T21:18:45.706231+00:00",
+  "maj_utc": "2026-12-14T21:18:49.715753+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 19,
@@ -269510,22 +269520,22 @@
   "sync_kpi_utc": "2026-12-14T21:09:30.836400+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T21:11:01.982949+00:00",
-    "controle_utc": "2026-12-14T21:18:45.706231+00:00",
+    "controle_utc": "2026-12-14T21:18:49.715753+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 347.58,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 19,
+    "requetes_http_geny": 20,
     "requetes_geny_par_ressource": {
-      "document": 19
+      "document": 20
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 269.22,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 16.47,
+    "duree_acces_geny_secondes": 17.27,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 7.76,
+    "carrieres_validees_par_heure_cycle": 7.7,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
