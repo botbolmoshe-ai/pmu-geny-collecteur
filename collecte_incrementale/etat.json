@@ -96313,14 +96313,14 @@
         "url_geny": "https://www.geny.com/cheval/2847588-michka",
         "course": "1704776"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2847588",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-25T11:06:24.372219+00:00",
       "derniere_verification_utc": "2026-11-25T11:06:24.372219+00:00",
       "prochaine_verification_utc": "2026-11-26T11:06:24.372219+00:00",
       "nombre_performances": 21,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-08",
       "sync_details": {
@@ -96354,7 +96354,18 @@
       "derniere_course_officielle_utc": "2026-11-25T11:25:00+00:00",
       "nombre_annonce_geny": 21,
       "id_pmu": "MICHKA-HOT MONEY-HOHNECK",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T14:14:20.740622+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T08:14:20.740634+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2847588/1797236059914859557/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699749/partants-pronostics"
+      }
     },
     "2826119": {
       "nom": "MINI MISS",
@@ -257583,7 +257594,7 @@
     }
   },
   "passage_utc": "2026-12-14T08:05:57.516697+00:00",
-  "maj_utc": "2026-12-14T08:14:16.109819+00:00",
+  "maj_utc": "2026-12-14T08:14:20.780429+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 20,
@@ -258659,21 +258670,21 @@
   "sync_kpi_utc": "2026-12-14T07:39:06.514645+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T08:05:57.516697+00:00",
-    "controle_utc": "2026-12-14T08:14:16.109819+00:00",
+    "controle_utc": "2026-12-14T08:14:20.780429+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 20,
+    "requetes_http_geny": 21,
     "requetes_geny_par_ressource": {
-      "document": 20
+      "document": 21
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 259.45,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 16.18,
+    "duree_acces_geny_secondes": 17.0,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 50.54,
+    "carrieres_validees_par_heure_cycle": 50.07,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
