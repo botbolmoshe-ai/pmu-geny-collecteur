@@ -603,6 +603,7 @@ def source_rows(cache, *, now=None):
             hist=link.get('historique',{})
             hist_status=(
                 'HISTO_PARTIEL_GENY' if hist.get('statut') in ('PARTIEL', 'PARTIEL_HISTORIQUE')
+                else 'HISTO_OK_AVEC_RESERVE' if hist.get('tolerance_ecart_unitaire')
                 else 'GENY_IDENTIFIE_CARRIERE_MANQUANTE' if link.get('cheval_id') and not hist
                 else 'HISTO_OK_NOM_ID' if link_method in ('NOM_EXACT_ET_ID_GENY_CONFIRME','NOM_AMBIGU_ID_CONFIRME','ID_GENY_MANIFESTE_VERIFIE')
                 else 'HISTO_OK_NOM' if link_method=='NOM_EXACT_UNIQUE'
@@ -970,6 +971,8 @@ def source_historique(cache, identifiants=None):
         # priorite au descriptif detaille par rapport a l'URL contextuelle.
         saved=variants[identite]
         old_source=saved.get('texte_source','')
+        if r.get('_capture_complete_persistante'):
+            saved['_statut_verification']=r['_statut_verification']
         for field,value in r.items():
             if value is not None and str(value) and not str(saved.get(field) or ''):
                 saved[field]=value
@@ -1003,7 +1006,9 @@ def source_historique(cache, identifiants=None):
             captured = stamp.astimezone(timezone.utc).isoformat() if stamp else ''
             for perf in doc['performances']:
                 row={'cheval_id':ident,'nom':cheval,'url_source_geny':doc.get('source_url',''),**perf,'_capture_historique_utc':captured,
-                     '_statut_verification':'EXTRACTION_GENY_PARTIELLE' if partial else 'EXTRACTION_GENY'}
+                     '_capture_complete_persistante': not partial,
+                     '_statut_verification': ('EXTRACTION_GENY_PARTIELLE' if partial else
+                         'EXTRACTION_GENY_AVEC_RESERVE' if doc.get('tolerance_ecart_unitaire') else 'EXTRACTION_GENY')}
                 if not row.get('ferrure'):
                     row['ferrure']=ferrure_historique_explicite(perf.get('texte_source',''))
                 ajouter_performance(ident,row)

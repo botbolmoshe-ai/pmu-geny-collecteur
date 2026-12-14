@@ -81,19 +81,25 @@ class ReconciliationHistoriques:
                   and source_identifiant(ident, doc.get('source_url')) == 'geny'
                   and classifier(doc)[0] == 'COMPLET')
         if valide:
+            reserve = bool(doc.get('tolerance_ecart_unitaire'))
+            total_capture = doc['nombre_extrait'] if reserve else total
             attendues = {cle_sportive({'identifiant_cheval': ident,
                 'date_course_historique': perf['date'], **perf}) for perf in doc['performances']}
-            if len(attendues) != total:
+            if None in attendues or len(attendues) != total_capture:
                 return ('HISTO_PARTIEL_GENY', len(keys), stamp.isoformat(),
                         f'{len(attendues)}/{total} signatures sportives distinctes dans la capture Geny. '
                         'Vérifier les variantes source avant toute nouvelle publication.')
             manquantes = attendues - keys
             if not manquantes:
+                if reserve:
+                    return ('HISTO_OK_AVEC_RESERVE', len(keys), stamp.isoformat(),
+                            f'{total_capture}/{total} performances Geny relues dans Sheets. '
+                            'Écart stable d’une ligne sur deux collectes ; aucune ligne inventée.')
                 return ('HISTO_OK_NOM_ID', len(keys), stamp.isoformat(),
                         f'Capture Geny validée et relue dans Sheets ({total}/{total}).')
             return ('HISTO_PUBLICATION_EN_ATTENTE', len(keys), stamp.isoformat(),
                     f'Capture Geny validée le {afficher_instant(stamp)} (Paris). '
-                    f'{len(attendues & keys)}/{total} performances de la capture relues dans Sheets. Reprendre la publication.')
+                    f'{len(attendues & keys)}/{total_capture} performances de la capture relues dans Sheets. Reprendre la publication.')
         partielle = (partial.get('identite_verifiee') is True
                      and str(partial.get('identifiant_cheval', ident)) == ident
                      and source_identifiant(ident, partial.get('source_url')) == 'geny'

@@ -21,7 +21,7 @@ from dashboard.trot_analytics.dates import PARIS
 
 from .planification_v20_2 import HORIZON_PREPARATION
 from .cadence_geny import CadenceGeny, INTERVALLE_REPRISE, REFUS, TIMEOUT_COLLECTE
-from .controle_historique import classifier
+from .controle_historique import classifier, preuve_ecart_unitaire, preuve_tolerance_valide
 from .echeances_production import creneau_nocturne_geny as nuit_collecte
 from .echeances_production import creneau_w02
 from .liaison_chevaux_v22 import nom_geny_concordant, nom_normalise
@@ -499,6 +499,39 @@ def conserver_lignes_archivees(ident, anciennes, nouvelles):
         recente.update(ancienne, **enrichissement)
 
 
+def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante):
+    """La première lecture conserve une empreinte, la seconde peut publier."""
+    if not (collecte_independante and report.get('identite_verifiee') is True
+            and report.get('statut') in ('PARTIEL_HISTORIQUE', 'PARTIEL_A_CONTROLER')
+            and report.get('dossier')):
+        return report, None
+    ident = str((report.get('geny') or {}).get('id') or '')
+    chemin = Path(report['dossier']) / 'historique_geny.json'
+    doc = lire(chemin)
+    preuve = preuve_ecart_unitaire(doc)
+    if not preuve or str(doc.get('identifiant_cheval')) != ident or (horse.get('id') and horse['id'] != ident):
+        return report, None
+    from .identites_chevaux import source_identifiant
+    if (source_identifiant(ident, doc.get('source_url')) != 'geny'
+            or not nom_geny_concordant(horse.get('nom'), report['geny'])):
+        return report, None
+    previous = capture_valide(cache, ident)
+    if previous and not previous.get('tolerance_ecart_unitaire'):
+        return report, None
+    premiere = (horse.get('dernier_echec_collecte') or {}).get('preuve_ecart_unitaire') or {}
+    if premiere.get('empreinte') != preuve['empreinte']:
+        return report, preuve
+    doc['tolerance_ecart_unitaire'] = {
+        'premiere_capture_utc': premiere.get('capture_utc'), 'empreinte': preuve['empreinte'],
+    }
+    if not preuve_tolerance_valide(doc):
+        return report, premiere
+    doc.update(statut='COMPLET', complet=True)
+    ecrire(chemin, doc)
+    return {**report, 'complet': True, 'statut': 'COMPLET', 'motifs': ['ECART_UNITAIRE_TOLERE']}, None
+
+
+
 def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'):
     """Ne jamais remplacer un historique complet par un partiel ou une régression."""
     if not report.get('complet') or not report.get('identite_verifiee'):
@@ -590,6 +623,12 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
     # lacune de ferrure ou publication peut ensuite poser son propre délai.
     horse.pop('prochain_essai_utc',None)
     horse.pop('prochaine_sync_utc', None)
+    if (horse.get('dernier_echec_collecte') or {}).get('preuve_ecart_unitaire'):
+        horse.pop('dernier_echec_collecte', None)
+    if doc.get('tolerance_ecart_unitaire'):
+        horse['tolerance_ecart_unitaire'] = doc['tolerance_ecart_unitaire']
+    else:
+        horse.pop('tolerance_ecart_unitaire', None)
     horse['ferrures_manquantes']=doc['ferrures_manquantes']
     if doc['ferrures_manquantes']:
         horse['motif_actualisation']='FERRURES_HISTORIQUES_A_COMPLETER'
@@ -597,7 +636,8 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
     horse['derniere_performance_date'] = max((r.get('date', '') for r in doc['performances']), default='')
     journal = lire(cache/'etat_persistant.json', {'version': 1, 'chevaux': {}})
     journal.setdefault('chevaux', {})[ident] = {**journal.get('chevaux', {}).get(ident, {}),
-        'id': ident, 'nom': report['geny'].get('nom') or horse['nom'], 'statut': 'COMPLET', 'motifs': [],
+        'id': ident, 'nom': report['geny'].get('nom') or horse['nom'], 'statut': 'COMPLET',
+        'motifs': ['ECART_UNITAIRE_TOLERE'] if doc.get('tolerance_ecart_unitaire') else [],
         'nombre_extrait': doc['nombre_extrait'], 'nombre_annonce_geny': doc['nombre_annonce_geny'],
         'maj_utc': stamp, 'historique_complet_au_utc': stamp,
         'prochaine_verification_utc': horse['prochaine_verification_utc'],
@@ -753,6 +793,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
     sorties_par_cheval = None
     forcer_publication = False
     captures_completes = set()
+    captures_avec_reserve = set()
     premiere_carriere_validee = None
     sync_confirmees = set()
     ajouts_sheets_confirmes, erreurs_sync = 0, 0
@@ -806,6 +847,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 'carrieres_completes_distinctes': len(captures_completes),
                 'premiere_carriere_validee_secondes': premiere_carriere_validee,
                 'captures_incompletes_rejetees': incompletes,
+                'captures_avec_reserve': len(captures_avec_reserve),
                 'chevaux_confirmes_sheets': len(sync_confirmees),
                 'performances_ajoutees_et_confirmees_sheets': ajouts_sheets_confirmes,
                 'requetes_http_geny': requetes_geny, 'requetes_geny_par_ressource': dict(requetes_par_ressource),
@@ -842,6 +884,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 'debut_utc': now.isoformat(), 'controle_utc': state['maj_utc'],
                 'carrieres_completes': sorted(captures_completes),
                 'captures_incompletes_rejetees': incompletes,
+                'captures_avec_reserve': len(captures_avec_reserve),
                 'lignes_relues': ajouts_sheets_confirmes, 'motif': state.get('motif_fin_passage', motif),
                 'chevaux_relus': sorted(sync_confirmees),
                 'requetes_http_geny': requetes_geny,
@@ -996,6 +1039,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             # Une clé de contexte peut contenir « : », interdit dans un artefact Actions.
             out = Path('resultats/incremental') / key.replace(':', '_') / str(time.time_ns())
             report, mesure = {}, {}
+            preuve_ecart = None
             refus, valide, fin_requete = None, False, None
             debut_requete = time.monotonic()
             try:
@@ -1041,6 +1085,12 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 memoriser_resolution(horse,report,out,cache=cache)
                 if reprise and horse.get('preuve_identite'):
                     reprise.propager_identite(state,horse)
+                if not report.get('complet'):
+                    report, preuve_ecart = traiter_ecart_unitaire(
+                        cache, horse, report, collecte_independante=requete_reelle and
+                        (not executor_reel or mesure.get('requetes', 0) >
+                         sum(mesure.get('cache_http_par_ressource', {}).values())),
+                    )
                 if report.get('complet'):
                     last = (reprise.derniere_acquisition_validee(cache, state) if reprise else
                             state.get('derniere_acquisition_validee_utc'))
@@ -1055,6 +1105,10 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     if premiere_carriere_validee is None:
                         premiere_carriere_validee = round((datetime.now(UTC) - now).total_seconds(), 2)
                     valide = True
+                    if doc and doc.get('tolerance_ecart_unitaire'):
+                        captures_avec_reserve.add(str(horse['id']))
+                        print('ECART_UNITAIRE_TOLERE', horse['id'],
+                              f"{doc['nombre_extrait']}/{doc['nombre_annonce_geny']}", flush=True)
                 else:
                     from .historiques_partiels import PARTIELS
 
@@ -1103,6 +1157,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     'nombre_annonce_geny': report.get('nombre_annonce_geny'),
                     'nombre_extrait': report.get('nombre_extrait'),
                     'diagnostic':str(out/'resultat.json')}
+                if preuve_ecart:
+                    horse['dernier_echec_collecte']['preuve_ecart_unitaire'] = preuve_ecart
                 if requete_reelle and horse.get('course_url') and horse.get('numero'):
                     horse['dernier_echec_collecte']['course_url_essayee'] = horse['course_url']
                 if refus:
@@ -1324,6 +1380,7 @@ def afficher_bilan_passage(phase, bilan):
         ('Requêtes HTTP Geny', 'requetes_http_geny'),
         ('Carrières complètes validées', 'carrieres_completes_distinctes'),
         ('Délai première carrière validée (s)', 'premiere_carriere_validee_secondes'),
+        ('Dont carrières acceptées avec une ligne manquante', 'captures_avec_reserve'),
         ('Captures incomplètes écartées', 'captures_incompletes_rejetees'),
         ('Chevaux relus dans Sheets', 'chevaux_confirmes_sheets'),
         ('Nouvelles lignes confirmées dans Sheets', 'performances_ajoutees_et_confirmees_sheets'),
