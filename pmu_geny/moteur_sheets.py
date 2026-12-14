@@ -856,12 +856,31 @@ class SynchroniseurSheets:
     def _publier_tableau_qualite(self, tables, source, values, path, sheets_courses, *, migration):
         from .historique_kpi import TAB, enregistrer, lire_grille
         from .kpi_registre import KPI_TAB
-        from .tableau_qualite import meme_grille, remplacement, tableau
-        from .sync_google_sheets import colname
+        from .tableau_qualite import grille_lue, meme_grille, remplacement, tableau
+        from .sync_google_sheets import canonical_headers, colname, lire_feuille_complete
 
         now = datetime.now(timezone.utc)
         previous = lire_grille(self, tables) if TAB in tables else []
-        desired = tableau(self.cache, source, now, previous, sheets_courses=sheets_courses)
+        resultats = 'Résultats & Analyse'
+        sheets_results = None
+        lecture_echouee = False
+        if resultats in tables and sheets_courses is not None:
+            from requests.exceptions import RequestException
+
+            try:
+                grille = lire_feuille_complete(self.session, self.base, resultats, tables[resultats])
+                headers = canonical_headers(grille[0]) if grille else []
+                if not {'course_key', 'arrivee_officielle_numeros', 'statut_evaluation'} <= set(headers):
+                    raise ValueError('En-têtes résultats incomplets')
+                sheets_results = [dict(zip(headers, row)) for row in grille[1:] if row]
+            except (ErreurSynchronisation, RequestException, OSError, ValueError) as exc:
+                lecture_echouee = True
+                print(f'::warning::KPI vainqueur : résultats Sheets indisponibles ({type(exc).__name__})', flush=True)
+        desired = tableau(self.cache, source, now, previous, sheets_courses=sheets_courses,
+                          sheets_results=sheets_results)
+        if lecture_echouee:
+            anciens = {row[1]: row for row in grille_lue(values) if len(row) > 1}
+            desired = [anciens.get(row[1], row) if ' · Vainqueur ' in row[1] else row for row in desired]
         changed = not meme_grille(values, desired)
         if changed:
             props = tables[KPI_TAB]

@@ -30,6 +30,7 @@ def evaluate(results, courses, start, end, hip='Tous', jalon='Tous', now=None):
     by_key = defaultdict(list)
     for row in courses:
         by_key[row.get('Clé course (technique)')].append(row)
+    results = list(results)
     counts = Counter(r.get('Clé course (technique)') for r in results)
     out = []
     for r in results:
