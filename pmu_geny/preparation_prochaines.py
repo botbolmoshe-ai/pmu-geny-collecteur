@@ -9,6 +9,17 @@ from .echeances_production import (
 from .liaison_chevaux_v22 import nom_normalise
 
 
+def courses_preparees(program, selection):
+    courses = dict(selection)
+    for course in program.get('inventaire_reunions', program.get('courses_jalons', [])):
+        depart = inc.instant(course.get('depart'))
+        if (depart and depart.astimezone(PARIS).hour >= 21
+                and course.get('priorite_metier') in {'P1', 'P2'}
+                and not course_annulee(course)):
+            courses.setdefault(course['code'], course)
+    return courses
+
+
 def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
     cache=Path(cache);state=state or inc.lire(cache/inc.QUEUE,{'chevaux':{}})
     local = now.astimezone(PARIS)
@@ -32,13 +43,7 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
                             for reunion in reunions_du_jour(cache, str(day)) if reunion['coherente']
                             for course in reunion['attendues']}
         selection = selection_predictive(program)
-        courses = dict(selection)
-        for course in program.get('inventaire_reunions', program.get('courses_jalons', [])):
-            depart = inc.instant(course.get('depart'))
-            if (depart and depart.astimezone(PARIS).hour >= 21
-                    and course.get('priorite_metier') in {'P1', 'P2'}
-                    and not course_annulee(course)):
-                courses.setdefault(course['code'], course)
+        courses = courses_preparees(program, selection)
         for c in courses.values():
             depart=inc.instant(c.get('depart'))
             if not depart or depart<=now:continue

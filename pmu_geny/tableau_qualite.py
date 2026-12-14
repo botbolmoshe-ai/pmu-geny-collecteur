@@ -93,6 +93,16 @@ def tableau(cache, source, now, history=(), *, sheets_courses=None):
     from .engagement_ml import LIBELLES as ENGAGEMENT_ML
 
     publiees = sheets_courses if sheets_courses is not None else source['Courses & Prévisions'].values()
+    if sheets_courses is not None:
+        from .controle_transmission_geny import controler
+
+        for offset, label in enumerate(("J", "J+1")):
+            date = (day + timedelta(days=offset)).isoformat()
+            for course, statuts in sorted(controler(cache, publiees, date, now).items()):
+                details = " · ".join(f"{nombre} {statut.lower()}" for statut, nombre in sorted(statuts.items()))
+                add(0, f"{label} · W02 · {course}", statuts.get("Absent de la file W02", 0),
+                    total=sum(statuts.values()), blocker=details,
+                    note="Partants P1/P2 publiés sans entrée correspondante dans la dernière file W02.")
     vincennes = [r for r in publiees if r.get('non_partant') == 'PARTANT'
                  and r.get('discipline') == 'TROT_ATTELE' and '|VINCENNES|' in str(r.get('course_key'))
                  and (day - timedelta(days=6)).isoformat() <= str(r['course_key'])[:10] <= day.isoformat()]
