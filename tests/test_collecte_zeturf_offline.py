@@ -91,6 +91,17 @@ class CollecteZeturfTests(unittest.TestCase):
                 self.assertEqual(collecter(Path(dossier), course, lambda: NOW,
                     publier=True, lire_page=lambda _: html.encode()), 'AVIS_RECUS')
 
+    def test_groupe_abrege_dans_pmu_sans_confondre_les_divisions(self):
+        course = {**COURSE, 'nom': 'Prix Exemple (Gr A)'}
+        html = HTML.replace('Prix Exemple', 'Prix Exemple (Groupe A)').replace(
+            'prix-exemple/1/infos', 'prix-exemple-groupe-a/1/infos')
+        self.assertTrue(url_course(course).endswith('prix-exemple-groupe-a'))
+        self.assertEqual(collecter(self.cache, course, lambda: NOW, publier=True,
+                                  lire_page=lambda _: html.encode()), 'AVIS_RECUS')
+        with TemporaryDirectory() as dossier:
+            self.assertEqual(collecter(Path(dossier), course, lambda: NOW, publier=True,
+                lire_page=lambda _: html.replace('Groupe A', 'Groupe B').encode()), 'COURSE_NON_CONCORDE')
+
     def test_rejet_identifie_le_champ_precis(self):
         import json
         from pmu_geny.collecte_zeturf import ETAT

@@ -39,9 +39,14 @@ def hippodrome_zeturf(nom):
     return canonique or normalise
 
 
+def titre_zeturf(nom):
+    # Le PMU abrège le groupe des courses dédoublées. Conserver sa lettre.
+    return re.sub(r'\bgr ([a-z])$', r'groupe \1', norm(nom))
+
+
 def url_course(course):
     date, code = course.get('date', ''), course.get('code', '')
-    nom = norm(course.get('nom'))
+    nom = titre_zeturf(course.get('nom'))
     hippodrome = hippodrome_zeturf(course.get('hippodrome'))
     if nom and hippodrome and re.fullmatch(r'\d{4}-\d{2}-\d{2}', date) and re.fullmatch(r'R\d+C\d+', code):
         site = hippodrome.replace(' ', '-')
@@ -64,7 +69,7 @@ def extraire(html, course, url, observation, *, diagnostic=None):
     concordances = {
         'date': date_source == date,
         'hippodrome': bool(site and hippodrome_zeturf(hippodrome) == site),
-        'titre': bool(nom_source and norm(nom_source) == norm(course['nom'])),
+        'titre': bool(nom_source and titre_zeturf(nom_source) == titre_zeturf(course['nom'])),
     }
     if not all(concordances.values()):
         if diagnostic is not None:
