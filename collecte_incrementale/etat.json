@@ -58439,7 +58439,7 @@
         "course": "1704774"
       },
       "id": "2842081",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2022,
       "recherche_geny_par_nom": false,
@@ -58450,7 +58450,7 @@
       "derniere_verification_utc": "2026-12-06T18:25:46.740569+00:00",
       "prochaine_verification_utc": "2026-12-07T18:25:46.740569+00:00",
       "nombre_performances": 18,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-19",
       "sync_details": {
@@ -58480,7 +58480,18 @@
       "nombre_annonce_geny": 18,
       "premier_depart_reunion_utc": "2026-12-15T13:12:00+00:00",
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T14:11:52.846895+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T08:11:52.846906+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2842081/1797235912028133795/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703054/partants-pronostics"
+      }
     },
     "2838464": {
       "nom": "MANIGOD D'ELLE",
@@ -257522,7 +257533,7 @@
     }
   },
   "passage_utc": "2026-12-14T08:05:57.516697+00:00",
-  "maj_utc": "2026-12-14T08:11:48.324716+00:00",
+  "maj_utc": "2026-12-14T08:11:52.889112+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 14,
@@ -258598,21 +258609,21 @@
   "sync_kpi_utc": "2026-12-14T07:39:06.514645+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T08:05:57.516697+00:00",
-    "controle_utc": "2026-12-14T08:11:48.324716+00:00",
+    "controle_utc": "2026-12-14T08:11:52.889112+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 14,
+    "requetes_http_geny": 15,
     "requetes_geny_par_ressource": {
-      "document": 14
+      "document": 15
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 182.62,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 11.04,
+    "duree_acces_geny_secondes": 11.86,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 71.83,
+    "carrieres_validees_par_heure_cycle": 70.91,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
