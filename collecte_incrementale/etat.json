@@ -133136,7 +133136,7 @@
       "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "course_url": "https://www.geny.com/course/1701289/partants-pronostics",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2862378",
         "nom": "Nusch Nova",
@@ -133151,7 +133151,7 @@
       "prochaine_verification_utc": "2026-12-01T03:43:23.163258+00:00",
       "nombre_performances": 16,
       "nombre_annonce_geny": 16,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-06",
       "sync_details": {
@@ -133177,7 +133177,18 @@
       },
       "sync_utc": "2026-11-30T03:43:45.941090+00:00",
       "derniere_course_officielle_utc": "2026-11-30T15:15:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-15T02:47:01.415859+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T20:47:01.415870+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2862378/1797281220909402767/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1701289/partants-pronostics"
+      }
     },
     "2875481": {
       "nom": "NATIVITY QUICK",
@@ -267360,7 +267371,7 @@
     }
   },
   "passage_utc": "2026-12-14T20:35:54.464570+00:00",
-  "maj_utc": "2026-12-14T20:46:57.306249+00:00",
+  "maj_utc": "2026-12-14T20:47:01.454915+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 27,
@@ -268662,22 +268673,22 @@
   "sync_kpi_utc": "2026-12-14T19:42:58.571892+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T20:35:54.464570+00:00",
-    "controle_utc": "2026-12-14T20:46:57.306249+00:00",
+    "controle_utc": "2026-12-14T20:47:01.454915+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
     "premiere_carriere_validee_secondes": 203.84,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 27,
+    "requetes_http_geny": 28,
     "requetes_geny_par_ressource": {
-      "document": 27
+      "document": 28
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 357.33,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 17.62,
+    "duree_acces_geny_secondes": 18.13,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 21.72,
+    "carrieres_validees_par_heure_cycle": 21.59,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
