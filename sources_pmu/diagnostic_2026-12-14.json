@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "horodatage_utc": "2026-12-14T17:05:59.069194+00:00",
+  "horodatage_utc": "2026-12-14T17:16:16.595954+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 28,
@@ -1174,7 +1174,7 @@
       "date": "2026-12-14",
       "hippodrome": "HIPPODROME DU CROISE LAROCHE",
       "depart": "2026-12-14T18:19:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P2",
@@ -1385,9 +1385,13 @@
       "date": "2026-12-14",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
       "depart": "2026-12-14T18:02:00+01:00",
-      "statut_pmu": "DEPART_CONFIRME",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        8,
+        7,
+        10
+      ],
       "priorite_metier": "P1",
       "motif_selection": "ALLOCATION_ELEVEE",
       "allocation_eur": 43000,
@@ -1414,7 +1418,7 @@
       "date": "2026-12-14",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
       "depart": "2026-12-14T18:37:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P2",
@@ -2126,7 +2130,7 @@
       "hippodrome": "HIPPODROME DU CROISE LAROCHE",
       "nom": "PRIX DU MONT NOIR",
       "depart": "2026-12-14T18:19:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
       "nombre_declares": 16,
       "num_reunion": 3,
       "num_course": 4,
@@ -2279,13 +2283,17 @@
       "hippodrome": "HIPPODROME DE CAGNES/MER",
       "nom": "PRIX MAGE DE LA MERITE",
       "depart": "2026-12-14T18:02:00+01:00",
-      "statut_pmu": "DEPART_CONFIRME",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 12,
       "num_reunion": 4,
       "num_course": 3,
       "distance_m": 2925,
       "discipline": "TROT_ATTELE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        8,
+        7,
+        10
+      ],
       "parametres_pmu": {
         "distance": 2925,
         "discipline": "ATTELE",
@@ -2308,7 +2316,7 @@
       "hippodrome": "HIPPODROME DE CAGNES/MER",
       "nom": "PRIX DES EGLANTINES",
       "depart": "2026-12-14T18:37:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 16,
       "num_reunion": 4,
       "num_course": 4,
@@ -2708,6 +2716,5 @@
       },
       "top3_attendu": true
     }
-  ],
-  "partants_a_reprendre": []
+  ]
 }
