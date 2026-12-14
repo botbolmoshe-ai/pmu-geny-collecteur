@@ -250558,7 +250558,7 @@
       "nombre_performances": 16,
       "nombre_annonce_geny": 16,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2855017",
         "nom": "Moonlight Djoc",
@@ -250572,7 +250572,18 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "depart_a_venir_utc": "2026-12-14T18:43:00+00:00",
       "premier_depart_reunion_utc": "2026-12-14T15:52:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-14T23:43:18.868532+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T17:43:18.868543+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2855017/1797270198290918897/resultat.json"
+      }
     },
     "2832946": {
       "nom": "MARMOTTAN",
@@ -266419,7 +266430,7 @@
     }
   },
   "passage_utc": "2026-12-14T17:39:31.365656+00:00",
-  "maj_utc": "2026-12-14T17:43:15.005738+00:00",
+  "maj_utc": "2026-12-14T17:43:18.902233+00:00",
   "bilan": {
     "chevaux_suivis": 6691,
     "tentatives_collecte": 9,
@@ -268071,22 +268082,22 @@
   "sync_kpi_utc": "2026-12-14T17:38:22.594669+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T17:39:31.365656+00:00",
-    "controle_utc": "2026-12-14T17:43:15.005738+00:00",
+    "controle_utc": "2026-12-14T17:43:18.902233+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 8,
     "premiere_carriere_validee_secondes": 10.22,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 9,
+    "requetes_http_geny": 10,
     "requetes_geny_par_ressource": {
-      "document": 9
+      "document": 10
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 122.1,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 5.46,
+    "duree_acces_geny_secondes": 6.03,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 128.78,
+    "carrieres_validees_par_heure_cycle": 126.57,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
