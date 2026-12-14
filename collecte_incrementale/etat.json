@@ -87756,14 +87756,14 @@
         "url_geny": "https://www.geny.com/cheval/2750994-jongleuse-de-lune",
         "course": "1705028"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2750994",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-09T07:03:16.961784+00:00",
       "derniere_verification_utc": "2026-12-09T07:03:16.961784+00:00",
       "prochaine_verification_utc": "2026-12-10T07:03:16.961784+00:00",
       "nombre_performances": 58,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-23",
       "sync_details": {
@@ -87792,7 +87792,18 @@
       "nombre_annonce_geny": 58,
       "id_pmu": "JONGLEUSE DE LUNE-COLOMBE ROYALE-CASH AND GO",
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-15T02:44:11.060944+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T20:44:11.060959+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2750994/1797281050619715551/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703742/partants-pronostics"
+      }
     },
     "2864006": {
       "nom": "MILORD DE COQUERIE",
@@ -267286,7 +267297,7 @@
     }
   },
   "passage_utc": "2026-12-14T20:35:54.464570+00:00",
-  "maj_utc": "2026-12-14T20:44:06.845895+00:00",
+  "maj_utc": "2026-12-14T20:44:11.097887+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 20,
@@ -268588,22 +268599,22 @@
   "sync_kpi_utc": "2026-12-14T19:42:58.571892+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T20:35:54.464570+00:00",
-    "controle_utc": "2026-12-14T20:44:06.845895+00:00",
+    "controle_utc": "2026-12-14T20:44:11.097887+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 203.84,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 20,
+    "requetes_http_geny": 21,
     "requetes_geny_par_ressource": {
-      "document": 20
+      "document": 21
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 264.82,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 13.87,
+    "duree_acces_geny_secondes": 14.31,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 7.31,
+    "carrieres_validees_par_heure_cycle": 7.25,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
