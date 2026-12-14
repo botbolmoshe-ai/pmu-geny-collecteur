@@ -66,7 +66,7 @@
       "motif_selection": "HIPPODROME_MAJEUR_P2",
       "traitement": "PREPARATION_AVANT_DEPART",
       "statut_meteo": "METEO_NON_VERIFIEE",
-      "erreur_meteo": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
+      "erreur_meteo": "ValueError: Géocodage hippodrome non univoque : HIPPODROME BORDEAUX LE BOUSCAT (0 correspondances)",
       "statut_partants_actuels": "PARTANTS_ACTUELS_ENREGISTRES",
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
@@ -84,7 +84,7 @@
       "motif_selection": "HIPPODROME_MAJEUR_P2",
       "traitement": "PREPARATION_AVANT_DEPART",
       "statut_meteo": "METEO_NON_VERIFIEE",
-      "erreur_meteo": "ValueError: Géocodage hippodrome non univoque : HIPPODROME BORDEAUX LE BOUSCAT (0 correspondances)",
+      "erreur_meteo": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
       "statut_partants_actuels": "PARTANTS_ACTUELS_ENREGISTRES",
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
@@ -189,7 +189,7 @@
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "traitement": "PREPARATION_AVANT_DEPART",
-      "statut_meteo": "METEO_RECENTE",
+      "statut_meteo": "METEO_NON_VERIFIEE",
       "statut_partants_actuels": "PARTANTS_ACTUELS_ENREGISTRES",
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
@@ -207,7 +207,7 @@
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "traitement": "PREPARATION_AVANT_DEPART",
-      "statut_meteo": "METEO_NON_VERIFIEE",
+      "statut_meteo": "METEO_CAPTUREE_4",
       "statut_partants_actuels": "PARTANTS_ACTUELS_ENREGISTRES",
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
@@ -270,10 +270,10 @@
   },
   "alertes": [],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-14T12:01:55.873515+00:00",
+  "dernier_controle_pmu": "2026-12-14T12:47:43.331019+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-15",
-    "horodatage_utc": "2026-12-14T12:01:55.873515+00:00",
+    "horodatage_utc": "2026-12-14T12:47:43.331019+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 15,
@@ -552,7 +552,9 @@
         "groupe": false,
         "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
         "hippodrome_normalise": "bordeaux le bouscat",
-        "nombre_partants": 18
+        "nombre_partants": 18,
+        "hippodrome_p2": "bordeaux le bouscat",
+        "rapprochement_hippodrome": "EXACT"
       },
       {
         "code": "R3C2",
@@ -563,7 +565,9 @@
         "groupe": false,
         "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
         "hippodrome_normalise": "bordeaux le bouscat",
-        "nombre_partants": 16
+        "nombre_partants": 16,
+        "hippodrome_p2": "bordeaux le bouscat",
+        "rapprochement_hippodrome": "EXACT"
       },
       {
         "code": "R3C3",
@@ -574,7 +578,9 @@
         "groupe": false,
         "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
         "hippodrome_normalise": "bordeaux le bouscat",
-        "nombre_partants": 14
+        "nombre_partants": 14,
+        "hippodrome_p2": "bordeaux le bouscat",
+        "rapprochement_hippodrome": "EXACT"
       },
       {
         "code": "R3C4",
@@ -585,7 +591,9 @@
         "groupe": false,
         "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
         "hippodrome_normalise": "bordeaux le bouscat",
-        "nombre_partants": 18
+        "nombre_partants": 18,
+        "hippodrome_p2": "bordeaux le bouscat",
+        "rapprochement_hippodrome": "EXACT"
       },
       {
         "code": "R3C5",
@@ -596,7 +604,9 @@
         "groupe": false,
         "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
         "hippodrome_normalise": "bordeaux le bouscat",
-        "nombre_partants": 12
+        "nombre_partants": 12,
+        "hippodrome_p2": "bordeaux le bouscat",
+        "rapprochement_hippodrome": "EXACT"
       },
       {
         "code": "R3C6",
@@ -607,7 +617,9 @@
         "groupe": false,
         "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
         "hippodrome_normalise": "bordeaux le bouscat",
-        "nombre_partants": 15
+        "nombre_partants": 15,
+        "hippodrome_p2": "bordeaux le bouscat",
+        "rapprochement_hippodrome": "EXACT"
       },
       {
         "code": "R3C7",
@@ -618,7 +630,9 @@
         "groupe": false,
         "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
         "hippodrome_normalise": "bordeaux le bouscat",
-        "nombre_partants": 11
+        "nombre_partants": 11,
+        "hippodrome_p2": "bordeaux le bouscat",
+        "rapprochement_hippodrome": "EXACT"
       },
       {
         "code": "R4C1",
@@ -786,6 +800,7 @@
         "nombre_partants": 9
       }
     ],
+    "hippodromes_a_verifier": [],
     "inventaire_reunions": [
       {
         "code": "R1C1",
