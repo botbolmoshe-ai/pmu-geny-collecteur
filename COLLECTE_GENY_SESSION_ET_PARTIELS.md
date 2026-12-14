@@ -55,3 +55,14 @@ de données Geny exploitables, la forme PMU reste le secours existant. Aucune de
 ces solutions ne reconstitue les courses manquantes ni ne promet une carrière
 complète en présence d'un refus Geny. Les imports de diagnostics archivés
 restent utilisables pour retraiter une capture existante sans requête Geny.
+
+
+### Écart d’une sortie confirmé à la seconde collecte
+W02/W03 ne publient qu’après deux lectures réelles et concordantes de la même
+fiche et du même ensemble de sorties valides. Une seule sortie peut manquer.
+La première tentative ne garde qu’une empreinte dans la file et ne publie
+aucune ligne. La seconde publie uniquement les sorties observées : le total
+annoncé par Geny reste inchangé. La publication porte `HISTO_OK_AVEC_RESERVE`
+et `EXTRACTION_GENY_AVEC_RESERVE`. Les preuves douteuses, refus d’accès,
+écarts multiples et doublons restent non publiables. Aucun historique
+strictement complet n’est remplacé par une capture avec réserve.
