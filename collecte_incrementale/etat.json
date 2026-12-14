@@ -10168,7 +10168,7 @@
       "historique_complet_au_utc": "2026-12-05T02:28:27.522631+00:00",
       "derniere_performance_date": "2026-11-12",
       "nombre_performances": 6,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2896577",
         "nom": "Nozkan Thourjan",
@@ -10187,7 +10187,19 @@
       "format_structure_geny": false,
       "nombre_annonce_geny": 6,
       "premier_depart_reunion_utc": "2026-12-15T13:12:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-14T14:10:14.717727+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T08:10:14.717737+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2896577/1797235814133498884/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698060/partants-pronostics"
+      }
     },
     "2886858": {
       "nom": "NORTON KEN",
@@ -257487,7 +257499,7 @@
     }
   },
   "passage_utc": "2026-12-14T08:05:57.516697+00:00",
-  "maj_utc": "2026-12-14T08:10:10.397509+00:00",
+  "maj_utc": "2026-12-14T08:10:14.758617+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 10,
@@ -258563,21 +258575,21 @@
   "sync_kpi_utc": "2026-12-14T07:39:06.514645+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T08:05:57.516697+00:00",
-    "controle_utc": "2026-12-14T08:10:10.397509+00:00",
+    "controle_utc": "2026-12-14T08:10:14.758617+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 10,
+    "requetes_http_geny": 11,
     "requetes_geny_par_ressource": {
-      "document": 10
+      "document": 11
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 130.65,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 8.36,
+    "duree_acces_geny_secondes": 8.94,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 85.42,
+    "carrieres_validees_par_heure_cycle": 83.97,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
