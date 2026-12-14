@@ -69262,14 +69262,14 @@
         "url_geny": "https://www.geny.com/cheval/2846218-megafleche",
         "course": "1705029"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2846218",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-20T10:51:12.865567+00:00",
       "derniere_verification_utc": "2026-11-20T10:51:12.865567+00:00",
       "prochaine_verification_utc": "2026-11-21T10:51:12.865567+00:00",
       "nombre_performances": 11,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-06",
       "sync_details": {
@@ -69304,7 +69304,18 @@
       "id_pmu": "MEGAFLECHE-FLECHE DESTINEE-CRISTAL MONEY",
       "format_structure_geny": false,
       "nombre_annonce_geny": 11,
-      "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00"
+      "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00",
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-15T03:14:01.425813+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T21:14:01.425822+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2846218/1797282840776184016/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699161/partants-pronostics"
+      }
     },
     "2817625": {
       "nom": "MERRY",
@@ -268243,7 +268254,7 @@
     }
   },
   "passage_utc": "2026-12-14T21:11:01.982949+00:00",
-  "maj_utc": "2026-12-14T21:13:57.432077+00:00",
+  "maj_utc": "2026-12-14T21:14:01.455284+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 7,
@@ -269381,20 +269392,20 @@
   "sync_kpi_utc": "2026-12-14T21:09:30.836400+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T21:11:01.982949+00:00",
-    "controle_utc": "2026-12-14T21:13:57.432077+00:00",
+    "controle_utc": "2026-12-14T21:14:01.455284+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 7,
+    "requetes_http_geny": 8,
     "requetes_geny_par_ressource": {
-      "document": 7
+      "document": 8
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 99.53,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 7.46,
+    "duree_acces_geny_secondes": 8.11,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
