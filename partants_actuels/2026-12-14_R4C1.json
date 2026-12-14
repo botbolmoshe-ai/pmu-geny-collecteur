@@ -1,0 +1,374 @@
+{
+  "date": "2026-12-14",
+  "course": "R4C1",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "KIROMAN",
+      "deferre": "PROTEGE_ANTERIEURS_DEFERRRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 13884000,
+        "gainsVictoires": 6390000,
+        "gainsPlace": 7494000,
+        "gainsAnneeEnCours": 4437000,
+        "gainsAnneePrecedente": 3202000
+      }
+    },
+    {
+      "nom": "KRIS MARTIN",
+      "deferre": "DEFERRE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 14065000,
+        "gainsVictoires": 8160000,
+        "gainsPlace": 5905000,
+        "gainsAnneeEnCours": 1829000,
+        "gainsAnneePrecedente": 7208000
+      }
+    },
+    {
+      "nom": "KRAK D'AZUR",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 14532000,
+        "gainsVictoires": 6110000,
+        "gainsPlace": 8422000,
+        "gainsAnneeEnCours": 2472000,
+        "gainsAnneePrecedente": 15000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-14T05:01:26.445299+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "KIROMAN-QUIROMANTICA-FABULOUS WOOD",
+      "driver_jockey": "D. BEKAERT",
+      "entraineur": "M. BONNEFOY",
+      "proprietaire": "Ecurie SIDERE",
+      "ferrure": "DP/PA",
+      "musique_pmu": "5a0a3a4a3a2a1a3a1a9a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 138840.0,
+      "nom": "KIROMAN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+        "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+          "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "KRIS MARTIN-ETINCELLE-READY CASH",
+      "driver_jockey": "D. BROUWER",
+      "entraineur": "D. BROUWER",
+      "proprietaire": "Peter F.J. RONDE",
+      "ferrure": "DA",
+      "musique_pmu": "7a0aDa1a3m2a4a7mDaDa",
+      "sexe": "Mâle",
+      "age_ans": 6,
+      "gains_euros": 140650.0,
+      "nom": "KRIS MARTIN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+        "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+          "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "KRAK D'AZUR-ELIAZURE-REAL DE LOU",
+      "driver_jockey": "J.CH. FERON",
+      "entraineur": "J.CH. FERON",
+      "proprietaire": "J.A.C. VANDUFFEL",
+      "musique_pmu": "2a1a1a3aDa0a0a9a0a8a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 145320.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+          "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+        }
+      },
+      "nom": "KRAK D'AZUR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+        "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "JEEK D'ACADIE-SONATE D'ACADIE-TAG WOOD",
+      "driver_jockey": "G. TUGEND",
+      "entraineur": "R. MOURICE",
+      "proprietaire": "Ecurie du VIEUX CHENE",
+      "ferrure": "D4",
+      "musique_pmu": "Da7a6a4aDa1a1aDa4a0a",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 152545.0,
+      "nom": "JEEK D'ACADIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+        "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+          "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "KARMA-BEGUM FROMENTRO-PRODIGIOUS",
+      "driver_jockey": "N. ENSCH",
+      "entraineur": "N. ENSCH",
+      "proprietaire": "Ecurie Pierre LEVESQUE",
+      "musique_pmu": "0a0a3a4a2a4a3a0a7a0a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 153530.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+          "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+        }
+      },
+      "nom": "KARMA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+        "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "KONRAD DE CORDAY-EMMA DE CORDAY-CARAT WILLIAMS",
+      "driver_jockey": "N. PACHA",
+      "entraineur": "S. LALOUM",
+      "proprietaire": "A. LALOUM",
+      "ferrure": "D4",
+      "musique_pmu": "0a1a6a6a0a1a1a5a7a3a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 154435.0,
+      "nom": "KONRAD DE CORDAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+        "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+          "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "JASMIN BLEU-AMANDINE FIDJI-COBRA BLEU",
+      "driver_jockey": "L. GOETZ",
+      "entraineur": "B. GOETZ",
+      "proprietaire": "P. BREVUNE",
+      "ferrure": "D4",
+      "musique_pmu": "Da7a4a1a5a1a0aDaDa1a",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 159845.0,
+      "nom": "JASMIN BLEU",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+        "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+          "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "KOOL AND THE GANG-CONGA-READY CASH",
+      "driver_jockey": "CH. MARTENS",
+      "entraineur": "V. MARTENS",
+      "proprietaire": "R. TAMBURRINI",
+      "ferrure": "D4",
+      "musique_pmu": "0a0a6a5a2a7a(25)2a6a6a",
+      "sexe": "Mâle",
+      "age_ans": 6,
+      "gains_euros": 161670.0,
+      "nom": "KOOL AND THE GANG",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+        "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+          "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "KRISTAL DREAM-CHANCE TO DREAM-OPUS VIERVIL",
+      "driver_jockey": "TH. BRIAND",
+      "entraineur": "TH. BONNARDEL",
+      "proprietaire": "Y.A. BRIAND",
+      "ferrure": "PA",
+      "musique_pmu": "3a1a3a9a4a3m4a2a9a3a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 164380.0,
+      "nom": "KRISTAL DREAM",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+        "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+          "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "KING DRY-FEERIE DRY-ERIDAN",
+      "driver_jockey": "S. LALOUM",
+      "entraineur": "S. LALOUM",
+      "proprietaire": "A. LALOUM",
+      "ferrure": "D4",
+      "musique_pmu": "0a6a6m4aDa7a7a6aDa2a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 167725.0,
+      "nom": "KING DRY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+        "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C1/participants",
+          "capture_utc": "2026-12-14T05:01:26.445299+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

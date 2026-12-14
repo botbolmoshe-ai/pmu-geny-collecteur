@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-14",
+  "course": "R4C5",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "dernierRapportDirect",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "LOVELY GIRL ELGE",
+      "deferre": "DEFERRE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 3316000,
+        "gainsVictoires": 2655000,
+        "gainsPlace": 661000,
+        "gainsAnneeEnCours": 1246000,
+        "gainsAnneePrecedente": 2070000
+      }
+    },
+    {
+      "nom": "LHOCIEMA",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 4405000,
+        "gainsVictoires": 3330000,
+        "gainsPlace": 1075000,
+        "gainsAnneeEnCours": 1889000,
+        "gainsAnneePrecedente": 990000
+      }
+    },
+    {
+      "nom": "LADY STRYCK",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 3646500,
+        "gainsVictoires": 1350000,
+        "gainsPlace": 2296500,
+        "gainsAnneeEnCours": 1441000,
+        "gainsAnneePrecedente": 1404500
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-14T05:01:27.466194+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "LOVELY GIRL ELGE-ULOHA D'ERONVILLE-ECU PIERJI",
+      "driver_jockey": "L. GOETZ",
+      "entraineur": "CHARLES BOUVIER",
+      "proprietaire": "CHARLES BOUVIER",
+      "ferrure": "DA",
+      "musique_pmu": "4a9a0a1a3a(25)6a6a5a1a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 33160.0,
+      "nom": "LOVELY GIRL ELGE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+        "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+          "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "LHOCIEMA-BAKYRA-FOLLOW YOU",
+      "driver_jockey": "R. DERIEUX",
+      "entraineur": "R. DERIEUX",
+      "proprietaire": "Ecurie SERENITE",
+      "musique_pmu": "0a9a7aDa3a2a1a(25)8a1a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 44050.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+          "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+        }
+      },
+      "nom": "LHOCIEMA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+        "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "LADY STRYCK-DARLING EMESS-DREAM DARLING",
+      "driver_jockey": "V. ROYER",
+      "entraineur": "Mme A. GERMAIN",
+      "proprietaire": "Marc CARTIER",
+      "ferrure": "D4",
+      "musique_pmu": "1m5a8a4m6m3a3m7m(25)2m",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 36465.0,
+      "nom": "LADY STRYCK",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+        "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+          "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "LESLIE JUTH-AQUA MAGIQUE-BRILLANTISSIME",
+      "driver_jockey": "CH. MARTENS",
+      "entraineur": "J. CORBANIE",
+      "proprietaire": "PH. VAN WEEHAEGHE",
+      "ferrure": "P4",
+      "musique_pmu": "2a8a5a4a4a6m5a6a3aDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 27115.0,
+      "nom": "LESLIE JUTH",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+        "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+          "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "L'HISTOIRE SECRETE-SISSI MADRIK-DIJON",
+      "driver_jockey": "D. BEKAERT",
+      "entraineur": "R. DERIEUX",
+      "proprietaire": "Ecurie SERENITE",
+      "ferrure": "D4",
+      "musique_pmu": "8a4aDa0a4aDa3aDa2a(25)",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 44120.0,
+      "nom": "L'HISTOIRE SECRETE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+        "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+          "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "LOTTA SUEDOISE-ETOILE SUEDOISE-EARL SIMON",
+      "driver_jockey": "M. CINIER",
+      "entraineur": "D. CINIER",
+      "proprietaire": "D. CINIER",
+      "ferrure": "D4",
+      "musique_pmu": "6aDa7aDaDa7a0a0a7aDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 43695.0,
+      "nom": "LOTTA SUEDOISE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+        "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+          "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "LUNE SMILE-DUNE DE SERVETTE-ALDO DES CHAMPS",
+      "driver_jockey": "J.J. BELLEVEAUX",
+      "entraineur": "Nils PACHA",
+      "proprietaire": "A. PACHA",
+      "musique_pmu": "Dm7mDaDa3a0aDa7aDa6a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 39190.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+          "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+        }
+      },
+      "nom": "LUNE SMILE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+        "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "LEZIRA SPORT-VICTORIA SPORT-UZO JOSSELYN",
+      "driver_jockey": "N. PACHA",
+      "entraineur": "Nils PACHA",
+      "proprietaire": "A. PACHA",
+      "ferrure": "D4",
+      "musique_pmu": "DaDa7a7aDaDa1a(25)5aDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 26000.0,
+      "nom": "LEZIRA SPORT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+        "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+          "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "LAST BIRTH JERSOP-VENUS DES VAUCHAUX-RUBIS DE PADD",
+      "driver_jockey": "B. MARIE",
+      "entraineur": "F.PH. SOULAT",
+      "proprietaire": "J. GUITTON",
+      "ferrure": "DA",
+      "musique_pmu": "8aDa9aDa8aDa0a7a7a4a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 12415.0,
+      "nom": "LAST BIRTH JERSOP",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+        "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+          "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "LIBERTY BOND-DONATELLA BOND-REAL DE LOU",
+      "driver_jockey": "M. GRASSET",
+      "entraineur": "Y. HUREL",
+      "proprietaire": "Mme J. HUREL",
+      "ferrure": "D4",
+      "musique_pmu": "0aDmDaDmDm4a7a2m1mDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 19915.0,
+      "nom": "LIBERTY BOND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+        "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R4/C5/participants",
+          "capture_utc": "2026-12-14T05:01:27.466194+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-15",
+  "course": "R4C6",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NOXUS JIEL",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 1703000,
+        "gainsVictoires": 562500,
+        "gainsPlace": 1140500,
+        "gainsAnneeEnCours": 1703000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NECK OUEST",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 1821000,
+        "gainsVictoires": 0,
+        "gainsPlace": 1821000,
+        "gainsAnneeEnCours": 1508500,
+        "gainsAnneePrecedente": 312500
+      }
+    },
+    {
+      "nom": "NOBODY KNOWS",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 1815000,
+        "gainsVictoires": 540000,
+        "gainsPlace": 1275000,
+        "gainsAnneeEnCours": 1815000,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-14T05:02:49.086006+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NOXUS JIEL-VENTURA JIEL-FACE TIME BOURBON",
+      "driver_jockey": "G. GELORMINI",
+      "entraineur": "J.L. DERSOIR",
+      "proprietaire": "Ecurie LUCK",
+      "ferrure": "PA",
+      "musique_pmu": "4a3a2a1a8a3a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 17030.0,
+      "nom": "NOXUS JIEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+        "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+          "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NECK OUEST-DARLING FRANBLEU-HOHNECK",
+      "driver_jockey": "F. BLANDIN",
+      "entraineur": "F. BLANDIN",
+      "proprietaire": "PH. GIBERT",
+      "musique_pmu": "Da0aDa7a2a6a2a4a3aDa",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 18210.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+          "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+        }
+      },
+      "nom": "NECK OUEST",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+        "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NOBODY KNOWS-GRIOTTE PIERJI-LOOK DE STAR",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "D. LOCQUENEUX",
+      "proprietaire": "Ecurie LUCKY 8 RACING",
+      "ferrure": "PA",
+      "musique_pmu": "6aDa2a3a3aDa1a3a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 18150.0,
+      "nom": "NOBODY KNOWS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+        "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+          "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NATIF DE JOUDES-ELYN DE JOUDES-GU D'HERIPRE",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "H.E. BONDO",
+      "proprietaire": "Ecurie AB TROT",
+      "musique_pmu": "9a2a4a1aDaDa5aDa4a(25)",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 18515.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+          "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+        }
+      },
+      "nom": "NATIF DE JOUDES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+        "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NEO-DAISY SPEED-HELGAFELL",
+      "driver_jockey": "R. BOT",
+      "entraineur": "W. NIMCZYK",
+      "proprietaire": "Heinz BERGER",
+      "musique_pmu": "5a1aDaDaDa4a(25)1a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 18805.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+          "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+        }
+      },
+      "nom": "NEO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+        "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NIACK DU CORTA-GIPSY DE JOUDES-FALCAO DE LAURMA",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "Antonin ANDRE",
+      "proprietaire": "Ecurie MATCH",
+      "ferrure": "P4",
+      "musique_pmu": "7aDa1aDa1a4aDaDa8a3a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 18820.0,
+      "nom": "NIACK DU CORTA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+        "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+          "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NEOH DAIRPET-EGERIE D'ATOUT-CAPTAIN SPARROW",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "Sté. Ent. Jonathan VANMEERBECK",
+      "proprietaire": "D. HADDAD",
+      "ferrure": "PA",
+      "musique_pmu": "5m4a4a6a6mDa3m4a6aDa",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 18380.0,
+      "nom": "NEOH DAIRPET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+        "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+          "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NANGO DU YUCCA-GRANGE DARA-GWENDOLO BELLO",
+      "driver_jockey": "D. BONNE",
+      "entraineur": "Y. HENRY",
+      "proprietaire": "Y. HENRY",
+      "musique_pmu": "1a1a3a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 15685.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+          "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+        }
+      },
+      "nom": "NANGO DU YUCCA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+        "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NOZKAN THOURJAN-CLASS THOURJAN-FEELING CASH",
+      "driver_jockey": "ANTHONY DOLLION",
+      "entraineur": "Anthony DOLLION",
+      "proprietaire": "Anthony DOLLION",
+      "musique_pmu": "1a3aDa3a1a0a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 18515.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+          "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+        }
+      },
+      "nom": "NOZKAN THOURJAN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+        "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NEVER EVER-FROSTIE LOVE-ROYAL DREAM",
+      "driver_jockey": "E. LELIEVRE",
+      "entraineur": "E. LELIEVRE",
+      "proprietaire": "Franck ANDRIEUX",
+      "musique_pmu": "Da2aDa1a2aDaDa",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 14050.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+          "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+        }
+      },
+      "nom": "NEVER EVER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+        "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NEW BOOST-UNE ETOILE BLEUE-BOOSTER WINNER",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "Y. HENRY",
+      "proprietaire": "Y. HENRY",
+      "musique_pmu": "Da1a1a3aDaDa",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 14250.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+          "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+        }
+      },
+      "nom": "NEW BOOST",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+        "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NEW SPIRIT-CALA ROSSA-IMPRESSIONIST",
+      "driver_jockey": "J. DUBOIS",
+      "entraineur": "Sté. Ent. Grégory THOREL",
+      "proprietaire": "J. DUBOIS",
+      "ferrure": "P4",
+      "musique_pmu": "DaDa1a3aDa5a4aDaDa",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 14165.0,
+      "nom": "NEW SPIRIT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+        "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026/R4/C6/participants",
+          "capture_utc": "2026-12-14T05:02:49.086006+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
