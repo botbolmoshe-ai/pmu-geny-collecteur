@@ -1,0 +1,541 @@
+{
+  "date": "2026-12-14",
+  "course": "R3C7",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "dernierRapportDirect",
+    "dernierRapportReference",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NENIN DU VIVIER",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 992500,
+        "gainsVictoires": 0,
+        "gainsPlace": 992500,
+        "gainsAnneeEnCours": 992500,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NAOS DE CHOC",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 1052500,
+        "gainsVictoires": 562500,
+        "gainsPlace": 490000,
+        "gainsAnneeEnCours": 934000,
+        "gainsAnneePrecedente": 118500
+      }
+    },
+    {
+      "nom": "NAKANO BELLO",
+      "deferre": "PROTEGE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 840000,
+        "gainsVictoires": 630000,
+        "gainsPlace": 210000,
+        "gainsAnneeEnCours": 840000,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-14T12:36:06.400671+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NENIN DU VIVIER-ROSE DE BRIOUZE-CUPIDON DU VIVIER",
+      "driver_jockey": "MARC MOES",
+      "entraineur": "D. MOES",
+      "proprietaire": "S. VERPLANCKEN",
+      "musique_pmu": "Dm3m2m5a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 9925.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "nom": "NENIN DU VIVIER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NAOS DE CHOC-VASTORIA-CAPTAIN SPARROW",
+      "driver_jockey": "M. IZZO",
+      "entraineur": "M. IZZO",
+      "proprietaire": "Rugiero TOTARO",
+      "ferrure": "PA",
+      "musique_pmu": "0a1aDa3a6a5a4a(25)7a7a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 10525.0,
+      "nom": "NAOS DE CHOC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NAKANO BELLO-IMPERIA BELLA-HOKKAIDO JIEL",
+      "driver_jockey": "F. OUVRIE",
+      "entraineur": "J.L. DERSOIR",
+      "proprietaire": "Ecurie LUCK",
+      "ferrure": "P4",
+      "musique_pmu": "Da3aDaDaDaDa1a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 8400.0,
+      "nom": "NAKANO BELLO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NAPRIUS-TRUST ME-GALIUS",
+      "driver_jockey": "E. DE JESUS",
+      "entraineur": "A. DE JESUS",
+      "proprietaire": "PH. AUTONNE",
+      "ferrure": "P4",
+      "musique_pmu": "Da0a3a2a2a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 10735.0,
+      "nom": "NAPRIUS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NECTAR VRIE-ANEMONE VRIE-SEDUISANT FOUTEAU",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "A.PH. GRIMAULT",
+      "proprietaire": "Mme C. KOUBICHE",
+      "ferrure": "P4",
+      "musique_pmu": "4aDa3a2a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 10240.0,
+      "nom": "NECTAR VRIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NOIR C'EST BLACK-DORIA-SCIPION DU GOUTIER",
+      "driver_jockey": "M. VERVA",
+      "entraineur": "G. VERVA",
+      "proprietaire": "G. VERVA",
+      "musique_pmu": "4a4a1a5aDa6a5a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 10130.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "nom": "NOIR C'EST BLACK",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NOBLE DE REVE D'OR-FELINE SPEED-BOLD EAGLE",
+      "driver_jockey": "TH. DROMIGNY",
+      "entraineur": "J.R. DELLIAUX",
+      "proprietaire": "Ecurie du DAMIER",
+      "musique_pmu": "3aDa3a1a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 11650.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "nom": "NOBLE DE REVE D'OR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NAMARIO BELLO-NAMARA-GALIUS",
+      "driver_jockey": "G. GELORMINI",
+      "entraineur": "J. CORBANIE",
+      "proprietaire": "Stal CAMPUS RPF",
+      "musique_pmu": "2aDa1a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 11925.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "nom": "NAMARIO BELLO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NEGUEV-AUMEVILLE-COUP DE POKER",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "P.Y. VERVA",
+      "proprietaire": "Ecurie Eric LEMAITRE",
+      "musique_pmu": "4a3a2a4a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 8285.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "nom": "NEGUEV",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NOBLE DU MOUCHEL-PERLE DU MOUCHEL-BOLD EAGLE",
+      "driver_jockey": "J.F. SENET",
+      "entraineur": "X. THEVENET",
+      "proprietaire": "Franck Jean PETIT",
+      "musique_pmu": "Da2a4aDa8a6aDa6a3a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 7060.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "nom": "NOBLE DU MOUCHEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NAOS DE BANVILLE-TULIPE DE BANVILLE-GANAY DE BANVILLE",
+      "driver_jockey": "D. BERTRAND",
+      "entraineur": "Guillermo HORRACH VIDAL",
+      "proprietaire": "Guillermo HORRACH VIDAL",
+      "musique_pmu": "Da5aDm4m3a0a6aDa4a(25)",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 7020.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "nom": "NAOS DE BANVILLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NIKO D'AZUR-BYZANCE DU VIVIER-TIMOKO",
+      "driver_jockey": "J. VAN DEN PUTTE JR.",
+      "entraineur": "Pavel TAMSIN",
+      "proprietaire": "J.A.C. VANDUFFEL",
+      "musique_pmu": "1a3aDaDaDa6a5a4aDa",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 7860.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "nom": "NIKO D'AZUR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "NADJA TER BLEKTE-VITEYA-HOOKER BERRY",
+      "driver_jockey": "F. DESMIGNEUX",
+      "entraineur": "P. VAN ACHTER",
+      "proprietaire": "P. VAN ACHTER",
+      "musique_pmu": "Da7a4a1a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 7005.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "nom": "NADJA TER BLEKTE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "NEZIRO JOSSELYN-GEZIRA JOSSELYN-LOVE YOU",
+      "driver_jockey": "A. ANDRE",
+      "entraineur": "Pavel TAMSIN",
+      "proprietaire": "Mlle Stéphanie GRISEZ",
+      "ferrure": "P4",
+      "musique_pmu": "2a2a5a8aDa",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 7000.0,
+      "nom": "NEZIRO JOSSELYN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 14,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+        "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026/R3/C7/participants",
+          "capture_utc": "2026-12-14T12:36:06.400671+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
