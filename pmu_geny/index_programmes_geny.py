@@ -40,7 +40,7 @@ def repertoire_suffisant(cache, date, programme, now):
     return verifies > 0
 
 
-def dates_a_traiter(cache, now):
+def dates_a_traiter(cache, now, *, cible=None):
     cache = Path(cache)
     if pause_geny_active(cache, now):
         return []
@@ -49,6 +49,8 @@ def dates_a_traiter(cache, now):
     dates = []
     for offset in range(HORIZON_PREPARATION + 1):
         date = (today + timedelta(days=offset)).isoformat()
+        if cible is not None and date not in cible:
+            continue
         programme = lire(cache / "sources_pmu" / f"programme_{date}.json").get("programme", [])
         if not any((depart := instant(c.get("depart"))) and depart > now for c in programme):
             continue
@@ -63,14 +65,15 @@ def dates_a_traiter(cache, now):
         if derniere and timedelta(0) <= now-derniere < DELAI_REPRISE:
             continue
         dates.append(date)
-    return dates
+    minimum = datetime.min.replace(tzinfo=timezone.utc)
+    return sorted(dates, key=lambda date: (instant(tentatives.get(date)) or minimum, date))
 
 
-def run(cache, clock=None, fetch=None, checkpoint=None):
+def run(cache, clock=None, fetch=None, checkpoint=None, *, cible=None):
     cache = Path(cache)
     clock = clock or (lambda: datetime.now(timezone.utc))
     debut = clock()
-    dates = dates_a_traiter(cache, debut)
+    dates = dates_a_traiter(cache, debut, cible=cible)
     if not dates:
         return
     cadence = CadenceGeny(cache)
@@ -88,7 +91,7 @@ def run(cache, clock=None, fetch=None, checkpoint=None):
     etat = lire(journal)
     tentatives = etat.get("tentatives_index_geny", {})
     etat["tentatives_index_geny"] = {d: t for d, t in tentatives.items()
-                                     if (stamp := instant(t)) and timedelta(0) <= debut-stamp < DELAI_REPRISE}
+                                     if (stamp := instant(t)) and timedelta(0) <= debut-stamp < timedelta(days=4)}
     etat["tentatives_index_geny"][date] = debut.isoformat()
     sauver(journal, etat)
     if checkpoint:
@@ -110,6 +113,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", required=True)
     parser.add_argument("--respecter-jalons", action="store_true")
+    parser.add_argument('--identites-en-attente', action='store_true')
     args = parser.parse_args()
     if args.respecter_jalons and protection_jalons(args.cache, datetime.now(timezone.utc)):
         print("INDEX_GENY_DIFFERE_PRIORITE_JALON", flush=True)
@@ -119,7 +123,10 @@ def main():
         publier(args.cache, chemins=(f"sources_geny/index_{date}.json", "etat_persistant.json"),
                 message="Geny : index du programme et cadence")
 
-    run(args.cache, checkpoint=checkpoint)
+    from .historiques_incrementaux import dates_identites_en_attente
+
+    cible = dates_identites_en_attente(args.cache, datetime.now(timezone.utc)) if args.identites_en_attente else None
+    run(args.cache, checkpoint=checkpoint, cible=cible)
 
 
 if __name__ == "__main__":

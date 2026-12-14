@@ -105,7 +105,9 @@ class ChaineTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp, patch.dict(
                 'os.environ', {'PMU_SHEETS_CONTROLES': str(Path(tmp) / 'controle.jsonl')}), patch(
-                'pmu_geny.sync_google_sheets.source_historique', return_value=rows) as source_lot:
+                'pmu_geny.sync_google_sheets.source_historique', side_effect=lambda cache, ids: {
+                    key: row for key, row in rows.items() if str(row['identifiant_cheval']) in ids
+                }) as source_lot:
             def moteur(session):
                 session.tables[tab] = [headers]
                 engine = SynchroniseurSheets(tmp, 'fake-lot', session=session)

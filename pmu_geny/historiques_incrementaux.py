@@ -100,6 +100,18 @@ def historique_interrogeable(horse, now):
             and depart_dans_horizon(instant(horse.get('depart_a_venir_utc')), now))
 
 
+def dates_identites_en_attente(cache, now):
+    """Limiter les lectures de répertoire aux engagements sans fiche vérifiée."""
+    file = lire(Path(cache) / QUEUE)
+    return {
+        depart.astimezone(PARIS).date().isoformat()
+        for cheval in file.get('chevaux', {}).values()
+        if not cheval.get('geny') and cheval.get('sync') != 'A_FAIRE'
+        and cheval.get('motif_actualisation') and historique_interrogeable(cheval, now)
+        and depart_dans_horizon(depart := instant(cheval.get('depart_a_venir_utc')), now)
+    }
+
+
 def priorite_engagement(horse,now,*,manquant):
     engagement=str(horse.get('engagement_prioritaire') or horse.get('engagement',''))
     day=engagement[:10] if re.fullmatch(r'\d{4}-\d{2}-\d{2}_R\d+C\d+',engagement) else ''
@@ -391,7 +403,7 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
             continue
         enrichment = h.get('motif_actualisation') == 'FERRURES_HISTORIQUES_A_COMPLETER'
         if state.get('politique_collecte') == 'PROCHAINS_DEPARTS_SEULEMENT':
-            order = (h['engagement'][:10], depart, not missing, enrichment, key)
+            order = (h['engagement'][:10], depart, not missing, not bool(h.get('geny')), enrichment, key)
         else:
             order = (enrichment, priorite_engagement(h, now, manquant=missing), h['engagement'], key)
         candidates.append((order,key))
@@ -741,6 +753,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
     sorties_par_cheval = None
     forcer_publication = False
     captures_completes = set()
+    premiere_carriere_validee = None
     sync_confirmees = set()
     ajouts_sheets_confirmes, erreurs_sync = 0, 0
     erreur_reconciliation = None
@@ -791,6 +804,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             state['collecte_cycle'] = {
                 'debut_utc': state['passage_utc'], 'controle_utc': state['maj_utc'], 'source': 'Geny',
                 'carrieres_completes_distinctes': len(captures_completes),
+                'premiere_carriere_validee_secondes': premiere_carriere_validee,
                 'chevaux_confirmes_sheets': len(sync_confirmees),
                 'performances_ajoutees_et_confirmees_sheets': ajouts_sheets_confirmes,
                 'requetes_http_geny': requetes_geny, 'requetes_geny_par_ressource': dict(requetes_par_ressource),
@@ -1036,6 +1050,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                         (value for value in (last, stamp) if instant(value)), key=instant)
                     accepted+=1
                     captures_completes.add(str(horse['id']))
+                    if premiere_carriere_validee is None:
+                        premiere_carriere_validee = round((datetime.now(UTC) - now).total_seconds(), 2)
                     valide = True
                 else:
                     from .historiques_partiels import conserver
@@ -1299,6 +1315,7 @@ def afficher_bilan_passage(phase, bilan):
         ('Tentatives de collecte', 'tentatives_collecte'),
         ('Requêtes HTTP Geny', 'requetes_http_geny'),
         ('Carrières complètes validées', 'carrieres_completes_distinctes'),
+        ('Délai première carrière validée (s)', 'premiere_carriere_validee_secondes'),
         ('Captures partielles', 'captures_partielles'),
         ('Chevaux relus dans Sheets', 'chevaux_confirmes_sheets'),
         ('Nouvelles lignes confirmées dans Sheets', 'performances_ajoutees_et_confirmees_sheets'),

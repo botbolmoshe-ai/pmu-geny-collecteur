@@ -949,24 +949,30 @@ class SynchroniseurSheets:
             full_source=True,allow_structure=True,kpi_source=source if include_kpi else None,reconcilier=True)
 
     def synchroniser_cheval(self,horse,*,include_kpi=True,include_courses=True):
-        source=self.source();ident=str(horse['geny']['id'])
-        history={k:v for k,v in source[HISTORY].items() if str(v.get('identifiant_cheval'))==ident}
+        ident = str(horse['geny']['id'])
+        source = self.source() if include_kpi else None
+        history = ({key: row for key, row in source[HISTORY].items()
+                    if str(row.get('identifiant_cheval')) == ident}
+                   if source is not None else self._source_historique({ident}))
         if not history and horse.get('nombre_performances')!=0:
             raise ErreurSynchronisation('Aucune performance a synchroniser pour '+ident)
         tables = {HISTORY: history}
         if include_courses:
             tables['Courses & Prévisions'] = {}
         return self.synchroniser_tables(tables,scope='CHEVAL' if include_courses else 'RATTRAPAGE',
-            kpi_source=source if include_kpi else None,reconcilier=include_courses)
+            kpi_source=source,reconcilier=include_courses)
+
+    def _source_historique(self, ids):
+        from .sync_google_sheets import RETIRED_SHEET_COLUMNS, source_historique
+
+        return {key: {field: value for field, value in row.items()
+                      if field not in RETIRED_SHEET_COLUMNS[HISTORY]}
+                for key, row in source_historique(self.cache, ids).items()}
 
     def synchroniser_lot(self, chevaux):
         """Publier plusieurs chevaux sous le même verrou, puis répartir la preuve par ID."""
-        from .sync_google_sheets import RETIRED_SHEET_COLUMNS, source_historique
-
         ids = {str(horse['geny']['id']) for horse in chevaux if horse.get('geny')}
-        source = {key: {field: value for field, value in row.items()
-                        if field not in RETIRED_SHEET_COLUMNS[HISTORY]}
-                  for key, row in source_historique(self.cache, ids).items()} if ids else {}
+        source = self._source_historique(ids) if ids else {}
         presents = {str(row['identifiant_cheval']) for row in source.values()}
         if not presents:
             return {}

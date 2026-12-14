@@ -276,7 +276,9 @@ class FerruresTests(unittest.TestCase):
         source={'Historique chevaux':{'p':{'cle_performance':'p','identifiant_cheval':'123456','cheval':'Test','classement':'3','ferrure':'F'}},
                 'Courses & Prévisions':{},'Résultats & Analyse':{}}
         with patch.dict(os.environ,{'PMU_SHEETS_LOCK_DIR':str(self.cache),'PMU_SHEETS_CONTROLES':str(self.cache/'controle.jsonl'),'GITHUB_STEP_SUMMARY':''}), \
-             patch('pmu_geny.sync_google_sheets.source_rows',return_value=source),patch('builtins.print'):
+             patch('pmu_geny.sync_google_sheets.source_historique',return_value=source['Historique chevaux']), \
+             patch('pmu_geny.sync_google_sheets.source_rows',side_effect=AssertionError('Projection globale inattendue')), \
+             patch('builtins.print'):
             engine=SynchroniseurSheets(self.cache,'fake',session=session);horse={'geny':{'id':'123456'},'nom':'Test'}
             first=engine.synchroniser_cheval(horse,include_courses=False,include_kpi=False)
             second=engine.synchroniser_cheval(horse,include_courses=False,include_kpi=False)

@@ -144,14 +144,6 @@ jobs:
         run: |
           python -m pmu_geny.reparer_ferrures --remettre-en-file
           python -m pmu_geny.persistance_production --cache cache_pmu
-      - name: Identifier les partants Geny avant les historiques
-        continue-on-error: true
-        if: steps.plan.outputs.geny == 'true'
-        run: python -m pmu_geny.geny_public
-      - name: Compléter les correspondances de course si le créneau reste libre
-        continue-on-error: true
-        if: steps.plan.outputs.geny == 'true'
-        run: timeout 60s python -m pmu_geny.index_programmes_geny --cache cache_pmu --respecter-jalons
       - name: Acquérir les carrières et conserver les captures avant Sheets
         if: env.ACQUISITION_INDEPENDANTE == 'true' && steps.plan.outputs.geny == 'true'
         env:
@@ -186,6 +178,20 @@ jobs:
           esac
           if [[ "$(date +%H)" == 23 ]] && (( MAX_MINUTES > 8 )); then MAX_MINUTES=8; fi
           python -m pmu_geny.historiques_incrementaux --cache cache_pmu --max-minutes "$MAX_MINUTES" --publier "${options[@]}"
+      - name: Compléter les identités Geny après les carrières
+        continue-on-error: true
+        if: steps.plan.outputs.geny == 'true'
+        run: |
+          heure=$(date +%H%M)
+          if (( 10#$heure < 600 || 10#$heure >= 2355 )); then exit 0; fi
+          timeout 45s python -m pmu_geny.geny_public --identites-en-attente
+      - name: Compléter les correspondances de course après les carrières
+        continue-on-error: true
+        if: steps.plan.outputs.geny == 'true'
+        run: |
+          heure=$(date +%H%M)
+          if (( 10#$heure < 600 || 10#$heure >= 2355 )); then exit 0; fi
+          timeout 60s python -m pmu_geny.index_programmes_geny --cache cache_pmu --respecter-jalons --identites-en-attente
       - name: Actualiser le référentiel après un passage groupé
         if: always() && !cancelled() && env.ACQUISITION_INDEPENDANTE != 'true' && steps.plan.outputs.executer == 'true'
         env:
