@@ -250334,7 +250334,7 @@
       "nombre_performances": 16,
       "nombre_annonce_geny": 16,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2832946",
         "nom": "Marmottan",
@@ -250348,7 +250348,18 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "depart_a_venir_utc": "2026-12-15T10:12:00+00:00",
       "premier_depart_reunion_utc": "2026-12-15T10:12:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-14T13:17:39.052193+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T07:17:39.052203+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2832946/1797232658419921253/resultat.json"
+      }
     },
     "2844558": {
       "nom": "MIYA DE JOUDES",
@@ -256923,7 +256934,7 @@
     }
   },
   "passage_utc": "2026-12-14T07:06:06.356523+00:00",
-  "maj_utc": "2026-12-14T07:17:35.312334+00:00",
+  "maj_utc": "2026-12-14T07:17:39.081742+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 28,
@@ -258022,21 +258033,21 @@
   "sync_kpi_utc": "2026-12-14T06:14:05.663539+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:06:06.356523+00:00",
-    "controle_utc": "2026-12-14T07:17:35.312334+00:00",
+    "controle_utc": "2026-12-14T07:17:39.081742+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 28,
+    "requetes_http_geny": 29,
     "requetes_geny_par_ressource": {
-      "document": 28
+      "document": 29
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 416.21,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 25.87,
+    "duree_acces_geny_secondes": 26.5,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 26.13,
+    "carrieres_validees_par_heure_cycle": 25.98,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
