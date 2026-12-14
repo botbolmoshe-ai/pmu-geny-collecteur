@@ -3,7 +3,7 @@
   "date": "2026-12-14",
   "course": "R5C4",
   "depart": "2026-12-14T13:30:00+01:00",
-  "controle_utc": "2026-12-14T05:01:28.822029+00:00",
+  "controle_utc": "2026-12-14T06:01:31.444736+00:00",
   "chevaux": [
     {
       "numero": 1,
@@ -86,12 +86,12 @@
       "numero": 8,
       "nom": "MERCY DU MOULINET",
       "statut_np": "PARTANT",
-      "cote": null,
-      "source": "",
-      "champ_pmu": "",
-      "heure_utc": "",
-      "date_rapport_utc": "",
-      "statut": "NON_DISPONIBLE"
+      "cote": 1.1,
+      "source": "PMU_API_PARTICIPANTS",
+      "champ_pmu": "dernierRapportDirect",
+      "heure_utc": "2026-12-14T06:01:31.444736+00:00",
+      "date_rapport_utc": "2026-12-14T06:00:13+00:00",
+      "statut": "RELEVE_HORODATE"
     },
     {
       "numero": 9,
@@ -297,17 +297,35 @@
           "statut": "NON_DISPONIBLE"
         }
       ]
+    },
+    {
+      "heure_utc": "2026-12-14T06:01:31.444736+00:00",
+      "chevaux": [
+        {
+          "numero": 8,
+          "nom": "MERCY DU MOULINET",
+          "statut_np": "PARTANT",
+          "cote": 1.1,
+          "source": "PMU_API_PARTICIPANTS",
+          "champ_pmu": "dernierRapportDirect",
+          "heure_utc": "2026-12-14T06:01:31.444736+00:00",
+          "date_rapport_utc": "2026-12-14T06:00:13+00:00",
+          "statut": "RELEVE_HORODATE"
+        }
+      ]
     }
   ],
   "diagnostic_derniere_lecture": {
-    "chevaux_sans_champ_rapport": 13,
-    "chevaux_sans_cote_valide": 13
+    "chevaux_sans_champ_rapport": 12,
+    "chevaux_sans_cote_valide": 12,
+    "champ_present:dernierRapportDirect": 1,
+    "chevaux_avec_cote_valide": 1
   },
   "liste_complete": true,
   "partants_eligibles": 13,
-  "cotes_extraites": 0,
-  "cotes_manquantes": 13,
-  "couverture": 0.0,
-  "statut": "COTES_NON_EXTRAITES",
-  "derniere_cote_utc": ""
+  "cotes_extraites": 1,
+  "cotes_manquantes": 12,
+  "couverture": 0.07692307692307693,
+  "statut": "COTES_PARTIELLES",
+  "derniere_cote_utc": "2026-12-14T06:01:31.444736+00:00"
 }
