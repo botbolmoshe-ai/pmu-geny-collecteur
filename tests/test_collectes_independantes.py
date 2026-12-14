@@ -249,6 +249,36 @@ class Collectes(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'IDENTITE_NON_CONCORDANTE'):
                 gp.historique('fiche', self.link, self.now)
 
+    def test_disqualifications_explicites_des_deux_cas_du_pilote(self):
+        for ident, nom, total, course_id, jour, etat, incident, classement in (
+            (2816880, 'Love To Run', 28, 1582327, '2025-07-07',
+             'ARRIVEE_DEFINITIVE_EN_ATTENTE_VALIDATION', 'DISQUALIFIE_POTEAU_GALOP', 'Dpg'),
+            (2812220, 'Lutteur du Rieu', 21, 1565131, '2025-04-28',
+             'PARTANT', 'DISQUALIFIE_ALLURES_IRREGULIERES', 'Dai'),
+        ):
+            with self.subTest(cheval=nom):
+                cheval = {'id': ident, 'nom': nom}
+                def sortie(j, statut, rang, incident=None):
+                    date = jour if j == course_id else f'2025-05-{j:02d}'
+                    return {'cheval': cheval, 'etatParticipation': 'PARTANT', 'rang': rang,
+                            'incident': incident, 'reunion': {'dateReunion': date},
+                            'hippodrome': {'nom': 'Exemple'}, 'course': {
+                                'id': j, 'nomPrix': f'Prix {j}', 'etatCourse': statut,
+                                'dateHeureCourse': date + 'T12:15:00', 'specialite': 'ATTELE',
+                                'distance': 2700}}
+                lignes = [sortie(j, 'ARRIVEE_DEFINITIVE', 2) for j in range(1, total)]
+                disqualification = sortie(course_id, etat, 0, incident)
+                lignes.append(disqualification)
+                payload = {'cheval': cheval, 'performances': lignes, 'nbPerformances': total}
+                with patch.object(gp, 'requetes', return_value=[([], payload)]):
+                    capture = gp.historique('fiche', {'id': ident, 'nom': nom, 'url_geny': 'test'}, self.now)
+                    self.assertEqual(gp.classifier(capture)[0], 'COMPLET')
+                    self.assertEqual(capture['nombre_extrait'], total)
+                    self.assertEqual(capture['performances'][-1]['classement'], classement)
+                    disqualification['etatParticipation'] = 'NON_PARTANT'
+                    capture = gp.historique('fiche', {'id': ident, 'nom': nom, 'url_geny': 'test'}, self.now)
+                    self.assertEqual(gp.classifier(capture)[0], 'PARTIEL_HISTORIQUE')
+
     def test_relecture_unique_sans_contourner_une_pause(self):
         h = dict(rapprochement_geny='REPERTOIRE_GENY', motifs_incompletude=['NB_COURSES_DIFFERENT:2/14'])
         self.assertTrue(inc.relecture_incidents_due(h))
