@@ -176988,7 +176988,7 @@
       "nombre_performances": 10,
       "nombre_annonce_geny": 10,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2865760",
         "nom": "Naos de Banville",
@@ -177039,16 +177039,16 @@
       "sync_utc": "2026-12-06T13:15:47.847303+00:00",
       "derniere_course_officielle_utc": "2026-12-06T13:54:00+00:00",
       "format_structure_geny": false,
-      "prochain_essai_utc": "2026-12-14T18:14:08.067261+00:00",
+      "prochain_essai_utc": "2026-12-14T19:06:22.828085+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-14T17:44:08.067280+00:00",
+        "utc": "2026-12-14T18:36:22.828103+00:00",
         "statut": "ACCES_REFUSE_403",
         "motifs": [
           "ACCES_REFUSE_403"
         ],
         "erreur": "ACCES_REFUSE_403",
         "identite_verifiee": false,
-        "diagnostic": "resultats/incremental/2865760/1797270246746569925/resultat.json",
+        "diagnostic": "resultats/incremental/2865760/1797273373888789560/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1702780/partants-pronostics"
       }
     },
@@ -266593,7 +266593,7 @@
     }
   },
   "passage_utc": "2026-12-14T18:36:00.419019+00:00",
-  "maj_utc": "2026-12-14T18:36:08.032368+00:00",
+  "maj_utc": "2026-12-14T18:36:23.126888+00:00",
   "bilan": {
     "chevaux_suivis": 6691,
     "tentatives_collecte": 0,
@@ -268147,23 +268147,26 @@
   "sync_kpi_utc": "2026-12-14T18:10:10.065978+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T18:36:00.419019+00:00",
-    "controle_utc": "2026-12-14T18:36:08.032368+00:00",
+    "controle_utc": "2026-12-14T18:36:23.126888+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 2,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "script": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 2,
+    "duree_acces_geny_secondes": 8.94,
+    "refus_sans_validation": 3,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -268171,7 +268174,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 10,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-14T18:56:22.827977+00:00",
     "statut_acquisition": "AUCUNE_TENTATIVE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -268572,5 +268575,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-14T18:56:22.827977+00:00"
 }
