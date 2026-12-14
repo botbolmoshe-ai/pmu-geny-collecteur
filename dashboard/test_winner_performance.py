@@ -37,7 +37,6 @@ class WinnerPerformanceTests(TestCase):
         self.assertEqual(winner_metrics(rows, 'Direct'), {'n': 1, 'first': 0, 'top3': 1})
         self.assertEqual(winner_metrics(rows, 'Cotes'), {'n': 1, 'first': 1, 'top3': 1})
         self.assertEqual(winner_metrics(rows, 'ML')['n'], 0)
-        self.assertEqual(winner_metrics(rows, 'Hybride')['n'], 0)
         self.assertEqual(common(rows, ['Direct', 'Cotes']), rows)
         self.assertFalse(evaluate([result, result], *args, now=now))
         result['État de l’arrivée PMU'] = 'ARRIVEE_PROVISOIRE'

@@ -74,20 +74,6 @@ def evaluate(rows, scores):
 
 
 
-def evaluate_hybrid(rows, direct_scores, ml_scores):
-    """Combiner les deux rangs à poids égaux sur le même relevé."""
-    grouped = defaultdict(list)
-    for index, row in enumerate(rows):
-        grouped[row['course']].append(index)
-    combined = np.zeros(len(rows))
-    for indices in grouped.values():
-        for scores in (direct_scores, ml_scores):
-            ranked = sorted(indices, key=lambda index: (-scores[index], rows[index]['numero']))
-            for rank, index in enumerate(ranked):
-                combined[index] -= rank
-    return evaluate(rows, combined)
-
-
 def modeles():
     """Même définition déterministe pour l'évaluation et l'apprentissage actif."""
     return {
@@ -124,15 +110,6 @@ def tester_profils_ml(model, train, validation, test):
     reference = clone(model).fit(matrix(train + validation, base_fields), y_fit)
     base_scores = reference.predict_proba(matrix(test, base_fields))[:, 1]
     base = evaluate(test, base_scores)
-    par_course = defaultdict(list)
-    for i, row in enumerate(test):
-        par_course[row['course']].append(i)
-    indices = [i for group in par_course.values()
-               if len(group) >= 3 and all(numeric(test[j]['features'].get('pmu_score_direct')) is not None
-                                          for j in group) for i in group]
-    rows_h = [test[i] for i in indices]
-    direct_h = [numeric(row['features']['pmu_score_direct']) for row in rows_h]
-    base_h = evaluate_hybrid(rows_h, direct_h, base_scores[indices]) if indices else None
     variantes = {}
     for champs in [(champ,) for champ in SIGNAUX_PROFILS] + [SIGNAUX_PROFILS]:
         nom = '+'.join(champs)
@@ -146,14 +123,8 @@ def tester_profils_ml(model, train, validation, test):
         mesure = evaluate(test, scores)
         variantes[nom] = {'statut': 'EVALUE', 'avec': mesure,
                           'ecart': paired_interval(mesure['hits_par_course'], base['hits_par_course'])}
-        if base_h:
-            hybride = evaluate_hybrid(rows_h, direct_h, scores[indices])
-            variantes[nom]['hybride_forme_pmu'] = {
-                'avec': hybride, 'ecart': paired_interval(hybride['hits_par_course'], base_h['hits_par_course'])}
     return {'statut': 'EXPERIMENTAL', 'couverture': couverture, 'sans': base,
-            'hybride_forme_pmu_sans': base_h, 'variantes': variantes,
-            'champs_reference': base_fields, 'promotion_production': False,
-            'limite_hybride': 'Forme PMU capturee, pas le Direct contextualise publie.'}
+            'variantes': variantes, 'champs_reference': base_fields, 'promotion_production': False}
 
 
 def tester_profils_direct(cache, test):
@@ -406,15 +377,11 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
     comparable_ids = {course for course, rows in by_course.items()
                       if all(numeric(r['features'].get('pmu_score_direct')) is not None for r in rows)}
     if comparable_ids:
-        comparable = [(row, score) for row, score in zip(test, scores) if row['course'] in comparable_ids]
-        rows, ml_scores = zip(*comparable)
+        rows = [row for row in test if row['course'] in comparable_ids]
         direct_scores = [numeric(r['features']['pmu_score_direct']) for r in rows]
         direct = report['test_forme_pmu_capture'] = evaluate(rows, direct_scores)
-        hybrid = report['test_hybride_rangs_egaux'] = evaluate_hybrid(rows, direct_scores, ml_scores)
         ml_hits = report['test_ml']['hits_par_course']
         report['ecart_ml_forme_capture'] = paired_interval(ml_hits, direct['hits_par_course'])
-        report['ecart_hybride_forme_capture'] = paired_interval(hybrid['hits_par_course'], direct['hits_par_course'])
-        report['ecart_hybride_ml'] = paired_interval(hybrid['hits_par_course'], ml_hits)
         report['test_comparable_par_discipline'] = {}
         for label, discipline in (('attelé', 0), ('monté', 1)):
             courses = {row['course'] for row in rows if row['features'].get('discipline_montee') == discipline}
@@ -422,7 +389,7 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
                 report['test_comparable_par_discipline'][label] = {
                     name: summary({course: hits[course] for course in sorted(courses)})
                     for name, hits in [('forme_capture', direct['hits_par_course']),
-                                       ('ml', ml_hits), ('hybride', hybrid['hits_par_course'])]
+                                       ('ml', ml_hits)]
                 }
     from .echeances_production import instant, lire
     from .performance_prospective import retrouver

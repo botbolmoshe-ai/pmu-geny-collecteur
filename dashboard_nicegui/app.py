@@ -100,7 +100,7 @@ def group_courses(rows, day, hip):
     return dict(sorted(groups.items(), key=lambda item: departure(item[1][0]) or datetime.max.replace(tzinfo=UTC)))
 
 def top(rows, method):
-    for prefix in {'Direct': ['TOP3 direct'], 'ML': ['ML'], 'Cotes': ['Cotes'], 'Hybride': ['TOP3 hybride', 'TOP3 Hybride', 'Hybride']}[method]:
+    for prefix in {'Direct': ['TOP3 direct'], 'ML': ['ML'], 'Cotes': ['Cotes']}[method]:
         picks = [r for r in rows if str(r.get(prefix+' · Sélection', '')).upper() == 'OUI']
         try:
             ranks = [int(r[prefix+' · Rang']) for r in picks]
@@ -140,7 +140,7 @@ async def index():
             pwd.on('keydown.enter', login)
         return
     state = {'page': 'Accueil', 'day': datetime.now(PARIS).date().isoformat(), 'hip': 'Tous', 'race': None, 'perf_days': '30', 'perf_hip': 'Tous', 'perf_jalon': 'Tous', 'perf_scope': 'Commun disponible'}
-    methods = ('Direct','ML','Hybride','Cotes')
+    methods = ('Direct','ML','Cotes')
     with ui.header().classes('items-center justify-between bg-slate-900 text-white'):
         ui.button(icon='menu', on_click=lambda: drawer.toggle()).props('flat color=white')
         ui.label('PMU Intelligence').classes('text-xl font-bold')
@@ -277,16 +277,14 @@ async def index():
                     ui.select({'7':'7 jours','30':'30 jours','60':'60 jours','90':'90 jours','365':'365 jours'}, value=state['perf_days'], label='Période', on_change=lambda e: perf_change('perf_days', e)).classes('w-36')
                     ui.select(all_hips, value=state['perf_hip'], label='Hippodrome performance', on_change=lambda e: perf_change('perf_hip', e)).classes('min-w-40 grow')
                     ui.select(['Tous','H-3','H-2'], value=state['perf_jalon'], label='Jalon Direct/ML', on_change=lambda e: perf_change('perf_jalon', e)).classes('w-36')
-                    ui.select(['Commun disponible','Commun 4 modèles','Individuel'], value=state['perf_scope'], label='Comparaison', on_change=lambda e: perf_change('perf_scope', e)).classes('min-w-48')
+                    ui.select(['Commun disponible','Commun 3 méthodes','Individuel'], value=state['perf_scope'], label='Comparaison', on_change=lambda e: perf_change('perf_scope', e)).classes('min-w-48')
                 eligible = evaluate(data[TABS[1]], rows, start.isoformat(), end.isoformat(), state['perf_hip'], state['perf_jalon'])
                 available = [m for m in METHODS if any(m in r for r in eligible)]
                 scope = state['perf_scope']
-                compared = list(METHODS) if scope == 'Commun 4 modèles' else available
+                compared = list(METHODS) if scope == 'Commun 3 méthodes' else available
                 sample = common(eligible, compared) if compared and scope != 'Individuel' else eligible
                 ui.label(f'{len(eligible)} courses évaluées · {len(sample)} dans le périmètre affiché · {", ".join(compared) or "aucun modèle disponible"}').classes('text-sm')
-                if not any('Hybride' in r for r in eligible):
-                    ui.label('Hybride : aucune prévision certifiée publiée. Pas de score reconstitué après course.').classes('text-amber-800')
-                colors = {'Cotes':'#64748b','Direct':'#2563eb','ML':'#059669','Hybride':'#9333ea'}
+                colors = {'Cotes':'#64748b','Direct':'#2563eb','ML':'#059669'}
                 with ui.row().classes('w-full gap-3'):
                     for m in METHODS:
                         k = metrics(sample,m)

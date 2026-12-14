@@ -5,7 +5,7 @@ from statistics import median
 
 from .cotes_v19 import cote_valide
 from .echeances_production import PHASES, PHASES_LECTURE, STATUTS_PUBLIES, filtre_evaluation, identite_course, instant
-from .statistiques_predictions import paired_interval, summary, top3_hybride
+from .statistiques_predictions import paired_interval, summary
 from .liaison_chevaux_v22 import nom_normalise
 from .maturite_ml import CANDIDATE, CRITERIA, candidate_path, comparisons, coverage, prospective, thresholds
 from .ml_v19 import ACTIVE_FEATURES, dataset, load, numeric
@@ -80,17 +80,15 @@ def bilan_paires(paires, gauche='direct', droite='ml'):
 def bilan_vincennes(paires, cohortes_ipr):
     vincennes = [p for p in paires if 'VINCENNES' in (p['hippodrome'] or '').upper()
                  and p['discipline'] == 'TROT_ATTELE']
-    marche = [{**p, 'hybride_rejoue': top3_hybride(p['direct'], p['ml'])}
-              for p in vincennes if p['marche']]
+    marche = [p for p in vincennes if p['marche']]
     depart = [p for p in vincennes if p['forme_depart']]
     cles = {p['course'] for p in vincennes}
     return {
         'paires_direct_ml': len(vincennes),
         'comparatif_marche': {
             'courses': len(marche),
-            'hybride': 'REJEU_RANGS_EGAUX_SUR_VERSIONS_PUBLIEES',
             'methodes': {m: bilan_paires(marche, 'marche', m)
-                         for m in ('direct', 'ml', 'hybride_rejoue')},
+                         for m in ('direct', 'ml')},
         },
         'forme_depart': bilan_paires(depart, 'direct', 'forme_depart'),
         'ipr': {version: bilan_paires([p for p in cohortes if p['course'] in cles], 'direct', 'ipr')

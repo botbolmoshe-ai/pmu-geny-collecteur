@@ -11,7 +11,7 @@ from .audit_ml import groupes
 from .cycle_ml_actif import modele_actif
 from .criteres_ml import CANDIDATS
 from .echeances_production import PARIS, instant
-from .experience_ml import evaluate, evaluate_hybrid, matrix, paired_interval, summary
+from .experience_ml import evaluate, matrix, paired_interval, summary
 from .liaison_chevaux_v22 import nom_normalise
 from .ml_v19 import ACTIVE_FEATURES, CHRONO_RESEARCH, FERRURE_RESEARCH, dataset, load, numeric
 from .profils_partants import SIGNAUX_PROFILS
@@ -271,16 +271,9 @@ def rejeu(cache, arrete, publications, rankers=(), *, debut_test_final=None):
             if nom == 'actif_reentraine':
                 indices = [(i, r) for i, r in enumerate(t) if r['course'] in forme_disponible]
                 if indices:
-                    ix, rows = zip(*indices)
+                    _, rows = zip(*indices)
                     forme = [numeric(r['features']['pmu_score_direct']) for r in rows]
                     evaluations['forme_pmu_capture'].update(evaluate(rows, forme)['selections'])
-                    evaluations['hybride_forme_capture'].update(evaluate_hybrid(rows, forme, scores[list(ix)])['selections'])
-                indices = [(i, r) for i, r in enumerate(t) if r['course'] in direct]
-                if indices:
-                    ix, rows = zip(*indices)
-                    valeurs = [-direct[r['course']][1]['direct'].index(r['numero']) for r in rows]
-                    evaluations['hybride_direct_publie'].update(
-                        evaluate_hybrid(rows, valeurs, scores[list(ix)])['selections'])
         for cle, (_, p) in direct.items():
             for famille in ('tandem', 'ferrure', 'combine'):
                 selection, couverts = reclasser_direct(p, courses[cle]['lignes'], famille)

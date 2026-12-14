@@ -115,23 +115,11 @@ def table(rows,fields=None):
         df=df[[c for c in fields if c in df.columns]]
     st.dataframe(df,hide_index=True,use_container_width=True)
 
-def top(rows,method):
-    if method!="hybride":
-        return selected(rows,method)
-    # Only use a published, complete selection. Never synthesize a model.
-    for prefix in ("TOP3 hybride","TOP3 Hybride","Hybride"):
-        picks=[r for r in rows if str(r.get(prefix+" · Sélection","")).upper()=="OUI"]
-        ranks=[number(r.get(prefix+" · Rang")) for r in picks]
-        nums=[number(r.get("N°")) for r in picks]
-        if len(picks)==3 and set(ranks)=={1,2,3} and None not in nums and len(set(nums))==3 and all(r.get("Non-partant (NP)")=="PARTANT" for r in picks):
-            return sorted(picks,key=lambda r:number(r[prefix+" · Rang"]))
-    return []
-
 def race_label(key):
     r=groups[key][0]
     return " · ".join([departure_label(r), *[str(r.get(k) or "—") for k in ["Course R/C","Hippodrome","Course · Nom PMU"]]])
 
-methods={"Direct":"direct","ML":"ml","Hybride":"hybride","Cotes":"cotes"}
+methods={"Direct":"direct","ML":"ml","Cotes":"cotes"}
 
 def open_predictions(race_key):
     st.session_state["navigation_page"]="Prévisions"
@@ -174,7 +162,7 @@ def render_programme():
                 left,main,action=st.columns([1,4,2],vertical_alignment="center")
                 left.markdown("**"+departure_label(first)+"**")
                 main.text(str(first.get("Course R/C") or "—")+" — "+str(first.get("Course · Nom PMU") or "—"))
-                labels=[label for label,m in methods.items() if top(rows,m)]
+                labels=[label for label,m in methods.items() if selected(rows,m)]
                 main.caption("Prévisions : "+(", ".join(labels) if labels else "non disponibles"))
                 if key==next_key:
                     main.caption("Prochain départ prévu")
@@ -194,7 +182,7 @@ if page=="Accueil":
     st.subheader("Prévisions publiées")
     a,b=st.columns(2)
     for i,(label,m) in enumerate(methods.items()):
-        (a if i%2==0 else b).metric("Top 3 "+label,f"{sum(bool(top(r,m)) for r in groups.values())}/{len(groups)}")
+        (a if i%2==0 else b).metric("Top 3 "+label,f"{sum(bool(selected(r,m)) for r in groups.values())}/{len(groups)}")
     render_programme()
 elif page in ("Courses","Prévisions"):
     st.header(page)
@@ -216,7 +204,7 @@ elif page in ("Courses","Prévisions"):
         st.caption(" · ".join(str(first.get(c) or "—") for c in ["Discipline","Distance (m)","Course · Catégorie PMU","Course · Mode de départ"]))
         a,b=st.columns(2)
         for i,(label,m) in enumerate(methods.items()):
-            picks=top(rows,m)
+            picks=selected(rows,m)
             with (a if i%2==0 else b):
                 with st.container(border=True):
                     st.caption("TOP 3 "+label)
@@ -258,7 +246,7 @@ elif page=="Performance":
             fig.update_xaxes(tickformat="%d/%m/%Y",hoverformat="%d/%m/%Y")
             st.plotly_chart(fig,use_container_width=True)
         else: st.info("Aucune comparaison vérifiable.")
-    st.caption("Hybride et cotes : comparaison non intégrée à cette version, en attente de validation des preuves archivées.")
+    st.caption("Cotes : comparaison non intégrée à cette version, en attente de validation des preuves archivées.")
 elif page=="Cracks & potentiels":
     st.header(page)
     profiles=st.multiselect("Profils",list(PALETTE),default=list(PALETTE))

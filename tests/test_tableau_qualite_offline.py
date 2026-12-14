@@ -93,4 +93,4 @@ class TableauQualiteTests(unittest.TestCase):
                              sheets_courses=courses, sheets_results=[result])
         rows = {r[1]: r for r in report[1:]}
         self.assertEqual(rows['Direct · Vainqueur classé 1er'][2:5:2], [1.0, 1])
-        self.assertEqual(rows['Hybride · Vainqueur classé 1er'][2:5:2], ['', 0])
+        self.assertEqual(rows['Cotes · Vainqueur classé 1er'][2:5:2], ['', 0])
