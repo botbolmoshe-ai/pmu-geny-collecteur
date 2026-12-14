@@ -21,6 +21,18 @@ class CorrectionsV205(unittest.TestCase):
         tier,raison,meta=niveau(self.course(1,allocation=21000),{},'HIPPODROME DE REIMS',12)
         self.assertEqual((tier,raison),('P2','HIPPODROME_MAJEUR_P2'))
         self.assertEqual(meta['hippodrome_normalise'],'reims')
+    def test_alias_pmu_attele_respectent_les_seuils_p2(self):
+        for hip in ('HIPPODROME DU MANS', 'HIPPODROME DU CROISE LAROCHE',
+                    'HIPPODROME DE CAGNES/MER'):
+            with self.subTest(hip=hip):
+                self.assertEqual(niveau(self.course(1), {}, hip, 14)[0], 'P2')
+                self.assertEqual(niveau(self.course(1, allocation=6000), {}, hip, 14)[:2],
+                                 (None, 'ALLOCATION_INFERIEURE_SEUIL_P2'))
+                self.assertEqual(niveau(self.course(1), {}, hip, 7)[:2],
+                                 (None, 'EFFECTIF_INSUFFISANT_P2'))
+                montee = {**self.course(1), 'specialite': 'TROT_MONTE'}
+                self.assertEqual(niveau(montee, {}, hip, 14)[0], None)
+
     def test_lyon_sites_distincts(self):
         self.assertEqual(normaliser_hippodrome('Hippodrome de Lyon-Parilly'),'lyon parilly')
         self.assertEqual(normaliser_hippodrome('Hippodrome de Lyon-La Soie'),'lyon la soie')

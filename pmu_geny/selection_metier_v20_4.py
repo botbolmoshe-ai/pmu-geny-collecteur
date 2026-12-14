@@ -17,6 +17,12 @@ HIPPODROMES_P2 = frozenset({
     'angers', 'bordeaux le bouscat', 'meslay du maine', 'pontchateau',
     'la capelle', 'le croise laroche', 'saint malo', 'vichy',
 })
+# Formes PMU après suppression du préfixe, limitées au classement métier P2.
+ALIAS_P2_ATTELE = {
+    'mans': 'le mans',
+    'croise laroche': 'le croise laroche',
+    'cagnes mer': 'cagnes sur mer',
+}
 ALLOCATION_P1_EUR = 40000
 ALLOCATION_MIN_P2_EUR = 12000
 PARTANTS_MIN_P2 = 8
@@ -90,7 +96,8 @@ def niveau(course,reunion,hippodrome,nombre_partants):
         return None,reason,meta
     if hp=='vincennes' or groupe or allocation is not None and allocation>=ALLOCATION_P1_EUR:
         return 'P1','VINCENNES' if hp=='vincennes' else 'GROUPE' if groupe else 'ALLOCATION_ELEVEE',meta
-    if hp not in HIPPODROMES_P2:
+    hippodrome_p2 = ALIAS_P2_ATTELE.get(hp, hp) if discipline == 'TROT_ATTELE' else hp
+    if hippodrome_p2 not in HIPPODROMES_P2:
         return None,'HIPPODROME_HORS_SELECTION',meta
     if nombre_partants < PARTANTS_MIN_P2:return None,'EFFECTIF_INSUFFISANT_P2',meta
     if allocation is not None and allocation<ALLOCATION_MIN_P2_EUR:
