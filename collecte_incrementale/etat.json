@@ -193467,7 +193467,7 @@
     },
     "2747773": {
       "nom": "JUST RAPID",
-      "sync": "OK",
+      "sync": "A_FAIRE",
       "numero": "5",
       "engagement": "2026-12-15_R3C4",
       "vu_utc": "2026-12-14T07:06:06.356523+00:00",
@@ -193480,7 +193480,7 @@
       "depart_a_venir_utc": "2026-12-15T11:51:00+00:00",
       "premier_depart_reunion_utc": "2026-12-15T10:12:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "PARTIEL_HISTORIQUE",
       "erreur": "",
       "dernier_echec_collecte": {
         "utc": "2026-12-05T06:17:31.003640+00:00",
@@ -193504,7 +193504,7 @@
       "derniere_verification_utc": "2026-12-05T12:51:02.769476+00:00",
       "prochaine_verification_utc": "2026-12-06T12:51:02.769476+00:00",
       "nombre_performances": 63,
-      "nombre_annonce_geny": 63,
+      "nombre_annonce_geny": 64,
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-11",
       "sync_details": {
@@ -193537,7 +193537,13 @@
         "champs": []
       },
       "derniere_course_officielle_utc": "2026-12-06T15:30:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 62,
+      "prochain_essai_utc": "2026-12-14T13:24:28.003757+00:00",
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:62/64"
+      ]
     },
     "2724783": {
       "nom": "JACKPOT DE NILREM",
@@ -257047,13 +257053,13 @@
     }
   },
   "passage_utc": "2026-12-14T07:06:06.356523+00:00",
-  "maj_utc": "2026-12-14T07:24:23.589322+00:00",
+  "maj_utc": "2026-12-14T07:24:28.040448+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 45,
     "captures_validees": 6,
-    "captures_partielles": 10,
-    "collectes_rejetees": 29,
+    "captures_partielles": 11,
+    "collectes_rejetees": 28,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5969
   },
@@ -258146,21 +258152,21 @@
   "sync_kpi_utc": "2026-12-14T06:14:05.663539+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:06:06.356523+00:00",
-    "controle_utc": "2026-12-14T07:24:23.589322+00:00",
+    "controle_utc": "2026-12-14T07:24:28.040448+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 45,
+    "requetes_http_geny": 46,
     "requetes_geny_par_ressource": {
-      "document": 45
+      "document": 46
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 662.38,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 41.23,
+    "duree_acces_geny_secondes": 42.72,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 19.69,
+    "carrieres_validees_par_heure_cycle": 19.61,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
