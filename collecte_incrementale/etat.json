@@ -249904,7 +249904,7 @@
     },
     "2735370": {
       "nom": "JASMIN BLEU",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "7",
       "engagement": "2026-12-14_R4C1",
       "vu_utc": "2026-12-14T15:35:53.527180+00:00",
@@ -249915,9 +249915,9 @@
       "format_structure_geny": false,
       "derniere_performance_date": "2026-11-21",
       "nombre_performances": 74,
-      "nombre_annonce_geny": 74,
+      "nombre_annonce_geny": 75,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "PARTIEL_HISTORIQUE",
       "geny": {
         "id": "2735370",
         "nom": "Jasmin Bleu",
@@ -249931,7 +249931,13 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "depart_a_venir_utc": "2026-12-14T15:52:00+00:00",
       "premier_depart_reunion_utc": "2026-12-14T15:52:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 74,
+      "prochain_essai_utc": "2026-12-14T21:36:54.936810+00:00",
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:74/75"
+      ]
     },
     "2720190": {
       "nom": "JAZZY JOSSELYN",
@@ -265531,18 +265537,18 @@
     }
   },
   "passage_utc": "2026-12-14T15:35:53.527180+00:00",
-  "maj_utc": "2026-12-14T15:36:50.874058+00:00",
+  "maj_utc": "2026-12-14T15:36:55.252269+00:00",
   "bilan": {
     "chevaux_suivis": 6645,
     "tentatives_collecte": 0,
     "captures_validees": 0,
-    "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "captures_partielles": 1,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 6084
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 105,
@@ -267524,17 +267530,19 @@
   "sync_kpi_utc": "2026-12-14T14:55:18.611536+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T15:35:53.527180+00:00",
-    "controle_utc": "2026-12-14T15:36:50.874058+00:00",
+    "controle_utc": "2026-12-14T15:36:55.252269+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 1,
+    "requetes_geny_par_ressource": {
+      "document": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 51.74,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 0.79,
     "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
