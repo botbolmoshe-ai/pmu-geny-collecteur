@@ -449,7 +449,7 @@
       },
       "statut_snapshot_ml": "CAPTURE_PMU",
       "statut_ml": "ML_EXPERIMENTAL_CALCULE",
-      "erreur_meteo": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+      "erreur_meteo": "ValueError: Géocodage hippodrome non univoque : HIPPODROME DU CROISE LAROCHE (0 correspondances)"
     },
     "R4C4": {
       "identifiant_geny": null,
@@ -605,7 +605,7 @@
       },
       "statut_snapshot_ml": "CAPTURE_PMU",
       "statut_ml": "ML_EXPERIMENTAL_CALCULE",
-      "erreur_meteo": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+      "erreur_meteo": "ValueError: Géocodage hippodrome non univoque : HIPPODROME DE CAGNES/MER (0 correspondances)"
     },
     "R4C8": {
       "identifiant_geny": null,
@@ -636,10 +636,10 @@
   },
   "alertes": [],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-14T15:46:02.414874+00:00",
+  "dernier_controle_pmu": "2026-12-14T16:31:25.027537+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-14",
-    "horodatage_utc": "2026-12-14T15:46:02.414874+00:00",
+    "horodatage_utc": "2026-12-14T16:31:25.027537+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/14122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 28,
@@ -1714,9 +1714,13 @@
         "date": "2026-12-14",
         "hippodrome": "HIPPODROME DU CROISE LAROCHE",
         "depart": "2026-12-14T16:34:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          4,
+          10,
+          3
+        ],
         "priorite_metier": "P2",
         "motif_selection": "HIPPODROME_MAJEUR_P2",
         "allocation_eur": 18000,
@@ -1742,10 +1746,14 @@
         "code": "R3C2",
         "date": "2026-12-14",
         "hippodrome": "HIPPODROME DU CROISE LAROCHE",
-        "depart": "2026-12-14T17:09:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "depart": "2026-12-14T17:10:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          7,
+          8,
+          2
+        ],
         "priorite_metier": "P2",
         "motif_selection": "HIPPODROME_MAJEUR_P2",
         "allocation_eur": 21000,
@@ -1772,7 +1780,7 @@
         "date": "2026-12-14",
         "hippodrome": "HIPPODROME DU CROISE LAROCHE",
         "depart": "2026-12-14T17:44:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P2",
@@ -1946,9 +1954,13 @@
         "date": "2026-12-14",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-14T16:52:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          2,
+          10,
+          7
+        ],
         "priorite_metier": "P2",
         "motif_selection": "HIPPODROME_MAJEUR_P2",
         "allocation_eur": 33000,
@@ -1975,7 +1987,7 @@
         "date": "2026-12-14",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-14T17:27:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "DEPART_CONFIRME",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P2",
@@ -2646,13 +2658,17 @@
         "hippodrome": "HIPPODROME DU CROISE LAROCHE",
         "nom": "PRIX DE L'HIVER",
         "depart": "2026-12-14T16:34:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 14,
         "num_reunion": 3,
         "num_course": 1,
         "distance_m": 2700,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          4,
+          10,
+          3
+        ],
         "parametres_pmu": {
           "distance": 2700,
           "discipline": "ATTELE",
@@ -2674,14 +2690,18 @@
         "code": "R3C2",
         "hippodrome": "HIPPODROME DU CROISE LAROCHE",
         "nom": "PRIX DU MONT DES CATS",
-        "depart": "2026-12-14T17:09:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "depart": "2026-12-14T17:10:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 15,
         "num_reunion": 3,
         "num_course": 2,
         "distance_m": 2700,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          7,
+          8,
+          2
+        ],
         "parametres_pmu": {
           "distance": 2700,
           "discipline": "ATTELE",
@@ -2704,7 +2724,7 @@
         "hippodrome": "HIPPODROME DU CROISE LAROCHE",
         "nom": "PRIX DU MONT CASSEL",
         "depart": "2026-12-14T17:44:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 16,
         "num_reunion": 3,
         "num_course": 3,
@@ -2820,13 +2840,17 @@
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "nom": "PRIX VELINOTTE",
         "depart": "2026-12-14T16:52:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 10,
         "num_reunion": 4,
         "num_course": 1,
         "distance_m": 2925,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          2,
+          10,
+          7
+        ],
         "parametres_pmu": {
           "distance": 2925,
           "discipline": "ATTELE",
@@ -2849,7 +2873,7 @@
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "nom": "PRIX ICO KIKI",
         "depart": "2026-12-14T17:27:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "DEPART_CONFIRME",
         "nombre_declares": 15,
         "num_reunion": 4,
         "num_course": 2,
@@ -3340,70 +3364,70 @@
       "etat": "À reprendre"
     },
     "2026-12-14_R3C3|Météo": {
-      "utc": "2026-12-14T15:46:12.206689+00:00",
+      "utc": "2026-12-14T16:31:30.353727+00:00",
       "course": "2026-12-14_R3C3",
       "etape": "Météo",
       "motif": "ValueError: Géocodage hippodrome non univoque : HIPPODROME DU CROISE LAROCHE (0 correspondances)",
       "etat": "À reprendre"
     },
     "2026-12-14_R4C3|Météo": {
-      "utc": "2026-12-14T15:46:13.490561+00:00",
+      "utc": "2026-12-14T16:31:32.257304+00:00",
       "course": "2026-12-14_R4C3",
       "etape": "Météo",
       "motif": "ValueError: Géocodage hippodrome non univoque : HIPPODROME DE CAGNES/MER (0 correspondances)",
       "etat": "À reprendre"
     },
     "2026-12-14_R3C4|Météo": {
-      "utc": "2026-12-14T15:46:29.571283+00:00",
+      "utc": "2026-12-14T16:31:33.923386+00:00",
       "course": "2026-12-14_R3C4",
       "etape": "Météo",
-      "motif": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
+      "motif": "ValueError: Géocodage hippodrome non univoque : HIPPODROME DU CROISE LAROCHE (0 correspondances)",
       "etat": "À reprendre"
     },
     "2026-12-14_R4C4|Météo": {
-      "utc": "2026-12-14T15:46:31.024393+00:00",
+      "utc": "2026-12-14T16:31:35.566231+00:00",
       "course": "2026-12-14_R4C4",
       "etape": "Météo",
       "motif": "ValueError: Géocodage hippodrome non univoque : HIPPODROME DE CAGNES/MER (0 correspondances)",
       "etat": "À reprendre"
     },
     "2026-12-14_R3C5|Météo": {
-      "utc": "2026-12-14T15:46:32.537950+00:00",
+      "utc": "2026-12-14T16:31:37.229600+00:00",
       "course": "2026-12-14_R3C5",
       "etape": "Météo",
       "motif": "ValueError: Géocodage hippodrome non univoque : HIPPODROME DU CROISE LAROCHE (0 correspondances)",
       "etat": "À reprendre"
     },
     "2026-12-14_R4C5|Météo": {
-      "utc": "2026-12-14T15:46:33.977055+00:00",
+      "utc": "2026-12-14T16:31:38.896187+00:00",
       "course": "2026-12-14_R4C5",
       "etape": "Météo",
       "motif": "ValueError: Géocodage hippodrome non univoque : HIPPODROME DE CAGNES/MER (0 correspondances)",
       "etat": "À reprendre"
     },
     "2026-12-14_R4C6|Météo": {
-      "utc": "2026-12-14T15:46:35.466853+00:00",
+      "utc": "2026-12-14T16:31:40.527737+00:00",
       "course": "2026-12-14_R4C6",
       "etape": "Météo",
       "motif": "ValueError: Géocodage hippodrome non univoque : HIPPODROME DE CAGNES/MER (0 correspondances)",
       "etat": "À reprendre"
     },
     "2026-12-14_R3C7|Météo": {
-      "utc": "2026-12-14T15:46:36.950975+00:00",
+      "utc": "2026-12-14T16:31:42.177717+00:00",
       "course": "2026-12-14_R3C7",
       "etape": "Météo",
       "motif": "ValueError: Géocodage hippodrome non univoque : HIPPODROME DU CROISE LAROCHE (0 correspondances)",
       "etat": "À reprendre"
     },
     "2026-12-14_R4C7|Météo": {
-      "utc": "2026-12-14T15:46:53.097829+00:00",
+      "utc": "2026-12-14T16:31:43.817032+00:00",
       "course": "2026-12-14_R4C7",
       "etape": "Météo",
-      "motif": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
+      "motif": "ValueError: Géocodage hippodrome non univoque : HIPPODROME DE CAGNES/MER (0 correspondances)",
       "etat": "À reprendre"
     },
     "2026-12-14_R4C8|Météo": {
-      "utc": "2026-12-14T15:46:54.534124+00:00",
+      "utc": "2026-12-14T16:31:45.460239+00:00",
       "course": "2026-12-14_R4C8",
       "etape": "Météo",
       "motif": "ValueError: Géocodage hippodrome non univoque : HIPPODROME DE CAGNES/MER (0 correspondances)",
