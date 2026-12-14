@@ -266260,7 +266260,7 @@
       "nombre_performances": 11,
       "nombre_annonce_geny": 11,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2863608",
         "nom": "Natacha Castel",
@@ -266274,7 +266274,18 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "depart_a_venir_utc": "2026-12-16T13:32:00+00:00",
       "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-15T02:47:25.918640+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T20:47:25.918650+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2863608/1797281245406619514/resultat.json"
+      }
     },
     "2866203": {
       "nom": "NOBLESSE",
@@ -267371,7 +267382,7 @@
     }
   },
   "passage_utc": "2026-12-14T20:35:54.464570+00:00",
-  "maj_utc": "2026-12-14T20:47:21.488422+00:00",
+  "maj_utc": "2026-12-14T20:47:25.959694+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 28,
@@ -268673,22 +268684,22 @@
   "sync_kpi_utc": "2026-12-14T19:42:58.571892+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T20:35:54.464570+00:00",
-    "controle_utc": "2026-12-14T20:47:21.488422+00:00",
+    "controle_utc": "2026-12-14T20:47:25.959694+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
     "premiere_carriere_validee_secondes": 203.84,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 28,
+    "requetes_http_geny": 29,
     "requetes_geny_par_ressource": {
-      "document": 28
+      "document": 29
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 370.27,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 18.13,
+    "duree_acces_geny_secondes": 18.64,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 20.96,
+    "carrieres_validees_par_heure_cycle": 20.82,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
