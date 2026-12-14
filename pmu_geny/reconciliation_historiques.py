@@ -5,11 +5,12 @@ from functools import lru_cache
 import re
 
 from dashboard.trot_analytics.correspondance_geny import AMBIGUE, CHAMP, CONFIRMEE
-from dashboard.trot_analytics.dates import afficher_instant, meme_date_sheets
+from dashboard.trot_analytics.dates import PARIS, afficher_instant, meme_date_sheets
 from .controle_historique import classifier
 from .controle_sync_sheets import cle_sportive
 from .sorties_pmu import CONFIRME
-from .historiques_incrementaux import course_geny_connue, instant, lire
+from .historiques_incrementaux import QUEUE, course_geny_connue, instant, lire
+from .controle_transmission_geny import lire_snapshot
 from .identites_chevaux import (IndexGeny, TentativesGeny, canoniser_ligne,
                                 champs_correspondance_geny, qualifier_observation,
                                 source_identifiant)
@@ -27,6 +28,18 @@ class ReconciliationHistoriques:
         self.now = now or datetime.now(timezone.utc)
         self.index = IndexGeny(cache)
         self.tentatives = TentativesGeny(cache, self.now)
+        self.passages_w02 = defaultdict(list)
+        chevaux = lire_snapshot(cache / QUEUE).get('chevaux')
+        for horse in chevaux.values() if isinstance(chevaux, dict) else ():
+            if not isinstance(horse, dict):
+                continue
+            echec = horse.get('dernier_echec_collecte') or {}
+            stamp = instant(echec.get('utc'))
+            if echec.get('statut') and stamp and stamp <= self.now:
+                key = (horse.get('engagement'), str(horse.get('numero') or ''),
+                       nom_normalise(horse.get('nom')), str(horse.get('id_pmu') or ''))
+                if all(key):
+                    self.passages_w02[key].append((horse, echec, stamp))
         self.course = lru_cache(maxsize=None)(self.course)
         self.historique = lru_cache(maxsize=None)(self.historique)
         self.journal = lire(cache/'etat_persistant.json').get('chevaux', {})
@@ -110,6 +123,21 @@ class ReconciliationHistoriques:
         link, method = self.index.resoudre(name, cid, number, nom_repris=nom_repris,
                                            annee=year, id_pmu=pmu_id)
         ident = link.get('id')
+        observations = self.passages_w02.get((engagement, number, nom_normalise(name), str(pmu_id or '')), ())
+        passage = None
+        if not nom_repris and method != 'NOM_AMBIGU' and len(observations) == 1:
+            horse, echec, controle = observations[0]
+            fiche = horse.get('geny') or {}
+            fiche_id = str(fiche.get('id') or '')
+            if (echec['statut'] == 'AUCUN_DEPART_GENY' and controle.astimezone(PARIS).date().isoformat() == date
+                    and fiche_id == str(horse.get('id') or '')
+                    and (not ident or str(ident) == fiche_id)
+                    and source_identifiant(fiche_id, fiche.get('url_geny')) == 'geny'
+                    and nom_normalise(fiche.get('nom')) == nom_normalise(name)):
+                passage = controle
+                if not ident:
+                    ident, method = fiche_id, 'FICHE_GENY_CONTROLEE_W02'
+                    link = {**fiche, 'preuve': 'Contrôle W02'}
         tentative = self.tentatives.retrouver(engagement, number, name, pmu_id)
         result = champs_correspondance_geny(tentative, pmu_id, ident, method)
         if ident:
@@ -124,6 +152,13 @@ class ReconciliationHistoriques:
             action = ('Contrôler les candidats et le contexte PMU avant la collecte.'
                       if result[CHAMP] == AMBIGUE else
                       'Reprendre la résolution dans la file existante à partir des preuves de course disponibles.')
+        if passage and statut == 'GENY_IDENTIFIE_CARRIERE_MANQUANTE':
+            statut, stamp = 'HISTO_AUCUN_DEPART_GENY', passage.isoformat()
+            action = f'Geny annonçait zéro performance au contrôle W02 du {afficher_instant(stamp)} (Paris).'
+        elif not nom_repris and len(observations) == 1 and statut in (
+                'HISTO_NON_COLLECTE', 'HISTO_PARTIEL_GENY', 'GENY_IDENTIFIE_CARRIERE_MANQUANTE'):
+            _, echec, controle = observations[0]
+            action += f" Dernier contrôle W02 : {echec['statut']} · {afficher_instant(controle)} (Paris)."
         result.update(course_key=key, numero=number, historique_statut=statut,
                       historique_nb_courses_datees=count, historique_maj_utc=stamp,
                       _note_correspondance_geny='\n'.join(filter(None, (reason, action))))

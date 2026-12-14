@@ -27,6 +27,7 @@ def libelle_historique(value):
     if str(value or '').startswith('HISTO_OK'):
         return 'Carrière validée et publiée'
     return {
+        'HISTO_AUCUN_DEPART_GENY': 'Zéro performance déclarée par Geny',
         'HISTO_PARTIEL_GENY': 'Historique partiel',
         'HISTO_PUBLICATION_EN_ATTENTE': 'Publication en attente',
         'GENY_IDENTIFIE_CARRIERE_MANQUANTE': 'Carrière à collecter',

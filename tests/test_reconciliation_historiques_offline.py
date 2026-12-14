@@ -44,6 +44,36 @@ class ReconciliationTests(unittest.TestCase):
                'cle_performance': f'{ident}|2026-11-13|VINCENNES', 'date_course_historique': perf['date']}
         return {**row, **{field: value for field, value in perf.items() if field != 'date'}}
 
+    def test_zero_depart_w02_ne_devient_pas_un_historique_invente(self):
+        day = '2026-11-27'
+        ident = '2911165'
+        ecrire(self.cache / 'partants_actuels' / f'{day}_R5C1.json', {
+            'chevaux': {'1': {'nom': 'Obiwan Dry', 'id_pmu': 'PMU-OBIWAN'}},
+        })
+        queue = self.cache / 'collecte_incrementale/etat.json'
+        horse = {'nom': 'Obiwan Dry', 'id_pmu': 'PMU-OBIWAN', 'id': ident,
+                 'numero': '1', 'engagement': f'{day}_R5C1',
+                 'geny': {'id': ident, 'nom': 'Obiwan Dry', 'url_geny': f'https://www.geny.com/cheval/{ident}'},
+                 'dernier_echec_collecte': {'statut': 'AUCUN_DEPART_GENY', 'utc': day + 'T09:00:00+00:00'}}
+        ecrire(queue, {'chevaux': {ident: horse}})
+        row = {'course_key': f'{day}|NANTES|R5C1', 'numero': '1', 'cheval': 'OBIWAN DRY'}
+        before = queue.read_bytes()
+        moteur = ReconciliationHistoriques(self.cache, [], now=NOW)
+        result = moteur.diagnostiquer(row)
+        self.assertEqual(result[CHAMP], CONFIRMEE)
+        self.assertEqual(result['historique_statut'], 'HISTO_AUCUN_DEPART_GENY')
+        self.assertEqual(result['historique_nb_courses_datees'], 0)
+        self.assertEqual(queue.read_bytes(), before)
+        self.assertNotEqual(moteur.diagnostiquer(row, nom_repris=True)['historique_statut'],
+                            'HISTO_AUCUN_DEPART_GENY')
+        perf = self.capture(ident, 'Obiwan Dry')
+        self.assertTrue(ReconciliationHistoriques(self.cache, [perf], now=NOW)
+                        .diagnostiquer(row)['historique_statut'].startswith('HISTO_OK'))
+        horse['dernier_echec_collecte']['statut'] = 'ACCES_REFUSE_403'
+        ecrire(queue, {'chevaux': {ident: horse}})
+        self.assertNotEqual(ReconciliationHistoriques(self.cache, [], now=NOW)
+                            .diagnostiquer(row)['historique_statut'], 'HISTO_AUCUN_DEPART_GENY')
+
     def test_deux_captures_posterieures_et_identite_de_course_du_troisieme_cas(self):
         rows = [self.capture('2802343', 'Lovely Jenilou'), self.capture('2805504', 'Lacienda Flash')]
         for number, row in enumerate(rows, 1):
