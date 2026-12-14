@@ -264793,14 +264793,14 @@
     },
     "2747970": {
       "nom": "KANCAENNAISE",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "3",
       "engagement": "2026-12-14_R4C7",
       "vu_utc": "2026-12-14T19:05:56.870608+00:00",
       "id_pmu": "KANCAENNAISE-CAENNAISE-ESPOIR WIC",
       "verification_periodique": true,
       "id": "2747970",
-      "collecte": "A_REPRENDRE",
+      "collecte": "PARTIEL_HISTORIQUE",
       "geny": {
         "id": "2747970",
         "nom": "Kancaennaise",
@@ -264814,7 +264814,14 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-12-14T19:15:00+00:00",
       "premier_depart_reunion_utc": "2026-12-14T15:52:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 57,
+      "prochain_essai_utc": "2026-12-15T01:08:17.000586+00:00",
+      "nombre_annonce_geny": 58,
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:57/58"
+      ]
     },
     "2749074": {
       "nom": "KISS ME DU RUEL",
@@ -266601,13 +266608,13 @@
     }
   },
   "passage_utc": "2026-12-14T19:05:56.870608+00:00",
-  "maj_utc": "2026-12-14T19:08:12.775819+00:00",
+  "maj_utc": "2026-12-14T19:08:17.079613+00:00",
   "bilan": {
     "chevaux_suivis": 6691,
     "tentatives_collecte": 2,
     "captures_validees": 2,
-    "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "captures_partielles": 1,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 6044
   },
@@ -267990,22 +267997,22 @@
   "sync_kpi_utc": "2026-12-14T18:37:51.353732+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T19:05:56.870608+00:00",
-    "controle_utc": "2026-12-14T19:08:12.775819+00:00",
+    "controle_utc": "2026-12-14T19:08:17.079613+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 11.01,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 2,
+    "requetes_http_geny": 3,
     "requetes_geny_par_ressource": {
-      "document": 2
+      "document": 3
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 104.09,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 1.87,
+    "duree_acces_geny_secondes": 2.43,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 52.98,
+    "carrieres_validees_par_heure_cycle": 51.35,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
