@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from dashboard.trot_analytics.dates import PARIS
 
+from .planification_v20_2 import HORIZON_PREPARATION
 from .cadence_geny import CadenceGeny, INTERVALLE_REPRISE, REFUS, TIMEOUT_COLLECTE
 from .controle_historique import classifier
 from .echeances_production import creneau_nocturne_geny as nuit_collecte
@@ -134,12 +135,12 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
     for path in sorted((cache/'partants_actuels').glob('????-??-??_R*C*.json')):
         code = path.stem
         day = datetime.fromisoformat(code[:10]).date()
-        # Reprise du passé récent + engagements du jour et du lendemain.
+        # Reprise du passé récent et préparation des engagements à venir.
         today = now.astimezone(PARIS).date()
         if engagements is not None:
             if code not in engagements:
                 continue
-        elif not today-timedelta(days=7) <= day <= today+timedelta(days=1):
+        elif not today-timedelta(days=7) <= day <= today+timedelta(days=HORIZON_PREPARATION):
             continue
         participants = lire(path).get('chevaux', {})
         counts = Counter(nom_normalise(h.get('nom')) for h in participants.values())
@@ -313,7 +314,7 @@ def echeances_publication(state, now, attempts):
         day = depart.astimezone(PARIS).date().isoformat() if depart and depart > now else engagement[:10]
         if depart and depart <= now:
             day = ''
-        proche = day in (jour.isoformat(), (jour + timedelta(days=1)).isoformat())
+        proche = jour.isoformat() <= day <= (jour + timedelta(days=HORIZON_PREPARATION)).isoformat()
         echeances.append((not proche, day if proche else '',
                           depart.isoformat() if proche and depart else '', key))
     return echeances
@@ -367,9 +368,7 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
             continue
         enrichment = h.get('motif_actualisation') == 'FERRURES_HISTORIQUES_A_COMPLETER'
         if state.get('politique_collecte') == 'PROCHAINS_DEPARTS_SEULEMENT':
-            order = (not missing, h['engagement'][:10],
-                     h.get('premier_depart_reunion_utc') or h['depart_a_venir_utc'],
-                     enrichment, h['depart_a_venir_utc'], key)
+            order = (h['engagement'][:10], depart, not missing, enrichment, key)
         else:
             order = (enrichment, priorite_engagement(h, now, manquant=missing), h['engagement'], key)
         candidates.append((order,key))

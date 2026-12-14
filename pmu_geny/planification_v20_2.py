@@ -4,16 +4,20 @@ from datetime import datetime, timedelta
 from dashboard.trot_analytics.dates import PARIS
 
 
-def decision_autorisee(now, date, depart):
+HORIZON_PREPARATION = 3
+
+
+def decision_autorisee(now, date, depart, *, anticipation=False):
     if now.tzinfo is None or depart.tzinfo is None:
         raise ValueError('Horodatages avec fuseau requis')
     local=now.astimezone(PARIS)
     # Dès le début du jour J, préparer une sélection préliminaire si les données
     # suffisent. Attendre 07 h bloquait aussi la collecte d'historiques la nuit.
-    return (date==local.date().isoformat() and
-            depart.astimezone(PARIS).date().isoformat()==date and now<depart)
+    jour = depart.astimezone(PARIS).date()
+    horizon = HORIZON_PREPARATION if anticipation else 0
+    return date == jour.isoformat() and 0 <= (jour - local.date()).days <= horizon and now < depart
 
-def selectionner_courses(courses, now, date, selection, complet, etat, max_courses=12):
+def selectionner_courses(courses, now, date, selection, complet, etat, max_courses=12, *, horizon=1):
     """Liste des courses pertinentes par priorité, sans travailler sur des archives.
 
     Preparation J+1 des que le programme est disponible. Collecte incrementalement
@@ -22,7 +26,7 @@ def selectionner_courses(courses, now, date, selection, complet, etat, max_cours
     if now.tzinfo is None: raise ValueError('Heure locale requise')
     today=now.astimezone(PARIS).date()
     day=datetime.fromisoformat(date).date()
-    if day<today-timedelta(days=1) or day>today+timedelta(days=1):return []
+    if day<today-timedelta(days=1) or day>today+timedelta(days=horizon):return []
     previous=etat.get('courses',{})
     selected=[]
     for c in courses:

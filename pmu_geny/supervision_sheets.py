@@ -15,6 +15,8 @@ from .echeances_production import (
 from .retrospective_production import SUIVI_RECETTE, fichier
 from .rapprochement_reunions import ATTENTES, hippodrome_concordant, rapprochement_termine, suivi_reunion
 
+from .incidents_preparation import ONGLET as INCIDENTS, lignes as lignes_incidents
+
 SUPERVISION = 'PMU_DATA'
 REFERENTIEL = 'Referentiel_pmu_data'
 PROVENANCE = 'https://github.com/botbolmoshe-ai/pmu-geny-collecteur/blob/pmu-data/'
@@ -484,7 +486,8 @@ def _style(name, sheet_id, cols, timestamps):
             'verticalAlignment': 'MIDDLE', 'wrapStrategy': 'WRAP'}}, 'fields': 'userEnteredFormat'}},
         {'updateDimensionProperties': {'range': {'sheetId': sheet_id, 'dimension': 'ROWS',
             'startIndex': 0, 'endIndex': 1}, 'properties': {'pixelSize': 42}, 'fields': 'pixelSize'}},
-        {'addFilterView': {'filter': {'title': 'Tous les indicateurs' if name == SUPERVISION else 'Toutes les correspondances',
+        {'addFilterView': {'filter': {'title': {SUPERVISION: 'Tous les indicateurs', REFERENTIEL: 'Toutes les correspondances',
+                      INCIDENTS: 'Tous les incidents'}[name],
                                     'range': cell_range}}},
     ]
     if name == REFERENTIEL:
@@ -500,6 +503,8 @@ def _style(name, sheet_id, cols, timestamps):
         width = ((135, 205, 170, 165, 175, 105, 85, 270, 335, 190) if name == SUPERVISION else
                  (85, 155, 105, 100, 200, 105, 205, 100, 205, 230, 240, 110, 170, 170, 170, 270, 170, 190,
                   160, 175, 175, 175, 125, 175, 125, 350))[col]
+        if name == INCIDENTS:
+            width = (155, 90, 150, 135, 170, 340, 125, 320, 155)[col]
         requests.append({'updateDimensionProperties': {'range': {'sheetId': sheet_id, 'dimension': 'COLUMNS',
             'startIndex': col, 'endIndex': col+1}, 'properties': {'pixelSize': width}, 'fields': 'pixelSize'}})
     return requests
@@ -609,10 +614,16 @@ def synchroniser(engine, *, avec_referentiel, supervision_seule=False, now=None)
     from .moteur_sheets import ErreurSynchronisation, verrou_local
     from .sync_google_sheets import SHEET_TABS, lire_feuille_complete
 
+    from requests import RequestException
+
     now = now or datetime.now(timezone.utc)
     with verrou_local(engine.spreadsheet):
         tables = engine.metadata()
         _publier_vue(engine, SUPERVISION, lignes_supervision(engine.cache, now), tables.get(SUPERVISION), {3, 4})
+        try:
+            _publier_vue(engine, INCIDENTS, lignes_incidents(engine.cache, now), tables.get(INCIDENTS), set())
+        except (ErreurSynchronisation, RequestException, OSError, ValueError) as exc:
+            print(f'::warning::Onglet incidents à reprendre au prochain passage : {type(exc).__name__}', flush=True)
         if supervision_seule:
             return
         if avec_referentiel or REFERENTIEL not in tables:

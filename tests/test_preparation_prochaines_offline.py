@@ -61,7 +61,7 @@ class PreparationTests(unittest.TestCase):
         self.assertNotIn('avis_geny_a_collecter', state['chevaux'][cle])
         self.assertEqual(set(state['preparation_prochaines_courses']['couverture_avis_geny']), {tardive, apres_23h})
 
-    def test_nuit_historiques_manquants_j_puis_j_plus_un_avant_actualisation(self):
+    def test_prochains_departs_priment_et_w03_peut_filtrer_les_historiques_manquants(self):
         self.now = self.now.replace(hour=1)
         for day in ('2026-11-16', '2026-11-17'):
             inc.ecrire(self.cache / 'sources_pmu' / f'programme_{day}.json',
@@ -76,12 +76,11 @@ class PreparationTests(unittest.TestCase):
         appliquer(self.cache, state, self.now, nocturne=True)
         self.assertEqual(inc.prochaine_tache(state, self.now, {}), (early_key, 'COLLECTE'))
         state['chevaux'][early_key]['motif_actualisation'] = 'VERIFICATION_PERIODIQUE'
-        self.assertEqual(inc.prochaine_tache(state, self.now, {}), (late_key, 'COLLECTE'))
-        attempts = {('COLLECTE', late_key): 1}
+        self.assertEqual(inc.prochaine_tache(state, self.now, {}), (early_key, 'COLLECTE'))
+        self.assertEqual(inc.prochaine_tache(state, self.now, {}, manquants_seulement=True),
+                         (late_key, 'COLLECTE'))
+        attempts = {('COLLECTE', early_key): 1, ('COLLECTE', late_key): 1}
         self.assertEqual(inc.prochaine_tache(state, self.now, attempts), (next_key, 'COLLECTE'))
-        attempts['COLLECTE', next_key] = 1
-        self.assertEqual(inc.prochaine_tache(state, self.now, attempts), (early_key, 'COLLECTE'))
-        self.assertEqual(inc.prochaine_tache(state, self.now, attempts, manquants_seulement=True), (None, 'TERMINE'))
         self.assertEqual(decision_fond(self.cache, self.now, nocturne=True)['motif'],
                          'HISTORIQUE_PARTANT_MANQUANT')
         self.assertEqual(decision_fond(self.cache, self.now.replace(hour=6), nocturne=True)['motif'],
@@ -227,15 +226,19 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(decision['tache_prioritaire'], {'cle': autre, 'action': 'COLLECTE'})
         self.assertFalse(decision['autorise'])
 
-    def test_attente_locale_ne_masque_pas_profil_perime_ou_prevision_absente(self):
+    def test_attente_locale_visibilite_du_diagnostic_sans_bloquer_le_fond(self):
         e,k,s=self.attente()
         path=self.cache/'partants_actuels'/f'{e}.json';profile=inc.lire(path)
         old={**profile,'capture_utc':(self.now-timedelta(hours=7)).isoformat()}
         inc.ecrire(path,old)
-        self.assertEqual(autoriser_fond(self.cache,self.now),'PREPARATION_PROCHAINES_COURSES_INCOMPLETE')
+        decision = decision_fond(self.cache, self.now)
+        self.assertTrue(decision['autorise'])
+        self.assertFalse(decision['preparation_complete'])
         inc.ecrire(path,profile)
         (self.cache/'pronostics'/f'{e}_direct.json').unlink()
-        self.assertEqual(autoriser_fond(self.cache,self.now),'PREPARATION_PROCHAINES_COURSES_INCOMPLETE')
+        decision = decision_fond(self.cache, self.now)
+        self.assertTrue(decision['autorise'])
+        self.assertFalse(decision['preparation_complete'])
 
     def test_observation_du_creneau_ne_modifie_aucun_fichier_source(self):
         self.attente()
@@ -277,7 +280,7 @@ class PreparationTests(unittest.TestCase):
         inc.ecrire(self.cache/inc.QUEUE,s)
         self.assertIsNone(autoriser_fond(self.cache,self.now))
         (self.cache/'sources_pmu/programme_2026-11-17.json').write_text('{}')
-        self.assertIsNotNone(autoriser_fond(self.cache,self.now))
+        self.assertIsNone(autoriser_fond(self.cache,self.now))
 
     def test_fond_differe_avant_toute_lecture_sheets(self):
         from unittest.mock import patch

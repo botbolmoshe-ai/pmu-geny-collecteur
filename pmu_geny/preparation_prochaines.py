@@ -6,6 +6,7 @@ from . import historiques_incrementaux as inc
 from .echeances_production import (
     FRAICHEUR_PREPARATION_NOCTURNE, course_annulee, pause_geny_active, reunions_du_jour, selection_predictive,
 )
+from .planification_v20_2 import HORIZON_PREPARATION
 from .liaison_chevaux_v22 import nom_normalise
 
 
@@ -28,9 +29,9 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
     ids={}
     for ident,h in journal.items():ids.setdefault(nom_normalise(h.get('nom')),set()).add(str(ident))
     engagements=[];issues=[]
-    demain = today + timedelta(days=1)
     fraicheur = FRAICHEUR_PREPARATION_NOCTURNE if nocturne else timedelta(hours=6)
-    for day in (today, demain):
+    for offset in range(HORIZON_PREPARATION + 1):
+        day = today + timedelta(days=offset)
         if date_cible is not None and str(day) != date_cible:
             continue
         program=inc.lire(cache/'sources_pmu'/f'programme_{day}.json')
@@ -121,7 +122,7 @@ def appliquer(cache,state,now,*,nocturne=False,inclure_avis=False):
     if inclure_avis:
         from .avis_geny import DOSSIER, champs_sheet
 
-    for row in sorted(report['engagements'], key=lambda r: (r['premier_depart_utc'], r['depart_utc'])):
+    for row in sorted(report['engagements'], key=lambda r: (r['engagement'][:10], inc.instant(r['depart_utc']))):
         h=state['chevaux'].get(row['cle_file'])
         if h is None or h.get('depart_a_venir_utc'):continue
         h.update(depart_a_venir_utc=row['depart_utc'], premier_depart_reunion_utc=row['premier_depart_utc'],
@@ -182,8 +183,6 @@ def decision_fond(cache,now,*,reserve=False,nocturne=False):
     issues=[b for b in report['blocages'] if b['motif'] not in historical]
     if issues:
         result['blocages']=issues
-        if not nocturne:
-            return refuser('PREPARATION_PROCHAINES_COURSES_INCOMPLETE')
     # La file d'écriture Sheets ne réserve pas un créneau de lecture Geny.
     key,action=inc.prochaine_tache(state,now,{}, phase='acquisition',
                                   manquants_seulement=nocturne)

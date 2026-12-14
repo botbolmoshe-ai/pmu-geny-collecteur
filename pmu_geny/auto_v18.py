@@ -220,7 +220,7 @@ def update_np(cache, course, manifest, pmu_data):
                                        'nouveau':r['statut_participation']} for r in rows if old.get(r['numero'],{}).get('statut_participation')!=r['statut_participation']]}
     save(target,doc);return doc
 
-def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto', max_discoveries:int=2, now=None, selection_complete=None, clock=None, priorites=(), production=False, prioritaire=False, actualiser_plan=None, preparation_seule=False, reprises_jalons=(), actualiser_partants=False):
+def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto', max_discoveries:int=2, now=None, selection_complete=None, clock=None, priorites=(), production=False, prioritaire=False, actualiser_plan=None, preparation_seule=False, reprises_jalons=(), actualiser_partants=False, anticipation=False, continuer=None):
     if clock is None:
         clock=(lambda:now) if now is not None else (lambda:datetime.now(PARIS))
     now=now or clock()
@@ -273,9 +273,9 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
     # Une course déjà partie n'entre JAMAIS en prédiction/collecte.
     # Les courses récentes peuvent seulement passer par la phase arrivées/audit.
     # Le lendemain est prepare des publication du programme PMU, sans limitation a 18h.
-    from .planification_v20_2 import selectionner_courses
+    from .planification_v20_2 import HORIZON_PREPARATION, selectionner_courses
     selected=selectionner_courses(courses, now, date, selection, True if selection_complete is None else selection_complete,
-                                state, max_courses=len(courses)) if not prioritaire or selection else []
+                                state, max_courses=len(courses), horizon=HORIZON_PREPARATION if anticipation else 1) if not prioritaire or selection else []
     def avant_depart(course, at):
         statut = course.get('statut_pmu') or ''
         return (at < datetime.fromisoformat(course['depart'])
@@ -293,6 +293,13 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
     from .planification_v20_2 import decision_autorisee
 
     participants_by_course = {}
+    suivi_anticipation = anticipation and date > now.astimezone(PARIS).date().isoformat()
+    incidents = state.setdefault('incidents_preparation', {}) if anticipation else {}
+    if anticipation:
+        from .incidents_preparation import observer
+        observer(incidents, f'{date}_PROGRAMME', 'Programme PMU', controle.get('erreur')
+                 or ('AUCUNE_COURSE_RETENUE' if not courses else ''), clock())
+
 
     def charger_participants(code):
         if code not in participants_by_course:
@@ -377,7 +384,13 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                     continue
                 raw, observed, error = charger_participants(code)
                 if not error:
-                    enregistrer(cache, course, raw, observe=observed)
+                    try:
+                        enregistrer(cache, course, raw, observe=observed)
+                    except (OSError, ValueError, TypeError) as exc:
+                        if anticipation:
+                            observer(incidents, f'{date}_{code}', 'Partants PMU', str(exc), clock())
+                        else:
+                            raise
 
     # Enregistrer le marché avant les enrichissements et partager une requête
     # par course entre collecte, modèles, contrôle des NP et résultats.
@@ -445,8 +458,21 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                 'geny_id': decision.get('geny_id')
             }, ensure_ascii=False), flush=True)
     for c in selected:
+        if continuer is not None and not continuer():
+            break
         now=clock()
         key=c['code']; entry=state['courses'].setdefault(key,{'identifiant_geny':None,'etat':'A_DECOUVRIR'})
+        if suivi_anticipation:
+            from .echeances_production import instant
+            passage = instant(entry.get('tentative_anticipation_utc'))
+            if (passage and entry.get('depart') == c['depart']
+                    and timedelta(0) <= now - passage < timedelta(hours=2)):
+                continue
+            entry['tentative_anticipation_utc'] = now.isoformat()
+        if anticipation:
+            for champ in ('erreur_partants_actuels', 'erreur_paliers_independants',
+                          'erreur_ml', 'erreur_avis_experts', 'erreur_meteo'):
+                entry.pop(champ, None)
         entry.update({'depart':c['depart'],'nom':c['nom'],'hippodrome':c['hippodrome'],'nombre_declares':c['nombre_declares'], 'priorite_metier':c.get('priorite_metier'), 'motif_selection':c.get('motif_selection')})
         departure=datetime.fromisoformat(c['depart'])
         est_partie = not avant_depart(c, now)
@@ -480,6 +506,7 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         fenetre_decision = not est_partie and decision_autorisee(now, date, departure)
         if est_partie:
             entry['traitement'] = 'RESULTATS_SEULEMENT'
+        recalcul = False
         try:
             if pmu_participants is not None:
                 try:
@@ -494,17 +521,21 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                 except Exception as exc:
                     entry['statut_avis_experts'] = 'EXPERTS_NON_VERIFIES'
                     entry['erreur_avis_experts'] = f'{type(exc).__name__}: {exc}'
-            recalcul = fenetre_decision and pmu_participants is not None
+            recalcul = (fenetre_decision or (anticipation and not est_partie
+                        and decision_autorisee(now, date, departure, anticipation=True))) and pmu_participants is not None
             if recalcul and production and not prioritaire:
                 course_key = f'{date}_{key}'
                 jalons = load(cache/'jalons'/f'{course_key}.json', {})
                 deja_publie = any(jalons.get(phase, {}).get('statut') in STATUTS_PUBLIES
                                   for phase in ('H3', 'H2'))
-                recalcul = False
+                direct = load(cache/'pronostics'/f'{course_key}_direct.json', {})
+                ml = load(cache/'pronostics'/f'{course_key}_ml_latest.json', {})
+                recalcul = anticipation and (suivi_anticipation or any(
+                    len(doc.get('top3', [])) != 3 or doc.get('depart') != c['depart']
+                    for doc in (direct, ml)
+                ))
                 if deja_publie:
                     profile = load(cache/'partants_actuels'/f'{course_key}.json', {})
-                    direct = load(cache/'pronostics'/f'{course_key}_direct.json', {})
-                    ml = load(cache/'pronostics'/f'{course_key}_ml_latest.json', {})
                     np = {int(n) for n, h in profile.get('chevaux', {}).items()
                           if h.get('statut_np') == 'NON_PARTANT'}
                     recalcul = bool(np - set(direct.get('non_partants_confirmes', []))
@@ -525,8 +556,10 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                 try:
                     from .ml_v19 import pmu_rows, snapshot_pmu, predict_pmu
                     evidence = pmu_rows(cache, c, pmu_participants, observed)
-                    entry['statut_snapshot_ml']=snapshot_pmu(cache,c,pmu_participants,now=observed,clock=clock, prepared=evidence)
-                    entry['statut_ml']=predict_pmu(cache,c,pmu_participants,now=observed,clock=clock, prepared=evidence)
+                    if fenetre_decision:
+                        entry['statut_snapshot_ml'] = snapshot_pmu(cache, c, pmu_participants, now=observed, clock=clock, prepared=evidence)
+                    options = {'anticipation': True} if anticipation and not fenetre_decision else {}
+                    entry['statut_ml'] = predict_pmu(cache, c, pmu_participants, now=observed, clock=clock, prepared=evidence, **options)
                 except Exception as exc:
                     entry['erreur_ml']=f'{type(exc).__name__}: {exc}'
                 if entry.get('paliers_independants', {}).get('direct') in ('CALCULE_COMPLET', 'CALCULE_PARTIEL'):
@@ -545,7 +578,25 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                         print(f'::warning::Calcul IPR indisponible pour {date}_{key}', flush=True)
         except Exception as exc:
             entry['erreur_paliers_independants']=f'{type(exc).__name__}: {exc}'
-        if cycle_leger or (production and est_partie):
+        if anticipation and not est_partie:
+            cle = f'{date}_{key}'
+            observer(incidents, cle, 'Partants PMU',
+                     error or entry.get('erreur_partants_actuels') or (
+                         '' if entry.get('statut_partants_actuels') == 'PARTANTS_ACTUELS_ENREGISTRES'
+                         else entry.get('statut_partants_actuels', 'PARTANTS_ABSENTS')), clock())
+            for etape, champ in (('Météo', 'erreur_meteo'), ('Avis experts', 'erreur_avis_experts')):
+                if not cycle_leger:
+                    observer(incidents, cle, etape, entry.get(champ), clock())
+            if recalcul:
+                for etape, suffixe, motif in (
+                    ('Direct', 'direct', entry.get('erreur_paliers_independants')
+                     or entry.get('paliers_independants', {}).get('direct')),
+                    ('ML', 'ml_latest', entry.get('erreur_ml') or entry.get('statut_ml')),
+                ):
+                    doc = load(cache/'pronostics'/f'{cle}_{suffixe}.json', {})
+                    observer(incidents, cle, etape, '' if len(doc.get('top3', [])) == 3
+                             and doc.get('depart') == c['depart'] else motif or 'TOP3_ABSENT', clock())
+        if suivi_anticipation or cycle_leger or (production and est_partie):
             continue
         # Pas de consultation Geny sur une course terminee.
         manifest=None; manifest_path=None

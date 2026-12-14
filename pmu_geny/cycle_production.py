@@ -4,6 +4,7 @@ from pathlib import Path
 
 from .auto_v18 import run
 from .echeances_production import MARGE, PARIS, PERIODE_CONTROLE, instant, lire, planifier, sauver
+from .planification_v20_2 import HORIZON_PREPARATION
 from .rapprochement_reunions import suivre_rapprochements
 
 
@@ -54,7 +55,7 @@ def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
                          clock=clock, preparation_seule=True)
         suivre_rapprochements(cache, clock())
         if diagnostic['statut'] == 'ERREUR_COLLECTE' or diagnostic['partants_a_reprendre']:
-            raise RuntimeError('PREPARATION_PMU_A_REPRENDRE')
+            print('::warning::PREPARATION_PMU_A_REPRENDRE', flush=True)
 
     if mode == 'PREPARATION_JOUR':
         if plan.get('date_preparation'):
@@ -111,7 +112,7 @@ def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
     run(cache, today.isoformat(), [] if global_du else plan['selection'], 0,
         max_discoveries=0, now=now, selection_complete=True, clock=clock,
         priorites=plan['selection'], production=True, prioritaire=mode == 'JALONS' and not global_du,
-        actualiser_plan=actualiser, reprises_jalons=reprises)
+        actualiser_plan=actualiser, reprises_jalons=reprises, anticipation=global_du)
     effectif = lire(plan_path)
     if effectif['mode'] == 'JALONS':
         for item in effectif['jalons_dus']:
@@ -128,9 +129,25 @@ def executer(cache, plan_path, clock=lambda: datetime.now(timezone.utc)):
         if tentatives:
             sauver(tentatives_path, tentatives)
     if effectif['mode'] == 'GLOBAL':
-        tomorrow = today + timedelta(days=1)
-        run(cache, tomorrow.isoformat(), [], 0, max_discoveries=0, now=clock(),
-            selection_complete=True, clock=clock, production=True)
+        limite = clock() + timedelta(minutes=5)
+
+        def continuer():
+            courant = clock()
+            if courant >= limite:
+                return False
+            prochain = planifier(cache, courant)
+            obligations = (instant(prochain.get(cle)) for cle in
+                           ('prochain_jalon_utc', 'prochain_rapprochement_utc'))
+            return (not prochain['jalons_dus'] and not prochain['rapprochements_dus']
+                    and all(not heure or heure > courant + PERIODE_CONTROLE for heure in obligations))
+
+        for offset in range(1, HORIZON_PREPARATION + 1):
+            if not continuer():
+                break
+            jour = today + timedelta(days=offset)
+            run(cache, jour.isoformat(), [], 0, max_discoveries=0, now=clock(),
+                selection_complete=True, clock=clock, production=True, anticipation=True,
+                continuer=continuer)
         suivre_rapprochements(cache, clock())
 
 
