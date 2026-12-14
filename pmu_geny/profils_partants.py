@@ -26,6 +26,7 @@ GROUPE = re.compile(r'(?:groupe|gr\.)\s*(I{1,3}|[123])', re.IGNORECASE)
 NIVEAUX = {'I': 1, 'II': 2, 'III': 3, '1': 1, '2': 2, '3': 3}
 DISQUALIFICATIONS = {'d', 'da', 'dai', 'di', 'disq', 'dpg'}
 GAINS_MINIMUM_CRACK_EUROS = 250_000
+SEUIL_CRACK_GAINS_CARRIERE_EUROS = 1_500_000
 SORTIES_MINIMUM_FIABILITE = 6
 SORTIES_MAXIMUM_FIABILITE = 10
 DISQUALIFICATIONS_MAX_CRACK_PCT = 20
@@ -255,6 +256,7 @@ def evaluer_carriere(ident, nom, document, gains, age, observation):
     signal = {
         'nom': nom, 'crack': crack, 'haut_potentiel': potentiel,
         'identifiant_historique': str(ident),
+        'gains_carriere_euros': gains,
         'est_crack': bool(crack) if motif_crack is None else None,
         'est_haut_potentiel': bool(potentiel) if motif_potentiel is None else None,
         'motif_crack': motif_crack, 'motif_haut_potentiel': motif_potentiel,
@@ -316,9 +318,17 @@ VICTOIRES_GROUPE_I_ATTESTEES = {
 def afficher_profils(signal, palmares_pmu=()):
     """Projeter les preuves enregistrées dans les deux colonnes existantes."""
     etiquettes, indices = [], []
+    gains = signal.get('gains_carriere_euros')
+    crack_par_gains = _gains_documentes(gains) and gains > SEUIL_CRACK_GAINS_CARRIERE_EUROS
     for key, label in (('crack', CRACK_CONFIRME), ('haut_potentiel', HAUT_POTENTIEL)):
         preuve = signal.get(key)
         etat = signal.get('est_' + key, bool(preuve))
+        if key == 'crack' and crack_par_gains:
+            montant = f'{gains:,.2f}'.removesuffix('.00').replace(',', '\u202f').replace('.', ',')
+            preuve = f'{montant} € de gains carrière PMU · seuil strictement supérieur à 1,5 M€'
+            if etat and signal.get(key):
+                preuve += f" · {signal[key]}"
+            etat = True
         if etat and preuve:
             etiquettes.append(label)
             indices.append(f'{label} : {preuve}')
@@ -343,7 +353,7 @@ def afficher_profils(signal, palmares_pmu=()):
             if signal.get('performeur_regulier'):
                 etiquettes.append('Performeur régulier')
             else:
-                etiquettes.append(libelle_evaluation(signal))
+                indices.append(libelle_evaluation(signal))
         indices.extend((f"{signal['sorties_verifiees']}/{signal['sorties_observees']} sorties interprétables",
                         f"{signal['version_profils']} · relevé {signal['calcule_sur_releve_utc']}"))
         if 'jours_depuis_derniere_sortie' in signal:
@@ -362,4 +372,4 @@ def afficher_profils(signal, palmares_pmu=()):
             indices.append(f"Geny : {signal['source_historique']} · extrait {signal['historique_extrait_utc']}")
         if signal.get('calcul_utc'):
             indices.append(f"Calcul : {signal['calcul_utc']}")
-    return SEPARATEUR_PROFILS.join(etiquettes), '\n'.join(indices)
+    return next(iter(etiquettes), ''), '\n'.join(indices)

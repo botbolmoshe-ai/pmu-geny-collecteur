@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 
-from dashboard.trot_analytics.profils import CRACK_CONFIRME, HAUT_POTENTIEL, NON_EVALUABLE
+from dashboard.trot_analytics.profils import CRACK_CONFIRME, HAUT_POTENTIEL
 
 from .echeances_production import PARIS, instant
 from .historiques_incrementaux import course_geny_connue, lire
@@ -33,7 +33,7 @@ ENTETES = (
 
 CRITERES = (
     ('Nature du cheval', '', f'Critères de classement · {VERSION_PROFILS}-carriere'),
-    (CRACK_CONFIRME, '', f'Au moins {format(GAINS_MINIMUM_CRACK_EUROS, ',').replace(',', ' ')} € de gains carrière, deux podiums en Groupe I ou II '
+    (CRACK_CONFIRME, '', f'Gains carrière PMU strictement supérieurs à 1,5 M€, ou au moins {format(GAINS_MINIMUM_CRACK_EUROS, ',').replace(',', ' ')} € de gains carrière, deux podiums en Groupe I ou II '
      f'dont une victoire sur {FENETRE_CRACK_JOURS} jours et '
      f'au plus {DISQUALIFICATIONS_MAX_CRACK_PCT} % de disqualifications récentes.'),
     (HAUT_POTENTIEL, '', f'Âgé de 2 à 5 ans. Au moins deux sorties en Groupe I à III, espacées d’au moins '
@@ -46,7 +46,7 @@ CRITERES = (
      'ou hors périmètre, ou si un seul profil a pu être évalué. Voir « Profil · Indices » pour le détail.'),
     ('Périmètre', '', 'Trot attelé, historique vérifié à la date de qualification, hors engagement possible. '
      f'La fiabilité est évaluée sur {SORTIES_MINIMUM_FIABILITE} à {SORTIES_MAXIMUM_FIABILITE} sorties récentes. '
-     'Un cheval peut cumuler les deux profils. La date de référence figure dans « Profil · Relevé Paris ».'),
+     'Un seul profil est affiché. Les autres critères remplis figurent dans les indices. La date de référence figure dans « Profil · Relevé Paris ».'),
 )
 
 
@@ -126,7 +126,7 @@ def lignes(cache, now):
         signal = evaluer_carriere(ident, nom, document, horse.get('gains_euros'), age, profil_stamp)
         nature, indices = afficher_profils(signal, preuves)
         rows.append((
-            ident, nom, nature or NON_EVALUABLE, indices, date_paris(profil_stamp),
+            ident, nom, nature, indices, date_paris(profil_stamp),
             horse.get('id_pmu'), horse.get('sexe'), naissance, horse.get('age_ans'),
             horse.get('gains_euros'), horse.get('entraineur'), horse.get('proprietaire'),
             horse.get('driver_jockey'), horse.get('ferrure'), date_paris(stamp), course,
