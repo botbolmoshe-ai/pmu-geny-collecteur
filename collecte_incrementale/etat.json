@@ -50534,7 +50534,7 @@
     },
     "2819807": {
       "nom": "LEXO JELOCA",
-      "sync": "OK",
+      "sync": "A_FAIRE",
       "numero": "15",
       "engagement": "2026-12-14_R4C4",
       "vu_utc": "2026-12-14T17:06:03.802829+00:00",
@@ -50543,7 +50543,7 @@
       "motif_actualisation": "PUBLICATION_GENY_EN_ATTENTE",
       "depart_a_venir_utc": "2026-12-14T17:37:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "PARTIEL_HISTORIQUE",
       "id": "2819807",
       "geny": {
         "id": "2819807",
@@ -50586,7 +50586,7 @@
       "annee_naissance_pmu": 2021,
       "recherche_geny_par_nom": false,
       "id_pmu": "LEXO JELOCA-FOUGERES DU RIB-TRESOR WIC",
-      "nombre_annonce_geny": 23,
+      "nombre_annonce_geny": 24,
       "premier_depart_reunion_utc": "2026-12-14T15:52:00+00:00",
       "hippodrome_avis": "HIPPODROME DE LYON LA SOIE",
       "dernier_avis_geny": {
@@ -50597,7 +50597,13 @@
           "statut_geny_avis"
         ]
       },
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 23,
+      "prochain_essai_utc": "2026-12-14T23:21:30.589718+00:00",
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:23/24"
+      ]
     },
     "2805113": {
       "nom": "LET'S GO D'AIRZA",
@@ -265777,13 +265783,13 @@
     }
   },
   "passage_utc": "2026-12-14T17:06:03.802829+00:00",
-  "maj_utc": "2026-12-14T17:21:26.214036+00:00",
+  "maj_utc": "2026-12-14T17:21:30.642195+00:00",
   "bilan": {
     "chevaux_suivis": 6691,
     "tentatives_collecte": 14,
     "captures_validees": 3,
-    "captures_partielles": 3,
-    "collectes_rejetees": 8,
+    "captures_partielles": 4,
+    "collectes_rejetees": 7,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 6067
   },
@@ -267551,22 +267557,22 @@
   "sync_kpi_utc": "2026-12-14T16:38:02.599647+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T17:06:03.802829+00:00",
-    "controle_utc": "2026-12-14T17:21:26.214036+00:00",
+    "controle_utc": "2026-12-14T17:21:30.642195+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "premiere_carriere_validee_secondes": 341.49,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 14,
+    "requetes_http_geny": 15,
     "requetes_geny_par_ressource": {
-      "document": 14
+      "document": 15
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 739.84,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 16.41,
+    "duree_acces_geny_secondes": 16.97,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 11.71,
+    "carrieres_validees_par_heure_cycle": 11.65,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
