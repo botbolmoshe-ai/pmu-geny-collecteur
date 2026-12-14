@@ -17456,7 +17456,7 @@
       "historique_complet_au_utc": "2026-11-13T12:50:42.293479+00:00",
       "derniere_performance_date": "2026-10-20",
       "nombre_performances": 19,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2788425",
         "nom": "King of The World",
@@ -17474,7 +17474,20 @@
       "id_pmu": "KING OF THE WORLD-RANGELIE-FACE TIME BOURBON",
       "format_structure_geny": false,
       "nombre_annonce_geny": 19,
-      "premier_depart_reunion_utc": "2026-12-14T15:34:00+00:00"
+      "premier_depart_reunion_utc": "2026-12-14T15:34:00+00:00",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
+      "prochain_essai_utc": "2026-12-14T16:20:54.260285+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T15:50:54.260324+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "diagnostic": "resultats/incremental/2788425/1797263452992845950/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698920/partants-pronostics"
+      }
     },
     "2768321": {
       "nom": "KOOPER DU CHOQUEL",
@@ -265644,7 +265657,7 @@
     }
   },
   "passage_utc": "2026-12-14T15:35:53.527180+00:00",
-  "maj_utc": "2026-12-14T15:50:49.684196+00:00",
+  "maj_utc": "2026-12-14T15:50:54.424790+00:00",
   "bilan": {
     "chevaux_suivis": 6645,
     "tentatives_collecte": 13,
@@ -267637,24 +267650,25 @@
   "sync_kpi_utc": "2026-12-14T14:55:18.611536+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T15:35:53.527180+00:00",
-    "controle_utc": "2026-12-14T15:50:49.684196+00:00",
+    "controle_utc": "2026-12-14T15:50:54.424790+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 13,
+    "requetes_http_geny": 15,
     "requetes_geny_par_ressource": {
-      "document": 13
+      "document": 14,
+      "script": 1
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 745.33,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 12.66,
-    "refus_sans_validation": 1,
+    "duree_acces_geny_secondes": 13.93,
+    "refus_sans_validation": 2,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -267662,7 +267676,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 0,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-14T16:10:54.260200+00:00",
     "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -268063,5 +268077,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-14T16:10:54.260200+00:00"
 }
