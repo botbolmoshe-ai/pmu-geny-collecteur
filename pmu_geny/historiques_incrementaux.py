@@ -742,7 +742,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         from .journal_collecte import JournalCollecte
         journal_metier = JournalCollecte(cache, state, now, phase=phase, suivi=suivi,
                                         associations=associations, rattrapage=bool(reprise))
-    attempts, count, accepted, partials = {}, 0, 0, 0
+    attempts, count, accepted, incompletes = {}, 0, 0, 0
     identites_differees = set()
     sheets_engine = None
     publie_par_lot = publier and sync is None and not reprise
@@ -805,6 +805,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 'debut_utc': state['passage_utc'], 'controle_utc': state['maj_utc'], 'source': 'Geny',
                 'carrieres_completes_distinctes': len(captures_completes),
                 'premiere_carriere_validee_secondes': premiere_carriere_validee,
+                'captures_incompletes_rejetees': incompletes,
                 'chevaux_confirmes_sheets': len(sync_confirmees),
                 'performances_ajoutees_et_confirmees_sheets': ajouts_sheets_confirmes,
                 'requetes_http_geny': requetes_geny, 'requetes_geny_par_ressource': dict(requetes_par_ressource),
@@ -821,14 +822,14 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             }
             if acquisition_seule:
                 state['collecte_cycle'].update(
-                    statut_acquisition=('AVEC_REJETS' if count > accepted + partials else
+                    statut_acquisition=('AVEC_REJETS' if count > accepted else
                                         'VALIDEE' if count else 'AUCUNE_TENTATIVE'),
                     statut_sauvegarde='PERSISTEE_DANS_GIT' if distant else 'LOCALE',
                     statut_publication='EN_ATTENTE' if any(h.get('sync') == 'A_FAIRE'
                                                            for h in state['chevaux'].values()) else 'HORS_PHASE',
                 )
             state.setdefault('bilan', {}).update(tentatives_collecte=count, captures_validees=accepted,
-                captures_partielles=partials, collectes_rejetees=count-accepted-partials)
+                captures_partielles=0, captures_incompletes_rejetees=incompletes, collectes_rejetees=count-accepted)
         if run_id := os.getenv('GITHUB_RUN_ID'):
             local = now.astimezone(PARIS)
             nuit = nuit_collecte(now)
@@ -840,6 +841,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 'periode': 'nuit' if nuit else 'jour',
                 'debut_utc': now.isoformat(), 'controle_utc': state['maj_utc'],
                 'carrieres_completes': sorted(captures_completes),
+                'captures_incompletes_rejetees': incompletes,
                 'lignes_relues': ajouts_sheets_confirmes, 'motif': state.get('motif_fin_passage', motif),
                 'chevaux_relus': sorted(sync_confirmees),
                 'requetes_http_geny': requetes_geny,
@@ -1054,12 +1056,12 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                         premiere_carriere_validee = round((datetime.now(UTC) - now).total_seconds(), 2)
                     valide = True
                 else:
-                    from .historiques_partiels import conserver
-                    if not conserver(cache,horse,report):raise ValueError('HISTORIQUE_NON_VALIDE')
-                    doc = lire(cache/'historiques_partiels'/horse['id']/'historique_geny.json')
-                    horse.update(nombre_annonce_geny=report.get('nombre_annonce_geny'),
-                                 motifs_incompletude=report.get('motifs', []))
-                    partials+=1
+                    from .historiques_partiels import PARTIELS
+
+                    if report.get('statut') in PARTIELS:
+                        incompletes += 1
+                        raise ValueError('CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE')
+                    raise ValueError('HISTORIQUE_NON_VALIDE')
                 ident = horse['id']
                 if not reprise and doc:
                     from .sorties_pmu import par_cheval, rapprocher_geny
@@ -1098,6 +1100,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     'statut':report.get('statut') or type(exc).__name__,
                     'motifs':report.get('motifs',[]),'erreur':str(exc),
                     'identite_verifiee':report.get('identite_verifiee'),
+                    'nombre_annonce_geny': report.get('nombre_annonce_geny'),
+                    'nombre_extrait': report.get('nombre_extrait'),
                     'diagnostic':str(out/'resultat.json')}
                 if requete_reelle and horse.get('course_url') and horse.get('numero'):
                     horse['dernier_echec_collecte']['course_url_essayee'] = horse['course_url']
@@ -1110,6 +1114,10 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     if reprise and horse.get('preuve_identite'):
                         reprise.propager_identite(state,horse)
             finally:
+                if not valide and not capture_archivee:
+                    for nom in ('historique_geny.json', 'historique_geny.csv', 'diagnostic_geny.html'):
+                        for fichier in out.rglob(nom):
+                            fichier.unlink(missing_ok=True)
                 if requete_reelle or recherche_bloquee:
                     state['sync_kpi'] = 'A_REPRENDRE'
                     from .identites_chevaux import memoriser_tentative
@@ -1241,8 +1249,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
         appliquer(cache,state,datetime.now(UTC),nocturne=nocturne, inclure_avis=True)
     if not publication_seule:
         state['bilan'] = {'chevaux_suivis': len(state['chevaux']), 'tentatives_collecte': count,
-                          'captures_validees': accepted, 'captures_partielles': partials,
-                          'collectes_rejetees': count-accepted-partials}
+                          'captures_validees': accepted, 'captures_partielles': 0,
+                          'captures_incompletes_rejetees': incompletes, 'collectes_rejetees': count-accepted}
     state.setdefault('bilan', {}).update(
         synchronisations_en_attente=sum(h.get('sync') == 'A_FAIRE' for h in state['chevaux'].values()),
         actualisations_en_attente=sum(bool(h.get('motif_actualisation')) for h in state['chevaux'].values()))
@@ -1316,7 +1324,7 @@ def afficher_bilan_passage(phase, bilan):
         ('Requêtes HTTP Geny', 'requetes_http_geny'),
         ('Carrières complètes validées', 'carrieres_completes_distinctes'),
         ('Délai première carrière validée (s)', 'premiere_carriere_validee_secondes'),
-        ('Captures partielles', 'captures_partielles'),
+        ('Captures incomplètes écartées', 'captures_incompletes_rejetees'),
         ('Chevaux relus dans Sheets', 'chevaux_confirmes_sheets'),
         ('Nouvelles lignes confirmées dans Sheets', 'performances_ajoutees_et_confirmees_sheets'),
         ('Synchronisations en attente', 'synchronisations_en_attente'),

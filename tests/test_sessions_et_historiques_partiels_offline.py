@@ -192,37 +192,22 @@ class HistoriquesPartielsTests(unittest.TestCase):
         self.assertFalse(rows[0]['historique_complet']);self.assertTrue(rows[0]['historique_ok'])
         self.assertEqual(frozen.read_bytes(),before)
 
-    def test_cycle_compte_publie_et_reprend_le_partiel_sans_recollecte(self):
-        engagement=self.now.date().isoformat()+'_R1C1'
-        inc.ecrire(self.cache/'partants_actuels'/f'{engagement}.json',{'chevaux':{'1':{'nom':'Test'}}})
-        inc.ecrire(self.cache/'orchestration/correspondances_geny.json',{engagement:'GENY-1698061'})
-        snapshots=[]
-        def checkpoint(cache):snapshots.append(inc.lire(cache/inc.QUEUE))
-        with patch.object(inc.time,'sleep'):
-            state=inc.run(self.cache,collect=lambda h,p:self.report,checkpoint=checkpoint,
-                          sync=Mock(side_effect=RuntimeError('Sheets indisponible')))
-            self.assertEqual(state['bilan']['captures_partielles'],1)
-            self.assertEqual(state['bilan']['captures_validees'],0)
-            self.assertEqual(state['bilan']['collectes_rejetees'],0)
-            self.assertTrue(any(s['chevaux'].get('123456',{}).get('sync')=='A_FAIRE' for s in snapshots))
-            self.assertEqual(state['statut'],'PARTIEL_REPRENABLE')
-            state['chevaux']['123456']['prochaine_sync_utc']=(self.now-timedelta(minutes=1)).isoformat()
-            inc.ecrire(self.cache/inc.QUEUE,state)
-            collect=Mock(side_effect=AssertionError('aucune recollecte'))
-            resumed=inc.run(self.cache,collect=collect,sync=lambda h:{})
-        collect.assert_not_called();self.assertEqual(resumed['chevaux']['123456']['sync'],'OK')
-
-    def test_partiel_apres_une_course_officielle_ne_requiert_pas_un_fichier_complet(self):
-        day=self.now.date().isoformat();engagement=day+'_R1C1'
-        inc.ecrire(self.cache/'partants_actuels'/f'{engagement}.json',{'chevaux':{'1':{'nom':'Test'}}})
-        inc.ecrire(self.cache/'orchestration/correspondances_geny.json',{engagement:'GENY-1698061'})
-        inc.ecrire(self.cache/'orchestration'/f'{day}.json',{'courses':{'R1C1':{
-            'depart':(self.now-timedelta(hours=1)).isoformat()}}})
-        inc.ecrire(self.cache/'arrivees'/f'{engagement}.json',{'arrivee':[{'numero':1,'rang':3}]})
-        with patch.object(inc.time,'sleep'):
-            result=inc.run(self.cache,collect=lambda h,p:self.report,sync=lambda h:{})
-        horse=result['chevaux']['123456']
-        self.assertEqual(horse['collecte'],'PARTIEL_HISTORIQUE')
-        self.assertNotIn('dernier_echec_collecte',horse)
-        self.assertEqual(result['bilan']['captures_partielles'],1)
-        self.assertEqual(horse['sync'],'OK')
+    def test_cycle_differe_la_capture_incomplete_sans_publier(self):
+        engagement = self.now.date().isoformat() + '_R1C1'
+        inc.ecrire(self.cache/'partants_actuels'/f'{engagement}.json', {'chevaux': {'1': {'nom': 'Test'}}})
+        inc.ecrire(self.cache/'orchestration/correspondances_geny.json', {engagement: 'GENY-1698061'})
+        publier = Mock()
+        collecte = Mock(return_value=self.report)
+        with patch.object(inc.time, 'sleep'):
+            state = inc.run(self.cache, collect=collecte, sync=publier)
+            self.assertEqual(state['bilan']['captures_partielles'], 0)
+            self.assertEqual(state['bilan']['captures_incompletes_rejetees'], 1)
+            self.assertEqual(state['bilan']['collectes_rejetees'], 1)
+            self.assertFalse((self.cache/'historiques_partiels').exists())
+            cheval = next(iter(state['chevaux'].values()))
+            self.assertEqual(cheval['collecte'], 'A_REPRENDRE')
+            self.assertEqual(cheval['dernier_echec_collecte']['motifs'], self.report['motifs'])
+            self.assertGreater(inc.instant(cheval['prochain_essai_utc']), self.now)
+            inc.run(self.cache, collect=collecte, sync=publier)
+        publier.assert_not_called()
+        collecte.assert_called_once()
