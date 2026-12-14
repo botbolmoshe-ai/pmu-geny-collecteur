@@ -267011,11 +267011,23 @@
       "recherche_geny_par_nom": true,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-14T15:52:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "prochain_essai_utc": "2026-12-14T20:14:21.660172+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T19:44:21.660172+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE"
+      },
+      "collecte": "A_REPRENDRE",
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-14T19:44:21.660172+00:00",
+        "reprise_utc": "2026-12-14T20:14:21.660172+00:00"
+      }
     }
   },
   "passage_utc": "2026-12-14T19:44:15.836279+00:00",
-  "maj_utc": "2026-12-14T19:44:18.256711+00:00",
+  "maj_utc": "2026-12-14T19:44:21.721484+00:00",
   "bilan": {
     "chevaux_suivis": 6691,
     "tentatives_collecte": 0,
@@ -267026,7 +267038,7 @@
     "actualisations_en_attente": 6031
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 105,
@@ -268299,7 +268311,7 @@
   "sync_kpi_utc": "2026-12-14T19:42:58.571892+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T19:44:15.836279+00:00",
-    "controle_utc": "2026-12-14T19:44:18.256711+00:00",
+    "controle_utc": "2026-12-14T19:44:21.721484+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -268322,7 +268334,7 @@
       "403": 0,
       "429": 0
     },
-    "chevaux_differes_sans_lien_geny": 0,
+    "chevaux_differes_sans_lien_geny": 1,
     "prochain_acces_geny_utc": null,
     "statut_acquisition": "AUCUNE_TENTATIVE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
