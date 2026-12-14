@@ -268099,7 +268099,7 @@
       "nombre_performances": 69,
       "nombre_annonce_geny": 69,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2630713",
         "nom": "Helma de Busset",
@@ -268113,7 +268113,18 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "depart_a_venir_utc": "2026-12-16T16:38:00+00:00",
       "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-15T03:23:39.011746+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T21:23:39.011756+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2630713/1797283418025424039/resultat.json"
+      }
     },
     "2697547": {
       "nom": "IDOLE D'OURVILLE",
@@ -268467,7 +268478,7 @@
     }
   },
   "passage_utc": "2026-12-14T21:11:01.982949+00:00",
-  "maj_utc": "2026-12-14T21:23:34.920316+00:00",
+  "maj_utc": "2026-12-14T21:23:39.041002+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 31,
@@ -269605,22 +269616,22 @@
   "sync_kpi_utc": "2026-12-14T21:09:30.836400+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T21:11:01.982949+00:00",
-    "controle_utc": "2026-12-14T21:23:34.920316+00:00",
+    "controle_utc": "2026-12-14T21:23:39.041002+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "premiere_carriere_validee_secondes": 347.58,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 31,
+    "requetes_http_geny": 32,
     "requetes_geny_par_ressource": {
-      "document": 31
+      "document": 32
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 438.16,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 27.11,
+    "duree_acces_geny_secondes": 28.1,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 33.47,
+    "carrieres_validees_par_heure_cycle": 33.29,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
