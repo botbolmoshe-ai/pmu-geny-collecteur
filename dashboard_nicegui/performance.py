@@ -2,8 +2,8 @@
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-METHODS = ('Cotes', 'Direct', 'ML', 'Hybride')
-PREFIXES = {'Direct': 'TOP3 direct', 'ML': 'TOP3 ML', 'Hybride': 'TOP3 hybride'}
+METHODS = ('Cotes', 'Direct', 'ML')
+PREFIXES = {'Direct': 'TOP3 direct', 'ML': 'TOP3 ML'}
 
 def stamp(v):
     try:

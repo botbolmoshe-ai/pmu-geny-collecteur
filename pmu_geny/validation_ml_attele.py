@@ -22,7 +22,7 @@ from .liaison_chevaux_v22 import nom_normalise
 from .ml_v19 import MODEL_SCHEMA, dataset, numeric
 from .performance_prospective import prevision_publiee
 from .rapprochement_reunions import podium_officiel
-from .statistiques_predictions import paired_interval, summary, top3_hybride
+from .statistiques_predictions import paired_interval, summary
 
 CHAMPS = (
     'forme_pmu_discipline', 'age_ans', 'gains_euros', 'sexe_male', 'sexe_femelle', 'sexe_hongre',
@@ -31,7 +31,6 @@ CHAMPS = (
 )
 SCHEMA = 'validation-attele-logistique-v1'
 MIN_COURSES, MIN_LIGNES, TAILLE_COHORTE = 150, 1500, 100
-VERSION_HYBRIDE = 'direct-logistique-rangs-egaux-v1'
 
 
 def corpus(source, arrete):
@@ -123,7 +122,7 @@ def charger_modeles(modeles, sortie):
     return estimateurs
 
 
-def evaluer(source, admises, modeles, sortie, hybride_fige=None):
+def evaluer(source, admises, modeles, sortie):
     archives = {}
     for cle, (rows, statuts_finaux) in admises.items():
         if not statuts_finaux:
@@ -144,12 +143,12 @@ def evaluer(source, admises, modeles, sortie, hybride_fige=None):
             'jalon_direct': phase, 'direct_sha256': preuve, 'hippodrome': hippodrome,
             'podium': sorted(podium), 'top3_direct': top3, 'direct': len(podium & set(top3)),
         }
-        archives[cle] = (rows, disponibles, podium, datum, ordre_direct, releve)
+        archives[cle] = (rows, disponibles, podium, datum)
 
     estimateurs = charger_modeles(modeles, sortie)
 
     details = {}
-    for cle, (rows, disponibles, podium, datum, ordre_direct, releve) in archives.items():
+    for cle, (rows, disponibles, podium, datum) in archives.items():
         for role, item in disponibles.items():
             scores = estimateurs[role].predict_proba(matrix(rows, CHAMPS))[:, 1]
             ordre_ml = [n for _, n in sorted(zip(scores, (r['numero'] for r in rows)),
@@ -158,10 +157,6 @@ def evaluer(source, admises, modeles, sortie, hybride_fige=None):
             datum[role] = len(podium.intersection(selection))
             datum[f'top3_{role}'] = selection
             datum[f'{role}_sha256'] = item['modele_sha256']
-            if role == 'reference' and hybride_fige and hybride_fige < releve:
-                hybride = top3_hybride(ordre_direct, ordre_ml)
-                datum.update(hybride=len(podium.intersection(hybride)), top3_hybride=hybride,
-                             hybride_version=VERSION_HYBRIDE)
         details[cle] = datum
     return details
 
@@ -187,7 +182,7 @@ def bilan(details):
     return mesures
 
 
-def prevoir_a_venir(source, sortie, modeles, arrete, hybride_fige):
+def prevoir_a_venir(source, sortie, modeles, arrete):
     """Archiver les prévisions qui peuvent être calculées avant départ."""
     reference = modeles.get('reference')
     if not reference:
@@ -202,7 +197,7 @@ def prevoir_a_venir(source, sortie, modeles, arrete, hybride_fige):
         doc = lire(path)
         depart, capture = instant(doc.get('depart')), instant(doc.get('capture_utc'))
         observation = instant(doc.get('observation_utc') or doc.get('capture_utc'))
-        if not (depart and capture and observation and max(modele_fige, hybride_fige) < observation
+        if not (depart and capture and observation and modele_fige and modele_fige < observation
                 <= capture <= arrete < depart and doc.get('features_schema') == MODEL_SCHEMA
                 and doc.get('source') == 'PMU_API_PARTICIPANTS' and not doc.get('np_non_verifies')
                 and f"{doc.get('date')}_{doc.get('code')}" == path.stem):
@@ -230,34 +225,10 @@ def prevoir_a_venir(source, sortie, modeles, arrete, hybride_fige):
                 'calcul_utc': calcul.isoformat(), 'observation_utc': observation.isoformat(),
                 'depart': doc['depart'], 'phase': phase, 'hippodrome': hippodrome,
                 'direct_sha256': preuve, 'reference_sha256': reference['modele_sha256'],
-                'hybride_version': VERSION_HYBRIDE, 'top3_direct': ordre_direct[:3],
-                'top3_ml': ordre_ml[:3], 'top3_hybride': top3_hybride(ordre_direct, ordre_ml),
+                'top3_direct': ordre_direct[:3],
+                'top3_ml': ordre_ml[:3],
             }
     return previsions
-
-
-def bilan_hybride(details, fige):
-    mesures = {}
-    apparies = {cle: d for cle, d in details.items() if 'hybride' in d}
-    for zone, courses in (('tous', apparies), ('vincennes', {
-        cle: d for cle, d in apparies.items() if 'VINCENNES' in d['hippodrome'].upper()
-    })):
-        score = summary({cle: d['hybride'] for cle, d in courses.items()})
-        direct = summary({cle: d['direct'] for cle, d in courses.items()})
-        ecart = paired_interval({cle: d['hybride'] for cle, d in courses.items()},
-                                {cle: d['direct'] for cle, d in courses.items()})
-        verdict = 'ECHANTILLON_INSUFFISANT'
-        if len(courses) >= TAILLE_COHORTE:
-            gain_etaye = ecart['ic95_bootstrap_par_course'][0] > 0
-            au_moins_deux = score['au_moins_2_sur_3'] >= direct['au_moins_2_sur_3']
-            verdict = 'GAIN_A_EXAMINER' if gain_etaye and au_moins_deux else 'GAIN_NON_ETABLI'
-        mesures[zone] = {
-            'hybride': score, 'direct': direct, 'hybride_moins_direct': ecart, 'verdict': verdict,
-            'top3_modifies': sum(set(d['top3_hybride']) != set(d['top3_direct']) for d in courses.values()),
-            'courses_ameliorees': sum(d['hybride'] > d['direct'] for d in courses.values()),
-            'courses_degradees': sum(d['hybride'] < d['direct'] for d in courses.values()),
-        }
-    return {'version': VERSION_HYBRIDE, 'fige_utc': fige.isoformat(), 'mesures': mesures}
 
 
 def executer(source, sortie, revision):
@@ -270,9 +241,6 @@ def executer(source, sortie, revision):
     if etat and etat.get('schema') != SCHEMA:
         raise ValueError('Schéma de validation incompatible')
     modeles = etat.get('modeles', {})
-    configuration = etat.get('hybride', {})
-    hybride_fige = (instant(configuration.get('fige_utc'))
-                    if configuration.get('version') == VERSION_HYBRIDE else None) or arrete
     admises, rejets = corpus(source, arrete)
     lignes = [r for rows, _ in admises.values() for r in rows]
     identifiant = hashlib.sha256(json.dumps({
@@ -281,7 +249,7 @@ def executer(source, sortie, revision):
              [numeric(r['features'].get(c)) for c in CHAMPS]] for r in lignes
         ],
     }, sort_keys=True).encode()).hexdigest()
-    details = evaluer(source, admises, modeles, sortie, hybride_fige)
+    details = evaluer(source, admises, modeles, sortie)
     mesures = bilan(details)
     decision = 'DONNEES_INSUFFISANTES'
     precedent = None
@@ -294,18 +262,16 @@ def executer(source, sortie, revision):
             precedent = modeles.get(role)
             modeles[role] = entrainer(lignes, identifiant, sortie, role)
             decision = f'{role.upper()}_FIGE'
-    hybride = bilan_hybride(details, hybride_fige)
-    previsions = prevoir_a_venir(source, sortie, modeles, arrete, hybride_fige)
+    previsions = prevoir_a_venir(source, sortie, modeles, arrete)
     sauver(sortie / 'previsions_avant_depart.json', {'revision_pmu_data': revision, 'courses': previsions})
-    sauver(sortie / 'etat.json', {'schema': SCHEMA, 'modeles': modeles,
-                                'hybride': {'version': VERSION_HYBRIDE, 'fige_utc': hybride['fige_utc']}})
+    sauver(sortie / 'etat.json', {'schema': SCHEMA, 'modeles': modeles})
     sauver(sortie / 'bilan.json', {
         'arrete_utc': arrete.isoformat(), 'revision_pmu_data': revision, 'decision': decision,
         'nature': 'REJEU_DE_CAPTURES_POSTERIEURES_AU_FIGEMENT',
         'corpus': {'courses': len(admises), 'observations': len(lignes),
                    'courses_statuts_finaux': sum(st for _, st in admises.values()), 'rejets': rejets},
         'cohorte_minimale': TAILLE_COHORTE, 'mesures': mesures, 'courses': details,
-        'validation_hybride': hybride, 'previsions_avant_depart': len(previsions),
+        'previsions_avant_depart': len(previsions),
         'candidat_remplace': precedent,
     })
     if precedent:

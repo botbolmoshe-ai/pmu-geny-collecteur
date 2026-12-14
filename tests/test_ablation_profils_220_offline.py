@@ -3,7 +3,7 @@ from pmu_geny.experience_ml import modeles, tester_profils_ml
 
 
 class TestAblationProfils220(unittest.TestCase):
-    def test_comparaison_appariee_et_hybride(self):
+    def test_comparaison_appariee(self):
         def rows(course):
             return [{'course': course, 'numero': n, 'y': int(n <= 3),
                      'features': {'discipline_montee': 0, 'pmu_score_direct': 5-n,
@@ -16,10 +16,8 @@ class TestAblationProfils220(unittest.TestCase):
         self.assertNotIn('est_crack', result['champs_reference'])
         self.assertNotIn('est_haut_potentiel', result['champs_reference'])
         self.assertEqual(result['sans']['courses'], 1)
-        self.assertEqual(result['hybride_forme_pmu_sans']['courses'], 1)
         variant = result['variantes']['est_crack+est_haut_potentiel']
         self.assertEqual(variant['ecart']['courses'], 1)
-        self.assertEqual(variant['hybride_forme_pmu']['ecart']['courses'], 1)
         for row in train:
             row['features'].pop('est_crack')
         result = tester_profils_ml(model, train, validation, test)
