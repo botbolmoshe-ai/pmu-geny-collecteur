@@ -7,14 +7,25 @@ from .liaison_chevaux_v22 import nom_normalise
 from .preparation_prochaines import courses_preparees
 
 
+def lire_snapshot(path):
+    """Une lecture facultative de supervision peut être indisponible."""
+    try:
+        doc = inc.lire(path)
+    except (OSError, ValueError):
+        return {}
+    return doc if isinstance(doc, dict) else {}
+
+
 def controler(cache, rows, day, now):
-    program = inc.lire(cache / 'sources_pmu' / f'programme_{day}.json')
+    program = lire_snapshot(cache / 'sources_pmu' / f'programme_{day}.json')
     inventaire = {c['code']: c for c in inventaire_pmu(program) if not course_annulee(c)}
     perimetre = courses_preparees(program, selection_predictive(program))
-    state = inc.lire(cache / inc.QUEUE)
+    state = lire_snapshot(cache / inc.QUEUE)
     file_lisible = isinstance(state.get('chevaux'), dict)
     engagements = defaultdict(list)
-    for horse in (state.get('chevaux') or {}).values():
+    for horse in (state['chevaux'].values() if file_lisible else ()):
+        if not isinstance(horse, dict):
+            continue
         for course in {horse.get('engagement'), horse.get('engagement_prioritaire')} - {None, ''}:
             engagements[course, str(horse.get('numero')), nom_normalise(horse.get('nom'))].append(horse)
     bilan = defaultdict(Counter)

@@ -38,3 +38,5 @@ class TransmissionGenyTests(TestCase):
             })
             (cache / inc.QUEUE).unlink()
             self.assertEqual(controler(cache, rows, day, now)['R4C3'], {'File W02 non vérifiable': 1})
+            (cache / inc.QUEUE).write_text('{', encoding='utf-8')
+            self.assertEqual(controler(cache, rows, day, now)['R4C3'], {'File W02 non vérifiable': 1})
