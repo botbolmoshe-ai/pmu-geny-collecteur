@@ -267893,7 +267893,7 @@
       "nombre_performances": 33,
       "nombre_annonce_geny": 33,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2796474",
         "nom": "Lou du Derby",
@@ -267907,7 +267907,18 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "depart_a_venir_utc": "2026-12-16T16:01:00+00:00",
       "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-15T03:18:01.505147+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T21:18:01.505158+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2796474/1797283080728686571/resultat.json"
+      }
     },
     "2816215": {
       "nom": "LE VENT DU HOULET",
@@ -268350,7 +268361,7 @@
     }
   },
   "passage_utc": "2026-12-14T21:11:01.982949+00:00",
-  "maj_utc": "2026-12-14T21:17:57.507462+00:00",
+  "maj_utc": "2026-12-14T21:18:01.534722+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 17,
@@ -269488,22 +269499,22 @@
   "sync_kpi_utc": "2026-12-14T21:09:30.836400+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T21:11:01.982949+00:00",
-    "controle_utc": "2026-12-14T21:17:57.507462+00:00",
+    "controle_utc": "2026-12-14T21:18:01.534722+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 347.58,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 17,
+    "requetes_http_geny": 18,
     "requetes_geny_par_ressource": {
-      "document": 17
+      "document": 18
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 240.91,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 14.91,
+    "duree_acces_geny_secondes": 15.68,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 8.66,
+    "carrieres_validees_par_heure_cycle": 8.58,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
