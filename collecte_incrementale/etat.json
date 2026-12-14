@@ -172156,7 +172156,7 @@
       "nombre_performances": 35,
       "nombre_annonce_geny": 35,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2771915",
         "nom": "Kantaro du Trésor",
@@ -172182,7 +172182,19 @@
         ]
       },
       "derniere_course_officielle_utc": "2026-12-06T15:26:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-14T13:27:41.228150+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T07:27:41.228160+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2771915/1797233259984529945/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702775/partants-pronostics"
+      }
     },
     "2741174": {
       "nom": "KERIDA BEST",
@@ -257121,7 +257133,7 @@
     }
   },
   "passage_utc": "2026-12-14T07:06:06.356523+00:00",
-  "maj_utc": "2026-12-14T07:27:36.992217+00:00",
+  "maj_utc": "2026-12-14T07:27:41.257412+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 53,
@@ -258220,21 +258232,21 @@
   "sync_kpi_utc": "2026-12-14T06:14:05.663539+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:06:06.356523+00:00",
-    "controle_utc": "2026-12-14T07:27:36.992217+00:00",
+    "controle_utc": "2026-12-14T07:27:41.257412+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 53,
+    "requetes_http_geny": 54,
     "requetes_geny_par_ressource": {
-      "document": 53
+      "document": 54
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 777.19,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 50.4,
+    "duree_acces_geny_secondes": 51.64,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 16.74,
+    "carrieres_validees_par_heure_cycle": 16.68,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
