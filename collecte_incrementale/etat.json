@@ -250193,7 +250193,7 @@
       "nombre_performances": 29,
       "nombre_annonce_geny": 29,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2812238",
         "nom": "Label du Mont",
@@ -250207,7 +250207,18 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "depart_a_venir_utc": "2026-12-14T17:37:00+00:00",
       "premier_depart_reunion_utc": "2026-12-14T15:52:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-14T23:20:26.133639+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T17:20:26.133650+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2812238/1797268825585284165/resultat.json"
+      }
     },
     "2803536": {
       "nom": "LARRE",
@@ -265766,7 +265777,7 @@
     }
   },
   "passage_utc": "2026-12-14T17:06:03.802829+00:00",
-  "maj_utc": "2026-12-14T17:20:21.898731+00:00",
+  "maj_utc": "2026-12-14T17:20:26.174124+00:00",
   "bilan": {
     "chevaux_suivis": 6691,
     "tentatives_collecte": 13,
@@ -267540,22 +267551,22 @@
   "sync_kpi_utc": "2026-12-14T16:38:02.599647+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T17:06:03.802829+00:00",
-    "controle_utc": "2026-12-14T17:20:21.898731+00:00",
+    "controle_utc": "2026-12-14T17:20:26.174124+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "premiere_carriere_validee_secondes": 341.49,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 13,
+    "requetes_http_geny": 14,
     "requetes_geny_par_ressource": {
-      "document": 13
+      "document": 14
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 686.88,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 15.87,
+    "duree_acces_geny_secondes": 16.41,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 12.59,
+    "carrieres_validees_par_heure_cycle": 12.52,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
