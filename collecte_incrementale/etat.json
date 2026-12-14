@@ -266366,7 +266366,7 @@
       "nombre_performances": 19,
       "nombre_annonce_geny": 19,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2877573",
         "nom": "Noblesse Mika",
@@ -266380,7 +266380,18 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "depart_a_venir_utc": "2026-12-16T13:32:00+00:00",
       "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-15T02:49:03.505746+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T20:49:03.505758+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2877573/1797281342964286982/resultat.json"
+      }
     },
     "2866428": {
       "nom": "NO LIMIT DELO",
@@ -267415,7 +267426,7 @@
     }
   },
   "passage_utc": "2026-12-14T20:35:54.464570+00:00",
-  "maj_utc": "2026-12-14T20:48:59.507029+00:00",
+  "maj_utc": "2026-12-14T20:49:03.544451+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 32,
@@ -268717,22 +268728,22 @@
   "sync_kpi_utc": "2026-12-14T19:42:58.571892+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T20:35:54.464570+00:00",
-    "controle_utc": "2026-12-14T20:48:59.507029+00:00",
+    "controle_utc": "2026-12-14T20:49:03.544451+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
     "premiere_carriere_validee_secondes": 203.84,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 32,
+    "requetes_http_geny": 33,
     "requetes_geny_par_ressource": {
-      "document": 32
+      "document": 33
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 422.7,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 20.37,
+    "duree_acces_geny_secondes": 20.91,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 18.34,
+    "carrieres_validees_par_heure_cycle": 18.25,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
