@@ -257478,14 +257478,14 @@
     },
     "2659135": {
       "nom": "IAKIM",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "2",
       "engagement": "2026-12-14_R2C8",
       "vu_utc": "2026-12-14T14:05:56.830591+00:00",
       "id_pmu": "IAKIM-TORNADE DES GAS-AKIM DU CAP VERT",
       "verification_periodique": true,
       "id": "2659135",
-      "collecte": "A_REPRENDRE",
+      "collecte": "PARTIEL_HISTORIQUE",
       "geny": {
         "id": "2659135",
         "nom": "Iakim",
@@ -257499,7 +257499,14 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2026-12-14T14:57:00+00:00",
       "premier_depart_reunion_utc": "2026-12-14T10:42:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 120,
+      "prochain_essai_utc": "2026-12-14T20:09:07.323388+00:00",
+      "nombre_annonce_geny": 121,
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:120/121"
+      ]
     },
     "2737635": {
       "nom": "JAZZ VERONE",
@@ -261361,13 +261368,13 @@
     }
   },
   "passage_utc": "2026-12-14T14:05:56.830591+00:00",
-  "maj_utc": "2026-12-14T14:09:03.106537+00:00",
+  "maj_utc": "2026-12-14T14:09:07.386869+00:00",
   "bilan": {
     "chevaux_suivis": 6639,
     "tentatives_collecte": 2,
     "captures_validees": 2,
-    "captures_partielles": 0,
-    "collectes_rejetees": 0,
+    "captures_partielles": 1,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 6085
   },
@@ -263252,21 +263259,21 @@
   "sync_kpi_utc": "2026-12-14T13:07:34.180701+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T14:05:56.830591+00:00",
-    "controle_utc": "2026-12-14T14:09:03.106537+00:00",
+    "controle_utc": "2026-12-14T14:09:07.386869+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 2,
+    "requetes_http_geny": 3,
     "requetes_geny_par_ressource": {
-      "document": 2
+      "document": 3
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 157.53,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 2.01,
+    "duree_acces_geny_secondes": 2.82,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 38.65,
+    "carrieres_validees_par_heure_cycle": 37.78,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
