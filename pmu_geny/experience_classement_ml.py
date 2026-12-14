@@ -41,8 +41,7 @@ FAMILLES = {
     'ferrure_courante': ('ferrure_d4', 'ferrure_dp', 'ferrure_da', 'ferrure_p4', 'ferrure_pa', 'ferrure_pp'),
     'ferrure_historique': ('ferrures_historiques_comparees', *FERRURE_RESEARCH),
     'avis': ('avis_pmu_structure', 'avis_experts_score', 'info_ecurie_score'),
-    'meteo_avis': ('meteo_pluie_mm', 'meteo_vent_kmh', 'meteo_temperature_c',
-                  'meteo_humidite_pct', 'avis_pmu_structure', 'avis_experts_score', 'info_ecurie_score'),
+    'avis': ('avis_pmu_structure', 'avis_experts_score', 'info_ecurie_score'),
 }
 BASE = tuple(f for f in ACTIVE_FEATURES if f not in SIGNAUX_PROFILS)
 ENRICHIES = (*BASE, *GENY_FIELDS)

@@ -4,7 +4,7 @@ from statistics import median
 
 from .criteres_ml import CANDIDATS, ETATS, INVALIDE, NON_APPLICABLE, NON_VERIFIE, QUALIFIE
 from .echeances_production import instant
-from .ml_v19 import ACTIVE_FEATURES, CHRONO_RESEARCH, MODEL_SCHEMA, load, numeric
+from .ml_v19 import ACTIVE_FEATURES, CHRONO_RESEARCH, SCHEMAS_CAPTURES_PMU, load, numeric
 from .profils_partants import LIENS_VERIFIES
 from .signaux_geny import FIELDS as GENY_FIELDS
 from dashboard.trot_analytics.quality import CRITERES_PREFIX
@@ -37,7 +37,6 @@ CRITERES = {
     'surface_pmu': ('Surface de piste', (), 'typePiste PMU, traçabilité'),
     'corde_pmu': ('Corde', (), 'Programme PMU, traçabilité'),
     'engagement': ('Dist., discipline, âge, sexe et gains', ('distance_m', 'discipline_montee', 'age_ans', 'sexe_hongre', 'gains_euros'), 'Programme et participants PMU, ML'),
-    'meteo': ('Météo', ('meteo_pluie_mm', 'meteo_vent_kmh', 'meteo_temperature_c', 'meteo_humidite_pct'), 'Contexte daté, ML'),
     'avis': ('Avis PMU structuré', ('avis_pmu_structure',), 'Polarité structurée du flux PMU, ML'),
     'crack': ('Crack confirmé', ('est_crack',), 'Geny et gains PMU, badge Direct et ML expérimental actif'),
     'haut_potentiel': ('Haut potentiel', ('est_haut_potentiel',), 'Geny et âge PMU, badge Direct et ML expérimental actif'),
@@ -111,7 +110,7 @@ def bilan(cache, arrete, *, detail=True):
     n = 0
     for path in (cache / 'ml/instantanes').glob('*.json'):
         doc = load(path, {})
-        if not isinstance(doc, dict) or doc.get('features_schema') != MODEL_SCHEMA:
+        if not isinstance(doc, dict) or doc.get('features_schema') not in SCHEMAS_CAPTURES_PMU:
             continue
         depart, capture, observation = (instant(doc.get(f)) for f in ('depart', 'capture_utc', 'observation_utc'))
         if (not all((depart, capture, observation)) or not observation <= capture < depart or capture > arrete

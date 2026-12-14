@@ -231,7 +231,6 @@ class ChaineTests(unittest.TestCase):
                                         for i in range(1, 4)]}
                 with patch('pmu_geny.auto_v18.get_json', return_value=raw), \
                      patch('pmu_geny.auto_v18.programme_diagnostic', return_value=([course], {})), \
-                     patch('pmu_geny.contexte_meteo_v20.collecter_meteo', return_value='TEST'), \
                      patch('pmu_geny.sources_experts_v23.collecter', return_value='TEST'), \
                      patch('pmu_geny.top3_independants_v22.calculer', return_value='TEST') as top3, \
                      patch('pmu_geny.cotes_v19.collecter', return_value='TEST'), \

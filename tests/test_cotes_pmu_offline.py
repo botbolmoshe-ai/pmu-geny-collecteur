@@ -45,14 +45,12 @@ class CotesPMUTests(TestCase):
             patch('pmu_geny.auto_v18.programme_diagnostic', return_value=(
                 [self.course], {'inventaire_reunions': [self.course, extra]})),
             patch('pmu_geny.auto_v18.get_json', side_effect=[{}, participants, participants]) as fetch,
-            patch('pmu_geny.contexte_meteo_v20.collecter_meteo', return_value='TEST') as meteo,
             patch('pmu_geny.sources_experts_v23.collecter', return_value='TEST') as experts,
             patch('pmu_geny.historiques_incrementaux.alimenter'),
             patch('builtins.print'),
         ):
             run(self.cache, self.course['date'], [], 0, max_discoveries=0, now=self.now, production=True)
         self.assertEqual(fetch.call_count, 3)
-        self.assertEqual(meteo.call_count, 1)
         self.assertEqual(experts.call_count, 1)
         for code in (self.course['code'], extra['code']):
             self.assertTrue((self.cache/'partants_actuels'/f"{self.course['date']}_{code}.json").exists())
@@ -123,7 +121,6 @@ class CotesPMUTests(TestCase):
              patch('pmu_geny.auto_v18.programme_diagnostic', return_value=([self.course], {})), \
              patch('pmu_geny.partants_actuels_v21.enregistrer', side_effect=ValueError('profil indisponible')), \
              patch('pmu_geny.top3_independants_v22.calculer', side_effect=ValueError('direct indisponible')), \
-             patch('pmu_geny.contexte_meteo_v20.collecter_meteo', return_value='TEST'), \
              patch('pmu_geny.sources_experts_v23.collecter', return_value='TEST'), \
              patch('pmu_geny.historiques_incrementaux.alimenter'), patch('builtins.print'):
             state = run(self.cache, self.course['date'], [], 0, max_discoveries=0, now=self.now)

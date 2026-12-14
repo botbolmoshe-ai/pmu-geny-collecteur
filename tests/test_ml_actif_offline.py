@@ -128,7 +128,6 @@ class ActifTests(unittest.TestCase):
              patch.object(auto_v18,'programme_diagnostic',return_value=([course],{})), \
              patch.object(auto_v18,'datetime',wraps=datetime) as clock, \
              patch('pmu_geny.partants_actuels_v21.datetime',wraps=datetime) as profiles_clock, \
-             patch('pmu_geny.contexte_meteo_v20.collecter_meteo',return_value='TEST'), \
              patch('pmu_geny.sources_experts_v23.collecter',return_value='TEST'), \
              patch('builtins.print'):
             clock.now.return_value=self.now;profiles_clock.now.return_value=self.now

@@ -58,9 +58,11 @@ class MoteurTests(unittest.TestCase):
              'Avis expert ZEturf','Pronostic Equidia · Ordre publié','Pronostic ZEturf · Ordre publié',
              'Source Equidia · URL et collecte UTC','Source ZEturf · URL et collecte UTC',
              '24H au Trot · Article avant course','Statut Geny','24H au Trot · Source et lecture UTC',
-             'Avis synthétisé','Paris · 24H au Trot · Source et lecture'],
+             'Avis synthétisé','Paris · 24H au Trot · Source et lecture',
+             'Météo · Synthèse','ZEturf · Commentaire avant course','Météo · État'],
             ['k','1','ancien avis','PMU ancien','avis ZEturf','1,2,3','1,2,3','source E','source Z',
-             'ancien article','Favori','source 24H','Avis Geny conservé','provenance Paris']]
+             'ancien article','Favori','source 24H','Avis Geny conservé','provenance Paris',
+             'Ancien contexte','Avis ZEturf conservé','Ancien état']]
         engine=SynchroniseurSheets(self.cache,'fake',session=session)
         source={'Courses & Prévisions':{'k':{'course_key':'k','numero':'1','avis_pmu':'PMU actualisé'}}}
         first=engine.synchroniser_tables(source,scope='CYCLE_PMU',allow_structure=True)
@@ -69,7 +71,8 @@ class MoteurTests(unittest.TestCase):
         self.assertEqual(headers[:5],
                          ['course_key','numero','Avis expert PMU','Statut Geny','Avis synthétisé'])
         self.assertFalse(any(source in name.lower() for name in headers
-                             for source in ('equidia', 'zeturf', '24h au trot')))
+                             for source in ('equidia', '24h au trot', 'météo')))
+        self.assertIn('Avis ZEturf conservé', row)
         self.assertEqual(row[:5], ['k','1','PMU actualisé','Favori','Avis Geny conservé'])
         self.assertEqual(second['Courses & Prévisions']['cellules_actualisees'],0)
 

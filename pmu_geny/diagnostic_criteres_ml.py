@@ -6,7 +6,7 @@ from .criteres_ml import historique_qualifie, programme_qualifie
 from .departs_trot import mode_pmu
 from .echeances_production import instant
 from .evaluation_geny import indexer_captures
-from .ml_v19 import MODEL_SCHEMA, load
+from .ml_v19 import SCHEMAS_CAPTURES_PMU, load
 
 
 def diagnostic(cache, arrete):
@@ -36,7 +36,7 @@ def diagnostic(cache, arrete):
         obs = instant(doc.get('observation_utc'))
         captured = instant(doc.get('capture_utc'))
         depart = instant(doc.get('depart'))
-        if (doc.get('features_schema') != MODEL_SCHEMA or doc.get('source') != 'PMU_API_PARTICIPANTS'
+        if (doc.get('features_schema') not in SCHEMAS_CAPTURES_PMU or doc.get('source') != 'PMU_API_PARTICIPANTS'
                 or doc.get('np_non_verifies') or not all((obs, captured, depart))
                 or not obs <= captured < depart or captured > arrete):
             continue

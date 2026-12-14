@@ -32,7 +32,6 @@ class AnticipationTests(TestCase):
             cache = Path(dossier)
             with (patch.object(auto_v18, 'get_json', side_effect=pmu) as requetes,
                   patch.object(auto_v18, 'programme_diagnostic', return_value=(courses, {})),
-                  patch('pmu_geny.contexte_meteo_v20.collecter_meteo', return_value='TEST'),
                   patch('pmu_geny.sources_experts_v23.collecter', return_value='TEST')):
                 kwargs = dict(max_discoveries=0, production=True, anticipation=True)
                 auto_v18.run(cache, jour, [], 0, now=now, **kwargs)

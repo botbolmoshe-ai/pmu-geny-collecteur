@@ -31,7 +31,8 @@ RETIRED_EXPERT_COLUMNS = frozenset({'avis_equidia','avis_zeturf','prono_equidia'
 RETIRED_SHEET_COLUMNS = {
     'Courses & Prévisions':RETIRED_EXPERT_COLUMNS | frozenset({
         'ml_proba_podium','synthese_actualite','divergences_sources',
-        'avis_24h_trot','source_24h_trot','Paris · 24H au Trot · Source et lecture'}),
+        'avis_24h_trot','source_24h_trot','Paris · 24H au Trot · Source et lecture',
+        'meteo_resume','meteo_statut','Météo · Synthèse','Météo · État'}),
     'Historique chevaux':frozenset({'rncn','nombre_partants','gains_course_eur',
         'driver_jockey','entraineur','date_source'}),
     'Résultats & Analyse':frozenset({'top3_cotes_numeros','score_cotes',
@@ -60,7 +61,7 @@ WINNER_REPORT_COLUMNS = tuple(
 )
 COTES_COLUMNS = ('top3_cotes_valeur', 'cote_releve_utc', 'cote_rapport_utc',
                  'top3_cotes_top3', 'top3_cotes_rang', 'top3_cotes_statut', 'top3_cotes_utc')
-COMPARE_COLUMNS = PROFILE_COLUMNS + EXPERT_COLUMNS + AVIS_GENY_COLUMNS + ('ml_modele_statut','top3_direct_rang','top3_direct_score','top3_direct_top3','top3_direct_statut','ml_score_non_calibre','top3_direct_utc','version_ml_utc','ml_rang','ml_top3','arrivee_rang','meteo_resume','meteo_statut') + COURSE_PMU_COLUMNS + WINNER_SELECTION_COLUMNS + COTES_COLUMNS + DEPART_COLUMNS + tuple(ENGAGEMENT_ML) + tuple(STATS_DRIVER) + (STATUT_GENY,)
+COMPARE_COLUMNS = PROFILE_COLUMNS + EXPERT_COLUMNS + AVIS_GENY_COLUMNS + ('ml_modele_statut','top3_direct_rang','top3_direct_score','top3_direct_top3','top3_direct_statut','ml_score_non_calibre','top3_direct_utc','version_ml_utc','ml_rang','ml_top3','arrivee_rang') + COURSE_PMU_COLUMNS + WINNER_SELECTION_COLUMNS + COTES_COLUMNS + DEPART_COLUMNS + tuple(ENGAGEMENT_ML) + tuple(STATS_DRIVER) + (STATUT_GENY,)
 SCORE_JALON_COLUMNS = tuple(
     f'score_{phase}_{kind}' for phase in ('h3', 'h2', 'h1') for kind in ('direct', 'ml'))
 ETAT_JALON_COLUMNS = tuple(
@@ -224,8 +225,6 @@ DISPLAY_NAMES = {
     'top3_direct_utc':'TOP3 direct · Calcul UTC',
     'top3_cotes_utc':'TOP3 cotes · Calcul UTC',
     'arrivee_rang':'Arrivée · Rang officiel',
-    'meteo_resume':'Météo · Synthèse',
-    'meteo_statut':'Météo · État',
     'extraction_utc':'Capture historique · UTC',
 }
 DISPLAY_NAMES.update({
@@ -534,21 +533,6 @@ def source_rows(cache, *, now=None):
             'DONNEES_INSUFFISANTES' if marche or cotes_source else 'PAS_DE_RELEVE')
         ml=load_json(cache/'pronostics'/f'{date}_{code}_ml_latest.json')
         avis_experts=load_json(cache/'avis_experts'/f'{date}_{code}.json')
-        contexte=load_json(cache/'contextes'/f'{date}_{code}.json')
-        observations={x.get('champ'):x.get('valeur') for x in contexte.get('observations',[])
-                      if isinstance(x,dict) and x.get('champ','').startswith('meteo_')}
-        meteo_resume=''
-        if observations:
-            parts=[]
-            for champ,unite in (('meteo_temperature_c','°C'),
-                                ('meteo_pluie_mm','mm pluie'),
-                                ('meteo_vent_kmh','km/h vent'),
-                                ('meteo_humidite_pct','% humidité')):
-                if observations.get(champ) is not None:
-                    parts.append(f"{observations[champ]:g} {unite}" if isinstance(observations[champ],(int,float))
-                                 else f"{observations[champ]} {unite}")
-            meteo_resume=' · '.join(parts)
-        meteo_statut=contexte.get('meteo_statut') if meteo_resume else 'METEO_NON_RECUPEREE'
         hip=info.get('hippodrome','')
         k=course_key(date,hip,code)
         criteres = champs_course_pmu(info)
@@ -638,8 +622,6 @@ def source_rows(cache, *, now=None):
                 **criteres,
                 **({champ: engagement_ml.get(n, {}).get(champ, '') if statut_np == 'PARTANT' else ''
                     for champ in ENGAGEMENT_ML} if pmu_atteste else {}),
-                'meteo_resume':meteo_resume,
-                'meteo_statut':meteo_statut,
                 'historique_statut':hist_status,
                 'historique_nb_courses_datees':len(hist.get('performances',[])) if hist else '',
                 'historique_maj_utc':statut_carrieres.get(link.get('cheval_id'),{}).get('maj_utc','') if hist else '',

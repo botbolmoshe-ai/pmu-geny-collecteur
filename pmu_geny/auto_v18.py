@@ -471,7 +471,7 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
             entry['tentative_anticipation_utc'] = now.isoformat()
         if anticipation:
             for champ in ('erreur_partants_actuels', 'erreur_paliers_independants',
-                          'erreur_ml', 'erreur_avis_experts', 'erreur_meteo'):
+                          'erreur_ml', 'erreur_avis_experts'):
                 entry.pop(champ, None)
         entry.update({'depart':c['depart'],'nom':c['nom'],'hippodrome':c['hippodrome'],'nombre_declares':c['nombre_declares'], 'priorite_metier':c.get('priorite_metier'), 'motif_selection':c.get('motif_selection')})
         departure=datetime.fromisoformat(c['depart'])
@@ -485,15 +485,7 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                 continue
         else:
             entry['traitement']='PREPARATION_AVANT_DEPART'
-        # Météo sourcée indépendante de Geny et des statuts NP : même sans manifeste.
         cycle_leger = prioritaire or key in order
-        if not est_partie and not cycle_leger:
-            try:
-                from .contexte_meteo_v20 import collecter_meteo
-                entry['statut_meteo']=collecter_meteo(cache,c)
-            except Exception as exc:
-                entry['statut_meteo']='METEO_NON_VERIFIEE'
-                entry['erreur_meteo']=f'{type(exc).__name__}: {exc}'
         # PMU independant : produire les niveaux direct et cotes meme sans Geny.
         # Avant depart seulement. Ne jamais bloquer ces TOP3 sur les historiques.
         pmu_participants, observed, error = charger_participants(key)
@@ -584,9 +576,8 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                      error or entry.get('erreur_partants_actuels') or (
                          '' if entry.get('statut_partants_actuels') == 'PARTANTS_ACTUELS_ENREGISTRES'
                          else entry.get('statut_partants_actuels', 'PARTANTS_ABSENTS')), clock())
-            for etape, champ in (('Météo', 'erreur_meteo'), ('Avis experts', 'erreur_avis_experts')):
-                if not cycle_leger:
-                    observer(incidents, cle, etape, entry.get(champ), clock())
+            if not cycle_leger:
+                observer(incidents, cle, 'Avis experts', entry.get('erreur_avis_experts'), clock())
             if recalcul:
                 for etape, suffixe, motif in (
                     ('Direct', 'direct', entry.get('erreur_paliers_independants')

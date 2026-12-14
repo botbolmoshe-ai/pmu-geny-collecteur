@@ -411,7 +411,7 @@ class Recette48h(TestCase):
                 saved_h2 = (cache/'jalons'/f'{key}.json').read_bytes()
                 # Le contrôle ultérieur des NP conserve les deux preuves de jalon.
                 from pmu_geny.auto_v18 import run
-                with patch('pmu_geny.contexte_meteo_v20.collecter_meteo', return_value='TEST'), patch(
+                with patch(
                         'pmu_geny.sources_experts_v23.collecter', return_value='TEST'):
                     run(cache, day, [], 0, max_discoveries=0, now=now, production=True)
                 self.assertEqual((cache/'jalons'/f'{key}.json').read_bytes(), saved_h2)

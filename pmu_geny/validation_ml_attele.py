@@ -19,7 +19,7 @@ from .audit_ml import groupes
 from .echeances_production import PARIS, instant, lire, sauver
 from .experience_ml import matrix
 from .liaison_chevaux_v22 import nom_normalise
-from .ml_v19 import MODEL_SCHEMA, dataset, numeric
+from .ml_v19 import SCHEMAS_CAPTURES_PMU, dataset, numeric
 from .performance_prospective import prevision_publiee
 from .rapprochement_reunions import podium_officiel
 from .statistiques_predictions import paired_interval, summary
@@ -198,7 +198,7 @@ def prevoir_a_venir(source, sortie, modeles, arrete):
         depart, capture = instant(doc.get('depart')), instant(doc.get('capture_utc'))
         observation = instant(doc.get('observation_utc') or doc.get('capture_utc'))
         if not (depart and capture and observation and modele_fige and modele_fige < observation
-                <= capture <= arrete < depart and doc.get('features_schema') == MODEL_SCHEMA
+                <= capture <= arrete < depart and doc.get('features_schema') in SCHEMAS_CAPTURES_PMU
                 and doc.get('source') == 'PMU_API_PARTICIPANTS' and not doc.get('np_non_verifies')
                 and f"{doc.get('date')}_{doc.get('code')}" == path.stem):
             continue
