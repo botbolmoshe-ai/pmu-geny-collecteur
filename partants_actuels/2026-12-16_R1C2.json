@@ -1,0 +1,461 @@
+{
+  "date": "2026-12-16",
+  "course": "R1C2",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NESSY D'AR",
+      "deferre": "PROTEGE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 2267500,
+        "gainsVictoires": 945000,
+        "gainsPlace": 1322500,
+        "gainsAnneeEnCours": 2242500,
+        "gainsAnneePrecedente": 25000
+      }
+    },
+    {
+      "nom": "NEW YORK CITY",
+      "deferre": "PROTEGE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 3067000,
+        "gainsVictoires": 1800000,
+        "gainsPlace": 1267000,
+        "gainsAnneeEnCours": 3037000,
+        "gainsAnneePrecedente": 30000
+      }
+    },
+    {
+      "nom": "NUIT MYSTIC",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 3084000,
+        "gainsVictoires": 0,
+        "gainsPlace": 3084000,
+        "gainsAnneeEnCours": 3014000,
+        "gainsAnneePrecedente": 70000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-14T15:10:22.491915+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NESSY D'AR-SISSI D'AR-HOOKER BERRY",
+      "driver_jockey": "ANDREA ROUSSEL",
+      "entraineur": "Alain ROUSSEL",
+      "proprietaire": "Mme N. ROUSSEL",
+      "ferrure": "P4",
+      "musique_pmu": "7a6aDm1a4a2a7a2a0a7a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 22675.0,
+      "nom": "NESSY D'AR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+        "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+          "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NEW YORK CITY-FILOSOFIA-IN THE MONEY",
+      "driver_jockey": "J. MAILLARD",
+      "entraineur": "Sté. Ent. Grégory THOREL",
+      "proprietaire": "Mme A. SOBASZEK",
+      "ferrure": "P4",
+      "musique_pmu": "6aDa7aDa0a0a7a1a6a2a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 30670.0,
+      "nom": "NEW YORK CITY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+        "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+          "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NUIT MYSTIC-ETOILEE VRIE-VILLAGE MYSTIC",
+      "driver_jockey": "G. JUNOD",
+      "entraineur": "L. BAUDRON",
+      "proprietaire": "Ecurie Louis BAUDRON",
+      "musique_pmu": "7aDa4a6aDa6a3a6a2a2a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 30840.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+          "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+        }
+      },
+      "nom": "NUIT MYSTIC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+        "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NOVELISTA-HERA HAPPY-QUAKER JET",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "M. MOTTIER",
+      "proprietaire": "J. DAVET",
+      "ferrure": "P4",
+      "musique_pmu": "3a6m2m2m1mDa2aDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 33220.0,
+      "nom": "NOVELISTA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+        "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+          "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NIKITA DU POMMEAU-UNE LADY DE NAPPES-READY CASH",
+      "driver_jockey": "C. HERIVAUX",
+      "entraineur": "W. BIGEON",
+      "proprietaire": "J. SECHE",
+      "ferrure": "P4",
+      "musique_pmu": "1a3a2a2a1a5a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 35175.0,
+      "nom": "NIKITA DU POMMEAU",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+        "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+          "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NUSCH NOVA-EPHYDIA-ASTOR DE ROZOY",
+      "driver_jockey": "A. BARRIER",
+      "entraineur": "Sté. Ent. Grégory THOREL",
+      "proprietaire": "Sté. Ent. Grégory THOREL",
+      "ferrure": "P4",
+      "musique_pmu": "8a3aDaDa8a2a6m4a2a6a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 36680.0,
+      "nom": "NUSCH NOVA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+        "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+          "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NICE GRIFF-VALANA GRIFF-GOLDEN BRIDGE",
+      "driver_jockey": "F. NIVARD",
+      "entraineur": "Sté. Ent. R. et D. HUE",
+      "proprietaire": "Ecurie GRIFF",
+      "musique_pmu": "0a8aDa2a1a1aDa2aAa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 37300.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+          "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+        }
+      },
+      "nom": "NICE GRIFF",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+        "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NATACHA CASTEL-ANAIS-BOOSTER WINNER",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "M. MOTTIER",
+      "proprietaire": "A. DI PIETRANTONIO",
+      "ferrure": "P4",
+      "musique_pmu": "1aDa4a5a4a3a5a5a1aDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 37925.0,
+      "nom": "NATACHA CASTEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+        "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+          "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NOBLESSE-GLORISSIMA-FOLLOW YOU",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "Sté. Ent. Etienne DUBOIS",
+      "proprietaire": "Sté. Ent. Etienne DUBOIS",
+      "ferrure": "PA",
+      "musique_pmu": "3a9a7a5aDa1a5a1aDa5a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 38235.0,
+      "nom": "NOBLESSE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+        "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+          "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NOBLESSE MIKA-CERISE MIKA-DIJON",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "S. ROGER",
+      "proprietaire": "Ecurie La PETTEVINIERE",
+      "ferrure": "P4",
+      "musique_pmu": "6a0a5aDa4a4a3a5aDa3a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 38610.0,
+      "nom": "NOBLESSE MIKA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+        "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+          "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NOUMBA AS-ORCIERES-FIRELLO",
+      "driver_jockey": "A. ANDRE",
+      "entraineur": "F. TERRY",
+      "proprietaire": "Arnaud TROMMENSCHLAGER",
+      "ferrure": "P4",
+      "musique_pmu": "0a4a1a6aDm0a5m6a1a4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 39845.0,
+      "nom": "NOUMBA AS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+        "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+          "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NO LIMIT DELO-ETINCELLE DELO-CHARLY DU NOYER",
+      "driver_jockey": "TH. LAMARE",
+      "entraineur": "TH. LAMARE",
+      "proprietaire": "Ecurie Jean-Pierre MICHOLET",
+      "ferrure": "P4",
+      "musique_pmu": "6a9a4aDaDa0a5a4a3a(25)",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 40340.0,
+      "nom": "NO LIMIT DELO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+        "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+          "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "NOTRE HISTOIRE-GAELLA-BOOSTER WINNER",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "Sté. Ent. Etienne DUBOIS",
+      "proprietaire": "Sté. Ent. Etienne DUBOIS",
+      "ferrure": "PA",
+      "musique_pmu": "3a4a3a6a5aDa5a6a2a1a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 40565.0,
+      "nom": "NOTRE HISTOIRE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+        "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C2/participants",
+          "capture_utc": "2026-12-14T15:10:22.491915+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

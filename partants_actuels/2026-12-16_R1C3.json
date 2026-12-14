@@ -1,0 +1,657 @@
+{
+  "date": "2026-12-16",
+  "course": "R1C3",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "LADY DU VALLON",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 6487500,
+        "gainsVictoires": 3690000,
+        "gainsPlace": 2797500,
+        "gainsAnneeEnCours": 2620500,
+        "gainsAnneePrecedente": 1475000
+      }
+    },
+    {
+      "nom": "LAGUNA SECA",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 6520000,
+        "gainsVictoires": 3195000,
+        "gainsPlace": 3325000,
+        "gainsAnneeEnCours": 2920000,
+        "gainsAnneePrecedente": 1155000
+      }
+    },
+    {
+      "nom": "LAURENE DE BAILLY",
+      "deferre": "PROTEGE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 6461000,
+        "gainsVictoires": 0,
+        "gainsPlace": 6461000,
+        "gainsAnneeEnCours": 1751000,
+        "gainsAnneePrecedente": 1693000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-14T15:10:41.140707+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "LADY DU VALLON-ANGIE DU VALLON-BOOSTER WINNER",
+      "driver_jockey": "A. BARRIER",
+      "entraineur": "CH.A. MARY",
+      "proprietaire": "G. VEYRAC",
+      "ferrure": "D4",
+      "musique_pmu": "3a6aDa2a9aDm5a6a0a4a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 64875.0,
+      "nom": "LADY DU VALLON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "LAGUNA SECA-AIGRETTE-COUP DE POKER",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "Sté. Ent. Christophe CLIN",
+      "proprietaire": "Sté. Ent. Christophe CLIN",
+      "ferrure": "D4",
+      "musique_pmu": "6aDaDa6a2aDmDa0a1a2a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 65200.0,
+      "nom": "LAGUNA SECA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "LAURENE DE BAILLY-DORIS DE BAILLY-VILLAGE MYSTIC",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "B. BOURGOIN",
+      "proprietaire": "M. HULAK",
+      "ferrure": "P4",
+      "musique_pmu": "7a4a2a6a7a9a0a7a4a7a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 64610.0,
+      "nom": "LAURENE DE BAILLY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "LOUMIA CASTELETS-STREET GIRL-GU D'HERIPRE",
+      "driver_jockey": "G. GELORMINI",
+      "entraineur": "S. ROGER",
+      "proprietaire": "Mme Josiane DUBIEF",
+      "ferrure": "D4",
+      "musique_pmu": "9a1aDa5a6a7aDa1a4aDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 63720.0,
+      "nom": "LOUMIA CASTELETS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "LOLA DE VILLARD-BALLADE DU TIJAS-VIGOVE",
+      "driver_jockey": "ARNAUD DESMOTTES",
+      "entraineur": "ARNAUD DESMOTTES",
+      "proprietaire": "Patrick LECOT",
+      "ferrure": "DP/PA",
+      "musique_pmu": "1a1aDaDa3a3a5a1a1a4a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 67460.0,
+      "nom": "LOLA DE VILLARD",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "LUDIVINE DE BAILLY-REJANE DE BAILLY-EXCELLENT",
+      "driver_jockey": "N. BAZIRE",
+      "entraineur": "B. BOURGOIN",
+      "proprietaire": "M. HULAK",
+      "ferrure": "D4",
+      "musique_pmu": "Da3a0aDa8a1aDa8aDaDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 66360.0,
+      "nom": "LUDIVINE DE BAILLY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "LILYROSE WIND-TESSA DU VIVIER-LOVE YOU",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "R.CH. LARUE",
+      "proprietaire": "Ecurie de WINDCUT",
+      "ferrure": "P4",
+      "musique_pmu": "8aDa5a4a0a5a2aDa5aDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 64775.0,
+      "nom": "LILYROSE WIND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "LADY DE BOUERE-QUATIA DE JANEIRO-VOLTIGEUR DE MYRT",
+      "driver_jockey": "M. HEURTEBISE",
+      "entraineur": "S. POILANE",
+      "proprietaire": "Ecurie Sébastien POILANE",
+      "ferrure": "DP/PA",
+      "musique_pmu": "9a3a3a2a5a1a3a2a1a2a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 63280.0,
+      "nom": "LADY DE BOUERE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "LADY DE JANEIRO-OZIE DE JANEIRO-GU D'HERIPRE",
+      "driver_jockey": "GUILLAUME MARTIN",
+      "entraineur": "P. GODEY",
+      "proprietaire": "Ecurie des MOREAUX",
+      "ferrure": "D4",
+      "musique_pmu": "1aDa5a5a4aDaDa5a1a5a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 68500.0,
+      "nom": "LADY DE JANEIRO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "LADY DRY-CODESSA DRY-GOETMALS WOOD",
+      "driver_jockey": "A. ANDRE",
+      "entraineur": "Antonin ANDRE",
+      "proprietaire": "Ecurie DRY",
+      "ferrure": "P4",
+      "musique_pmu": "0a5a0a1aDa1a4aDa2aDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 60215.0,
+      "nom": "LADY DRY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "L'AUDACE-AUDACE MARCEAUX-EARL SIMON",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "CH. MIRANDEL",
+      "proprietaire": "M.F. FORT",
+      "ferrure": "D4",
+      "musique_pmu": "0a6a8a4a0a5aDa7a4a7a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 57845.0,
+      "nom": "L'AUDACE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "LOKA LOKA-AVENTURA-FACE TIME BOURBON",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "Ch. DREUX",
+      "proprietaire": "J. SECHE",
+      "ferrure": "D4",
+      "musique_pmu": "0aDm5a1a3a3aDa1a3a(25)",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 62290.0,
+      "nom": "LOKA LOKA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "L'HAVANA D'ELMA-CENDRILLON BLUE-EROS DU CHENE",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "E. BEAUVAIS",
+      "proprietaire": "Mme Clémence NEEL",
+      "ferrure": "DP/PA",
+      "musique_pmu": "9a0a5a5a1aDa7a6a(25)Da",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 61570.0,
+      "nom": "L'HAVANA D'ELMA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "LUNE DU DOUET-NAKITA DU DOUET-COUP DE POKER",
+      "driver_jockey": "F. OUVRIE",
+      "entraineur": "CH. MIRANDEL",
+      "proprietaire": "Mickael CAVANNA",
+      "ferrure": "D4",
+      "musique_pmu": "5aDa1aDa0aDa3a1a0a0a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 60255.0,
+      "nom": "LUNE DU DOUET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 14,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "LOUISIANE LEMAN-TAHITI LEMAN-VERY NICE MARCEAUX",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "CH.A. MARY",
+      "proprietaire": "Ecurie CH. A. MARY",
+      "ferrure": "D4",
+      "musique_pmu": "1a1a0a(25)9a5a0aDm2a2a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 61335.0,
+      "nom": "LOUISIANE LEMAN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 15,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "16": {
+      "id_pmu": "LIBERTE HAUFOR-FIERTE D'HAUFOR-VILLAGE MYSTIC",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "CH. BIGEON",
+      "proprietaire": "Ecurie Christian BIGEON",
+      "ferrure": "D4",
+      "musique_pmu": "0a9a2a(25)Da1a1a4aDa1a",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 57500.0,
+      "nom": "LIBERTE HAUFOR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 16,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "17": {
+      "id_pmu": "LADY AURELIA-NOBLESSIMA-ROYAL DREAM",
+      "driver_jockey": "J. DUBOIS",
+      "entraineur": "J.PH. DUBOIS",
+      "proprietaire": "Ecurie VICTORIA DREAMS",
+      "ferrure": "D4",
+      "musique_pmu": "0a7m4a1aDaDa6aDa1aDa",
+      "sexe": "Femelle",
+      "age_ans": 5,
+      "gains_euros": 62575.0,
+      "nom": "LADY AURELIA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 17,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+        "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026/R1/C3/participants",
+          "capture_utc": "2026-12-14T15:10:41.140707+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
