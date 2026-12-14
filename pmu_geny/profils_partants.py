@@ -332,15 +332,11 @@ def afficher_profils(signal, palmares_pmu=()):
         victoires = [(jour, course, source) for jour, course, source in palmares
                      if releve and jour < releve.astimezone(PARIS).date().isoformat()]
         if victoires:
-            if not etiquettes:
-                etiquettes.append('Champion de Groupe I')
             indices.extend(f'Palmarès officiel · {course} ({jour}) · victoire Groupe I · {source}'
                            for jour, course, source in victoires)
         preuves_pmu = [(jour, course, groupe, rang, source) for stamp, jour, course, groupe, rang, source in palmares_pmu
                        if releve and stamp <= releve]
         if preuves_pmu:
-            if not etiquettes and any(groupe == 'GROUPE I' and rang == 1 for _, _, groupe, rang, _ in preuves_pmu):
-                etiquettes.append('Champion de Groupe I')
             indices.extend(f'Palmarès officiel PMU · {course} ({jour}) · {groupe} · rang {rang} · {source}'
                            for jour, course, groupe, rang, source in preuves_pmu)
         if not etiquettes:

@@ -78,9 +78,10 @@ class TestProfils(unittest.TestCase):
             'identifiant_historique': '2678896', 'nom': 'IDAO DE TILLARD',
             'version_profils': 'test', 'calcule_sur_releve_utc': '2026-12-13T10:00:00+00:00',
             'sorties_verifiees': 25, 'sorties_observees': 26, 'est_crack': None,
+            'performeur_regulier': True,
         }
         libelle, indices = afficher_profils(preuve)
-        self.assertEqual(libelle, 'Champion de Groupe I')
+        self.assertEqual(libelle, 'Performeur régulier')
         self.assertIn('2024-01-28', indices)
         self.assertIn('2025-01-26', indices)
         self.assertIsNone(preuve['est_crack'])
