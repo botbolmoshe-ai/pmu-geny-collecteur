@@ -170,7 +170,8 @@ def contexte_carriere(sorties):
         'specialiste_grands_rendez_vous': (len(elite) >= 3 and podiums_elite >= 2
                                            and podiums_elite * 2 >= len(elite)),
         'bilan_regularite': f'{victoires} victoires, {podiums} podiums / {len(regulieres)} sorties interprétables (730 j)',
-        'bilan_elite': f'{podiums_elite} podiums / {len(elite)} sorties Groupe I/II (1095 j)',
+        'bilan_elite': (f'{podiums_elite} podiums / {len(elite)} sorties Groupe I/II documentées (1095 j)'
+                       if elite else 'Niveau Groupe I/II non documenté dans cet historique (1095 j)'),
         'bilan_disqualifications': f'{sum(s.disqualifie for s in disq)}/{len(disq)} sorties documentées (1095 j)',
         'profondeur_observee_jours': sorties[-1].anciennete,
     }
@@ -253,6 +254,7 @@ def evaluer_carriere(ident, nom, document, gains, age, observation):
         if not _fenetre_documentee([s for s in sorties if s.anciennete <= FENETRE_POTENTIEL_JOURS]) else None)
     signal = {
         'nom': nom, 'crack': crack, 'haut_potentiel': potentiel,
+        'identifiant_historique': str(ident),
         'est_crack': bool(crack) if motif_crack is None else None,
         'est_haut_potentiel': bool(potentiel) if motif_potentiel is None else None,
         'motif_crack': motif_crack, 'motif_haut_potentiel': motif_potentiel,
@@ -299,6 +301,15 @@ def libelle_evaluation(signal):
     return motif
 
 
+# Palmarès officiel LeTROT, indexé par identité Geny et daté de la course.
+VICTOIRES_GROUPE_I_ATTESTEES = {
+    '2678896': (
+        ('2024-01-28', "Prix d’Amérique", 'https://doc.letrot.com/site/DOCLETROT/BILAN2024.pdf#page=32'),
+        ('2025-01-26', "Prix d’Amérique", 'https://statics.letrot.com/wletrotcom/uploads/media/bilan-activite-2025-69a016f9230d7593150919.pdf#page=32'),
+    ),
+}
+
+
 def afficher_profils(signal):
     """Projeter les preuves enregistrées dans les deux colonnes existantes."""
     etiquettes, indices = [], []
@@ -313,6 +324,15 @@ def afficher_profils(signal):
         elif 'est_' + key in signal:
             indices.append(f'{label} : critères non atteints')
     if 'version_profils' in signal:
+        releve = instant(signal.get('calcule_sur_releve_utc'))
+        palmares = VICTOIRES_GROUPE_I_ATTESTEES.get(str(signal.get('identifiant_historique')), ())
+        victoires = [(jour, course, source) for jour, course, source in palmares
+                     if releve and jour < releve.astimezone(PARIS).date().isoformat()]
+        if victoires:
+            if not etiquettes:
+                etiquettes.append('Champion de Groupe I')
+            indices.extend(f'Palmarès officiel · {course} ({jour}) · victoire Groupe I · {source}'
+                           for jour, course, source in victoires)
         if not etiquettes:
             if signal.get('performeur_regulier'):
                 etiquettes.append('Performeur régulier')
@@ -326,8 +346,11 @@ def afficher_profils(signal):
             indices.append(f"Profondeur observée : {signal['profondeur_observee_jours']} j")
             indices.append(('Performeur régulier : ' if signal.get('performeur_regulier') else 'Régularité : ')
                            + signal['bilan_regularite'])
+            elite = signal['bilan_elite']
+            if elite.startswith('0 podiums / 0 sorties Groupe I/II'):
+                elite = 'Niveau Groupe I/II non documenté dans cet historique (1095 j)'
             indices.append(('Spécialiste des grands rendez-vous : ' if signal.get('specialiste_grands_rendez_vous') else 'Élite : ')
-                           + signal['bilan_elite'])
+                           + elite)
             indices.append('Disqualifications : ' + signal['bilan_disqualifications'])
         if signal.get('source_historique'):
             indices.append(f"Geny : {signal['source_historique']} · extrait {signal['historique_extrait_utc']}")

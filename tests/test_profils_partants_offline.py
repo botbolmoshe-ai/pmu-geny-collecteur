@@ -73,6 +73,20 @@ class TestProfils(unittest.TestCase):
         }
         self.assertEqual(afficher_profils(signal)[0], 'Performeur régulier')
 
+    def test_palmares_officiel_du_bon_identifiant_sans_modifier_le_signal(self):
+        preuve = {
+            'identifiant_historique': '2678896', 'nom': 'IDAO DE TILLARD',
+            'version_profils': 'test', 'calcule_sur_releve_utc': '2026-12-13T10:00:00+00:00',
+            'sorties_verifiees': 25, 'sorties_observees': 26, 'est_crack': None,
+        }
+        libelle, indices = afficher_profils(preuve)
+        self.assertEqual(libelle, 'Champion de Groupe I')
+        self.assertIn('2024-01-28', indices)
+        self.assertIn('2025-01-26', indices)
+        self.assertIsNone(preuve['est_crack'])
+        _, autres = afficher_profils({**preuve, 'identifiant_historique': '123456'})
+        self.assertNotIn('Palmarès officiel', autres)
+
     def test_carriere_sans_engagement_ni_distance_cible(self):
         from pmu_geny.profils_partants import evaluer_carriere
         doc = historique(True)
