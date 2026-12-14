@@ -113,7 +113,7 @@ def liens_course(cache, engagement, course, now):
     return principal or secondaire or {}
 
 
-def actualiser(cache, now, fetch=charger):
+def actualiser(cache, now, fetch=charger, *, dates=None):
     from .echeances_production import pause_geny_active
     from .historiques_incrementaux import suspendre_geny
     from .cadence_geny import CadenceGeny
@@ -121,8 +121,12 @@ def actualiser(cache, now, fetch=charger):
     cadence = CadenceGeny(cache)
     if pause_geny_active(cache, now) or cadence.delai(now):
         return
+    candidats = []
+    minimum = datetime.min.replace(tzinfo=UTC)
     for offset in range(HORIZON_PREPARATION + 1):
         jour = (now.astimezone(PARIS).date() + timedelta(days=offset)).isoformat()
+        if dates is not None and jour not in dates:
+            continue
         courses = lire(cache / 'orchestration' / f'{jour}.json').get('courses', {})
         if not any((instant(c.get('depart')) or now) > now for c in courses.values()):
             continue
@@ -130,21 +134,26 @@ def actualiser(cache, now, fetch=charger):
         doc = lire(fichier)
         if (instant(doc.get('reprise')) or now) > now:
             continue
-        html, meta = fetch('chevaux/' + jour)
-        fin = datetime.now(UTC)
-        if meta.get('refus'):
-            suspendre_geny(cache, {}, fin, meta['refus'], meta.get('reprise_au_plus_tot_utc'))
-        try:
-            liens = repertoire(html, jour) if html else {}
-        except (KeyError, ValueError, TypeError, AttributeError):
-            liens = {}
-        if liens:
-            doc.update(capture=fin.isoformat(), liens=liens)
-        doc.update(reprise=(fin + timedelta(minutes=120 if liens else 30)).isoformat(), dernier_acces=meta)
-        sauver(fichier, doc)
-        cadence.terminer(fin, refus=bool(meta.get('refus')))
-        print('REPERTOIRE_GENY', jour, meta['statut'], len(liens), meta, flush=True)
+        candidat = instant(doc.get('tentative_utc')) or instant(doc.get('reprise')) or minimum
+        candidats.append((candidat, jour, fichier, doc))
+    if not candidats:
         return
+    _, jour, fichier, doc = min(candidats)
+    cadence.reserver(now)
+    html, meta = fetch('chevaux/' + jour)
+    fin = datetime.now(UTC)
+    if meta.get('refus'):
+        suspendre_geny(cache, {}, fin, meta['refus'], meta.get('reprise_au_plus_tot_utc'))
+    try:
+        liens = repertoire(html, jour) if html else {}
+    except (KeyError, ValueError, TypeError, AttributeError):
+        liens = {}
+    if liens:
+        doc.update(capture=fin.isoformat(), liens=liens)
+    doc.update(tentative_utc=now.isoformat(), reprise=(fin + timedelta(minutes=120 if liens else 30)).isoformat(), dernier_acces=meta)
+    sauver(fichier, doc)
+    cadence.terminer(fin, refus=bool(meta.get('refus')))
+    print('REPERTOIRE_GENY', jour, meta['statut'], len(liens), meta, flush=True)
 
 
 def historique(html, cheval, stamp):
@@ -258,10 +267,16 @@ def collecter(horse, out):
 
 
 if __name__ == '__main__':
+    import argparse
+    from .historiques_incrementaux import dates_identites_en_attente
     from .echeances_production import protection_jalons
     from .persistance_production import publier
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--identites-en-attente', action='store_true')
+    args = parser.parse_args()
     cache = Path('cache_pmu')
     now = datetime.now(UTC)
     if not protection_jalons(cache, now):
-        actualiser(cache, now)
+        dates = dates_identites_en_attente(cache, now) if args.identites_en_attente else None
+        actualiser(cache, now, dates=dates)
         publier(cache, chemins=(DOSSIER, 'etat_persistant.json'), message='Geny : répertoire des prochaines courses')
