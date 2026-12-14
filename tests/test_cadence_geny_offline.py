@@ -96,7 +96,7 @@ class CadenceTest(unittest.TestCase):
         def premier_choix(state, now, attempts, *, manquants_seulement=False):
             return ('premier', 'COLLECTE') if not attempts else (None, 'TERMINE')
 
-        def suivant(state, now, attempts, *, ferrures_seules=False):
+        def suivant(state, now, attempts, *, ferrures_seules=False, historiques_manquants=False):
             return ('suivant', 'COLLECTE') if not attempts else (None, 'TERMINE')
 
         def file_neuve(*args):

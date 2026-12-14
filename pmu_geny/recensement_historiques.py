@@ -95,7 +95,7 @@ def ouvrir(cache, jour, hippodrome):
 
 def tache(suivi, state, associations, pause, syncs, now, *, differer=()):
     """N'utiliser que le périmètre demandé, y compris pour les reprises Sheets."""
-    from .historiques_incrementaux import instant
+    from .historiques_incrementaux import historique_interrogeable, instant
 
     chevaux = state['chevaux']
     publication_differee = False
@@ -117,6 +117,13 @@ def tache(suivi, state, associations, pause, syncs, now, *, differer=()):
         cheval = chevaux.get(cle) or {}
         if not (cheval.get('geny') or cheval.get('course_url') or cheval.get('recherche_geny_par_nom')):
             ligne['statut'] = 'IDENTITE_NON_RESOLUE'
+            continue
+        if not historique_interrogeable(cheval, now):
+            ligne.update(statut='A_PUBLIER', capture_reutilisee=True)
+            reprise = instant(cheval.get('prochaine_sync_utc'))
+            if cle not in syncs and cle not in differer and (not reprise or reprise <= now):
+                return cle, 'SYNC'
+            publication_differee = True
             continue
         if not pause:
             return cle, 'COLLECTE'

@@ -66,10 +66,15 @@ def capture_valide(cache, ident):
     return doc if doc and classifier(doc)[0] == 'COMPLET' else None
 
 
-def actualisation_requise(horse, now, ttl_heures=24):
+FRAICHEUR_HISTORIQUE = timedelta(hours=24)
+
+
+def actualisation_requise(horse, now):
     complete = instant(horse.get('historique_complet_au_utc'))
     if not complete or complete > now:
         return 'HISTORIQUE_ABSENT_OU_NON_DATE'
+    if now - complete < FRAICHEUR_HISTORIQUE:
+        return ''
     race = instant(horse.get('derniere_course_officielle_utc'))
     if race and horse.get('derniere_performance_date', '') < race.astimezone(PARIS).date().isoformat():
         return 'PUBLICATION_GENY_EN_ATTENTE'
@@ -77,9 +82,22 @@ def actualisation_requise(horse, now, ttl_heures=24):
         return 'NOUVELLE_COURSE_OFFICIELLE'
     if horse.get('ferrures_manquantes',0):
         return 'FERRURES_HISTORIQUES_A_COMPLETER'
-    if horse.get('verification_periodique', True) and now - complete >= timedelta(hours=ttl_heures):
+    if horse.get('verification_periodique', True) and now - complete >= FRAICHEUR_HISTORIQUE:
         return 'VERIFICATION_PERIODIQUE'
     return ''
+
+
+def depart_dans_horizon(depart, now):
+    return bool(depart and now < depart and
+                0 <= (depart.astimezone(PARIS).date() - now.astimezone(PARIS).date()).days <= HORIZON_PREPARATION)
+
+
+def historique_interrogeable(horse, now):
+    complete = instant(horse.get('historique_complet_au_utc'))
+    if not complete or complete > now:
+        return True
+    return (now - complete >= FRAICHEUR_HISTORIQUE
+            and depart_dans_horizon(instant(horse.get('depart_a_venir_utc')), now))
 
 
 def priorite_engagement(horse,now,*,manquant):
@@ -132,6 +150,7 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
     from .identites_chevaux import IndexGeny, TentativesGeny, source_identifiant
     index = IndexGeny(cache)
     tentatives = TentativesGeny(cache, now)
+    prochains_departs = {}
     for path in sorted((cache/'partants_actuels').glob('????-??-??_R*C*.json')):
         code = path.stem
         day = datetime.fromisoformat(code[:10]).date()
@@ -192,6 +211,10 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
                     if deadline and (current is None or deadline > current):
                         horse[field] = old[field]
             horse.update(nom=name, numero=number, engagement=code, vu_utc=now.isoformat())
+            if not official.get('arrivee') and depart_dans_horizon(departure, now):
+                prochains_departs[key] = min(prochains_departs.get(key, departure), departure)
+            depart_a_venir = prochains_departs.get(key)
+            horse['depart_a_venir_utc'] = depart_a_venir.isoformat() if depart_a_venir else None
             if pmu_id:
                 horse['id_pmu'] = pmu_id
             horse['verification_periodique'] = not bool(official.get('arrivee'))
@@ -346,11 +369,11 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
         if not h.get('motif_actualisation') or h.get('sync') == 'A_FAIRE':
             continue
         missing = h['motif_actualisation'] == 'HISTORIQUE_ABSENT_OU_NON_DATE'
-        if manquants_seulement and not missing:
+        depart = instant(h.get('depart_a_venir_utc'))
+        if (manquants_seulement and not missing) or not historique_interrogeable(h, now):
             continue
         if state.get('politique_collecte')=='PROCHAINS_DEPARTS_SEULEMENT':
-            depart=instant(h.get('depart_a_venir_utc'))
-            if not depart or depart<=now or not h.get('preparation_pmu_ok'):continue
+            if not depart_dans_horizon(depart, now) or not h.get('preparation_pmu_ok'):continue
         # Uniquement chevaux revus dans les entrées de ce passage, pas toute la carrière.
         if h.get('vu_utc') != state.get('passage_utc'):
             continue
@@ -872,7 +895,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             if pause:
                 state['prochain_acces_geny_utc'] = pause.isoformat()
         elif reprise:
-            key, action = reprise.prochaine_tache(state, datetime.now(UTC), attempts, ferrures_seules=ferrures_seules)
+            key, action = reprise.prochaine_tache(state, datetime.now(UTC), attempts, ferrures_seules=ferrures_seules, historiques_manquants=True)
         elif phase:
             key, action = prochaine_tache(state, datetime.now(UTC), attempts, phase=phase,
                                            manquants_seulement=manquants_seulement)
