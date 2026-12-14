@@ -1,12 +1,12 @@
 {
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
-  "verification_utc": "2026-12-14T16:32:53.246749+00:00",
-  "empreinte_entrainement": "c05ffd6573907c5b76c67787772f94fa760ae56bf8e6ae774c9802317be8668a",
+  "verification_utc": "2026-12-14T17:18:52.376049+00:00",
+  "empreinte_entrainement": "3dbacb7e19ddb215d57aa522e8de9a47a491b6a7849f28f61e390e5283cbc817",
   "courses": 495,
   "lignes": 6684,
   "modele": "regression_logistique",
   "promotion_production": false,
-  "schema": "pmu-podium-actif-v1",
+  "schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
     "courses_60j",
@@ -24,10 +24,6 @@
     "aptitude_hippodrome",
     "taux_podium_distance",
     "nb_partants",
-    "meteo_pluie_mm",
-    "meteo_vent_kmh",
-    "meteo_temperature_c",
-    "meteo_humidite_pct",
     "avis_experts_score",
     "info_ecurie_score",
     "driver_score",
@@ -99,10 +95,6 @@
     "aptitude_hippodrome": 40,
     "taux_podium_distance": 2532,
     "nb_partants": 5362,
-    "meteo_pluie_mm": 2109,
-    "meteo_vent_kmh": 2109,
-    "meteo_temperature_c": 2109,
-    "meteo_humidite_pct": 2109,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
     "driver_score": 2339,
@@ -155,9 +147,9 @@
     "adversaires_devances": 0,
     "confrontations_gagnees_pct": 0
   },
-  "entrainement_utc": "2026-12-14T15:05:02.512396+00:00",
+  "entrainement_utc": "2026-12-14T17:18:52.376049+00:00",
   "dernier_label_entrainement_utc": "2026-12-14T15:03:36.442229+00:00",
-  "fichier_modele": "ml/modeles_experimentaux/c05ffd6573907c5b76c67787772f94fa760ae56bf8e6ae774c9802317be8668a/modele.joblib",
-  "sha256_modele": "288f838db9cee882f6508412da9de251b8f62f3fe1c3cf603bd301fe329b3a38",
-  "execution": "DONNEES_INCHANGEES"
+  "fichier_modele": "ml/modeles_experimentaux/3dbacb7e19ddb215d57aa522e8de9a47a491b6a7849f28f61e390e5283cbc817/modele.joblib",
+  "sha256_modele": "1bc25ba30b3fa3c23e8f3754c1fcc28efbd3928f37d46c88752ec26d1142edaf",
+  "execution": "ENTRAINE"
 }
