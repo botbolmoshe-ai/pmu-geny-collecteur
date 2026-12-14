@@ -145,6 +145,7 @@ jobs:
           python -m pmu_geny.reparer_ferrures --remettre-en-file
           python -m pmu_geny.persistance_production --cache cache_pmu
       - name: Identifier les partants Geny avant les historiques
+        continue-on-error: true
         if: steps.plan.outputs.geny == 'true'
         run: python -m pmu_geny.geny_public
       - name: Compléter les correspondances de course si le créneau reste libre

@@ -7,6 +7,7 @@ from dashboard.trot_analytics.dates import PARIS
 from .cadence_geny import CadenceGeny
 from .echeances_production import instant, lire, pause_geny_active, protection_jalons, sauver
 from .persistance_production import publier
+from .planification_v20_2 import HORIZON_PREPARATION
 
 DELAI_REPRISE = timedelta(minutes=25)
 
@@ -46,8 +47,8 @@ def dates_a_traiter(cache, now):
     today = now.astimezone(PARIS).date()
     tentatives = lire(cache / "etat_persistant.json").get("tentatives_index_geny", {})
     dates = []
-    for day in (today, today + timedelta(days=1)):
-        date = day.isoformat()
+    for offset in range(HORIZON_PREPARATION + 1):
+        date = (today + timedelta(days=offset)).isoformat()
         programme = lire(cache / "sources_pmu" / f"programme_{date}.json").get("programme", [])
         if not any((depart := instant(c.get("depart"))) and depart > now for c in programme):
             continue

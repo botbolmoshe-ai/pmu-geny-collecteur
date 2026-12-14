@@ -598,12 +598,12 @@ def ranking_for(packed, rows):
     return sorted(ranking, key=lambda h: (-h['score_non_calibre'], h['numero']))
 
 
-def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None):
+def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipation=False):
     """Inférence pré-départ : modèle promu, sinon candidat expérimental explicite."""
     from .planification_v20_2 import decision_autorisee
     now=now or datetime.now(timezone.utc)
     departure=datetime.fromisoformat(course['depart'])
-    if not decision_autorisee(now,course['date'],departure):return 'HORS_FENETRE_DECISION'
+    if not decision_autorisee(now,course['date'],departure, anticipation=anticipation):return 'HORS_FENETRE_DECISION'
     path=Path(cache)/'ml'/'modele.joblib'
     experimental=False
     if not path.exists():
@@ -647,7 +647,7 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None):
     if metadata['np_non_verifies']:return 'NP_NON_VERIFIE'
     ranking = ranking_for(packed, rows)
     created=clock() if clock else now
-    if not decision_autorisee(created,course['date'],departure):return 'HORS_FENETRE_DECISION'
+    if not decision_autorisee(created,course['date'],departure, anticipation=anticipation):return 'HORS_FENETRE_DECISION'
     base=Path(cache)/'pronostics'/f"{course['date']}_{course['code']}_ml_latest.json"
     old=load(base,{}) or {}
     if old.get('calcul_utc'):

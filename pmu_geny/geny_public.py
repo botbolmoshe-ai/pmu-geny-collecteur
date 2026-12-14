@@ -117,10 +117,11 @@ def actualiser(cache, now, fetch=charger):
     from .echeances_production import pause_geny_active
     from .historiques_incrementaux import suspendre_geny
     from .cadence_geny import CadenceGeny
+    from .planification_v20_2 import HORIZON_PREPARATION
     cadence = CadenceGeny(cache)
     if pause_geny_active(cache, now) or cadence.delai(now):
         return
-    for offset in (0, 1):
+    for offset in range(HORIZON_PREPARATION + 1):
         jour = (now.astimezone(PARIS).date() + timedelta(days=offset)).isoformat()
         courses = lire(cache / 'orchestration' / f'{jour}.json').get('courses', {})
         if not any((instant(c.get('depart')) or now) > now for c in courses.values()):
@@ -263,4 +264,4 @@ if __name__ == '__main__':
     now = datetime.now(UTC)
     if not protection_jalons(cache, now):
         actualiser(cache, now)
-        publier(cache, chemins=(DOSSIER, 'etat_persistant.json'), message='Geny : répertoire J ou J+1')
+        publier(cache, chemins=(DOSSIER, 'etat_persistant.json'), message='Geny : répertoire des prochaines courses')
