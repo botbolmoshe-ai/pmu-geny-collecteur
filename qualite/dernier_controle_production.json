@@ -1,82 +1,682 @@
 {
-  "controle_utc": "2026-12-14T06:48:11.436388+00:00",
+  "controle_utc": "2026-12-14T07:02:12.273936+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-14T06:45:48.072510+00:00",
+    "plan_utc": "2026-12-14T07:00:22.386951+00:00",
     "date": "2026-12-14",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "GLOBAL",
+    "mode": "JALONS",
     "date_preparation": null,
     "preparation_j1": null,
     "date_bilan": null,
-    "global_du": true,
+    "global_du": false,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-14T11:00:00+00:00",
-    "selection": [],
-    "prochain_jalon_utc": "2026-12-14T07:00:00+00:00",
-    "jalons_dus": [],
+    "selection": [
+      "R5C1",
+      "R5C2",
+      "R5C3",
+      "R5C4",
+      "R5C5",
+      "R5C6",
+      "R5C7",
+      "R5C8",
+      "R4C3"
+    ],
+    "prochain_jalon_utc": "2026-12-14T08:00:00+00:00",
+    "jalons_dus": [
+      {
+        "course": "2026-12-14_R5C1",
+        "phase": "H4",
+        "echeance": "2026-12-14T07:00:00+00:00",
+        "reference_utc": "2026-12-14T11:00:00+00:00",
+        "depart": "2026-12-14T12:00:00+01:00"
+      },
+      {
+        "course": "2026-12-14_R5C2",
+        "phase": "H4",
+        "echeance": "2026-12-14T07:00:00+00:00",
+        "reference_utc": "2026-12-14T11:00:00+00:00",
+        "depart": "2026-12-14T12:30:00+01:00"
+      },
+      {
+        "course": "2026-12-14_R5C3",
+        "phase": "H4",
+        "echeance": "2026-12-14T07:00:00+00:00",
+        "reference_utc": "2026-12-14T11:00:00+00:00",
+        "depart": "2026-12-14T13:00:00+01:00"
+      },
+      {
+        "course": "2026-12-14_R5C4",
+        "phase": "H4",
+        "echeance": "2026-12-14T07:00:00+00:00",
+        "reference_utc": "2026-12-14T11:00:00+00:00",
+        "depart": "2026-12-14T13:30:00+01:00"
+      },
+      {
+        "course": "2026-12-14_R5C5",
+        "phase": "H4",
+        "echeance": "2026-12-14T07:00:00+00:00",
+        "reference_utc": "2026-12-14T11:00:00+00:00",
+        "depart": "2026-12-14T14:00:00+01:00"
+      },
+      {
+        "course": "2026-12-14_R5C6",
+        "phase": "H4",
+        "echeance": "2026-12-14T07:00:00+00:00",
+        "reference_utc": "2026-12-14T11:00:00+00:00",
+        "depart": "2026-12-14T14:30:00+01:00"
+      },
+      {
+        "course": "2026-12-14_R5C7",
+        "phase": "H4",
+        "echeance": "2026-12-14T07:00:00+00:00",
+        "reference_utc": "2026-12-14T11:00:00+00:00",
+        "depart": "2026-12-14T15:00:00+01:00"
+      },
+      {
+        "course": "2026-12-14_R5C8",
+        "phase": "H4",
+        "echeance": "2026-12-14T07:00:00+00:00",
+        "reference_utc": "2026-12-14T11:00:00+00:00",
+        "depart": "2026-12-14T15:30:00+01:00"
+      },
+      {
+        "course": "2026-12-14_R4C3",
+        "phase": "H4",
+        "echeance": "2026-12-14T07:00:00+00:00",
+        "reference_utc": "2026-12-14T11:00:00+00:00",
+        "depart": "2026-12-14T18:02:00+01:00"
+      }
+    ],
     "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2026-12-14T15:00:00+00:00",
-    "prochain_besoin_utc": "2026-12-14T07:00:00+00:00"
+    "prochain_besoin_utc": "2026-12-14T07:30:00+00:00"
   },
   "courses": [
     {
       "course": "2026-12-14_R4C3",
-      "top3_direct_et_ml": false,
-      "jalons": {}
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-14T07:00:00+00:00",
+          "controle_utc": "2026-12-14T07:02:12.273936+00:00",
+          "reference_utc": "2026-12-14T11:00:00+00:00",
+          "demarrage_utc": "2026-12-14T07:00:22.386951+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-14T07:01:22.899919+00:00",
+          "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 132.067142,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-14T07:01:21.041458+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "c12230bd854dd4cf3ad4442e80c367dabcdf4f414dbd6b54902c6f47e49b9ac3",
+              "fichier": "jalons/2026-12-14_R4C3/H4_direct_20261214T070121041458Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:36.789619+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R4C3",
+                  "hippodrome": "HIPPODROME DE CAGNES/MER",
+                  "nom": "PRIX MAGE DE LA MERITE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2925
+                },
+                "depart": "2026-12-14T18:02:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-14T07:01:22.899919+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "8f886312406c837a148ec12fbdc7a81eae388f6b4cc214c89583bc784ecfd138",
+              "fichier": "jalons/2026-12-14_R4C3/H4_ml_20261214T070122899919Z.json",
+              "empreinte_modele": "23887c0433173bd25ad35d6e79f7416e046e64d13c6c32f8efe89ec195442341",
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:36.789619+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R4C3",
+                  "hippodrome": "HIPPODROME DE CAGNES/MER",
+                  "nom": "PRIX MAGE DE LA MERITE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2925
+                },
+                "depart": "2026-12-14T18:02:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-14_R5C1",
-      "top3_direct_et_ml": false,
-      "jalons": {}
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-14T07:00:00+00:00",
+          "controle_utc": "2026-12-14T07:02:12.273936+00:00",
+          "reference_utc": "2026-12-14T11:00:00+00:00",
+          "demarrage_utc": "2026-12-14T07:00:22.386951+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-14T07:00:42.373089+00:00",
+          "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 132.067142,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-14T07:00:38.734957+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "9262777be2703e0bc0b2e222f382c467633ba65baa2e3c491d36051e5368030a",
+              "fichier": "jalons/2026-12-14_R5C1/H4_direct_20261214T070038734957Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:34.497492+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C1",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX DE NOEL",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2275
+                },
+                "depart": "2026-12-14T12:00:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-14T07:00:42.373089+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "f6e3b4e8d926a057363513650d8c917a778928884e0b4d673facf5f6af7541e3",
+              "fichier": "jalons/2026-12-14_R5C1/H4_ml_20261214T070042373089Z.json",
+              "empreinte_modele": "23887c0433173bd25ad35d6e79f7416e046e64d13c6c32f8efe89ec195442341",
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:34.497492+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C1",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX DE NOEL",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2275
+                },
+                "depart": "2026-12-14T12:00:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-14_R5C2",
-      "top3_direct_et_ml": false,
-      "jalons": {}
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-14T07:00:00+00:00",
+          "controle_utc": "2026-12-14T07:02:12.273936+00:00",
+          "reference_utc": "2026-12-14T11:00:00+00:00",
+          "demarrage_utc": "2026-12-14T07:00:22.386951+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-14T07:00:47.376820+00:00",
+          "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 132.067142,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-14T07:00:45.568177+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "6978e791fb951ed0d864fe23449d219b7b3fb9052876d91ed97d377116ce7047",
+              "fichier": "jalons/2026-12-14_R5C2/H4_direct_20261214T070045568177Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:35.155987+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C2",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX REX GRANDCHAMP",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T12:30:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-14T07:00:47.376820+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "cf7d79a4c442bcabc70ee2956817f2b63f33b43d1eaf356c634aa0f0ff22fe7d",
+              "fichier": "jalons/2026-12-14_R5C2/H4_ml_20261214T070047376820Z.json",
+              "empreinte_modele": "23887c0433173bd25ad35d6e79f7416e046e64d13c6c32f8efe89ec195442341",
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:35.155987+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C2",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX REX GRANDCHAMP",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T12:30:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-14_R5C3",
-      "top3_direct_et_ml": false,
-      "jalons": {}
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-14T07:00:00+00:00",
+          "controle_utc": "2026-12-14T07:02:12.273936+00:00",
+          "reference_utc": "2026-12-14T11:00:00+00:00",
+          "demarrage_utc": "2026-12-14T07:00:22.386951+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-14T07:00:52.442461+00:00",
+          "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 132.067142,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-14T07:00:50.581530+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "935841a22afe3485d0805a3175fcc5c9c809e35acd48734182d674caa90ed64f",
+              "fichier": "jalons/2026-12-14_R5C3/H4_direct_20261214T070050581530Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:35.330574+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C3",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX QUIRINUS III (GR A)",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T13:00:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-14T07:00:52.442461+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "89b37cc515b1679fdfbb2eca707770dc3424c035dbc7626f1e07b9ea88ead4fc",
+              "fichier": "jalons/2026-12-14_R5C3/H4_ml_20261214T070052442461Z.json",
+              "empreinte_modele": "23887c0433173bd25ad35d6e79f7416e046e64d13c6c32f8efe89ec195442341",
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:35.330574+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C3",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX QUIRINUS III (GR A)",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T13:00:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-14_R5C4",
-      "top3_direct_et_ml": false,
-      "jalons": {}
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-14T07:00:00+00:00",
+          "controle_utc": "2026-12-14T07:02:12.273936+00:00",
+          "reference_utc": "2026-12-14T11:00:00+00:00",
+          "demarrage_utc": "2026-12-14T07:00:22.386951+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-14T07:00:57.477599+00:00",
+          "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 132.067142,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-14T07:00:55.640511+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "71eeb7fa3ac4747bf2f1a38347f4aa6396503f6c5c81a823202c85085cff6638",
+              "fichier": "jalons/2026-12-14_R5C4/H4_direct_20261214T070055640511Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:35.827031+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C4",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX DU TROPHY TOUR (GR B)",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T13:30:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-14T07:00:57.477599+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "c819943ce4469613a05ebfbc0e38e00c13ade1c0691b52b63129293ad4669253",
+              "fichier": "jalons/2026-12-14_R5C4/H4_ml_20261214T070057477599Z.json",
+              "empreinte_modele": "23887c0433173bd25ad35d6e79f7416e046e64d13c6c32f8efe89ec195442341",
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:35.827031+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C4",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX DU TROPHY TOUR (GR B)",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T13:30:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-14_R5C5",
-      "top3_direct_et_ml": false,
-      "jalons": {}
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-14T07:00:00+00:00",
+          "controle_utc": "2026-12-14T07:02:12.273936+00:00",
+          "reference_utc": "2026-12-14T11:00:00+00:00",
+          "demarrage_utc": "2026-12-14T07:00:22.386951+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-14T07:01:02.564109+00:00",
+          "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 132.067142,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-14T07:01:00.720568+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "756f80d9615534a16d8fd5112478d5be5ad8380bed49878ef5e130129c27f9d8",
+              "fichier": "jalons/2026-12-14_R5C5/H4_direct_20261214T070100720568Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:35.991295+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C5",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX DE LA SOCIETE DU TROTTEUR FRANCAIS",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T14:00:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-14T07:01:02.564109+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "f0ee2f8ffc89c6b5b5fb0512a3258d2ecc5b9797878b3d1da1f7493c87a88c86",
+              "fichier": "jalons/2026-12-14_R5C5/H4_ml_20261214T070102564109Z.json",
+              "empreinte_modele": "23887c0433173bd25ad35d6e79f7416e046e64d13c6c32f8efe89ec195442341",
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:35.991295+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C5",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX DE LA SOCIETE DU TROTTEUR FRANCAIS",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T14:00:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-14_R5C6",
-      "top3_direct_et_ml": false,
-      "jalons": {}
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-14T07:00:00+00:00",
+          "controle_utc": "2026-12-14T07:02:12.273936+00:00",
+          "reference_utc": "2026-12-14T11:00:00+00:00",
+          "demarrage_utc": "2026-12-14T07:00:22.386951+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-14T07:01:07.673768+00:00",
+          "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 132.067142,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-14T07:01:05.798630+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "67d8ac812e3778bd3b0c0dca34a93c755a1d9054a35952b32f47268f18079ddb",
+              "fichier": "jalons/2026-12-14_R5C6/H4_direct_20261214T070105798630Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:36.298149+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C6",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX CHAMBON P",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T14:30:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-14T07:01:07.673768+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "f44d0386e1326eff7ab27eb5c4ee7d372b01890e84a72d0aec7bceb2d1e010ba",
+              "fichier": "jalons/2026-12-14_R5C6/H4_ml_20261214T070107673768Z.json",
+              "empreinte_modele": "23887c0433173bd25ad35d6e79f7416e046e64d13c6c32f8efe89ec195442341",
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:36.298149+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C6",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX CHAMBON P",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T14:30:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-14_R5C7",
-      "top3_direct_et_ml": false,
-      "jalons": {}
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-14T07:00:00+00:00",
+          "controle_utc": "2026-12-14T07:02:12.273936+00:00",
+          "reference_utc": "2026-12-14T11:00:00+00:00",
+          "demarrage_utc": "2026-12-14T07:00:22.386951+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-14T07:01:12.751587+00:00",
+          "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 132.067142,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-14T07:01:10.893577+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "2733b0fdc906e0508409c5a2f2aaccbdf9f118ff6d3aa01c85bfbe023335707a",
+              "fichier": "jalons/2026-12-14_R5C7/H4_direct_20261214T070110893577Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:36.463159+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C7",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX DES SOCIETAIRES",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T15:00:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-14T07:01:12.751587+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "42d64848ac0695562528a52a89dfbd8f34c2b72ca571b6345766ccb25eaa453a",
+              "fichier": "jalons/2026-12-14_R5C7/H4_ml_20261214T070112751587Z.json",
+              "empreinte_modele": "23887c0433173bd25ad35d6e79f7416e046e64d13c6c32f8efe89ec195442341",
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:36.463159+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C7",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX DES SOCIETAIRES",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T15:00:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-14_R5C8",
-      "top3_direct_et_ml": false,
-      "jalons": {}
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-14T07:00:00+00:00",
+          "controle_utc": "2026-12-14T07:02:12.273936+00:00",
+          "reference_utc": "2026-12-14T11:00:00+00:00",
+          "demarrage_utc": "2026-12-14T07:00:22.386951+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-14T07:01:17.849094+00:00",
+          "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 132.067142,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-14T07:01:15.983723+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "2a8e69861533429e78550c6bed97765826a76400527071f414c72279ffd7c034",
+              "fichier": "jalons/2026-12-14_R5C8/H4_direct_20261214T070115983723Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:36.628725+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C8",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX DE LA FNCH",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T15:30:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-14T07:01:17.849094+00:00",
+              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+              "sha256": "b082e42dcc1efc9cbff6101cd719102336cf2b4707340d6cd7d82dbfb675176b",
+              "fichier": "jalons/2026-12-14_R5C8/H4_ml_20261214T070117849094Z.json",
+              "empreinte_modele": "23887c0433173bd25ad35d6e79f7416e046e64d13c6c32f8efe89ec195442341",
+              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
+              "capture_partants_utc": "2026-12-14T07:00:36.628725+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-14",
+                  "code": "R5C8",
+                  "hippodrome": "HIPPODROME DE NANTES",
+                  "nom": "PRIX DE LA FNCH",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 3000
+                },
+                "depart": "2026-12-14T15:30:00+01:00"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "erreurs": [],
-  "global": {
-    "statut": "PUBLIE",
-    "programmes": {
-      "2026-12-14": "2026-12-14T06:45:58.011840+00:00",
-      "2026-12-15": "2026-12-14T06:46:32.102941+00:00"
-    }
-  },
   "rapprochements": [],
-  "jalons_quotidiens": {},
-  "ipr_jalons_figes": {}
+  "jalons_quotidiens": {
+    "date": "2026-12-14",
+    "version_jalons": "H3_H2_QUOTIDIENS",
+    "jalons": {
+      "H4": {
+        "statut": "PUBLIE_A_TEMPS",
+        "echeance": "2026-12-14T07:00:00+00:00",
+        "courses_attendues": [
+          "R4C3",
+          "R5C1",
+          "R5C2",
+          "R5C3",
+          "R5C4",
+          "R5C5",
+          "R5C6",
+          "R5C7",
+          "R5C8"
+        ],
+        "courses_certifiees": [
+          "R4C3",
+          "R5C1",
+          "R5C2",
+          "R5C3",
+          "R5C4",
+          "R5C5",
+          "R5C6",
+          "R5C7",
+          "R5C8"
+        ],
+        "courses_eligibles_apres_echeance": {},
+        "courses_a_reprendre": [],
+        "courses_sans_preuve": [],
+        "publication_utc": "2026-12-14T07:02:12.067142+00:00",
+        "retard_secondes": 132.067142
+      }
+    },
+    "reference_utc": "2026-12-14T11:00:00+00:00"
+  },
+  "ipr_jalons_figes": {
+    "2026-12-14_R5C1": "H4",
+    "2026-12-14_R5C2": "H4",
+    "2026-12-14_R5C3": "H4",
+    "2026-12-14_R5C4": "H4",
+    "2026-12-14_R5C5": "H4",
+    "2026-12-14_R5C6": "H4",
+    "2026-12-14_R5C7": "H4",
+    "2026-12-14_R5C8": "H4",
+    "2026-12-14_R4C3": "H4"
+  }
 }
