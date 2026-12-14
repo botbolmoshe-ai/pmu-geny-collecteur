@@ -170727,7 +170727,7 @@
         "url_geny": "https://www.geny.com/cheval/2763953-job-kervilou",
         "course": "1704781"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2763953",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-04T14:31:24.737572+00:00",
@@ -170735,7 +170735,7 @@
       "prochaine_verification_utc": "2026-12-05T14:31:24.737572+00:00",
       "nombre_performances": 51,
       "nombre_annonce_geny": 51,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-16",
       "sync_details": {
@@ -170761,7 +170761,18 @@
       },
       "sync_utc": "2026-12-04T14:43:46.203103+00:00",
       "derniere_course_officielle_utc": "2026-12-04T21:16:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T13:33:42.873368+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T07:33:42.873395+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2763953/1797233621979742451/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702512/partants-pronostics"
+      }
     },
     "2726592": {
       "nom": "JUST BE GOOD",
@@ -257178,7 +257189,7 @@
     }
   },
   "passage_utc": "2026-12-14T07:06:06.356523+00:00",
-  "maj_utc": "2026-12-14T07:33:38.983880+00:00",
+  "maj_utc": "2026-12-14T07:33:42.902641+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 68,
@@ -258277,21 +258288,21 @@
   "sync_kpi_utc": "2026-12-14T06:14:05.663539+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:06:06.356523+00:00",
-    "controle_utc": "2026-12-14T07:33:38.983880+00:00",
+    "controle_utc": "2026-12-14T07:33:42.902641+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 13,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 68,
+    "requetes_http_geny": 69,
     "requetes_geny_par_ressource": {
-      "document": 68
+      "document": 69
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 993.0,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 66.97,
+    "duree_acces_geny_secondes": 67.87,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 28.32,
+    "carrieres_validees_par_heure_cycle": 28.25,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
