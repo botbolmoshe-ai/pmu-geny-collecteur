@@ -176212,7 +176212,7 @@
       "nombre_performances": 15,
       "nombre_annonce_geny": 15,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2851273",
         "nom": "Masai Mara",
@@ -176238,7 +176238,18 @@
         ]
       },
       "derniere_course_officielle_utc": "2026-12-06T14:50:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-15T03:15:13.344973+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T21:15:13.344982+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2851273/1797282912677162306/resultat.json"
+      }
     },
     "2840431": {
       "nom": "MALUMA D'ANGIS",
@@ -268278,7 +268289,7 @@
     }
   },
   "passage_utc": "2026-12-14T21:11:01.982949+00:00",
-  "maj_utc": "2026-12-14T21:15:09.302353+00:00",
+  "maj_utc": "2026-12-14T21:15:13.373661+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 10,
@@ -269416,20 +269427,20 @@
   "sync_kpi_utc": "2026-12-14T21:09:30.836400+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T21:11:01.982949+00:00",
-    "controle_utc": "2026-12-14T21:15:09.302353+00:00",
+    "controle_utc": "2026-12-14T21:15:13.373661+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 10,
+    "requetes_http_geny": 11,
     "requetes_geny_par_ressource": {
-      "document": 10
+      "document": 11
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 141.79,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 9.5,
+    "duree_acces_geny_secondes": 10.17,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
