@@ -10,7 +10,7 @@ from .echeances_production import PARIS, instant, lire, sauver
 from .garde_avis import avant_depart
 from .liaison_chevaux_v22 import nom_normalise
 from .rapprochement_v20_6 import norm
-from .selection_metier_v20_4 import normaliser_hippodrome
+from .selection_metier_v20_4 import normaliser_hippodrome, resoudre_hippodrome_p2
 
 ORIGINE = 'https://www.zeturf.fr'
 ETAT = 'orchestration/collecte_zeturf.json'
@@ -33,10 +33,16 @@ def telecharger(url):
         return reponse.read(TAILLE_MAX + 1)
 
 
+def hippodrome_zeturf(nom):
+    normalise = normaliser_hippodrome(nom)
+    canonique, _ = resoudre_hippodrome_p2(normalise)
+    return canonique or normalise
+
+
 def url_course(course):
     date, code = course.get('date', ''), course.get('code', '')
     nom = norm(course.get('nom'))
-    hippodrome = normaliser_hippodrome(course.get('hippodrome'))
+    hippodrome = hippodrome_zeturf(course.get('hippodrome'))
     if nom and hippodrome and re.fullmatch(r'\d{4}-\d{2}-\d{2}', date) and re.fullmatch(r'R\d+C\d+', code):
         site = hippodrome.replace(' ', '-')
         slug = nom.replace(' ', '-')
@@ -44,7 +50,7 @@ def url_course(course):
     return ''
 
 
-def extraire(html, course, url, observation):
+def extraire(html, course, url, observation, *, diagnostic=None):
     from bs4 import BeautifulSoup
 
     soup = BeautifulSoup(html, 'html.parser')
@@ -53,10 +59,19 @@ def extraire(html, course, url, observation):
     depart = instant(course['depart'])
     date = depart.astimezone(PARIS).strftime('%d/%m/%Y')
     hippodrome, _, date_source = (entete.get_text(' ', strip=True) if entete else '').rpartition(' ')
-    site = normaliser_hippodrome(course.get('hippodrome'))
-    if not (site and titre and date_source == date
-            and normaliser_hippodrome(hippodrome) == site
-            and norm(titre.get_text(' ', strip=True)) == norm(course['nom'])):
+    site = hippodrome_zeturf(course.get('hippodrome'))
+    nom_source = titre.get_text(' ', strip=True) if titre else ''
+    concordances = {
+        'date': date_source == date,
+        'hippodrome': bool(site and hippodrome_zeturf(hippodrome) == site),
+        'titre': bool(nom_source and norm(nom_source) == norm(course['nom'])),
+    }
+    if not all(concordances.values()):
+        if diagnostic is not None:
+            diagnostic.update(
+                champs_en_ecart=[champ for champ, concorde in concordances.items() if not concorde],
+                date_source=date_source[:30], hippodrome_source=hippodrome[:120], titre_source=nom_source[:160],
+            )
         return 'COURSE_NON_CONCORDE', {}
     if any(norm(h.get_text(' ', strip=True)).startswith(DEPART_OU_RESULTAT) for h in soup.select('h3')):
         return 'COURSE_PARTIE', {}
@@ -140,6 +155,7 @@ def collecter(cache, course, clock, *, publier, lire_page=telecharger):
         return 'DEJA_RELEVE'
 
     chevaux = {}
+    diagnostic = {}
     try:
         if not avant_depart(cache, course, clock()):
             return 'COURSE_PARTIE'
@@ -150,7 +166,7 @@ def collecter(cache, course, clock, *, publier, lire_page=telecharger):
         elif len(html) > TAILLE_MAX:
             statut = 'PAGE_TROP_VOLUMINEUSE'
         else:
-            statut, chevaux = extraire(html, course, url, capture)
+            statut, chevaux = extraire(html, course, url, capture, diagnostic=diagnostic)
     except HTTPError as exc:
         statut = f'HTTP_{exc.code}'
         if exc.code in (403, 429):
@@ -162,6 +178,8 @@ def collecter(cache, course, clock, *, publier, lire_page=telecharger):
         statut = 'SOURCE_INDISPONIBLE'
 
     courses[engagement] = {'tentative_utc': now.isoformat(), 'statut': statut}
+    if diagnostic:
+        courses[engagement]['diagnostic_concordance'] = diagnostic
     if not publier:
         comptes = {champ: sum(champ in cheval for cheval in chevaux.values())
                    for champ in ('commentaire', 'bruit_ecurie')}

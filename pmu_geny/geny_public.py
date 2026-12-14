@@ -101,7 +101,11 @@ def liens_course(cache, engagement, course, now):
     stamp = instant(doc.get('capture'))
     if not stamp or not timedelta(0) <= now - stamp < timedelta(hours=12):
         return {}
-    cle = cle_course(course.get('hippodrome'), int(code.split('C')[1]), local.strftime('%H:%M:%S'))
+    return liens_repertoire(doc, course.get('hippodrome'), int(code.split('C')[1]), local.strftime('%H:%M:%S'))
+
+
+def liens_repertoire(doc, hippodrome, numero, heure):
+    cle = cle_course(hippodrome, numero, heure)
     liens = doc.get('liens', {})
     lieu, numero, heure = cle.split('|')
     # Les anciens répertoires peuvent contenir la clé sans article ou préposition.

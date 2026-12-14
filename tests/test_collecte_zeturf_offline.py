@@ -79,6 +79,31 @@ class CollecteZeturfTests(unittest.TestCase):
                 self.assertEqual(collecter(Path(dossier), COURSE, lambda: NOW,
                     publier=True, lire_page=lambda _: html.encode()), 'COURSE_NON_CONCORDE')
 
+    def test_url_et_releve_des_variantes_pmu_attestees(self):
+        for pmu, site in (('HIPPODROME DE CAGNES/MER', 'CAGNES SUR MER'),
+                          ('HIPPODROME DU MANS', 'LE MANS'),
+                          ('HIPPODROME DU CROISE LAROCHE', 'LE CROISE LAROCHE')):
+            with self.subTest(pmu=pmu), TemporaryDirectory() as dossier:
+                course = {**COURSE, 'hippodrome': pmu}
+                slug = site.lower().replace(' ', '-')
+                html = HTML.replace('VINCENNES', site).replace('vincennes', slug)
+                self.assertIn(f'/R1C1-{slug}-prix-exemple', url_course(course))
+                self.assertEqual(collecter(Path(dossier), course, lambda: NOW,
+                    publier=True, lire_page=lambda _: html.encode()), 'AVIS_RECUS')
+
+    def test_rejet_identifie_le_champ_precis(self):
+        import json
+        from pmu_geny.collecte_zeturf import ETAT
+
+        course = {**COURSE, 'hippodrome': 'Lyon-Parilly'}
+        html = HTML.replace('VINCENNES', 'LYON LA SOIE')
+        self.assertEqual(collecter(self.cache, course, lambda: NOW, publier=True,
+                                  lire_page=lambda _: html.encode()), 'COURSE_NON_CONCORDE')
+        etat = json.loads((self.cache / ETAT).read_text())
+        diagnostic = etat['courses']['2026-12-09_R1C1']['diagnostic_concordance']
+        self.assertEqual(diagnostic['champs_en_ecart'], ['hippodrome'])
+        self.assertFalse((self.cache / avis.DOSSIER).exists())
+
     def test_tous_hippodromes_attele_et_monte(self):
         for discipline in ('TROT_ATTELE', 'TROT_MONTE'):
             with TemporaryDirectory() as dossier:

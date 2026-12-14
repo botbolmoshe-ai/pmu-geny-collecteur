@@ -70,9 +70,8 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
     for c in courses:
         engagement = jour + '_' + c['code']
         depart = instant(c['depart'])
-        cle = geny_public.cle_course(c['hippodrome'], int(c['code'].split('C')[1]),
-                                     depart.astimezone(PARIS).strftime('%H:%M:%S'))
-        liens = index.get('liens', {}).get(cle, {})
+        liens = geny_public.liens_repertoire(index, c['hippodrome'], int(c['code'].split('C')[1]),
+                                             depart.astimezone(PARIS).strftime('%H:%M:%S'))
         for numero, p in lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {}).items():
             fiche = liens.get(numero)
             if not fiche or p.get('statut_np') != 'PARTANT' or not nom_geny_concordant(p['nom'], fiche):

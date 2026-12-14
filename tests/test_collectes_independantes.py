@@ -102,6 +102,22 @@ class Collectes(unittest.TestCase):
         avis.geny(self.cache, [self.course], lambda: self.now, fetch)
         fetch.assert_not_called()
 
+    def test_avis_geny_reutilise_un_ancien_libelle_sans_confondre_les_fiches(self):
+        course = dict(self.course, hippodrome='HIPPODROME DU CROISE LAROCHE')
+        chemin = self.cache / gp.DOSSIER / f'{self.jour}.json'
+        anciennes = {'croise laroche|1|14:00:00': {'1': self.link}}
+        sauver(chemin, {'capture': self.now.isoformat(), 'liens': anciennes})
+        fetch = Mock(return_value=('page', {'statut': 'OK'}))
+        with patch.object(avis.avis_geny, 'extraire_fiche_structuree', return_value={}):
+            avis.geny(self.cache, [course], lambda: self.now, fetch)
+        fetch.assert_called_once_with('cheval/12345-exemple/course/45678')
+
+        anciennes['le croise laroche|1|14:00:00'] = {'1': None}
+        sauver(chemin, {'capture': self.now.isoformat(), 'liens': anciennes})
+        fetch.reset_mock()
+        avis.geny(self.cache, [course], lambda: self.now + timedelta(minutes=61), fetch)
+        fetch.assert_not_called()
+
     def test_trois_sources_ne_contactent_pas_une_course_confirmee_partie(self):
         from pmu_geny import sources_experts_v23 as pmu
         from pmu_geny.collecte_zeturf import collecter as zeturf
