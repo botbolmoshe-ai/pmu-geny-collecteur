@@ -192944,7 +192944,7 @@
     },
     "2724773": {
       "nom": "JASMINE DE GREZ",
-      "sync": "OK",
+      "sync": "A_FAIRE",
       "numero": "10",
       "engagement": "2026-12-15_R3C4",
       "vu_utc": "2026-12-14T07:06:06.356523+00:00",
@@ -192957,7 +192957,7 @@
       "depart_a_venir_utc": "2026-12-15T11:51:00+00:00",
       "premier_depart_reunion_utc": "2026-12-15T10:12:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "PARTIEL_HISTORIQUE",
       "erreur": "",
       "dernier_echec_collecte": {
         "utc": "2026-12-05T06:17:14.518987+00:00",
@@ -192981,7 +192981,7 @@
       "derniere_verification_utc": "2026-12-05T12:47:37.896774+00:00",
       "prochaine_verification_utc": "2026-12-06T12:47:37.896774+00:00",
       "nombre_performances": 72,
-      "nombre_annonce_geny": 72,
+      "nombre_annonce_geny": 73,
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-10",
       "sync_details": {
@@ -193008,7 +193008,13 @@
       "sync_utc": "2026-12-05T13:11:51.429781+00:00",
       "hippodrome_avis": "HIPPODROME DE LAVAL",
       "derniere_course_officielle_utc": "2026-12-06T15:30:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 71,
+      "prochain_essai_utc": "2026-12-14T13:22:50.716906+00:00",
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:71/73"
+      ]
     },
     "2763956": {
       "nom": "JILIKA DU MESLE",
@@ -257030,13 +257036,13 @@
     }
   },
   "passage_utc": "2026-12-14T07:06:06.356523+00:00",
-  "maj_utc": "2026-12-14T07:22:46.382286+00:00",
+  "maj_utc": "2026-12-14T07:22:50.754930+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 41,
     "captures_validees": 6,
-    "captures_partielles": 7,
-    "collectes_rejetees": 28,
+    "captures_partielles": 8,
+    "collectes_rejetees": 27,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5969
   },
@@ -258129,21 +258135,21 @@
   "sync_kpi_utc": "2026-12-14T06:14:05.663539+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:06:06.356523+00:00",
-    "controle_utc": "2026-12-14T07:22:46.382286+00:00",
+    "controle_utc": "2026-12-14T07:22:50.754930+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 41,
+    "requetes_http_geny": 42,
     "requetes_geny_par_ressource": {
-      "document": 41
+      "document": 42
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 604.25,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 36.74,
+    "duree_acces_geny_secondes": 38.13,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 21.6,
+    "carrieres_validees_par_heure_cycle": 21.51,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
