@@ -14,6 +14,7 @@ from .echeances_production import PARIS, instant, lire, sauver
 from .ferrures_geny import CODES
 from .departs_trot import depart_historique_geny
 from .liaison_chevaux_v22 import nom_normalise
+from .selection_metier_v20_4 import HIPPODROMES_P2, signature_hippodrome
 
 DOSSIER = 'sources_geny/repertoires'
 UTC = timezone.utc
@@ -101,7 +102,15 @@ def liens_course(cache, engagement, course, now):
     if not stamp or not timedelta(0) <= now - stamp < timedelta(hours=12):
         return {}
     cle = cle_course(course.get('hippodrome'), int(code.split('C')[1]), local.strftime('%H:%M:%S'))
-    return doc.get('liens', {}).get(cle, {})
+    liens = doc.get('liens', {})
+    lieu, numero, heure = cle.split('|')
+    # Les anciens répertoires peuvent contenir la clé sans article ou préposition.
+    ancien = signature_hippodrome(lieu)
+    principal = liens.get(cle)
+    secondaire = liens.get(f'{ancien}|{numero}|{heure}') if lieu in HIPPODROMES_P2 and ancien != lieu else None
+    if principal is not None and secondaire is not None and principal != secondaire:
+        return {}
+    return principal or secondaire or {}
 
 
 def actualiser(cache, now, fetch=charger):

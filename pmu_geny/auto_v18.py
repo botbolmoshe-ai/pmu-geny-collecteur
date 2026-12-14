@@ -83,7 +83,7 @@ def programme_diagnostic(doc, date):
     output=[]
     inventory=[]
     decision_courses=[]
-    from .selection_metier_v20_4 import discipline_course, niveau
+    from .selection_metier_v20_4 import ALLOCATION_MIN_P2_EUR, PARTANTS_MIN_P2, discipline_course, niveau
     from .resultats_v18 import podium_programme
     from .echeances_production import course_annulee
     def exclusion(reason):
@@ -163,6 +163,15 @@ def programme_diagnostic(doc, date):
     diag['courses_p1']=sum(c['priorite_metier']=='P1' for c in output)
     diag['courses_p2']=sum(c['priorite_metier']=='P2' for c in output)
     diag['decisions_metier']=decision_courses
+    diag['hippodromes_a_verifier'] = [
+        {'course': course['code'], 'hippodrome': course['hippodrome'], 'motif': course['motif_selection']}
+        for course in inventory
+        if course.get('discipline') == 'TROT_ATTELE'
+        and course.get('motif_selection') in {'HIPPODROME_AMBIGU', 'HIPPODROME_HORS_SELECTION'}
+        and course.get('nombre_declares', 0) >= PARTANTS_MIN_P2
+        and (course.get('allocation_eur') or 0) >= ALLOCATION_MIN_P2_EUR
+        and not course_annulee(course)
+    ]
     diag['inventaire_reunions']=inventory
     diag['courses_jalons']=output
     return sorted(output,key=lambda x:x['depart']),diag
@@ -247,6 +256,10 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
     save(cache/'sources_pmu'/f'diagnostic_{date}.json',controle)
     print(f"PMU_PROGRAMME date={date} statut={controle['statut']} "
           f"courses={controle['courses_retenues']}", flush=True)
+    if a_verifier := controle.get('hippodromes_a_verifier'):
+        lieux = sorted({row['hippodrome'] for row in a_verifier})
+        print(f"::warning::Périmètre PMU {date} : {len(a_verifier)} courses attelées à vérifier "
+              f"({', '.join(lieux)}). Voir le diagnostic du programme.", flush=True)
     if controle.get('erreur'):
         print(f"::error::PMU_PROGRAMME_INDISPONIBLE {date} {controle['erreur']}", flush=True)
     if actualiser_plan:
