@@ -202123,7 +202123,7 @@
         "course": "1704566"
       },
       "id": "2730602",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2019,
       "recherche_geny_par_nom": false,
@@ -202137,7 +202137,7 @@
       "prochaine_verification_utc": "2026-12-07T18:37:39.553569+00:00",
       "nombre_performances": 49,
       "nombre_annonce_geny": 49,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-26",
       "sync_details": {
@@ -202162,7 +202162,18 @@
         }
       },
       "sync_utc": "2026-12-06T19:46:03.461668+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T23:09:35.618764+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T17:09:35.618775+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2730602/1797268174549458479/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703053/partants-pronostics"
+      }
     },
     "2720192": {
       "nom": "JOB DES LOUANGES",
@@ -265675,7 +265686,7 @@
     }
   },
   "passage_utc": "2026-12-14T17:06:03.802829+00:00",
-  "maj_utc": "2026-12-14T17:09:30.480442+00:00",
+  "maj_utc": "2026-12-14T17:09:35.659369+00:00",
   "bilan": {
     "chevaux_suivis": 6691,
     "tentatives_collecte": 3,
@@ -267449,20 +267460,20 @@
   "sync_kpi_utc": "2026-12-14T16:38:02.599647+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T17:06:03.802829+00:00",
-    "controle_utc": "2026-12-14T17:09:30.480442+00:00",
+    "controle_utc": "2026-12-14T17:09:35.659369+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 3,
+    "requetes_http_geny": 4,
     "requetes_geny_par_ressource": {
-      "document": 3
+      "document": 4
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 158.28,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 5.02,
+    "duree_acces_geny_secondes": 6.08,
     "refus_sans_validation": 3,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
