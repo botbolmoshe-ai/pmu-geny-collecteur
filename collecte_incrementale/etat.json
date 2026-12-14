@@ -87218,14 +87218,14 @@
         "url_geny": "https://www.geny.com/cheval/2709635-ibiza-bella",
         "course": "1705028"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2709635",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-09T07:01:20.365910+00:00",
       "derniere_verification_utc": "2026-12-09T07:01:20.365910+00:00",
       "prochaine_verification_utc": "2026-12-10T07:01:20.365910+00:00",
       "nombre_performances": 58,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-23",
       "sync_details": {
@@ -87254,7 +87254,18 @@
       "nombre_annonce_geny": 58,
       "id_pmu": "IBIZA BELLA-URSULA BELLA-BOLD EAGLE",
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-15T02:42:57.926886+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T20:42:57.926899+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2709635/1797280977360311478/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703742/partants-pronostics"
+      }
     },
     "2699250": {
       "nom": "IDYLLE EXPRESS",
@@ -267258,7 +267269,7 @@
     }
   },
   "passage_utc": "2026-12-14T20:35:54.464570+00:00",
-  "maj_utc": "2026-12-14T20:42:53.759644+00:00",
+  "maj_utc": "2026-12-14T20:42:57.964958+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 17,
@@ -268560,22 +268571,22 @@
   "sync_kpi_utc": "2026-12-14T19:42:58.571892+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T20:35:54.464570+00:00",
-    "controle_utc": "2026-12-14T20:42:53.759644+00:00",
+    "controle_utc": "2026-12-14T20:42:57.964958+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 203.84,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 17,
+    "requetes_http_geny": 18,
     "requetes_geny_par_ressource": {
-      "document": 17
+      "document": 18
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 225.11,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 11.92,
+    "duree_acces_geny_secondes": 12.48,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 8.59,
+    "carrieres_validees_par_heure_cycle": 8.5,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
