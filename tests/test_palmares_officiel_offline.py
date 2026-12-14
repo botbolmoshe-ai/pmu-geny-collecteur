@@ -34,8 +34,10 @@ class PalmaresOfficielTest(TestCase):
             preuves = charger_palmares(cache, now)
             self.assertEqual(list(preuves), [('123456', 'ASTRE')])
             signal = {'version_profils': 'test', 'calcule_sur_releve_utc': fin,
-                      'sorties_verifiees': 1, 'sorties_observees': 1}
-            self.assertEqual(afficher_profils(signal, preuves['123456', 'ASTRE'])[0], 'Champion de Groupe I')
+                      'sorties_verifiees': 1, 'sorties_observees': 1, 'performeur_regulier': True}
+            profil, indices = afficher_profils(signal, preuves['123456', 'ASTRE'])
+            self.assertEqual(profil, 'Performeur régulier')
+            self.assertIn('Palmarès officiel PMU', indices)
             self.assertEqual(charger_palmares(cache, datetime.fromisoformat(depart)), {})
             arrivee['podium_definitif_pmu'] = [9, 8, 10]
             sauver(cache/'arrivees'/nom, arrivee)
