@@ -250475,7 +250475,7 @@
       "nombre_performances": 16,
       "nombre_annonce_geny": 16,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2857261",
         "nom": "Minou d'Echal",
@@ -250489,7 +250489,18 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "depart_a_venir_utc": "2026-12-15T10:12:00+00:00",
       "premier_depart_reunion_utc": "2026-12-15T10:12:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-14T13:19:38.265041+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T07:19:38.265050+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2857261/1797232777458492071/resultat.json"
+      }
     },
     "2840164": {
       "nom": "MISTER JENILOU",
@@ -256971,7 +256982,7 @@
     }
   },
   "passage_utc": "2026-12-14T07:06:06.356523+00:00",
-  "maj_utc": "2026-12-14T07:19:34.430789+00:00",
+  "maj_utc": "2026-12-14T07:19:38.294552+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 33,
@@ -258070,21 +258081,21 @@
   "sync_kpi_utc": "2026-12-14T06:14:05.663539+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:06:06.356523+00:00",
-    "controle_utc": "2026-12-14T07:19:34.430789+00:00",
+    "controle_utc": "2026-12-14T07:19:38.294552+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 33,
+    "requetes_http_geny": 34,
     "requetes_geny_par_ressource": {
-      "document": 33
+      "document": 34
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 488.87,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 29.72,
+    "duree_acces_geny_secondes": 30.53,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 26.73,
+    "carrieres_validees_par_heure_cycle": 26.6,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
