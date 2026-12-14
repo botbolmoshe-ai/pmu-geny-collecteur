@@ -44500,7 +44500,7 @@
     },
     "2801216": {
       "nom": "LOUMIODO",
-      "sync": "OK",
+      "sync": "A_FAIRE",
       "numero": "14",
       "engagement": "2026-12-14_R4C4",
       "vu_utc": "2026-12-14T17:06:03.802829+00:00",
@@ -44509,7 +44509,7 @@
       "motif_actualisation": "PUBLICATION_GENY_EN_ATTENTE",
       "depart_a_venir_utc": "2026-12-14T17:37:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "PARTIEL_HISTORIQUE",
       "id": "2801216",
       "geny": {
         "id": "2801216",
@@ -44553,7 +44553,7 @@
         }
       },
       "sync_utc": "2026-11-17T04:37:22.967123+00:00",
-      "prochain_essai_utc": "2026-11-18T11:04:10.155905+00:00",
+      "prochain_essai_utc": "2026-12-14T23:17:11.662953+00:00",
       "dernier_echec_collecte": {
         "utc": "2026-11-18T05:04:10.155923+00:00",
         "statut": "COMPLET",
@@ -44568,8 +44568,13 @@
       "recherche_geny_par_nom": false,
       "id_pmu": "LOUMIODO-QUALAROSSA-VILLAGE MYSTIC",
       "format_structure_geny": false,
-      "nombre_annonce_geny": 18,
-      "premier_depart_reunion_utc": "2026-12-14T15:52:00+00:00"
+      "nombre_annonce_geny": 20,
+      "premier_depart_reunion_utc": "2026-12-14T15:52:00+00:00",
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 19,
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:19/20"
+      ]
     },
     "2811396": {
       "nom": "LECCE MARIS",
@@ -265739,13 +265744,13 @@
     }
   },
   "passage_utc": "2026-12-14T17:06:03.802829+00:00",
-  "maj_utc": "2026-12-14T17:17:04.276418+00:00",
+  "maj_utc": "2026-12-14T17:17:11.714264+00:00",
   "bilan": {
     "chevaux_suivis": 6691,
     "tentatives_collecte": 10,
     "captures_validees": 3,
-    "captures_partielles": 2,
-    "collectes_rejetees": 5,
+    "captures_partielles": 3,
+    "collectes_rejetees": 4,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 6067
   },
@@ -267513,22 +267518,22 @@
   "sync_kpi_utc": "2026-12-14T16:38:02.599647+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T17:06:03.802829+00:00",
-    "controle_utc": "2026-12-14T17:17:04.276418+00:00",
+    "controle_utc": "2026-12-14T17:17:11.714264+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "premiere_carriere_validee_secondes": 341.49,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 10,
+    "requetes_http_geny": 11,
     "requetes_geny_par_ressource": {
-      "document": 10
+      "document": 11
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 527.92,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 12.07,
+    "duree_acces_geny_secondes": 13.39,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 16.35,
+    "carrieres_validees_par_heure_cycle": 16.17,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
