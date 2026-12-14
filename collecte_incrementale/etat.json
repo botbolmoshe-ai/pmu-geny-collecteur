@@ -32523,7 +32523,7 @@
       "historique_complet_au_utc": "2026-12-04T23:52:42.371541+00:00",
       "derniere_performance_date": "2026-11-16",
       "nombre_performances": 19,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2849313",
         "nom": "Mamma Mia de Lou",
@@ -32543,7 +32543,19 @@
       "format_structure_geny": false,
       "nombre_annonce_geny": 19,
       "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-15T03:14:49.247436+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T21:14:49.247446+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2849313/1797282888555064343/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698707/partants-pronostics"
+      }
     },
     "2026-11-16_R1C4_12": {
       "nom": "MISS SPEED",
@@ -268266,7 +268278,7 @@
     }
   },
   "passage_utc": "2026-12-14T21:11:01.982949+00:00",
-  "maj_utc": "2026-12-14T21:14:45.534077+00:00",
+  "maj_utc": "2026-12-14T21:14:49.277016+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 9,
@@ -269404,20 +269416,20 @@
   "sync_kpi_utc": "2026-12-14T21:09:30.836400+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T21:11:01.982949+00:00",
-    "controle_utc": "2026-12-14T21:14:45.534077+00:00",
+    "controle_utc": "2026-12-14T21:14:49.277016+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 9,
+    "requetes_http_geny": 10,
     "requetes_geny_par_ressource": {
-      "document": 9
+      "document": 10
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 127.63,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 8.81,
+    "duree_acces_geny_secondes": 9.5,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
