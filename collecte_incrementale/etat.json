@@ -267960,7 +267960,7 @@
     },
     "2816215": {
       "nom": "LE VENT DU HOULET",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "5",
       "engagement": "2026-12-16_R1C6",
       "vu_utc": "2026-12-14T21:11:01.982949+00:00",
@@ -267973,7 +267973,7 @@
       "nombre_performances": 35,
       "nombre_annonce_geny": 35,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "PARTIEL_HISTORIQUE",
       "geny": {
         "id": "2816215",
         "nom": "Le Vent du Houlet",
@@ -267987,7 +267987,13 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "depart_a_venir_utc": "2026-12-16T16:01:00+00:00",
       "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 34,
+      "prochain_essai_utc": "2026-12-15T03:20:25.141772+00:00",
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:34/35"
+      ]
     },
     "2794701": {
       "nom": "LAVALLOISE GIRL",
@@ -268399,13 +268405,13 @@
     }
   },
   "passage_utc": "2026-12-14T21:11:01.982949+00:00",
-  "maj_utc": "2026-12-14T21:20:21.242507+00:00",
+  "maj_utc": "2026-12-14T21:20:25.178759+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 23,
     "captures_validees": 1,
-    "captures_partielles": 5,
-    "collectes_rejetees": 17,
+    "captures_partielles": 6,
+    "collectes_rejetees": 16,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 6005
   },
@@ -269537,22 +269543,22 @@
   "sync_kpi_utc": "2026-12-14T21:09:30.836400+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T21:11:01.982949+00:00",
-    "controle_utc": "2026-12-14T21:20:21.242507+00:00",
+    "controle_utc": "2026-12-14T21:20:25.178759+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 347.58,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 23,
+    "requetes_http_geny": 24,
     "requetes_geny_par_ressource": {
-      "document": 23
+      "document": 24
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 325.81,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 19.32,
+    "duree_acces_geny_secondes": 20.1,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 6.44,
+    "carrieres_validees_par_heure_cycle": 6.39,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
