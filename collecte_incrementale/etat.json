@@ -59697,14 +59697,14 @@
         "url_geny": "https://www.geny.com/cheval/2784525-kezio-josselyn",
         "course": "1704779"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2784525",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-19T18:14:01.732965+00:00",
       "derniere_verification_utc": "2026-11-19T18:14:01.732965+00:00",
       "prochaine_verification_utc": "2026-11-20T18:14:01.732965+00:00",
       "nombre_performances": 41,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-08-26",
       "sync_details": {
@@ -59738,7 +59738,18 @@
       "id_pmu": "KEZIO JOSSELYN-FAENA LOVE-BRILLANTISSIME",
       "format_structure_geny": false,
       "nombre_annonce_geny": 41,
-      "premier_depart_reunion_utc": "2026-12-15T13:12:00+00:00"
+      "premier_depart_reunion_utc": "2026-12-15T13:12:00+00:00",
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T13:47:09.696229+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T07:47:09.696252+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2784525/1797234428927384154/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699049/partants-pronostics"
+      }
     },
     "2749078": {
       "nom": "KLOE D'ARRY",
@@ -257359,7 +257370,7 @@
     }
   },
   "passage_utc": "2026-12-14T07:40:21.314961+00:00",
-  "maj_utc": "2026-12-14T07:47:05.560678+00:00",
+  "maj_utc": "2026-12-14T07:47:09.731709+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 16,
@@ -258408,21 +258419,21 @@
   "sync_kpi_utc": "2026-12-14T07:39:06.514645+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:40:21.314961+00:00",
-    "controle_utc": "2026-12-14T07:47:05.560678+00:00",
+    "controle_utc": "2026-12-14T07:47:09.731709+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 16,
+    "requetes_http_geny": 17,
     "requetes_geny_par_ressource": {
-      "document": 16
+      "document": 17
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 229.23,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 11.12,
+    "duree_acces_geny_secondes": 11.88,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 44.53,
+    "carrieres_validees_par_heure_cycle": 44.07,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
