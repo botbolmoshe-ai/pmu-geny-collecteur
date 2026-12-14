@@ -11892,7 +11892,7 @@
       "historique_complet_au_utc": "2026-12-05T03:06:16.744309+00:00",
       "derniere_performance_date": "2026-11-24",
       "nombre_performances": 25,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2834235",
         "nom": "L'Idéaliste",
@@ -11904,7 +11904,7 @@
       "derniere_course_officielle_utc": "2026-11-24T13:47:00+00:00",
       "derniere_verification_utc": "2026-11-13T18:24:45.060116+00:00",
       "prochaine_verification_utc": "2026-11-14T18:24:45.060116+00:00",
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "sync_details": {
         "Historique chevaux": {
           "lignes_ajoutees": 1,
@@ -11930,7 +11930,18 @@
       "preparation_pmu_ok": true,
       "nombre_annonce_geny": 25,
       "id_pmu": "L'IDEALISTE-CARA MIA WOOD-READY CASH",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-15T03:20:49.169712+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T21:20:49.169721+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2834235/1797283248429626143/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699660/partants-pronostics"
+      }
     },
     "2799777": {
       "nom": "LOU PANTAIL",
@@ -268405,7 +268416,7 @@
     }
   },
   "passage_utc": "2026-12-14T21:11:01.982949+00:00",
-  "maj_utc": "2026-12-14T21:20:45.196491+00:00",
+  "maj_utc": "2026-12-14T21:20:49.199399+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 24,
@@ -269543,22 +269554,22 @@
   "sync_kpi_utc": "2026-12-14T21:09:30.836400+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T21:11:01.982949+00:00",
-    "controle_utc": "2026-12-14T21:20:45.196491+00:00",
+    "controle_utc": "2026-12-14T21:20:49.199399+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 347.58,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 24,
+    "requetes_http_geny": 25,
     "requetes_geny_par_ressource": {
-      "document": 24
+      "document": 25
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 340.04,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 20.1,
+    "duree_acces_geny_secondes": 20.83,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 6.17,
+    "carrieres_validees_par_heure_cycle": 6.13,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
