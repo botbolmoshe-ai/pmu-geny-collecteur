@@ -250491,7 +250491,7 @@
       "nombre_performances": 17,
       "nombre_annonce_geny": 17,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2840164",
         "nom": "Mister Jenilou",
@@ -250505,7 +250505,18 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "depart_a_venir_utc": "2026-12-15T10:12:00+00:00",
       "premier_depart_reunion_utc": "2026-12-15T10:12:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-14T13:18:27.010628+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T07:18:27.010638+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2840164/1797232706336647099/resultat.json"
+      }
     },
     "2771945": {
       "nom": "KENZO DE LA CRIERE",
@@ -256945,7 +256956,7 @@
     }
   },
   "passage_utc": "2026-12-14T07:06:06.356523+00:00",
-  "maj_utc": "2026-12-14T07:18:23.287019+00:00",
+  "maj_utc": "2026-12-14T07:18:27.040169+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 30,
@@ -258044,21 +258055,21 @@
   "sync_kpi_utc": "2026-12-14T06:14:05.663539+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:06:06.356523+00:00",
-    "controle_utc": "2026-12-14T07:18:23.287019+00:00",
+    "controle_utc": "2026-12-14T07:18:27.040169+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 30,
+    "requetes_http_geny": 31,
     "requetes_geny_par_ressource": {
-      "document": 30
+      "document": 31
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 445.35,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 27.67,
+    "duree_acces_geny_secondes": 28.35,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 24.43,
+    "carrieres_validees_par_heure_cycle": 24.3,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
