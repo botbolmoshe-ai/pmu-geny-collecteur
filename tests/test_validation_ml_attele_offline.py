@@ -31,7 +31,8 @@ class ValidationMLAtteleTest(unittest.TestCase):
             sauver(source / 'ml/instantanes' / f'{cle}.json', {
                 'date': '2026-12-01', 'code': 'R1C1', 'depart': depart, 'capture_utc': capture,
                 'observation_utc': observation, 'source': 'PMU_API_PARTICIPANTS',
-                'features_schema': 'pmu-podium-v34', 'chevaux': chevaux,
+                'features_schema': 'pmu-podium-v34', 'chevaux': [
+                    {**h, 'features': {**h['features'], 'meteo_pluie_mm': 1.0}} for h in chevaux],
             })
             resultat = {
                 'source': 'PMU_API_PARTICIPANTS', 'verifie_utc': arrivee,
@@ -52,6 +53,7 @@ class ValidationMLAtteleTest(unittest.TestCase):
             now = datetime.fromisoformat('2026-12-01T13:00:00+00:00')
             admises, _ = corpus(source, now)
             rows = admises[cle][0]
+            self.assertTrue(all('meteo_pluie_mm' not in row['features'] for row in rows))
             self.assertIsNotNone(direct_apparie(source, cle, rows))
 
             labels_anterieurs = [{**r, 'verifie_utc': '2026-11-30T12:05:00+00:00'} for r in rows]

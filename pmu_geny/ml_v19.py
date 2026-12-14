@@ -16,14 +16,17 @@ from .valorisation_ml import CHAMPS as VALORISATION
 FEATURES = ('courses_30j','courses_60j','courses_120j','podiums_30j','podiums_120j',
             'victoires_120j','disqualifications_120j','score_forme','forme_30j','forme_ancien',
             'jours_repos','distance_m','distance_ecart_m','aptitude_hippodrome',
-            'taux_podium_distance','nb_partants','meteo_pluie_mm','meteo_vent_kmh','meteo_temperature_c','meteo_humidite_pct',
+            'taux_podium_distance','nb_partants',
             'avis_experts_score','info_ecurie_score','driver_score','entraineur_score','pmu_score_direct',
             'age_ans','gains_euros','sexe_male','sexe_femelle','sexe_hongre',
             'ferrure_d4','ferrure_dp','ferrure_da','ferrure_p4','ferrure_pa','ferrure_pp')
 LEGACY_FEATURES = FEATURES
 FEATURES += ('discipline_montee', 'forme_pmu_discipline', 'forme_geny_comparable')
-MODEL_SCHEMA = 'pmu-podium-v34'
-ACTIVE_MODEL_SCHEMA = 'pmu-podium-actif-v1'
+MODEL_SCHEMA = 'pmu-podium-v35'
+SCHEMAS_CAPTURES_PMU = frozenset({MODEL_SCHEMA, 'pmu-podium-v34'})
+CHAMPS_RETIRES = frozenset({'meteo_pluie_mm', 'meteo_vent_kmh',
+                            'meteo_temperature_c', 'meteo_humidite_pct'})
+ACTIVE_MODEL_SCHEMA = 'pmu-podium-actif-v2'
 FERRURE_RESEARCH = ('forme_ferrure_neutre', 'forme_ferrure_moderee', 'forme_ferrure_actuelle')
 CHRONO_RESEARCH = ('chrono_comparable_mediane_sec_km', 'chrono_comparable_nb_sorties')
 DEPART_RESEARCH = {
@@ -125,7 +128,6 @@ def features(horse, history, course, context=None, *, legacy=False):
     return out
 
 CONTEXT_FEATURES = frozenset({
-    'meteo_pluie_mm', 'meteo_vent_kmh', 'meteo_temperature_c', 'meteo_humidite_pct',
     'avis_experts_score', 'info_ecurie_score',
 })
 
@@ -398,12 +400,14 @@ def dataset(cache, now=None):
             examples.append({'course':key,'depart':s['depart'],'capture_utc':s['capture_utc'],
                 'verifie_utc':arr['verifie_utc'],'observation_utc':observed_raw,'numero':int(row['numero']),
                 'cheval_id':str(row.get('cheval_id') or ''),'nom':row.get('nom'),
-                'capture_qualifiante': s.get('features_schema') == MODEL_SCHEMA
+                'capture_qualifiante': s.get('features_schema') in SCHEMAS_CAPTURES_PMU
                     and s.get('source') == 'PMU_API_PARTICIPANTS'
                     and arr.get('source') == 'PMU_API_PARTICIPANTS',
                 'y':int(int(row['numero']) in placed),
                 'intervenants_pmu': row.get('intervenants_pmu', {}),
-                'features':row['features'] if s.get('features_schema') == MODEL_SCHEMA else
+                'features': {champ: valeur for champ, valeur in row['features'].items()
+                             if champ not in CHAMPS_RETIRES}
+                    if s.get('features_schema') in SCHEMAS_CAPTURES_PMU else
                     {k: row['features'][k] for k in ('pmu_score_direct', 'distance_m', 'age_ans', 'gains_euros',
                      'sexe_male', 'sexe_femelle', 'sexe_hongre') if k in row['features']}})
     return examples,course_count
@@ -696,12 +700,10 @@ def export_comparatif(cache,course,manifest):
     np_map={int(x['numero']):x for x in np.get('chevaux',[])}
     odd_map={int(x['numero']):x for x in odds.get('chevaux',[])}
     arank={int(x['numero']):x['rang'] for x in arrived.get('arrivee',[])}
-    contexte=load(Path(cache)/'contextes'/f"{course['date']}_{course['code']}.json",{}) or {}
-    meteo={x.get('champ'):x.get('valeur') for x in contexte.get('observations',[]) if isinstance(x,dict) and x.get('numero') is None}
     cols=['date','course','depart','numero','nom','statut_np','baseline_rang','baseline_top3',
           'baseline_final_rang','baseline_final_top3','ml_rang','ml_top3','ml_proba_podium','cote_avant_depart','cote_heure_utc',
           'cote_source','cote_statut','arrivee_rang','arrivee_podium','baseline_hits_course','baseline_final_hits_course',
-          'ml_hits_course','ml_etat','version_baseline_utc','version_ml_utc','meteo_pluie_mm','meteo_vent_kmh','meteo_temperature_c','meteo_humidite_pct','meteo_capture_utc','meteo_source']
+          'ml_hits_course','ml_etat','version_baseline_utc','version_ml_utc']
     ar3={n for n,r in arank.items() if r in (1,2,3)}
     baseline_hits=len(ar3&{n for n,v in b_rank.items() if v<=3}) if len(ar3)==3 and b_rank else ''
     baseline_final_hits=len(ar3&{n for n,v in bf_rank.items() if v<=3}) if len(ar3)==3 and bf_rank else ''
@@ -720,10 +722,7 @@ def export_comparatif(cache,course,manifest):
           'arrivee_rang':arank.get(n,''),'arrivee_podium':'OUI' if n in ar3 else ('NON' if len(ar3)==3 else ''),
           'baseline_hits_course':baseline_hits,'baseline_final_hits_course':baseline_final_hits,'ml_hits_course':ml_hits,
           'ml_etat':ml.get('statut','ML_NON_ENTRAINE'),
-          'version_baseline_utc':base.get('created_utc',''),'version_ml_utc':ml.get('calcul_utc',''),
-          'meteo_pluie_mm':meteo.get('meteo_pluie_mm',''),'meteo_vent_kmh':meteo.get('meteo_vent_kmh',''),
-          'meteo_temperature_c':meteo.get('meteo_temperature_c',''),'meteo_humidite_pct':meteo.get('meteo_humidite_pct',''),
-          'meteo_capture_utc':contexte.get('meteo_collecte_utc',''),'meteo_source':contexte.get('meteo_source','')})
+          'version_baseline_utc':base.get('created_utc',''),'version_ml_utc':ml.get('calcul_utc','')})
     path=Path(cache)/'exports'/cid/'comparatif_predictions.csv';path.parent.mkdir(parents=True,exist_ok=True)
     with path.open('w',newline='',encoding='utf-8-sig') as f:
         w=csv.DictWriter(f,fieldnames=cols,delimiter=';');w.writeheader();w.writerows(output)

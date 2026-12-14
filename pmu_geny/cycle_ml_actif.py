@@ -68,7 +68,8 @@ def entrainer(cache,now=None):
 
 def modele_disponible(cache):
     cache=Path(cache);meta=load(cache/POINTEUR,{}) or {}
-    if meta.get('statut')!=STATUT:return None
+    if meta.get('statut') != STATUT or meta.get('schema') != ACTIVE_MODEL_SCHEMA:
+        return None
     path=cache/str(meta.get('fichier_modele',''))
     root=(cache/'ml/modeles_experimentaux').resolve()
     if root not in path.resolve().parents or not path.is_file():return None

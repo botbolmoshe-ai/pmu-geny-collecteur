@@ -256,7 +256,7 @@ elif page=="Courses":
                  fmt(first.get("Distance (m)"), "m"), fmt(first.get("Course · Allocation (€)"), "€")),
                 (first.get("Course · Âges admis"), gains.group() if gains else None,
                  first.get("Course · Parcours"), first.get("Course · Mode de départ")),
-                (count_label, first.get("Météo · Synthèse")),
+                (count_label,),
             ):
                 context = " · ".join(str(value) for value in items if value)
                 if context:

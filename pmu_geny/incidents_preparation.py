@@ -28,6 +28,8 @@ def lignes(cache, now):
         if path.stem < debut.isoformat():
             continue
         for incident in lire(path).get('incidents_preparation', {}).values():
+            if incident.get('etape') == 'Météo':
+                continue
             stamp = instant(incident.get('utc'))
             if stamp:
                 etat = incident['etat']
