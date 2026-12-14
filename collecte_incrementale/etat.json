@@ -67722,14 +67722,14 @@
         "url_geny": "https://www.geny.com/cheval/2778296-karma",
         "course": "1704620"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2778296",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-20T08:49:57.279927+00:00",
       "derniere_verification_utc": "2026-11-20T08:49:57.279927+00:00",
       "prochaine_verification_utc": "2026-11-21T08:49:57.279927+00:00",
       "nombre_performances": 38,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-03",
       "sync_details": {
@@ -67764,7 +67764,18 @@
       "id_pmu": "KARMA-BEGUM FROMENTRO-PRODIGIOUS",
       "format_structure_geny": false,
       "nombre_annonce_geny": 38,
-      "premier_depart_reunion_utc": "2026-12-14T15:52:00+00:00"
+      "premier_depart_reunion_utc": "2026-12-14T15:52:00+00:00",
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T21:39:04.042039+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T15:39:04.042050+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2778296/1797262743355972447/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699164/partants-pronostics"
+      }
     },
     "2775969": {
       "nom": "KER POULGWEN",
@@ -265543,7 +265554,7 @@
     }
   },
   "passage_utc": "2026-12-14T15:35:53.527180+00:00",
-  "maj_utc": "2026-12-14T15:38:59.675341+00:00",
+  "maj_utc": "2026-12-14T15:39:04.069066+00:00",
   "bilan": {
     "chevaux_suivis": 6645,
     "tentatives_collecte": 2,
@@ -267536,19 +267547,19 @@
   "sync_kpi_utc": "2026-12-14T14:55:18.611536+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T15:35:53.527180+00:00",
-    "controle_utc": "2026-12-14T15:38:59.675341+00:00",
+    "controle_utc": "2026-12-14T15:39:04.069066+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 2,
+    "requetes_http_geny": 3,
     "requetes_geny_par_ressource": {
-      "document": 2
+      "document": 3
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 158.4,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 1.86,
+    "duree_acces_geny_secondes": 2.55,
     "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
