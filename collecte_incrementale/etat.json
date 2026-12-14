@@ -180874,7 +180874,7 @@
     },
     "2770350": {
       "nom": "KATANE DU CORTA",
-      "sync": "OK",
+      "sync": "A_FAIRE",
       "numero": "5",
       "engagement": "2026-12-15_R4C4",
       "vu_utc": "2026-12-14T07:40:21.314961+00:00",
@@ -180887,7 +180887,7 @@
       "depart_a_venir_utc": "2026-12-15T14:57:00+00:00",
       "premier_depart_reunion_utc": "2026-12-15T13:12:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "PARTIEL_HISTORIQUE",
       "erreur": "",
       "dernier_echec_collecte": {
         "utc": "2026-12-05T06:10:24.222664+00:00",
@@ -180911,7 +180911,7 @@
       "derniere_verification_utc": "2026-12-06T14:05:47.421131+00:00",
       "prochaine_verification_utc": "2026-12-07T14:05:47.421131+00:00",
       "nombre_performances": 53,
-      "nombre_annonce_geny": 53,
+      "nombre_annonce_geny": 54,
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-28",
       "sync_details": {
@@ -180944,7 +180944,13 @@
         "champs": []
       },
       "derniere_course_officielle_utc": "2026-12-06T14:40:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 53,
+      "prochain_essai_utc": "2026-12-14T13:45:08.837464+00:00",
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:53/54"
+      ]
     },
     "2818479": {
       "nom": "LIZA FLIGNY",
@@ -257314,13 +257320,13 @@
     }
   },
   "passage_utc": "2026-12-14T07:40:21.314961+00:00",
-  "maj_utc": "2026-12-14T07:45:04.688363+00:00",
+  "maj_utc": "2026-12-14T07:45:08.883198+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 11,
     "captures_validees": 5,
-    "captures_partielles": 6,
-    "collectes_rejetees": 0,
+    "captures_partielles": 7,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5954
   },
@@ -258363,21 +258369,21 @@
   "sync_kpi_utc": "2026-12-14T07:39:06.514645+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:40:21.314961+00:00",
-    "controle_utc": "2026-12-14T07:45:04.688363+00:00",
+    "controle_utc": "2026-12-14T07:45:08.883198+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 11,
+    "requetes_http_geny": 12,
     "requetes_geny_par_ressource": {
-      "document": 11
+      "document": 12
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 162.1,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 7.84,
+    "duree_acces_geny_secondes": 8.18,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 63.52,
+    "carrieres_validees_par_heure_cycle": 62.59,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
