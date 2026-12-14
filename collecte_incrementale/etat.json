@@ -251293,7 +251293,7 @@
       "nombre_performances": 27,
       "nombre_annonce_geny": 27,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2816826",
         "nom": "Miss Is du Canet",
@@ -251307,7 +251307,18 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "depart_a_venir_utc": "2026-12-15T17:20:00+00:00",
       "premier_depart_reunion_utc": "2026-12-15T13:12:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-14T14:13:31.739078+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T08:13:31.739090+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2816826/1797236011036567875/resultat.json"
+      }
     },
     "2844305": {
       "nom": "MIRA D'HAVAROCHE",
@@ -257561,7 +257572,7 @@
     }
   },
   "passage_utc": "2026-12-14T08:05:57.516697+00:00",
-  "maj_utc": "2026-12-14T08:13:27.374236+00:00",
+  "maj_utc": "2026-12-14T08:13:31.780483+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 18,
@@ -258637,21 +258648,21 @@
   "sync_kpi_utc": "2026-12-14T07:39:06.514645+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T08:05:57.516697+00:00",
-    "controle_utc": "2026-12-14T08:13:27.374236+00:00",
+    "controle_utc": "2026-12-14T08:13:31.780483+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 18,
+    "requetes_http_geny": 19,
     "requetes_geny_par_ressource": {
-      "document": 18
+      "document": 19
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 233.27,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 14.96,
+    "duree_acces_geny_secondes": 15.66,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 56.02,
+    "carrieres_validees_par_heure_cycle": 55.47,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
