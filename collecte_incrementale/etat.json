@@ -48512,7 +48512,7 @@
       "motif_actualisation": "PUBLICATION_GENY_EN_ATTENTE",
       "depart_a_venir_utc": "2026-12-14T17:54:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2749059",
       "geny": {
         "id": "2749059",
@@ -48525,7 +48525,7 @@
       "derniere_verification_utc": "2026-11-17T12:32:11.473233+00:00",
       "prochaine_verification_utc": "2026-11-18T12:32:11.473233+00:00",
       "nombre_performances": 34,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-27",
       "sync_details": {
@@ -48563,7 +48563,18 @@
       "id_pmu": "KADOLE JULOUROZO-BAHIA DE CARSI-BRETIGNY",
       "nombre_annonce_geny": 34,
       "premier_depart_reunion_utc": "2026-12-14T15:34:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T23:24:44.967560+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T17:24:44.967572+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2749059/1797269084162726816/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1701815/partants-pronostics"
+      }
     },
     "2773989": {
       "nom": "KALINE DE LA COUR",
@@ -265792,7 +265803,7 @@
     }
   },
   "passage_utc": "2026-12-14T17:06:03.802829+00:00",
-  "maj_utc": "2026-12-14T17:24:40.539543+00:00",
+  "maj_utc": "2026-12-14T17:24:45.010285+00:00",
   "bilan": {
     "chevaux_suivis": 6691,
     "tentatives_collecte": 17,
@@ -267566,22 +267577,22 @@
   "sync_kpi_utc": "2026-12-14T16:38:02.599647+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T17:06:03.802829+00:00",
-    "controle_utc": "2026-12-14T17:24:40.539543+00:00",
+    "controle_utc": "2026-12-14T17:24:45.010285+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "premiere_carriere_validee_secondes": 341.49,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 17,
+    "requetes_http_geny": 18,
     "requetes_geny_par_ressource": {
-      "document": 17
+      "document": 18
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 898.64,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 19.28,
+    "duree_acces_geny_secondes": 20.09,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 9.67,
+    "carrieres_validees_par_heure_cycle": 9.63,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
