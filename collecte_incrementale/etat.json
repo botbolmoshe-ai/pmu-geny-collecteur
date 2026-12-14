@@ -58634,7 +58634,7 @@
     },
     "2860292": {
       "nom": "MYSTIC HAUFOR",
-      "sync": "OK",
+      "sync": "A_FAIRE",
       "numero": "10",
       "engagement": "2026-12-15_R4C7",
       "vu_utc": "2026-12-14T08:05:57.516697+00:00",
@@ -58648,7 +58648,7 @@
         "course": "1704774"
       },
       "id": "2860292",
-      "collecte": "COMPLET",
+      "collecte": "PARTIEL_HISTORIQUE",
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2022,
       "recherche_geny_par_nom": false,
@@ -58686,10 +58686,16 @@
       "sync_utc": "2026-12-06T18:41:46.288695+00:00",
       "derniere_course_officielle_utc": "2026-12-07T15:18:00+00:00",
       "id_pmu": "MYSTIC HAUFOR-FLEUR D'HAUFOR-VILLAGE MYSTIC",
-      "nombre_annonce_geny": 12,
+      "nombre_annonce_geny": 13,
       "premier_depart_reunion_utc": "2026-12-15T13:12:00+00:00",
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "nombre_performances_partielles": 12,
+      "prochain_essai_utc": "2026-12-14T14:13:07.305389+00:00",
+      "motifs_incompletude": [
+        "NB_COURSES_DIFFERENT:12/13"
+      ]
     },
     "2817599": {
       "nom": "MALANDRINO",
@@ -257555,13 +257561,13 @@
     }
   },
   "passage_utc": "2026-12-14T08:05:57.516697+00:00",
-  "maj_utc": "2026-12-14T08:13:02.458965+00:00",
+  "maj_utc": "2026-12-14T08:13:07.356346+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 17,
     "captures_validees": 7,
-    "captures_partielles": 0,
-    "collectes_rejetees": 10,
+    "captures_partielles": 1,
+    "collectes_rejetees": 9,
     "synchronisations_en_attente": 20,
     "actualisations_en_attente": 5950
   },
@@ -258631,21 +258637,21 @@
   "sync_kpi_utc": "2026-12-14T07:39:06.514645+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T08:05:57.516697+00:00",
-    "controle_utc": "2026-12-14T08:13:02.458965+00:00",
+    "controle_utc": "2026-12-14T08:13:07.356346+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 17,
+    "requetes_http_geny": 18,
     "requetes_geny_par_ressource": {
-      "document": 17
+      "document": 18
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 220.72,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 13.81,
+    "duree_acces_geny_secondes": 14.96,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 59.3,
+    "carrieres_validees_par_heure_cycle": 58.63,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
