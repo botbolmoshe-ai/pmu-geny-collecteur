@@ -11212,7 +11212,7 @@
       "historique_complet_au_utc": "2026-12-05T02:54:51.066142+00:00",
       "derniere_performance_date": "2026-11-12",
       "nombre_performances": 65,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2739039",
         "nom": "Judy Matidy",
@@ -11231,7 +11231,19 @@
       "format_structure_geny": false,
       "nombre_annonce_geny": 65,
       "premier_depart_reunion_utc": "2026-12-15T10:12:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-14T13:26:53.210661+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T07:26:53.210674+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2739039/1797233211482240064/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698055/partants-pronostics"
+      }
     },
     "2706308": {
       "nom": "IASELMA",
@@ -257098,7 +257110,7 @@
     }
   },
   "passage_utc": "2026-12-14T07:06:06.356523+00:00",
-  "maj_utc": "2026-12-14T07:26:48.466715+00:00",
+  "maj_utc": "2026-12-14T07:26:53.240166+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 51,
@@ -258197,21 +258209,21 @@
   "sync_kpi_utc": "2026-12-14T06:14:05.663539+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:06:06.356523+00:00",
-    "controle_utc": "2026-12-14T07:26:48.466715+00:00",
+    "controle_utc": "2026-12-14T07:26:53.240166+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 51,
+    "requetes_http_geny": 52,
     "requetes_geny_par_ressource": {
-      "document": 51
+      "document": 52
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 748.17,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 47.94,
+    "duree_acces_geny_secondes": 49.67,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 17.39,
+    "carrieres_validees_par_heure_cycle": 17.32,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
