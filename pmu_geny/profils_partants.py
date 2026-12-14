@@ -307,10 +307,13 @@ VICTOIRES_GROUPE_I_ATTESTEES = {
         ('2024-01-28', "Prix d’Amérique", 'https://doc.letrot.com/site/DOCLETROT/BILAN2024.pdf#page=32'),
         ('2025-01-26', "Prix d’Amérique", 'https://statics.letrot.com/wletrotcom/uploads/media/bilan-activite-2025-69a016f9230d7593150919.pdf#page=32'),
     ),
+    '2788633': (
+        ('2024-06-23', "Prix Albert Viel", 'https://doc.letrot.com/site/DOCLETROT/BILAN2024.pdf#page=32'),
+    ),
 }
 
 
-def afficher_profils(signal):
+def afficher_profils(signal, palmares_pmu=()):
     """Projeter les preuves enregistrées dans les deux colonnes existantes."""
     etiquettes, indices = [], []
     for key, label in (('crack', CRACK_CONFIRME), ('haut_potentiel', HAUT_POTENTIEL)):
@@ -333,6 +336,13 @@ def afficher_profils(signal):
                 etiquettes.append('Champion de Groupe I')
             indices.extend(f'Palmarès officiel · {course} ({jour}) · victoire Groupe I · {source}'
                            for jour, course, source in victoires)
+        preuves_pmu = [(jour, course, groupe, rang, source) for stamp, jour, course, groupe, rang, source in palmares_pmu
+                       if releve and stamp <= releve]
+        if preuves_pmu:
+            if not etiquettes and any(groupe == 'GROUPE I' and rang == 1 for _, _, groupe, rang, _ in preuves_pmu):
+                etiquettes.append('Champion de Groupe I')
+            indices.extend(f'Palmarès officiel PMU · {course} ({jour}) · {groupe} · rang {rang} · {source}'
+                           for jour, course, groupe, rang, source in preuves_pmu)
         if not etiquettes:
             if signal.get('performeur_regulier'):
                 etiquettes.append('Performeur régulier')

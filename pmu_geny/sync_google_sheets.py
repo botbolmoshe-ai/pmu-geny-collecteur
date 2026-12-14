@@ -406,6 +406,8 @@ def source_rows(cache, *, now=None):
     from .identites_chevaux import champs_correspondance_geny
     tentatives_geny = TentativesGeny(cache, now)
     archives_driver = ArchivesDriver(cache, now, load_json, course_info)
+    from .palmares_officiel import charger_palmares
+    palmares_officiel = charger_palmares(cache, now)
 
     def correspondance(date, code, numero, nom, pmu_id, geny_id, methode):
         tentative = tentatives_geny.retrouver(f'{date}_{code}', numero, nom, pmu_id)
@@ -705,7 +707,8 @@ def source_rows(cache, *, now=None):
             if np or (signal and nom):
                 identite_confirmee = signal and nom == nom_normalise(signal.get('nom'))
                 current['profil_partant'], current['profil_partant_indices'] = (
-                    afficher_profils(signal) if identite_confirmee and not np else ('', ''))
+                    afficher_profils(signal, palmares_officiel.get((str(signal.get('identifiant_historique')), nom), ()))
+                    if identite_confirmee and not np else ('', ''))
                 authoritative.update(PROFILE_COLUMNS)
             if marche or cotes_source or statut_np == 'NON_PARTANT':
                 authoritative.update(('top3_cotes_top3', 'top3_cotes_rang', 'top3_cotes_utc'))

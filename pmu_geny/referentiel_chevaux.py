@@ -108,6 +108,9 @@ def lignes(cache, now):
             if ident in fiches and (ident not in observations or stamp > observations[ident][0]):
                 observations[ident] = (stamp, horse, naissance, path.stem)
 
+    from .palmares_officiel import charger_palmares
+
+    palmares = charger_palmares(cache, now)
     rows = [ENTETES]
     for ident, (priorite, nom, count, derniere_sortie, url, document) in sorted(
             fiches.items(), key=lambda item: (nom_normalise(item[1][1]), item[0])):
@@ -115,10 +118,13 @@ def lignes(cache, now):
         stamp, horse, naissance, course = observations.get(ident, (None, {}, None, ''))
         # Qualification à la journée de Paris, stable entre passages identiques.
         # Les captures du jour restent utilisables via leur horodatage réel.
-        profil_stamp = max(capture, stamp or capture, now.astimezone(PARIS).replace(hour=0, minute=0, second=0, microsecond=0))
+        preuves = palmares.get((ident, nom_normalise(nom)), ())
+        profil_stamp = max(capture, stamp or capture,
+                           now.astimezone(PARIS).replace(hour=0, minute=0, second=0, microsecond=0),
+                           *(p[0] for p in preuves))
         age = now.astimezone(PARIS).year - naissance if naissance is not None else None
         signal = evaluer_carriere(ident, nom, document, horse.get('gains_euros'), age, profil_stamp)
-        nature, indices = afficher_profils(signal)
+        nature, indices = afficher_profils(signal, preuves)
         rows.append((
             ident, nom, nature or NON_EVALUABLE, indices, date_paris(profil_stamp),
             horse.get('id_pmu'), horse.get('sexe'), naissance, horse.get('age_ans'),
