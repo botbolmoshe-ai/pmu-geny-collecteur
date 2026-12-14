@@ -60,7 +60,8 @@ class TestProfils(unittest.TestCase):
                     **commun, 'est_crack': crack, 'est_haut_potentiel': potentiel,
                     'motif_crack': motif_crack, 'motif_haut_potentiel': motif_potentiel,
                 })
-                self.assertEqual(libelle, attendu)
+                self.assertEqual(libelle, '')
+                self.assertIn(attendu, indices)
                 if motif_potentiel:
                     self.assertIn(motif_potentiel, indices)
 
@@ -87,6 +88,16 @@ class TestProfils(unittest.TestCase):
         self.assertIsNone(preuve['est_crack'])
         _, autres = afficher_profils({**preuve, 'identifiant_historique': '123456'})
         self.assertNotIn('Palmarès officiel', autres)
+
+    def test_crack_par_gains_strictement_superieurs_au_seuil(self):
+        preuve = {'gains_carriere_euros': 1_500_000, 'est_crack': None,
+                  'est_haut_potentiel': True, 'haut_potentiel': 'preuve'}
+        self.assertEqual(afficher_profils(preuve)[0], 'Haut potentiel')
+        libelle, indices = afficher_profils({**preuve, 'gains_carriere_euros': 1_500_001})
+        self.assertEqual(libelle, 'Crack confirmé')
+        self.assertIn('gains carrière PMU', indices)
+        self.assertIn('Haut potentiel : preuve', indices)
+        self.assertIsNone(preuve['est_crack'])
 
     def test_carriere_sans_engagement_ni_distance_cible(self):
         from pmu_geny.profils_partants import evaluer_carriere
@@ -250,7 +261,7 @@ class TestProfils(unittest.TestCase):
                                   'age_ans': 5, 'gains_euros': 250_000}}})
             with patch('pmu_geny.liaison_chevaux_v22.etablir', return_value={'1': liaison(historique(True))}):
                 lignes = list(source_rows(cache, now=NOW)['Courses & Prévisions'].values())
-                self.assertEqual(lignes[0]['profil_partant'], 'Crack confirmé + Haut potentiel')
+                self.assertEqual(lignes[0]['profil_partant'], 'Crack confirmé')
                 self.assertIn('trot-attele-v4', lignes[0]['profil_partant_indices'])
                 self.assertFalse(list((cache / 'pronostics').glob('*.json')))
                 passe = list(source_rows(cache, now=NOW + timedelta(hours=3))['Courses & Prévisions'].values())
@@ -284,13 +295,13 @@ class TestProfils(unittest.TestCase):
                 self.assertIs(signal['est_haut_potentiel'], True)
                 self.assertEqual(signal['calcul_utc'], doc['calcul_utc'])
                 lignes = {row['numero']: row for row in source_rows(cache)['Courses & Prévisions'].values()}
-                self.assertEqual(lignes['4']['profil_partant'], 'Crack confirmé + Haut potentiel')
+                self.assertEqual(lignes['4']['profil_partant'], 'Crack confirmé')
                 self.assertEqual(lignes['3']['profil_partant'], 'Haut potentiel')
                 self.assertIn('250 000 €', lignes['4']['profil_partant_indices'])
                 self.assertIn('Haut potentiel : 2 podiums', lignes['4']['profil_partant_indices'])
                 self.assertIn('https://www.geny.com/test', lignes['4']['profil_partant_indices'])
                 self.assertIn('Groupe I–III', lignes['3']['profil_partant_indices'])
-                self.assertEqual(lignes['1']['profil_partant'], 'Historique vérifié indisponible')
+                self.assertEqual(lignes['1']['profil_partant'], '')
                 # Un statut NP reçu entre deux calculs efface aussi le format.
                 publication = lire(fichier_partants)
                 publication['chevaux']['4']['statut_np'] = 'NON_PARTANT'
