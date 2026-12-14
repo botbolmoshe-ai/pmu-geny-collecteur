@@ -60002,14 +60002,14 @@
         "url_geny": "https://www.geny.com/cheval/2770983-kador-josselyn",
         "course": "1704779"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2770983",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-19T18:16:05.975418+00:00",
       "derniere_verification_utc": "2026-11-19T18:16:05.975418+00:00",
       "prochaine_verification_utc": "2026-11-20T18:16:05.975418+00:00",
       "nombre_performances": 41,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-01",
       "sync_details": {
@@ -60043,7 +60043,18 @@
       "id_pmu": "KADOR JOSSELYN-COVA JOSSELYN-CARAT WILLIAMS",
       "format_structure_geny": false,
       "nombre_annonce_geny": 41,
-      "premier_depart_reunion_utc": "2026-12-15T13:12:00+00:00"
+      "premier_depart_reunion_utc": "2026-12-15T13:12:00+00:00",
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T13:45:33.052342+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T07:45:33.052355+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2770983/1797234332286254821/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699049/partants-pronostics"
+      }
     },
     "2752662": {
       "nom": "KATIM DU GOUTIER",
@@ -257320,7 +257331,7 @@
     }
   },
   "passage_utc": "2026-12-14T07:40:21.314961+00:00",
-  "maj_utc": "2026-12-14T07:45:28.917991+00:00",
+  "maj_utc": "2026-12-14T07:45:33.116609+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 12,
@@ -258369,21 +258380,21 @@
   "sync_kpi_utc": "2026-12-14T07:39:06.514645+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:40:21.314961+00:00",
-    "controle_utc": "2026-12-14T07:45:28.917991+00:00",
+    "controle_utc": "2026-12-14T07:45:33.116609+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 12,
+    "requetes_http_geny": 13,
     "requetes_geny_par_ressource": {
-      "document": 12
+      "document": 13
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 175.55,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 8.18,
+    "duree_acces_geny_secondes": 8.94,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 58.52,
+    "carrieres_validees_par_heure_cycle": 57.73,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
