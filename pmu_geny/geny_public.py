@@ -167,7 +167,12 @@ def historique(html, cheval, stamp):
     if str(source['id']) != ident or nom_normalise(source['nom']) != nom_normalise(cheval['nom']):
         raise ValueError('IDENTITE_NON_CONCORDANTE')
     from .sorties_pmu import INCIDENTS
-    codes = {k: INCIDENTS[k] for k in ('DISQUALIFIE', 'ARRETE', 'TOMBE', 'DISTANCE', 'NON_CLASSE')}
+    codes = {k: INCIDENTS[k] for k in ('ARRETE', 'TOMBE', 'DISTANCE', 'NON_CLASSE')}
+    disqualifications = {
+        'DISQUALIFIE': 'Disq',
+        'DISQUALIFIE_ALLURES_IRREGULIERES': 'Dai',
+        'DISQUALIFIE_POTEAU_GALOP': 'Dpg',
+    }
     rows, ecarts = [], []
     ids = Counter(x['course']['id'] for x in data['performances'])
     for x in data['performances']:
@@ -183,7 +188,12 @@ def historique(html, cheval, stamp):
         if not c['id'] or ids[c['id']] != 1:
             isoler('IDENTIFIANT_COURSE_AMBIGU')
             continue
-        if x.get('etatParticipation') != 'PARTANT' or not str(c.get('etatCourse')).startswith('ARRIVEE'):
+        rang = x['rang']
+        incident = x.get('incident')
+        disqualification = disqualifications.get(incident) if rang in (0, None) else None
+        etat = str(c.get('etatCourse'))
+        if x.get('etatParticipation') != 'PARTANT' or not (
+                etat.startswith('ARRIVEE') or (etat == 'PARTANT' and disqualification)):
             isoler('ARRIVEE_NON_VERIFIEE')
             continue
         try:
@@ -196,10 +206,11 @@ def historique(html, cheval, stamp):
         if depart >= stamp or x['reunion']['dateReunion'] != depart.date().isoformat():
             isoler('DATE_NON_VERIFIEE')
             continue
-        rang = x['rang']
-        incident = x.get('incident')
-        if incident == 'DISQUALIFIE_ALLURES_IRREGULIERES':
-            rang = 'Dai'
+        if etat == 'PARTANT' and depart.date() >= stamp.astimezone(PARIS).date():
+            isoler('ARRIVEE_NON_VERIFIEE')
+            continue
+        if disqualification:
+            rang = disqualification
         elif incident in codes and rang in (0, None):
             rang = codes[incident]
         elif incident or rang is None:
