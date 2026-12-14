@@ -1,17 +1,21 @@
 {
-  "controle_utc": "2026-12-14T16:32:44.225446+00:00",
+  "controle_utc": "2026-12-14T17:02:17.625545+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-14T16:31:15.587650+00:00",
+    "plan_utc": "2026-12-14T17:01:26.841461+00:00",
     "date": "2026-12-14",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "GLOBAL",
-    "date_preparation": null,
-    "preparation_j1": null,
+    "mode": "PREPARATION_J1",
+    "date_preparation": "2026-12-14",
+    "preparation_j1": {
+      "date": "2026-12-15",
+      "creneau": "2026-12-14T18:00:00+01:00",
+      "controle_21h": false
+    },
     "date_bilan": null,
-    "global_du": true,
+    "global_du": false,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-14T11:00:00+00:00",
     "selection": [],
@@ -21,226 +25,8 @@
     "prochain_rapprochement_utc": "2026-12-14T20:01:00+00:00",
     "prochain_besoin_utc": "2026-12-14T17:15:00+00:00"
   },
-  "courses": [
-    {
-      "course": "2026-12-14_R3C3",
-      "top3_direct_et_ml": true,
-      "jalons": {}
-    },
-    {
-      "course": "2026-12-14_R3C4",
-      "top3_direct_et_ml": true,
-      "jalons": {}
-    },
-    {
-      "course": "2026-12-14_R3C5",
-      "top3_direct_et_ml": true,
-      "jalons": {}
-    },
-    {
-      "course": "2026-12-14_R3C7",
-      "top3_direct_et_ml": true,
-      "jalons": {}
-    },
-    {
-      "course": "2026-12-14_R4C3",
-      "top3_direct_et_ml": true,
-      "jalons": {
-        "H4": {
-          "echeance": "2026-12-14T07:00:00+00:00",
-          "controle_utc": "2026-12-14T07:02:12.273936+00:00",
-          "reference_utc": "2026-12-14T11:00:00+00:00",
-          "demarrage_utc": "2026-12-14T07:00:22.386951+00:00",
-          "version_jalons": "H3_H2_QUOTIDIENS",
-          "fin_calcul_utc": "2026-12-14T07:01:22.899919+00:00",
-          "publication_utc": "2026-12-14T07:02:12.067142+00:00",
-          "statut": "PUBLIE_A_TEMPS",
-          "retard_secondes": 132.067142,
-          "versions": {
-            "direct": {
-              "calcul_utc": "2026-12-14T07:01:21.041458+00:00",
-              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
-              "sha256": "c12230bd854dd4cf3ad4442e80c367dabcdf4f414dbd6b54902c6f47e49b9ac3",
-              "fichier": "jalons/2026-12-14_R4C3/H4_direct_20261214T070121041458Z.json",
-              "empreinte_modele": null,
-              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
-              "capture_partants_utc": "2026-12-14T07:00:36.789619+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-14",
-                  "code": "R4C3",
-                  "hippodrome": "HIPPODROME DE CAGNES/MER",
-                  "nom": "PRIX MAGE DE LA MERITE",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2925
-                },
-                "depart": "2026-12-14T18:02:00+01:00"
-              }
-            },
-            "ml": {
-              "calcul_utc": "2026-12-14T07:01:22.899919+00:00",
-              "publication_utc": "2026-12-14T07:02:12.067142+00:00",
-              "sha256": "8f886312406c837a148ec12fbdc7a81eae388f6b4cc214c89583bc784ecfd138",
-              "fichier": "jalons/2026-12-14_R4C3/H4_ml_20261214T070122899919Z.json",
-              "empreinte_modele": "23887c0433173bd25ad35d6e79f7416e046e64d13c6c32f8efe89ec195442341",
-              "lecture_sheets_utc": "2026-12-14T07:02:12.067142+00:00",
-              "capture_partants_utc": "2026-12-14T07:00:36.789619+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-14",
-                  "code": "R4C3",
-                  "hippodrome": "HIPPODROME DE CAGNES/MER",
-                  "nom": "PRIX MAGE DE LA MERITE",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2925
-                },
-                "depart": "2026-12-14T18:02:00+01:00"
-              }
-            }
-          }
-        },
-        "H3": {
-          "echeance": "2026-12-14T08:00:00+00:00",
-          "controle_utc": "2026-12-14T08:02:03.468272+00:00",
-          "reference_utc": "2026-12-14T11:00:00+00:00",
-          "demarrage_utc": "2026-12-14T08:00:18.893931+00:00",
-          "version_jalons": "H3_H2_QUOTIDIENS",
-          "fin_calcul_utc": "2026-12-14T08:01:17.534402+00:00",
-          "publication_utc": "2026-12-14T08:02:03.304853+00:00",
-          "statut": "PUBLIE_A_TEMPS",
-          "retard_secondes": 123.304853,
-          "versions": {
-            "direct": {
-              "calcul_utc": "2026-12-14T08:01:15.707233+00:00",
-              "publication_utc": "2026-12-14T08:02:03.304853+00:00",
-              "sha256": "7655f0bcc1fb7eb395ed1f27f5db0771dd96cddc81ecb4d455aa7ac3cff40952",
-              "fichier": "jalons/2026-12-14_R4C3/H3_direct_20261214T080115707233Z.json",
-              "empreinte_modele": null,
-              "lecture_sheets_utc": "2026-12-14T08:02:03.304853+00:00",
-              "capture_partants_utc": "2026-12-14T08:00:32.641146+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-14",
-                  "code": "R4C3",
-                  "hippodrome": "HIPPODROME DE CAGNES/MER",
-                  "nom": "PRIX MAGE DE LA MERITE",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2925
-                },
-                "depart": "2026-12-14T18:02:00+01:00"
-              }
-            },
-            "ml": {
-              "calcul_utc": "2026-12-14T08:01:17.534402+00:00",
-              "publication_utc": "2026-12-14T08:02:03.304853+00:00",
-              "sha256": "0e47c383ba9f9e754c63bf0d12bcd4030afa25795487c871d37a4cee50555ac2",
-              "fichier": "jalons/2026-12-14_R4C3/H3_ml_20261214T080117534402Z.json",
-              "empreinte_modele": "23887c0433173bd25ad35d6e79f7416e046e64d13c6c32f8efe89ec195442341",
-              "lecture_sheets_utc": "2026-12-14T08:02:03.304853+00:00",
-              "capture_partants_utc": "2026-12-14T08:00:32.641146+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-14",
-                  "code": "R4C3",
-                  "hippodrome": "HIPPODROME DE CAGNES/MER",
-                  "nom": "PRIX MAGE DE LA MERITE",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2925
-                },
-                "depart": "2026-12-14T18:02:00+01:00"
-              }
-            }
-          }
-        },
-        "H2": {
-          "echeance": "2026-12-14T09:00:00+00:00",
-          "controle_utc": "2026-12-14T09:02:08.541404+00:00",
-          "reference_utc": "2026-12-14T11:00:00+00:00",
-          "demarrage_utc": "2026-12-14T09:00:22.776605+00:00",
-          "version_jalons": "H3_H2_QUOTIDIENS",
-          "fin_calcul_utc": "2026-12-14T09:01:24.182451+00:00",
-          "publication_utc": "2026-12-14T09:02:08.343995+00:00",
-          "statut": "PUBLIE_A_TEMPS",
-          "retard_secondes": 128.343995,
-          "versions": {
-            "direct": {
-              "calcul_utc": "2026-12-14T09:01:22.312246+00:00",
-              "publication_utc": "2026-12-14T09:02:08.343995+00:00",
-              "sha256": "a9a6cf91d83a22db0a2c4911abd9266ded995104d3f79b121788da23b00e009c",
-              "fichier": "jalons/2026-12-14_R4C3/H2_direct_20261214T090122312246Z.json",
-              "empreinte_modele": null,
-              "lecture_sheets_utc": "2026-12-14T09:02:08.343995+00:00",
-              "capture_partants_utc": "2026-12-14T09:00:37.062682+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-14",
-                  "code": "R4C3",
-                  "hippodrome": "HIPPODROME DE CAGNES/MER",
-                  "nom": "PRIX MAGE DE LA MERITE",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2925
-                },
-                "depart": "2026-12-14T18:02:00+01:00"
-              }
-            },
-            "ml": {
-              "calcul_utc": "2026-12-14T09:01:24.182451+00:00",
-              "publication_utc": "2026-12-14T09:02:08.343995+00:00",
-              "sha256": "7a427268fed50225be6e61094d2b7ed95f4f2afef4de0fd87da5e1594e275f30",
-              "fichier": "jalons/2026-12-14_R4C3/H2_ml_20261214T090124182451Z.json",
-              "empreinte_modele": "23887c0433173bd25ad35d6e79f7416e046e64d13c6c32f8efe89ec195442341",
-              "lecture_sheets_utc": "2026-12-14T09:02:08.343995+00:00",
-              "capture_partants_utc": "2026-12-14T09:00:37.062682+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-14",
-                  "code": "R4C3",
-                  "hippodrome": "HIPPODROME DE CAGNES/MER",
-                  "nom": "PRIX MAGE DE LA MERITE",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2925
-                },
-                "depart": "2026-12-14T18:02:00+01:00"
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "course": "2026-12-14_R4C4",
-      "top3_direct_et_ml": true,
-      "jalons": {}
-    },
-    {
-      "course": "2026-12-14_R4C5",
-      "top3_direct_et_ml": true,
-      "jalons": {}
-    },
-    {
-      "course": "2026-12-14_R4C6",
-      "top3_direct_et_ml": true,
-      "jalons": {}
-    },
-    {
-      "course": "2026-12-14_R4C7",
-      "top3_direct_et_ml": true,
-      "jalons": {}
-    },
-    {
-      "course": "2026-12-14_R4C8",
-      "top3_direct_et_ml": true,
-      "jalons": {}
-    }
-  ],
+  "courses": [],
   "erreurs": [],
-  "global": {
-    "statut": "PUBLIE",
-    "programmes": {
-      "2026-12-14": "2026-12-14T16:31:25.027537+00:00",
-      "2026-12-15": "2026-12-14T16:31:45.485048+00:00"
-    }
-  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-14",
@@ -402,5 +188,6 @@
     },
     "reference_utc": "2026-12-14T11:00:00+00:00"
   },
-  "ipr_jalons_figes": {}
+  "ipr_jalons_figes": {},
+  "ipr_controle": "INDISPONIBLE"
 }
