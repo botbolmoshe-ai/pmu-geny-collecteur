@@ -135603,7 +135603,7 @@
       "depart_a_venir_utc": "2026-12-15T12:27:00+00:00",
       "premier_depart_reunion_utc": "2026-12-15T10:12:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2626458",
         "nom": "Hode de la Vronde",
@@ -135618,7 +135618,7 @@
       "prochaine_verification_utc": "2026-12-01T20:57:36.416277+00:00",
       "nombre_performances": 77,
       "nombre_annonce_geny": 77,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-11",
       "sync_details": {
@@ -135644,7 +135644,18 @@
       },
       "sync_utc": "2026-11-30T20:58:14.455004+00:00",
       "derniere_course_officielle_utc": "2026-12-01T12:55:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T13:24:51.965857+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T07:24:51.965870+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2626458/1797233091026436045/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1701583/partants-pronostics"
+      }
     },
     "2643952": {
       "nom": "HEAVEN D'ECAJEUL",
@@ -257053,7 +257064,7 @@
     }
   },
   "passage_utc": "2026-12-14T07:06:06.356523+00:00",
-  "maj_utc": "2026-12-14T07:24:48.052975+00:00",
+  "maj_utc": "2026-12-14T07:24:51.995021+00:00",
   "bilan": {
     "chevaux_suivis": 6504,
     "tentatives_collecte": 46,
@@ -258152,21 +258163,21 @@
   "sync_kpi_utc": "2026-12-14T06:14:05.663539+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T07:06:06.356523+00:00",
-    "controle_utc": "2026-12-14T07:24:48.052975+00:00",
+    "controle_utc": "2026-12-14T07:24:51.995021+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 46,
+    "requetes_http_geny": 47,
     "requetes_geny_par_ressource": {
-      "document": 46
+      "document": 47
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 676.5,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 42.72,
+    "duree_acces_geny_secondes": 43.66,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 19.26,
+    "carrieres_validees_par_heure_cycle": 19.19,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
