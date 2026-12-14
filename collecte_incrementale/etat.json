@@ -267745,7 +267745,7 @@
       "nombre_performances": 14,
       "nombre_annonce_geny": 14,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2852592",
         "nom": "Ma Brise Time",
@@ -267759,7 +267759,18 @@
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "depart_a_venir_utc": "2026-12-16T15:23:00+00:00",
       "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "prochain_essai_utc": "2026-12-15T03:15:37.106520+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T21:15:37.106528+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2852592/1797282936452322088/resultat.json"
+      }
     },
     "2844522": {
       "nom": "MAMACITA",
@@ -268289,7 +268300,7 @@
     }
   },
   "passage_utc": "2026-12-14T21:11:01.982949+00:00",
-  "maj_utc": "2026-12-14T21:15:33.400981+00:00",
+  "maj_utc": "2026-12-14T21:15:37.136166+00:00",
   "bilan": {
     "chevaux_suivis": 6692,
     "tentatives_collecte": 11,
@@ -269427,20 +269438,20 @@
   "sync_kpi_utc": "2026-12-14T21:09:30.836400+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T21:11:01.982949+00:00",
-    "controle_utc": "2026-12-14T21:15:33.400981+00:00",
+    "controle_utc": "2026-12-14T21:15:37.136166+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 11,
+    "requetes_http_geny": 12,
     "requetes_geny_par_ressource": {
-      "document": 11
+      "document": 12
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 155.67,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 10.17,
+    "duree_acces_geny_secondes": 10.82,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
