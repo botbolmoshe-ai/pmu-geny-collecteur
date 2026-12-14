@@ -31343,7 +31343,7 @@
       "course_url": "https://www.geny.com/course/1698477/partants-pronostics",
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "derniere_course_officielle_utc": "2026-11-14T11:12:00+00:00",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2723385",
       "geny": {
         "id": "2723385",
@@ -31356,7 +31356,7 @@
       "derniere_verification_utc": "2026-11-14T22:08:40.426443+00:00",
       "prochaine_verification_utc": "2026-11-15T22:08:40.426443+00:00",
       "nombre_performances": 55,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "derniere_performance_date": "2026-11-14",
       "sync_details": {
         "Historique chevaux": {
@@ -31395,7 +31395,18 @@
       "format_structure_geny": false,
       "nombre_annonce_geny": 55,
       "premier_depart_reunion_utc": "2026-12-14T15:52:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-14T21:48:44.777140+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-14T15:48:44.777150+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "diagnostic": "resultats/incremental/2723385/1797263323721084182/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698477/partants-pronostics"
+      }
     },
     "2740399": {
       "nom": "KALIE WOOD",
@@ -265630,7 +265641,7 @@
     }
   },
   "passage_utc": "2026-12-14T15:35:53.527180+00:00",
-  "maj_utc": "2026-12-14T15:48:40.207028+00:00",
+  "maj_utc": "2026-12-14T15:48:44.811205+00:00",
   "bilan": {
     "chevaux_suivis": 6645,
     "tentatives_collecte": 11,
@@ -267623,19 +267634,19 @@
   "sync_kpi_utc": "2026-12-14T14:55:18.611536+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-14T15:35:53.527180+00:00",
-    "controle_utc": "2026-12-14T15:48:40.207028+00:00",
+    "controle_utc": "2026-12-14T15:48:44.811205+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 11,
+    "requetes_http_geny": 12,
     "requetes_geny_par_ressource": {
-      "document": 11
+      "document": 12
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 638.48,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 10.31,
+    "duree_acces_geny_secondes": 11.36,
     "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
