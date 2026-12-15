@@ -14,7 +14,7 @@ from .echeances_production import PARIS, instant, lire, sauver
 from .ferrures_geny import CODES
 from .departs_trot import depart_historique_geny
 from .liaison_chevaux_v22 import nom_normalise
-from .repertoires_geny import cle_course, liens_repertoire
+from .repertoires_geny import cle_course, hippodrome_geny, liens_repertoire
 
 DOSSIER = 'sources_geny/repertoires'
 UTC = timezone.utc
