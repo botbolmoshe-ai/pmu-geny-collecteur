@@ -50526,7 +50526,7 @@
       "course_url": "https://www.geny.com/course/1698475/partants-pronostics",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "id": "2875475",
       "geny": {
         "id": "2875475",
@@ -50538,7 +50538,20 @@
       },
       "preuve_identite": "LIENS_COURSE_GENY",
       "lecture_incidents_v2": true,
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T23:07:21.649558+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:12/13"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 13,
+        "nombre_extrait": 12,
+        "diagnostic": "resultats/incremental/contexte_5787069b9db8c451c4080cb1/1797376041310198021/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698475/partants-pronostics"
+      }
     },
     "contexte:1ed29a279b332f16a09e20fa": {
       "nom": "NICKEL CHROME",
@@ -127737,7 +127750,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-15T23:01:43.618686+00:00",
-  "maj_utc": "2026-12-15T23:07:18.416506+00:00",
+  "maj_utc": "2026-12-15T23:07:21.680569+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 85,
@@ -129864,22 +129877,22 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-15T23:01:43.618686+00:00",
-    "controle_utc": "2026-12-15T23:07:18.416506+00:00",
+    "controle_utc": "2026-12-15T23:07:21.680569+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
-    "captures_incompletes_rejetees": 3,
+    "captures_incompletes_rejetees": 4,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 5,
+    "requetes_http_geny": 6,
     "requetes_geny_par_ressource": {
-      "document": 5
+      "document": 6
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 269.32,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 2.74,
+    "duree_acces_geny_secondes": 3.07,
     "refus_sans_validation": 3,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
@@ -129902,7 +129915,8 @@
       "2907571": 2,
       "2899334": 1,
       "2894260": 1,
-      "2851262": 1
+      "2851262": 1,
+      "2875475": 1
     }
   }
 }
