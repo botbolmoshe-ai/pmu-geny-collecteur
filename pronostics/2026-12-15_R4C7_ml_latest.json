@@ -1,16 +1,16 @@
 {
   "date": "2026-12-15",
   "course": "R4C7",
-  "calcul_utc": "2026-12-15T08:13:33.947960+00:00",
-  "depart": "2026-12-15T17:45:00+01:00",
-  "donnees_observees_utc": "2026-12-15T08:12:34.024255+00:00",
+  "calcul_utc": "2026-12-15T16:31:21.435894+00:00",
+  "depart": "2026-12-15T17:49:00+01:00",
+  "donnees_observees_utc": "2026-12-15T16:31:15.903023+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-14T20:19:53.015197+00:00",
-  "dernier_label_entrainement_utc": "2026-12-14T20:18:32.041149+00:00",
-  "empreinte_modele": "4620df5d26c0e84c6d8412e4cac93e849f611edd4b78db5209a8e3451cab9fd1",
+  "entrainement_utc": "2026-12-15T14:02:28.282440+00:00",
+  "dernier_label_entrainement_utc": "2026-12-15T14:01:26.822900+00:00",
+  "empreinte_modele": "5270bd1acfa29543f088d2c56b72e2f5c3b4ad998e47780cc52f865e43fe767b",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -240,7 +240,14 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 16440.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 13
+        "rang_gains_lot": 13,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0
       }
     },
     {
@@ -849,7 +856,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.4424778761061947,
-        "entraineur_score": 0.25862068965517243,
+        "entraineur_score": 0.2542372881355932,
         "pmu_score_direct": 10.5,
         "age_ans": 4.0,
         "gains_euros": 25625.0,
@@ -885,7 +892,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 4375.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 6
+        "rang_gains_lot": 6,
+        "zeturf_commentaire_parcours": 0,
+        "zeturf_commentaire_faute": 0,
+        "zeturf_commentaire_engagement": 0
       }
     },
     {
@@ -1069,7 +1079,14 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 3575.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 4
+        "rang_gains_lot": 4,
+        "avis_geny_favori": 1,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0
       }
     },
     {
@@ -1161,7 +1178,14 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 3405.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 3
+        "rang_gains_lot": 3,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0
       }
     },
     {
@@ -1253,7 +1277,14 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 1560.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 2
+        "rang_gains_lot": 2,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0
       }
     },
     {
@@ -1357,19 +1388,19 @@
       "numero": 8,
       "nom": "MAGNOLIA DES ARRIS",
       "cheval_id": "2842278",
-      "score_non_calibre": 0.91932
-    },
-    {
-      "numero": 2,
-      "nom": "MENINO",
-      "cheval_id": "2823516",
-      "score_non_calibre": 0.81708
+      "score_non_calibre": 0.80664
     },
     {
       "numero": 13,
       "nom": "MIKADO",
       "cheval_id": "2864035",
-      "score_non_calibre": 0.79605
+      "score_non_calibre": 0.80084
+    },
+    {
+      "numero": 2,
+      "nom": "MENINO",
+      "cheval_id": "2823516",
+      "score_non_calibre": 0.75027
     }
   ],
   "classement_complet": [
@@ -1377,79 +1408,79 @@
       "numero": 8,
       "nom": "MAGNOLIA DES ARRIS",
       "cheval_id": "2842278",
-      "score_non_calibre": 0.91932
-    },
-    {
-      "numero": 2,
-      "nom": "MENINO",
-      "cheval_id": "2823516",
-      "score_non_calibre": 0.81708
+      "score_non_calibre": 0.80664
     },
     {
       "numero": 13,
       "nom": "MIKADO",
       "cheval_id": "2864035",
-      "score_non_calibre": 0.79605
+      "score_non_calibre": 0.80084
     },
     {
-      "numero": 1,
-      "nom": "MILLESIME PIYA",
-      "cheval_id": "2837748",
-      "score_non_calibre": 0.77054
-    },
-    {
-      "numero": 5,
-      "nom": "MONZON DU CHATELET",
-      "cheval_id": "2834810",
-      "score_non_calibre": 0.74025
+      "numero": 2,
+      "nom": "MENINO",
+      "cheval_id": "2823516",
+      "score_non_calibre": 0.75027
     },
     {
       "numero": 11,
       "nom": "MISTER DE L'AUMOY",
       "cheval_id": "2819853",
-      "score_non_calibre": 0.71542
+      "score_non_calibre": 0.69904
+    },
+    {
+      "numero": 1,
+      "nom": "MILLESIME PIYA",
+      "cheval_id": "2837748",
+      "score_non_calibre": 0.67601
+    },
+    {
+      "numero": 5,
+      "nom": "MONZON DU CHATELET",
+      "cheval_id": "2834810",
+      "score_non_calibre": 0.6407
     },
     {
       "numero": 4,
       "nom": "MATRERO",
       "cheval_id": "2844594",
-      "score_non_calibre": 0.59906
-    },
-    {
-      "numero": 10,
-      "nom": "MYSTIC HAUFOR",
-      "cheval_id": "2860292",
-      "score_non_calibre": 0.56287
+      "score_non_calibre": 0.60546
     },
     {
       "numero": 6,
       "nom": "MANIGOD D'ELLE",
       "cheval_id": "2838464",
-      "score_non_calibre": 0.55391
+      "score_non_calibre": 0.55286
     },
     {
       "numero": 7,
       "nom": "MAESTRO DE RETZ",
       "cheval_id": "2836114",
-      "score_non_calibre": 0.52262
+      "score_non_calibre": 0.50661
     },
     {
       "numero": 14,
       "nom": "MONOGAME",
       "cheval_id": "2820926",
-      "score_non_calibre": 0.45928
+      "score_non_calibre": 0.43962
+    },
+    {
+      "numero": 10,
+      "nom": "MYSTIC HAUFOR",
+      "cheval_id": "2860292",
+      "score_non_calibre": 0.43131
     },
     {
       "numero": 3,
       "nom": "MERANO BLEU",
       "cheval_id": "2851007",
-      "score_non_calibre": 0.42309
+      "score_non_calibre": 0.42415
     },
     {
       "numero": 9,
       "nom": "METALO DE PLAY",
       "cheval_id": "2851322",
-      "score_non_calibre": 0.28624
+      "score_non_calibre": 0.28625
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."
