@@ -231,7 +231,7 @@
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "tentative_anticipation_utc": "2026-12-14T19:36:36.298527+00:00",
       "paliers_independants": {
         "direct": "CALCULE_COMPLET",
@@ -257,7 +257,7 @@
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "tentative_anticipation_utc": "2026-12-14T19:36:40.420383+00:00",
       "paliers_independants": {
         "direct": "CALCULE_PARTIEL",
@@ -283,7 +283,7 @@
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "tentative_anticipation_utc": "2026-12-14T19:36:44.706456+00:00",
       "paliers_independants": {
         "direct": "CALCULE_COMPLET",
@@ -309,7 +309,7 @@
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "tentative_anticipation_utc": "2026-12-14T19:36:48.759380+00:00",
       "erreur_meteo": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
       "paliers_independants": {
@@ -336,7 +336,7 @@
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "tentative_anticipation_utc": "2026-12-14T19:36:52.733369+00:00",
       "paliers_independants": {
         "direct": "CALCULE_COMPLET",
@@ -362,7 +362,7 @@
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "tentative_anticipation_utc": "2026-12-14T19:36:56.769824+00:00",
       "paliers_independants": {
         "direct": "CALCULE_COMPLET",
@@ -388,7 +388,7 @@
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "tentative_anticipation_utc": "2026-12-14T19:37:01.400731+00:00",
       "paliers_independants": {
         "direct": "CALCULE_COMPLET",
@@ -402,10 +402,10 @@
   },
   "alertes": [],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-15T12:47:00.625800+00:00",
+  "dernier_controle_pmu": "2026-12-15T13:31:05.542960+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-15",
-    "horodatage_utc": "2026-12-15T12:47:00.625800+00:00",
+    "horodatage_utc": "2026-12-15T13:31:05.542960+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 15,
@@ -964,16 +964,20 @@
         "date": "2026-12-15",
         "hippodrome": "HIPPODROME DE PAU",
         "depart": "2026-12-15T13:55:00+01:00",
-        "statut_pmu": "JOKEYS_MONTENT_A_CHEVAL",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          6,
+          3,
+          4
+        ]
       },
       {
         "code": "R1C4",
         "date": "2026-12-15",
         "hippodrome": "HIPPODROME DE PAU",
         "depart": "2026-12-15T14:30:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -1183,9 +1187,13 @@
         "date": "2026-12-15",
         "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
         "depart": "2026-12-15T13:59:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          11,
+          15,
+          1
+        ],
         "priorite_metier": "P2",
         "motif_selection": "HIPPODROME_MAJEUR_P2",
         "allocation_eur": 18000,
@@ -1212,7 +1220,7 @@
         "date": "2026-12-15",
         "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
         "depart": "2026-12-15T14:31:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P2",
@@ -1241,9 +1249,13 @@
         "date": "2026-12-15",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-15T14:12:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          3,
+          2,
+          7
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 38000,
@@ -1270,7 +1282,7 @@
         "date": "2026-12-15",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-15T14:47:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -1716,13 +1728,17 @@
         "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
         "nom": "PRIX JEAN-JACQUES DUFFA",
         "depart": "2026-12-15T13:59:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 15,
         "num_reunion": 3,
         "num_course": 6,
         "distance_m": 2650,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          11,
+          15,
+          1
+        ],
         "parametres_pmu": {
           "distance": 2650,
           "discipline": "ATTELE",
@@ -1745,7 +1761,7 @@
         "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
         "nom": "PRIX FRANCK ANNE",
         "depart": "2026-12-15T14:31:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
         "nombre_declares": 11,
         "num_reunion": 3,
         "num_course": 7,
@@ -1774,13 +1790,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DES IRIS",
         "depart": "2026-12-15T14:12:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 10,
         "num_reunion": 4,
         "num_course": 1,
         "distance_m": 2100,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          3,
+          2,
+          7
+        ],
         "parametres_pmu": {
           "distance": 2100,
           "discipline": "ATTELE",
@@ -1803,7 +1823,7 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE SAINT-MALO",
         "depart": "2026-12-15T14:47:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 14,
         "num_reunion": 4,
         "num_course": 2,
