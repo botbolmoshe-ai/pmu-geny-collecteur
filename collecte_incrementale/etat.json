@@ -205457,7 +205457,7 @@
       "id_pmu": "NINETTE AIMEF-UNA STORIA AIMEF-FOLLOW YOU",
       "verification_periodique": true,
       "id": "2904542",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2904542",
         "nom": "Ninette Aimef",
@@ -205479,7 +205479,7 @@
       "prochaine_verification_utc": "2026-12-15T06:04:31.965373+00:00",
       "nombre_performances": 3,
       "nombre_annonce_geny": 3,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-22",
       "format_structure_geny": true,
@@ -205504,7 +205504,19 @@
           "cellules_actualisees": 0
         }
       },
-      "sync_utc": "2026-12-14T06:13:08.658531+00:00"
+      "sync_utc": "2026-12-14T06:13:08.658531+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T12:42:03.995748+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:2/3"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 3,
+        "nombre_extrait": 2,
+        "diagnostic": "resultats/incremental/2904542/1797338523630771402/resultat.json"
+      }
     },
     "2904544": {
       "nom": "NAHAR MARCEAUX",
@@ -270771,13 +270783,13 @@
     }
   },
   "passage_utc": "2026-12-15T12:35:44.430072+00:00",
-  "maj_utc": "2026-12-15T12:41:59.949025+00:00",
+  "maj_utc": "2026-12-15T12:42:04.038813+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 12,
     "captures_validees": 12,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 0,
+    "captures_incompletes_rejetees": 1,
     "collectes_rejetees": 0,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 6322
@@ -273300,24 +273312,24 @@
   "sync_kpi_utc": "2026-12-15T12:11:06.092543+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-15T12:35:44.430072+00:00",
-    "controle_utc": "2026-12-15T12:41:59.949025+00:00",
+    "controle_utc": "2026-12-15T12:42:04.038813+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 12,
     "premiere_carriere_validee_secondes": 9.99,
-    "captures_incompletes_rejetees": 0,
+    "captures_incompletes_rejetees": 1,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 12,
+    "requetes_http_geny": 13,
     "requetes_geny_par_ressource": {
-      "document": 12
+      "document": 13
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 239.07,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 6.45,
+    "duree_acces_geny_secondes": 6.81,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 115.04,
+    "carrieres_validees_par_heure_cycle": 113.8,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
