@@ -112201,7 +112201,7 @@
       "course_url": "https://www.geny.com/course/1698926/partants-pronostics",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "id": "2690544",
       "geny": {
         "id": "2690544",
@@ -112213,7 +112213,20 @@
       },
       "preuve_identite": "LIENS_COURSE_GENY",
       "lecture_incidents_v2": true,
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T23:12:42.529748+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:86/88"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 88,
+        "nombre_extrait": 86,
+        "diagnostic": "resultats/incremental/contexte_151182c8c70eb4e7dcadde69/1797376361503522641/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698926/partants-pronostics"
+      }
     },
     "contexte:b88b3ba96df1429656246290": {
       "nom": "LIGHT MY FIRE",
@@ -127802,7 +127815,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-15T23:01:43.618686+00:00",
-  "maj_utc": "2026-12-15T23:12:38.377325+00:00",
+  "maj_utc": "2026-12-15T23:12:42.557076+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 85,
@@ -129929,22 +129942,22 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-15T23:01:43.618686+00:00",
-    "controle_utc": "2026-12-15T23:12:38.377325+00:00",
+    "controle_utc": "2026-12-15T23:12:42.557076+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
-    "captures_incompletes_rejetees": 8,
+    "captures_incompletes_rejetees": 9,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 10,
+    "requetes_http_geny": 11,
     "requetes_geny_par_ressource": {
-      "document": 10
+      "document": 11
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 538.56,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 6.54,
+    "duree_acces_geny_secondes": 7.56,
     "refus_sans_validation": 3,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
@@ -129972,7 +129985,8 @@
       "2577759": 1,
       "2896866": 1,
       "2890209": 1,
-      "2802988": 1
+      "2802988": 1,
+      "2690544": 1
     }
   }
 }
