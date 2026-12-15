@@ -109012,9 +109012,22 @@
         "nom_pmu": "LORD DES SOURCES"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "lecture_incidents_v2": true,
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T23:11:38.265099+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:30/32"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 32,
+        "nombre_extrait": 30,
+        "diagnostic": "resultats/incremental/contexte_99dba2f28c0ee16ac9b6b2e6/1797376297435861350/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698723/partants-pronostics"
+      }
     },
     "contexte:4d05da78095ab2a687bb146c": {
       "nom": "LORD MIL",
@@ -127789,7 +127802,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-15T23:01:43.618686+00:00",
-  "maj_utc": "2026-12-15T23:11:34.426642+00:00",
+  "maj_utc": "2026-12-15T23:11:38.295382+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 85,
@@ -129916,22 +129929,22 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-15T23:01:43.618686+00:00",
-    "controle_utc": "2026-12-15T23:11:34.426642+00:00",
+    "controle_utc": "2026-12-15T23:11:38.295382+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
-    "captures_incompletes_rejetees": 7,
+    "captures_incompletes_rejetees": 8,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 9,
+    "requetes_http_geny": 10,
     "requetes_geny_par_ressource": {
-      "document": 9
+      "document": 10
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 484.72,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 5.71,
+    "duree_acces_geny_secondes": 6.54,
     "refus_sans_validation": 3,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
@@ -129958,7 +129971,8 @@
       "2875475": 1,
       "2577759": 1,
       "2896866": 1,
-      "2890209": 1
+      "2890209": 1,
+      "2802988": 1
     }
   }
 }
