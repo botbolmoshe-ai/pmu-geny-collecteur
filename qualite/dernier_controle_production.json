@@ -1,32 +1,201 @@
 {
-  "controle_utc": "2026-12-15T17:02:01.981611+00:00",
+  "controle_utc": "2026-12-15T17:17:15.719991+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-15T17:01:07.236775+00:00",
+    "plan_utc": "2026-12-15T17:15:57.280553+00:00",
     "date": "2026-12-15",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "PREPARATION_J1",
+    "mode": "GLOBAL",
     "date_preparation": null,
-    "preparation_j1": {
-      "date": "2026-12-16",
-      "creneau": "2026-12-15T18:00:00+01:00",
-      "controle_21h": false
-    },
+    "preparation_j1": null,
     "date_bilan": null,
-    "global_du": false,
+    "global_du": true,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-15T10:12:00+00:00",
     "selection": [],
     "prochain_jalon_utc": null,
     "jalons_dus": [],
     "rapprochements_dus": [],
-    "prochain_rapprochement_utc": "2026-12-15T17:50:00+00:00",
-    "prochain_besoin_utc": "2026-12-15T17:15:00+00:00"
+    "prochain_rapprochement_utc": "2026-12-15T17:57:00+00:00",
+    "prochain_besoin_utc": "2026-12-15T17:57:00+00:00"
   },
-  "courses": [],
+  "courses": [
+    {
+      "course": "2026-12-15_R4C8",
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-15T06:12:00+00:00",
+          "controle_utc": "2026-12-15T06:13:51.997848+00:00",
+          "reference_utc": "2026-12-15T10:12:00+00:00",
+          "demarrage_utc": "2026-12-15T06:12:18.801401+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-15T06:13:15.447223+00:00",
+          "publication_utc": "2026-12-15T06:13:51.825761+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 111.825761,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-15T06:13:14.420484+00:00",
+              "publication_utc": "2026-12-15T06:13:51.825761+00:00",
+              "sha256": "83246e57c610a1f47aeb29bddcea4c679fc5bd23743c2991461171bbe753a2a5",
+              "fichier": "jalons/2026-12-15_R4C8/H4_direct_20261215T061314420484Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-15T06:13:51.825761+00:00",
+              "capture_partants_utc": "2026-12-15T06:12:31.421235+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-15",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE QUISSAC",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2175
+                },
+                "depart": "2026-12-15T18:20:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-15T06:13:15.447223+00:00",
+              "publication_utc": "2026-12-15T06:13:51.825761+00:00",
+              "sha256": "ffb3a520cd689801a2508380457b8a20a56d29371baade7935edd06d1d3dbeb4",
+              "fichier": "jalons/2026-12-15_R4C8/H4_ml_20261215T061315447223Z.json",
+              "empreinte_modele": "4620df5d26c0e84c6d8412e4cac93e849f611edd4b78db5209a8e3451cab9fd1",
+              "lecture_sheets_utc": "2026-12-15T06:13:51.825761+00:00",
+              "capture_partants_utc": "2026-12-15T06:12:31.421235+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-15",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE QUISSAC",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2175
+                },
+                "depart": "2026-12-15T18:20:00+01:00"
+              }
+            }
+          }
+        },
+        "H3": {
+          "echeance": "2026-12-15T07:12:00+00:00",
+          "controle_utc": "2026-12-15T07:13:59.341595+00:00",
+          "reference_utc": "2026-12-15T10:12:00+00:00",
+          "demarrage_utc": "2026-12-15T07:12:25.943886+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-15T07:13:24.226777+00:00",
+          "publication_utc": "2026-12-15T07:13:59.219713+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 119.219713,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-15T07:13:23.102881+00:00",
+              "publication_utc": "2026-12-15T07:13:59.219713+00:00",
+              "sha256": "698bf3188f00d03404d537709cad07b3ae70b4546b34baa5033b5b342e1a6817",
+              "fichier": "jalons/2026-12-15_R4C8/H3_direct_20261215T071323102881Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-15T07:13:59.219713+00:00",
+              "capture_partants_utc": "2026-12-15T07:12:37.347062+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-15",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE QUISSAC",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2175
+                },
+                "depart": "2026-12-15T18:20:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-15T07:13:24.226777+00:00",
+              "publication_utc": "2026-12-15T07:13:59.219713+00:00",
+              "sha256": "b23bddd0f65f9c64697d7a21e160ac42fc722cea696a0b2ff267a48c38e06d0e",
+              "fichier": "jalons/2026-12-15_R4C8/H3_ml_20261215T071324226777Z.json",
+              "empreinte_modele": "4620df5d26c0e84c6d8412e4cac93e849f611edd4b78db5209a8e3451cab9fd1",
+              "lecture_sheets_utc": "2026-12-15T07:13:59.219713+00:00",
+              "capture_partants_utc": "2026-12-15T07:12:37.347062+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-15",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE QUISSAC",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2175
+                },
+                "depart": "2026-12-15T18:20:00+01:00"
+              }
+            }
+          }
+        },
+        "H2": {
+          "echeance": "2026-12-15T08:12:00+00:00",
+          "controle_utc": "2026-12-15T08:14:21.405873+00:00",
+          "reference_utc": "2026-12-15T10:12:00+00:00",
+          "demarrage_utc": "2026-12-15T08:12:19.684308+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-15T08:13:38.097281+00:00",
+          "publication_utc": "2026-12-15T08:14:21.255763+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 141.255763,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-15T08:13:36.557149+00:00",
+              "publication_utc": "2026-12-15T08:14:21.255763+00:00",
+              "sha256": "5a3c6e6a329d291be52204388de94907c7329db8feace954c401d794878ca6cb",
+              "fichier": "jalons/2026-12-15_R4C8/H2_direct_20261215T081336557149Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-15T08:14:21.255763+00:00",
+              "capture_partants_utc": "2026-12-15T08:12:34.290761+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-15",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE QUISSAC",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2175
+                },
+                "depart": "2026-12-15T18:20:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-15T08:13:38.097281+00:00",
+              "publication_utc": "2026-12-15T08:14:21.255763+00:00",
+              "sha256": "2b2de8c41735c1e3dad9e96c8780979e9c21fe43beee22398fde837c1a0a6701",
+              "fichier": "jalons/2026-12-15_R4C8/H2_ml_20261215T081338097281Z.json",
+              "empreinte_modele": "4620df5d26c0e84c6d8412e4cac93e849f611edd4b78db5209a8e3451cab9fd1",
+              "lecture_sheets_utc": "2026-12-15T08:14:21.255763+00:00",
+              "capture_partants_utc": "2026-12-15T08:12:34.290761+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-15",
+                  "code": "R4C8",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE QUISSAC",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2175
+                },
+                "depart": "2026-12-15T18:20:00+01:00"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "erreurs": [],
+  "global": {
+    "statut": "PUBLIE",
+    "programmes": {
+      "2026-12-15": "2026-12-15T17:16:06.879610+00:00",
+      "2026-12-16": "2026-12-15T17:16:13.005468+00:00"
+    }
+  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-15",
@@ -164,6 +333,5 @@
     },
     "reference_utc": "2026-12-15T10:12:00+00:00"
   },
-  "ipr_jalons_figes": {},
-  "ipr_controle": "INDISPONIBLE"
+  "ipr_jalons_figes": {}
 }
