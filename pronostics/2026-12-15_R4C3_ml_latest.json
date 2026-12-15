@@ -1,16 +1,16 @@
 {
   "date": "2026-12-15",
   "course": "R4C3",
-  "calcul_utc": "2026-12-15T08:13:17.208584+00:00",
-  "depart": "2026-12-15T15:22:00+01:00",
-  "donnees_observees_utc": "2026-12-15T08:12:33.351587+00:00",
+  "calcul_utc": "2026-12-15T14:16:00.813695+00:00",
+  "depart": "2026-12-15T15:23:00+01:00",
+  "donnees_observees_utc": "2026-12-15T14:15:54.586990+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-14T20:19:53.015197+00:00",
-  "dernier_label_entrainement_utc": "2026-12-14T20:18:32.041149+00:00",
-  "empreinte_modele": "4620df5d26c0e84c6d8412e4cac93e849f611edd4b78db5209a8e3451cab9fd1",
+  "entrainement_utc": "2026-12-15T14:02:28.282440+00:00",
+  "dernier_label_entrainement_utc": "2026-12-15T14:01:26.822900+00:00",
+  "empreinte_modele": "5270bd1acfa29543f088d2c56b72e2f5c3b4ad998e47780cc52f865e43fe767b",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -259,7 +259,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2875000-nico-arctic/course/1699663",
       "historique_extrait_utc": "2026-11-24T09:35:32.378260+00:00",
       "intervenants_pmu": {
@@ -615,7 +615,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 9970.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 9
+        "rang_gains_lot": 9,
+        "zeturf_commentaire_parcours": 0,
+        "zeturf_commentaire_faute": 0,
+        "zeturf_commentaire_engagement": 0
       }
     },
     {
@@ -726,7 +729,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2878838-navarone",
       "historique_extrait_utc": "2026-12-14T07:43:56.440101+00:00",
       "intervenants_pmu": {
@@ -822,7 +825,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2866136-ne-m-attends-pas/course/1699663",
       "historique_extrait_utc": "2026-11-24T09:37:53.791328+00:00",
       "intervenants_pmu": {
@@ -1172,7 +1175,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 1170.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 3
+        "rang_gains_lot": 3,
+        "zeturf_commentaire_parcours": 0,
+        "zeturf_commentaire_faute": 0,
+        "zeturf_commentaire_engagement": 0
       }
     },
     {
@@ -1365,19 +1371,19 @@
       "numero": 11,
       "nom": "NABUCCO DE RIVIERE",
       "cheval_id": "2878282",
-      "score_non_calibre": 0.93934
-    },
-    {
-      "numero": 8,
-      "nom": "NE M'ATTENDS PAS",
-      "cheval_id": "2866136",
-      "score_non_calibre": 0.8923
+      "score_non_calibre": 0.90613
     },
     {
       "numero": 7,
       "nom": "NAVARONE",
       "cheval_id": "2878838",
-      "score_non_calibre": 0.88166
+      "score_non_calibre": 0.79776
+    },
+    {
+      "numero": 13,
+      "nom": "NAMARETTI DEVOL",
+      "cheval_id": "2854273",
+      "score_non_calibre": 0.76816
     }
   ],
   "classement_complet": [
@@ -1385,79 +1391,79 @@
       "numero": 11,
       "nom": "NABUCCO DE RIVIERE",
       "cheval_id": "2878282",
-      "score_non_calibre": 0.93934
-    },
-    {
-      "numero": 8,
-      "nom": "NE M'ATTENDS PAS",
-      "cheval_id": "2866136",
-      "score_non_calibre": 0.8923
+      "score_non_calibre": 0.90613
     },
     {
       "numero": 7,
       "nom": "NAVARONE",
       "cheval_id": "2878838",
-      "score_non_calibre": 0.88166
+      "score_non_calibre": 0.79776
     },
     {
       "numero": 13,
       "nom": "NAMARETTI DEVOL",
       "cheval_id": "2854273",
-      "score_non_calibre": 0.87605
+      "score_non_calibre": 0.76816
     },
     {
       "numero": 5,
       "nom": "NEW ROGER",
       "cheval_id": "2876031",
-      "score_non_calibre": 0.81518
+      "score_non_calibre": 0.74621
     },
     {
-      "numero": 2,
-      "nom": "NICO ARCTIC",
-      "cheval_id": "2875000",
-      "score_non_calibre": 0.80826
+      "numero": 8,
+      "nom": "NE M'ATTENDS PAS",
+      "cheval_id": "2866136",
+      "score_non_calibre": 0.73966
     },
     {
       "numero": 12,
       "nom": "NICE DREAM MESLOIS",
       "cheval_id": "2858254",
-      "score_non_calibre": 0.80191
+      "score_non_calibre": 0.69352
+    },
+    {
+      "numero": 2,
+      "nom": "NICO ARCTIC",
+      "cheval_id": "2875000",
+      "score_non_calibre": 0.59998
     },
     {
       "numero": 3,
       "nom": "NOFARO",
       "cheval_id": "2878814",
-      "score_non_calibre": 0.72994
+      "score_non_calibre": 0.59401
     },
     {
       "numero": 10,
       "nom": "NOBI BAROSSO",
       "cheval_id": "2878546",
-      "score_non_calibre": 0.72493
+      "score_non_calibre": 0.55693
     },
     {
       "numero": 9,
       "nom": "NAKALOUN",
       "cheval_id": "2864799",
-      "score_non_calibre": 0.71569
+      "score_non_calibre": 0.53628
     },
     {
       "numero": 4,
       "nom": "NIKY D'AMOUR",
       "cheval_id": "2885173",
-      "score_non_calibre": 0.63079
+      "score_non_calibre": 0.51052
     },
     {
       "numero": 1,
       "nom": "NICE PARIS",
       "cheval_id": "2865457",
-      "score_non_calibre": 0.379
+      "score_non_calibre": 0.38071
     },
     {
       "numero": 6,
       "nom": "NAGANOSTAR",
       "cheval_id": "2884010",
-      "score_non_calibre": 0.37409
+      "score_non_calibre": 0.37542
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."
