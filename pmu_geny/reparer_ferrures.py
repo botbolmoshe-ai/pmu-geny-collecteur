@@ -5,7 +5,7 @@ import csv
 import hashlib
 import json
 import re
-from datetime import datetime,timedelta,timezone
+from datetime import datetime,timezone
 from pathlib import Path
 from urllib.request import Request,urlopen
 
@@ -25,8 +25,10 @@ def reparer_partants(cache,fetch=None):
     for path in sorted((Path(cache)/'partants_actuels').glob('????-??-??_R*C*.json')):
         doc=lire(path)
         if doc.get('source')!='PMU_API_PARTICIPANTS' or not any(not h.get('ferrure') for h in doc.get('chevaux',{}).values()):continue
-        last=instant(doc.get('dernier_controle_reparation_ferrures_utc'))
-        if last and now-last<timedelta(hours=6):continue
+        revision=doc.get('capture_utc') or 'RELEVE_NON_DATE'
+        if doc.get('revision_reparation_ferrures') == revision:
+            continue  # Même relevé PMU déjà réparé, pas de minuterie.
+
         match=re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})_R(\d+)C(\d+)',path.stem)
         if not match:continue
         year,month,day,r,c=match.groups()
@@ -39,6 +41,7 @@ def reparer_partants(cache,fetch=None):
             ecrire(path,doc)
             if code in (403,429):break
             continue
+        doc['revision_reparation_ferrures'] = revision
         for number,horse in doc.get('chevaux',{}).items():
             profile=profiles.get(int(number),{})
             if (horse.get('ferrure') or not profile.get('ferrure') or

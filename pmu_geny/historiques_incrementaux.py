@@ -28,7 +28,6 @@ from .liaison_chevaux_v22 import nom_geny_concordant, nom_normalise
 
 UTC = timezone.utc
 QUEUE = Path('collecte_incrementale/etat.json')
-REPRISE_FERRURES = timedelta(hours=2)
 
 
 class PublicationsSheetsAReprendre(RuntimeError):
@@ -59,6 +58,36 @@ def instant(value):
         return date.astimezone(UTC) if date.tzinfo else None
     except (ValueError, TypeError):
         return None
+
+
+def retirer_anciens_reports_fixes(horse):
+    """Retirer les anciennes attentes identifiables, pas les refus ni les quotas."""
+    retry_sync = instant(horse.get('prochaine_sync_utc'))
+    derniere_sync = instant(horse.get('sync_utc'))
+    details = horse.get('sync_details', {}).get('Historique chevaux', {})
+    if (retry_sync and derniere_sync and not horse.get('erreur')
+            and details.get('lignes_ajoutees') == 0 and not details.get('cellules_actualisees')
+            and timedelta(0) <= retry_sync - derniere_sync - timedelta(hours=6) <= timedelta(minutes=5)):
+        horse.pop('prochaine_sync_utc', None)
+
+    retry = instant(horse.get('prochain_essai_utc'))
+    echec = horse.get('dernier_echec_collecte') or {}
+    motif = str(echec.get('statut') or '')
+    stamp = instant(echec.get('utc'))
+    capture = instant(horse.get('historique_complet_au_utc'))
+    if not retry:
+        return
+    if stamp and any(term in motif for term in ('403','429','REFUS','COOLDOWN','CADENCE','NON_AUTORISEE')):
+        if not capture or stamp >= capture:
+            return
+    if stamp and abs(retry - stamp - timedelta(hours=6)) < timedelta(seconds=1):
+        horse.pop('prochain_essai_utc', None)
+    if capture and (not stamp or stamp < capture):
+        operation = horse.get('motif_actualisation')
+        delai = {'FERRURES_HISTORIQUES_A_COMPLETER': timedelta(hours=2),
+                 'PUBLICATION_GENY_EN_ATTENTE': timedelta(hours=6)}.get(operation)
+        if delai and timedelta(0) <= retry - capture - delai <= timedelta(minutes=5):
+            horse.pop('prochain_essai_utc', None)
 
 
 def capture_valide(cache, ident):
@@ -158,6 +187,8 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
     state = lire(cache/QUEUE, {'version': 1, 'chevaux': {}})
     if state.get('version') != 1 or not isinstance(state.get('chevaux'), dict):
         raise ValueError('FILE_INCREMENTALE_INCOMPATIBLE')
+    for horse in state['chevaux'].values():
+        retirer_anciens_reports_fixes(horse)
     from collections import Counter
     from .identites_chevaux import IndexGeny, TentativesGeny, source_identifiant
     index = IndexGeny(cache)
@@ -416,6 +447,8 @@ def charger_file_publication(cache):
     state = lire(cache/QUEUE, {'version': 1, 'chevaux': {}})
     if state.get('version') != 1 or not isinstance(state.get('chevaux'), dict):
         raise ValueError('FILE_INCREMENTALE_INCOMPATIBLE')
+    for horse in state['chevaux'].values():
+        retirer_anciens_reports_fixes(horse)
     return state
 
 
@@ -632,7 +665,6 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
     horse['ferrures_manquantes']=doc['ferrures_manquantes']
     if doc['ferrures_manquantes']:
         horse['motif_actualisation']='FERRURES_HISTORIQUES_A_COMPLETER'
-        horse['prochain_essai_utc'] = (datetime.now(UTC) + REPRISE_FERRURES).isoformat()
     horse['derniere_performance_date'] = max((r.get('date', '') for r in doc['performances']), default='')
     journal = lire(cache/'etat_persistant.json', {'version': 1, 'chevaux': {}})
     journal.setdefault('chevaux', {})[ident] = {**journal.get('chevaux', {}).get(ident, {}),
@@ -954,7 +986,9 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             if pause:
                 state['prochain_acces_geny_utc'] = pause.isoformat()
         elif reprise:
-            key, action = reprise.prochaine_tache(state, datetime.now(UTC), attempts, ferrures_seules=ferrures_seules, historiques_manquants=True)
+            key, action = reprise.prochaine_tache(
+                state, datetime.now(UTC), attempts, ferrures_seules=ferrures_seules,
+                historiques_manquants=not ferrures_seules, nocturne=nocturne)
         elif phase:
             key, action = prochaine_tache(state, datetime.now(UTC), attempts, phase=phase,
                                            manquants_seulement=manquants_seulement)
@@ -1142,15 +1176,22 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     horse['derniere_performance_date'] = max((r.get('date', '') for r in doc['performances']), default='')
                     if horse['derniere_performance_date'] < race.astimezone(PARIS).date().isoformat():
                         horse['motif_actualisation'] = 'PUBLICATION_GENY_EN_ATTENTE'
-                        horse['prochain_essai_utc'] = (datetime.now(UTC)+timedelta(hours=6)).isoformat()
+                        horse.pop('prochain_essai_utc', None)
             except Exception as exc:
                 if isinstance(exc, subprocess.TimeoutExpired) and profil:
                     profil.cleanup()
                     profil = None
-                horse.update(collecte='A_REPRENDRE', erreur=f'{type(exc).__name__}: {exc}',
-                             prochain_essai_utc=(datetime.now(UTC)+timedelta(minutes=30 if
-                                refus or report.get('statut') == 'RECHERCHE_GENY_NON_AUTORISEE' else 360)).isoformat())
-                horse['dernier_echec_collecte']={'utc':datetime.now(UTC).isoformat(),
+                echec_utc = datetime.now(UTC)
+                horse.update(collecte='A_REPRENDRE', erreur=f'{type(exc).__name__}: {exc}')
+                if refus or report.get('statut') == 'RECHERCHE_GENY_NON_AUTORISEE':
+                    horse['prochain_essai_utc'] = (echec_utc + timedelta(minutes=30)).isoformat()
+                else:
+                    # Le verrou, la cadence et la déduplication du passage restent en vigueur.
+                    horse.pop('prochain_essai_utc', None)
+                    if reprise and nocturne and requete_reelle and not (
+                            executor_reel and not mesure.get('requetes')):
+                        reprise.noter_echec_nocturne(state, horse, echec_utc, report)
+                horse['dernier_echec_collecte']={'utc':echec_utc.isoformat(),
                     'statut':report.get('statut') or type(exc).__name__,
                     'motifs':report.get('motifs',[]),'erreur':str(exc),
                     'identite_verifiee':report.get('identite_verifiee'),
@@ -1339,8 +1380,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     if h and h.get('sync') == 'A_FAIRE':
                         details = h.get('sync_details', {}).get('Historique chevaux', {})
                         if details.get('lignes_ajoutees') == 0 and not details.get('cellules_actualisees'):
-                            h['prochaine_sync_utc'] = (datetime.now(UTC) + timedelta(hours=6)).isoformat()
-                            print(f'::warning::Sheets : écart persistant sans modification pour {ident}, reprise dans 6 h.')
+                            print(f'::warning::Sheets : écart persistant sans modification pour {ident}, à reprendre au prochain passage normal.')
                 publication_avis = controle.pop('Courses & Prévisions', {}).get('avis_geny')
                 if publication_avis is not None:
                     controle['avis_geny'] = publication_avis

@@ -5,7 +5,7 @@ from pathlib import Path
 from dashboard.trot_analytics.dates import PARIS
 
 from .cadence_geny import CadenceGeny
-from .echeances_production import instant, lire, pause_geny_active, protection_jalons, sauver
+from .echeances_production import PERIODE_PROGRAMME_JOUR, instant, lire, pause_geny_active, protection_jalons, sauver
 from .persistance_production import publier
 from .planification_v20_2 import HORIZON_PREPARATION
 
@@ -59,7 +59,7 @@ def dates_a_traiter(cache, now, *, cible=None):
             continue
         index = lire(cache / "sources_geny" / f"index_{date}.json")
         stamp = instant(index.get("consultation_utc"))
-        if index.get("statut") == "OK" and index.get("schema_index") == 2 and stamp and timedelta(0) <= now-stamp < timedelta(hours=6):
+        if index.get("statut") == "OK" and index.get("schema_index") == 2 and stamp and timedelta(0) <= now-stamp < PERIODE_PROGRAMME_JOUR:
             continue
         derniere = instant(tentatives.get(date))
         if derniere and timedelta(0) <= now-derniere < DELAI_REPRISE:

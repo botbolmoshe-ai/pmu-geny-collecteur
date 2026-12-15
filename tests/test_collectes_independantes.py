@@ -223,8 +223,9 @@ class Collectes(unittest.TestCase):
                 'pmu_geny.moteur_sheets.SynchroniseurSheets', return_value=moteur):
             etat = inc.run(self.cache, publier=True, phase='publication', checkpoint=lambda cache: None)
         self.assertEqual(etat['chevaux']['123456']['sync'], 'A_FAIRE')
-        self.assertFalse(inc.publications_dues(etat, now + timedelta(minutes=30)))
-        self.assertTrue(inc.publications_dues(etat, now + timedelta(hours=7)))
+        moteur.synchroniser_lot.assert_called_once()
+        self.assertNotIn('prochaine_sync_utc', etat['chevaux']['123456'])
+        self.assertTrue(inc.publications_dues(etat, now + timedelta(minutes=30)))
 
     def test_incidents_et_quarantaine(self):
         def sortie(i, rang, incident=None, etat='ARRIVEE_DEFINITIVE'):

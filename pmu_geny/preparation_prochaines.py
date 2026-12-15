@@ -188,7 +188,7 @@ def decision_fond(cache,now,*,reserve=False,nocturne=False):
                                   manquants_seulement=nocturne)
     if key is not None:
         result['tache_prioritaire']={'cle':key,'action':action}
-        from .echeances_production import planifier
+        from .echeances_production import PERIODE_CYCLE_GLOBAL, planifier
         marker = inc.instant(back.get('dernier_creneau_reserve_utc'))
         prioritaire = state['chevaux'][key]
         if prioritaire.get('motif_actualisation') == 'HISTORIQUE_ABSENT_OU_NON_DATE':
@@ -198,7 +198,7 @@ def decision_fond(cache,now,*,reserve=False,nocturne=False):
         next_pmu = inc.instant(plan.get('prochain_besoin_utc'))
         if (reserve and action == 'COLLECTE' and depart and depart - now > timedelta(minutes=30)
                 and not plan.get('executer') and next_pmu and next_pmu - now >= timedelta(minutes=10)
-                and (not marker or now - marker >= timedelta(hours=6))):
+                and (not marker or now - marker >= PERIODE_CYCLE_GLOBAL)):
             result.update(autorise=True, motif='CRENEAU_RATTRAPAGE_BORNE', creneau_reserve=True)
             return result
         return refuser('PARTANT_PRIORITAIRE_DISPONIBLE')

@@ -111,3 +111,19 @@ class ResolutionCoursesTests(unittest.TestCase):
         page.locator.return_value.inner_text.return_value = ''
         self.assertEqual(resolution.lire_page(course, page=page)['statut'], 'COURSE_GENY_NON_CONFIRMEE')
         page.goto.assert_called_once()
+
+    def test_erreur_navigation_reprend_au_passage_suivant_pas_six_heures_apres(self):
+        engagement = self.course(1, ['Opale'])
+        vieux = self.now - timedelta(minutes=20)
+        inc.ecrire(self.cache/resolution.PILOTE, {'courses': {engagement: {
+            'id': '1698701', 'cibles': 1, 'tentatives': 1, 'statut': 'ERREUR_NAVIGATION',
+            'lecture_utc': vieux.isoformat(),
+            'reprise_utc': (vieux + timedelta(hours=6)).isoformat()}}})
+        collect = Mock(return_value={'statut': 'ERREUR_NAVIGATION'})
+        self.assertTrue(self.run_passage(collect))
+        collect.assert_called_once()
+        result = inc.lire(self.cache/resolution.PILOTE)['courses'][engagement]
+        self.assertNotIn('reprise_utc', result)
+        self.now += timedelta(minutes=20)
+        self.assertTrue(self.run_passage(collect))
+        self.assertEqual(collect.call_count, 2)
