@@ -15,9 +15,11 @@ def nom_normalise(value):
     return ''.join(ch for ch in value if ch.isalnum() and not unicodedata.combining(ch))
 
 def separer_pays_pmu(nom):
-    countries = {'SWE': 'SE', 'ITY': 'IT', 'ITA': 'IT', 'DEN': 'DK'}
-    suffix = re.fullmatch(r'(.+?)\s*\((SWE|ITY|ITA|DEN)\)\s*', str(nom or ''), flags=re.I)
-    return (suffix[1], countries[suffix[2].upper()]) if suffix else (nom, '')
+    countries = {'SWE': 'SE', 'ITY': 'IT', 'ITA': 'IT', 'DEN': 'DK',
+                 'BEL': 'BE', 'GER': 'DE', 'NOR': 'NO'}
+    suffix = re.fullmatch(r'(.+?)\s*\(([A-Z]{3})\)\s*', str(nom or ''), flags=re.I)
+    country = countries.get(suffix[2].upper(), '') if suffix else ''
+    return (suffix[1], country) if country else (nom, '')
 
 
 def nom_geny_concordant(nom_pmu, fiche):

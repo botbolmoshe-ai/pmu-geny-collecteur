@@ -84,7 +84,8 @@ def lignes(cache, now):
             if not sorties:
                 continue
             complet = doc.get('statut') == 'COMPLET'
-            priority = (complet, stamp)
+            reserve = complet and bool(doc.get('tolerance_ecart_unitaire'))
+            priority = (2 if complet and not reserve else 1 if reserve else 0, stamp)
             if ident not in fiches or priority > fiches[ident][0]:
                 fiches[ident] = (priority, name, len(sorties), max(s[0] for s in sorties), url, doc)
 
@@ -114,7 +115,7 @@ def lignes(cache, now):
     rows = [ENTETES]
     for ident, (priorite, nom, count, derniere_sortie, url, document) in sorted(
             fiches.items(), key=lambda item: (nom_normalise(item[1][1]), item[0])):
-        complet, capture = priorite
+        niveau, capture = priorite
         stamp, horse, naissance, course = observations.get(ident, (None, {}, None, ''))
         # Qualification à la journée de Paris, stable entre passages identiques.
         # Les captures du jour restent utilisables via leur horodatage réel.
@@ -130,7 +131,7 @@ def lignes(cache, now):
             horse.get('id_pmu'), horse.get('sexe'), naissance, horse.get('age_ans'),
             horse.get('gains_euros'), horse.get('entraineur'), horse.get('proprietaire'),
             horse.get('driver_jockey'), horse.get('ferrure'), date_paris(stamp), course,
-            'Complet' if complet else 'Partiel', count, derniere_sortie.strftime('%d/%m/%Y'),
+            {2: 'Complet', 1: 'Complet avec réserve', 0: 'Partiel'}[niveau], count, derniere_sortie.strftime('%d/%m/%Y'),
             date_paris(capture), url,
         ))
     return rows
