@@ -321,21 +321,21 @@
   ],
   "diagnostic_pmu": {
     "date": "2026-12-17",
-    "horodatage_utc": "2026-12-15T12:02:38.315077+00:00",
+    "horodatage_utc": "2026-12-15T12:47:23.052644+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 15,
-    "reunions_recues": 3,
-    "reunions_francaises": 3,
+    "reunions_recues": 4,
+    "reunions_francaises": 4,
     "reunions_pays_inconnu": 0,
     "reunions_etrangeres": 0,
-    "courses_recues": 24,
+    "courses_recues": 33,
     "exclusions": {
-      "metier_hors_trot": 8,
+      "metier_hors_trot": 17,
       "depart_hors_plage_07_21": 1
     },
     "pays_observes": {
-      "FRA": 3
+      "FRA": 4
     },
     "exemples_reunions": [
       {
@@ -391,6 +391,37 @@
           "pays",
           "prochaineCourse",
           "regionHippique",
+          "specialites",
+          "statut",
+          "timezoneOffset"
+        ],
+        "champs_hippodrome": [
+          "code",
+          "libelleCourt",
+          "libelleLong"
+        ]
+      },
+      {
+        "pays": "FRA",
+        "champs_reunion": [
+          "audience",
+          "cached",
+          "cagnottes",
+          "courses",
+          "dateReunion",
+          "derniereReunion",
+          "disciplinesMere",
+          "hippodrome",
+          "meteo",
+          "nature",
+          "numExterne",
+          "numOfficiel",
+          "numOfficielReunionPrecedente",
+          "numOfficielReunionSuivante",
+          "offresInternet",
+          "parisEvenement",
+          "pays",
+          "prochaineCourse",
           "specialites",
           "statut",
           "timezoneOffset"
@@ -612,6 +643,105 @@
         "hippodrome": "HIPPODROME DE BEAUMONT DE LOMAGNE",
         "hippodrome_normalise": "beaumont de lomagne",
         "nombre_partants": 15
+      },
+      {
+        "code": "R3C1",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 20000,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE PAU",
+        "hippodrome_normalise": "pau",
+        "nombre_partants": 14
+      },
+      {
+        "code": "R3C2",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 13400,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE PAU",
+        "hippodrome_normalise": "pau",
+        "nombre_partants": 15
+      },
+      {
+        "code": "R3C3",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 20000,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE PAU",
+        "hippodrome_normalise": "pau",
+        "nombre_partants": 13
+      },
+      {
+        "code": "R3C4",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 15600,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE PAU",
+        "hippodrome_normalise": "pau",
+        "nombre_partants": 15
+      },
+      {
+        "code": "R3C5",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 20000,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE PAU",
+        "hippodrome_normalise": "pau",
+        "nombre_partants": 16
+      },
+      {
+        "code": "R3C6",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 20200,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE PAU",
+        "hippodrome_normalise": "pau",
+        "nombre_partants": 16
+      },
+      {
+        "code": "R3C7",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 15400,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE PAU",
+        "hippodrome_normalise": "pau",
+        "nombre_partants": 15
+      },
+      {
+        "code": "R3C8",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 18200,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE PAU",
+        "hippodrome_normalise": "pau",
+        "nombre_partants": 16
+      },
+      {
+        "code": "R3C9",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 22100,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE PAU",
+        "hippodrome_normalise": "pau",
+        "nombre_partants": 16
       },
       {
         "code": "R4C1",
@@ -1131,6 +1261,87 @@
           "montantPrix": 20000,
           "corde": "CORDE_DROITE"
         }
+      },
+      {
+        "code": "R3C1",
+        "date": "2026-12-17",
+        "hippodrome": "HIPPODROME DE PAU",
+        "depart": "2026-12-17T11:21:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R3C2",
+        "date": "2026-12-17",
+        "hippodrome": "HIPPODROME DE PAU",
+        "depart": "2026-12-17T11:51:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R3C3",
+        "date": "2026-12-17",
+        "hippodrome": "HIPPODROME DE PAU",
+        "depart": "2026-12-17T12:23:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R3C4",
+        "date": "2026-12-17",
+        "hippodrome": "HIPPODROME DE PAU",
+        "depart": "2026-12-17T12:55:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R3C5",
+        "date": "2026-12-17",
+        "hippodrome": "HIPPODROME DE PAU",
+        "depart": "2026-12-17T13:27:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R3C6",
+        "date": "2026-12-17",
+        "hippodrome": "HIPPODROME DE PAU",
+        "depart": "2026-12-17T14:12:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R3C7",
+        "date": "2026-12-17",
+        "hippodrome": "HIPPODROME DE PAU",
+        "depart": "2026-12-17T14:47:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R3C8",
+        "date": "2026-12-17",
+        "hippodrome": "HIPPODROME DE PAU",
+        "depart": "2026-12-17T15:22:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R3C9",
+        "date": "2026-12-17",
+        "hippodrome": "HIPPODROME DE PAU",
+        "depart": "2026-12-17T15:57:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
       },
       {
         "code": "R4C1",
@@ -1656,5 +1867,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-15T12:02:38.315077+00:00"
+  "dernier_controle_pmu": "2026-12-15T12:47:23.052644+00:00"
 }
