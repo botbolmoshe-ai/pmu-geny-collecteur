@@ -243,6 +243,47 @@ class IndexGeny:
 
     def _relire_files(self, limite, load, instant):
         """Réutiliser les liens vérifiés des files, jamais les liens candidats."""
+        from .echeances_production import PARIS
+        from .repertoires_geny import liens_repertoire
+
+        @lru_cache(maxsize=64)
+        def repertoire(day):
+            return load(self.cache / 'sources_geny/repertoires' / (day + '.json'), {}) or {}
+
+        @lru_cache(maxsize=64)
+        def orchestration(day):
+            return (load(self.cache / 'orchestration' / (day + '.json'), {}) or {}).get('courses', {})
+
+        @lru_cache(maxsize=512)
+        def partants(engagement):
+            return load(self.cache / 'partants_actuels' / (engagement + '.json'), {}) or {}
+
+        def repertoire_confirme(horse, fiche):
+            engagement = str(horse.get('engagement') or '')
+            if (fiche.get('preuve') != 'REPERTOIRE_GENY'
+                    or not re.fullmatch(r'\d{4}-\d{2}-\d{2}_R\d+C\d+', engagement)):
+                return False
+            day, code = engagement.split('_')
+            course = orchestration(day).get(code, {})
+            depart = instant(course.get('depart'))
+            doc = repertoire(day)
+            capture = instant(doc.get('capture'))
+            if (not depart or not capture or capture > limite or not course.get('hippodrome')
+                    or capture.astimezone(PARIS).date().isoformat() != day
+                    or depart.astimezone(PARIS).date().isoformat() != day):
+                return False
+            numero = str(horse.get('numero') or '')
+            candidat = liens_repertoire(doc, course['hippodrome'], int(code.split('C')[1]),
+                                         depart.astimezone(PARIS).strftime('%H:%M:%S')).get(numero)
+            profils = partants(engagement)
+            runner = profils.get('chevaux', {}).get(numero, {})
+            releve = instant(profils.get('capture_utc'))
+            return bool(candidat == fiche and releve and releve <= limite
+                        and profils.get('source') == 'PMU_API_PARTICIPANTS'
+                        and runner.get('statut_np') == 'PARTANT'
+                        and runner.get('id_pmu') and runner['id_pmu'] == horse.get('id_pmu')
+                        and nom_normalise(runner.get('nom')) == nom_normalise(horse.get('nom')))
+
         for relative in ('collecte_incrementale/etat.json', 'rattrapage_historiques/etat.json'):
             for horse in (load(self.cache / relative, {}) or {}).get('chevaux', {}).values():
                 if horse.get('conflit_identite') or horse.get('identifiant_externe_non_reconcilie'):
@@ -264,7 +305,7 @@ class IndexGeny:
                 canonical = nom_normalise(geny_nom)
                 archive = self.noms.get(canonical, {}).get(ident)
                 preuve = horse.get('preuve_identite') in (
-                    'COURSE_GENY_VERIFIEE', 'FICHE_GENY_VERIFIEE', 'RECHERCHE_GENY_NOM_EXACT')
+                    'COURSE_GENY_VERIFIEE', 'FICHE_GENY_VERIFIEE', 'RECHERCHE_GENY_NOM_EXACT') or repertoire_confirme(horse, fiche)
                 if not preuve and (not archive or archive.get('preuve') == 'FILE_GENY_CONTROLEE'):
                     continue
                 data = {**fiche, 'nom_pmu': nom}

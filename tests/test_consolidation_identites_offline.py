@@ -95,3 +95,30 @@ class ConsolidationIdentites(TestCase):
         self.assertEqual(entry['historique_statut'], 'GENY_IDENTIFIE_CARRIERE_MANQUANTE')
         self.assertNotEqual(view.stock_entry(ancien | {'conflit_identite': True})[CHAMP], CONFIRMEE)
         self.assertNotEqual(view.stock_entry(ancien | {'identifiant_externe_non_reconcilie': True})[CHAMP], CONFIRMEE)
+
+    def test_repertoire_archive_deja_enregistre_reutilise_avec_le_meme_partant_pmu(self):
+        from pmu_geny.echeances_production import PARIS
+        from pmu_geny.geny_public import cle_course
+
+        depart = self.now - timedelta(days=1)
+        local = depart.astimezone(PARIS)
+        day = local.date().isoformat()
+        event = day + '_R2C5'
+        nom = 'ECLAIR DU NORD'
+        fiche = self.fiche | {'preuve': 'REPERTOIRE_GENY', 'course': '456789'}
+        horse = self.cheval | {'nom': nom, 'engagement': event, 'numero': '3',
+                               'geny': fiche, 'preuve_identite': ''}
+        self.file(horse)
+        ecrire(self.cache / 'orchestration' / (day + '.json'), {'courses': {
+            'R2C5': {'depart': depart.isoformat(), 'hippodrome': 'Le Mans'}}})
+        key = cle_course('Le Mans', 5, local.strftime('%H:%M:%S'))
+        ecrire(self.cache / 'sources_geny/repertoires' / (day + '.json'), {
+            'capture': depart.isoformat(), 'liens': {key: {'3': fiche}}})
+        path = self.cache / 'partants_actuels' / (event + '.json')
+        runner = {'nom': nom, 'id_pmu': 'pmu-eclair', 'statut_np': 'PARTANT'}
+        ecrire(path, {'source': 'PMU_API_PARTICIPANTS', 'capture_utc': depart.isoformat(),
+                      'chevaux': {'3': runner}})
+        self.assertEqual(IndexGeny(self.cache).resoudre(nom, id_pmu='pmu-eclair')[0]['id'], self.id)
+        ecrire(path, {'source': 'PMU_API_PARTICIPANTS', 'capture_utc': depart.isoformat(),
+                      'chevaux': {'3': runner | {'statut_np': 'NON_PARTANT'}}})
+        self.assertFalse(IndexGeny(self.cache).resoudre(nom)[0])

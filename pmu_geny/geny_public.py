@@ -7,14 +7,14 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from .avis_geny import hippodrome_geny, requetes
+from .avis_geny import requetes
 from .cadence_geny import reprise_serveur
 from .controle_historique import DISQUALIFICATIONS_GENY, classifier
 from .echeances_production import PARIS, instant, lire, sauver
 from .ferrures_geny import CODES
 from .departs_trot import depart_historique_geny
 from .liaison_chevaux_v22 import nom_normalise
-from .selection_metier_v20_4 import HIPPODROMES_P2, signature_hippodrome
+from .repertoires_geny import cle_course, liens_repertoire
 
 DOSSIER = 'sources_geny/repertoires'
 UTC = timezone.utc
@@ -84,11 +84,6 @@ def repertoire(html, jour):
     return liens
 
 
-def cle_course(lieu, numero, heure):
-    # Le numéro de réunion Geny peut différer de celui du PMU.
-    return f'{hippodrome_geny(lieu)}|{numero}|{heure}'
-
-
 def liens_course(cache, engagement, course, now):
     depart = instant(course.get('depart'))
     if not depart or depart <= now:
@@ -102,19 +97,6 @@ def liens_course(cache, engagement, course, now):
     if not stamp or not timedelta(0) <= now - stamp < timedelta(hours=12):
         return {}
     return liens_repertoire(doc, course.get('hippodrome'), int(code.split('C')[1]), local.strftime('%H:%M:%S'))
-
-
-def liens_repertoire(doc, hippodrome, numero, heure):
-    cle = cle_course(hippodrome, numero, heure)
-    liens = doc.get('liens', {})
-    lieu, numero, heure = cle.split('|')
-    # Les anciens répertoires peuvent contenir la clé sans article ou préposition.
-    ancien = signature_hippodrome(lieu)
-    principal = liens.get(cle)
-    secondaire = liens.get(f'{ancien}|{numero}|{heure}') if lieu in HIPPODROMES_P2 and ancien != lieu else None
-    if principal is not None and secondaire is not None and principal != secondaire:
-        return {}
-    return principal or secondaire or {}
 
 
 def actualiser(cache, now, fetch=charger, *, dates=None):
