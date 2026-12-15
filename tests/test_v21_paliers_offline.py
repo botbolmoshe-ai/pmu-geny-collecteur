@@ -317,7 +317,10 @@ class V21PaliersTests(unittest.TestCase):
         day=[r for r in courses.values() if r.get("date_course")=="2026-11-11"]
         self.assertGreaterEqual(len(day),24)
         self.assertTrue(any(r.get("rncn")=="R10C1" for r in day))
-        self.assertTrue(any(r.get("rncn")=="R13C1" for r in day))
+        # Graignes R13C1 reste dans les archives, mais sort de la restitution active.
+        from pmu_geny.sync_google_sheets import course_info
+        self.assertIn('GRAIGNES', course_info(root, 'R13C1', '2026-11-11')['hippodrome'].upper())
+        self.assertFalse(any(r.get("rncn")=="R13C1" for r in day))
         self.assertTrue(all(r.get("ml_modele_statut") for r in day))
         self.assertTrue(all(r.get("statut_prevision") for r in day))
 

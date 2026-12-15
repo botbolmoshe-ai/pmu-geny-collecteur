@@ -153,6 +153,8 @@ def _valid_context(cache,course,now,*,legacy=False):
 
 def snapshot(cache,course,manifest,now=None):
     """Capture immuable pré-départ; ne remplace jamais une capture existante."""
+    from .selection_metier_v20_4 import hippodrome_exclu
+    if hippodrome_exclu(course.get('hippodrome')):return 'HORS_PERIMETRE'
     now=now or datetime.now(timezone.utc)
     departure=datetime.fromisoformat(course['depart'])
     if now>=departure:return 'TROP_TARD'
@@ -172,6 +174,7 @@ def snapshot(cache,course,manifest,now=None):
         rows.append({'numero':int(h['numero']),'cheval_id':str(h['id']),'nom':h['nom'],
                      'features':features(h,doc,course,c)})
     save(base,{'date':course['date'],'code':course['code'],'depart':course['depart'],
+               'hippodrome':course.get('hippodrome'),
                'capture_utc':now.isoformat(),'features_schema':'v19.1','chevaux':rows,
                'regle':'snapshot anterieur au depart; cotes et arrivees exclues des features'})
     return 'CAPTURE'
@@ -350,6 +353,8 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
 
 def snapshot_pmu(cache,course,raw,now=None,clock=None,*,prepared=None):
     """Capture immutable; les anciennes captures ne sont jamais enrichies apres coup."""
+    from .selection_metier_v20_4 import hippodrome_exclu
+    if hippodrome_exclu(course.get('hippodrome')):return 'HORS_PERIMETRE'
     now=now or datetime.now(timezone.utc)
     departure=datetime.fromisoformat(course['depart'])
     if now.tzinfo is None or departure.tzinfo is None or now>=departure:return 'TROP_TARD'
@@ -361,6 +366,7 @@ def snapshot_pmu(cache,course,raw,now=None,clock=None,*,prepared=None):
     captured=clock() if clock else now
     if captured>=departure:return 'TROP_TARD'
     save(base,{'date':course['date'],'code':course['code'],'depart':course['depart'],
+               'hippodrome':course.get('hippodrome'),
                'capture_utc':captured.astimezone(timezone.utc).isoformat(),
                'observation_utc':now.astimezone(timezone.utc).isoformat(),'features_schema':MODEL_SCHEMA,
                'source':'PMU_API_PARTICIPANTS','nombre_chevaux':len(rows),
@@ -368,9 +374,26 @@ def snapshot_pmu(cache,course,raw,now=None,clock=None,*,prepared=None):
                'regle':'capture PMU pre-depart immutable, ni cote ni arrivee utilisee'})
     return 'CAPTURE_PMU'
 
+VERSION_CORPUS = 'P1_P2_SANS_GRAIGNES_VIRE_CHARTRES'
+
+
 def dataset(cache, now=None):
     """Exemples pre-depart avec podium complet et labels deja observes."""
     now=now or datetime.now(timezone.utc)
+    from functools import lru_cache
+    from .echeances_production import instant, inventaire_pmu
+    from .selection_metier_v20_4 import hippodrome_exclu
+
+    cache = Path(cache)
+
+    @lru_cache(maxsize=None)
+    def lieux(day):
+        programme = load(cache/'sources_pmu'/f'programme_{day}.json', {}) or {}
+        return {
+            c['code'] for c in [*inventaire_pmu(programme), *programme.get('programme', ())]
+            if c.get('code') and hippodrome_exclu(c.get('hippodrome'))
+        }
+
     examples=[];course_count=0
     for snap in sorted((Path(cache)/'ml'/'instantanes').glob('*.json')):
         s=load(snap,{}) or {};arr=load(Path(cache)/'arrivees'/snap.name,{}) or {}
@@ -383,6 +406,15 @@ def dataset(cache, now=None):
                 continue
             key=s['date']+'_'+s['code']
             if snap.stem!=key or arr.get('date',s['date'])!=s['date'] or arr.get('course',s['code'])!=s['code']:continue
+            if (s['code'] in lieux(s['date'])
+                    or hippodrome_exclu(s.get('hippodrome'))
+                    or hippodrome_exclu(arr.get('hippodrome'))):
+                continue
+            # Repli pour une arrivée ancienne sans lieu inscrit dans le programme.
+            if not (s.get('hippodrome') or arr.get('hippodrome')):
+                sorties = load(cache/'sorties_pmu'/snap.name, {}) or {}
+                if hippodrome_exclu(sorties.get('hippodrome')):
+                    continue
             podium=[x for x in arr.get('arrivee',[]) if x.get('rang') in (1,2,3)]
             placed={int(x['numero']) for x in podium}
             if len(podium)!=3 or len(placed)!=3 or {x['rang'] for x in podium}!={1,2,3}:continue
@@ -391,7 +423,6 @@ def dataset(cache, now=None):
             if any(not isinstance(x.get('features'),dict) for x in horses):continue
         except (AttributeError,KeyError,ValueError,TypeError):continue
         observed_raw = s.get('observation_utc', s['capture_utc'])
-        from .echeances_production import instant
         observed = instant(observed_raw)
         if not observed or observed > capt:
             continue
@@ -485,6 +516,8 @@ def train(cache, min_courses=None, min_rows=None, now=None):
         return status
 
     candidate = load(cache / CANDIDATE, {}) or {}
+    if candidate.get('version_corpus') != VERSION_CORPUS:
+        candidate = {}
     path = candidate_path(cache, candidate)
     if candidate and path is None:
         status['etat'] = 'CANDIDAT_INTEGRITE_INVALIDE'
@@ -547,6 +580,7 @@ def train(cache, min_courses=None, min_rows=None, now=None):
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(artifact, path)
         candidate = {'sha256': digest, 'entrainement_utc': now.isoformat(),
+                     'version_corpus': VERSION_CORPUS,
                      'dernier_label_entrainement_utc': packed['dernier_label_entrainement_utc'],
                      'modele': packed['modele'], 'seuils': limits,
                      'apprentissage_final': report['apprentissage_final'],
@@ -605,6 +639,8 @@ def ranking_for(packed, rows):
 def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipation=False):
     """Inférence pré-départ : modèle promu, sinon candidat expérimental explicite."""
     from .planification_v20_2 import decision_autorisee
+    from .selection_metier_v20_4 import hippodrome_exclu
+    if hippodrome_exclu(course.get('hippodrome')):return 'HORS_PERIMETRE'
     now=now or datetime.now(timezone.utc)
     departure=datetime.fromisoformat(course['depart'])
     if not decision_autorisee(now,course['date'],departure, anticipation=anticipation):return 'HORS_FENETRE_DECISION'

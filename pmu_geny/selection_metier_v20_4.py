@@ -41,6 +41,16 @@ def signature_hippodrome(nom):
     return ' '.join(mot for mot in mots if mot != 'sur')
 
 
+HIPPODROMES_EXCLUS = frozenset({
+    'graignes', 'graignes le fresne', 'vire', 'vire normandie', 'chartres',
+})
+
+
+def hippodrome_exclu(nom):
+    # Le référentiel d'identité reste disponible pour les carrières des chevaux.
+    return signature_hippodrome(normaliser_hippodrome(nom)) in HIPPODROMES_EXCLUS
+
+
 def construire_referentiel(hippodromes):
     signatures = {}
     for nom in hippodromes:
@@ -103,37 +113,6 @@ def groupe_course(course):
         if re.search(r'\bgroupe\s*(?:1|2|3|i|ii|iii)\b',s) or re.search(r'\bg[123]\b',s):return True
     return False
 
-HIPPODROMES_APPRENTISSAGE_SEUL = frozenset({
-    'graignes', 'graignes le fresne', 'vire', 'vire normandie', 'chartres',
-})
-
-
-def apprentissage_seul(course, hip, discipline, allocation):
-    """Séparer le suivi des pronostics de la collecte d'exemples ML."""
-    if signature_hippodrome(hip) not in HIPPODROMES_APPRENTISSAGE_SEUL:
-        return False
-    if discipline != 'TROT_ATTELE':
-        return True
-    if (allocation or 0) >= 100000:
-        return False
-    categories = [course.get(k) for k in ('categorie', 'categorieCourse', 'typeEpreuve', 'groupe', 'niveau')]
-    conditions = course.get('conditions')
-    if isinstance(conditions, str):
-        titre = re.split(r'\s+-\s*(?=att[eé]l|mont[eé])', conditions, maxsplit=1, flags=re.I)
-        if len(titre) == 2:
-            categories.append(titre[0])
-    for valeur in categories:
-        champs = valeur.values() if isinstance(valeur, dict) else (valeur,)
-        if any(re.search(r'\b(?:groupe\s*(?:1|2|i|ii)|g[12])\b', normaliser(champ))
-               for champ in champs):
-            return False
-    if normaliser(course.get('groupe')) in ('1', '2', 'i', 'ii'):
-        return False
-    nom = normaliser(course.get('libelle') or course.get('nomCourse') or course.get('libelleCourt'))
-    gnt = re.match(r'^(?:finale (?:du )?)?grand national du trot(?: |$)', nom)
-    return not (gnt and not re.search(r'\b(?:jockeys|amateurs|apprentis)\b', nom))
-
-
 def niveau(course,reunion,hippodrome,nombre_partants):
     """Retourne (niveau, motif, meta). None => exclusion traçable."""
     discipline=discipline_course(course,reunion)
@@ -142,14 +121,11 @@ def niveau(course,reunion,hippodrome,nombre_partants):
     groupe=groupe_course(course)
     meta={'discipline':discipline,'allocation_eur':allocation,'groupe':groupe,
           'hippodrome':hippodrome,'hippodrome_normalise':hp,'nombre_partants':nombre_partants}
+    if hippodrome_exclu(hp):
+        return None, 'HIPPODROME_EXCLU', meta
     if discipline not in ('TROT_ATTELE','TROT_MONTE','TROT_SOUS_TYPE_INCONNU'):
         reason='DISCIPLINE_INCONNUE' if discipline=='DISCIPLINE_NON_VERIFIEE' else 'HORS_TROT'
         return None,reason,meta
-    if apprentissage_seul(course, hp, discipline, allocation):
-        meta['apprentissage_seul'] = True
-    if (signature_hippodrome(hp) in HIPPODROMES_APPRENTISSAGE_SEUL
-            and not meta.get('apprentissage_seul')):
-        return 'P1', 'EPREUVE_MAJEURE', meta
     if hp=='vincennes' or groupe or allocation is not None and allocation>=ALLOCATION_P1_EUR:
         return 'P1','VINCENNES' if hp=='vincennes' else 'GROUPE' if groupe else 'ALLOCATION_ELEVEE',meta
     if discipline == 'TROT_ATTELE':

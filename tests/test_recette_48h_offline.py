@@ -204,7 +204,7 @@ class Recette48h(TestCase):
                 annulee = {**course, 'numOrdre': 2, 'statut': 'COURSE_ANNULEE',
                            'heureDepart': int((depart + timedelta(minutes=45)).timestamp() * 1000)}
                 return {'programme': {'reunions': [{'numOfficiel': 2, 'pays': 'FRA',
-                        'hippodrome': {'libelleLong': 'Chartres'}, 'courses': [course, annulee]}]}}
+                        'hippodrome': {'libelleLong': 'Cabourg'}, 'courses': [course, annulee]}]}}
 
             with patch('pmu_geny.auto_v18.get_json', side_effect=pmu), patch(
                     'socket.socket.connect', side_effect=AssertionError('réseau interdit')):

@@ -6,6 +6,7 @@ from . import historiques_incrementaux as inc
 from .echeances_production import (
     FRAICHEUR_PREPARATION_NOCTURNE, course_annulee, pause_geny_active, reunions_du_jour, selection_predictive,
 )
+from .selection_metier_v20_4 import hippodrome_exclu
 from .planification_v20_2 import HORIZON_PREPARATION
 from .liaison_chevaux_v22 import nom_normalise
 
@@ -16,7 +17,7 @@ def courses_preparees(program, selection):
         depart = inc.instant(course.get('depart'))
         if (depart and depart.astimezone(PARIS).hour >= 21
                 and course.get('priorite_metier') in {'P1', 'P2'}
-                and not course.get('apprentissage_seul')
+                and not hippodrome_exclu(course.get('hippodrome'))
                 and not course_annulee(course)):
             courses.setdefault(course['code'], course)
     return courses

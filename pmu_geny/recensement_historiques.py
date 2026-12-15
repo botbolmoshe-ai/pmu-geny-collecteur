@@ -53,6 +53,9 @@ def ouvrir(cache, jour, hippodrome):
     lieu = nom_normalise(hippodrome)
     if not lieu:
         raise ValueError('Hippodrome obligatoire')
+    from .selection_metier_v20_4 import hippodrome_exclu
+    if hippodrome_exclu(hippodrome):
+        raise ValueError('Hippodrome exclu du périmètre')
     archive = lire(cache/'sources_pmu'/f'programme_{jour}.json')
     # Le programme actif peut perdre des courses après leur départ.
     selection = {c['code']: c for c in archive.get('programme', [])}
