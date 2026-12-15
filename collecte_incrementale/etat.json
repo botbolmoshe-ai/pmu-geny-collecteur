@@ -4581,14 +4581,14 @@
         "nationalite_geny": null,
         "nom_pmu": "HALL BLACK MESS"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2649295",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-25T20:40:26.904612+00:00",
       "derniere_verification_utc": "2026-11-25T20:40:26.904612+00:00",
       "prochaine_verification_utc": "2026-11-26T20:40:26.904612+00:00",
       "nombre_performances": 114,
-      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-15",
       "sync_details": {
@@ -4625,14 +4625,19 @@
       "format_structure_geny": false,
       "lecture_incidents_v2": true,
       "dernier_echec_collecte": {
-        "utc": "2026-12-14T20:40:06.807263+00:00",
-        "statut": "COMPLET",
-        "motifs": [],
-        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
-        "identite_verifiee": true,
-        "diagnostic": "resultats/incremental/2649295/1797280805962980255/resultat.json",
+        "utc": "2026-12-15T18:05:58.234564+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "nombre_annonce_geny": null,
+        "nombre_extrait": null,
+        "diagnostic": "resultats/incremental/2649295/1797357956716180191/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1700113/partants-pronostics"
-      }
+      },
+      "prochain_essai_utc": "2026-12-15T18:35:58.234564+00:00"
     },
     "2649354": {
       "nom": "HARLEY DE QUARO",
@@ -274308,7 +274313,7 @@
     }
   },
   "passage_utc": "2026-12-15T18:05:46.830587+00:00",
-  "maj_utc": "2026-12-15T18:05:53.270000+00:00",
+  "maj_utc": "2026-12-15T18:05:58.399822+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 0,
@@ -274320,7 +274325,7 @@
     "actualisations_en_attente": 5505
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -275993,7 +275998,7 @@
   "sync_kpi_utc": "2026-12-15T17:37:35.380626+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-15T18:05:46.830587+00:00",
-    "controle_utc": "2026-12-15T18:05:53.270000+00:00",
+    "controle_utc": "2026-12-15T18:05:58.399822+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -276001,17 +276006,20 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 3,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "script": 2
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 3,
+    "duree_acces_geny_secondes": 1.52,
+    "refus_sans_validation": 4,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -276019,7 +276027,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 0,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-15T18:25:58.234476+00:00",
     "statut_acquisition": "AUCUNE_TENTATIVE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -276420,5 +276428,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-15T18:25:58.234476+00:00"
 }
