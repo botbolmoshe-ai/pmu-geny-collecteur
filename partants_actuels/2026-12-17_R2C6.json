@@ -1,0 +1,610 @@
+{
+  "date": "2026-12-17",
+  "course": "R2C6",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NUAGE DUEM",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 1233000,
+        "gainsVictoires": 630000,
+        "gainsPlace": 603000,
+        "gainsAnneeEnCours": 1233000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NOBLESSE DE BEYLEV",
+      "deferre": "PROTEGE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 1248500,
+        "gainsVictoires": 675000,
+        "gainsPlace": 573500,
+        "gainsAnneeEnCours": 1248500,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NARNIA PAN",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 1287000,
+        "gainsVictoires": 675000,
+        "gainsPlace": 612000,
+        "gainsAnneeEnCours": 1287000,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-15T11:16:24.673478+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NUAGE DUEM-HELIANTHINE-SAXO DE VANDEL",
+      "driver_jockey": "Mme LANA HENRY",
+      "entraineur": "M.J. RUAULT",
+      "proprietaire": "Ecurie DUEM",
+      "musique_pmu": "3a2a1a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 12330.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "nom": "NUAGE DUEM",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NOBLESSE DE BEYLEV-CREATURE CASTELETS-HOHNECK",
+      "driver_jockey": "M. GRASSET",
+      "entraineur": "D. CRESPEL",
+      "proprietaire": "Ecurie CRESPEL",
+      "ferrure": "PP",
+      "musique_pmu": "4a1a0a2aDa5aTaDaAa5a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 12485.0,
+      "nom": "NOBLESSE DE BEYLEV",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NARNIA PAN-POMONE DE VANDEL-TI PUNCH RIVER",
+      "driver_jockey": "AXEL LAIGRON",
+      "entraineur": "X. DECAUDIN",
+      "proprietaire": "Ecurie PAN",
+      "musique_pmu": "Da8aDa0a0a5a6a3a1a4a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 12870.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "nom": "NARNIA PAN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NOVA MIX-RUTILANTE DE MAI-HOOKER BERRY",
+      "driver_jockey": "M.X. CHARLOT",
+      "entraineur": "M.X. CHARLOT",
+      "proprietaire": "Y. CANTAREL",
+      "ferrure": "PA",
+      "musique_pmu": "2a2a4a9a3aDa4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 12570.0,
+      "nom": "NOVA MIX",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NOUR STARDUST-EASY STARDUST-PASSWORD",
+      "driver_jockey": "J.F. SENET",
+      "entraineur": "J.F. SENET",
+      "proprietaire": "Ecurie STARDUST RACING",
+      "ferrure": "PA",
+      "musique_pmu": "9aDa1a3a3a6aDaDaDa5a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 12480.0,
+      "nom": "NOUR STARDUST",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NIXON DE BANVILLE-FLORA DE LOU-UN CHARME FOU",
+      "driver_jockey": "V. CABOS",
+      "entraineur": "B. OLICARD",
+      "proprietaire": "B. OLICARD",
+      "musique_pmu": "3a2a3a5a3a3a7aDa0a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 12750.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "nom": "NIXON DE BANVILLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NATURE DAIRPET-BORA JOSSELYN-SAXO DE VANDEL",
+      "driver_jockey": "J. MAZOU",
+      "entraineur": "J. MAZOU",
+      "proprietaire": "B. CAZENAVE",
+      "musique_pmu": "2a2aDa4a3aDa4a4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 12170.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "nom": "NATURE DAIRPET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NATAELCO DU PELUT-GALTIKA DU SOIR-BLUE PASS",
+      "driver_jockey": "P. GERAY",
+      "entraineur": "P.M. MANCEAU",
+      "proprietaire": "P.M. MANCEAU",
+      "musique_pmu": "Da4a4a1a4a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 12755.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "nom": "NATAELCO DU PELUT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NEW MAN JIJI-DOPAMINE JIJI-ETONNANT",
+      "driver_jockey": "D. LAISIS",
+      "entraineur": "D. LAISIS",
+      "proprietaire": "Ecurie Damien LAISIS",
+      "musique_pmu": "9a4a2a1a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 10565.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "nom": "NEW MAN JIJI",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NIKITA DE LAPENCHE-BELLE DE LAPENCHE-UZO JOSSELYN",
+      "driver_jockey": "J. ASSELIE",
+      "entraineur": "J.M. LOURTET",
+      "proprietaire": "B. LARROQUE",
+      "musique_pmu": "0a7a5a5a4a3a5a0a6a6a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 11085.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "nom": "NIKITA DE LAPENCHE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NINIA DOUNA-UNA CORDOBA-DJANGO RIFF",
+      "driver_jockey": "G. CRESPEL",
+      "entraineur": "D. CRESPEL",
+      "proprietaire": "D. CRESPEL",
+      "musique_pmu": "6a7a0a6a5a5a(25)7a1a6a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 11525.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "nom": "NINIA DOUNA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NINO VERO-HAPPY RAPIDE-ITALIANO VERO",
+      "driver_jockey": "CHRISTOPHER CORBINEAU",
+      "entraineur": "R. DEBUE",
+      "proprietaire": "Juliano Jésus GARCIA",
+      "musique_pmu": "DaDa6a5aDm4mDa(25)0a4a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 10790.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "nom": "NINO VERO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "NARCOS SMART-RIGHT LIGHT-VOLTIGEUR DE MYRT",
+      "driver_jockey": "J. CHAVATTE",
+      "entraineur": "A. WISSOCQ",
+      "proprietaire": "A. WISSOCQ",
+      "ferrure": "PA",
+      "musique_pmu": "2a8a9a1aDa",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 9375.0,
+      "nom": "NARCOS SMART",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "NOE DE BELLEVUE-FILOUTE-BOCCADOR DE SIMM",
+      "driver_jockey": "R.W. DENECHERRE",
+      "entraineur": "R.W. DENECHERRE",
+      "proprietaire": "R.W. DENECHERRE",
+      "musique_pmu": "3a1a5aDa7a4a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 10540.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "nom": "NOE DE BELLEVUE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 14,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "NIKITA DE BLARY-EBENE GRIFF-GELATI CUT",
+      "driver_jockey": "TH. PRUDHON",
+      "entraineur": "E. PRUDHON",
+      "proprietaire": "J.L. YACONO",
+      "musique_pmu": "5a1a(25)DaDaDa6a4aDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 11560.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "nom": "NIKITA DE BLARY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 15,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "16": {
+      "id_pmu": "NUAGE DU RABUTIN-GLOIRE DU RABUTIN-BILIBILI",
+      "driver_jockey": "F. CLOZIER",
+      "entraineur": "M.X. CHARLOT",
+      "proprietaire": "F. GIARD",
+      "musique_pmu": "Da3a7a5a5a3a5a4a4a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 9395.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+          "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+        }
+      },
+      "nom": "NUAGE DU RABUTIN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "position": 16,
+        "champ_position": "placeCorde",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026/R2/C6/participants",
+        "capture_utc": "2026-12-15T11:16:24.673478+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    }
+  }
+}
