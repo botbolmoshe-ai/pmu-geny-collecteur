@@ -5149,7 +5149,7 @@
       "geny": {
         "id": "2653549",
         "nom": "Hidalgo des Noés",
-        "url_geny": "https://www.geny.com/cheval/2653549-hidalgo-des-noes/course/1698926",
+        "url_geny": "https://www.geny.com/cheval/2653549-hidalgo-des-noes",
         "preuve": "LIENS_COURSE_GENY",
         "nationalite_geny": "FR",
         "nom_pmu": "HIDALGO DES NOES"
@@ -5162,7 +5162,19 @@
       "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": ""
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T21:10:19.394564+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:154/155"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 155,
+        "nombre_extrait": 154,
+        "diagnostic": "resultats/incremental/2653549/1797369018038026291/resultat.json"
+      }
     },
     "2653686": {
       "nom": "HYMNE DU GERS",
@@ -274354,13 +274366,13 @@
     }
   },
   "passage_utc": "2026-12-15T21:05:49.138445+00:00",
-  "maj_utc": "2026-12-15T21:10:14.105054+00:00",
+  "maj_utc": "2026-12-15T21:10:19.431419+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 4,
     "captures_validees": 2,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 2,
+    "captures_incompletes_rejetees": 3,
     "collectes_rejetees": 2,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5505
@@ -275449,24 +275461,24 @@
   "sync_kpi_utc": "2026-12-15T20:38:17.374819+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-15T21:05:49.138445+00:00",
-    "controle_utc": "2026-12-15T21:10:14.105054+00:00",
+    "controle_utc": "2026-12-15T21:10:19.431419+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 75.87,
-    "captures_incompletes_rejetees": 2,
+    "captures_incompletes_rejetees": 3,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 4,
+    "requetes_http_geny": 5,
     "requetes_geny_par_ressource": {
-      "document": 4
+      "document": 5
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 210.09,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 3.24,
+    "duree_acces_geny_secondes": 4.6,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 27.17,
+    "carrieres_validees_par_heure_cycle": 26.64,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
