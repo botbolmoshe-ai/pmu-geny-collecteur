@@ -9251,7 +9251,7 @@
       "id_pmu": "ICARE PASSION-PASSION DU HAM-VANISHING POINT",
       "verification_periodique": true,
       "id": "2673122",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2673122",
         "nom": "Icare Passion",
@@ -9273,7 +9273,7 @@
       "prochaine_verification_utc": "2026-12-15T05:53:29.625431+00:00",
       "nombre_performances": 71,
       "nombre_annonce_geny": 71,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-22",
       "format_structure_geny": true,
@@ -9298,7 +9298,19 @@
           "cellules_actualisees": 0
         }
       },
-      "sync_utc": "2026-12-14T06:12:14.891092+00:00"
+      "sync_utc": "2026-12-14T06:12:14.891092+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T11:38:08.675608+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:70/71"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 71,
+        "nombre_extrait": 70,
+        "diagnostic": "resultats/incremental/2673122/1797334687654208195/resultat.json"
+      }
     },
     "2673384": {
       "nom": "INESKA",
@@ -270670,13 +270682,13 @@
     }
   },
   "passage_utc": "2026-12-15T11:35:48.467635+00:00",
-  "maj_utc": "2026-12-15T11:38:04.102452+00:00",
+  "maj_utc": "2026-12-15T11:38:08.715884+00:00",
   "bilan": {
     "chevaux_suivis": 6694,
     "tentatives_collecte": 2,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 1,
+    "captures_incompletes_rejetees": 2,
     "collectes_rejetees": 1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 6183
@@ -273364,24 +273376,24 @@
   "sync_kpi_utc": "2026-12-15T11:08:15.485048+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-15T11:35:48.467635+00:00",
-    "controle_utc": "2026-12-15T11:38:04.102452+00:00",
+    "controle_utc": "2026-12-15T11:38:08.715884+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 75.62,
-    "captures_incompletes_rejetees": 1,
+    "captures_incompletes_rejetees": 2,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 2,
+    "requetes_http_geny": 3,
     "requetes_geny_par_ressource": {
-      "document": 2
+      "document": 3
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 105.62,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 1.55,
+    "duree_acces_geny_secondes": 2.57,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 26.54,
+    "carrieres_validees_par_heure_cycle": 25.67,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
