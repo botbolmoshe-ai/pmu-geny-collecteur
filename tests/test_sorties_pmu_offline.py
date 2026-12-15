@@ -102,6 +102,34 @@ class SortiesPMU(unittest.TestCase):
             self.assertFalse(publications[historique])
             self.assertIn(reunion, erreurs)
 
+    def test_preuve_individuelle_relecture_sheets_et_ecart_cible(self):
+        from pmu_geny.sorties_pmu import (confirmer_lectures_sheets, couverture_collecte,
+                                          lire_sorties_pour_collecte)
+        self.w01()
+        arrivee = inc.instant(self.course['depart'])
+        maintenant = self.stamp + timedelta(minutes=5)
+        cles = projeter(self.cache, charger(self.cache))
+        cle = f'PMU|{self.race}|PMU-1'
+        def statut(numero='1', participant=None, ident='123456'):
+            rows = lire_sorties_pour_collecte(self.cache, self.race, maintenant, arrivee)
+            return couverture_collecte(self.cache, self.race, rows.get(numero),
+                                        participant or {'nom': 'Test', 'id_pmu': 'PMU-1'},
+                                        ident, maintenant)
+        self.assertEqual(statut(), 'A_PUBLIER_PMU')
+        confirmer_lectures_sheets(self.cache, cles.values(), [{**cles[cle], 'classement': 2}])
+        self.assertEqual(statut(), 'A_PUBLIER_PMU')
+        confirmer_lectures_sheets(self.cache, cles.values(), cles.values())
+        self.assertEqual(statut(), 'RELUE_SHEETS')
+        self.assertEqual(statut(participant={'nom': 'Test', 'id_pmu': 'PMU-4'}), '')
+        self.assertEqual(statut(numero='6', participant={'nom': 'Dernier', 'id_pmu': 'PMU-6'},
+                                ident='123458'), 'RELUE_SHEETS')
+        self.assertEqual(statut(numero='5', participant={'nom': 'Autre', 'id_pmu': 'PMU-5'},
+                                ident='123457'), '')
+        sortie = next(row for row in charger(self.cache) if row['cle'] == cle)
+        inc.ecrire(chemin_preuve(self.cache, sortie), {'observations': [{
+            'cle_sortie_pmu': cle, 'verifie_utc': self.stamp.isoformat(), 'motif': 'Rang différent'}]})
+        self.assertEqual(statut(), 'ECART')
+
     def test_forme_ml_fusionne_pmu_et_geny_sans_fuite_ni_doublon(self):
         from pmu_geny.liaison_chevaux_v22 import etablir
         from pmu_geny.ml_v19 import features
@@ -240,3 +268,6 @@ class SortiesPMU(unittest.TestCase):
         self.assertEqual(dict(zip(headers, values))['statut_verification'], CONFIRME)
         self.assertEqual(first[tab]['lignes_ajoutees'], 1)
         self.assertEqual(second[tab]['lignes_ajoutees'], 0)
+        preuve = inc.lire(self.cache / 'sorties_pmu_sheets' / f'{self.race}.json')
+        self.assertEqual(preuve[key]['classement'], '1')
+        self.assertFalse(preuve[key]['ecart'])

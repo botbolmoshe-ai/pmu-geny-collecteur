@@ -97,17 +97,21 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
                     'preparation_pmu_ok':pmu_ok and bool(name),
                     'depart_utc': depart.isoformat(), 'premier_depart_utc': premiers_departs.get(c['code'], depart).isoformat(),
                     'motif_actualisation':reason,
+                    'couverture_pmu':linked.get('couverture_derniere_sortie_pmu'),
                     'historique_complet':bool(doc), 'hippodrome': c.get('hippodrome'),
                     'priorite_metier': c.get('priorite_metier'),
                     'course_url':'https://www.geny.com/course/'+cid[5:]+'/partants-pronostics' if cid else ''})
     by_day={}
     for row in engagements:
         stats=by_day.setdefault(row['engagement'][:10],{'partants':0,'historiques_complets':0,
-            'sans_historique_complet':0,'historiques_a_actualiser':0})
+            'sans_historique_complet':0,'historiques_a_actualiser':0,
+            'historiques_couverts_par_sortie_pmu_relue':0})
         stats['partants']+=1
         stats['historiques_complets']+=int(row['historique_complet'])
         stats['sans_historique_complet']+=int(not row['historique_complet'])
         stats['historiques_a_actualiser']+=int(bool(row['motif_actualisation']))
+        stats['historiques_couverts_par_sortie_pmu_relue']+=int(
+            row['historique_complet'] and not row['motif_actualisation'] and row['couverture_pmu']=='RELUE_SHEETS')
     return {'controle_utc':now.isoformat(),'pret':not issues,'partants_a_venir':len(engagements),
             'couverture_par_jour':by_day,'blocages':issues,'engagements':engagements}
 
@@ -178,7 +182,7 @@ def decision_fond(cache,now,*,reserve=False,nocturne=False):
     # Les profils incomplets restent visibles. La nuit, ils ne privent pas
     # le stock des créneaux sans préparation PMU réellement due.
     historical={'HISTORIQUE_ABSENT_OU_NON_DATE','PUBLICATION_GENY_EN_ATTENTE',
-                'NOUVELLE_COURSE_OFFICIELLE','FERRURES_HISTORIQUES_A_COMPLETER',
+                'NOUVELLE_COURSE_OFFICIELLE','FERRURES_HISTORIQUES_A_COMPLETER','ECART_SORTIE_PMU_GENY',
                 'VERIFICATION_PERIODIQUE','PUBLICATION_HISTORIQUE_EN_ATTENTE'}
     issues=[b for b in report['blocages'] if b['motif'] not in historical]
     if issues:
