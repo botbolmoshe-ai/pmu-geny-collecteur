@@ -52005,7 +52005,19 @@
       "premier_depart_reunion_utc": "2026-12-15T13:12:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": ""
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T13:36:59.210421+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:80/82"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 82,
+        "nombre_extrait": 80,
+        "diagnostic": "resultats/incremental/2770245/1797341818335270537/resultat.json"
+      }
     },
     "2770250": {
       "nom": "KARAMEL DES BOSC",
@@ -270813,13 +270825,13 @@
     }
   },
   "passage_utc": "2026-12-15T13:35:45.028246+00:00",
-  "maj_utc": "2026-12-15T13:36:54.996001+00:00",
+  "maj_utc": "2026-12-15T13:36:59.242066+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 1,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 1,
+    "captures_incompletes_rejetees": 2,
     "collectes_rejetees": 1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 6306
@@ -273142,22 +273154,22 @@
   "sync_kpi_utc": "2026-12-15T13:09:48.126815+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-15T13:35:45.028246+00:00",
-    "controle_utc": "2026-12-15T13:36:54.996001+00:00",
+    "controle_utc": "2026-12-15T13:36:59.242066+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
-    "captures_incompletes_rejetees": 1,
+    "captures_incompletes_rejetees": 2,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 1,
+    "requetes_http_geny": 2,
     "requetes_geny_par_ressource": {
-      "document": 1
+      "document": 2
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 53.49,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 1.12,
+    "duree_acces_geny_secondes": 1.99,
     "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
