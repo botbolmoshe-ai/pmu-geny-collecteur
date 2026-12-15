@@ -1,16 +1,16 @@
 {
   "date": "2026-12-16",
   "course": "R1C5",
-  "calcul_utc": "2026-12-14T19:37:21.125385+00:00",
+  "calcul_utc": "2026-12-15T05:02:28.885577+00:00",
   "depart": "2026-12-16T16:23:00+01:00",
-  "donnees_observees_utc": "2026-12-14T19:37:18.340595+00:00",
+  "donnees_observees_utc": "2026-12-15T05:02:26.455534+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-14T17:18:52.376049+00:00",
-  "dernier_label_entrainement_utc": "2026-12-14T15:03:36.442229+00:00",
-  "empreinte_modele": "1bc25ba30b3fa3c23e8f3754c1fcc28efbd3928f37d46c88752ec26d1142edaf",
+  "entrainement_utc": "2026-12-14T20:19:53.015197+00:00",
+  "dernier_label_entrainement_utc": "2026-12-14T20:18:32.041149+00:00",
+  "empreinte_modele": "4620df5d26c0e84c6d8412e4cac93e849f611edd4b78db5209a8e3451cab9fd1",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -82,21 +82,21 @@
     "confrontations_gagnees_pct"
   ],
   "couverture_variables": {
-    "courses_30j": 13,
-    "courses_60j": 13,
-    "courses_120j": 13,
+    "courses_30j": 18,
+    "courses_60j": 18,
+    "courses_120j": 18,
     "podiums_30j": 9,
-    "podiums_120j": 13,
-    "victoires_120j": 13,
-    "disqualifications_120j": 13,
-    "score_forme": 13,
+    "podiums_120j": 15,
+    "victoires_120j": 18,
+    "disqualifications_120j": 18,
+    "score_forme": 15,
     "forme_30j": 9,
-    "forme_ancien": 13,
-    "jours_repos": 13,
+    "forme_ancien": 15,
+    "jours_repos": 18,
     "distance_m": 18,
-    "distance_ecart_m": 13,
-    "aptitude_hippodrome": 13,
-    "taux_podium_distance": 13,
+    "distance_ecart_m": 18,
+    "aptitude_hippodrome": 18,
+    "taux_podium_distance": 18,
     "nb_partants": 18,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -116,12 +116,12 @@
     "ferrure_pp": 18,
     "discipline_montee": 18,
     "forme_pmu_discipline": 18,
-    "forme_geny_comparable": 13,
-    "forme_ferrure_neutre": 13,
-    "forme_ferrure_moderee": 13,
-    "forme_ferrure_actuelle": 13,
-    "chrono_comparable_mediane_sec_km": 9,
-    "chrono_comparable_nb_sorties": 9,
+    "forme_geny_comparable": 15,
+    "forme_ferrure_neutre": 18,
+    "forme_ferrure_moderee": 18,
+    "forme_ferrure_actuelle": 18,
+    "chrono_comparable_mediane_sec_km": 13,
+    "chrono_comparable_nb_sorties": 13,
     "tandem_podium_lisse": 3,
     "tandem_courses": 3,
     "avis_pmu_structure": 0,
@@ -133,16 +133,16 @@
     "forme_geny_meme_depart": 0,
     "sorties_geny_meme_depart": 0,
     "recul_depart_m": 18,
-    "est_crack": 13,
-    "est_haut_potentiel": 13,
-    "sorties_geny_comparables_120j": 13,
-    "ferrures_historiques_comparees": 13,
+    "est_crack": 18,
+    "est_haut_potentiel": 18,
+    "sorties_geny_comparables_120j": 18,
+    "ferrures_historiques_comparees": 18,
     "duo_sorties": 12,
     "duo_victoires_pct": 12,
     "duo_podiums_pct": 12,
-    "parcours_sorties": 12,
-    "parcours_victoires_pct": 12,
-    "parcours_podiums_pct": 12,
+    "parcours_sorties": 16,
+    "parcours_victoires_pct": 16,
+    "parcours_podiums_pct": 16,
     "objectif_course_annonce": 0,
     "course_transition_annoncee": 0,
     "preparation_longue_attestee": 0,
@@ -301,7 +301,7 @@
         "sorties_geny_comparables_120j": 2,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.27722772277227725,
+        "driver_score": 0.2897196261682243,
         "entraineur_score": null,
         "pmu_score_direct": 3.08,
         "age_ans": 4.0,
@@ -354,9 +354,11 @@
     },
     {
       "numero": 3,
-      "cheval_id": "",
+      "cheval_id": "2832894",
       "nom": "MISS DISCO",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "disqualifications_documentees": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -367,11 +369,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2832894-miss-disco",
+      "historique_extrait_utc": "2026-12-14T21:04:04.543061+00:00",
       "intervenants_pmu": {
         "driver_score": "AGENDROT",
         "entraineur_score": "MSASSIER"
@@ -379,24 +381,25 @@
       "driver_pmu_libelle": "A. GENDROT",
       "score_direct_pmu": 4.84,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 0,
+        "courses_120j": 0,
         "podiums_30j": null,
         "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
         "score_forme": null,
         "forme_30j": null,
         "forme_ancien": null,
-        "jours_repos": null,
+        "jours_repos": 132,
         "distance_m": 2700.0,
         "discipline_montee": 0,
         "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.44444,
+        "taux_podium_distance": 0.6,
         "nb_partants": 18.0,
+        "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2727272727272727,
@@ -414,7 +417,16 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.2737,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
+        "chrono_comparable_mediane_sec_km": 73.55000000000001,
+        "chrono_comparable_nb_sorties": 2,
+        "forme_ferrure_neutre": 1.9309,
+        "ferrures_historiques_comparees": 7,
+        "forme_ferrure_moderee": 1.9157,
+        "forme_ferrure_actuelle": 1.902,
+        "aptitude_hippodrome_normalisee": 0.4444444444444444,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -431,7 +443,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 24990.0,
         "effectif_partants_releve": 18,
-        "rang_gains_lot": 16
+        "rang_gains_lot": 16,
+        "parcours_sorties": 1,
+        "parcours_victoires_pct": 1.0,
+        "parcours_podiums_pct": 1.0
       }
     },
     {
@@ -484,7 +499,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2,
-        "entraineur_score": 0.23809523809523808,
+        "entraineur_score": 0.22727272727272727,
         "pmu_score_direct": 1.6,
         "age_ans": 4.0,
         "gains_euros": 70335.0,
@@ -641,9 +656,10 @@
     },
     {
       "numero": 6,
-      "cheval_id": "",
+      "cheval_id": "2819402",
       "nom": "MADNESS SAM",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -654,11 +670,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
+      "historique_ok": true,
       "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2819402-madness-sam",
+      "historique_extrait_utc": "2026-12-14T21:02:50.223530+00:00",
       "intervenants_pmu": {
         "driver_score": "ACOLLETTE",
         "entraineur_score": "THLEVESQUE"
@@ -666,24 +682,25 @@
       "driver_pmu_libelle": "A. COLLETTE",
       "score_direct_pmu": 5.0,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 0,
+        "courses_120j": 0,
         "podiums_30j": null,
         "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
         "score_forme": null,
         "forme_30j": null,
         "forme_ancien": null,
-        "jours_repos": null,
+        "jours_repos": 331,
         "distance_m": 2700.0,
         "discipline_montee": 0,
         "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.16667,
+        "taux_podium_distance": 0.57143,
         "nb_partants": 18.0,
+        "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2127659574468085,
@@ -701,7 +718,14 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.3158,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 2.1875,
+        "ferrures_historiques_comparees": 1,
+        "forme_ferrure_moderee": 2.1519,
+        "forme_ferrure_actuelle": 2.1246,
+        "aptitude_hippodrome_normalisee": 0.16666666666666666,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -822,9 +846,11 @@
     },
     {
       "numero": 8,
-      "cheval_id": "",
+      "cheval_id": "2826111",
       "nom": "MARILYN MONROE",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "disqualifications_documentees": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -835,11 +861,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2826111-marilyn-monroe",
+      "historique_extrait_utc": "2026-12-14T21:03:15.891242+00:00",
       "intervenants_pmu": {
         "driver_score": "GGELORMINI",
         "entraineur_score": "WVANDERZWAAN"
@@ -847,27 +873,28 @@
       "driver_pmu_libelle": "G. GELORMINI",
       "score_direct_pmu": 3.3,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 0,
+        "courses_120j": 0,
         "podiums_30j": null,
         "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
         "score_forme": null,
         "forme_30j": null,
         "forme_ancien": null,
-        "jours_repos": null,
+        "jours_repos": 132,
         "distance_m": 2700.0,
         "discipline_montee": 0,
         "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.125,
+        "taux_podium_distance": 0.25,
         "nb_partants": 18.0,
+        "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.16279069767441862,
+        "driver_score": 0.1875,
         "entraineur_score": null,
         "pmu_score_direct": 3.3,
         "age_ans": 4.0,
@@ -882,7 +909,16 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 0.8684,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
+        "chrono_comparable_mediane_sec_km": 73.4,
+        "chrono_comparable_nb_sorties": 4,
+        "forme_ferrure_neutre": 1.1152,
+        "ferrures_historiques_comparees": 10,
+        "forme_ferrure_moderee": 1.1594,
+        "forme_ferrure_actuelle": 1.2011,
+        "aptitude_hippodrome_normalisee": 0.125,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -899,7 +935,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 16895.0,
         "effectif_partants_releve": 18,
-        "rang_gains_lot": 11
+        "rang_gains_lot": 11,
+        "parcours_sorties": 4,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     },
     {
@@ -1109,9 +1148,10 @@
     },
     {
       "numero": 11,
-      "cheval_id": "",
+      "cheval_id": "2839286",
       "nom": "MI FA SOL",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -1122,11 +1162,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2839286-mi-fa-sol",
+      "historique_extrait_utc": "2026-12-14T21:04:28.771350+00:00",
       "intervenants_pmu": {
         "driver_score": "FNIVARD",
         "entraineur_score": "FNIVARD"
@@ -1134,24 +1174,25 @@
       "driver_pmu_libelle": "F. NIVARD",
       "score_direct_pmu": 7.36,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 1,
+        "courses_120j": 5,
         "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
+        "podiums_120j": 0.4,
+        "victoires_120j": 1,
+        "disqualifications_120j": 1,
+        "score_forme": 1.7,
         "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "forme_ancien": 1.7,
+        "jours_repos": 47,
         "distance_m": 2700.0,
         "discipline_montee": 0,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "forme_geny_comparable": 1.5,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.5,
+        "taux_podium_distance": 0.41667,
         "nb_partants": 18.0,
+        "sorties_geny_comparables_120j": 4,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.13114754098360656,
@@ -1169,7 +1210,17 @@
         "ferrure_pa": 1.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.9368,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
+        "chrono_comparable_mediane_sec_km": 73.5,
+        "chrono_comparable_nb_sorties": 4,
+        "forme_ferrure_neutre": 2.0557,
+        "ferrures_historiques_comparees": 11,
+        "forme_ferrure_moderee": 2.0524,
+        "forme_ferrure_actuelle": 2.049,
+        "disqualifications_120j_documentees": 1,
+        "aptitude_hippodrome_normalisee": 0.5,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1186,7 +1237,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 13505.0,
         "effectif_partants_releve": 18,
-        "rang_gains_lot": 8
+        "rang_gains_lot": 8,
+        "parcours_sorties": 5,
+        "parcours_victoires_pct": 0.2,
+        "parcours_podiums_pct": 0.6
       }
     },
     {
@@ -1505,9 +1559,10 @@
     },
     {
       "numero": 15,
-      "cheval_id": "",
+      "cheval_id": "2830279",
       "nom": "MARINA JAMES",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -1518,11 +1573,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2830279-marina-james",
+      "historique_extrait_utc": "2026-12-14T21:03:40.392098+00:00",
       "intervenants_pmu": {
         "driver_score": "ARNAUDDESMOTTES",
         "entraineur_score": "ARNAUDDESMOTTES"
@@ -1530,24 +1585,25 @@
       "driver_pmu_libelle": "ARNAUD DESMOTTES",
       "score_direct_pmu": 7.3,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 0,
+        "courses_120j": 2,
         "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
+        "podiums_120j": 0.5,
+        "victoires_120j": 1,
+        "disqualifications_120j": 0,
+        "score_forme": 3.15,
         "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "forme_ancien": 3.15,
+        "jours_repos": 80,
         "distance_m": 2700.0,
         "discipline_montee": 0,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "forme_geny_comparable": 1.3,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.4,
+        "taux_podium_distance": 0.35714,
         "nb_partants": 18.0,
+        "sorties_geny_comparables_120j": 1,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.16666666666666666,
@@ -1565,7 +1621,17 @@
         "ferrure_pa": 1.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.9211,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
+        "chrono_comparable_mediane_sec_km": 73.9,
+        "chrono_comparable_nb_sorties": 3,
+        "forme_ferrure_neutre": 1.3165,
+        "ferrures_historiques_comparees": 7,
+        "forme_ferrure_moderee": 1.3614,
+        "forme_ferrure_actuelle": 1.3979,
+        "disqualifications_120j_documentees": 0,
+        "aptitude_hippodrome_normalisee": 0.4,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1582,7 +1648,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 7940.0,
         "effectif_partants_releve": 18,
-        "rang_gains_lot": 4
+        "rang_gains_lot": 4,
+        "parcours_sorties": 2,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     },
     {
@@ -1900,19 +1969,19 @@
       "numero": 10,
       "nom": "MALICIA BELLA",
       "cheval_id": "2858662",
-      "score_non_calibre": 0.87756
+      "score_non_calibre": 0.87806
     },
     {
       "numero": 16,
       "nom": "MA BRISE TIME",
       "cheval_id": "2852592",
-      "score_non_calibre": 0.83801
+      "score_non_calibre": 0.84369
     },
     {
       "numero": 7,
       "nom": "MEGAFLECHE",
       "cheval_id": "2846218",
-      "score_non_calibre": 0.83132
+      "score_non_calibre": 0.82149
     }
   ],
   "classement_complet": [
@@ -1920,109 +1989,109 @@
       "numero": 10,
       "nom": "MALICIA BELLA",
       "cheval_id": "2858662",
-      "score_non_calibre": 0.87756
+      "score_non_calibre": 0.87806
     },
     {
       "numero": 16,
       "nom": "MA BRISE TIME",
       "cheval_id": "2852592",
-      "score_non_calibre": 0.83801
+      "score_non_calibre": 0.84369
     },
     {
       "numero": 7,
       "nom": "MEGAFLECHE",
       "cheval_id": "2846218",
-      "score_non_calibre": 0.83132
+      "score_non_calibre": 0.82149
     },
     {
       "numero": 5,
       "nom": "MELODICA BELLA",
       "cheval_id": "2858661",
-      "score_non_calibre": 0.79738
+      "score_non_calibre": 0.79706
     },
     {
       "numero": 18,
       "nom": "MAMACITA",
       "cheval_id": "2844522",
-      "score_non_calibre": 0.765
-    },
-    {
-      "numero": 13,
-      "nom": "MILADY DE LA PIECE",
-      "cheval_id": "2844552",
-      "score_non_calibre": 0.76296
+      "score_non_calibre": 0.76679
     },
     {
       "numero": 9,
       "nom": "MIA DE SIMM",
       "cheval_id": "2830185",
-      "score_non_calibre": 0.75523
+      "score_non_calibre": 0.76525
+    },
+    {
+      "numero": 13,
+      "nom": "MILADY DE LA PIECE",
+      "cheval_id": "2844552",
+      "score_non_calibre": 0.74812
     },
     {
       "numero": 17,
       "nom": "MY SAVE QUICK",
       "cheval_id": "2824576",
-      "score_non_calibre": 0.73762
-    },
-    {
-      "numero": 2,
-      "nom": "MOONLIGHT STAR",
-      "cheval_id": "2849276",
-      "score_non_calibre": 0.72685
+      "score_non_calibre": 0.73625
     },
     {
       "numero": 12,
       "nom": "MASAI MARA",
       "cheval_id": "2851273",
-      "score_non_calibre": 0.71572
+      "score_non_calibre": 0.72556
+    },
+    {
+      "numero": 2,
+      "nom": "MOONLIGHT STAR",
+      "cheval_id": "2849276",
+      "score_non_calibre": 0.72063
+    },
+    {
+      "numero": 15,
+      "nom": "MARINA JAMES",
+      "cheval_id": "2830279",
+      "score_non_calibre": 0.69416
     },
     {
       "numero": 4,
       "nom": "MOUNTAIN",
       "cheval_id": "2818052",
-      "score_non_calibre": 0.64994
-    },
-    {
-      "numero": 15,
-      "nom": "MARINA JAMES",
-      "cheval_id": "",
-      "score_non_calibre": 0.60694
+      "score_non_calibre": 0.63723
     },
     {
       "numero": 14,
       "nom": "MY GIRL PIYA",
       "cheval_id": "2844576",
-      "score_non_calibre": 0.56868
+      "score_non_calibre": 0.5884
+    },
+    {
+      "numero": 6,
+      "nom": "MADNESS SAM",
+      "cheval_id": "2819402",
+      "score_non_calibre": 0.53735
+    },
+    {
+      "numero": 11,
+      "nom": "MI FA SOL",
+      "cheval_id": "2839286",
+      "score_non_calibre": 0.53465
     },
     {
       "numero": 1,
       "nom": "MAMMA MIA DE LOU",
       "cheval_id": "2849313",
-      "score_non_calibre": 0.48005
-    },
-    {
-      "numero": 11,
-      "nom": "MI FA SOL",
-      "cheval_id": "",
-      "score_non_calibre": 0.43726
-    },
-    {
-      "numero": 8,
-      "nom": "MARILYN MONROE",
-      "cheval_id": "",
-      "score_non_calibre": 0.41742
+      "score_non_calibre": 0.47882
     },
     {
       "numero": 3,
       "nom": "MISS DISCO",
-      "cheval_id": "",
-      "score_non_calibre": 0.34831
+      "cheval_id": "2832894",
+      "score_non_calibre": 0.46118
     },
     {
-      "numero": 6,
-      "nom": "MADNESS SAM",
-      "cheval_id": "",
-      "score_non_calibre": 0.3332
+      "numero": 8,
+      "nom": "MARILYN MONROE",
+      "cheval_id": "2826111",
+      "score_non_calibre": 0.4114
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."

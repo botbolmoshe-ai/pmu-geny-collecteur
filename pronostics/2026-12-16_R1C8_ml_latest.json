@@ -1,16 +1,16 @@
 {
   "date": "2026-12-16",
   "course": "R1C8",
-  "calcul_utc": "2026-12-14T19:37:30.078723+00:00",
+  "calcul_utc": "2026-12-15T05:02:40.535752+00:00",
   "depart": "2026-12-16T18:13:00+01:00",
-  "donnees_observees_utc": "2026-12-14T19:37:27.373072+00:00",
+  "donnees_observees_utc": "2026-12-15T05:02:38.111300+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-14T17:18:52.376049+00:00",
-  "dernier_label_entrainement_utc": "2026-12-14T15:03:36.442229+00:00",
-  "empreinte_modele": "1bc25ba30b3fa3c23e8f3754c1fcc28efbd3928f37d46c88752ec26d1142edaf",
+  "entrainement_utc": "2026-12-14T20:19:53.015197+00:00",
+  "dernier_label_entrainement_utc": "2026-12-14T20:18:32.041149+00:00",
+  "empreinte_modele": "4620df5d26c0e84c6d8412e4cac93e849f611edd4b78db5209a8e3451cab9fd1",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -82,21 +82,21 @@
     "confrontations_gagnees_pct"
   ],
   "couverture_variables": {
-    "courses_30j": 11,
-    "courses_60j": 11,
-    "courses_120j": 11,
+    "courses_30j": 13,
+    "courses_60j": 13,
+    "courses_120j": 13,
     "podiums_30j": 3,
-    "podiums_120j": 8,
-    "victoires_120j": 11,
-    "disqualifications_120j": 11,
-    "score_forme": 8,
+    "podiums_120j": 10,
+    "victoires_120j": 13,
+    "disqualifications_120j": 13,
+    "score_forme": 10,
     "forme_30j": 3,
-    "forme_ancien": 8,
-    "jours_repos": 11,
+    "forme_ancien": 10,
+    "jours_repos": 13,
     "distance_m": 16,
-    "distance_ecart_m": 11,
-    "aptitude_hippodrome": 11,
-    "taux_podium_distance": 11,
+    "distance_ecart_m": 13,
+    "aptitude_hippodrome": 13,
+    "taux_podium_distance": 13,
     "nb_partants": 16,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -116,12 +116,12 @@
     "ferrure_pp": 16,
     "discipline_montee": 16,
     "forme_pmu_discipline": 14,
-    "forme_geny_comparable": 8,
-    "forme_ferrure_neutre": 10,
-    "forme_ferrure_moderee": 10,
-    "forme_ferrure_actuelle": 10,
-    "chrono_comparable_mediane_sec_km": 10,
-    "chrono_comparable_nb_sorties": 10,
+    "forme_geny_comparable": 10,
+    "forme_ferrure_neutre": 12,
+    "forme_ferrure_moderee": 12,
+    "forme_ferrure_actuelle": 12,
+    "chrono_comparable_mediane_sec_km": 12,
+    "chrono_comparable_nb_sorties": 12,
     "tandem_podium_lisse": 3,
     "tandem_courses": 3,
     "avis_pmu_structure": 0,
@@ -135,8 +135,8 @@
     "recul_depart_m": 16,
     "est_crack": 0,
     "est_haut_potentiel": 0,
-    "sorties_geny_comparables_120j": 11,
-    "ferrures_historiques_comparees": 10,
+    "sorties_geny_comparables_120j": 13,
+    "ferrures_historiques_comparees": 12,
     "duo_sorties": 0,
     "duo_victoires_pct": 0,
     "duo_podiums_pct": 0,
@@ -622,9 +622,10 @@
     },
     {
       "numero": 6,
-      "cheval_id": "",
+      "cheval_id": "2656022",
       "nom": "HEURISTIQUE",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -637,11 +638,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2656022-heuristique",
+      "historique_extrait_utc": "2026-12-14T22:39:26.420641+00:00",
       "intervenants_pmu": {
         "driver_score": "JYRICART",
         "entraineur_score": "JPHRAFFEGEAU"
@@ -649,24 +650,25 @@
       "driver_pmu_libelle": "J.Y. RICART",
       "score_direct_pmu": 1.3,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 0,
+        "courses_120j": 3,
         "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
+        "podiums_120j": 0.0,
+        "victoires_120j": 0,
+        "disqualifications_120j": 2,
+        "score_forme": 0.0,
         "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "forme_ancien": 0.0,
+        "jours_repos": 68,
         "distance_m": 2700.0,
         "discipline_montee": 1,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "forme_geny_comparable": 0.0,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.41176,
+        "taux_podium_distance": 0.38889,
         "nb_partants": 16.0,
+        "sorties_geny_comparables_120j": 3,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.21052631578947367,
@@ -685,6 +687,14 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 0.3421,
         "recul_depart_m": 0,
+        "chrono_comparable_mediane_sec_km": 72.7,
+        "chrono_comparable_nb_sorties": 5,
+        "forme_ferrure_neutre": 1.3014,
+        "ferrures_historiques_comparees": 12,
+        "forme_ferrure_moderee": 1.3297,
+        "forme_ferrure_actuelle": 1.3518,
+        "disqualifications_120j_documentees": 2,
+        "aptitude_hippodrome_normalisee": 0.4117647058823529,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 1,
@@ -885,9 +895,10 @@
     },
     {
       "numero": 9,
-      "cheval_id": "",
+      "cheval_id": "2603246",
       "nom": "GOLD VOICE",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -900,11 +911,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2603246-gold-voice",
+      "historique_extrait_utc": "2026-12-14T22:36:12.017639+00:00",
       "intervenants_pmu": {
         "driver_score": "CLFRECELLE",
         "entraineur_score": "THLEVESQUE"
@@ -912,24 +923,25 @@
       "driver_pmu_libelle": "CL. FRECELLE",
       "score_direct_pmu": 6.04,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 1,
+        "courses_120j": 3,
         "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
+        "podiums_120j": 0.33333,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
+        "score_forme": 1.6,
         "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "forme_ancien": 1.6,
+        "jours_repos": 41,
         "distance_m": 2700.0,
         "discipline_montee": 1,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "forme_geny_comparable": 3.5,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.11765,
+        "taux_podium_distance": 0.2,
         "nb_partants": 16.0,
+        "sorties_geny_comparables_120j": 1,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.1,
@@ -948,6 +960,14 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.5895,
         "recul_depart_m": 0,
+        "chrono_comparable_mediane_sec_km": 72.2,
+        "chrono_comparable_nb_sorties": 3,
+        "forme_ferrure_neutre": 1.7728,
+        "ferrures_historiques_comparees": 10,
+        "forme_ferrure_moderee": 1.7736,
+        "forme_ferrure_actuelle": 1.7743,
+        "disqualifications_120j_documentees": 0,
+        "aptitude_hippodrome_normalisee": 0.11764705882352941,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 1,
@@ -1625,19 +1645,19 @@
       "numero": 4,
       "nom": "IMAGINE D'ATOUT",
       "cheval_id": "2685901",
-      "score_non_calibre": 0.81052
+      "score_non_calibre": 0.82437
     },
     {
       "numero": 8,
       "nom": "INDIGO DE FONTAINE",
       "cheval_id": "2705005",
-      "score_non_calibre": 0.78923
+      "score_non_calibre": 0.79328
     },
     {
       "numero": 10,
       "nom": "KEENGAME",
       "cheval_id": "2779677",
-      "score_non_calibre": 0.69714
+      "score_non_calibre": 0.67349
     }
   ],
   "classement_complet": [
@@ -1645,97 +1665,97 @@
       "numero": 4,
       "nom": "IMAGINE D'ATOUT",
       "cheval_id": "2685901",
-      "score_non_calibre": 0.81052
+      "score_non_calibre": 0.82437
     },
     {
       "numero": 8,
       "nom": "INDIGO DE FONTAINE",
       "cheval_id": "2705005",
-      "score_non_calibre": 0.78923
+      "score_non_calibre": 0.79328
     },
     {
       "numero": 10,
       "nom": "KEENGAME",
       "cheval_id": "2779677",
-      "score_non_calibre": 0.69714
-    },
-    {
-      "numero": 13,
-      "nom": "KELLY DE BANVILLE",
-      "cheval_id": "2767358",
-      "score_non_calibre": 0.66655
+      "score_non_calibre": 0.67349
     },
     {
       "numero": 12,
       "nom": "HYMNE DU GERS",
       "cheval_id": "2653686",
-      "score_non_calibre": 0.66618
+      "score_non_calibre": 0.66389
+    },
+    {
+      "numero": 13,
+      "nom": "KELLY DE BANVILLE",
+      "cheval_id": "2767358",
+      "score_non_calibre": 0.66086
     },
     {
       "numero": 5,
       "nom": "INDIGO DU PORET",
       "cheval_id": "",
-      "score_non_calibre": 0.63932
+      "score_non_calibre": 0.63884
     },
     {
       "numero": 15,
       "nom": "JEROBOAM D'ERABLE",
       "cheval_id": "2735479",
-      "score_non_calibre": 0.62595
+      "score_non_calibre": 0.6321
+    },
+    {
+      "numero": 9,
+      "nom": "GOLD VOICE",
+      "cheval_id": "2603246",
+      "score_non_calibre": 0.61027
     },
     {
       "numero": 1,
       "nom": "KAYA DREAM",
       "cheval_id": "2745758",
-      "score_non_calibre": 0.58361
+      "score_non_calibre": 0.58165
     },
     {
       "numero": 14,
       "nom": "HALFA",
       "cheval_id": "2647694",
-      "score_non_calibre": 0.56252
+      "score_non_calibre": 0.55456
     },
     {
-      "numero": 9,
-      "nom": "GOLD VOICE",
-      "cheval_id": "",
-      "score_non_calibre": 0.45105
+      "numero": 6,
+      "nom": "HEURISTIQUE",
+      "cheval_id": "2656022",
+      "score_non_calibre": 0.50676
     },
     {
       "numero": 11,
       "nom": "HIDALGO DES NOES",
       "cheval_id": "2653549",
-      "score_non_calibre": 0.44916
+      "score_non_calibre": 0.47215
     },
     {
       "numero": 7,
       "nom": "HEDEN CRUZ",
       "cheval_id": "",
-      "score_non_calibre": 0.40339
-    },
-    {
-      "numero": 2,
-      "nom": "HANNAH",
-      "cheval_id": "2622907",
-      "score_non_calibre": 0.36999
-    },
-    {
-      "numero": 16,
-      "nom": "HORCHESTRO",
-      "cheval_id": "",
-      "score_non_calibre": 0.36436
+      "score_non_calibre": 0.40845
     },
     {
       "numero": 3,
       "nom": "GO OR NOT",
       "cheval_id": "2588500",
-      "score_non_calibre": 0.36182
+      "score_non_calibre": 0.37285
     },
     {
-      "numero": 6,
-      "nom": "HEURISTIQUE",
+      "numero": 2,
+      "nom": "HANNAH",
+      "cheval_id": "2622907",
+      "score_non_calibre": 0.36665
+    },
+    {
+      "numero": 16,
+      "nom": "HORCHESTRO",
       "cheval_id": "",
-      "score_non_calibre": 0.35507
+      "score_non_calibre": 0.35927
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."

@@ -1,16 +1,16 @@
 {
   "date": "2026-12-16",
   "course": "R1C1",
-  "calcul_utc": "2026-12-14T19:37:09.188824+00:00",
+  "calcul_utc": "2026-12-15T05:02:12.879199+00:00",
   "depart": "2026-12-16T13:55:00+01:00",
-  "donnees_observees_utc": "2026-12-14T19:37:06.394854+00:00",
+  "donnees_observees_utc": "2026-12-15T05:02:08.917740+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-14T17:18:52.376049+00:00",
-  "dernier_label_entrainement_utc": "2026-12-14T15:03:36.442229+00:00",
-  "empreinte_modele": "1bc25ba30b3fa3c23e8f3754c1fcc28efbd3928f37d46c88752ec26d1142edaf",
+  "entrainement_utc": "2026-12-14T20:19:53.015197+00:00",
+  "dernier_label_entrainement_utc": "2026-12-14T20:18:32.041149+00:00",
+  "empreinte_modele": "4620df5d26c0e84c6d8412e4cac93e849f611edd4b78db5209a8e3451cab9fd1",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -82,21 +82,21 @@
     "confrontations_gagnees_pct"
   ],
   "couverture_variables": {
-    "courses_30j": 13,
-    "courses_60j": 13,
-    "courses_120j": 13,
-    "podiums_30j": 6,
-    "podiums_120j": 13,
-    "victoires_120j": 13,
-    "disqualifications_120j": 13,
-    "score_forme": 13,
-    "forme_30j": 6,
-    "forme_ancien": 13,
-    "jours_repos": 13,
+    "courses_30j": 14,
+    "courses_60j": 14,
+    "courses_120j": 14,
+    "podiums_30j": 7,
+    "podiums_120j": 14,
+    "victoires_120j": 14,
+    "disqualifications_120j": 14,
+    "score_forme": 14,
+    "forme_30j": 7,
+    "forme_ancien": 14,
+    "jours_repos": 14,
     "distance_m": 14,
-    "distance_ecart_m": 13,
-    "aptitude_hippodrome": 13,
-    "taux_podium_distance": 13,
+    "distance_ecart_m": 14,
+    "aptitude_hippodrome": 14,
+    "taux_podium_distance": 14,
     "nb_partants": 14,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -116,12 +116,12 @@
     "ferrure_pp": 14,
     "discipline_montee": 14,
     "forme_pmu_discipline": 14,
-    "forme_geny_comparable": 13,
-    "forme_ferrure_neutre": 13,
-    "forme_ferrure_moderee": 13,
-    "forme_ferrure_actuelle": 13,
-    "chrono_comparable_mediane_sec_km": 11,
-    "chrono_comparable_nb_sorties": 11,
+    "forme_geny_comparable": 14,
+    "forme_ferrure_neutre": 14,
+    "forme_ferrure_moderee": 14,
+    "forme_ferrure_actuelle": 14,
+    "chrono_comparable_mediane_sec_km": 12,
+    "chrono_comparable_nb_sorties": 12,
     "tandem_podium_lisse": 8,
     "tandem_courses": 8,
     "avis_pmu_structure": 0,
@@ -133,16 +133,16 @@
     "forme_geny_meme_depart": 0,
     "sorties_geny_meme_depart": 0,
     "recul_depart_m": 14,
-    "est_crack": 13,
-    "est_haut_potentiel": 13,
-    "sorties_geny_comparables_120j": 13,
-    "ferrures_historiques_comparees": 13,
+    "est_crack": 14,
+    "est_haut_potentiel": 14,
+    "sorties_geny_comparables_120j": 14,
+    "ferrures_historiques_comparees": 14,
     "duo_sorties": 10,
     "duo_victoires_pct": 10,
     "duo_podiums_pct": 10,
-    "parcours_sorties": 12,
-    "parcours_victoires_pct": 12,
-    "parcours_podiums_pct": 12,
+    "parcours_sorties": 13,
+    "parcours_victoires_pct": 13,
+    "parcours_podiums_pct": 13,
     "objectif_course_annonce": 0,
     "course_transition_annoncee": 0,
     "preparation_longue_attestee": 0,
@@ -457,9 +457,10 @@
     },
     {
       "numero": 4,
-      "cheval_id": "",
+      "cheval_id": "2725656",
       "nom": "JUST DU CHATELET",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -470,11 +471,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2725656-just-du-chatelet",
+      "historique_extrait_utc": "2026-12-14T20:39:18.150059+00:00",
       "intervenants_pmu": {
         "driver_score": "AABRIVARD",
         "entraineur_score": "ARANDON"
@@ -482,24 +483,25 @@
       "driver_pmu_libelle": "A. ABRIVARD",
       "score_direct_pmu": 10.54,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
-        "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
-        "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "courses_30j": 1,
+        "courses_60j": 2,
+        "courses_120j": 4,
+        "podiums_30j": 1.0,
+        "podiums_120j": 0.5,
+        "victoires_120j": 2,
+        "disqualifications_120j": 0,
+        "score_forme": 2.825,
+        "forme_30j": 5.0,
+        "forme_ancien": 2.1,
+        "jours_repos": 30,
         "distance_m": 2850.0,
         "discipline_montee": 0,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "forme_geny_comparable": 2.825,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.81818,
+        "taux_podium_distance": 0.55556,
         "nb_partants": 14.0,
+        "sorties_geny_comparables_120j": 4,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.28125,
@@ -517,7 +519,17 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 2.7737,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
+        "chrono_comparable_mediane_sec_km": 72.9,
+        "chrono_comparable_nb_sorties": 5,
+        "forme_ferrure_neutre": 2.6022,
+        "ferrures_historiques_comparees": 11,
+        "forme_ferrure_moderee": 2.7203,
+        "forme_ferrure_actuelle": 2.8161,
+        "disqualifications_120j_documentees": 0,
+        "aptitude_hippodrome_normalisee": 0.8181818181818182,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -534,7 +546,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 173520.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 11
+        "rang_gains_lot": 11,
+        "parcours_sorties": 3,
+        "parcours_victoires_pct": 0.3333333333333333,
+        "parcours_podiums_pct": 1.0
       }
     },
     {
@@ -781,7 +796,7 @@
         "sorties_geny_comparables_120j": 4,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.27722772277227725,
+        "driver_score": 0.2897196261682243,
         "entraineur_score": null,
         "pmu_score_direct": 6.14,
         "age_ans": 8.0,
@@ -805,7 +820,7 @@
         "geny_forme_tandem": 2.5,
         "geny_chrono_parcours": 72.8,
         "geny_forme_niveau": 2.5,
-        "tandem_podium_lisse": 0.23102310231023104,
+        "tandem_podium_lisse": 0.24143302180685355,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.9572,
         "ferrures_historiques_comparees": 17,
@@ -1205,7 +1220,7 @@
         "sorties_geny_comparables_120j": 3,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.16129032258064516,
+        "driver_score": 0.1875,
         "entraineur_score": 0.2542372881355932,
         "pmu_score_direct": 5.7,
         "age_ans": 8.0,
@@ -1229,7 +1244,7 @@
         "geny_forme_tandem": 0.0,
         "geny_chrono_parcours": 72.5,
         "geny_forme_niveau": 1.0,
-        "tandem_podium_lisse": 0.13440860215053763,
+        "tandem_podium_lisse": 0.15625,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.7721,
         "ferrures_historiques_comparees": 15,
@@ -1581,19 +1596,19 @@
       "numero": 9,
       "nom": "JIZOU D'ETANG",
       "cheval_id": "2734878",
-      "score_non_calibre": 0.86685
+      "score_non_calibre": 0.871
     },
     {
-      "numero": 14,
-      "nom": "IDYLLE EXPRESS",
-      "cheval_id": "2699250",
-      "score_non_calibre": 0.8199
+      "numero": 4,
+      "nom": "JUST DU CHATELET",
+      "cheval_id": "2725656",
+      "score_non_calibre": 0.83077
     },
     {
       "numero": 3,
       "nom": "JANKO HAUFOR",
       "cheval_id": "2779780",
-      "score_non_calibre": 0.81633
+      "score_non_calibre": 0.80905
     }
   ],
   "classement_complet": [
@@ -1601,85 +1616,85 @@
       "numero": 9,
       "nom": "JIZOU D'ETANG",
       "cheval_id": "2734878",
-      "score_non_calibre": 0.86685
+      "score_non_calibre": 0.871
     },
     {
-      "numero": 14,
-      "nom": "IDYLLE EXPRESS",
-      "cheval_id": "2699250",
-      "score_non_calibre": 0.8199
+      "numero": 4,
+      "nom": "JUST DU CHATELET",
+      "cheval_id": "2725656",
+      "score_non_calibre": 0.83077
     },
     {
       "numero": 3,
       "nom": "JANKO HAUFOR",
       "cheval_id": "2779780",
-      "score_non_calibre": 0.81633
+      "score_non_calibre": 0.80905
     },
     {
       "numero": 12,
       "nom": "HOMARD LAND",
       "cheval_id": "2623555",
-      "score_non_calibre": 0.81103
+      "score_non_calibre": 0.80704
+    },
+    {
+      "numero": 14,
+      "nom": "IDYLLE EXPRESS",
+      "cheval_id": "2699250",
+      "score_non_calibre": 0.80405
     },
     {
       "numero": 5,
       "nom": "INTREPIDE DES BOIS",
       "cheval_id": "2702918",
-      "score_non_calibre": 0.7762
-    },
-    {
-      "numero": 6,
-      "nom": "IVRIG VIKING",
-      "cheval_id": "2682938",
-      "score_non_calibre": 0.76793
+      "score_non_calibre": 0.78474
     },
     {
       "numero": 13,
       "nom": "IBIZA BELLA",
       "cheval_id": "2709635",
-      "score_non_calibre": 0.76364
+      "score_non_calibre": 0.76617
+    },
+    {
+      "numero": 6,
+      "nom": "IVRIG VIKING",
+      "cheval_id": "2682938",
+      "score_non_calibre": 0.75622
     },
     {
       "numero": 1,
       "nom": "HELIOS D'ELA",
       "cheval_id": "2654395",
-      "score_non_calibre": 0.7518
-    },
-    {
-      "numero": 4,
-      "nom": "JUST DU CHATELET",
-      "cheval_id": "",
-      "score_non_calibre": 0.72268
+      "score_non_calibre": 0.74538
     },
     {
       "numero": 7,
       "nom": "IRISH NICE ELGE",
       "cheval_id": "2663689",
-      "score_non_calibre": 0.64782
+      "score_non_calibre": 0.63559
     },
     {
       "numero": 8,
       "nom": "JONGLEUSE DE LUNE",
       "cheval_id": "2750994",
-      "score_non_calibre": 0.62866
+      "score_non_calibre": 0.63527
     },
     {
       "numero": 10,
       "nom": "JE REVE DU BOIS",
       "cheval_id": "2728692",
-      "score_non_calibre": 0.50079
+      "score_non_calibre": 0.50345
     },
     {
       "numero": 2,
       "nom": "HALL BLACK MESS",
       "cheval_id": "2649295",
-      "score_non_calibre": 0.48943
+      "score_non_calibre": 0.47254
     },
     {
       "numero": 11,
       "nom": "IRON DU GERS",
       "cheval_id": "2691067",
-      "score_non_calibre": 0.39824
+      "score_non_calibre": 0.39091
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."
