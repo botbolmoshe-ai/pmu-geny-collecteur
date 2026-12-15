@@ -80603,9 +80603,22 @@
         "nom_pmu": "NARANJA D'AVRAN"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "lecture_incidents_v2": true,
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T23:09:30.379741+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:7/9"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 9,
+        "nombre_extrait": 7,
+        "diagnostic": "resultats/incremental/contexte_66f6d863c6d8491d4ddde1b3/1797376169571203776/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698229/partants-pronostics"
+      }
     },
     "contexte:fb1e3375d8ad1ae17b67cc64": {
       "nom": "NERISSA MESLOISE",
@@ -127763,7 +127776,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-15T23:01:43.618686+00:00",
-  "maj_utc": "2026-12-15T23:09:26.174121+00:00",
+  "maj_utc": "2026-12-15T23:09:30.410519+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 85,
@@ -129890,22 +129903,22 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-15T23:01:43.618686+00:00",
-    "controle_utc": "2026-12-15T23:09:26.174121+00:00",
+    "controle_utc": "2026-12-15T23:09:30.410519+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
-    "captures_incompletes_rejetees": 5,
+    "captures_incompletes_rejetees": 6,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 7,
+    "requetes_http_geny": 8,
     "requetes_geny_par_ressource": {
-      "document": 7
+      "document": 8
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 377.01,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 4.28,
+    "duree_acces_geny_secondes": 5.08,
     "refus_sans_validation": 3,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
@@ -129930,7 +129943,8 @@
       "2894260": 1,
       "2851262": 1,
       "2875475": 1,
-      "2577759": 1
+      "2577759": 1,
+      "2896866": 1
     }
   }
 }
