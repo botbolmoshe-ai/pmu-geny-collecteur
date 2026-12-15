@@ -112800,7 +112800,7 @@
       "course_url": "https://www.geny.com/course/1698926/partants-pronostics",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "id": "2660310",
       "geny": {
         "id": "2660310",
@@ -112812,7 +112812,20 @@
       },
       "preuve_identite": "LIENS_COURSE_GENY",
       "lecture_incidents_v2": true,
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T23:15:54.888352+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:90/91"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 91,
+        "nombre_extrait": 90,
+        "diagnostic": "resultats/incremental/contexte_f1dd2d6ea456140a5ef97776/1797376553987405435/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698926/partants-pronostics"
+      }
     },
     "contexte:6fe093bda40d96dfed6ff40a": {
       "nom": "JUSTIN BOLD",
@@ -127841,7 +127854,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-15T23:01:43.618686+00:00",
-  "maj_utc": "2026-12-15T23:15:50.989017+00:00",
+  "maj_utc": "2026-12-15T23:15:54.916380+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 85,
@@ -129968,22 +129981,22 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-15T23:01:43.618686+00:00",
-    "controle_utc": "2026-12-15T23:15:50.989017+00:00",
+    "controle_utc": "2026-12-15T23:15:54.916380+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
-    "captures_incompletes_rejetees": 11,
+    "captures_incompletes_rejetees": 12,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 13,
+    "requetes_http_geny": 14,
     "requetes_geny_par_ressource": {
-      "document": 13
+      "document": 14
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 699.32,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 9.81,
+    "duree_acces_geny_secondes": 10.71,
     "refus_sans_validation": 3,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
@@ -130014,7 +130027,8 @@
       "2802988": 1,
       "2690544": 1,
       "2728644": 1,
-      "2702420": 1
+      "2702420": 1,
+      "2660310": 1
     }
   }
 }
