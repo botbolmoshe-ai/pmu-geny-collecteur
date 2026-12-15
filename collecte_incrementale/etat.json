@@ -95218,7 +95218,7 @@
       "id_pmu": "LEONIDAS DE GUELLE-DEESSE-VALKO JENILAT",
       "verification_periodique": true,
       "id": "2813854",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2813854",
         "nom": "Léonidas de Guelle",
@@ -95240,7 +95240,7 @@
       "prochaine_verification_utc": "2026-12-15T05:47:11.631819+00:00",
       "nombre_performances": 20,
       "nombre_annonce_geny": 20,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-08-09",
       "format_structure_geny": true,
@@ -95265,7 +95265,20 @@
           "cellules_actualisees": 0
         }
       },
-      "sync_utc": "2026-12-14T06:11:00.548549+00:00"
+      "sync_utc": "2026-12-14T06:11:00.548549+00:00",
+      "prochain_essai_utc": "2026-12-15T16:40:27.938149+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T10:40:27.938159+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:19/20"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 20,
+        "nombre_extrait": 19,
+        "diagnostic": "resultats/incremental/2813854/1797331227318811458/resultat.json"
+      }
     },
     "2813858": {
       "nom": "L'AS DE LA COUDRE",
@@ -268405,13 +268418,13 @@
     }
   },
   "passage_utc": "2026-12-15T10:35:43.188883+00:00",
-  "maj_utc": "2026-12-15T10:40:23.689478+00:00",
+  "maj_utc": "2026-12-15T10:40:27.981589+00:00",
   "bilan": {
     "chevaux_suivis": 6694,
     "tentatives_collecte": 8,
     "captures_validees": 7,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 1,
+    "captures_incompletes_rejetees": 2,
     "collectes_rejetees": 1,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 6173
@@ -270018,24 +270031,24 @@
   "sync_kpi_utc": "2026-12-15T10:08:53.973458+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-15T10:35:43.188883+00:00",
-    "controle_utc": "2026-12-15T10:40:23.689478+00:00",
+    "controle_utc": "2026-12-15T10:40:27.981589+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "premiere_carriere_validee_secondes": 9.65,
-    "captures_incompletes_rejetees": 1,
+    "captures_incompletes_rejetees": 2,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 8,
+    "requetes_http_geny": 9,
     "requetes_geny_par_ressource": {
-      "document": 8
+      "document": 9
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 185.09,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 6.53,
+    "duree_acces_geny_secondes": 7.15,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 89.84,
+    "carrieres_validees_par_heure_cycle": 88.49,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
