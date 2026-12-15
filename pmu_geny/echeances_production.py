@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 from dashboard.trot_analytics.dates import PARIS, instant_iso as instant
 
-from .selection_metier_v20_4 import hippodrome_exclu
+from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
 
 PHASES = {'H4': timedelta(hours=4), 'H3': timedelta(hours=3), 'H2': timedelta(hours=2)}
 PHASES_LECTURE = (*PHASES, 'H1')
@@ -70,7 +70,7 @@ def selection_predictive(programme):
         courses = [c for c in inventaire_pmu(programme) if c.get('top3_attendu', True)]
     return {c['code']: c for c in courses
             if c.get('priorite_metier', 'P1') in {'P1', 'P2'} and not course_annulee(c)
-            and not hippodrome_exclu(c.get('hippodrome'))}
+            and not hippodrome_exclu(c.get('hippodrome')) and not hors_perimetre_restreint(c)}
 
 
 def filtre_evaluation(cache):
@@ -144,7 +144,11 @@ def reunions_du_jour(cache, day, *, programme=None, inventaire=None):
             groupes[ident[1]].append(course)
     for ident, courses in sorted(groupes.items()):
         maintenues = [c for c in courses if not course_annulee(c)]
-        attendues = [{**selection[c['code']], **c} for c in maintenues if c['code'] in selection]
+        a_traiter = [c for c in courses if not hors_perimetre_restreint(c)]
+        attendues = [{**selection[c['code']], **c} for c in maintenues
+                     if c['code'] in selection and not hors_perimetre_restreint(c)]
+        if not a_traiter:
+            continue
         if ident not in suivies:
             continue
         departs = [instant(c.get('depart')) for c in maintenues]
@@ -153,7 +157,7 @@ def reunions_du_jour(cache, day, *, programme=None, inventaire=None):
                     and len(hippodromes) <= 1
                     and len({c['code'] for c in courses}) == len(courses))
         yield {
-            'reunion': f'{day}_{ident}', 'date': day, 'courses': courses,
+            'reunion': f'{day}_{ident}', 'date': day, 'courses': a_traiter,
             'hippodrome': next((c['hippodrome'] for c in courses if c.get('hippodrome')), None),
             'attendues': attendues, 'coherente': coherent,
             'premier_depart': min(departs).astimezone(timezone.utc) if coherent else None,
@@ -269,7 +273,7 @@ def course_ouverte(cache, day, course, now):
     depart = instant(course.get('depart'))
     statut = course.get('statut_pmu') or ''
     if (depart is None or now >= depart or course_annulee(course)
-            or hippodrome_exclu(course.get('hippodrome'))
+            or hippodrome_exclu(course.get('hippodrome')) or hors_perimetre_restreint(course)
             or statut in {'DEPART_DONNE', 'COURSE_EN_COURS', 'FIN_COURSE'}
             or statut.startswith('ARRIVEE_')):
         return False

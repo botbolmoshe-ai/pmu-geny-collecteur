@@ -11,7 +11,7 @@ import os
 import re
 import sys
 from pathlib import Path
-from .selection_metier_v20_4 import hippodrome_exclu
+from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
 from datetime import datetime, timezone
 
 from dashboard.trot_analytics.correspondance_geny import CHAMP as STATUT_GENY, COLONNE as LIBELLE_GENY
@@ -436,7 +436,7 @@ def source_rows(cache, *, now=None):
             date=r.get('date','');code=r.get('course','');n=r.get('numero','')
             if not date or not code or not n:continue
             info=course_info(cache,code,date)
-            if not info or hippodrome_exclu(info.get('hippodrome')):continue
+            if not info or hippodrome_exclu(info.get('hippodrome')) or hors_perimetre_restreint(info):continue
             hip=info.get('hippodrome','')
             k=course_key(date,hip,code);row_key=f'{k}|{n}'
             cid=path.parent.name
@@ -518,7 +518,7 @@ def source_rows(cache, *, now=None):
         if not match:continue
         date,code=match.groups()
         info=course_info(cache,code,date)
-        if not info or hippodrome_exclu(info.get('hippodrome')):continue
+        if not info or hippodrome_exclu(info.get('hippodrome')) or hors_perimetre_restreint(info):continue
         participant=load_json(cache/'partants_actuels'/filename)
         official=load_json(cache/'arrivees'/f'{date}_{code}.json')
         official_ranks={str(h.get('numero')):h['rang'] for h in official.get('arrivee',[])

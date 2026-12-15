@@ -129,6 +129,36 @@ class SelectionTrotTest(unittest.TestCase):
             self.assertEqual(len(list((p/'ml/instantanes').glob('*.json'))), 4)
             self.assertEqual(histoire.read_bytes(), avant)
 
+    def test_nouveau_perimetre_tout_vincennes_seuil_strict_et_exceptions(self):
+        def retenu(nom, alloc, **champs):
+            c = {**self.c(1, alloc=alloc), **champs}
+            return niveau(c, {}, nom, c['nombreDeclaresPartants'], jour='2026-12-16')[:2]
+        self.assertEqual(retenu('Paris-Vincennes', 12000), ('P1', 'VINCENNES'))
+        self.assertEqual(retenu('Paris-Vincennes', 32000, specialite='TROT_MONTE'), ('P1', 'VINCENNES'))
+        self.assertEqual(retenu('Lyon-Parilly', 40001, nombreDeclaresPartants=7), ('P1', 'ALLOCATION_SUPERIEURE_40000'))
+        self.assertIsNone(retenu('Lyon-Parilly', 40000)[0])
+        self.assertIsNone(retenu('Nantes', 30000)[0])
+        self.assertIsNone(retenu('Chartres', 120000, groupe='I')[0])
+        self.assertIsNone(retenu('Paris-Vincennes', 50000, specialite='PLAT')[0])
+        self.assertEqual(retenu('Nantes', 35000, paris=[{'typePari': 'QUINTE_PLUS'}]), ('P1', 'QUINTE_PLUS'))
+        self.assertEqual(retenu('Mauquenchy', 39000, libelle='Grand National du Trot'), ('P1', 'GRAND_NATIONAL_DU_TROT'))
+        self.assertEqual(retenu('Enghien', 39000, groupe={'code': 'G2'}), ('P1', 'GROUPE_I_II'))
+        self.assertIsNone(retenu('Caen', 32000, conditions='Course B - Attelé. - Exclus les placés en Groupe I.')[0])
+
+    def test_nouveau_perimetre_choisit_uniquement_les_courses_retenues_dans_la_reunion(self):
+        from pmu_geny.echeances_production import document_programme, reunions_du_jour
+        self.date = '2026-12-16'
+        self.time = int(datetime(2026, 12, 16, 15, 30, tzinfo=ZoneInfo('Europe/Paris')).timestamp()*1000)
+        tardive = {**self.c(2, alloc=40000), 'heureDepart': self.time+3600000}
+        courses, diag = self.run_prog([self.r(1, 'Nantes', [self.c(1, alloc=40001), tardive]),
+                                      self.r(2, 'Vincennes', [{**self.c(1, alloc=25000), 'heureDepart': self.time+7*3600000}]),
+                                      self.r(3, 'Caen', [self.c(1, alloc=22000)])])
+        self.assertEqual([c['code'] for c in courses], ['R1C1', 'R2C1'])
+        doc = document_programme({}, courses, diag['inventaire_reunions'], '2026-12-16T10:00:00+00:00')
+        reunions = list(reunions_du_jour(None, self.date, programme=doc))
+        self.assertEqual([[c['code'] for c in r['courses']] for r in reunions], [['R1C1'], ['R2C1']])
+        self.assertEqual(reunions[0]['dernier_depart'].isoformat(), '2026-12-16T15:30:00+00:00')
+
     def test_p2_seuil(self):
         self.assertIsNone(niveau(self.c(1,nb=7),{},'Caen',7)[0])
         self.assertIsNone(niveau(self.c(1,alloc=9000),{},'Caen',14)[0])

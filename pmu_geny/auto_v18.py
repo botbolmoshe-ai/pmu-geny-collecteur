@@ -83,7 +83,10 @@ def programme_diagnostic(doc, date):
     output=[]
     inventory=[]
     decision_courses=[]
-    from .selection_metier_v20_4 import ALLOCATION_MIN_P2_EUR, PARTANTS_MIN_P2, discipline_course, niveau
+    from .selection_metier_v20_4 import (
+        ALLOCATION_MIN_P2_EUR, DEBUT_PERIMETRE_VINCENNES_40K, PARTANTS_MIN_P2,
+        discipline_course, indicateur_quinte, niveau,
+    )
     from .resultats_v18 import podium_programme
     from .echeances_production import course_annulee
     def exclusion(reason):
@@ -125,18 +128,20 @@ def programme_diagnostic(doc, date):
                 exclusion('date_incoherente');continue
             course_inventaire = inventory[-1]
             in_scope = discipline_course(c, r).startswith('TROT_')
-            plage = (7 <= instant.hour < 21 or
+            plage = (date >= DEBUT_PERIMETRE_VINCENNES_40K or 7 <= instant.hour < 21 or
                      (instant.hour == 21 and not (instant.minute or instant.second or instant.microsecond)))
             nb = _num(c, 'nombreDeclaresPartants', 'nombrePartants', 'nbPartants')
             if not nb or not 1 <= nb <= 30:
                 exclusion('partants_absents_ou_invalides')
                 continue
-            tier, motif, metadata = niveau(c, r, hp, nb)
+            tier, motif, metadata = niveau(c, r, hp, nb, jour=date)
             if plage:
                 decision_courses.append({'code': course_inventaire['code'], 'niveau': tier or 'EXCLU',
                                          'motif': motif, **metadata})
             course = {'priorite_metier': tier, 'motif_selection': motif,
                       'allocation_eur': metadata['allocation_eur'], 'date': date,
+                      **({'quintePlus': True} if indicateur_quinte(c) else {}),
+                      **{k: c[k] for k in ('categorie', 'categorieCourse', 'typeEpreuve', 'groupe', 'niveau') if k in c},
                       'code': course_inventaire['code'], 'hippodrome': hp,
                       'nom': _str(c, 'libelle', 'nomCourse'), 'depart': instant.isoformat(),
                       'statut_pmu': c.get('statut'),
@@ -252,8 +257,8 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         state['alertes'].append(f"PMU_ERREUR_COLLECTE: {controle['erreur']}")
         courses=(load(cache/'sources_pmu'/f'programme_{date}.json',{}) or {}).get('programme',[])
         controle['courses_depuis_cache']=len(courses)
-    from .selection_metier_v20_4 import hippodrome_exclu
-    courses = [c for c in courses if not hippodrome_exclu(c.get('hippodrome'))]
+    from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
+    courses = [c for c in courses if not (hippodrome_exclu(c.get('hippodrome')) or hors_perimetre_restreint(c))]
     state['diagnostic_pmu']=controle
     save(cache/'sources_pmu'/f'diagnostic_{date}.json',controle)
     print(f"PMU_PROGRAMME date={date} statut={controle['statut']} "
@@ -342,7 +347,7 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         codes = {c['code'] for c in courses}
         tardives = [c for c in inventaire_pmu(programme) if c['code'] not in codes
                     and c.get('priorite_metier') in {'P1', 'P2'} and c.get('depart')
-                    and not hippodrome_exclu(c.get('hippodrome'))
+                    and not hippodrome_exclu(c.get('hippodrome')) and not hors_perimetre_restreint(c)
                     and datetime.fromisoformat(c['depart']).astimezone(PARIS).hour >= 21]
         for course in (*courses, *tardives):
             if course_annulee(course) or not avant_depart(course, clock()):

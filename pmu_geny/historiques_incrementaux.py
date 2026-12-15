@@ -202,13 +202,13 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
     from collections import Counter
     from functools import lru_cache
     from .echeances_production import inventaire_pmu
-    from .selection_metier_v20_4 import hippodrome_exclu
+    from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
 
     @lru_cache(maxsize=None)
     def exclus(jour):
         programme = lire(cache/'sources_pmu'/f'programme_{jour}.json')
         return {c['code'] for c in [*inventaire_pmu(programme), *programme.get('programme', ())]
-                if c.get('code') and hippodrome_exclu(c.get('hippodrome'))}
+                if c.get('code') and (hippodrome_exclu(c.get('hippodrome')) or hors_perimetre_restreint(c))}
 
     from .identites_chevaux import IndexGeny, TentativesGeny, source_identifiant
     from .sorties_pmu import lire_sorties_pour_collecte, couverture_collecte

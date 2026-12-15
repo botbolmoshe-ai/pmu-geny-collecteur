@@ -153,8 +153,9 @@ def _valid_context(cache,course,now,*,legacy=False):
 
 def snapshot(cache,course,manifest,now=None):
     """Capture immuable pré-départ; ne remplace jamais une capture existante."""
-    from .selection_metier_v20_4 import hippodrome_exclu
-    if hippodrome_exclu(course.get('hippodrome')):return 'HORS_PERIMETRE'
+    from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
+    if hippodrome_exclu(course.get('hippodrome')) or hors_perimetre_restreint(course):
+        return 'HORS_PERIMETRE'
     now=now or datetime.now(timezone.utc)
     departure=datetime.fromisoformat(course['depart'])
     if now>=departure:return 'TROP_TARD'
@@ -353,8 +354,9 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
 
 def snapshot_pmu(cache,course,raw,now=None,clock=None,*,prepared=None):
     """Capture immutable; les anciennes captures ne sont jamais enrichies apres coup."""
-    from .selection_metier_v20_4 import hippodrome_exclu
-    if hippodrome_exclu(course.get('hippodrome')):return 'HORS_PERIMETRE'
+    from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
+    if hippodrome_exclu(course.get('hippodrome')) or hors_perimetre_restreint(course):
+        return 'HORS_PERIMETRE'
     now=now or datetime.now(timezone.utc)
     departure=datetime.fromisoformat(course['depart'])
     if now.tzinfo is None or departure.tzinfo is None or now>=departure:return 'TROP_TARD'
@@ -382,7 +384,7 @@ def dataset(cache, now=None):
     now=now or datetime.now(timezone.utc)
     from functools import lru_cache
     from .echeances_production import instant, inventaire_pmu
-    from .selection_metier_v20_4 import hippodrome_exclu
+    from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
 
     cache = Path(cache)
 
@@ -391,7 +393,7 @@ def dataset(cache, now=None):
         programme = load(cache/'sources_pmu'/f'programme_{day}.json', {}) or {}
         return {
             c['code'] for c in [*inventaire_pmu(programme), *programme.get('programme', ())]
-            if c.get('code') and hippodrome_exclu(c.get('hippodrome'))
+            if c.get('code') and (hippodrome_exclu(c.get('hippodrome')) or hors_perimetre_restreint(c))
         }
 
     examples=[];course_count=0
@@ -639,8 +641,9 @@ def ranking_for(packed, rows):
 def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipation=False):
     """Inférence pré-départ : modèle promu, sinon candidat expérimental explicite."""
     from .planification_v20_2 import decision_autorisee
-    from .selection_metier_v20_4 import hippodrome_exclu
-    if hippodrome_exclu(course.get('hippodrome')):return 'HORS_PERIMETRE'
+    from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
+    if hippodrome_exclu(course.get('hippodrome')) or hors_perimetre_restreint(course):
+        return 'HORS_PERIMETRE'
     now=now or datetime.now(timezone.utc)
     departure=datetime.fromisoformat(course['depart'])
     if not decision_autorisee(now,course['date'],departure, anticipation=anticipation):return 'HORS_FENETRE_DECISION'
