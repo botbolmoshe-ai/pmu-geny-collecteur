@@ -137,7 +137,6 @@ def programme_diagnostic(doc, date):
                                          'motif': motif, **metadata})
             course = {'priorite_metier': tier, 'motif_selection': motif,
                       'allocation_eur': metadata['allocation_eur'], 'date': date,
-                      **({'apprentissage_seul': True} if metadata.get('apprentissage_seul') else {}),
                       'code': course_inventaire['code'], 'hippodrome': hp,
                       'nom': _str(c, 'libelle', 'nomCourse'), 'depart': instant.isoformat(),
                       'statut_pmu': c.get('statut'),
@@ -157,8 +156,8 @@ def programme_diagnostic(doc, date):
             elif tier is None:
                 exclusion('metier_'+motif.lower())
             else:
-                course['top3_attendu'] = not course.get('apprentissage_seul', False)
-                course_inventaire['top3_attendu'] = course['top3_attendu']
+                course['top3_attendu'] = True
+                course_inventaire['top3_attendu'] = True
                 output.append(course)
     diag['courses_retenues']=len(output)
     diag['courses_p1']=sum(c['priorite_metier']=='P1' for c in output)
@@ -253,6 +252,8 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         state['alertes'].append(f"PMU_ERREUR_COLLECTE: {controle['erreur']}")
         courses=(load(cache/'sources_pmu'/f'programme_{date}.json',{}) or {}).get('programme',[])
         controle['courses_depuis_cache']=len(courses)
+    from .selection_metier_v20_4 import hippodrome_exclu
+    courses = [c for c in courses if not hippodrome_exclu(c.get('hippodrome'))]
     state['diagnostic_pmu']=controle
     save(cache/'sources_pmu'/f'diagnostic_{date}.json',controle)
     print(f"PMU_PROGRAMME date={date} statut={controle['statut']} "
@@ -270,8 +271,7 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
         if prioritaire:
             selection = [code for code in priorites if code not in reprises_jalons]
     from .echeances_production import selection_predictive
-    programme_metier = courses
-    courses = list(selection_predictive({'programme': programme_metier}).values())
+    courses = list(selection_predictive({'programme': courses}).values())
     # Une course déjà partie n'entre JAMAIS en prédiction/collecte.
     # Les courses récentes peuvent seulement passer par la phase arrivées/audit.
     # Le lendemain est prepare des publication du programme PMU, sans limitation a 18h.
@@ -333,38 +333,18 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
             flush=True,
         )
 
-    if (production or preparation_seule) and not prioritaire and date == now.astimezone(PARIS).date().isoformat():
-        from .echeances_production import course_annulee
-        from .ml_v19 import snapshot_pmu
-
-        for course in programme_metier:
-            cle = f"{date}_{course['code']}"
-            at = clock()
-            if (not course.get('apprentissage_seul') or course.get('discipline') != 'TROT_ATTELE'
-                    or course_annulee(course) or not avant_depart(course, at)
-                    or (cache/'ml'/'instantanes'/f'{cle}.json').is_file()):
-                continue
-            if continuer is not None and not continuer():
-                break
-            raw, observed, error = charger_participants(course['code'])
-            if not error:
-                try:
-                    statut = snapshot_pmu(cache, course, raw, now=observed, clock=clock)
-                    print(f'CAPTURE_ML_SANS_PRONOSTIC {cle} {statut}', flush=True)
-                except (OSError, ValueError, TypeError, KeyError) as exc:
-                    print(f'::warning::Capture ML hors suivi {cle} : {exc}', flush=True)
-
     if preparation_seule:
         from .echeances_production import course_annulee, inventaire_pmu, profil_preparation_disponible
         from .partants_actuels_v21 import enregistrer, extraire_partants
 
         erreurs_partants = []
         programme = load(cache/'sources_pmu'/f'programme_{date}.json', {}) or {}
-        codes = {c['code'] for c in programme_metier}
+        codes = {c['code'] for c in courses}
         tardives = [c for c in inventaire_pmu(programme) if c['code'] not in codes
                     and c.get('priorite_metier') in {'P1', 'P2'} and c.get('depart')
+                    and not hippodrome_exclu(c.get('hippodrome'))
                     and datetime.fromisoformat(c['depart']).astimezone(PARIS).hour >= 21]
-        for course in (*programme_metier, *tardives):
+        for course in (*courses, *tardives):
             if course_annulee(course) or not avant_depart(course, clock()):
                 continue
             profil_ok = profil_preparation_disponible(cache, date, course, clock())

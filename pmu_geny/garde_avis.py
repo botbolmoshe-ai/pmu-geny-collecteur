@@ -2,11 +2,12 @@
 from pathlib import Path
 
 from .echeances_production import course_ouverte, instant
+from .selection_metier_v20_4 import hippodrome_exclu
 
 
 def avant_depart(cache, course, now):
     depart = instant(course.get('depart'))
-    if depart is None or now >= depart:
+    if hippodrome_exclu(course.get('hippodrome')) or depart is None or now >= depart:
         return False
     # PMU peut confirmer le départ avant l'heure indicative du programme.
     statut = course.get('statut_pmu') or ''

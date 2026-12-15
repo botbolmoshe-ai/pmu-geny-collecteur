@@ -40,6 +40,9 @@ def podium_programme(course):
 
 
 def enregistrer_resultats(cache:Path,course:dict,participants:dict,*,observe=None):
+    from .selection_metier_v20_4 import hippodrome_exclu
+    if hippodrome_exclu(course.get('hippodrome')):
+        return 'HORS_PERIMETRE'
     from .auto_v18 import BASE,_list,_num,save
     from .echeances_production import instant
     from .partants_actuels_v21 import statut_participation
@@ -93,6 +96,7 @@ def enregistrer_resultats(cache:Path,course:dict,participants:dict,*,observe=Non
     # officielle n'est pas fournie par cette réponse.
     save(file,{'date':course['date'],'course':course['code'],'source':'PMU_API_PARTICIPANTS',
                'verifie_utc':observe.astimezone(timezone.utc).isoformat(),
+               'hippodrome':course.get('hippodrome'),
                'podium_definitif_pmu':podium,'arrivee':rows,
                'incidents_pmu':incidents, 'noms_pmu':noms,
                **({'statuts_participation': statuts}

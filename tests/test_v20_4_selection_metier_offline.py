@@ -60,62 +60,74 @@ class SelectionTrotTest(unittest.TestCase):
         self.assertEqual((tier,reason),('P1','ALLOCATION_ELEVEE'))
         c['allocation']=9000;c['categorie']='Groupe III'
         self.assertEqual(niveau(c,{},'Fontainebleau',14)[0],'P1')
-    def test_trois_sites_en_apprentissage_sans_jalon_ni_perte_des_resultats(self):
+    def test_trois_sites_exclus_meme_pour_un_groupe_ou_grand_prix(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
-        from pmu_geny.echeances_production import (document_programme, filtre_evaluation,
-            reunions_du_jour, sauver, selection_predictive)
+        from pmu_geny.echeances_production import document_programme, filtre_evaluation, reunions_du_jour, sauver
+        from pmu_geny.garde_avis import avant_depart
+        from pmu_geny.preparation_prochaines import courses_preparees
 
         noms = ['HIPPODROME DE GRAIGNES', 'Vire Normandie', 'Hippodrome de Chartres']
-        courses, diag = self.run_prog([self.r(i, nom, [self.c(1, alloc=45000)])
-                                        for i, nom in enumerate(noms, 1)])
-        self.assertEqual(len(courses), 3)
-        self.assertTrue(all(c['apprentissage_seul'] and not c['top3_attendu'] for c in courses))
-        doc = document_programme({}, courses, diag['inventaire_reunions'], '2026-11-10T10:00:00+00:00')
-        self.assertEqual(selection_predictive(doc), {})
-        self.assertEqual(doc['courses_jalons'], [])
+        courses, diag = self.run_prog([self.r(i, nom, [
+            {**self.c(1, alloc=120000), 'groupe': 'Groupe I', 'libelle': 'Grand National du Trot'},
+        ]) for i, nom in enumerate(noms, 1)] + [self.r(4, 'Vincennes', [self.c(1)])])
+        self.assertEqual([c['code'] for c in courses], ['R4C1'])
+        self.assertEqual(diag['exclusions']['metier_hippodrome_exclu'], 3)
+        # Relecture d'un ancien programme qui considérait les trois réunions comme éligibles.
+        anciens = [{**c, 'priorite_metier': 'P1', 'top3_attendu': True} for c in diag['inventaire_reunions']]
+        doc = document_programme({}, anciens, anciens, '2026-11-10T10:00:00+00:00')
+        self.assertEqual([c['code'] for c in doc['courses_jalons']], ['R4C1'])
         with TemporaryDirectory() as tmp:
             cache = Path(tmp)
             sauver(cache/'sources_pmu'/f'programme_{self.date}.json', doc)
-            self.assertEqual(len(list(reunions_du_jour(cache, self.date))), 3)
-            self.assertTrue(all(not r['attendues'] for r in reunions_du_jour(cache, self.date)))
+            self.assertEqual([r['reunion'] for r in reunions_du_jour(cache, self.date)], [f'{self.date}_R4'])
             self.assertFalse(filtre_evaluation(cache)(f'{self.date}_R1C1'))
-            self.assertTrue(filtre_evaluation(cache, apprentissage=True)(f'{self.date}_R1C1'))
+            self.assertFalse(avant_depart(cache, anciens[0], datetime.fromisoformat('2026-11-10T11:00:00+00:00')))
+            tardive = {**anciens[0], 'depart': '2026-11-10T22:00:00+01:00'}
+            self.assertEqual(courses_preparees({'inventaire_reunions': [tardive]}, {}), {})
 
-    def test_exceptions_sportives_limitees_et_groupe_cite_dans_eligibilite(self):
-        normal = self.c(1, alloc=50000)
-        normal['conditions'] = ('Prix Test Course C 50.000. - Attelé. - 2.700 mètres. '
-                                'Sont exclus les chevaux classés en Groupe I.')
-        for c in (normal, {**normal, 'categorie': 'Groupe III'},
-                  {**normal, 'libelle': 'Grand National du Trot des amateurs'}):
-            self.assertTrue(niveau(c, {}, 'Graignes', 14)[2]['apprentissage_seul'])
-        for c in ({**normal, 'groupe': {'code': 'G2'}},
-                  {**normal, 'libelle': 'Grand National du Trot'},
-                  {**normal, 'allocation': 100000}):
-            self.assertFalse(niveau(c, {}, 'Graignes', 14)[2].get('apprentissage_seul'))
-        self.assertFalse(niveau(normal, {}, 'Cabourg', 14)[2].get('apprentissage_seul'))
-
-    def test_capture_pmu_reservee_au_ml_sans_pronostic_ni_cotes(self):
+    def test_w01_ne_charge_pas_les_partants_exclus_ni_un_snapshot(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
         from unittest.mock import patch
         from pmu_geny.auto_v18 import run
         now = datetime(2026, 11, 10, 12, 0, tzinfo=ZoneInfo('Europe/Paris'))
-        c = self.c(1, alloc=25000)
-        c['distance'] = 2500
-        programme = {'reunions': [self.r(1, 'Chartres', [c])]}
-        participants = {'participants': []}
+        programme = {'reunions': [self.r(1, 'Chartres', [self.c(1, alloc=25000)])]}
         with TemporaryDirectory() as tmp, patch(
-                'pmu_geny.auto_v18.get_json', side_effect=[programme, participants]), patch(
-                'pmu_geny.ml_v19.snapshot_pmu', return_value='CAPTURE_PMU') as capture, patch(
-                'pmu_geny.ml_v19.predict_pmu') as prediction, patch(
-                'pmu_geny.cotes_v19.collecter') as cotes:
-            cache = Path(tmp)
-            run(cache, self.date, [], 0, max_discoveries=0, production=True, now=now)
-            capture.assert_called_once()
-            self.assertTrue(capture.call_args.args[1]['apprentissage_seul'])
-            prediction.assert_not_called()
-            cotes.assert_not_called()
+                'pmu_geny.auto_v18.get_json', return_value=programme) as get, patch(
+                'pmu_geny.ml_v19.snapshot_pmu') as capture:
+            run(Path(tmp), self.date, [], 0, max_discoveries=0, production=True, now=now)
+            self.assertFalse(any('/participants' in call.args[0] for call in get.call_args_list))
+            capture.assert_not_called()
+
+    def test_ml_exclut_les_captures_anciennes_sans_effacer_les_carrieres(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from pmu_geny.ml_v19 import dataset, save
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            date = self.date
+            lieux = {1:'Graignes', 2:'Vire Normandie', 3:'Chartres', 4:'Vincennes'}
+            save(p/'sources_pmu'/f'programme_{date}.json', {'inventaire_reunions': [
+                {'code': f'R{n}C1', 'hippodrome': lieu} for n, lieu in lieux.items() if n != 2]})
+            for n in lieux:
+                code = f'R{n}C1'
+                key = f'{date}_{code}.json'
+                save(p/'ml/instantanes'/key, {'date':date, 'code':code,
+                    'capture_utc':date+'T12:00:00+00:00', 'depart':date+'T13:00:00+00:00',
+                    'chevaux':[{'numero':m,'features':{'pmu_score_direct':m}} for m in range(1,5)]})
+                save(p/'arrivees'/key, {'verifie_utc':date+'T14:00:00+00:00',
+                    'arrivee':[{'numero':m,'rang':m} for m in range(1,4)]})
+                if n == 2:
+                    save(p/'sorties_pmu'/key, {'hippodrome':lieux[n]})
+            histoire = p/'historiques'/'123'/'historique_geny.json'
+            save(histoire, {'performances':[{'hippodrome':'Graignes'}]})
+            avant = histoire.read_bytes()
+            lignes, nombre = dataset(p, datetime.fromisoformat(date+'T15:00:00+00:00'))
+            self.assertEqual(nombre, 1)
+            self.assertEqual({r['course'] for r in lignes}, {f'{date}_R4C1'})
+            self.assertEqual(len(list((p/'ml/instantanes').glob('*.json'))), 4)
+            self.assertEqual(histoire.read_bytes(), avant)
 
     def test_p2_seuil(self):
         self.assertIsNone(niveau(self.c(1,nb=7),{},'Caen',7)[0])

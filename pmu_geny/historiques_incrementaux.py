@@ -200,6 +200,16 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
     for horse in state['chevaux'].values():
         retirer_anciens_reports_fixes(horse)
     from collections import Counter
+    from functools import lru_cache
+    from .echeances_production import inventaire_pmu
+    from .selection_metier_v20_4 import hippodrome_exclu
+
+    @lru_cache(maxsize=None)
+    def exclus(jour):
+        programme = lire(cache/'sources_pmu'/f'programme_{jour}.json')
+        return {c['code'] for c in [*inventaire_pmu(programme), *programme.get('programme', ())]
+                if c.get('code') and hippodrome_exclu(c.get('hippodrome'))}
+
     from .identites_chevaux import IndexGeny, TentativesGeny, source_identifiant
     from .sorties_pmu import lire_sorties_pour_collecte, couverture_collecte
     index = IndexGeny(cache)
@@ -219,6 +229,8 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
         counts = Counter(nom_normalise(h.get('nom')) for h in participants.values())
         date, rncn = code.split('_')
         course = lire(cache/'orchestration'/f'{date}.json').get('courses', {}).get(rncn, {})
+        if rncn in exclus(date) or hippodrome_exclu(course.get('hippodrome')):
+            continue
         from .geny_public import liens_course
         reperes = liens_course(cache, code, course, now)
         cid = course_geny_connue(cache,code)

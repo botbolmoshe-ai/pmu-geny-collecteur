@@ -85,7 +85,7 @@ class ProductionMLTests(unittest.TestCase):
     def test_existing_experimental_model_serves_during_schema_transition(self):
         from pmu_geny.cycle_ml_actif import POINTEUR, STATUT
         from pmu_geny.maturite_ml import sha
-        from pmu_geny.ml_v19 import ACTIVE_MODEL_SCHEMA, PREVIOUS_ACTIVE_FEATURES
+        from pmu_geny.ml_v19 import ACTIVE_MODEL_SCHEMA, PREVIOUS_ACTIVE_FEATURES, VERSION_CORPUS
 
         path = self.root / 'ml/modeles_experimentaux/precedent/modele.joblib'
         path.parent.mkdir(parents=True)
@@ -93,8 +93,11 @@ class ProductionMLTests(unittest.TestCase):
                      'schema': ACTIVE_MODEL_SCHEMA, 'modele': 'test', 'statut': STATUT,
                      'entrainement_utc': '2026-11-14T16:00:00+00:00',
                      'dernier_label_entrainement_utc': '2026-11-14T15:00:00+00:00'}, path)
-        save(self.root / POINTEUR, {'statut': STATUT, 'fichier_modele': str(path.relative_to(self.root)),
-                                   'sha256_modele': sha(path), 'schema': ACTIVE_MODEL_SCHEMA})
+        meta = {'statut': STATUT, 'fichier_modele': str(path.relative_to(self.root)),
+                'sha256_modele': sha(path), 'schema': ACTIVE_MODEL_SCHEMA}
+        save(self.root / POINTEUR, meta)
+        self.assertEqual(predict_pmu(self.root, self.course, self.raw, self.now), 'ML_NON_ENTRAINE')
+        save(self.root / POINTEUR, {**meta, 'version_corpus': VERSION_CORPUS})
         self.assertEqual(predict_pmu(self.root, self.course, self.raw, self.now), 'ML_EXPERIMENTAL_CALCULE')
         doc = load(self.root/'pronostics/2026-11-15_R1C1_ml_latest.json')
         self.assertEqual(doc['features_schema'], ACTIVE_MODEL_SCHEMA)
@@ -154,6 +157,7 @@ class ProductionMLTests(unittest.TestCase):
 
     def prospective_candidate(self):
         from pmu_geny.maturite_ml import CANDIDATE, sha, thresholds
+        from pmu_geny.ml_v19 import VERSION_CORPUS
         artifact = self.root / 'ml/staged.joblib'
         artifact.parent.mkdir(parents=True, exist_ok=True)
         joblib.dump({'model': ProfileModel(), 'features': FEATURES, 'schema': MODEL_SCHEMA,
@@ -166,6 +170,7 @@ class ProductionMLTests(unittest.TestCase):
         for limit in limits.values():
             limit.update(courses=1, observations=1, prospectives=2)
         candidate = {'sha256': digest, 'modele': 'test', 'seuils': limits, 'rapport': 'test',
+                     'version_corpus': VERSION_CORPUS,
                      'entrainement_utc': '2026-11-14T15:00:00+00:00',
                      'dernier_label_entrainement_utc': '2026-11-14T14:00:00+00:00',
                      'apprentissage_final': {}}

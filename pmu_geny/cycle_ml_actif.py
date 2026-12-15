@@ -5,7 +5,7 @@ import json
 from datetime import datetime,timezone
 from pathlib import Path
 
-from .ml_v19 import ACTIVE_FEATURES, ACTIVE_MODEL_SCHEMA, dataset, load, save
+from .ml_v19 import ACTIVE_FEATURES, ACTIVE_MODEL_SCHEMA, VERSION_CORPUS, dataset, load, save
 
 STATUT='ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE'
 POINTEUR=Path('ml/modele_experimental_actif.json')
@@ -24,7 +24,7 @@ def entrainer(cache,now=None):
     experience=load(cache/'ml/cycle_experimental.json',{}) or {}
     name=experience.get('modele')
     if name not in ('gradient_boosting','regression_logistique'):name='regression_logistique'
-    digest=hashlib.sha256(json.dumps({'version':2,'schema':ACTIVE_MODEL_SCHEMA,'features':ACTIVE_FEATURES,
+    digest=hashlib.sha256(json.dumps({'version':2,'version_corpus':VERSION_CORPUS,'schema':ACTIVE_MODEL_SCHEMA,'features':ACTIVE_FEATURES,
         'modele':name,'observations':records},sort_keys=True).encode()).hexdigest()
     old=load(cache/POINTEUR,{}) or {}
     if (old.get('empreinte_entrainement')==digest and old.get('statut')==STATUT
@@ -33,7 +33,7 @@ def entrainer(cache,now=None):
         save(cache/POINTEUR,result)
         return result
     result={'statut':'ML_EXPERIMENTAL_ATTENTE_DONNEES','verification_utc':now.isoformat(),
-        'empreinte_entrainement':digest,'courses':courses,'lignes':len(records),
+        'version_corpus':VERSION_CORPUS,'empreinte_entrainement':digest,'courses':courses,'lignes':len(records),
         'modele':name,'promotion_production':False,'schema':ACTIVE_MODEL_SCHEMA,
         'variables_modele':list(ACTIVE_FEATURES),
         'nature':'CANDIDAT_EXPERIMENTAL_NON_CALIBRE',
@@ -68,7 +68,8 @@ def entrainer(cache,now=None):
 
 def modele_disponible(cache):
     cache=Path(cache);meta=load(cache/POINTEUR,{}) or {}
-    if meta.get('statut') != STATUT or meta.get('schema') != ACTIVE_MODEL_SCHEMA:
+    if (meta.get('statut') != STATUT or meta.get('schema') != ACTIVE_MODEL_SCHEMA
+            or meta.get('version_corpus') != VERSION_CORPUS):
         return None
     path=cache/str(meta.get('fichier_modele',''))
     root=(cache/'ml/modeles_experimentaux').resolve()

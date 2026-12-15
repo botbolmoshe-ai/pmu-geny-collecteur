@@ -11,6 +11,8 @@ import re
 from pathlib import Path
 from dashboard.trot_analytics.dates import PARIS, instant_iso as instant
 
+from .selection_metier_v20_4 import hippodrome_exclu
+
 PHASES = {'H4': timedelta(hours=4), 'H3': timedelta(hours=3), 'H2': timedelta(hours=2)}
 PHASES_LECTURE = (*PHASES, 'H1')
 VERSION_JALONS = 'H3_H2_QUOTIDIENS'
@@ -38,7 +40,7 @@ def sauver(path, value):
 
 def courses_du_jour(cache, now):
     day = now.astimezone(PARIS).date().isoformat()
-    return day, lire(Path(cache)/'sources_pmu'/f'programme_{day}.json').get('programme', [])
+    return day, list(selection_predictive(lire(Path(cache)/'sources_pmu'/f'programme_{day}.json')).values())
 
 
 STATUTS_PUBLIES = {'PUBLIE_A_TEMPS', 'PUBLIE_EN_RETARD'}
@@ -68,21 +70,17 @@ def selection_predictive(programme):
         courses = [c for c in inventaire_pmu(programme) if c.get('top3_attendu', True)]
     return {c['code']: c for c in courses
             if c.get('priorite_metier', 'P1') in {'P1', 'P2'} and not course_annulee(c)
-            and not c.get('apprentissage_seul')}
+            and not hippodrome_exclu(c.get('hippodrome'))}
 
 
-def filtre_evaluation(cache, *, apprentissage=False):
+def filtre_evaluation(cache):
     """Mettre en cache le périmètre daté durant une lecture de corpus ou de registre."""
     from functools import lru_cache
 
     @lru_cache(maxsize=None)
     def selection(day):
         programme = lire(Path(cache)/'sources_pmu'/f'programme_{day}.json')
-        suivies = selection_predictive(programme)
-        if apprentissage:
-            suivies.update({c['code']: c for c in programme.get('programme', ())
-                            if c.get('apprentissage_seul') and not course_annulee(c)})
-        return programme, suivies
+        return programme, selection_predictive(programme)
 
     def admissible(key, limite=None):
         day, _, code = key.partition('_')
@@ -92,8 +90,6 @@ def filtre_evaluation(cache, *, apprentissage=False):
         course = courses.get(code)
         if not course:
             return False
-        if apprentissage and course.get('apprentissage_seul'):
-            return True  # La chronologie du snapshot et de l'arrivée est vérifiée par le dataset.
         limite = limite or instant(course.get('depart'))
         return not limite or statut_selection(programme, code, limite) == 'EXIGIBLE'
 
@@ -139,15 +135,12 @@ def reunions_du_jour(cache, day, *, programme=None, inventaire=None):
         inventaire = inventaire_pmu(programme)
     selection = selection_predictive(programme)
     suivies = {code.split('C', 1)[0] for code in selection}
-    # Les réunions d'apprentissage gardent leurs résultats officiels, sans jalon de prévision.
-    suivies.update(c['code'].split('C', 1)[0] for c in programme.get('programme', ())
-                   if c.get('apprentissage_seul') and not course_annulee(c))
     for revision in programme.get('perimetre_predictif', {}).get('revisions', []):
         suivies.update(code.split('C', 1)[0] for code in revision['selection'])
     groupes = defaultdict(list)
     for course in inventaire:
         ident = re.fullmatch(r'(R[1-9]\d*)C[1-9]\d*', course.get('code', ''))
-        if ident:
+        if ident and not hippodrome_exclu(course.get('hippodrome')):
             groupes[ident[1]].append(course)
     for ident, courses in sorted(groupes.items()):
         maintenues = [c for c in courses if not course_annulee(c)]
@@ -276,6 +269,7 @@ def course_ouverte(cache, day, course, now):
     depart = instant(course.get('depart'))
     statut = course.get('statut_pmu') or ''
     if (depart is None or now >= depart or course_annulee(course)
+            or hippodrome_exclu(course.get('hippodrome'))
             or statut in {'DEPART_DONNE', 'COURSE_EN_COURS', 'FIN_COURSE'}
             or statut.startswith('ARRIVEE_')):
         return False

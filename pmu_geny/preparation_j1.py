@@ -8,13 +8,13 @@ from pathlib import Path
 
 from dashboard.trot_analytics.dates import meme_date_sheets
 
-from .echeances_production import course_annulee, fichier_j1, instant, lire, sauver
+from .echeances_production import fichier_j1, instant, lire, sauver, selection_predictive
 from .preparation_prochaines import evaluer
 
 
 def courses_attendues(cache, date):
     programme = lire(cache / 'sources_pmu' / f'programme_{date}.json')
-    return {c['code']: c for c in programme.get('programme', []) if not course_annulee(c)}
+    return selection_predictive(programme)
 
 
 def relire_partants(cache, date, rows):
