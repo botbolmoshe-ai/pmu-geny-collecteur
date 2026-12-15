@@ -2755,7 +2755,7 @@
       "depart_a_venir_utc": "2026-12-15T12:27:00+00:00",
       "premier_depart_reunion_utc": "2026-12-15T10:12:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2626458",
         "nom": "Hode de la Vronde",
@@ -2771,7 +2771,7 @@
       "prochaine_verification_utc": "2026-12-01T20:57:36.416277+00:00",
       "nombre_performances": 77,
       "nombre_annonce_geny": 77,
-      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-11",
       "sync_details": {
@@ -2800,14 +2800,19 @@
       "format_structure_geny": false,
       "lecture_incidents_v2": true,
       "dernier_echec_collecte": {
-        "utc": "2026-12-14T19:31:50.636636+00:00",
-        "statut": "COMPLET",
-        "motifs": [],
-        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
-        "identite_verifiee": true,
-        "diagnostic": "resultats/incremental/2626458/1797276709878556591/resultat.json",
+        "utc": "2026-12-15T12:09:17.604809+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "nombre_annonce_geny": null,
+        "nombre_extrait": null,
+        "diagnostic": "resultats/incremental/2626458/1797336555985583378/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1701583/partants-pronostics"
-      }
+      },
+      "prochain_essai_utc": "2026-12-15T12:39:17.604809+00:00"
     },
     "2626925": {
       "nom": "HAJIME",
@@ -270767,7 +270772,7 @@
     }
   },
   "passage_utc": "2026-12-15T12:05:52.398552+00:00",
-  "maj_utc": "2026-12-15T12:09:12.706222+00:00",
+  "maj_utc": "2026-12-15T12:09:17.829735+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 3,
@@ -273366,7 +273371,7 @@
   "sync_kpi_utc": "2026-12-15T11:43:45.551599+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-15T12:05:52.398552+00:00",
-    "controle_utc": "2026-12-15T12:09:12.706222+00:00",
+    "controle_utc": "2026-12-15T12:09:17.829735+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -273374,19 +273379,20 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 3,
+    "requetes_http_geny": 5,
     "requetes_geny_par_ressource": {
-      "document": 3
+      "document": 4,
+      "script": 1
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 160.44,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 3.57,
-    "refus_sans_validation": 1,
+    "duree_acces_geny_secondes": 5.19,
+    "refus_sans_validation": 2,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -273394,7 +273400,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 0,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-15T12:29:17.604719+00:00",
     "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -273795,5 +273801,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-15T12:29:17.604719+00:00"
 }
