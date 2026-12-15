@@ -12233,7 +12233,7 @@
       "id_pmu": "I AM PHYT'S-BAIE DES ANGES-OPIUM",
       "verification_periodique": true,
       "id": "2685659",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2685659",
         "nom": "I Am Phyt's",
@@ -12255,7 +12255,7 @@
       "prochaine_verification_utc": "2026-12-15T05:53:53.309694+00:00",
       "nombre_performances": 64,
       "nombre_annonce_geny": 64,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-29",
       "format_structure_geny": true,
@@ -12280,7 +12280,17 @@
           "cellules_actualisees": 0
         }
       },
-      "sync_utc": "2026-12-14T06:12:14.891106+00:00"
+      "sync_utc": "2026-12-14T06:12:14.891106+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T11:39:13.376634+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 64,
+        "nombre_extrait": 64,
+        "diagnostic": "resultats/incremental/2685659/1797334752587890087/resultat.json"
+      }
     },
     "2685901": {
       "nom": "IMAGINE D'ATOUT",
@@ -270682,7 +270692,7 @@
     }
   },
   "passage_utc": "2026-12-15T11:35:48.467635+00:00",
-  "maj_utc": "2026-12-15T11:39:08.749804+00:00",
+  "maj_utc": "2026-12-15T11:39:13.416475+00:00",
   "bilan": {
     "chevaux_suivis": 6694,
     "tentatives_collecte": 3,
@@ -273376,7 +273386,7 @@
   "sync_kpi_utc": "2026-12-15T11:08:15.485048+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-15T11:35:48.467635+00:00",
-    "controle_utc": "2026-12-15T11:39:08.749804+00:00",
+    "controle_utc": "2026-12-15T11:39:13.416475+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 75.62,
@@ -273384,16 +273394,16 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 3,
+    "requetes_http_geny": 4,
     "requetes_geny_par_ressource": {
-      "document": 3
+      "document": 4
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 158.72,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 2.57,
+    "duree_acces_geny_secondes": 3.35,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 17.97,
+    "carrieres_validees_par_heure_cycle": 17.57,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
