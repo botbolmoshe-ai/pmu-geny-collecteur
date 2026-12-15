@@ -60,6 +60,63 @@ class SelectionTrotTest(unittest.TestCase):
         self.assertEqual((tier,reason),('P1','ALLOCATION_ELEVEE'))
         c['allocation']=9000;c['categorie']='Groupe III'
         self.assertEqual(niveau(c,{},'Fontainebleau',14)[0],'P1')
+    def test_trois_sites_en_apprentissage_sans_jalon_ni_perte_des_resultats(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from pmu_geny.echeances_production import (document_programme, filtre_evaluation,
+            reunions_du_jour, sauver, selection_predictive)
+
+        noms = ['HIPPODROME DE GRAIGNES', 'Vire Normandie', 'Hippodrome de Chartres']
+        courses, diag = self.run_prog([self.r(i, nom, [self.c(1, alloc=45000)])
+                                        for i, nom in enumerate(noms, 1)])
+        self.assertEqual(len(courses), 3)
+        self.assertTrue(all(c['apprentissage_seul'] and not c['top3_attendu'] for c in courses))
+        doc = document_programme({}, courses, diag['inventaire_reunions'], '2026-11-10T10:00:00+00:00')
+        self.assertEqual(selection_predictive(doc), {})
+        self.assertEqual(doc['courses_jalons'], [])
+        with TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            sauver(cache/'sources_pmu'/f'programme_{self.date}.json', doc)
+            self.assertEqual(len(list(reunions_du_jour(cache, self.date))), 3)
+            self.assertTrue(all(not r['attendues'] for r in reunions_du_jour(cache, self.date)))
+            self.assertFalse(filtre_evaluation(cache)(f'{self.date}_R1C1'))
+            self.assertTrue(filtre_evaluation(cache, apprentissage=True)(f'{self.date}_R1C1'))
+
+    def test_exceptions_sportives_limitees_et_groupe_cite_dans_eligibilite(self):
+        normal = self.c(1, alloc=50000)
+        normal['conditions'] = ('Prix Test Course C 50.000. - Attelé. - 2.700 mètres. '
+                                'Sont exclus les chevaux classés en Groupe I.')
+        for c in (normal, {**normal, 'categorie': 'Groupe III'},
+                  {**normal, 'libelle': 'Grand National du Trot des amateurs'}):
+            self.assertTrue(niveau(c, {}, 'Graignes', 14)[2]['apprentissage_seul'])
+        for c in ({**normal, 'groupe': {'code': 'G2'}},
+                  {**normal, 'libelle': 'Grand National du Trot'},
+                  {**normal, 'allocation': 100000}):
+            self.assertFalse(niveau(c, {}, 'Graignes', 14)[2].get('apprentissage_seul'))
+        self.assertFalse(niveau(normal, {}, 'Cabourg', 14)[2].get('apprentissage_seul'))
+
+    def test_capture_pmu_reservee_au_ml_sans_pronostic_ni_cotes(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from pmu_geny.auto_v18 import run
+        now = datetime(2026, 11, 10, 12, 0, tzinfo=ZoneInfo('Europe/Paris'))
+        c = self.c(1, alloc=25000)
+        c['distance'] = 2500
+        programme = {'reunions': [self.r(1, 'Chartres', [c])]}
+        participants = {'participants': []}
+        with TemporaryDirectory() as tmp, patch(
+                'pmu_geny.auto_v18.get_json', side_effect=[programme, participants]), patch(
+                'pmu_geny.ml_v19.snapshot_pmu', return_value='CAPTURE_PMU') as capture, patch(
+                'pmu_geny.ml_v19.predict_pmu') as prediction, patch(
+                'pmu_geny.cotes_v19.collecter') as cotes:
+            cache = Path(tmp)
+            run(cache, self.date, [], 0, max_discoveries=0, production=True, now=now)
+            capture.assert_called_once()
+            self.assertTrue(capture.call_args.args[1]['apprentissage_seul'])
+            prediction.assert_not_called()
+            cotes.assert_not_called()
+
     def test_p2_seuil(self):
         self.assertIsNone(niveau(self.c(1,nb=7),{},'Caen',7)[0])
         self.assertIsNone(niveau(self.c(1,alloc=9000),{},'Caen',14)[0])

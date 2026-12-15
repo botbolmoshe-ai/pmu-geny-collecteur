@@ -666,7 +666,9 @@ def source_rows(cache, *, now=None):
                 'ml_score_non_calibre':ml_h.get('score_non_calibre',ml_h.get('proba_podium_estimee','')),
                 'ml_top3':'OUI' if ml_rank and ml_rank<=3 else '',
                 'ml_modele_statut':statut_ml(ml,info.get('depart','')),
-                'statut_prevision':'PREVISIONS_DISPONIBLES' if any(ranks[mode] for mode in ('direct','cotes','ml')) else existing.get('statut_prevision','TOP3_NON_CALCULE'),
+                'statut_prevision': ('APPRENTISSAGE_ML_SEUL' if info.get('apprentissage_seul') else
+                    'PREVISIONS_DISPONIBLES' if any(ranks[mode] for mode in ('direct','cotes','ml'))
+                    else existing.get('statut_prevision','TOP3_NON_CALCULE')),
                 'mode_calcul_top3':'DIRECT+COTES+ML_SEPARES' if any(ranks[mode] for mode in ('direct','cotes','ml')) else existing.get('mode_calcul_top3','NON_CALCULE'),
                 'top3_direct_utc':direct.get('calcul_utc',''),
                 'top3_cotes_utc':marche.get('calcul_utc','') if selection_cotes else '',

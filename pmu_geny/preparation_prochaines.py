@@ -16,6 +16,7 @@ def courses_preparees(program, selection):
         depart = inc.instant(course.get('depart'))
         if (depart and depart.astimezone(PARIS).hour >= 21
                 and course.get('priorite_metier') in {'P1', 'P2'}
+                and not course.get('apprentissage_seul')
                 and not course_annulee(course)):
             courses.setdefault(course['code'], course)
     return courses
