@@ -3,8 +3,8 @@
   "course": "R1C3",
   "depart": "2026-12-16T15:09:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-15T07:32:06.192026+00:00",
-  "avis_observes_utc": "2026-12-15T07:32:06.308685+00:00",
+  "donnees_observees_utc": "2026-12-15T09:46:39.894863+00:00",
+  "avis_observes_utc": "2026-12-15T09:46:40.141781+00:00",
   "version_moteur": "direct-v34-secours-pmu",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -68,32 +68,6 @@
       "identifiant_historique": "2827424"
     },
     {
-      "numero": 8,
-      "nom": "LADY DE BOUERE",
-      "score_direct": 2.172,
-      "score_direct_sans_avis": 2.172,
-      "avis_direct": {
-        "sources": [
-          "PMU"
-        ],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 1.8053,
-      "forme_geny_direct": 2.3291,
-      "poids_geny_direct": 0.7,
-      "qualite_score": "CONTEXTE_DOCUMENTE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 13,
-      "distance_proche": 2,
-      "comparabilite_moyenne": 0.1978,
-      "ferrures_historiques_comparees": 13,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2797803"
-    },
-    {
       "numero": 12,
       "nom": "LOKA LOKA",
       "score_direct": 1.967,
@@ -122,26 +96,52 @@
     {
       "numero": 9,
       "nom": "LADY DE JANEIRO",
-      "score_direct": 1.7793,
-      "score_direct_sans_avis": 1.7793,
+      "score_direct": 1.8895,
+      "score_direct_sans_avis": 1.8895,
       "avis_direct": {
         "sources": [],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
       },
-      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "source_forme": "PMU_MUSIQUE_SEULE",
       "forme_pmu_direct": 1.8895,
-      "forme_geny_direct": 1.7321,
-      "poids_geny_direct": 0.7,
-      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "forme_geny_direct": null,
+      "poids_geny_direct": 0.0,
+      "qualite_score": "PMU_NON_CONTEXTUALISE",
       "musique_exploitable": 5,
-      "historique_exploitable": 14,
-      "distance_proche": 2,
-      "comparabilite_moyenne": 0.2459,
-      "ferrures_historiques_comparees": 14,
+      "historique_exploitable": 0,
+      "distance_proche": 0,
+      "comparabilite_moyenne": null,
+      "ferrures_historiques_comparees": 0,
       "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2811440"
+      "identifiant_historique": null
+    },
+    {
+      "numero": 8,
+      "nom": "LADY DE BOUERE",
+      "score_direct": 1.8053,
+      "score_direct_sans_avis": 1.8053,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
+      "source_forme": "PMU_MUSIQUE_SEULE",
+      "forme_pmu_direct": 1.8053,
+      "forme_geny_direct": null,
+      "poids_geny_direct": 0.0,
+      "qualite_score": "PMU_NON_CONTEXTUALISE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 0,
+      "distance_proche": 0,
+      "comparabilite_moyenne": null,
+      "ferrures_historiques_comparees": 0,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": null
     },
     {
       "numero": 16,
@@ -512,10 +512,10 @@
       "identifiant_historique": "2827424"
     },
     {
-      "numero": 8,
-      "nom": "LADY DE BOUERE",
-      "score_direct": 2.172,
-      "score_direct_sans_avis": 2.172,
+      "numero": 12,
+      "nom": "LOKA LOKA",
+      "score_direct": 1.967,
+      "score_direct_sans_avis": 1.967,
       "avis_direct": {
         "sources": [
           "PMU"
@@ -525,17 +525,17 @@
         "ajustement": 0.0
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 1.8053,
-      "forme_geny_direct": 2.3291,
+      "forme_pmu_direct": 1.9146,
+      "forme_geny_direct": 1.9895,
       "poids_geny_direct": 0.7,
       "qualite_score": "CONTEXTE_DOCUMENTE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 13,
-      "distance_proche": 2,
-      "comparabilite_moyenne": 0.1978,
-      "ferrures_historiques_comparees": 13,
+      "musique_exploitable": 4,
+      "historique_exploitable": 10,
+      "distance_proche": 6,
+      "comparabilite_moyenne": 0.5559,
+      "ferrures_historiques_comparees": 10,
       "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2797803"
+      "identifiant_historique": "2803545"
     }
   ],
   "note": "Direct heuristique: musique PMU et historiques Geny anterieurs ponderes par discipline, distance, hippodrome, ferrure documentee et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Scores non calibres; facteurs manquants explicites.",
@@ -553,7 +553,7 @@
       "gains_carriere_euros": 64875.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 34,
       "sorties_observees": 34,
       "fenetre_crack_jours": 1095,
@@ -569,7 +569,7 @@
       "historique_extrait_utc": "2026-11-22T23:59:28.764138+00:00",
       "source_historique": "https://www.geny.com/cheval/2805124-lady-du-vallon/course/1699523",
       "identifiant_historique": "2805124",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "2": {
       "nom": "LAGUNA SECA",
@@ -583,7 +583,7 @@
       "gains_carriere_euros": 65200.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 26,
       "sorties_observees": 26,
       "fenetre_crack_jours": 1095,
@@ -599,7 +599,7 @@
       "historique_extrait_utc": "2026-12-14T20:52:42.487865+00:00",
       "source_historique": "https://www.geny.com/cheval/2819935-laguna-seca",
       "identifiant_historique": "2819935",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "3": {
       "nom": "LAURENE DE BAILLY",
@@ -613,7 +613,7 @@
       "gains_carriere_euros": 64610.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 49,
       "sorties_observees": 49,
       "fenetre_crack_jours": 1095,
@@ -629,7 +629,7 @@
       "historique_extrait_utc": "2026-12-04T19:10:57.976687+00:00",
       "source_historique": "https://www.geny.com/cheval/2794150-laurene-de-bailly",
       "identifiant_historique": "2794150",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "4": {
       "nom": "LOUMIA CASTELETS",
@@ -643,7 +643,7 @@
       "gains_carriere_euros": 63720.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 29,
       "sorties_observees": 29,
       "fenetre_crack_jours": 1095,
@@ -659,7 +659,7 @@
       "historique_extrait_utc": "2026-12-04T06:56:50.245146+00:00",
       "source_historique": "https://www.geny.com/cheval/2793718-loumia-castelets",
       "identifiant_historique": "2793718",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "5": {
       "nom": "LOLA DE VILLARD",
@@ -673,7 +673,7 @@
       "gains_carriere_euros": 67460.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 19,
       "sorties_observees": 20,
       "fenetre_crack_jours": 1095,
@@ -689,7 +689,7 @@
       "historique_extrait_utc": "2026-12-02T15:24:14.961279+00:00",
       "source_historique": "https://www.geny.com/cheval/2827424-lola-de-villard",
       "identifiant_historique": "2827424",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "6": {
       "nom": "LUDIVINE DE BAILLY",
@@ -703,7 +703,7 @@
       "gains_carriere_euros": 66360.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 42,
       "sorties_observees": 42,
       "fenetre_crack_jours": 1095,
@@ -719,7 +719,7 @@
       "historique_extrait_utc": "2026-11-23T00:01:23.015182+00:00",
       "source_historique": "https://www.geny.com/cheval/2788630-ludivine-de-bailly/course/1698538",
       "identifiant_historique": "2788630",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "7": {
       "nom": "LILYROSE WIND",
@@ -733,7 +733,7 @@
       "gains_carriere_euros": 64775.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 38,
       "sorties_observees": 38,
       "fenetre_crack_jours": 1095,
@@ -749,67 +749,45 @@
       "historique_extrait_utc": "2026-12-04T19:13:20.860134+00:00",
       "source_historique": "https://www.geny.com/cheval/2814765-lilyrose-wind",
       "identifiant_historique": "2814765",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "8": {
       "nom": "LADY DE BOUERE",
       "statut": "",
-      "est_crack": false,
-      "est_haut_potentiel": false,
+      "est_crack": null,
+      "est_haut_potentiel": null,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": null,
-      "motif_haut_potentiel": null,
+      "motif_crack": "Historique pré-départ vérifié indisponible",
+      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
       "gains_carriere_euros": 63280.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
-      "sorties_verifiees": 31,
-      "sorties_observees": 31,
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
+      "sorties_verifiees": 0,
+      "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "jours_depuis_derniere_sortie": 31,
-      "rentree_apres_pause": false,
-      "performeur_regulier": false,
-      "specialiste_grands_rendez_vous": false,
-      "bilan_regularite": "3 victoires, 10 podiums / 24 sorties interprétables (730 j)",
-      "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
-      "bilan_disqualifications": "7/31 sorties documentées (1095 j)",
-      "profondeur_observee_jours": 1064,
-      "historique_extrait_utc": "2026-12-14T20:50:40.903061+00:00",
-      "source_historique": "https://www.geny.com/cheval/2797803-lady-de-bouere",
-      "identifiant_historique": "2797803",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "9": {
       "nom": "LADY DE JANEIRO",
       "statut": "",
-      "est_crack": false,
-      "est_haut_potentiel": false,
+      "est_crack": null,
+      "est_haut_potentiel": null,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": null,
-      "motif_haut_potentiel": null,
+      "motif_crack": "Historique pré-départ vérifié indisponible",
+      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
       "gains_carriere_euros": 68500.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
-      "sorties_verifiees": 36,
-      "sorties_observees": 36,
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
+      "sorties_verifiees": 0,
+      "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "jours_depuis_derniere_sortie": 53,
-      "rentree_apres_pause": false,
-      "performeur_regulier": false,
-      "specialiste_grands_rendez_vous": false,
-      "bilan_regularite": "3 victoires, 5 podiums / 30 sorties interprétables (730 j)",
-      "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
-      "bilan_disqualifications": "11/36 sorties documentées (1095 j)",
-      "profondeur_observee_jours": 901,
-      "historique_extrait_utc": "2026-12-14T20:52:18.255914+00:00",
-      "source_historique": "https://www.geny.com/cheval/2811440-lady-de-janeiro",
-      "identifiant_historique": "2811440",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "10": {
       "nom": "LADY DRY",
@@ -823,7 +801,7 @@
       "gains_carriere_euros": 60215.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 37,
       "sorties_observees": 37,
       "fenetre_crack_jours": 1095,
@@ -839,7 +817,7 @@
       "historique_extrait_utc": "2026-12-04T06:59:14.623001+00:00",
       "source_historique": "https://www.geny.com/cheval/2786805-lady-dry",
       "identifiant_historique": "2786805",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "11": {
       "nom": "L'AUDACE",
@@ -853,7 +831,7 @@
       "gains_carriere_euros": 57845.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 35,
       "sorties_observees": 35,
       "fenetre_crack_jours": 1095,
@@ -869,7 +847,7 @@
       "historique_extrait_utc": "2026-12-14T20:51:53.792328+00:00",
       "source_historique": "https://www.geny.com/cheval/2810858-l-audace",
       "identifiant_historique": "2810858",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "12": {
       "nom": "LOKA LOKA",
@@ -883,7 +861,7 @@
       "gains_carriere_euros": 62290.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 21,
       "sorties_observees": 21,
       "fenetre_crack_jours": 1095,
@@ -899,7 +877,7 @@
       "historique_extrait_utc": "2026-12-14T20:51:05.394979+00:00",
       "source_historique": "https://www.geny.com/cheval/2803545-loka-loka",
       "identifiant_historique": "2803545",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "13": {
       "nom": "L'HAVANA D'ELMA",
@@ -913,7 +891,7 @@
       "gains_carriere_euros": 61570.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 31,
       "sorties_observees": 31,
       "fenetre_crack_jours": 1095,
@@ -929,7 +907,7 @@
       "historique_extrait_utc": "2026-11-26T02:57:17.149199+00:00",
       "source_historique": "https://www.geny.com/cheval/2800192-l-havana-d-elma/course/1700109",
       "identifiant_historique": "2800192",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "14": {
       "nom": "LUNE DU DOUET",
@@ -943,7 +921,7 @@
       "gains_carriere_euros": 60255.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 41,
       "sorties_observees": 41,
       "fenetre_crack_jours": 1095,
@@ -959,7 +937,7 @@
       "historique_extrait_utc": "2026-12-14T20:50:16.510713+00:00",
       "source_historique": "https://www.geny.com/cheval/2787814-lune-du-douet",
       "identifiant_historique": "2787814",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "15": {
       "nom": "LOUISIANE LEMAN",
@@ -973,7 +951,7 @@
       "gains_carriere_euros": 61335.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 15,
       "sorties_observees": 15,
       "fenetre_crack_jours": 1095,
@@ -989,7 +967,7 @@
       "historique_extrait_utc": "2026-12-14T20:51:29.426380+00:00",
       "source_historique": "https://www.geny.com/cheval/2807992-louisiane-leman",
       "identifiant_historique": "2807992",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "16": {
       "nom": "LIBERTE HAUFOR",
@@ -1003,7 +981,7 @@
       "gains_carriere_euros": 57500.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 16,
       "sorties_observees": 16,
       "fenetre_crack_jours": 1095,
@@ -1019,7 +997,7 @@
       "historique_extrait_utc": "2026-12-14T20:53:06.514993+00:00",
       "source_historique": "https://www.geny.com/cheval/2820634-liberte-haufor",
       "identifiant_historique": "2820634",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     },
     "17": {
       "nom": "LADY AURELIA",
@@ -1033,7 +1011,7 @@
       "gains_carriere_euros": 62575.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T07:32:06.192026+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T09:46:39.894863+00:00",
       "sorties_verifiees": 32,
       "sorties_observees": 32,
       "fenetre_crack_jours": 1095,
@@ -1049,7 +1027,7 @@
       "historique_extrait_utc": "2026-12-04T06:56:21.518773+00:00",
       "source_historique": "https://www.geny.com/cheval/2780995-lady-aurelia",
       "identifiant_historique": "2780995",
-      "calcul_utc": "2026-12-15T07:32:08.000313+00:00"
+      "calcul_utc": "2026-12-15T09:46:41.305080+00:00"
     }
   },
   "candidat_depart": {
@@ -1057,7 +1035,7 @@
     "top3": [
       15,
       5,
-      8
+      12
     ],
     "partants_avec_forme_meme_depart": 7
   },
@@ -1066,7 +1044,7 @@
     "top3": [
       15,
       5,
-      8
+      12
     ],
     "partants_avec_signaux": 6
   },
@@ -1077,11 +1055,11 @@
       "ZEturf": 0
     },
     "pmu_musique": 17,
-    "geny_historique": 17,
-    "pmu_seul": 0,
+    "geny_historique": 15,
+    "pmu_seul": 2,
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-15T07:32:08.000313+00:00",
+  "calcul_utc": "2026-12-15T09:46:41.305080+00:00",
   "premier_calcul_utc": "2026-12-14T15:10:42.491382+00:00"
 }
