@@ -23,7 +23,7 @@ class ReessaisW03(TestCase):
                     'dernier_echec_collecte': {'statut': motif, 'utc': self.now.isoformat()},
                     'prochain_essai_utc': (self.now + timedelta(hours=6)).isoformat(),
                     'prochaine_sync_utc': (self.now + timedelta(hours=6)).isoformat()}
-                inc.retirer_ancien_report_six_heures(horse)
+                inc.retirer_anciens_reports_fixes(horse)
                 self.assertEqual('prochain_essai_utc' not in horse, remove)
                 self.assertIn('prochaine_sync_utc', horse)
 
@@ -65,3 +65,37 @@ class ReessaisW03(TestCase):
         back.noter_echec_nocturne(self.file, self.horse, self.now, {'statut': 'AUCUN_DEPART_GENY'})
         self.assertEqual(back.prochaine_tache(self.file, self.now, {}, nocturne=True),
                          (None, 'LIMITE_REESSAIS_NOCTURNES'))
+
+    def test_migration_publication_et_ferrures_ne_retire_que_les_rapports_anciens(self):
+        capture = self.now.isoformat()
+        horse = {'sync': 'A_FAIRE', 'sync_utc': capture, 'prochaine_sync_utc':
+                 (self.now + timedelta(hours=6, seconds=30)).isoformat(),
+                 'sync_details': {'Historique chevaux': {'lignes_ajoutees': 0}}}
+        inc.retirer_anciens_reports_fixes(horse)
+        self.assertNotIn('prochaine_sync_utc', horse)
+        ferrures = {'motif_actualisation': 'FERRURES_HISTORIQUES_A_COMPLETER',
+                    'historique_complet_au_utc': capture, 'prochain_essai_utc':
+                    (self.now + timedelta(hours=2, seconds=5)).isoformat()}
+        inc.retirer_anciens_reports_fixes(ferrures)
+        self.assertNotIn('prochain_essai_utc', ferrures)
+
+    def test_relecture_ferrures_attend_un_nouveau_releve_pmu_plutot_qu_un_delai(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import Mock
+        from pmu_geny.reparer_ferrures import reparer_partants
+
+        with TemporaryDirectory() as dossier:
+            cache = Path(dossier)
+            path = cache/'partants_actuels/2026-12-14_R1C1.json'
+            inc.ecrire(path, {'source': 'PMU_API_PARTICIPANTS', 'capture_utc': self.now.isoformat(),
+                              'chevaux': {'1': {'nom': 'Test'}}})
+            fetch = Mock(return_value={})
+            reparer_partants(cache, fetch=fetch)
+            reparer_partants(cache, fetch=fetch)
+            fetch.assert_called_once()
+            data = inc.lire(path)
+            data['capture_utc'] = (self.now + timedelta(minutes=1)).isoformat()
+            inc.ecrire(path, data)
+            reparer_partants(cache, fetch=fetch)
+            self.assertEqual(fetch.call_count, 2)

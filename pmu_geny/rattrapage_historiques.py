@@ -406,7 +406,7 @@ def preparer(cache,now):
     # Un autre contexte de course ne doit pas contourner le délai du même cheval.
     production=inc.lire(cache/inc.QUEUE,{'chevaux':{}})['chevaux']
     for horse in (*state['chevaux'].values(), *production.values()):
-        inc.retirer_ancien_report_six_heures(horse)
+        inc.retirer_anciens_reports_fixes(horse)
     delais_initiaux = tuple(dict(h) for h in state['chevaux'].values() if h.get('prochain_essai_utc'))
 
     @lru_cache(maxsize=None)

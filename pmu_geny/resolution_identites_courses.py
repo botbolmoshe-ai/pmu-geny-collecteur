@@ -169,6 +169,12 @@ def passage(cache, state, *, stop_requested, checkpoint, collect=None,
     for group in groups:
         courses.setdefault(group['engagement'], {'id': group['id'],
                            'cibles': len(group['partants']), 'tentatives': 0})
+    for result in courses.values():
+        restart = inc.instant(result.get('reprise_utc'))
+        lecture = inc.instant(result.get('lecture_utc'))
+        if (result.get('statut') == 'ERREUR_NAVIGATION' and restart and lecture
+                and restart - lecture == timedelta(hours=6)):
+            result.pop('reprise_utc', None)
     pending = [(r['tentatives'], -len(by_engagement[e]['partants']), e) for e, r in courses.items()
                if e in by_engagement and r.get('statut') in (None, 'DIFFERE_REFUS_GENY', 'ERREUR_NAVIGATION')
                and (not inc.instant(r.get('reprise_utc')) or inc.instant(r['reprise_utc']) <= now())]
@@ -198,9 +204,9 @@ def passage(cache, state, *, stop_requested, checkpoint, collect=None,
                 inc.suspendre_geny(cache, state, stamp, REFUS[status], mesure.get('reprise_au_plus_tot_utc'))
                 result.update(statut='DIFFERE_REFUS_GENY', dernier_refus=status,
                               reprise_utc=state['prochain_acces_geny_utc'])
-            elif status == 'ERREUR_NAVIGATION':
-                result['reprise_utc'] = (stamp + timedelta(hours=6)).isoformat()
-            elif status == 'PAGE_LUE':
+            else:
+                result.pop('reprise_utc', None)
+            if status == 'PAGE_LUE':
                 accepted, conflicts = preuves_concordantes(cache, course, response['preuve'], stamp)
                 ids = {link['id'] for link in accepted.values()}
                 result.update(identites_confirmees=len(accepted), conflits=conflicts,
