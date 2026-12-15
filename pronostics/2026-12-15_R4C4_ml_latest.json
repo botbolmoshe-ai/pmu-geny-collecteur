@@ -1,16 +1,16 @@
 {
   "date": "2026-12-15",
   "course": "R4C4",
-  "calcul_utc": "2026-12-15T08:13:21.423184+00:00",
-  "depart": "2026-12-15T15:57:00+01:00",
-  "donnees_observees_utc": "2026-12-15T08:12:33.500851+00:00",
+  "calcul_utc": "2026-12-15T15:01:34.078095+00:00",
+  "depart": "2026-12-15T16:06:00+01:00",
+  "donnees_observees_utc": "2026-12-15T15:01:28.906743+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-14T20:19:53.015197+00:00",
-  "dernier_label_entrainement_utc": "2026-12-14T20:18:32.041149+00:00",
-  "empreinte_modele": "4620df5d26c0e84c6d8412e4cac93e849f611edd4b78db5209a8e3451cab9fd1",
+  "entrainement_utc": "2026-12-15T14:02:28.282440+00:00",
+  "dernier_label_entrainement_utc": "2026-12-15T14:01:26.822900+00:00",
+  "empreinte_modele": "5270bd1acfa29543f088d2c56b72e2f5c3b4ad998e47780cc52f865e43fe767b",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -230,6 +230,13 @@
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 14,
         "rang_gains_lot": 14,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 1,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "duo_sorties": 1,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.0
@@ -481,6 +488,9 @@
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 14,
         "rang_gains_lot": 11,
+        "zeturf_ecurie_parcours": 0,
+        "zeturf_ecurie_faute": 0,
+        "zeturf_ecurie_engagement": 0,
         "duo_sorties": 1,
         "duo_victoires_pct": 1.0,
         "duo_podiums_pct": 1.0,
@@ -539,7 +549,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": null,
-        "entraineur_score": 0.1568627450980392,
+        "entraineur_score": 0.15384615384615385,
         "pmu_score_direct": 6.08,
         "age_ans": 6.0,
         "gains_euros": 73425.0,
@@ -622,7 +632,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2692307692307692,
-        "entraineur_score": 0.125,
+        "entraineur_score": 0.17647058823529413,
         "pmu_score_direct": 7.98,
         "age_ans": 6.0,
         "gains_euros": 73550.0,
@@ -674,7 +684,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2784525-kezio-josselyn/course/1699049",
       "historique_extrait_utc": "2026-11-19T18:14:01.732965+00:00",
       "intervenants_pmu": {
@@ -883,7 +893,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2,
-        "entraineur_score": 0.1568627450980392,
+        "entraineur_score": 0.15384615384615385,
         "pmu_score_direct": 0.96,
         "age_ans": 5.0,
         "gains_euros": 80885.0,
@@ -1004,6 +1014,13 @@
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 14,
         "rang_gains_lot": 5,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "parcours_sorties": 3,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.0
@@ -1091,7 +1108,14 @@
         "piste_pmu_petite": 0,
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 4
+        "rang_gains_lot": 4,
+        "avis_geny_favori": 1,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0
       }
     },
     {
@@ -1171,7 +1195,17 @@
         "piste_pmu_petite": 0,
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 3
+        "rang_gains_lot": 3,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
+        "zeturf_commentaire_parcours": 0,
+        "zeturf_commentaire_faute": 0,
+        "zeturf_commentaire_engagement": 0
       }
     },
     {
@@ -1194,7 +1228,7 @@
       "historique_complet": false,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2770409-kiss-me-pole",
-      "historique_extrait_utc": "2026-12-14T19:50:31.824637+00:00",
+      "historique_extrait_utc": "2026-12-14T12:36:38.305882+00:00",
       "intervenants_pmu": {
         "driver_score": "VHERARD",
         "entraineur_score": "JHERARD"
@@ -1272,7 +1306,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2770983-kador-josselyn/course/1699049",
       "historique_extrait_utc": "2026-11-19T18:16:05.975418+00:00",
       "intervenants_pmu": {
@@ -1349,108 +1383,108 @@
   ],
   "top3": [
     {
-      "numero": 12,
-      "nom": "KANDEL DE BEYLEV",
-      "cheval_id": "2770373",
-      "score_non_calibre": 0.756
-    },
-    {
-      "numero": 6,
-      "nom": "KETTINA DU CYGNE",
-      "cheval_id": "2773892",
-      "score_non_calibre": 0.73501
-    },
-    {
       "numero": 13,
       "nom": "KISS ME POLE",
       "cheval_id": "2770409",
-      "score_non_calibre": 0.72842
-    }
-  ],
-  "classement_complet": [
+      "score_non_calibre": 0.63173
+    },
     {
       "numero": 12,
       "nom": "KANDEL DE BEYLEV",
       "cheval_id": "2770373",
-      "score_non_calibre": 0.756
-    },
-    {
-      "numero": 6,
-      "nom": "KETTINA DU CYGNE",
-      "cheval_id": "2773892",
-      "score_non_calibre": 0.73501
-    },
-    {
-      "numero": 13,
-      "nom": "KISS ME POLE",
-      "cheval_id": "2770409",
-      "score_non_calibre": 0.72842
+      "score_non_calibre": 0.61842
     },
     {
       "numero": 5,
       "nom": "KATANE DU CORTA",
       "cheval_id": "2770350",
-      "score_non_calibre": 0.70695
+      "score_non_calibre": 0.60735
+    }
+  ],
+  "classement_complet": [
+    {
+      "numero": 13,
+      "nom": "KISS ME POLE",
+      "cheval_id": "2770409",
+      "score_non_calibre": 0.63173
+    },
+    {
+      "numero": 12,
+      "nom": "KANDEL DE BEYLEV",
+      "cheval_id": "2770373",
+      "score_non_calibre": 0.61842
+    },
+    {
+      "numero": 5,
+      "nom": "KATANE DU CORTA",
+      "cheval_id": "2770350",
+      "score_non_calibre": 0.60735
     },
     {
       "numero": 8,
       "nom": "LOVER SIXTY ONE",
       "cheval_id": "2784179",
-      "score_non_calibre": 0.6939
+      "score_non_calibre": 0.58325
+    },
+    {
+      "numero": 6,
+      "nom": "KETTINA DU CYGNE",
+      "cheval_id": "2773892",
+      "score_non_calibre": 0.54329
     },
     {
       "numero": 4,
       "nom": "LASCAR PILE",
       "cheval_id": "2802533",
-      "score_non_calibre": 0.66325
-    },
-    {
-      "numero": 11,
-      "nom": "LODESTAR",
-      "cheval_id": "2816042",
-      "score_non_calibre": 0.63547
+      "score_non_calibre": 0.50397
     },
     {
       "numero": 10,
       "nom": "LAIKA DES MARES",
       "cheval_id": "2792417",
-      "score_non_calibre": 0.61893
+      "score_non_calibre": 0.47338
     },
     {
-      "numero": 9,
-      "nom": "LANNISTER D'AVRIL",
-      "cheval_id": "2780997",
-      "score_non_calibre": 0.53686
+      "numero": 11,
+      "nom": "LODESTAR",
+      "cheval_id": "2816042",
+      "score_non_calibre": 0.45392
     },
     {
       "numero": 7,
       "nom": "KEZIO JOSSELYN",
       "cheval_id": "2784525",
-      "score_non_calibre": 0.52902
+      "score_non_calibre": 0.41616
     },
     {
       "numero": 14,
       "nom": "KADOR JOSSELYN",
       "cheval_id": "2770983",
-      "score_non_calibre": 0.51742
+      "score_non_calibre": 0.38752
     },
     {
       "numero": 2,
       "nom": "KAZEG TALVA",
       "cheval_id": "2813871",
-      "score_non_calibre": 0.3767
+      "score_non_calibre": 0.37844
     },
     {
-      "numero": 3,
-      "nom": "LORENZO BERRY",
-      "cheval_id": "2797924",
-      "score_non_calibre": 0.3596
+      "numero": 9,
+      "nom": "LANNISTER D'AVRIL",
+      "cheval_id": "2780997",
+      "score_non_calibre": 0.35995
     },
     {
       "numero": 1,
       "nom": "KRONOS CAMP",
       "cheval_id": "2772999",
-      "score_non_calibre": 0.24702
+      "score_non_calibre": 0.23671
+    },
+    {
+      "numero": 3,
+      "nom": "LORENZO BERRY",
+      "cheval_id": "2797924",
+      "score_non_calibre": 0.23327
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."
