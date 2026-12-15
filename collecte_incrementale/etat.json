@@ -52134,19 +52134,19 @@
       "depart_a_venir_utc": "2026-12-15T14:57:00+00:00",
       "premier_depart_reunion_utc": "2026-12-15T13:12:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "collecte": "A_REPRENDRE",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "dernier_echec_collecte": {
-        "utc": "2026-12-14T22:09:16.176300+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
+        "utc": "2026-12-15T14:37:10.823088+00:00",
+        "statut": "ACCES_REFUSE_403",
         "motifs": [
-          "NB_COURSES_DIFFERENT:53/54"
+          "ACCES_REFUSE_403"
         ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 54,
-        "nombre_extrait": 53,
-        "diagnostic": "resultats/incremental/2770350/1797286155669157559/resultat.json",
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "nombre_annonce_geny": null,
+        "nombre_extrait": null,
+        "diagnostic": "resultats/incremental/2770350/1797345429304323831/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1702765/partants-pronostics"
       },
       "course_url": "https://www.geny.com/course/1702765/partants-pronostics",
@@ -52198,7 +52198,8 @@
       },
       "derniere_course_officielle_utc": "2026-12-06T14:40:00+00:00",
       "format_structure_geny": false,
-      "lecture_incidents_v2": true
+      "lecture_incidents_v2": true,
+      "prochain_essai_utc": "2026-12-15T15:07:10.823088+00:00"
     },
     "2770373": {
       "nom": "KANDEL DE BEYLEV",
@@ -270934,7 +270935,7 @@
     }
   },
   "passage_utc": "2026-12-15T14:35:52.851678+00:00",
-  "maj_utc": "2026-12-15T14:37:05.205926+00:00",
+  "maj_utc": "2026-12-15T14:37:11.034513+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 1,
@@ -273108,7 +273109,7 @@
   "sync_kpi_utc": "2026-12-15T14:08:16.142036+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-15T14:35:52.851678+00:00",
-    "controle_utc": "2026-12-15T14:37:05.205926+00:00",
+    "controle_utc": "2026-12-15T14:37:11.034513+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -273116,19 +273117,20 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 1,
+    "requetes_http_geny": 3,
     "requetes_geny_par_ressource": {
-      "document": 1
+      "document": 2,
+      "script": 1
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 52.22,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.74,
-    "refus_sans_validation": 3,
+    "duree_acces_geny_secondes": 2.26,
+    "refus_sans_validation": 4,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -273136,7 +273138,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 0,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-15T14:57:10.822983+00:00",
     "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -273537,5 +273539,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-15T14:57:10.822983+00:00"
 }
