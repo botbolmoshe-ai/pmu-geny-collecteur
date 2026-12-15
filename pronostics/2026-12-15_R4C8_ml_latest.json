@@ -1,16 +1,16 @@
 {
   "date": "2026-12-15",
   "course": "R4C8",
-  "calcul_utc": "2026-12-15T08:13:38.097281+00:00",
-  "depart": "2026-12-15T18:20:00+01:00",
-  "donnees_observees_utc": "2026-12-15T08:12:34.290761+00:00",
+  "calcul_utc": "2026-12-15T17:16:11.822807+00:00",
+  "depart": "2026-12-15T18:27:00+01:00",
+  "donnees_observees_utc": "2026-12-15T17:16:07.974162+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-14T20:19:53.015197+00:00",
-  "dernier_label_entrainement_utc": "2026-12-14T20:18:32.041149+00:00",
-  "empreinte_modele": "4620df5d26c0e84c6d8412e4cac93e849f611edd4b78db5209a8e3451cab9fd1",
+  "entrainement_utc": "2026-12-15T14:02:28.282440+00:00",
+  "dernier_label_entrainement_utc": "2026-12-15T14:01:26.822900+00:00",
+  "empreinte_modele": "5270bd1acfa29543f088d2c56b72e2f5c3b4ad998e47780cc52f865e43fe767b",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -101,7 +101,7 @@
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
     "driver_score": 13,
-    "entraineur_score": 7,
+    "entraineur_score": 8,
     "pmu_score_direct": 13,
     "age_ans": 13,
     "gains_euros": 13,
@@ -724,7 +724,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2827407-marie-jose-labelle/course/1699749",
       "historique_extrait_utc": "2026-11-25T11:03:08.082365+00:00",
       "intervenants_pmu": {
@@ -982,7 +982,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 570.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 5
+        "rang_gains_lot": 5,
+        "zeturf_ecurie_parcours": 0,
+        "zeturf_ecurie_faute": 0,
+        "zeturf_ecurie_engagement": 0
       }
     },
     {
@@ -1036,7 +1039,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2608695652173913,
-        "entraineur_score": null,
+        "entraineur_score": 0.4,
         "pmu_score_direct": 4.84,
         "age_ans": 4.0,
         "gains_euros": 29600.0,
@@ -1166,7 +1169,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 360.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 3
+        "rang_gains_lot": 3,
+        "zeturf_commentaire_parcours": 0,
+        "zeturf_commentaire_faute": 0,
+        "zeturf_commentaire_engagement": 0
       }
     },
     {
@@ -1282,7 +1288,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2847588-michka/course/1699749",
       "historique_extrait_utc": "2026-11-25T11:06:24.372219+00:00",
       "intervenants_pmu": {
@@ -1367,102 +1373,102 @@
   ],
   "top3": [
     {
-      "numero": 7,
-      "nom": "MARIE JOSE LABELLE",
-      "cheval_id": "2827407",
-      "score_non_calibre": 0.79074
-    },
-    {
-      "numero": 12,
-      "nom": "MY QUEEN DELO",
-      "cheval_id": "2834225",
-      "score_non_calibre": 0.77658
-    },
-    {
       "numero": 6,
       "nom": "MAYA GRIFF",
       "cheval_id": "2869917",
-      "score_non_calibre": 0.76545
-    }
-  ],
-  "classement_complet": [
-    {
-      "numero": 7,
-      "nom": "MARIE JOSE LABELLE",
-      "cheval_id": "2827407",
-      "score_non_calibre": 0.79074
-    },
-    {
-      "numero": 12,
-      "nom": "MY QUEEN DELO",
-      "cheval_id": "2834225",
-      "score_non_calibre": 0.77658
-    },
-    {
-      "numero": 6,
-      "nom": "MAYA GRIFF",
-      "cheval_id": "2869917",
-      "score_non_calibre": 0.76545
+      "score_non_calibre": 0.76593
     },
     {
       "numero": 3,
       "nom": "MARBELLA TEJY",
       "cheval_id": "2849275",
-      "score_non_calibre": 0.73023
+      "score_non_calibre": 0.71582
     },
     {
-      "numero": 8,
-      "nom": "MASTERCLASS D'EARL",
-      "cheval_id": "2822050",
-      "score_non_calibre": 0.69669
+      "numero": 12,
+      "nom": "MY QUEEN DELO",
+      "cheval_id": "2834225",
+      "score_non_calibre": 0.68699
+    }
+  ],
+  "classement_complet": [
+    {
+      "numero": 6,
+      "nom": "MAYA GRIFF",
+      "cheval_id": "2869917",
+      "score_non_calibre": 0.76593
+    },
+    {
+      "numero": 3,
+      "nom": "MARBELLA TEJY",
+      "cheval_id": "2849275",
+      "score_non_calibre": 0.71582
+    },
+    {
+      "numero": 12,
+      "nom": "MY QUEEN DELO",
+      "cheval_id": "2834225",
+      "score_non_calibre": 0.68699
     },
     {
       "numero": 1,
       "nom": "MARVA KILY",
       "cheval_id": "2849246",
-      "score_non_calibre": 0.67405
+      "score_non_calibre": 0.6783
+    },
+    {
+      "numero": 7,
+      "nom": "MARIE JOSE LABELLE",
+      "cheval_id": "2827407",
+      "score_non_calibre": 0.67299
     },
     {
       "numero": 11,
       "nom": "MY LADY BLUE",
       "cheval_id": "2855996",
-      "score_non_calibre": 0.67162
-    },
-    {
-      "numero": 5,
-      "nom": "MARGOT DE BETAN",
-      "cheval_id": "2858897",
-      "score_non_calibre": 0.62209
-    },
-    {
-      "numero": 4,
-      "nom": "MISS IS DU CANET",
-      "cheval_id": "2816826",
-      "score_non_calibre": 0.61378
+      "score_non_calibre": 0.65419
     },
     {
       "numero": 10,
       "nom": "MARMARA BLEUE",
       "cheval_id": "2854110",
-      "score_non_calibre": 0.60669
+      "score_non_calibre": 0.64114
+    },
+    {
+      "numero": 8,
+      "nom": "MASTERCLASS D'EARL",
+      "cheval_id": "2822050",
+      "score_non_calibre": 0.54935
+    },
+    {
+      "numero": 5,
+      "nom": "MARGOT DE BETAN",
+      "cheval_id": "2858897",
+      "score_non_calibre": 0.50902
+    },
+    {
+      "numero": 4,
+      "nom": "MISS IS DU CANET",
+      "cheval_id": "2816826",
+      "score_non_calibre": 0.50436
     },
     {
       "numero": 13,
       "nom": "MICHKA",
       "cheval_id": "2847588",
-      "score_non_calibre": 0.59467
-    },
-    {
-      "numero": 9,
-      "nom": "MERVEILLE",
-      "cheval_id": "2820645",
-      "score_non_calibre": 0.57606
+      "score_non_calibre": 0.47193
     },
     {
       "numero": 2,
       "nom": "MISS DU RABUTIN",
       "cheval_id": "2869915",
-      "score_non_calibre": 0.46133
+      "score_non_calibre": 0.46536
+    },
+    {
+      "numero": 9,
+      "nom": "MERVEILLE",
+      "cheval_id": "2820645",
+      "score_non_calibre": 0.41935
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."

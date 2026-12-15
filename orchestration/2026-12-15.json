@@ -376,7 +376,7 @@
     "R4C8": {
       "identifiant_geny": null,
       "etat": "GENY_NON_ASSOCIE",
-      "depart": "2026-12-15T18:20:00+01:00",
+      "depart": "2026-12-15T18:27:00+01:00",
       "nom": "PRIX DE QUISSAC",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nombre_declares": 13,
@@ -388,7 +388,7 @@
       "statut_avis_experts": "EXPERTS_1_SUR_1",
       "statut_ipr": "CALCULE",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "tentative_anticipation_utc": "2026-12-14T19:37:01.400731+00:00",
       "paliers_independants": {
         "direct": "CALCULE_COMPLET",
@@ -402,10 +402,10 @@
   },
   "alertes": [],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-15T16:31:14.682777+00:00",
+  "dernier_controle_pmu": "2026-12-15T17:16:06.879610+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-15",
-    "horodatage_utc": "2026-12-15T16:31:14.682777+00:00",
+    "horodatage_utc": "2026-12-15T17:16:06.879610+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 15,
@@ -1469,9 +1469,13 @@
         "date": "2026-12-15",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-15T17:49:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          1,
+          10,
+          7
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 35000,
@@ -1497,8 +1501,8 @@
         "code": "R4C8",
         "date": "2026-12-15",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-        "depart": "2026-12-15T18:20:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-15T18:27:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -1527,16 +1531,20 @@
         "date": "2026-12-15",
         "hippodrome": "HIPPODROME MARSEILLE PONT DE VIVAUX",
         "depart": "2026-12-15T17:32:00+01:00",
-        "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          6,
+          11,
+          12
+        ]
       },
       {
         "code": "R5C2",
         "date": "2026-12-15",
         "hippodrome": "HIPPODROME MARSEILLE PONT DE VIVAUX",
-        "depart": "2026-12-15T18:02:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-15T18:06:00+01:00",
+        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -2034,13 +2042,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE LUSSAC",
         "depart": "2026-12-15T17:49:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 14,
         "num_reunion": 4,
         "num_course": 7,
         "distance_m": 2175,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          1,
+          10,
+          7
+        ],
         "parametres_pmu": {
           "distance": 2175,
           "discipline": "ATTELE",
@@ -2062,8 +2074,8 @@
         "code": "R4C8",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE QUISSAC",
-        "depart": "2026-12-15T18:20:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-15T18:27:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 13,
         "num_reunion": 4,
         "num_course": 8,
