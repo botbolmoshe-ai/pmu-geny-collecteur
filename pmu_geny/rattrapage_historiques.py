@@ -395,7 +395,7 @@ def preparer(cache,now):
             'chevaux':targets,'sync_kpi':'A_REPRENDRE','revision_inventaire':1,
             'lignes_historique_initiales':sheets.get('lignes_historique')}
     actualiser_cohortes(cache, state)
-    local=inventaire_local(cache,sheets)
+    # Même photographie des identités pour inventorier et traiter la file.
     state['dernier_controle_inventaire']={k:sheets.get(k) for k in ('capture_utc','lignes_historique','controle')}
     # Le dénominateur est figé. La production peut néanmoins avoir complété une cible.
     corrections = {}

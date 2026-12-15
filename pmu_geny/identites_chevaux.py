@@ -123,15 +123,18 @@ def cle_inter_sources(row):
 class IndexGeny:
     """Index des preuves d'identité, commun aux collecteurs et aux lecteurs."""
 
-    def __init__(self, cache, *, observations=None, observation=None, lire_carrieres=True):
+    def __init__(self, cache, *, observations=None, observation=None, lire_carrieres=True, lire_files=True):
         from collections import defaultdict
         from .ml_v19 import load
+        from .echeances_production import instant
 
         self.noms = defaultdict(dict)
         self.contextes = defaultdict(set)
         self.annees = defaultdict(set)
         self.pmu = defaultdict(set)
         self.annees_par_id = defaultdict(set)
+        self.alias_attestes = defaultdict(set)
+        self.nationalites = defaultdict(set)
         self.noms_par_id = defaultdict(set)
         self.cache = Path(cache)
         journal = (load(self.cache/'etat_persistant.json', {}) or {}).get('chevaux', {})
@@ -164,7 +167,11 @@ class IndexGeny:
                 if not url and meta.get('statut') in ('COMPLET', 'PARTIEL') and isinstance(doc.get('performances'), list):
                     # Anciennes captures du collecteur Geny, rangées par ID.
                     url = 'https://www.geny.com/cheval/'+ident
-                self.ajouter(name, ident, url, 'CAPTURE_GENY')
+                if observation:
+                    stamp = instant(doc.get('extrait_utc'))
+                    if not stamp or stamp > observation:
+                        continue
+                self.ajouter(name, ident, url, 'CAPTURE_GENY', fiche=doc)
         for path in sorted((self.cache/'manifestes').glob('GENY-*.json')):
             for block in (load(path, {}) or {}).get('courses', []):
                 if block.get('course_id') != path.stem:
@@ -173,7 +180,6 @@ class IndexGeny:
                     ident = str(horse.get('id', ''))
                     self.ajouter(horse.get('nom'), ident, horse.get('url_geny'),
                                  'MANIFESTE_GENY', path.stem, horse.get('numero'))
-        from .historiques_incrementaux import instant
         proofs = [(path.stem, load(path, {}) or {})
                   for path in (self.cache/'sources_geny/liens').glob('*.json')]
         proofs.extend((proof['engagement'], proof) for proof in courses_verifiees())
@@ -216,7 +222,8 @@ class IndexGeny:
                     self.ajouter(name, match[1], url, 'ARCHIVE_CLIC_GENY', 'GENY-'+match[2], next(iter(found)))
         for path in sorted((self.cache/'sources_geny/identites').glob('*.json')):
             proof = load(path, {}) or {}
-            if preuve_resolution_valide(proof):
+            if (preuve_resolution_valide(proof) and
+                    (observation is None or instant(proof.get('resolution_utc')) <= observation)):
                 horse = proof['geny']
                 self.ajouter(horse['nom'], horse['id'], horse['url_geny'], proof['preuve'], fiche=horse)
                 if proof.get('id_pmu'):
@@ -231,6 +238,49 @@ class IndexGeny:
                         self.ajouter(candidate.get('nom'), candidate.get('id'), candidate.get('url_geny'),
                                      'RECHERCHE_GENY_NOM_AMBIGU')
 
+        if lire_files:
+            self._relire_files(observation or datetime.now(timezone.utc), load, instant)
+
+    def _relire_files(self, limite, load, instant):
+        """Réutiliser les liens vérifiés des files, jamais les liens candidats."""
+        for relative in ('collecte_incrementale/etat.json', 'rattrapage_historiques/etat.json'):
+            for horse in (load(self.cache / relative, {}) or {}).get('chevaux', {}).values():
+                if horse.get('conflit_identite') or horse.get('identifiant_externe_non_reconcilie'):
+                    continue
+                fiche = horse.get('geny') or {}
+                ident = str(fiche.get('id') or '')
+                nom = horse.get('nom')
+                geny_nom = fiche.get('nom')
+                url = fiche.get('url_geny')
+                if (not ident or horse.get('id') and str(horse['id']) != ident
+                        or source_identifiant(ident, url) != 'geny'
+                        or not nom_geny_concordant(nom, fiche)):
+                    continue
+                stamp = (instant(horse.get('vu_utc')) or instant(horse.get('derniere_verification_utc'))
+                         or instant(horse.get('historique_complet_au_utc')) or
+                         instant(horse.get('rattrapage_complet_au_utc')))
+                if not stamp or stamp > limite:
+                    continue
+                canonical = nom_normalise(geny_nom)
+                archive = self.noms.get(canonical, {}).get(ident)
+                preuve = horse.get('preuve_identite') in (
+                    'COURSE_GENY_VERIFIEE', 'FICHE_GENY_VERIFIEE', 'RECHERCHE_GENY_NOM_EXACT')
+                if not preuve and (not archive or archive.get('preuve') == 'FILE_GENY_CONTROLEE'):
+                    continue
+                data = {**fiche, 'nom_pmu': nom}
+                self.ajouter(geny_nom, ident, url, 'FILE_GENY_CONTROLEE', fiche=data)
+                # Une association nominative de la file ne prouve pas l'ID PMU.
+                if preuve and horse.get('id_pmu'):
+                    self.pmu[str(horse['id_pmu'])].add(ident)
+                    year = horse.get('annee_naissance_pmu')
+                    if type(year) is int:
+                        for name in {nom_normalise(nom), canonical}:
+                            self.annees[(name, year)].add(ident)
+                            self.annees_par_id[(name, ident)].add(year)
+
+    def _noms_compatibles(self, ident):
+        return len(self.noms_par_id[ident] - self.alias_attestes[ident]) == 1
+
     def ajouter(self, nom, ident, url, preuve, course=None, numero=None, *, fiche=None):
         key = nom_normalise(nom)
         ident = str(ident or '')
@@ -241,21 +291,37 @@ class IndexGeny:
             'id': ident, 'nom': nom, 'url_geny': url.replace('https://geny.com/', 'https://www.geny.com/'),
             'preuve': preuve})
         keys = {key}
+        if fiche and fiche.get('nationalite_geny'):
+            self.nationalites[ident].add(fiche['nationalite_geny'])
         if fiche and nom_geny_concordant(fiche.get('nom_pmu'), fiche):
             alias = nom_normalise(fiche['nom_pmu'])
             self.noms[alias][ident] = {**self.noms[key][ident], 'nom': nom,
                                       'nationalite_geny': fiche.get('nationalite_geny'), 'nom_pmu': fiche['nom_pmu']}
+            if alias != key:
+                self.alias_attestes[ident].add(alias)
             keys.add(alias)
         if course and numero is not None:
             for name in keys:
                 self.contextes[(name, course, str(numero))].add(ident)
 
     def resoudre(self, nom, course=None, numero=None, *, nom_repris=False, annee=None, id_pmu=None):
+        from .liaison_chevaux_v22 import separer_pays_pmu
+
         key = nom_normalise(nom)
-        candidates = self.noms.get(key, {})
+        base, country = separer_pays_pmu(nom)
+        base_key = nom_normalise(base)
+        candidates = dict(self.noms.get(key, {}))
+        if country:
+            candidates.update({ident: {**value, 'nom_pmu': nom, 'nationalite_geny': country}
+                          for ident, value in self.noms.get(base_key, {}).items()
+                          if self.nationalites.get(ident) == {country}})
+            # Deux preuves explicites de pays différentes ne peuvent pas être fusionnées.
+            candidates = {ident: value for ident, value in candidates.items()
+                          if not self.nationalites.get(ident) or self.nationalites[ident] == {country}}
         context = self.contextes.get((key, course, str(numero)), set())
         pmu_ids = self.pmu.get(str(id_pmu), set())
-        annee_ids = self.annees.get((key, annee), set())
+        annee_ids = (self.annees.get((key, annee), set()) |
+                     self.annees.get((base_key, annee), set())) & candidates.keys()
         if pmu_ids:
             confirmed = pmu_ids.intersection(candidates)
             if context:
@@ -263,18 +329,21 @@ class IndexGeny:
             if annee_ids:
                 confirmed &= annee_ids
             if len(confirmed) == 1 and len(pmu_ids) == 1:
-                return candidates[next(iter(confirmed))], 'ID_PMU_VERIFIE'
+                ident = next(iter(confirmed))
+                years = self.annees_par_id.get((key, ident), set()) | self.annees_par_id.get((base_key, ident), set())
+                if not annee or not years or years == {annee}:
+                    return candidates[ident], 'ID_PMU_VERIFIE'
             return {}, 'NOM_AMBIGU'
         if len(candidates) > 1 or nom_repris:
             confirmed = context & annee_ids if context and annee_ids else context or annee_ids
             if len(confirmed) == 1:
                 ident = next(iter(confirmed))
-                if len(self.noms_par_id[ident]) == 1:
+                if ident in candidates and self._noms_compatibles(ident):
                     return candidates[ident], 'NOM_AMBIGU_ID_CONFIRME'
         elif len(candidates) == 1:
             ident = next(iter(candidates))
-            known_years = self.annees_par_id.get((key, ident), set())
-            if len(self.noms_par_id[ident]) == 1 and (not annee or not known_years or annee in known_years):
+            known_years = self.annees_par_id.get((key, ident), set()) | self.annees_par_id.get((base_key, ident), set())
+            if self._noms_compatibles(ident) and (not annee or not known_years or known_years == {annee}):
                 return candidates[ident], ('NOM_EXACT_ET_ID_GENY_CONFIRME' if context
                                            else 'NOM_EXACT_UNIQUE')
         return {}, 'NOM_AMBIGU' if candidates or nom_repris else 'NON_ASSOCIE'
