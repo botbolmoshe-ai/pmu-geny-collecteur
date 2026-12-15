@@ -83134,9 +83134,22 @@
         "nom_pmu": "MISTER LANDEMER"
       },
       "preuve_identite": "LIENS_COURSE_GENY",
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "lecture_incidents_v2": true,
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T23:10:34.261432+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:11/13"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 13,
+        "nombre_extrait": 11,
+        "diagnostic": "resultats/incremental/contexte_82c9a053e806c5e7e57c1c20/1797376233626167651/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698227/partants-pronostics"
+      }
     },
     "contexte:f8982d738a48f0bda8059ef8": {
       "nom": "MISTRAL DU REGENCY",
@@ -127776,7 +127789,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-15T23:01:43.618686+00:00",
-  "maj_utc": "2026-12-15T23:10:30.487809+00:00",
+  "maj_utc": "2026-12-15T23:10:34.293694+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 85,
@@ -129903,22 +129916,22 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-15T23:01:43.618686+00:00",
-    "controle_utc": "2026-12-15T23:10:30.487809+00:00",
+    "controle_utc": "2026-12-15T23:10:34.293694+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
-    "captures_incompletes_rejetees": 6,
+    "captures_incompletes_rejetees": 7,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 8,
+    "requetes_http_geny": 9,
     "requetes_geny_par_ressource": {
-      "document": 8
+      "document": 9
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 430.98,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 5.08,
+    "duree_acces_geny_secondes": 5.71,
     "refus_sans_validation": 3,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
@@ -129944,7 +129957,8 @@
       "2851262": 1,
       "2875475": 1,
       "2577759": 1,
-      "2896866": 1
+      "2896866": 1,
+      "2890209": 1
     }
   }
 }
