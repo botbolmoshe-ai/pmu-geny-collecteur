@@ -76,6 +76,17 @@ class ProductionMLTests(unittest.TestCase):
         self.assertEqual(snap_path.read_bytes(), before)
         self.assertEqual(len(list((self.root / 'pronostics/versions').glob('*.json'))), 1)
 
+    def test_ml_couvre_le_nouveau_perimetre_hors_vincennes_avant_depart(self):
+        self.model()
+        now = datetime.fromisoformat('2026-12-16T10:00:00+00:00')
+        course = {**self.course, 'date': '2026-12-16', 'depart': '2026-12-16T15:00:00+01:00',
+                  'hippodrome': 'Caen', 'discipline': 'TROT_ATTELE', 'allocation_eur': 51000}
+        self.assertEqual(predict_pmu(self.root, course, self.raw, now), 'ML_CALCULE')
+        self.assertEqual(predict_pmu(self.root, {**course, 'allocation_eur': 40000}, self.raw, now),
+                         'HORS_PERIMETRE')
+        self.assertEqual(predict_pmu(self.root, course, self.raw, now + timedelta(hours=5)),
+                         'HORS_FENETRE_DECISION')
+
     def test_experimental_or_obsolete_models_are_never_used(self):
         self.model(statut='EXPERIMENTAL_NON_CALIBRE_NON_DEPLOYE')
         self.assertEqual(predict_pmu(self.root, self.course, self.raw, self.now), 'MODELE_NON_PROMU')

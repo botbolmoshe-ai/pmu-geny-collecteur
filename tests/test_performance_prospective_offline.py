@@ -31,6 +31,19 @@ class ProspectiveTests(unittest.TestCase):
         self.assertEqual(r['courses'],1);self.assertEqual(r['moyenne_ml'],3)
         self.assertEqual(r['moyenne_direct'],1);self.assertEqual(r['ecart_ml_direct'],2)
 
+    def test_couverture_compte_aussi_les_courses_hors_vincennes_sans_ml(self):
+        ds = '2026-11-17'
+        sauver(self.cache/'sources_pmu'/f'programme_{ds}.json', {'programme': [
+            {'code': 'R3C1', 'hippodrome': 'Caen', 'depart': self.depart.isoformat()},
+            {'code': 'R3C2', 'hippodrome': 'Caen', 'depart': self.depart.isoformat()},
+            {'code': 'R1C1', 'hippodrome': 'Paris-Vincennes', 'depart': self.depart.isoformat()},
+        ]})
+        c = mesurer(self.cache,self.now)['couverture_ml_7j']
+        self.assertEqual(c['hors_vincennes'], {'courses_parties': 2, 'ml_publies_avant_depart': 1})
+        self.assertEqual(c['vincennes'], {'courses_parties': 1, 'ml_publies_avant_depart': 0})
+        self.assertEqual({r['course'] for r in c['courses_sans_ml_avant_depart']},
+                         {ds+'_R3C2', ds+'_R1C1'})
+
     def test_hash_corrompu_et_publication_apres_depart_exclus(self):
         self.certificate['versions']['ml']['publication_utc']=self.now.isoformat()
         sauver(self.cache/'publications'/f'{self.key}.json',self.certificate)

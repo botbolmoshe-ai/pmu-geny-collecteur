@@ -1,9 +1,10 @@
 """Mesurer uniquement les versions publiées avant départ et les arrivées vérifiées."""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 from pathlib import Path
 from .departs_trot import POIDS_FORME_MEME_DEPART
-from .echeances_production import filtre_evaluation, lire, sauver, instant
+from .echeances_production import PARIS, filtre_evaluation, lire, sauver, instant, selection_predictive
+from .selection_metier_v20_4 import normaliser_hippodrome
 
 
 def retrouver(cache,key,kind,proof):
@@ -61,6 +62,34 @@ def selection_candidate_depart(doc):
             and len(proposed) == len(set(proposed)) == 3 and set(proposed) <= eligible):
         return proposed
     return []
+
+
+def couverture_ml(cache, now, publications):
+    """Signaler aussi les courses sans ML, absentes d'un bilan seulement apparié."""
+    jour = now.astimezone(PARIS).date()
+    bilan = {zone: {'courses_parties': 0, 'ml_publies_avant_depart': 0}
+             for zone in ('vincennes', 'hors_vincennes')}
+    manquants = []
+    for decalage in range(7):
+        date_cible = (jour - timedelta(days=decalage)).isoformat()
+        programme = lire(cache/'sources_pmu'/f'programme_{date_cible}.json')
+        for code, course in selection_predictive(programme).items():
+            depart = instant(course.get('depart'))
+            hip = course.get('hippodrome')
+            if not hip or not depart or depart > now:
+                continue
+            zone = 'vincennes' if normaliser_hippodrome(hip) == 'vincennes' else 'hors_vincennes'
+            bilan[zone]['courses_parties'] += 1
+            key = f'{date_cible}_{code}'
+            certificat = lire(publications[key]) if key in publications else {}
+            try:
+                prevision_publiee(cache, key, 'ml', certificat.get('versions', {}).get('ml', {}), depart)
+            except (AttributeError, KeyError, TypeError, ValueError):
+                manquants.append({'course': key, 'hippodrome': hip, 'discipline': course.get('discipline')})
+            else:
+                bilan[zone]['ml_publies_avant_depart'] += 1
+    return {'du': (jour-timedelta(days=6)).isoformat(), 'au': jour.isoformat(),
+            **bilan, 'courses_sans_ml_avant_depart': manquants}
 
 
 def mesurer(cache, now=None):
@@ -131,6 +160,7 @@ def mesurer(cache, now=None):
         'exact_3_sur_3_ml': sum(r['scores']['ml'] == 3 for r in results),
         'au_moins_2_sur_3_ml': sum(r['scores']['ml'] >= 2 for r in results),
         'resultats': results, 'rejets': rejected,
+        'couverture_ml_7j': couverture_ml(cache, now, paired),
         'regle_ajustement': 'Réentraînement sur nouveaux labels admissibles ; choix sur validation temporelle, sans promotion sur ces seuls scores.',
     }
     count = len(depart_candidate)

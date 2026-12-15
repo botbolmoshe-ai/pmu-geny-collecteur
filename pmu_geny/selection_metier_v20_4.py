@@ -18,6 +18,8 @@ HIPPODROMES_P2 = frozenset({
     'la capelle', 'le croise laroche', 'saint malo', 'vichy',
 })
 ALLOCATION_P1_EUR = 40000
+DEBUT_PERIMETRE_VINCENNES_40K = "2026-12-16"
+MOTIF_HORS_PERIMETRE_VINCENNES_40K = "HORS_PERIMETRE_VINCENNES_40K"
 ALLOCATION_MIN_P2_EUR = 12000
 PARTANTS_MIN_P2 = 8
 
@@ -113,7 +115,65 @@ def groupe_course(course):
         if re.search(r'\bgroupe\s*(?:1|2|3|i|ii|iii)\b',s) or re.search(r'\bg[123]\b',s):return True
     return False
 
-def niveau(course,reunion,hippodrome,nombre_partants):
+def indicateur_quinte(course):
+    """Prendre uniquement un type de pari explicite du programme de cette course."""
+    valeurs = [course.get(k) for k in ('quintePlus', 'isQuintePlus', 'isQuinte')]
+    if any(v is True for v in valeurs):
+        return True
+    for cle in ('paris', 'typesParis', 'parisTypes', 'typePari'):
+        entrées = course.get(cle)
+        for valeur in (entrées if isinstance(entrées, (list, tuple)) else (entrées,)):
+            champs = [valeur.get(k) for k in ('typePari', 'code', 'libelle', 'type')] if isinstance(valeur, dict) else [valeur]
+            if any(normaliser(v) in {'quinte plus', 'e quinte plus', 'quinte', 'e quinte'} for v in champs):
+                return True
+    return False
+
+
+def exception_sportive(course, discipline):
+    if discipline != 'TROT_ATTELE':
+        return None
+    if indicateur_quinte(course):
+        return 'QUINTE_PLUS'
+    nom = normaliser(course.get('libelle') or course.get('nom') or course.get('libelleCourt'))
+    conditions = course.get('conditions')
+    titre = re.split(r'\s+-\s*(?=att[eé]l|mont[eé])', conditions or '', maxsplit=1, flags=re.I)
+    entete = normaliser(titre[0]) if len(titre) == 2 else ''
+    if re.search(r'\bamerique races q[1-6]\b', f'{nom} {entete}'):
+        return 'AMERIQUE_RACES'
+    if (re.match(r'^(?:finale (?:du )?)?grand national du trot(?: |$)', nom)
+            and not re.search(r'\b(?:amateurs|apprentis|jockeys)\b', nom)):
+        return 'GRAND_NATIONAL_DU_TROT'
+    champs = [course.get(k) for k in ('categorie', 'categorieCourse', 'typeEpreuve', 'groupe', 'niveau')]
+    for valeur in [*champs, entete]:
+        valeurs = valeur.values() if isinstance(valeur, dict) else (valeur,)
+        if any(re.search(r'\b(?:groupe\s*(?:1|2|i|ii)|g[12])\b', normaliser(v)) for v in valeurs):
+            return 'GROUPE_I_II'
+    if normaliser(course.get('groupe')) in ('1', '2', 'i', 'ii'):
+        return 'GROUPE_I_II'
+    return None
+
+
+def motif_vincennes_40k(course, hippodrome, discipline, allocation):
+    if normaliser_hippodrome(hippodrome) == 'vincennes':
+        return 'VINCENNES'
+    if allocation is not None and allocation > ALLOCATION_P1_EUR:
+        return 'ALLOCATION_SUPERIEURE_40000'
+    return exception_sportive(course, discipline)
+
+
+def hors_perimetre_restreint(course):
+    """Reconnaître aussi les archives J/J+1 préparées avant l'activation."""
+    if course.get('motif_selection') == MOTIF_HORS_PERIMETRE_VINCENNES_40K:
+        return True
+    if (str(course.get('date') or '') < DEBUT_PERIMETRE_VINCENNES_40K
+            or not course.get('hippodrome') or not course.get('discipline')):
+        return False
+    return not motif_vincennes_40k(
+        {**(course.get('parametres_pmu') or {}), **course},
+        course['hippodrome'], course['discipline'], course.get('allocation_eur'))
+
+
+def niveau(course,reunion,hippodrome,nombre_partants,*,jour=None):
     """Retourne (niveau, motif, meta). None => exclusion traçable."""
     discipline=discipline_course(course,reunion)
     allocation=allocation_eur(course)
@@ -126,6 +186,9 @@ def niveau(course,reunion,hippodrome,nombre_partants):
     if discipline not in ('TROT_ATTELE','TROT_MONTE','TROT_SOUS_TYPE_INCONNU'):
         reason='DISCIPLINE_INCONNUE' if discipline=='DISCIPLINE_NON_VERIFIEE' else 'HORS_TROT'
         return None,reason,meta
+    if jour and jour >= DEBUT_PERIMETRE_VINCENNES_40K:
+        motif = motif_vincennes_40k(course, hp, discipline, allocation)
+        return ('P1', motif, meta) if motif else (None, MOTIF_HORS_PERIMETRE_VINCENNES_40K, meta)
     if hp=='vincennes' or groupe or allocation is not None and allocation>=ALLOCATION_P1_EUR:
         return 'P1','VINCENNES' if hp=='vincennes' else 'GROUPE' if groupe else 'ALLOCATION_ELEVEE',meta
     if discipline == 'TROT_ATTELE':

@@ -40,8 +40,8 @@ def podium_programme(course):
 
 
 def enregistrer_resultats(cache:Path,course:dict,participants:dict,*,observe=None):
-    from .selection_metier_v20_4 import hippodrome_exclu
-    if hippodrome_exclu(course.get('hippodrome')):
+    from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
+    if hippodrome_exclu(course.get('hippodrome')) or hors_perimetre_restreint(course):
         return 'HORS_PERIMETRE'
     from .auto_v18 import BASE,_list,_num,save
     from .echeances_production import instant
