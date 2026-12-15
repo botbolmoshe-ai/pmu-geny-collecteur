@@ -436,6 +436,10 @@ def lignes_referentiel(cache, history, now, *, chevaux_existants=None):
             pmu_id = str(horse.get('_id_pmu_correspondance') or pmu_id)
         gid = horse.get('_id_geny_correspondance') or ''
         link = diagnostic.index.noms[nom_normalise(name)].get(gid, {})
+        if gid and not link:
+            candidate, _ = diagnostic.index.resoudre(name, id_pmu=pmu_id or None)
+            if candidate.get('id') == gid:
+                link = candidate
         tentative = diagnostic.tentatives.retrouver(engagement, number, name, pmu_id)
         search = max(filter(None, (instant(tentative.get('utc')), instant(horse.get('resolution_utc')))), default=None)
         acquisition = instant(horse.get('historique_maj_utc'))

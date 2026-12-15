@@ -212,10 +212,23 @@ class ReconciliationHistoriques:
             day, code = engagement.split('_')
             diagnostic = self.diagnostiquer({'course_key': f'{day}|Stock|{code}',
                 'numero': number, 'cheval': name, '_id_pmu_correspondance': horse.get('id_pmu')})
+        if (not diagnostic.get('_id_geny_correspondance') and diagnostic.get(CHAMP) != AMBIGUE
+                and not horse.get('conflit_identite') and not horse.get('identifiant_externe_non_reconcilie')):
+            link, method = self.index.resoudre(name, annee=horse.get('annee_naissance_pmu'),
+                                               id_pmu=horse.get('id_pmu'))
+            if link or method == 'NOM_AMBIGU':
+                gid = link.get('id', '')
+                tentative = self.tentatives.retrouver(engagement, number, name, horse.get('id_pmu'))
+                diagnostic = champs_correspondance_geny(tentative, horse.get('id_pmu'), gid, method)
+                if gid:
+                    status, count, stamp, action = self.historique(gid)
+                    diagnostic.update(historique_statut=status, historique_nb_courses_datees=count,
+                                      historique_maj_utc=stamp, _note_correspondance_geny=action)
         geny = horse.get('geny') or {}
         ident = ident or str(geny.get('id') or '')
         if (not diagnostic.get('_id_geny_correspondance') and not horse.get('conflit_identite')
-                and diagnostic.get(CHAMP) != AMBIGUE and source_identifiant(ident, geny.get('url_geny')) == 'geny'
+                and not horse.get('identifiant_externe_non_reconcilie') and diagnostic.get(CHAMP) != AMBIGUE
+                and source_identifiant(ident, geny.get('url_geny')) == 'geny'
                 and ident in self.index.noms[nom_normalise(name)]):
             status, count, stamp, action = self.historique(ident)
             diagnostic = {CHAMP: CONFIRMEE, 'historique_statut': status,

@@ -81,3 +81,17 @@ class ConsolidationIdentites(TestCase):
         self.assertEqual(lignes['PMU:pmu-eclair']['engagements'], 2)
         self.assertEqual(lignes['PMU:pmu-eclair']['id_geny'], self.id)
         self.assertEqual(lignes['PMU:pmu-eclair']['etat'], 'A_VERIFIER')
+
+    def test_vue_du_stock_relie_une_ancienne_entree_sans_coordonnees(self):
+        from dashboard.trot_analytics.correspondance_geny import CHAMP, CONFIRMEE
+        from pmu_geny.reconciliation_historiques import ReconciliationHistoriques
+
+        self.file(self.cheval)
+        ancien = {'nom': 'Éclair du Nord (BEL)', 'id_pmu': 'pmu-eclair'}
+        self.file(ancien, 'rattrapage_historiques')
+        view = ReconciliationHistoriques(self.cache, [], now=self.now)
+        entry = view.stock()['test']
+        self.assertEqual((entry[CHAMP], entry['_id_geny_correspondance']), (CONFIRMEE, self.id))
+        self.assertEqual(entry['historique_statut'], 'GENY_IDENTIFIE_CARRIERE_MANQUANTE')
+        self.assertNotEqual(view.stock_entry(ancien | {'conflit_identite': True})[CHAMP], CONFIRMEE)
+        self.assertNotEqual(view.stock_entry(ancien | {'identifiant_externe_non_reconcilie': True})[CHAMP], CONFIRMEE)
