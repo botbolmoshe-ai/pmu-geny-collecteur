@@ -92824,7 +92824,7 @@
       "id_pmu": "LINE GASCOGNE-DALMONICA-ETONNANT",
       "verification_periodique": true,
       "id": "2811069",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2811069",
         "nom": "Line Gascogne",
@@ -92846,7 +92846,7 @@
       "prochaine_verification_utc": "2026-12-15T05:46:24.595107+00:00",
       "nombre_performances": 37,
       "nombre_annonce_geny": 37,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-09-04",
       "format_structure_geny": true,
@@ -92871,7 +92871,20 @@
           "cellules_actualisees": 0
         }
       },
-      "sync_utc": "2026-12-14T06:11:00.548457+00:00"
+      "sync_utc": "2026-12-14T06:11:00.548457+00:00",
+      "prochain_essai_utc": "2026-12-15T16:40:03.626086+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T10:40:03.626098+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:36/37"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 37,
+        "nombre_extrait": 36,
+        "diagnostic": "resultats/incremental/2811069/1797331202852478396/resultat.json"
+      }
     },
     "2811139": {
       "nom": "KLAUS VON HERTEN",
@@ -268392,13 +268405,13 @@
     }
   },
   "passage_utc": "2026-12-15T10:35:43.188883+00:00",
-  "maj_utc": "2026-12-15T10:39:59.246729+00:00",
+  "maj_utc": "2026-12-15T10:40:03.670267+00:00",
   "bilan": {
     "chevaux_suivis": 6694,
     "tentatives_collecte": 7,
     "captures_validees": 7,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 0,
+    "captures_incompletes_rejetees": 1,
     "collectes_rejetees": 0,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 6173
@@ -270005,24 +270018,24 @@
   "sync_kpi_utc": "2026-12-15T10:08:53.973458+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-15T10:35:43.188883+00:00",
-    "controle_utc": "2026-12-15T10:39:59.246729+00:00",
+    "controle_utc": "2026-12-15T10:40:03.670267+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "premiere_carriere_validee_secondes": 9.65,
-    "captures_incompletes_rejetees": 0,
+    "captures_incompletes_rejetees": 1,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 7,
+    "requetes_http_geny": 8,
     "requetes_geny_par_ressource": {
-      "document": 7
+      "document": 8
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 171.66,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 5.76,
+    "duree_acces_geny_secondes": 6.53,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 98.42,
+    "carrieres_validees_par_heure_cycle": 96.74,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
