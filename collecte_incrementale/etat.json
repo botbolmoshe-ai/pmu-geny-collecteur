@@ -62491,7 +62491,7 @@
         "nom_pmu": "LANA DE BEAUMEE"
       },
       "id": "2781988",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "rapprochement_geny": "NOM_EXACT_UNIQUE",
       "annee_naissance_pmu": 2021,
       "recherche_geny_par_nom": false,
@@ -62504,7 +62504,7 @@
       "prochaine_verification_utc": "2026-12-07T13:46:43.373190+00:00",
       "nombre_performances": 46,
       "nombre_annonce_geny": 46,
-      "erreur": "",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-22",
       "sync_details": {
@@ -62539,7 +62539,20 @@
       "derniere_course_officielle_utc": "2026-12-06T14:33:00+00:00",
       "format_structure_geny": false,
       "lecture_incidents_v2": true,
-      "prochain_essai_utc": "2026-12-15T01:25:42.766029+00:00"
+      "prochain_essai_utc": "2026-12-15T11:35:59.642192+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T11:05:59.642210+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "nombre_annonce_geny": null,
+        "nombre_extrait": null,
+        "diagnostic": "resultats/incremental/2781988/1797332757572084324/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702771/partants-pronostics"
+      }
     },
     "2781991": {
       "nom": "LITTLE STAR FLEURY",
@@ -268466,7 +268479,7 @@
     }
   },
   "passage_utc": "2026-12-15T11:05:47.533904+00:00",
-  "maj_utc": "2026-12-15T11:05:53.942796+00:00",
+  "maj_utc": "2026-12-15T11:05:59.833497+00:00",
   "bilan": {
     "chevaux_suivis": 6694,
     "tentatives_collecte": 0,
@@ -268478,7 +268491,7 @@
     "actualisations_en_attente": 6183
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 85,
@@ -269989,7 +270002,7 @@
   "sync_kpi_utc": "2026-12-15T10:43:28.073062+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-15T11:05:47.533904+00:00",
-    "controle_utc": "2026-12-15T11:05:53.942796+00:00",
+    "controle_utc": "2026-12-15T11:05:59.833497+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -269997,17 +270010,20 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 2,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "script": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 1,
+    "duree_acces_geny_secondes": 2.07,
+    "refus_sans_validation": 2,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -270015,7 +270031,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 0,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-15T11:25:59.642100+00:00",
     "statut_acquisition": "AUCUNE_TENTATIVE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -270416,5 +270432,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-15T11:25:59.642100+00:00"
 }
