@@ -112708,7 +112708,7 @@
       "course_url": "https://www.geny.com/course/1698926/partants-pronostics",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "id": "2728644",
       "geny": {
         "id": "2728644",
@@ -112720,7 +112720,20 @@
       },
       "preuve_identite": "LIENS_COURSE_GENY",
       "lecture_incidents_v2": true,
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-15T23:13:46.946786+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:62/63"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 63,
+        "nombre_extrait": 62,
+        "diagnostic": "resultats/incremental/contexte_87f23e0ce25fa7d19b264907/1797376425544602503/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698926/partants-pronostics"
+      }
     },
     "contexte:8a5f9215c721325d61e8cd72": {
       "nom": "IDEAL DU ROCHER",
@@ -127815,7 +127828,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-15T23:01:43.618686+00:00",
-  "maj_utc": "2026-12-15T23:13:42.627724+00:00",
+  "maj_utc": "2026-12-15T23:13:46.974231+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 85,
@@ -129942,22 +129955,22 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-15T23:01:43.618686+00:00",
-    "controle_utc": "2026-12-15T23:13:42.627724+00:00",
+    "controle_utc": "2026-12-15T23:13:46.974231+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
-    "captures_incompletes_rejetees": 9,
+    "captures_incompletes_rejetees": 10,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 11,
+    "requetes_http_geny": 12,
     "requetes_geny_par_ressource": {
-      "document": 11
+      "document": 12
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 591.93,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 7.56,
+    "duree_acces_geny_secondes": 8.96,
     "refus_sans_validation": 3,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
@@ -129986,7 +129999,8 @@
       "2896866": 1,
       "2890209": 1,
       "2802988": 1,
-      "2690544": 1
+      "2690544": 1,
+      "2728644": 1
     }
   }
 }
