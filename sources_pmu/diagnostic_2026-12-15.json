@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "horodatage_utc": "2026-12-15T14:15:53.261630+00:00",
+  "horodatage_utc": "2026-12-15T14:50:55.146723+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/15122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 15,
@@ -584,16 +584,20 @@
       "date": "2026-12-15",
       "hippodrome": "HIPPODROME DE PAU",
       "depart": "2026-12-15T15:05:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        2,
+        4,
+        8
+      ]
     },
     {
       "code": "R1C6",
       "date": "2026-12-15",
       "hippodrome": "HIPPODROME DE PAU",
       "depart": "2026-12-15T15:40:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "DEPART_CONFIRME",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -917,9 +921,13 @@
       "date": "2026-12-15",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-15T15:23:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        8,
+        7,
+        5
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 46000,
@@ -945,8 +953,8 @@
       "code": "R4C4",
       "date": "2026-12-15",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-      "depart": "2026-12-15T15:57:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-15T16:06:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -1466,13 +1474,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE COLLIOURE",
       "depart": "2026-12-15T15:23:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 13,
       "num_reunion": 4,
       "num_course": 3,
       "distance_m": 2700,
       "discipline": "TROT_MONTE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        8,
+        7,
+        5
+      ],
       "parametres_pmu": {
         "distance": 2700,
         "discipline": "MONTE",
@@ -1494,8 +1506,8 @@
       "code": "R4C4",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE BAZAS",
-      "depart": "2026-12-15T15:57:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-15T16:06:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 14,
       "num_reunion": 4,
       "num_course": 4,
@@ -1631,5 +1643,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
