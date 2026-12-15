@@ -1,24 +1,25 @@
 {
   "version_cycle": 1,
-  "empreinte_donnees": "ee626b5b9ff2da767ae5fabd896429a1cbd0eca11794a8d68d5d886a569f045e",
-  "execute_utc": "2026-12-15T14:02:28.282440+00:00",
+  "empreinte_donnees": "edf2cab47e3ae53cc60d9f0999d328a85b1a00a2f77d97edc2e01d66fc51b35b",
+  "execute_utc": "2026-12-15T17:58:46.494757+00:00",
   "statut": "EXPERIMENTAL_NON_CALIBRE_NON_DEPLOYE",
-  "courses_admissibles": 516,
-  "lignes_admissibles": 6976,
+  "courses_admissibles": 524,
+  "lignes_admissibles": 7078,
   "promotion_production": false,
-  "rapport": "ml/experiences/automatique-ee626b5b9ff2da767ae5/rapport.json",
+  "rapport": "ml/experiences/automatique-edf2cab47e3ae53cc60d/rapport.json",
   "validation_day": "2026-12-14",
   "test_day": "2026-12-15",
   "modele": "regression_logistique",
   "test_ml": {
-    "courses": 7,
-    "chevaux_retrouves": 5,
-    "moyenne": 0.7142857142857143,
-    "au_moins_2_sur_3": 0,
+    "courses": 15,
+    "chevaux_retrouves": 11,
+    "moyenne": 0.7333333333333333,
+    "au_moins_2_sur_3": 1,
     "exact_3_sur_3": 0,
     "distribution": {
-      "0": 2,
-      "1": 5
+      "0": 5,
+      "1": 9,
+      "2": 1
     },
     "hits_par_course": {
       "2026-12-15_R3C1": 1,
@@ -27,7 +28,15 @@
       "2026-12-15_R3C4": 1,
       "2026-12-15_R3C5": 0,
       "2026-12-15_R3C6": 1,
-      "2026-12-15_R3C7": 1
+      "2026-12-15_R3C7": 1,
+      "2026-12-15_R4C1": 1,
+      "2026-12-15_R4C2": 0,
+      "2026-12-15_R4C3": 1,
+      "2026-12-15_R4C4": 0,
+      "2026-12-15_R4C5": 1,
+      "2026-12-15_R4C6": 2,
+      "2026-12-15_R4C7": 0,
+      "2026-12-15_R4C8": 1
     },
     "selections": {
       "2026-12-15_R3C1": [
@@ -64,15 +73,55 @@
         2,
         5,
         4
+      ],
+      "2026-12-15_R4C1": [
+        5,
+        8,
+        3
+      ],
+      "2026-12-15_R4C2": [
+        11,
+        4,
+        13
+      ],
+      "2026-12-15_R4C3": [
+        11,
+        7,
+        13
+      ],
+      "2026-12-15_R4C4": [
+        10,
+        13,
+        8
+      ],
+      "2026-12-15_R4C5": [
+        11,
+        13,
+        2
+      ],
+      "2026-12-15_R4C6": [
+        6,
+        1,
+        7
+      ],
+      "2026-12-15_R4C7": [
+        8,
+        13,
+        2
+      ],
+      "2026-12-15_R4C8": [
+        7,
+        12,
+        6
       ]
     }
   },
   "comparaison": {
-    "courses": 6,
-    "ecart_moyen": -0.3333333333333333,
+    "courses": 13,
+    "ecart_moyen": -0.07692307692307693,
     "ic95_bootstrap_par_course": [
-      -0.6666666666666666,
-      0.0
+      -0.46153846153846156,
+      0.38461538461538464
     ]
   },
   "decoupage": {
@@ -89,10 +138,10 @@
       "dernier_depart": "2026-12-14T20:47:00+01:00"
     },
     "test": {
-      "courses": 7,
-      "lignes": 103,
+      "courses": 15,
+      "lignes": 205,
       "premier_depart": "2026-12-15T11:12:00+01:00",
-      "dernier_depart": "2026-12-15T14:31:00+01:00"
+      "dernier_depart": "2026-12-15T18:20:00+01:00"
     }
   }
 }
