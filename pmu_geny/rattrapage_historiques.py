@@ -405,6 +405,8 @@ def preparer(cache,now):
                 corrections.setdefault((nom_normalise(entry.get('nom')), ident), []).append(entry)
     # Un autre contexte de course ne doit pas contourner le délai du même cheval.
     production=inc.lire(cache/inc.QUEUE,{'chevaux':{}})['chevaux']
+    for horse in (*state['chevaux'].values(), *production.values()):
+        inc.retirer_ancien_report_six_heures(horse)
     delais_initiaux = tuple(dict(h) for h in state['chevaux'].values() if h.get('prochain_essai_utc'))
 
     @lru_cache(maxsize=None)
@@ -594,7 +596,28 @@ def cle_travail_geny(horse):
     return ('NOM', name)
 
 
-def prochaine_tache(state, now, attempts, *, ferrures_seules=False, historiques_manquants=False):
+def date_nuit(now):
+    from .echeances_production import PARIS, DEBUT_COLLECTE_GENY_JOUR
+    local = now.astimezone(PARIS)
+    return (local.date() - timedelta(days=local.hour < DEBUT_COLLECTE_GENY_JOUR)).isoformat()
+
+
+def noter_echec_nocturne(state, horse, now, report):
+    ident = horse.get('id')
+    if not ident:
+        return
+    jour = date_nuit(now)
+    suivi = state.get('essais_carrieres_nuit') or {}
+    if suivi.get('nuit') != jour:
+        suivi = {'nuit': jour, 'identifiants': {}}
+        state['essais_carrieres_nuit'] = suivi
+    compteurs = suivi['identifiants']
+    compteurs[ident] = (2 if report.get('statut') == 'AUCUN_DEPART_GENY'
+                        else compteurs.get(ident, 0) + 1)
+
+
+def prochaine_tache(state, now, attempts, *, ferrures_seules=False, historiques_manquants=False,
+                    nocturne=False):
     # Une publication en échec est reprise sans nouvelle consultation Geny.
     for key,h in state['chevaux'].items():
         if h.get('cible_equivalente_a') or h.get('autre_contexte_meme_nom') or h.get('nom_passe_en_conflit'):continue
@@ -604,6 +627,10 @@ def prochaine_tache(state, now, attempts, *, ferrures_seules=False, historiques_
     cooldown=inc.instant(state.get('prochain_acces_geny_utc'))
     if cooldown and cooldown>now:return None,'COOLDOWN'
     candidates=[]
+    attente, bloque, limite = [], False, False
+    state.pop('prochain_reessai_individuel_utc', None)
+    suivi = state.get('essais_carrieres_nuit') or {}
+    compteurs = suivi.get('identifiants', {}) if nocturne and suivi.get('nuit') == date_nuit(now) else {}
     protected=set(state.get('noms_partants_proteges',[]))
     for key,h in state['chevaux'].items():
         if h.get('cible_equivalente_a') or h.get('autre_contexte_meme_nom') or h.get('nom_passe_en_conflit'):continue
@@ -613,9 +640,19 @@ def prochaine_tache(state, now, attempts, *, ferrures_seules=False, historiques_
             continue
         if h.get('collecte') == 'IDENTITE_A_VERIFIER':continue
         if h.get('collecte') == 'LIEN_GENY_A_RESOUDRE' and not h.get('recherche_geny_par_nom'):continue
+        if attempts.get(('COLLECTE',key),0) or attempts.get(cle_travail_geny(h)):continue
+        if nocturne and (h.get('dernier_echec_collecte') or {}).get('statut') == 'RECHERCHE_GENY_NON_AUTORISEE':
+            from .historique_individuel import recherche_bloquee_avant_navigation
+            if recherche_bloquee_avant_navigation(h):
+                bloque = True
+                continue
+        if compteurs.get(h.get('id'), 0) >= 2:
+            limite = True
+            continue
         retry=inc.instant(h.get('prochain_essai_utc'))
-        if attempts.get(('COLLECTE',key),0) or retry and retry>now:continue
-        if attempts.get(cle_travail_geny(h)):continue
+        if retry and retry>now:
+            attente.append(retry)
+            continue
         priority=0 if h.get('geny') else 1 if h.get('course_url') else 2
         night=inc.priorite_engagement(h,now,manquant=True) if inc.nuit_collecte(now) else 0
         # Une carrière absente/partielle passe avant une carrière déjà complète
@@ -637,6 +674,14 @@ def prochaine_tache(state, now, attempts, *, ferrures_seules=False, historiques_
         candidates.append((order,key))
     if candidates:
         return min(candidates)[1], 'COLLECTE'
+    if nocturne:
+        if attente:
+            state['prochain_reessai_individuel_utc'] = min(attente).isoformat()
+            return None, 'ATTENTE_REESSAIS_INDIVIDUELS'
+        if limite:
+            return None, 'LIMITE_REESSAIS_NOCTURNES'
+        if bloque:
+            return None, 'IDENTITE_GENY_SANS_LIEN_AUTORISE'
     return None, 'AUCUNE_FERRURE_ELIGIBLE' if ferrures_seules else 'TERMINE_PASSAGE'
 
 

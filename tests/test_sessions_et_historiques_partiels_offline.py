@@ -207,7 +207,8 @@ class HistoriquesPartielsTests(unittest.TestCase):
             cheval = next(iter(state['chevaux'].values()))
             self.assertEqual(cheval['collecte'], 'A_REPRENDRE')
             self.assertEqual(cheval['dernier_echec_collecte']['motifs'], self.report['motifs'])
-            self.assertGreater(inc.instant(cheval['prochain_essai_utc']), self.now)
+            self.assertNotIn('prochain_essai_utc', cheval)
+            collecte.assert_called_once()  # Pas de deuxième essai dans le même passage.
             inc.run(self.cache, collect=collecte, sync=publier)
         publier.assert_not_called()
-        collecte.assert_called_once()
+        self.assertEqual(collecte.call_count, 2)  # Le passage suivant reprend le dossier.

@@ -44,6 +44,16 @@ def rapport(etat, diagnostic, debut, collecte, preflight, referentiel):
         if resume:
             status += " Reprise au plus tôt le " + resume.astimezone(ZoneInfo("Europe/Paris")).strftime(
                 "%d/%m à %H:%M (Paris)") + "."
+    elif motif == "ATTENTE_REESSAIS_INDIVIDUELS":
+        status = "Aucun dossier éligible : attente d'un réessai individuel."
+        reprise = instant(etat.get("prochain_reessai_individuel_utc"))
+        if reprise:
+            status += " Premier réessai possible le " + reprise.astimezone(ZoneInfo("Europe/Paris")).strftime(
+                "%d/%m à %H:%M (Paris)") + "."
+    elif motif == "LIMITE_REESSAIS_NOCTURNES":
+        status = "Aucun dossier éligible : limite nocturne de réessais atteinte."
+    elif motif == "IDENTITE_GENY_SANS_LIEN_AUTORISE":
+        status = "Aucun dossier éligible : identité Geny en attente d'un lien autorisé."
     elif motif:
         status = f"Fin du passage : `{motif}`."
     else:
@@ -66,7 +76,7 @@ def rapport(etat, diagnostic, debut, collecte, preflight, referentiel):
         ("Tentatives de collecte historique", passage(stock, "tentatives_collecte")),
         ("Requêtes HTTP Geny", passage(cycle, "requetes_http_geny")),
         ("Carrières complètes validées", passage(cycle, "carrieres_completes_distinctes")),
-        ("Captures partielles", passage(stock, "captures_partielles")),
+        ("Captures incomplètes écartées", passage(stock, "captures_incompletes_rejetees")),
         ("Chevaux dont les données ont été vérifiées dans Sheets", passage(cycle, "chevaux_confirmes_sheets")),
         ("Nouvelles lignes vérifiées dans Sheets", passage(cycle, "performances_ajoutees_et_confirmees_sheets")),
         ("Dossiers distincts restant à traiter (dernier état connu)", metric(stock, "travaux_distincts_restants")),

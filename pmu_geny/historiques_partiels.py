@@ -2,7 +2,7 @@
 import hashlib
 import json
 import re
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 from dashboard.trot_analytics.dates import PARIS
@@ -50,8 +50,8 @@ def conserver(cache, horse, report):
     couverture(partial)
     inc.ecrire(target,partial)
     horse.update(id=ident,geny=geny,sync='A_FAIRE',collecte='PARTIEL_HISTORIQUE',
-                 nombre_performances_partielles=len(rows),
-                 prochain_essai_utc=(now+timedelta(hours=6)).isoformat())
+                 nombre_performances_partielles=len(rows))
+    horse.pop('prochain_essai_utc', None)
     journal=inc.lire(Path(cache)/'etat_persistant.json',{'version':1,'chevaux':{}})
     existing=journal.setdefault('chevaux',{}).get(ident,{})
     if existing.get('statut')!='COMPLET':
