@@ -146790,7 +146790,7 @@
       "motif_actualisation": "PUBLICATION_GENY_EN_ATTENTE",
       "depart_a_venir_utc": "2026-12-15T16:08:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2857094",
       "geny": {
         "id": "2857094",
@@ -146845,7 +146845,7 @@
       "format_structure_geny": false,
       "lecture_incidents_v2": true,
       "dernier_echec_collecte": {
-        "utc": "2026-12-15T15:36:05.521293+00:00",
+        "utc": "2026-12-15T16:07:07.541005+00:00",
         "statut": "ACCES_REFUSE_403",
         "motifs": [
           "ACCES_REFUSE_403"
@@ -146854,10 +146854,10 @@
         "identite_verifiee": false,
         "nombre_annonce_geny": null,
         "nombre_extrait": null,
-        "diagnostic": "resultats/incremental/2857094/1797348964304135401/resultat.json",
+        "diagnostic": "resultats/incremental/2857094/1797350822862871234/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1701819/partants-pronostics"
       },
-      "prochain_essai_utc": "2026-12-15T16:06:05.521293+00:00"
+      "prochain_essai_utc": "2026-12-15T16:37:07.541005+00:00"
     },
     "2857104": {
       "nom": "NOCE ROYALE",
@@ -270945,7 +270945,7 @@
     }
   },
   "passage_utc": "2026-12-15T16:05:50.932751+00:00",
-  "maj_utc": "2026-12-15T16:06:59.739798+00:00",
+  "maj_utc": "2026-12-15T16:07:07.685986+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 1,
@@ -272964,7 +272964,7 @@
   "sync_kpi_utc": "2026-12-15T15:38:41.795772+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-15T16:05:50.932751+00:00",
-    "controle_utc": "2026-12-15T16:06:59.739798+00:00",
+    "controle_utc": "2026-12-15T16:07:07.685986+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 8.81,
@@ -272972,19 +272972,20 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 1,
+    "requetes_http_geny": 3,
     "requetes_geny_par_ressource": {
-      "document": 1
+      "document": 2,
+      "script": 1
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 53.4,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.27,
-    "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 52.32,
+    "duree_acces_geny_secondes": 4.95,
+    "refus_sans_validation": 1,
+    "carrieres_validees_par_heure_cycle": 46.9,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -272992,7 +272993,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 0,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-15T16:27:07.540919+00:00",
     "statut_acquisition": "VALIDEE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -273393,5 +273394,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-15T16:27:07.540919+00:00"
 }
