@@ -464,7 +464,11 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
             continue
         enrichment = h.get('motif_actualisation') == 'FERRURES_HISTORIQUES_A_COMPLETER'
         if state.get('politique_collecte') == 'PROCHAINS_DEPARTS_SEULEMENT':
-            order = (h['engagement'][:10], depart, not missing, not bool(h.get('geny')), enrichment, key)
+            # Une carrière absente bloque la préparation, une révision du stock non.
+            # L'heure de départ départage les dossiers de même priorité.
+            motif = h['motif_actualisation']
+            rang = 0 if missing else 1 if motif in MOTIFS_CIBLES else 2
+            order = (rang, depart, not bool(h.get('geny')), enrichment, key)
         else:
             order = (enrichment, priorite_engagement(h, now, manquant=missing), h['engagement'], key)
         candidates.append((order,key))

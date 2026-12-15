@@ -75,12 +75,32 @@ class PreparationTests(unittest.TestCase):
         state['passage_utc'] = self.now.isoformat()
         appliquer(self.cache, state, self.now, nocturne=True)
         self.assertEqual(inc.prochaine_tache(state, self.now, {}), (early_key, 'COLLECTE'))
-        state['chevaux'][early_key]['motif_actualisation'] = 'VERIFICATION_PERIODIQUE'
-        self.assertEqual(inc.prochaine_tache(state, self.now, {}), (early_key, 'COLLECTE'))
+        # Cas de production : une carrière 82/82, mais une sortie plus récente à rapprocher.
+        cheval_ancien = state['chevaux'][early_key]
+        cheval_ancien.update(
+            historique_complet_au_utc=(self.now - timedelta(days=4)).isoformat(),
+            derniere_course_officielle_utc=(self.now - timedelta(days=2)).isoformat(),
+            nombre_performances=82, nombre_annonce_geny=82,
+        )
+        cheval_ancien['motif_actualisation'] = inc.actualisation_requise(cheval_ancien, self.now)
+        self.assertEqual(cheval_ancien['motif_actualisation'], 'PUBLICATION_GENY_EN_ATTENTE')
+        self.assertEqual(inc.prochaine_tache(state, self.now, {}), (late_key, 'COLLECTE'))
         self.assertEqual(inc.prochaine_tache(state, self.now, {}, manquants_seulement=True),
                          (late_key, 'COLLECTE'))
         attempts = {('COLLECTE', early_key): 1, ('COLLECTE', late_key): 1}
         self.assertEqual(inc.prochaine_tache(state, self.now, attempts), (next_key, 'COLLECTE'))
+        attempts = {('COLLECTE', late_key): 1, ('COLLECTE', next_key): 1}
+        self.assertEqual(inc.prochaine_tache(state, self.now, attempts), (early_key, 'COLLECTE'))
+        # Une sortie officielle ne doit pas perdre son rang face à une relecture 72 h.
+        cheval_ancien['motif_actualisation'] = 'VERIFICATION_PERIODIQUE'
+        state['chevaux'][late_key].update(
+            historique_complet_au_utc=cheval_ancien['historique_complet_au_utc'],
+            derniere_course_officielle_utc=cheval_ancien['derniere_course_officielle_utc'],
+            couverture_derniere_sortie_pmu='ECART',
+            motif_actualisation='ECART_SORTIE_PMU_GENY',
+        )
+        self.assertEqual(inc.prochaine_tache(state, self.now, {('COLLECTE', next_key): 1}),
+                         (late_key, 'COLLECTE'))
         self.assertEqual(decision_fond(self.cache, self.now, nocturne=True)['motif'],
                          'HISTORIQUE_PARTANT_MANQUANT')
         self.assertEqual(decision_fond(self.cache, self.now.replace(hour=6), nocturne=True)['motif'],

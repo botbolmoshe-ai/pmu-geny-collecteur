@@ -112,7 +112,9 @@ class JournalCollecte:
                 statut = 'EXTRACTION EN ÉCHEC'
             cause = ' · '.join(filter(None, (verdict, ', '.join(echec.get('motifs') or []), echec.get('erreur'))))
             reprise = horse.get('prochain_essai_utc')
-        morceaux = [statut, compteur, f'+{ajouts} ajout(s)' if ajouts else '',
+        motif_lecture = cible.get('motif_actualisation') if self.phase == 'acquisition' else None
+        morceaux = [statut, compteur, f'Motif lecture : {motif_lecture}' if motif_lecture else '',
+                    f'+{ajouts} ajout(s)' if ajouts else '',
                     'Publication OK' if publication and details.get('controle', {}).get('statut') == 'VALIDE' else '',
                     cause, f'Reprise {afficher_instant(self.instant(reprise))}' if self.instant(reprise) else '']
         ligne = f"[{self.positions[cle]}/{len(self.cibles)}] {course} | {cible.get('nom', '')} | " + ' | '.join(filter(None, morceaux))
