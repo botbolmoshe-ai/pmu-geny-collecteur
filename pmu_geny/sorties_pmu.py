@@ -224,6 +224,88 @@ def charger(cache, courses=None):
             yield {**doc, **sortie}
 
 
+# Certificat produit uniquement après relecture de l'onglet Historique chevaux.
+LECTURES_SHEETS = 'sorties_pmu_sheets'
+
+
+def confirmer_lectures_sheets(cache, attendues, observees):
+    cibles = {r['cle_sortie_pmu']: r for r in attendues
+              if re.fullmatch(r'PMU\|\d{4}-\d{2}-\d{2}_R\d+C\d+\|[^|]+',
+                              r.get('cle_sortie_pmu') or '')}
+    if not cibles:
+        return
+    lectures = defaultdict(dict)
+    multiplicites = Counter(r.get('cle_sortie_pmu') for r in observees if r.get('cle_sortie_pmu') in cibles)
+    for row in observees:
+        cle = row.get('cle_sortie_pmu')
+        attendu = cibles.get(cle)
+        if not attendu or not resultat_geny(attendu):
+            continue
+        champs = ('id_cheval_pmu', 'source_sortie_pmu', 'motif_verification_sortie', 'statut_verification')
+        if (multiplicites[cle] != 1 or not row.get('cle_performance')
+                or str(row.get('id_cheval_pmu')) != cle.rsplit('|', 1)[-1]
+                or any(str(row.get(k) or '') != str(attendu.get(k) or '') for k in champs)
+                or resultat_geny(row) != resultat_geny(attendu)
+                or nom_normalise(row.get('cheval')) != nom_normalise(attendu.get('cheval'))):
+            continue
+        lectures[cle.split('|')[1]][cle] = {
+            'id_pmu': str(row['id_cheval_pmu']), 'nom': nom_normalise(row.get('cheval')),
+            'classement': resultat_geny(row), 'source': row.get('source_sortie_pmu') or '',
+            'ecart': bool(row.get('motif_verification_sortie') or row.get('statut_verification') == ECART),
+        }
+    for course, preuves in lectures.items():
+        path = Path(cache) / LECTURES_SHEETS / f'{course}.json'
+        anciennes = lire(path)
+        courant = {**anciennes, **preuves}
+        if courant != anciennes:
+            ecrire(path, courant)
+
+
+def lire_sorties_pour_collecte(cache, course, now, depart):
+    doc = lire(Path(cache) / SORTIES / f'{course}.json')
+    if (doc.get('course') != course or doc.get('date') != course[:10]
+            or instant(doc.get('depart')) != depart
+            or not str(doc.get('source') or '').startswith('https://online.turfinfo.api.pmu.fr/')):
+        return {}
+    comptes = Counter(str(r.get('numero')) for r in doc.get('sorties', ()))
+    preuves = lire(Path(cache) / LECTURES_SHEETS / f'{course}.json')
+    resultats = {}
+    for row in doc.get('sorties', ()):
+        numero = str(row.get('numero'))
+        ident = str(row.get('id_pmu') or '')
+        cle = f'PMU|{course}|{ident}'
+        stamp = instant(row.get('verifie_utc') or doc.get('verifie_utc'))
+        classement = str(row.get('rang') or row.get('statut') or '').strip().casefold()
+        if (comptes[numero] != 1 or not ident or row.get('cle') != cle or not classement
+                or not stamp or not depart < stamp <= now):
+            continue
+        resultats[numero] = {**row, 'id_pmu': ident, 'source': doc['source'],
+                            'classement': classement, 'preuve_sheets': preuves.get(cle) or {}}
+    return resultats
+
+
+def couverture_collecte(cache, course, sortie, participant, ident_geny, now):
+    if (not sortie or not ident_geny or str(participant.get('id_pmu') or '') != sortie['id_pmu']
+            or nom_normalise(sortie['nom']) != nom_normalise(participant.get('nom'))
+            or (sortie.get('id_geny') and str(sortie['id_geny']) != str(ident_geny))):
+        return ''
+    observations = lire(Path(cache) / PREUVES / str(ident_geny) / f'{course}.json').get('observations', ())
+    recente = next((p for p in reversed(observations)
+                    if p.get('cle_sortie_pmu') == sortie['cle']
+                    and (stamp := instant(p.get('verifie_utc'))) and stamp <= now), {})
+    if recente.get('motif'):
+        return 'ECART'
+    preuve = sortie['preuve_sheets']
+    if (preuve.get('id_pmu') == sortie['id_pmu'] and preuve.get('source') == sortie['source']
+            and preuve.get('nom') == nom_normalise(sortie['nom'])
+            and preuve.get('classement') == sortie['classement']):
+        if preuve.get('ecart'):
+            return 'ECART'
+        return 'RELUE_SHEETS'
+    # W01 publie l'archive officielle : une écriture en attente n'appelle pas Geny.
+    return 'A_PUBLIER_PMU'
+
+
 def performances_officielles(cache, identites, observation):
     """Index PMU pour la forme sportive, en se limitant aux preuves disponibles à l'instant demandé."""
     performances = defaultdict(list)

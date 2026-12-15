@@ -212,7 +212,7 @@ class MoteurTests(unittest.TestCase):
         from pmu_geny import historiques_incrementaux as inc
         from test_v26_incremental_offline import doc
         now=datetime.now(timezone.utc);engagement=now.date().isoformat()+'_R1C1'
-        old=doc(now-timedelta(days=2))
+        old=doc(now-timedelta(days=4))
         inc.ecrire(self.cache/'historiques/123456/historique_geny.json',old)
         inc.ecrire(self.cache/'etat_persistant.json',{'version':1,'chevaux':{
             '123456':{'id':'123456','nom':'Test','statut':'COMPLET'}}})

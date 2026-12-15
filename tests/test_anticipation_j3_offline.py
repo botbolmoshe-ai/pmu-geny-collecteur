@@ -56,8 +56,8 @@ class AnticipationTests(TestCase):
         now = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
         j3 = (now + timedelta(days=3)).isoformat()
         j4 = (now + timedelta(days=4)).isoformat()
-        recent = (now - timedelta(hours=23, minutes=59)).isoformat()
-        ancien = (now - timedelta(hours=24)).isoformat()
+        recent = (now - timedelta(hours=71, minutes=59)).isoformat()
+        ancien = (now - timedelta(hours=72)).isoformat()
         self.assertFalse(historique_interrogeable({'historique_complet_au_utc': recent,
                                                    'depart_a_venir_utc': j3}, now))
         self.assertTrue(historique_interrogeable({'historique_complet_au_utc': ancien,

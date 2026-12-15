@@ -95,22 +95,31 @@ def capture_valide(cache, ident):
     return doc if doc and classifier(doc)[0] == 'COMPLET' else None
 
 
-FRAICHEUR_HISTORIQUE = timedelta(hours=24)
+FRAICHEUR_HISTORIQUE = timedelta(hours=72)
+REVISION_CIBLEE = timedelta(hours=24)
+MOTIFS_CIBLES = {'PUBLICATION_GENY_EN_ATTENTE', 'NOUVELLE_COURSE_OFFICIELLE',
+                 'FERRURES_HISTORIQUES_A_COMPLETER', 'ECART_SORTIE_PMU_GENY'}
 
 
 def actualisation_requise(horse, now):
     complete = instant(horse.get('historique_complet_au_utc'))
     if not complete or complete > now:
         return 'HISTORIQUE_ABSENT_OU_NON_DATE'
-    if now - complete < FRAICHEUR_HISTORIQUE:
-        return ''
     race = instant(horse.get('derniere_course_officielle_utc'))
-    if race and horse.get('derniere_performance_date', '') < race.astimezone(PARIS).date().isoformat():
-        return 'PUBLICATION_GENY_EN_ATTENTE'
-    if race and race > complete:
-        return 'NOUVELLE_COURSE_OFFICIELLE'
-    if horse.get('ferrures_manquantes',0):
+    couverture = horse.get('couverture_derniere_sortie_pmu')
+    pmu_relu = couverture == 'RELUE_SHEETS'
+    if race and couverture == 'ECART' and (race > complete or now - complete >= REVISION_CIBLEE):
+        return 'ECART_SORTIE_PMU_GENY'
+    if race and couverture not in {'RELUE_SHEETS', 'A_PUBLIER_PMU'}:
+        if horse.get('derniere_performance_date', '') < race.astimezone(PARIS).date().isoformat():
+            if race > complete or now - complete >= REVISION_CIBLEE:
+                return 'PUBLICATION_GENY_EN_ATTENTE'
+        elif race > complete:
+            return 'NOUVELLE_COURSE_OFFICIELLE'
+    if horse.get('ferrures_manquantes', 0) and now - complete >= REVISION_CIBLEE:
         return 'FERRURES_HISTORIQUES_A_COMPLETER'
+    if pmu_relu or couverture == 'A_PUBLIER_PMU':
+        return ''
     if horse.get('verification_periodique', True) and now - complete >= FRAICHEUR_HISTORIQUE:
         return 'VERIFICATION_PERIODIQUE'
     return ''
@@ -125,8 +134,9 @@ def historique_interrogeable(horse, now):
     complete = instant(horse.get('historique_complet_au_utc'))
     if not complete or complete > now:
         return True
-    return (now - complete >= FRAICHEUR_HISTORIQUE
-            and depart_dans_horizon(instant(horse.get('depart_a_venir_utc')), now))
+    return (depart_dans_horizon(instant(horse.get('depart_a_venir_utc')), now)
+            and (now - complete >= FRAICHEUR_HISTORIQUE
+                 or actualisation_requise(horse, now) in MOTIFS_CIBLES))
 
 
 def dates_identites_en_attente(cache, now):
@@ -191,6 +201,7 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
         retirer_anciens_reports_fixes(horse)
     from collections import Counter
     from .identites_chevaux import IndexGeny, TentativesGeny, source_identifiant
+    from .sorties_pmu import lire_sorties_pour_collecte, couverture_collecte
     index = IndexGeny(cache)
     tentatives = TentativesGeny(cache, now)
     prochains_departs = {}
@@ -216,6 +227,8 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
         by_number = {str(h['numero']): h for h in blocks[0].get('partants', [])} if len(blocks) == 1 else {}
         official = lire(cache/'arrivees'/f'{code}.json')
         departure = instant(course.get('depart'))
+        arrivee_officielle = official.get('arrivee') and departure and departure < now
+        sorties = lire_sorties_pour_collecte(cache, code, now, departure) if arrivee_officielle else {}
         for number, participant in participants.items():
             name = participant.get('nom', '')
             if not name or participant.get('statut_np') == 'NON_PARTANT':
@@ -290,10 +303,15 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
                     horse['geny'] = {'id': ident, 'nom': name, 'url_geny': mapped['url_geny']}
                 elif doc and doc.get('source_url'):
                     horse['geny'] = {'id': ident, 'nom': name, 'url_geny': doc['source_url']}
-            if official.get('arrivee') and departure:
+            if arrivee_officielle:
                 previous = instant(horse.get('derniere_course_officielle_utc'))
-                if not previous or departure > previous:
+                # Réexaminer la même course quand W01 l'a publiée après le dernier passage.
+                if (not previous or departure > previous or
+                        (departure == previous and horse.get('derniere_course_officielle') in (None, code))):
                     horse['derniere_course_officielle_utc'] = departure.isoformat()
+                    horse['derniere_course_officielle'] = code
+                    horse['couverture_derniere_sortie_pmu'] = couverture_collecte(
+                        cache, code, sorties.get(str(number)), participant, ident, now)
             horse['rapprochement_geny'] = method
             horse['annee_naissance_pmu'] = year
             horse['recherche_geny_par_nom'] = bool(not horse.get('id') and not horse.get('geny'))
@@ -1171,7 +1189,9 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     attempts[('COLLECTE',key)]=1
                 # Date de vérification != couverture : Geny peut publier la nouvelle course plus tard.
                 race = instant(horse.get('derniere_course_officielle_utc')) if not reprise else None
-                if report.get('complet') and race and horse.get('derniere_performance_date', '') < race.astimezone(PARIS).date().isoformat():
+                if (report.get('complet') and race
+                        and horse.get('couverture_derniere_sortie_pmu') not in {'RELUE_SHEETS', 'A_PUBLIER_PMU'}
+                        and horse.get('derniere_performance_date', '') < race.astimezone(PARIS).date().isoformat()):
                     doc = capture_valide(cache, ident)
                     horse['derniere_performance_date'] = max((r.get('date', '') for r in doc['performances']), default='')
                     if horse['derniere_performance_date'] < race.astimezone(PARIS).date().isoformat():

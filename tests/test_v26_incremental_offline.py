@@ -74,7 +74,7 @@ class IncrementalTests(unittest.TestCase):
         self.addCleanup(self.sleep.stop)
 
     def seed(self, stamp=None):
-        data = doc(stamp or self.now-timedelta(days=2))
+        data = doc(stamp or self.now-timedelta(days=4))
         inc.ecrire(self.cache/'historiques/123456/historique_geny.json', data)
         inc.ecrire(self.cache/'etat_persistant.json', {'version': 1, 'chevaux': {
             '123456': {'id': '123456', 'nom': 'Test', 'statut': 'COMPLET',
@@ -172,13 +172,22 @@ class IncrementalTests(unittest.TestCase):
         self.assertIsNone(h['historique_complet_au_utc'])
         self.assertEqual(h['motif_actualisation'], 'HISTORIQUE_ABSENT_OU_NON_DATE')
 
-    def test_nouvelle_course_attend_expiration_du_ttl(self):
+    def test_nouvelle_course_non_couverte_nattend_pas_le_delai_periodique(self):
         h = {'historique_complet_au_utc': (self.now-timedelta(hours=2)).isoformat(),
              'derniere_course_officielle_utc': (self.now-timedelta(hours=1)).isoformat(),
-             'derniere_performance_date': self.day}
-        self.assertEqual(inc.actualisation_requise(h, self.now), '')
-        self.assertEqual(inc.actualisation_requise(h, self.now + timedelta(hours=22)),
-                         'NOUVELLE_COURSE_OFFICIELLE')
+             'derniere_performance_date': self.day,
+             'depart_a_venir_utc': (self.now+timedelta(days=1)).isoformat()}
+        self.assertEqual(inc.actualisation_requise(h, self.now), 'NOUVELLE_COURSE_OFFICIELLE')
+        self.assertTrue(inc.historique_interrogeable(h, self.now))
+        for statut in ('A_PUBLIER_PMU', 'RELUE_SHEETS'):
+            with self.subTest(statut=statut):
+                self.assertEqual(inc.actualisation_requise(
+                    {**h, 'couverture_derniere_sortie_pmu': statut}, self.now+timedelta(days=5)), '')
+        self.assertEqual(inc.actualisation_requise(
+            {**h, 'couverture_derniere_sortie_pmu': 'ECART'}, self.now), 'ECART_SORTIE_PMU_GENY')
+        self.assertEqual(inc.actualisation_requise(
+            {**h, 'historique_complet_au_utc': None,
+             'couverture_derniere_sortie_pmu': 'RELUE_SHEETS'}, self.now), 'HISTORIQUE_ABSENT_OU_NON_DATE')
 
     def test_publication_geny_retardee_reste_a_completer(self):
         now = datetime(2026, 11, 24, 12, tzinfo=UTC)
