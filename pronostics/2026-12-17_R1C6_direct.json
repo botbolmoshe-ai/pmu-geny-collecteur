@@ -3,8 +3,8 @@
   "course": "R1C6",
   "depart": "2026-12-17T16:50:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-15T13:32:16.768476+00:00",
-  "avis_observes_utc": "2026-12-15T13:32:17.136161+00:00",
+  "donnees_observees_utc": "2026-12-15T15:47:11.851175+00:00",
+  "avis_observes_utc": "2026-12-15T15:47:12.037819+00:00",
   "version_moteur": "direct-v34-secours-pmu",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -17,7 +17,9 @@
       "score_direct": 2.9406,
       "score_direct_sans_avis": 2.9406,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -36,39 +38,24 @@
       "identifiant_historique": "2834838"
     },
     {
-      "numero": 11,
-      "nom": "MONZA SEMILLY",
-      "score_direct": 2.1947,
-      "score_direct_sans_avis": 2.1947,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 2.6579,
-      "forme_geny_direct": 1.9962,
-      "poids_geny_direct": 0.7,
-      "qualite_score": "CONTEXTE_DOCUMENTE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 3,
-      "distance_proche": 2,
-      "comparabilite_moyenne": 0.347,
-      "ferrures_historiques_comparees": 3,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2839291"
-    },
-    {
       "numero": 12,
       "nom": "MOSTRA DU TRIO",
-      "score_direct": 2.175,
+      "score_direct": 2.275,
       "score_direct_sans_avis": 2.175,
       "avis_direct": {
-        "sources": [],
-        "signaux": {},
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {
+          "engagement": {
+            "favorable": [
+              "PMU"
+            ],
+            "defavorable": []
+          }
+        },
         "soutien_editorial": [],
-        "ajustement": 0.0
+        "ajustement": 0.1
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.2263,
@@ -84,15 +71,47 @@
       "identifiant_historique": "2862342"
     },
     {
+      "numero": 11,
+      "nom": "MONZA SEMILLY",
+      "score_direct": 2.2447,
+      "score_direct_sans_avis": 2.1947,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {},
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 2.6579,
+      "forme_geny_direct": 1.9962,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 3,
+      "distance_proche": 2,
+      "comparabilite_moyenne": 0.347,
+      "ferrures_historiques_comparees": 3,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2839291"
+    },
+    {
       "numero": 9,
       "nom": "MADAME DELO",
-      "score_direct": 2.1265,
+      "score_direct": 2.1765,
       "score_direct_sans_avis": 2.1265,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.5316,
@@ -113,7 +132,9 @@
       "score_direct": 2.119,
       "score_direct_sans_avis": 2.119,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -204,6 +225,34 @@
       "identifiant_historique": "2847261"
     },
     {
+      "numero": 10,
+      "nom": "MARIYA HAUFOR",
+      "score_direct": 1.4723,
+      "score_direct_sans_avis": 1.4223,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {},
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 1.3158,
+      "forme_geny_direct": 1.468,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 5,
+      "distance_proche": 5,
+      "comparabilite_moyenne": 0.5536,
+      "ferrures_historiques_comparees": 5,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2858930"
+    },
+    {
       "numero": 6,
       "nom": "MELODIE BECO",
       "score_direct": 1.4315,
@@ -226,30 +275,6 @@
       "ferrures_historiques_comparees": 15,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2823494"
-    },
-    {
-      "numero": 10,
-      "nom": "MARIYA HAUFOR",
-      "score_direct": 1.4223,
-      "score_direct_sans_avis": 1.4223,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 1.3158,
-      "forme_geny_direct": 1.468,
-      "poids_geny_direct": 0.7,
-      "qualite_score": "CONTEXTE_DOCUMENTE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 5,
-      "distance_proche": 5,
-      "comparabilite_moyenne": 0.5536,
-      "ferrures_historiques_comparees": 5,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2858930"
     },
     {
       "numero": 3,
@@ -307,7 +332,9 @@
       "score_direct": 2.9406,
       "score_direct_sans_avis": 2.9406,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -326,39 +353,24 @@
       "identifiant_historique": "2834838"
     },
     {
-      "numero": 11,
-      "nom": "MONZA SEMILLY",
-      "score_direct": 2.1947,
-      "score_direct_sans_avis": 2.1947,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 2.6579,
-      "forme_geny_direct": 1.9962,
-      "poids_geny_direct": 0.7,
-      "qualite_score": "CONTEXTE_DOCUMENTE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 3,
-      "distance_proche": 2,
-      "comparabilite_moyenne": 0.347,
-      "ferrures_historiques_comparees": 3,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2839291"
-    },
-    {
       "numero": 12,
       "nom": "MOSTRA DU TRIO",
-      "score_direct": 2.175,
+      "score_direct": 2.275,
       "score_direct_sans_avis": 2.175,
       "avis_direct": {
-        "sources": [],
-        "signaux": {},
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {
+          "engagement": {
+            "favorable": [
+              "PMU"
+            ],
+            "defavorable": []
+          }
+        },
         "soutien_editorial": [],
-        "ajustement": 0.0
+        "ajustement": 0.1
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.2263,
@@ -372,6 +384,34 @@
       "ferrures_historiques_comparees": 11,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2862342"
+    },
+    {
+      "numero": 11,
+      "nom": "MONZA SEMILLY",
+      "score_direct": 2.2447,
+      "score_direct_sans_avis": 2.1947,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {},
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 2.6579,
+      "forme_geny_direct": 1.9962,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 3,
+      "distance_proche": 2,
+      "comparabilite_moyenne": 0.347,
+      "ferrures_historiques_comparees": 3,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2839291"
     }
   ],
   "note": "Direct heuristique: musique PMU et historiques Geny anterieurs ponderes par discipline, distance, hippodrome, ferrure documentee et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Scores non calibres; facteurs manquants explicites.",
@@ -389,7 +429,7 @@
       "gains_carriere_euros": 22265.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T13:32:16.768476+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T15:47:11.851175+00:00",
       "sorties_verifiees": 30,
       "sorties_observees": 30,
       "fenetre_crack_jours": 1095,
@@ -405,7 +445,7 @@
       "historique_extrait_utc": "2026-12-02T08:21:54.722416+00:00",
       "source_historique": "https://www.geny.com/cheval/2825460-miss-winner",
       "identifiant_historique": "2825460",
-      "calcul_utc": "2026-12-15T13:32:18.898646+00:00"
+      "calcul_utc": "2026-12-15T15:47:14.018594+00:00"
     },
     "2": {
       "nom": "MANDARINE",
@@ -419,7 +459,7 @@
       "gains_carriere_euros": 34738.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T13:32:16.768476+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T15:47:11.851175+00:00",
       "sorties_verifiees": 21,
       "sorties_observees": 21,
       "fenetre_crack_jours": 1095,
@@ -435,7 +475,7 @@
       "historique_extrait_utc": "2026-12-05T04:01:49.207377+00:00",
       "source_historique": "https://www.geny.com/cheval/2854176-mandarine",
       "identifiant_historique": "2854176",
-      "calcul_utc": "2026-12-15T13:32:18.898646+00:00"
+      "calcul_utc": "2026-12-15T15:47:14.018594+00:00"
     },
     "3": {
       "nom": "MELODY DE L'EPINE",
@@ -449,7 +489,7 @@
       "gains_carriere_euros": 35040.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T13:32:16.768476+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T15:47:11.851175+00:00",
       "sorties_verifiees": 26,
       "sorties_observees": 26,
       "fenetre_crack_jours": 1095,
@@ -465,7 +505,7 @@
       "historique_extrait_utc": "2026-11-18T20:54:10.219011+00:00",
       "source_historique": "https://www.geny.com/cheval/2837831-melody-de-l-epine/course/1699046",
       "identifiant_historique": "2837831",
-      "calcul_utc": "2026-12-15T13:32:18.898646+00:00"
+      "calcul_utc": "2026-12-15T15:47:14.018594+00:00"
     },
     "4": {
       "nom": "MA JOLIE BECO",
@@ -479,7 +519,7 @@
       "gains_carriere_euros": 35750.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T13:32:16.768476+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T15:47:11.851175+00:00",
       "sorties_verifiees": 19,
       "sorties_observees": 19,
       "fenetre_crack_jours": 1095,
@@ -495,7 +535,7 @@
       "historique_extrait_utc": "2026-11-18T23:26:45.332148+00:00",
       "source_historique": "https://www.geny.com/cheval/2847261-ma-jolie-beco/course/1699046",
       "identifiant_historique": "2847261",
-      "calcul_utc": "2026-12-15T13:32:18.898646+00:00"
+      "calcul_utc": "2026-12-15T15:47:14.018594+00:00"
     },
     "5": {
       "nom": "MIA STEJELO",
@@ -509,7 +549,7 @@
       "gains_carriere_euros": 37245.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T13:32:16.768476+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T15:47:11.851175+00:00",
       "sorties_verifiees": 25,
       "sorties_observees": 26,
       "fenetre_crack_jours": 1095,
@@ -525,7 +565,7 @@
       "historique_extrait_utc": "2026-12-09T07:44:54.504137+00:00",
       "source_historique": "https://www.geny.com/cheval/2843622-mia-stejelo",
       "identifiant_historique": "2843622",
-      "calcul_utc": "2026-12-15T13:32:18.898646+00:00"
+      "calcul_utc": "2026-12-15T15:47:14.018594+00:00"
     },
     "6": {
       "nom": "MELODIE BECO",
@@ -539,7 +579,7 @@
       "gains_carriere_euros": 38020.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T13:32:16.768476+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T15:47:11.851175+00:00",
       "sorties_verifiees": 25,
       "sorties_observees": 25,
       "fenetre_crack_jours": 1095,
@@ -555,7 +595,7 @@
       "historique_extrait_utc": "2026-12-04T03:46:29.638957+00:00",
       "source_historique": "https://www.geny.com/cheval/2823494-melodie-beco",
       "identifiant_historique": "2823494",
-      "calcul_utc": "2026-12-15T13:32:18.898646+00:00"
+      "calcul_utc": "2026-12-15T15:47:14.018594+00:00"
     },
     "7": {
       "nom": "MAJORELLE",
@@ -569,7 +609,7 @@
       "gains_carriere_euros": 38060.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T13:32:16.768476+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T15:47:11.851175+00:00",
       "sorties_verifiees": 8,
       "sorties_observees": 8,
       "fenetre_crack_jours": 1095,
@@ -585,7 +625,7 @@
       "historique_extrait_utc": "2026-11-20T10:51:56.173921+00:00",
       "source_historique": "https://www.geny.com/cheval/2862511-majorelle/course/1699161",
       "identifiant_historique": "2862511",
-      "calcul_utc": "2026-12-15T13:32:18.898646+00:00"
+      "calcul_utc": "2026-12-15T15:47:14.018594+00:00"
     },
     "8": {
       "nom": "MUSE PRIOR",
@@ -599,7 +639,7 @@
       "gains_carriere_euros": 39975.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T13:32:16.768476+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T15:47:11.851175+00:00",
       "sorties_verifiees": 13,
       "sorties_observees": 13,
       "fenetre_crack_jours": 1095,
@@ -615,7 +655,7 @@
       "historique_extrait_utc": "2026-11-18T21:33:26.405441+00:00",
       "source_historique": "https://www.geny.com/cheval/2834838-muse-prior/course/1699046",
       "identifiant_historique": "2834838",
-      "calcul_utc": "2026-12-15T13:32:18.898646+00:00"
+      "calcul_utc": "2026-12-15T15:47:14.018594+00:00"
     },
     "9": {
       "nom": "MADAME DELO",
@@ -629,7 +669,7 @@
       "gains_carriere_euros": 40255.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T13:32:16.768476+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T15:47:11.851175+00:00",
       "sorties_verifiees": 15,
       "sorties_observees": 15,
       "fenetre_crack_jours": 1095,
@@ -645,7 +685,7 @@
       "historique_extrait_utc": "2026-12-08T06:23:41.985887+00:00",
       "source_historique": "https://www.geny.com/cheval/2847532-madame-delo",
       "identifiant_historique": "2847532",
-      "calcul_utc": "2026-12-15T13:32:18.898646+00:00"
+      "calcul_utc": "2026-12-15T15:47:14.018594+00:00"
     },
     "10": {
       "nom": "MARIYA HAUFOR",
@@ -659,7 +699,7 @@
       "gains_carriere_euros": 40610.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T13:32:16.768476+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T15:47:11.851175+00:00",
       "sorties_verifiees": 8,
       "sorties_observees": 8,
       "fenetre_crack_jours": 1095,
@@ -675,7 +715,7 @@
       "historique_extrait_utc": "2026-11-18T22:32:18.951907+00:00",
       "source_historique": "https://www.geny.com/cheval/2858930-mariya-haufor/course/1699046",
       "identifiant_historique": "2858930",
-      "calcul_utc": "2026-12-15T13:32:18.898646+00:00"
+      "calcul_utc": "2026-12-15T15:47:14.018594+00:00"
     },
     "11": {
       "nom": "MONZA SEMILLY",
@@ -689,7 +729,7 @@
       "gains_carriere_euros": 40710.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T13:32:16.768476+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T15:47:11.851175+00:00",
       "sorties_verifiees": 8,
       "sorties_observees": 8,
       "fenetre_crack_jours": 1095,
@@ -705,7 +745,7 @@
       "historique_extrait_utc": "2026-11-18T22:33:33.416287+00:00",
       "source_historique": "https://www.geny.com/cheval/2839291-monza-semilly/course/1699046",
       "identifiant_historique": "2839291",
-      "calcul_utc": "2026-12-15T13:32:18.898646+00:00"
+      "calcul_utc": "2026-12-15T15:47:14.018594+00:00"
     },
     "12": {
       "nom": "MOSTRA DU TRIO",
@@ -719,7 +759,7 @@
       "gains_carriere_euros": 40830.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T13:32:16.768476+00:00",
+      "calcule_sur_releve_utc": "2026-12-15T15:47:11.851175+00:00",
       "sorties_verifiees": 14,
       "sorties_observees": 14,
       "fenetre_crack_jours": 1095,
@@ -735,7 +775,7 @@
       "historique_extrait_utc": "2026-11-22T22:53:42.069276+00:00",
       "source_historique": "https://www.geny.com/cheval/2862342-mostra-du-trio/course/1699527",
       "identifiant_historique": "2862342",
-      "calcul_utc": "2026-12-15T13:32:18.898646+00:00"
+      "calcul_utc": "2026-12-15T15:47:14.018594+00:00"
     }
   },
   "candidat_geny": {
@@ -749,7 +789,7 @@
   },
   "couverture_sources": {
     "avis_direct": {
-      "PMU": 0,
+      "PMU": 6,
       "Geny": 0,
       "ZEturf": 0
     },
@@ -759,6 +799,6 @@
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-15T13:32:18.898646+00:00",
+  "calcul_utc": "2026-12-15T15:47:14.018594+00:00",
   "premier_calcul_utc": "2026-12-15T11:16:44.253313+00:00"
 }
