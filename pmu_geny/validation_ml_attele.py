@@ -36,7 +36,7 @@ MIN_COURSES, MIN_LIGNES, TAILLE_COHORTE = 150, 1500, 100
 def corpus(source, arrete):
     from .echeances_production import filtre_evaluation
 
-    admissible = filtre_evaluation(source)
+    admissible = filtre_evaluation(source, apprentissage=True)
     lignes, _ = dataset(source, arrete)
     admises, rejets = {}, Counter()
     for cle, rows in groupes(lignes).items():
@@ -191,8 +191,10 @@ def prevoir_a_venir(source, sortie, modeles, arrete):
     jour = arrete.astimezone(PARIS).date().isoformat()
     estimateur = None
     previsions = {}
+    from .echeances_production import filtre_evaluation
+    suivie = filtre_evaluation(source)
     for path in sorted((source / 'ml' / 'instantanes').glob('*.json')):
-        if path.stem[:10] < jour:
+        if path.stem[:10] < jour or not suivie(path.stem):
             continue
         doc = lire(path)
         depart, capture = instant(doc.get('depart')), instant(doc.get('capture_utc'))
@@ -249,7 +251,9 @@ def executer(source, sortie, revision):
              [numeric(r['features'].get(c)) for c in CHAMPS]] for r in lignes
         ],
     }, sort_keys=True).encode()).hexdigest()
-    details = evaluer(source, admises, modeles, sortie)
+    from .echeances_production import filtre_evaluation
+    suivie = filtre_evaluation(source)
+    details = evaluer(source, {cle: data for cle, data in admises.items() if suivie(cle)}, modeles, sortie)
     mesures = bilan(details)
     decision = 'DONNEES_INSUFFISANTES'
     precedent = None

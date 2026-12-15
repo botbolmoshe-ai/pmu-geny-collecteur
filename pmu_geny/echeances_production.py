@@ -67,17 +67,22 @@ def selection_predictive(programme):
     if courses is None:
         courses = [c for c in inventaire_pmu(programme) if c.get('top3_attendu', True)]
     return {c['code']: c for c in courses
-            if c.get('priorite_metier', 'P1') in {'P1', 'P2'} and not course_annulee(c)}
+            if c.get('priorite_metier', 'P1') in {'P1', 'P2'} and not course_annulee(c)
+            and not c.get('apprentissage_seul')}
 
 
-def filtre_evaluation(cache):
+def filtre_evaluation(cache, *, apprentissage=False):
     """Mettre en cache le périmètre daté durant une lecture de corpus ou de registre."""
     from functools import lru_cache
 
     @lru_cache(maxsize=None)
     def selection(day):
         programme = lire(Path(cache)/'sources_pmu'/f'programme_{day}.json')
-        return programme, selection_predictive(programme)
+        suivies = selection_predictive(programme)
+        if apprentissage:
+            suivies.update({c['code']: c for c in programme.get('programme', ())
+                            if c.get('apprentissage_seul') and not course_annulee(c)})
+        return programme, suivies
 
     def admissible(key, limite=None):
         day, _, code = key.partition('_')
@@ -87,6 +92,8 @@ def filtre_evaluation(cache):
         course = courses.get(code)
         if not course:
             return False
+        if apprentissage and course.get('apprentissage_seul'):
+            return True  # La chronologie du snapshot et de l'arrivée est vérifiée par le dataset.
         limite = limite or instant(course.get('depart'))
         return not limite or statut_selection(programme, code, limite) == 'EXIGIBLE'
 
@@ -132,6 +139,9 @@ def reunions_du_jour(cache, day, *, programme=None, inventaire=None):
         inventaire = inventaire_pmu(programme)
     selection = selection_predictive(programme)
     suivies = {code.split('C', 1)[0] for code in selection}
+    # Les réunions d'apprentissage gardent leurs résultats officiels, sans jalon de prévision.
+    suivies.update(c['code'].split('C', 1)[0] for c in programme.get('programme', ())
+                   if c.get('apprentissage_seul') and not course_annulee(c))
     for revision in programme.get('perimetre_predictif', {}).get('revisions', []):
         suivies.update(code.split('C', 1)[0] for code in revision['selection'])
     groupes = defaultdict(list)
