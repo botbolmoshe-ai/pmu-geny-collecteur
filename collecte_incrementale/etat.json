@@ -100969,7 +100969,7 @@
       "nombre_performances": 27,
       "nombre_annonce_geny": 27,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2816826",
         "nom": "Miss Is du Canet",
@@ -100986,15 +100986,20 @@
       "premier_depart_reunion_utc": "2026-12-15T13:12:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "dernier_echec_collecte": {
-        "utc": "2026-12-14T20:37:41.248574+00:00",
-        "statut": "COMPLET",
-        "motifs": [],
-        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
-        "identite_verifiee": true,
-        "diagnostic": "resultats/incremental/2816826/1797280660691799285/resultat.json"
-      }
+        "utc": "2026-12-15T17:06:08.221136+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "nombre_annonce_geny": null,
+        "nombre_extrait": null,
+        "diagnostic": "resultats/incremental/2816826/1797354366600488311/resultat.json"
+      },
+      "prochain_essai_utc": "2026-12-15T17:36:08.221136+00:00"
     },
     "2816880": {
       "nom": "LOVE TO RUN",
@@ -274054,7 +274059,7 @@
     }
   },
   "passage_utc": "2026-12-15T17:05:55.585445+00:00",
-  "maj_utc": "2026-12-15T17:06:02.951093+00:00",
+  "maj_utc": "2026-12-15T17:06:08.427868+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 0,
@@ -274066,7 +274071,7 @@
     "actualisations_en_attente": 6374
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -275776,7 +275781,7 @@
   "sync_kpi_utc": "2026-12-15T16:39:11.303081+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-15T17:05:55.585445+00:00",
-    "controle_utc": "2026-12-15T17:06:02.951093+00:00",
+    "controle_utc": "2026-12-15T17:06:08.427868+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -275784,17 +275789,20 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 2,
+    "requetes_geny_par_ressource": {
+      "document": 1,
+      "script": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 1,
+    "duree_acces_geny_secondes": 1.62,
+    "refus_sans_validation": 2,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -275802,7 +275810,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 0,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-15T17:26:08.221049+00:00",
     "statut_acquisition": "AUCUNE_TENTATIVE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -276203,5 +276211,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-15T17:26:08.221049+00:00"
 }
