@@ -13,6 +13,13 @@ from typing import Any
 PARTIELS = frozenset({"PARTIEL_A_CONTROLER", "PARTIEL_HISTORIQUE", "DONNEES_INCOMPLETES", "DONNEES_INCOHERENTES"})
 
 
+DISQUALIFICATIONS_GENY = {
+    'DISQUALIFIE': 'Disq',
+    'DISQUALIFIE_ALLURES_IRREGULIERES': 'Dai',
+    'DISQUALIFIE_POTEAU_GALOP': 'Dpg',
+}
+
+
 def date_capture(value):
     try:
         date = datetime.fromisoformat(value)
@@ -96,7 +103,17 @@ def classifier(result: dict[str, Any]) -> tuple[str, list[str]]:
         reasons.append(f"LIGNES_IDENTIQUES_REPETEES:{dupl}")
         return "DONNEES_INCOHERENTES", reasons
     mandatory = ("date", "hippodrome", "discipline", "distance_m", "classement")
-    missing = {field: sum(not str(r.get(field, "")).strip() for r in rows) for field in mandatory}
+    def manquant(row, field):
+        if str(row.get(field) or '').strip():
+            return False
+        # Une distance absente ne remet pas en cause une disqualification attestée.
+        if field == 'distance_m' and row.get('course_geny'):
+            code = DISQUALIFICATIONS_GENY.get(str(row.get('incident_geny')))
+            if code and code == row.get('classement'):
+                return False
+        return True
+
+    missing = {field: sum(manquant(r, field) for r in rows) for field in mandatory}
     reasons.extend(f"CHAMP_MANQUANT:{field}:{n}" for field, n in missing.items() if n)
     if reasons:
         return "DONNEES_INCOMPLETES", reasons

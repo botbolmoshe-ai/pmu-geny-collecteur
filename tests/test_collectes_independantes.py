@@ -279,6 +279,47 @@ class Collectes(unittest.TestCase):
                     capture = gp.historique('fiche', {'id': ident, 'nom': nom, 'url_geny': 'test'}, self.now)
                     self.assertEqual(gp.classifier(capture)[0], 'PARTIEL_HISTORIQUE')
 
+    def test_disqualification_sans_parcours_comptee_et_projetee(self):
+        course = dict(id=1582327, etatCourse='ARRIVEE_DEFINITIVE_EN_ATTENTE_VALIDATION',
+                      dateHeureCourse='2025-07-07T15:32:00', specialite='ATTELE', distance='illisible')
+        sortie = dict(course=course, cheval=self.cheval, etatParticipation='PARTANT',
+                      incident='DISQUALIFIE_POTEAU_GALOP', rang=2, redKm='incohérent',
+                      hippodrome=None, jockey='inconnu', deferre=[], recul='?')
+        data = dict(cheval=self.cheval, performances=[sortie], nbPerformances=1)
+        horse = dict(nom='EXEMPLE', geny=self.link)
+        with patch.object(gp, 'requetes', return_value=[([], data)]), patch.object(
+                gp, 'charger', return_value=('fiche', dict(statut='OK'))):
+            rapport = gp.collecter(horse, self.cache/'diagnostic')
+            self.assertEqual(rapport['statut'], 'COMPLET')
+            doc = inc.accepter(self.cache, horse, rapport)
+            self.assertEqual(doc['nombre_extrait'], doc['nombre_annonce_geny'])
+            self.assertNotIn('tolerance_ecart_unitaire', doc)
+            ligne, = source_historique(self.cache).values()
+            self.assertEqual((ligne['classement'], ligne['chrono']), ('Dpg', ''))
+            self.assertEqual((ligne['hippodrome'], ligne['distance_m']), ('Inconnu', ''))
+            del doc['performances'][0]['incident_geny']
+            self.assertEqual(gp.classifier(doc)[0], 'DONNEES_INCOMPLETES')
+
+    def test_dai_avec_recul_invalide_et_controles_de_participation(self):
+        course = dict(id=1565131, etatCourse='PARTANT', dateHeureCourse='2025-04-28T13:27:00',
+                      specialite='ATTELE', distance=2700)
+        sortie = dict(course=course, cheval=self.cheval, etatParticipation='PARTANT',
+                      incident='DISQUALIFIE_ALLURES_IRREGULIERES', recul='?',
+                      reunion=dict(dateReunion='2025-04-28'), hippodrome=dict(nom='Caen'))
+        temoin = dict(sortie, course=dict(course, id=22, etatCourse='ARRIVEE_DEFINITIVE',
+                                          nomPrix='Témoin'), incident=None, rang=3, recul=0)
+        data = dict(cheval=self.cheval, performances=[temoin, sortie], nbPerformances=2)
+        with patch.object(gp, 'requetes', return_value=[([], data)]):
+            doc = gp.historique('fiche', self.link, self.now)
+            self.assertEqual(gp.classifier(doc)[0], 'COMPLET')
+            self.assertEqual(doc['performances'][1]['classement'], 'Dai')
+            for changement in (dict(etatParticipation='NON_PARTANT'), dict(incident=None),
+                               dict(reunion=dict(dateReunion='2025-04-29'))):
+                with self.subTest(changement=changement):
+                    data['performances'][1] = dict(sortie, **changement)
+                    capture = gp.historique('fiche', self.link, self.now)
+                    self.assertEqual(gp.classifier(capture)[0], 'PARTIEL_HISTORIQUE')
+
     def test_relecture_unique_sans_contourner_une_pause(self):
         h = dict(rapprochement_geny='REPERTOIRE_GENY', motifs_incompletude=['NB_COURSES_DIFFERENT:2/14'])
         self.assertTrue(inc.relecture_incidents_due(h))
