@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from .avis_geny import hippodrome_geny, requetes
 from .cadence_geny import reprise_serveur
-from .controle_historique import classifier
+from .controle_historique import DISQUALIFICATIONS_GENY, classifier
 from .echeances_production import PARIS, instant, lire, sauver
 from .ferrures_geny import CODES
 from .departs_trot import depart_historique_geny
@@ -160,6 +160,21 @@ def actualiser(cache, now, fetch=charger, *, dates=None):
     print('REPERTOIRE_GENY', jour, meta['statut'], len(liens), meta, flush=True)
 
 
+def champ_texte(objet, cle):
+    valeur = objet.get(cle) if isinstance(objet, dict) else None
+    return valeur.strip() if isinstance(valeur, str) else ''
+
+
+def distance_historique(course, participation):
+    distance = course.get('distance')
+    recul = participation.get('recul')
+    if recul is None or recul == '':
+        recul = 0
+    if type(distance) is int and distance > 0 and type(recul) is int and recul >= 0:
+        return str(distance + recul)
+    return ''
+
+
 def historique(html, cheval, stamp):
     ident = str(cheval['id'])
     (data,) = [data for _, data in requetes(html, 'ficheCheval', ident)]
@@ -168,11 +183,6 @@ def historique(html, cheval, stamp):
         raise ValueError('IDENTITE_NON_CONCORDANTE')
     from .sorties_pmu import INCIDENTS
     codes = {k: INCIDENTS[k] for k in ('ARRETE', 'TOMBE', 'DISTANCE', 'NON_CLASSE')}
-    disqualifications = {
-        'DISQUALIFIE': 'Disq',
-        'DISQUALIFIE_ALLURES_IRREGULIERES': 'Dai',
-        'DISQUALIFIE_POTEAU_GALOP': 'Dpg',
-    }
     rows, ecarts = [], []
     ids = Counter(x['course']['id'] for x in data['performances'])
     for x in data['performances']:
@@ -188,9 +198,9 @@ def historique(html, cheval, stamp):
         if not c['id'] or ids[c['id']] != 1:
             isoler('IDENTIFIANT_COURSE_AMBIGU')
             continue
-        rang = x['rang']
+        rang = x.get('rang')
         incident = x.get('incident')
-        disqualification = disqualifications.get(incident) if rang in (0, None) else None
+        disqualification = DISQUALIFICATIONS_GENY.get(str(incident))
         etat = str(c.get('etatCourse'))
         if x.get('etatParticipation') != 'PARTANT' or not (
                 etat.startswith('ARRIVEE') or (etat == 'PARTANT' and disqualification)):
@@ -203,7 +213,10 @@ def historique(html, cheval, stamp):
             continue
         if not depart.tzinfo:
             depart = depart.replace(tzinfo=PARIS)
-        if depart >= stamp or x['reunion']['dateReunion'] != depart.date().isoformat():
+        date = champ_texte(x.get('reunion'), 'dateReunion')
+        if not date and disqualification:
+            date = depart.date().isoformat()
+        if depart >= stamp or date != depart.date().isoformat():
             isoler('DATE_NON_VERIFIEE')
             continue
         if etat == 'PARTANT' and depart.date() >= stamp.astimezone(PARIS).date():
@@ -211,29 +224,38 @@ def historique(html, cheval, stamp):
             continue
         if disqualification:
             rang = disqualification
-        elif incident in codes and rang in (0, None):
+        elif isinstance(incident, str) and incident in codes and rang in (0, None):
             rang = codes[incident]
         elif incident or rang is None:
             isoler('INCIDENT_A_VERIFIER' if incident else 'SANS_RANG_NI_INCIDENT')
             continue
-        discipline = {'MONTE': 'Monté', 'ATTELE': 'Attelé'}[c['specialite']]
-        date = x['reunion']['dateReunion']
-        lieu = x['hippodrome']['nom']
-        if not lieu or not c['distance']:
-            isoler('PARCOURS_INCOMPLET')
-            continue
-        distance = c['distance'] + (x.get('recul') or 0)
-        if not isinstance(distance, int) or distance <= 0:
-            isoler('DISTANCE_NON_VERIFIEE')
-            continue
-        rows.append(dict(geny_parsing_version='JSON-1', date=date, hippodrome=lieu, discipline=discipline,
-                         distance_m=str(distance), depart_trot=depart_historique_geny(c, x), classement=str(rang), chrono=x.get('redKm') or '',
-                         ferrure=CODES.get(x.get('deferre'), ''), course_geny=c['id'],
-                         driver_geny=(x.get('jockey') or {}).get('nom') or '',
-                         allocation_geny_eur=(c.get('allocations') or {}).get('total') or '',
-                         cote_geny_historique=x.get('cote') or '', piste_geny=c.get('parcours') or '',
-                         corde_geny=c.get('corde') or '', categorie_geny=c.get('classe') or '',
-                         texte_source=f"{date} | {lieu} | {discipline} | {distance} | {c['nomPrix']} | {rang}"))
+        discipline = {'MONTE': 'Monté', 'ATTELE': 'Attelé'}.get(champ_texte(c, 'specialite'))
+        lieu = champ_texte(x.get('hippodrome'), 'nom')
+        distance = distance_historique(c, x)
+        prix = champ_texte(c, 'nomPrix')
+        if not disqualification:
+            if not lieu or not c.get('distance') or not discipline:
+                isoler('PARCOURS_INCOMPLET')
+                continue
+            if not distance:
+                isoler('DISTANCE_NON_VERIFIEE')
+                continue
+        # Conserver le résultat sportif sans inventer de distance ni de chrono.
+        lieu = lieu or 'Inconnu'
+        discipline = discipline or 'Inconnue'
+        allocations = c.get('allocations')
+        allocation = allocations.get('total') if isinstance(allocations, dict) else None
+        row = dict(geny_parsing_version='JSON-1', date=date, hippodrome=lieu, discipline=discipline,
+                   distance_m=distance, depart_trot=depart_historique_geny(c, x), classement=str(rang),
+                   chrono='' if disqualification else x.get('redKm') or '',
+                   ferrure=CODES.get(champ_texte(x, 'deferre'), ''), course_geny=c['id'],
+                   driver_geny=champ_texte(x.get('jockey'), 'nom'), allocation_geny_eur=allocation or '',
+                   cote_geny_historique=x.get('cote') or '', piste_geny=c.get('parcours') or '',
+                   corde_geny=c.get('corde') or '', categorie_geny=c.get('classe') or '',
+                   texte_source=f"{date} | {lieu} | {discipline} | {distance} | {prix} | {rang}")
+        if disqualification and not distance:
+            row['incident_geny'] = incident
+        rows.append(row)
     # Deux identifiants peuvent désigner une même ligne. Ne choisir ni l'un ni l'autre.
     textes = Counter(' '.join(r['texte_source'].casefold().split()) for r in rows)
     valides = []
