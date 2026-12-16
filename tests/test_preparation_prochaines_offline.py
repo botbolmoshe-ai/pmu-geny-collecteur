@@ -1,10 +1,11 @@
 import os
 import tempfile,unittest
+from collections import Counter
 from pathlib import Path
 from datetime import datetime,timedelta,timezone
 from unittest.mock import patch
 from pmu_geny import historiques_incrementaux as inc
-from pmu_geny.preparation_prochaines import appliquer,autoriser_fond,decision_fond
+from pmu_geny.preparation_prochaines import appliquer,autoriser_fond,decision_fond,evaluer
 
 class PreparationTests(unittest.TestCase):
     def setUp(self):
@@ -33,6 +34,32 @@ class PreparationTests(unittest.TestCase):
            'course_url':'https://www.geny.com/course/1698706/partants-pronostics',
            'motif_actualisation':'HISTORIQUE_ABSENT_OU_NON_DATE'}
         return {'version':1,'passage_utc':self.now.isoformat(),'chevaux':{key:h}}
+
+    def test_preparation_relit_une_fois_les_archives_et_conserve_les_ambiguites(self):
+        premier, _ = self.course('R1C1', '2026-11-16T18:00:00+01:00')
+        deuxieme, _ = self.course('R1C2', '2026-11-16T19:00:00+01:00')
+        troisieme, _ = self.course('R1C3', '2026-11-17T18:00:00+01:00', nom='Unique')
+        inc.ecrire(self.cache/'etat_persistant.json', {'chevaux': {'123456': {'nom': 'Future'}}})
+        etat = {'chevaux': {
+            'a': {'engagement': premier, 'numero': 1, 'nom': 'future'},
+            'b': {'engagement': premier, 'numero': '1', 'nom': 'Fûture'},
+            'c': {'engagement': deuxieme, 'numero': 1, 'nom': 'Future'},
+            'd': {'engagement': troisieme, 'numero': 1, 'nom': 'Unique'},
+        }}
+        with patch.object(inc, 'lire', wraps=inc.lire) as lecture, patch.object(
+                inc, 'capture_valide', return_value={'extrait_utc': self.now.isoformat(), 'performances': []}
+        ) as capture:
+            rapport = evaluer(self.cache, self.now, etat)
+            capture.assert_called_once_with(self.cache, '123456')
+            nb = Counter(appel.args[0].name for appel in lecture.call_args_list)
+            self.assertEqual(nb['correspondances_geny.json'], 1)
+            self.assertEqual(nb['2026-11-16.json'], 1)
+        par_course = {x['engagement']: x for x in rapport['engagements']}
+        self.assertIsNone(par_course[premier]['cle_file'])
+        self.assertEqual(par_course[deuxieme]['cle_file'], 'c')
+        self.assertEqual(par_course[troisieme]['cle_file'], 'd')
+        self.assertTrue(par_course[premier]['historique_complet'])
+        self.assertFalse(par_course[troisieme]['historique_complet'])
 
     def test_cheval_encore_a_courir_avant_tous_les_anciens(self):
         e,k=self.course('R1C8','2026-11-16T18:00:00+01:00');s=self.state(e,k)
