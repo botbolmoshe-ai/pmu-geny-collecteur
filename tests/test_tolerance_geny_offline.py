@@ -112,3 +112,29 @@ class ToleranceGeny(unittest.TestCase):
                     self.assertFalse(resultat['complet'])
                     self.assertIsNone(preuve)
                     self.assertEqual(resultat['diagnostic_tolerance_ecart'], diagnostic)
+
+    def test_arrivee_non_verifiee_passee_publie_seulement_les_lignes_verifiees(self):
+        ecart = {'motif': 'ARRIVEE_NON_VERIFIEE', 'course_geny': '9876543',
+                 'date': (self.now - timedelta(days=3)).isoformat(), 'etat': 'PARTANT',
+                 'participation': 'PARTANT', 'incident': None, 'rang': None}
+        premier = {**self.document, 'performances_isolees': [ecart]}
+        _, preuve = inc.traiter_ecart_unitaire(
+            self.cache, self.horse, self.report(self.cache/'premier', premier), collecte_independante=True)
+        self.assertIsNotNone(preuve)
+        self.horse['dernier_echec_collecte'] = {'preuve_ecart_unitaire': preuve}
+        suivant = {**premier, 'extrait_utc': (self.now - timedelta(hours=1)).isoformat()}
+        for changement in ({'course_geny': '123'}, {'date': (self.now + timedelta(days=1)).isoformat()},
+                            {'date': None}, {'course_geny': None}):
+            with self.subTest(changement=changement):
+                autre = {**suivant, 'performances_isolees': [{**ecart, **changement}]}
+                rapport, _ = inc.traiter_ecart_unitaire(
+                    self.cache, self.horse, self.report(self.cache/'autre', autre), collecte_independante=True)
+                self.assertFalse(rapport['complet'])
+        rapport, _ = inc.traiter_ecart_unitaire(
+            self.cache, self.horse, self.report(self.cache/'suivant', suivant), collecte_independante=True)
+        self.assertTrue(rapport['complet'])
+        capture = inc.accepter(self.cache, self.horse, rapport)
+        self.assertEqual(capture['performances'], self.document['performances'])
+        self.assertEqual(capture['performances_isolees'], [ecart])
+        self.assertEqual({row['statut_verification'] for row in source_historique(self.cache).values()},
+                         {'EXTRACTION_GENY_AVEC_RESERVE'})
