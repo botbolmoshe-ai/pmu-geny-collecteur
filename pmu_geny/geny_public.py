@@ -149,13 +149,36 @@ def champ_texte(objet, cle):
     return valeur.strip() if isinstance(valeur, str) else ''
 
 
+def chrono_millisecondes(valeur):
+    if not isinstance(valeur, str):
+        return None
+    match = re.fullmatch(r'(\d{2}):([0-5]\d):([0-5]\d)[,.](\d{3})', valeur)
+    if not match:
+        return None
+    h, m, s, ms = map(int, match.groups())
+    return ((h * 60 + m) * 60 + s) * 1000 + ms
+
+
 def distance_historique(course, participation):
     distance = course.get('distance')
     recul = participation.get('recul')
     if recul is None or recul == '':
         recul = 0
-    if type(distance) is int and distance > 0 and type(recul) is int and recul >= 0:
-        return str(distance + recul)
+    if type(distance) is not int or distance <= 0 or type(recul) is not int:
+        return ''
+    corrigee = distance + recul
+    if recul >= 0:
+        return str(corrigee)
+    # Certaines fiches indiquent un départ en avance sur la distance de
+    # référence. Vérifier ce cas par le temps total et le chrono au km, sans
+    # supposer qu'une donnée négative est valide ni revenir au parcours de base.
+    km = chrono_millisecondes(participation.get('chrono'))
+    total = chrono_millisecondes(participation.get('tempsTotal'))
+    tolerance_m = 3  # chrono publié au dixième, temps total arrondi
+    if (corrigee > 0 and km and total
+            and abs(total * 1000 - km * corrigee) <= tolerance_m * km
+            and abs(total * 1000 - km * distance) > tolerance_m * km):
+        return str(corrigee)
     return ''
 
 
