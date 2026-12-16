@@ -261,8 +261,8 @@ def confirmer_lectures_sheets(cache, attendues, observees):
             ecrire(path, courant)
 
 
-def lire_sorties_pour_collecte(cache, course, now, depart):
-    doc = lire(Path(cache) / SORTIES / f'{course}.json')
+def lire_sorties_pour_collecte(cache, course, now, depart, *, document=None):
+    doc = document if document is not None else lire(Path(cache) / SORTIES / f'{course}.json')
     if (doc.get('course') != course or doc.get('date') != course[:10]
             or instant(doc.get('depart')) != depart
             or not str(doc.get('source') or '').startswith('https://online.turfinfo.api.pmu.fr/')):
@@ -304,6 +304,74 @@ def couverture_collecte(cache, course, sortie, participant, ident_geny, now):
         return 'RELUE_SHEETS'
     # W01 publie l'archive officielle : une écriture en attente n'appelle pas Geny.
     return 'A_PUBLIER_PMU'
+
+
+def preuve_archive_pour_partant(cache, horse, now, index_dates):
+    """Résoudre une dernière sortie PMU ancienne par heure et identités exactes."""
+    if (not horse.get('id') or not horse.get('id_pmu') or not horse.get('nom')
+            or horse.get('motif_actualisation') != 'PUBLICATION_GENY_EN_ATTENTE'):
+        return None
+    historique = instant(horse.get('historique_complet_au_utc'))
+    depart = instant(horse.get('derniere_course_officielle_utc'))
+    a_venir = instant(horse.get('depart_a_venir_utc'))
+    if (not historique or historique > now or not depart or not a_venir
+            or not now - timedelta(days=45) <= depart < now < a_venir):
+        return None
+    date = depart.astimezone(PARIS).date().isoformat()
+    if date not in index_dates:
+        index = index_dates[date] = defaultdict(list)
+        for path in sorted((Path(cache) / SORTIES).glob(f'{date}_R*C*.json')):
+            doc = lire(path)
+            stamp = instant(doc.get('depart'))
+            if not stamp or stamp >= now:
+                continue
+            if doc.get('discipline') not in {'TROT_ATTELE', 'TROT_MONTE'} or not doc.get('hippodrome'):
+                continue
+            for row in lire_sorties_pour_collecte(cache, path.stem, now, stamp, document=doc).values():
+                if str(row.get('distance_m') or '').isdigit() and int(row['distance_m']) > 0:
+                    index[(stamp, row['id_pmu'])].append((path.stem, row))
+    matches = index_dates[date].get((depart, str(horse['id_pmu'])), ())
+    if len(matches) != 1:
+        return None
+    course, row = matches[0]
+    if (not row.get('id_geny') or str(row['id_geny']) != str(horse['id'])
+            or nom_normalise(row['nom']) != nom_normalise(horse['nom'])
+            or horse.get('derniere_course_officielle') not in (None, '', course)):
+        return None
+    participant = {'nom': horse['nom'], 'id_pmu': str(horse['id_pmu'])}
+    statut = couverture_collecte(cache, course, row, participant, horse['id'], now)
+    return course, row['cle'], statut
+
+
+def proposer_reprise_partants(cache, now, *, limite=100):
+    """Remettre seulement les sorties PMU attestées des prochains partants en publication."""
+    from .historiques_incrementaux import QUEUE
+
+    path = Path(cache) / REPRISE_ARCHIVES
+    restants = lire(path)
+    ajouts = 0
+    index_dates = {}
+    candidats = sorted(
+        ((depart, str(cle), row) for cle, row in lire(Path(cache) / QUEUE).get('chevaux', {}).items()
+         if (depart := instant(row.get('depart_a_venir_utc'))) and now < depart
+         and (depart.astimezone(PARIS).date() - now.astimezone(PARIS).date()).days <= 1),
+        key=lambda x: (x[0], x[1]),
+    )
+    for _, _, horse in candidats:
+        preuve = preuve_archive_pour_partant(cache, horse, now, index_dates)
+        if not preuve or preuve[2] != 'A_PUBLIER_PMU':
+            continue
+        course, cle, _ = preuve
+        files = restants.setdefault(course, [])
+        if cle in files:
+            continue
+        files.append(cle)
+        ajouts += 1
+        if ajouts >= limite:
+            break
+    if ajouts:
+        ecrire(path, restants)
+    return ajouts
 
 
 def performances_officielles(cache, identites, observation):

@@ -224,7 +224,7 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
                 if c.get('code') and (hippodrome_exclu(c.get('hippodrome')) or hors_perimetre_restreint(c))}
 
     from .identites_chevaux import IndexGeny, TentativesGeny, source_identifiant
-    from .sorties_pmu import lire_sorties_pour_collecte, couverture_collecte
+    from .sorties_pmu import lire_sorties_pour_collecte, couverture_collecte, preuve_archive_pour_partant
     index = IndexGeny(cache)
     tentatives = TentativesGeny(cache, now)
     prochains_departs = {}
@@ -353,6 +353,15 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
             horse['motif_actualisation'] = actualisation_requise(horse, now)
             if horse.get('collecte') == 'EN_COURS':
                 horse['collecte'] = 'A_REPRENDRE'
+    index_archives_pmu = {}
+    for horse in state['chevaux'].values():
+        if horse.get('vu_utc') != now.isoformat():
+            continue
+        preuve = preuve_archive_pour_partant(cache, horse, now, index_archives_pmu)
+        if not preuve or preuve[2] not in {'RELUE_SHEETS', 'ECART'}:
+            continue
+        horse['derniere_course_officielle'], _, horse['couverture_derniere_sortie_pmu'] = preuve
+        horse['motif_actualisation'] = actualisation_requise(horse, now)
     if sauvegarder:ecrire(cache/QUEUE, state)
     return state
 
