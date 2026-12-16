@@ -118,6 +118,14 @@ active suspend l’acquisition, et les captures en attente de publication sont
 reprises depuis Git. W03 ne collecte aucun avis. Les anciens avis restent
 consultables hors ligne, sans nouvelle requête pour les départs passés.
 
+Pour le stock W03, un historique à deux écarts peut être publié avec réserve
+après deux lectures indépendantes concordantes, si les deux sorties isolées
+correspondent à deux courses passées distinctes et identifiées. Seules les
+performances vérifiées sont publiées, avec les compteurs lu/annoncé conservés.
+Ce cas ne déclenche pas de relance de carrière W03 après publication et ne
+modifie pas la règle de validation de la file J/J+1. Une identité incertaine,
+un écart non expliqué ou un conflit de données reste à traiter séparément.
+
 **Priorité aux carrières manquantes** : en journée comme la nuit, une carrière
 absente ou partielle passe avant une carrière complète à enrichir en ferrures,
 y compris si seule cette dernière possède déjà un lien Geny vérifié. La priorité
