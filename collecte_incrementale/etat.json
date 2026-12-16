@@ -113083,7 +113083,7 @@
       "motif_actualisation": "PUBLICATION_GENY_EN_ATTENTE",
       "depart_a_venir_utc": "2026-12-17T14:40:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2826018",
       "geny": {
         "id": "2826018",
@@ -113096,7 +113096,7 @@
       "derniere_verification_utc": "2026-11-17T12:23:05.325081+00:00",
       "prochaine_verification_utc": "2026-11-18T12:23:05.325081+00:00",
       "nombre_performances": 37,
-      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-27",
       "sync_details": {
@@ -113135,14 +113135,21 @@
       "id_pmu": "MELKIOR DE BAILLY-ELINOR DE BAILLY-BIRD PARKER",
       "nombre_annonce_geny": 37,
       "dernier_echec_collecte": {
-        "utc": "2026-12-03T13:07:47.488316+00:00",
-        "statut": "COMPLET",
-        "motifs": [],
-        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "utc": "2026-12-16T21:56:38.673877+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:38/39"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
         "identite_verifiee": true,
-        "diagnostic": "resultats/incremental/2826018/1796303259791948438/resultat.json"
+        "nombre_annonce_geny": 39,
+        "nombre_extrait": 38,
+        "diagnostic": "resultats/incremental/2826018/1797458197646402028/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1702105/partants-pronostics"
       },
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true
     },
     "2826019": {
       "nom": "MIKI DU POMMEREUX",
@@ -275605,13 +275612,13 @@
     }
   },
   "passage_utc": "2026-12-16T21:35:56.636238+00:00",
-  "maj_utc": "2026-12-16T21:56:34.179372+00:00",
+  "maj_utc": "2026-12-16T21:56:38.713738+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 45,
     "captures_validees": 32,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 9,
+    "captures_incompletes_rejetees": 10,
     "collectes_rejetees": 13,
     "synchronisations_en_attente": 6,
     "actualisations_en_attente": 5462
@@ -276177,24 +276184,24 @@
   "sync_kpi_utc": "2026-12-16T21:08:02.188302+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-16T21:35:56.636238+00:00",
-    "controle_utc": "2026-12-16T21:56:34.179372+00:00",
+    "controle_utc": "2026-12-16T21:56:38.713738+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 32,
     "premiere_carriere_validee_secondes": 61.92,
-    "captures_incompletes_rejetees": 9,
+    "captures_incompletes_rejetees": 10,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 45,
+    "requetes_http_geny": 46,
     "requetes_geny_par_ressource": {
-      "document": 45
+      "document": 46
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 741.93,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 39.35,
+    "duree_acces_geny_secondes": 40.37,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 93.09,
+    "carrieres_validees_par_heure_cycle": 92.75,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
