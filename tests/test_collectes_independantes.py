@@ -1,12 +1,13 @@
 """Contrats des trois collectes, hors réseau, hors registre."""
 from datetime import datetime, timedelta, timezone
+import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
 from pmu_geny import avis_futurs as avis, geny_public as gp, historiques_incrementaux as inc
-from pmu_geny.echeances_production import lire, sauver
+from pmu_geny.echeances_production import lire, pause_geny_active, sauver
 from pmu_geny.sync_google_sheets import source_historique
 
 
@@ -82,6 +83,30 @@ class Collectes(unittest.TestCase):
         self.assertEqual(lire(self.cache/avis.ETAT)['pause'], reprise)
         self.assertFalse((self.cache/'etat_persistant.json').exists())
         self.assertFalse((self.cache/avis.collecte_zeturf.ETAT).exists())
+
+    def test_pause_fournisseur_reciproque_et_trace_http(self):
+        fetch = Mock(return_value=('', {'statut': 'ACCES_REFUSE_403', 'refus': '403', 'http': 200}))
+        with patch('builtins.print') as sortie:
+            avis.geny(self.cache, [self.course], lambda: self.now, fetch)
+        event, = [json.loads(c.args[0][len('REFUS_GENY '):]) for c in sortie.call_args_list
+                  if c.args and c.args[0].startswith('REFUS_GENY ')]
+        self.assertEqual((event['http_document'], event['verdict'], event['route']),
+                         (200, '403', '/cheval/12345-exemple/course/45678'))
+        self.assertEqual(pause_geny_active(self.cache, self.now), self.now + timedelta(minutes=20))
+        self.assertIsNone(pause_geny_active(self.cache, self.now + timedelta(minutes=20)))
+        self.assertEqual(lire(self.cache / avis.ETAT)['pause'], (self.now + timedelta(hours=1)).isoformat())
+
+        (self.cache / avis.ETAT).unlink()
+        inc.suspendre_geny(self.cache, {}, self.now, '403')
+        fetch.reset_mock()
+        avis.geny(self.cache, [self.course], lambda: self.now, fetch)
+        fetch.assert_not_called()
+
+    def test_erreur_avis_sans_refus_ne_bloque_pas_les_historiques(self):
+        fetch = Mock(return_value=('', {'statut': 'HTTP_502', 'http': 502}))
+        avis.geny(self.cache, [self.course], lambda: self.now, fetch)
+        self.assertTrue(lire(self.cache / avis.ETAT)['pause'])
+        self.assertIsNone(pause_geny_active(self.cache, self.now))
 
     def test_avis_geny_fiche_contextualisee_sans_dependance_aux_historiques(self):
         # Un report local W02 ne bloque pas la file avis.
