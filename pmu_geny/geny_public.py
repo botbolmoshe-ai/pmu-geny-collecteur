@@ -124,7 +124,7 @@ def actualiser(cache, now, fetch=charger, *, dates=None):
         candidats.append((candidat, jour, fichier, doc))
     if not candidats:
         return
-    _, jour, fichier, doc = min(candidats)
+    _, jour, fichier, doc = min(candidats, key=lambda x: x[1] if dates is not None else x[0:2])
     cadence.reserver(now)
     html, meta = fetch('chevaux/' + jour)
     fin = datetime.now(UTC)

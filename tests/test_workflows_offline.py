@@ -167,7 +167,7 @@ class WorkflowSyntaxTests(unittest.TestCase):
         acquisition = next(s for s in collecter['steps'] if '--acquisition-seule' in s.get('run', ''))
         self.assertNotIn('GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON', acquisition['env'])
         index_geny = next(s for s in collecter['steps'] if 'pmu_geny.index_programmes_geny' in s.get('run', ''))
-        self.assertLess(collecter['steps'].index(acquisition), collecter['steps'].index(index_geny))
+        self.assertLess(collecter['steps'].index(index_geny), collecter['steps'].index(acquisition))
         self.assertIn('--respecter-jalons', index_geny['run'])
         self.assertTrue(any('--publication-seule' in step.get('run', '') for step in publier['steps']))
         self.assertEqual(pmu['permissions']['actions'], 'read')
