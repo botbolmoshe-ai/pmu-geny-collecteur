@@ -110,7 +110,10 @@ class JournalCollecte:
                 statut = 'NON IDENTIFIÉ'
             else:
                 statut = 'EXTRACTION EN ÉCHEC'
-            cause = ' · '.join(filter(None, (verdict, ', '.join(echec.get('motifs') or []), echec.get('erreur'))))
+            diagnostic_tolerance = echec.get('diagnostic_tolerance_ecart')
+            cause = ' · '.join(filter(None, (verdict, ', '.join(echec.get('motifs') or []),
+                                              echec.get('erreur'),
+                                              f'Tolérance : {diagnostic_tolerance}' if diagnostic_tolerance else '')))
             reprise = horse.get('prochain_essai_utc')
         motif_lecture = cible.get('motif_actualisation') if self.phase == 'acquisition' else None
         morceaux = [statut, compteur, f'Motif lecture : {motif_lecture}' if motif_lecture else '',

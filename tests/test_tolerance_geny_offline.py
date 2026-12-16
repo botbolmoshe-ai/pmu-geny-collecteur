@@ -99,3 +99,16 @@ class ToleranceGeny(unittest.TestCase):
     def test_statut_ne_peut_pas_masquer_les_compteurs_sans_preuve(self):
         self.assertEqual(classifier({**self.document, 'statut': 'COMPLET'})[0], 'PARTIEL_HISTORIQUE')
         self.assertIsNone(preuve_ecart_unitaire({**self.document, 'nombre_extrait': 0}))
+
+    def test_diagnostic_distingue_ligne_isolee_et_lecture_non_independante(self):
+        for motif in ('ARRIVEE_NON_VERIFIEE', 'DISTANCE_NON_VERIFIEE', 'LIGNE_AMBIGUE'):
+            doc_isole = {**self.document, 'performances_isolees': [{'motif': motif}]}
+            report = self.report(self.cache/'capture', doc_isole)
+            for independante, diagnostic in ((True, f'LIGNE_ISOLEE:{motif}'),
+                                              (False, 'LECTURE_NON_INDEPENDANTE')):
+                with self.subTest(motif=motif, independante=independante):
+                    resultat, preuve = inc.traiter_ecart_unitaire(
+                        self.cache, self.horse, report, collecte_independante=independante)
+                    self.assertFalse(resultat['complet'])
+                    self.assertIsNone(preuve)
+                    self.assertEqual(resultat['diagnostic_tolerance_ecart'], diagnostic)
