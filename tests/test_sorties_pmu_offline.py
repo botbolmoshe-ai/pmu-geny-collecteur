@@ -271,3 +271,42 @@ class SortiesPMU(unittest.TestCase):
         preuve = inc.lire(self.cache / 'sorties_pmu_sheets' / f'{self.race}.json')
         self.assertEqual(preuve[key]['classement'], '1')
         self.assertFalse(preuve[key]['ecart'])
+
+
+class PrioriteArchivesSortiesPMU(unittest.TestCase):
+    def test_sortie_archivee_publiee_et_neutralisee_seulement_si_relue(self):
+        from pmu_geny.sorties_pmu import (LECTURES_SHEETS, preuve_archive_pour_partant,
+                                          proposer_reprise_partants, reprise_archivee_a_publier)
+
+        with tempfile.TemporaryDirectory() as dossier:
+            cache = Path(dossier)
+            now = datetime.fromisoformat('2026-12-16T06:05:45+00:00')
+            course = '2026-12-05_R1C5'
+            cle = f'PMU|{course}|PMU-1'
+            source = 'https://online.turfinfo.api.pmu.fr/rest/client/7/programme/05122026/R1/C5/participants'
+            archive = {'course': course, 'date': '2026-12-05', 'depart': '2026-12-05T13:00:00+00:00',
+                       'discipline': 'TROT_ATTELE', 'hippodrome': 'Vincennes', 'verifie_utc': '2026-12-05T13:20:00+00:00', 'source': source, 'sorties': [
+                           {'cle': cle, 'numero': 1, 'nom': 'Test', 'id_pmu': 'PMU-1',
+                            'id_geny': '123456', 'rang': 5, 'distance_m': 2700}
+                       ]}
+            inc.ecrire(cache/'sorties_pmu'/f'{course}.json', archive)
+            h = {'id': '123456', 'id_pmu': 'PMU-1', 'nom': 'Test',
+                 'historique_complet_au_utc': '2026-11-26T14:00:00+00:00',
+                 'derniere_performance_date': '2026-11-23',
+                 'derniere_course_officielle_utc': archive['depart'],
+                 'depart_a_venir_utc': '2026-12-17T13:00:00+00:00',
+                 'motif_actualisation': 'PUBLICATION_GENY_EN_ATTENTE'}
+            inc.ecrire(cache/inc.QUEUE, {'chevaux': {'123456': h}})
+            self.assertEqual(preuve_archive_pour_partant(cache, h, now, {}), (course, cle, 'A_PUBLIER_PMU'))
+            self.assertEqual(inc.actualisation_requise(h, now), 'PUBLICATION_GENY_EN_ATTENTE')
+            self.assertEqual(proposer_reprise_partants(cache, now), 1)
+            self.assertEqual(proposer_reprise_partants(cache, now), 0)
+            self.assertEqual(reprise_archivee_a_publier(cache), {cle})
+            self.assertIsNone(preuve_archive_pour_partant(cache, {**h, 'id': '222222'}, now, {}))
+            self.assertIsNone(preuve_archive_pour_partant(cache, {**h, 'nom': 'Autre cheval'}, now, {}))
+            proof = {'id_pmu': 'PMU-1', 'nom': 'TEST', 'classement': '5', 'source': source, 'ecart': False}
+            inc.ecrire(cache/LECTURES_SHEETS/f'{course}.json', {cle: proof})
+            self.assertEqual(preuve_archive_pour_partant(cache, h, now, {}), (course, cle, 'RELUE_SHEETS'))
+            self.assertEqual(inc.actualisation_requise({**h, 'couverture_derniere_sortie_pmu': 'RELUE_SHEETS'}, now), '')
+            inc.ecrire(cache/LECTURES_SHEETS/f'{course}.json', {cle: {**proof, 'ecart': True}})
+            self.assertEqual(preuve_archive_pour_partant(cache, h, now, {}), (course, cle, 'ECART'))
