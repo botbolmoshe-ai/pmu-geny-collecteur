@@ -52484,11 +52484,11 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "erreur": "",
       "cible_equivalente_a": "contexte:4433ea09f16bc6b8c6a596e5",
-      "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:4433ea09f16bc6b8c6a596e5",
       "rattrapage_complet_au_utc": "2026-12-16T23:22:58.117772+00:00",
       "historique_complet_au_utc": "2026-12-16T23:22:58.117772+00:00",
-      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE"
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE",
+      "partant_course_passee": true,
+      "autre_contexte_meme_nom": "contexte:4433ea09f16bc6b8c6a596e5"
     },
     "contexte:0b8ccddf41308e6b07fa43bc": {
       "nom": "IMPULSE JULRY",
@@ -76947,7 +76947,6 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "erreur": "",
       "lecture_incidents_v2": true,
-      "partant_course_passee": true,
       "historique_complet_au_utc": "2026-12-16T23:22:58.117772+00:00",
       "derniere_verification_utc": "2026-12-16T23:22:58.117772+00:00",
       "prochaine_verification_utc": "2026-12-17T23:22:58.117772+00:00",
@@ -76983,7 +76982,8 @@
       },
       "sync_utc": "2026-12-16T23:23:45.436490+00:00",
       "rattrapage_complet_au_utc": "2026-12-16T23:22:58.117772+00:00",
-      "ajouts_confirmes": 112
+      "ajouts_confirmes": 112,
+      "partant_course_passee": true
     },
     "contexte:9037e255079b7836abbccdad": {
       "nom": "IMPULSE JULRY",
@@ -128166,7 +128166,7 @@
       "autre_contexte_meme_nom": "2812241"
     }
   },
-  "sync_kpi": "A_REPRENDRE",
+  "sync_kpi": "OK",
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
@@ -128192,7 +128192,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-16T23:22:30.188981+00:00",
-  "maj_utc": "2026-12-16T23:24:30.232894+00:00",
+  "maj_utc": "2026-12-16T23:25:40.068756+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 77,
@@ -128382,12 +128382,12 @@
     "participations_a_confirmer": 0,
     "bilan": {
       "ABSENT_DE_LA_FILE": 3685,
-      "A_REPRENDRE": 4,
-      "COMPLET": 1857,
+      "A_REPRENDRE": 3,
+      "COMPLET": 1858,
       "FERRURES_A_COMPLETER": 2
     },
     "noms_distincts": 5548,
-    "controle_utc": "2026-12-16T23:22:30.188981+00:00"
+    "controle_utc": "2026-12-16T23:24:33.383483+00:00"
   },
   "cles_initiales": [
     "1717076",
@@ -130180,12 +130180,12 @@
   ],
   "collecte_tentee_utc": "2026-12-16T23:24:22.660140+00:00",
   "dernier_creneau_reserve_utc": "2026-11-19T20:07:22.244110+00:00",
-  "controle_ordonnancement_utc": "2026-12-16T23:11:09.274252+00:00",
-  "sync_kpi_utc": "2026-12-16T23:11:06.171826+00:00",
+  "controle_ordonnancement_utc": "2026-12-16T23:24:33.383470+00:00",
+  "sync_kpi_utc": "2026-12-16T23:25:40.067104+00:00",
   "causes_contextes_sans_geny": {
     "NOM_AMBIGU": 1
   },
-  "motif_ordonnancement": "IDENTITE_GENY_SANS_LIEN_AUTORISE",
+  "motif_ordonnancement": "LIMITE_REESSAIS_NOCTURNES",
   "dernier_controle_nocturne": {
     "utc": "2026-12-16T23:01:04.051157+00:00",
     "creneau": 998590,
@@ -130202,7 +130202,7 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-16T23:22:30.188981+00:00",
-    "controle_utc": "2026-12-16T23:24:30.232894+00:00",
+    "controle_utc": "2026-12-16T23:25:40.068756+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 28.15,
@@ -130219,8 +130219,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 3.22,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 29.99,
-    "carrieres_publiees_par_heure_cycle": 29.99,
+    "carrieres_validees_par_heure_cycle": 18.96,
+    "carrieres_publiees_par_heure_cycle": 18.96,
     "refus_geny": {
       "403": 0,
       "429": 0
@@ -130242,5 +130242,6 @@
       "2802988": 2,
       "2690544": 2
     }
-  }
+  },
+  "motif_fin_passage": "LIMITE_REESSAIS_NOCTURNES"
 }
