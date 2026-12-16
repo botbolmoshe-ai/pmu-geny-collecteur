@@ -159,6 +159,37 @@ def distance_historique(course, participation):
     return ''
 
 
+def officielle_du_doublon(entrees):
+    """Version officielle d’une même sortie, sinon garder le rejet prudent."""
+    if len(entrees) != 2:
+        return None
+    officielle, provisoire = sorted(
+        entrees, key=lambda x: x['course'].get('etatCourse') != 'ARRIVEE_OFFICIELLE')
+    def version(entree, etat):
+        return (entree['course'].get('etatCourse') == etat
+                and (entree.get('reunion') or {}).get('etatReunion') == etat)
+    if not (version(officielle, 'ARRIVEE_OFFICIELLE')
+            and version(provisoire, 'ARRIVEE_DEFINITIVE_EN_ATTENTE_VALIDATION')
+            and (provisoire.get('reunion') or {}).get('nomReunion') == 'XX'
+            and (officielle.get('reunion') or {}).get('nomReunion') not in (None, '', 'XX')):
+        return None
+    def sans(doc, cles):
+        return {k: v for k, v in doc.items() if k not in cles}
+
+    # Deux identifiants techniques diffèrent. Comparer tous les autres
+    # champs sportifs (rang, chevaux, driver, réduction km, ferrures…).
+    if (sans(officielle, {'id', 'course', 'reunion', 'tempsTotal', 'gainsCourse'})
+            != sans(provisoire, {'id', 'course', 'reunion', 'tempsTotal', 'gainsCourse'})
+            or sans(officielle['course'], {'id', 'etatCourse', 'typeEtatTerrain'})
+            != sans(provisoire['course'], {'id', 'etatCourse', 'typeEtatTerrain'})
+            or sans(officielle['reunion'], {'id', 'etatReunion', 'nomReunion'})
+            != sans(provisoire['reunion'], {'id', 'etatReunion', 'nomReunion'})
+            or any(officielle.get(k) is not None and provisoire.get(k) is not None
+                   and officielle[k] != provisoire[k] for k in ('tempsTotal', 'gainsCourse'))):
+        return None
+    return officielle['course']['id']
+
+
 def historique(html, cheval, stamp):
     ident = str(cheval['id'])
     (data,) = [data for _, data in requetes(html, 'ficheCheval', ident)]
@@ -236,23 +267,41 @@ def historique(html, cheval, stamp):
         if disqualification and not distance:
             row['incident_geny'] = incident
         rows.append(row)
-    # Deux identifiants peuvent désigner une même ligne. Ne choisir ni l'un ni l'autre.
-    textes = Counter(' '.join(r['texte_source'].casefold().split()) for r in rows)
-    valides = []
+    # Ne réduire le compte attendu que si le total brut lui-même concorde
+    # et si chaque doublon provisoire est prouvé par sa version officielle.
+    groupes = {}
     for row in rows:
-        if textes[' '.join(row['texte_source'].casefold().split())] > 1:
-            ecarts.append(dict(course_geny=row['course_geny'], date=row['date'],
-                               motif='LIGNE_AMBIGUE', texte_source=row['texte_source']))
-        else:
-            valides.append(row)
+        groupes.setdefault(' '.join(row['texte_source'].casefold().split()), []).append(row)
+    entrees = {x['course']['id']: x for x in data['performances'] if ids[x['course']['id']] == 1}
+    annonce = data['nbPerformances']
+    compte_brut_concordant = type(annonce) is int and annonce == len(data['performances'])
+    doublons, valides = [], []
+    for groupe in groupes.values():
+        if len(groupe) == 1:
+            valides.extend(groupe)
+            continue
+        officielle = officielle_du_doublon([entrees[r['course_geny']] for r in groupe]) if compte_brut_concordant else None
+        for row in groupe:
+            if officielle == row['course_geny']:
+                valides.append(row)
+            elif officielle is not None:
+                doublons.append(dict(course_geny=row['course_geny'], course_officielle_geny=officielle,
+                                     date=row['date']))
+            else:
+                ecarts.append(dict(course_geny=row['course_geny'], date=row['date'],
+                                   motif='LIGNE_AMBIGUE', texte_source=row['texte_source']))
     rows = valides
     if not rows:
         if not ecarts and data.get('nbPerformances') == 0:
             raise ValueError('AUCUN_DEPART_GENY')
         raise ValueError('AUCUNE_PERFORMANCE')
-    return dict(naissance=source.get('dateNaissance'), identifiant_cheval=ident, nom=source['nom'], source_url=cheval['url_geny'],
-                extrait_utc=stamp.isoformat(), nombre_annonce_geny=data['nbPerformances'],
-                nombre_extrait=len(rows), performances=rows, performances_isolees=ecarts)
+    doc = dict(naissance=source.get('dateNaissance'), identifiant_cheval=ident, nom=source['nom'], source_url=cheval['url_geny'],
+               extrait_utc=stamp.isoformat(), nombre_annonce_geny=annonce,
+               nombre_extrait=len(rows), performances=rows, performances_isolees=ecarts)
+    if doublons:
+        doc.update(nombre_annonce_geny_brut=annonce, nombre_annonce_geny=annonce-len(doublons),
+                   doublons_geny_verifies=doublons)
+    return doc
 
 
 def collecter(horse, out):
