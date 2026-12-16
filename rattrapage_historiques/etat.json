@@ -58725,9 +58725,9 @@
       "course_url": "https://www.geny.com/course/1698227/partants-pronostics",
       "numero": "4",
       "engagement": "2026-11-14_R8C7",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "OK",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-11-14_R8C7",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2022,
@@ -58738,7 +58738,7 @@
       "geny": {
         "id": "2890209",
         "nom": "Mister Landemer",
-        "url_geny": "https://www.geny.com/cheval/2890209-mister-landemer/course/1698227",
+        "url_geny": "https://www.geny.com/cheval/2890209-mister-landemer",
         "preuve": "LIENS_COURSE_GENY",
         "nationalite_geny": null,
         "nom_pmu": "MISTER LANDEMER"
@@ -58747,7 +58747,10 @@
       "erreur": "",
       "cible_equivalente_a": "contexte:82c9a053e806c5e7e57c1c20",
       "partant_course_passee": true,
-      "autre_contexte_meme_nom": "contexte:82c9a053e806c5e7e57c1c20"
+      "autre_contexte_meme_nom": "contexte:82c9a053e806c5e7e57c1c20",
+      "rattrapage_complet_au_utc": "2026-12-16T23:06:04.302539+00:00",
+      "historique_complet_au_utc": "2026-12-16T23:06:04.302539+00:00",
+      "preuve_sync": "MEME_IDENTIFIANT_OU_CONTEXTE_VERIFIE"
     },
     "contexte:b9c89a69ade69aeb16bf361f": {
       "nom": "MISTRAL DU REGENCY",
@@ -83279,7 +83282,7 @@
         "SHEETS:Courses & Prévisions"
       ],
       "engagement": "2026-11-14_R8C7",
-      "sync": "A_FAIRE",
+      "sync": "OK",
       "collecte": "COMPLET",
       "motif_actualisation": "",
       "engagement_source": "2026-11-14|CAEN|R8C7",
@@ -83324,7 +83327,32 @@
       "nombre_performances": 12,
       "nombre_annonce_geny": 12,
       "derniere_performance_date": "2026-11-14",
-      "format_structure_geny": true
+      "format_structure_geny": true,
+      "sync_details": {
+        "Historique chevaux": {
+          "lignes_ajoutees": 12,
+          "cellules_actualisees": 0,
+          "lignes_source": 12,
+          "controle": {
+            "statut": "VALIDE",
+            "phase": "APRES",
+            "ajouts_prevus": 12,
+            "lignes_avant": 120149,
+            "cles_avant": 120149,
+            "doublons_valeurs_avant": 0,
+            "cles_avec_variantes": 0,
+            "seuil_ajouts": 12015,
+            "import_initial_explicite": false,
+            "lignes_attendues": 120161,
+            "lignes_apres": 120161,
+            "doublons_valeurs_apres": 0,
+            "motif": "COMPTAGES_ET_CLES_CONFORMES"
+          }
+        }
+      },
+      "sync_utc": "2026-12-16T23:06:40.481154+00:00",
+      "rattrapage_complet_au_utc": "2026-12-16T23:06:04.302539+00:00",
+      "ajouts_confirmes": 12
     },
     "contexte:f8982d738a48f0bda8059ef8": {
       "nom": "MISTRAL DU REGENCY",
@@ -128023,12 +128051,12 @@
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
-    "cibles_completees": 2571,
-    "cibles_restantes": 13,
+    "cibles_completees": 2573,
+    "cibles_restantes": 11,
     "cibles_equivalentes": 643,
-    "travaux_distincts_restants": 12,
+    "travaux_distincts_restants": 11,
     "historiques_ferrures_a_completer": 2,
-    "carrieres_distinctes_a_completer": 10,
+    "carrieres_distinctes_a_completer": 9,
     "identifiants_sans_carriere_complete": 8,
     "contextes_distincts_sans_identifiant": 1,
     "noms_distincts_sans_identifiant": 1,
@@ -128036,8 +128064,8 @@
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 1,
-    "ajouts_confirmes": 30609,
+    "synchronisations_en_attente": 0,
+    "ajouts_confirmes": 30621,
     "tentatives_collecte": 6,
     "captures_validees": 3,
     "captures_partielles": 0,
@@ -128045,7 +128073,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-16T23:02:19.281114+00:00",
-  "maj_utc": "2026-12-16T23:06:07.421923+00:00",
+  "maj_utc": "2026-12-16T23:06:40.507868+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 85,
@@ -130055,14 +130083,14 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-16T23:02:19.281114+00:00",
-    "controle_utc": "2026-12-16T23:06:07.421923+00:00",
+    "controle_utc": "2026-12-16T23:06:40.507868+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "premiere_carriere_validee_secondes": 95.72,
     "captures_incompletes_rejetees": 1,
     "captures_avec_reserve": 1,
-    "chevaux_confirmes_sheets": 2,
-    "performances_ajoutees_et_confirmees_sheets": 20,
+    "chevaux_confirmes_sheets": 3,
+    "performances_ajoutees_et_confirmees_sheets": 32,
     "requetes_http_geny": 6,
     "requetes_geny_par_ressource": {
       "document": 6
@@ -130072,8 +130100,8 @@
     "intervalle_inter_chevaux_secondes": 30,
     "duree_acces_geny_secondes": 3.43,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 47.34,
-    "carrieres_publiees_par_heure_cycle": 31.56,
+    "carrieres_validees_par_heure_cycle": 41.34,
+    "carrieres_publiees_par_heure_cycle": 41.34,
     "refus_geny": {
       "403": 0,
       "429": 0
