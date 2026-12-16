@@ -275273,7 +275273,22 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-17T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-16T21:49:42.670135+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:93/94"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 94,
+        "nombre_extrait": 93,
+        "diagnostic": "resultats/incremental/2693605/1797457781501988904/resultat.json",
+        "diagnostic_tolerance_ecart": "LIGNE_ISOLEE:DISTANCE_NON_VERIFIEE"
+      }
     },
     "2647580": {
       "nom": "HARMONY LA NUIT",
@@ -275462,13 +275477,13 @@
     }
   },
   "passage_utc": "2026-12-16T21:35:56.636238+00:00",
-  "maj_utc": "2026-12-16T21:49:37.994583+00:00",
+  "maj_utc": "2026-12-16T21:49:42.705475+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 28,
     "captures_validees": 23,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 5,
+    "captures_incompletes_rejetees": 6,
     "collectes_rejetees": 5,
     "synchronisations_en_attente": 6,
     "actualisations_en_attente": 5462
@@ -276034,24 +276049,24 @@
   "sync_kpi_utc": "2026-12-16T21:08:02.188302+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-16T21:35:56.636238+00:00",
-    "controle_utc": "2026-12-16T21:49:37.994583+00:00",
+    "controle_utc": "2026-12-16T21:49:42.705475+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 23,
     "premiere_carriere_validee_secondes": 61.92,
-    "captures_incompletes_rejetees": 5,
+    "captures_incompletes_rejetees": 6,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 28,
+    "requetes_http_geny": 29,
     "requetes_geny_par_ressource": {
-      "document": 28
+      "document": 29
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 508.9,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 25.09,
+    "duree_acces_geny_secondes": 26.26,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 100.81,
+    "carrieres_validees_par_heure_cycle": 100.23,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
