@@ -150658,14 +150658,14 @@
     },
     "2858225": {
       "nom": "NEW HOLIDAY",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "13",
       "engagement": "2026-12-16_R1C4",
       "vu_utc": "2026-12-16T11:05:59.758527+00:00",
       "id_pmu": "NEW HOLIDAY-HOLIDAY SUMMER-IN THE MONEY",
       "verification_periodique": true,
       "id": "2858225",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2858225",
         "nom": "New Holiday",
@@ -150677,29 +150677,24 @@
       "rapprochement_geny": "NOM_EXACT_UNIQUE",
       "annee_naissance_pmu": 2023,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "depart_a_venir_utc": "2026-12-16T14:46:00+00:00",
       "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-16T10:35:58.419979+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:8/9"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 9,
-        "nombre_extrait": 8,
-        "diagnostic": "resultats/incremental/2858225/1797417357549313045/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "7a9502c7d1aec1a5d553121bf4a4459c9bf535f8bd92d483e876495dd7cd2bb2",
-          "capture_utc": "2026-12-16T10:35:58.396111+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-16T11:06:12.445623+00:00",
+      "derniere_verification_utc": "2026-12-16T11:06:12.445623+00:00",
+      "prochaine_verification_utc": "2026-12-17T11:06:12.445623+00:00",
+      "nombre_performances": 8,
+      "nombre_annonce_geny": 9,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-16T10:35:58.396111+00:00",
+        "empreinte": "7a9502c7d1aec1a5d553121bf4a4459c9bf535f8bd92d483e876495dd7cd2bb2"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-11-24",
+      "format_structure_geny": true
     },
     "2858228": {
       "nom": "NEMROD BUROIS",
@@ -275015,19 +275010,19 @@
     }
   },
   "passage_utc": "2026-12-16T11:05:59.758527+00:00",
-  "maj_utc": "2026-12-16T11:06:07.353997+00:00",
+  "maj_utc": "2026-12-16T11:06:13.557886+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 0,
-    "captures_validees": 0,
+    "captures_validees": 1,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 5,
     "actualisations_en_attente": 5447
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 85,
@@ -275836,22 +275831,24 @@
   "sync_kpi_utc": "2026-12-16T10:40:31.090981+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-16T11:05:59.758527+00:00",
-    "controle_utc": "2026-12-16T11:06:07.353997+00:00",
+    "controle_utc": "2026-12-16T11:06:13.557886+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 0,
-    "premiere_carriere_validee_secondes": null,
+    "carrieres_completes_distinctes": 1,
+    "premiere_carriere_validee_secondes": 12.81,
     "captures_incompletes_rejetees": 0,
-    "captures_avec_reserve": 0,
+    "captures_avec_reserve": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 1,
+    "requetes_geny_par_ressource": {
+      "document": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 9,
-    "carrieres_validees_par_heure_cycle": 0.0,
+    "duree_acces_geny_secondes": 1.43,
+    "refus_sans_validation": 0,
+    "carrieres_validees_par_heure_cycle": 260.88,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -275880,7 +275877,7 @@
     "synchronisations_en_attente": 5,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-16T06:35:29.534607+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-16T11:06:12.445623+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
