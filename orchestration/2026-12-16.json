@@ -24,7 +24,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C2": {
@@ -50,7 +50,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C3": {
@@ -77,7 +77,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C4": {
@@ -103,7 +103,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C5": {
@@ -129,7 +129,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C6": {
@@ -155,7 +155,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C7": {
@@ -181,7 +181,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C8": {
@@ -207,16 +207,16 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     }
   },
   "alertes": [],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-16T10:55:25.699376+00:00",
+  "dernier_controle_pmu": "2026-12-16T11:15:52.440224+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-16",
-    "horodatage_utc": "2026-12-16T10:55:25.699376+00:00",
+    "horodatage_utc": "2026-12-16T11:15:52.440224+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 8,
@@ -892,16 +892,20 @@
         "date": "2026-12-16",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-16T11:55:00+01:00",
-        "statut_pmu": "CHEVAUX_SOUS_ORDRES",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          2,
+          5,
+          1
+        ]
       },
       {
         "code": "R2C2",
         "date": "2026-12-16",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-16T12:25:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
