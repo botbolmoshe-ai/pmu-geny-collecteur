@@ -21,6 +21,7 @@ PERIODE_CONTROLE = timedelta(minutes=5)
 MARGE = timedelta(minutes=30)
 BUDGET_MAX_RATTRAPAGE_MINUTES = 30
 PAUSE_GLOBALE_GENY = timedelta(minutes=20)
+AVIS_GENY_ETAT = "orchestration/avis_geny_futurs.json"
 
 
 def lire(path):
@@ -505,7 +506,9 @@ def etat_cooldown_geny(cache, now, *, prod=None, back=None):
     pauses = [instant(state.get('prochain_acces_geny_utc')) for state in (prod, back)]
     if blocked:
         pauses.append(blocked + PAUSE_GLOBALE_GENY)
-        pauses.append(instant(incident.get('reprise_au_plus_tot_utc')))
+    # Cette échéance concerne un refus de la source, pas un report individuel.
+    pauses.append(instant(incident.get('reprise_au_plus_tot_utc')))
+    pauses.append(instant(lire(cache / AVIS_GENY_ETAT).get('pause_partagee_utc')))
     deadline = max((pause for pause in pauses if pause), default=None)
     active = bool(deadline and deadline > now)
     return {

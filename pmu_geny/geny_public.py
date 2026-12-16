@@ -102,7 +102,7 @@ def liens_course(cache, engagement, course, now):
 def actualiser(cache, now, fetch=charger, *, dates=None):
     from .echeances_production import pause_geny_active
     from .historiques_incrementaux import suspendre_geny
-    from .cadence_geny import CadenceGeny
+    from .cadence_geny import CadenceGeny, journaliser_refus
     from .planification_v20_2 import HORIZON_PREPARATION
     cadence = CadenceGeny(cache)
     if pause_geny_active(cache, now) or cadence.delai(now):
@@ -130,6 +130,8 @@ def actualiser(cache, now, fetch=charger, *, dates=None):
     fin = datetime.now(UTC)
     if meta.get('refus'):
         suspendre_geny(cache, {}, fin, meta['refus'], meta.get('reprise_au_plus_tot_utc'))
+        journaliser_refus(fin, meta['refus'], flux='repertoire', client='http_direct',
+                          route='chevaux/' + jour, mesure=meta)
     try:
         liens = repertoire(html, jour) if html else {}
     except (KeyError, ValueError, TypeError, AttributeError):

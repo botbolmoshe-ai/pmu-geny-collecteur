@@ -20,7 +20,7 @@ from pathlib import Path
 from dashboard.trot_analytics.dates import PARIS
 
 from .planification_v20_2 import HORIZON_PREPARATION
-from .cadence_geny import CadenceGeny, INTERVALLE_REPRISE, REFUS, TIMEOUT_COLLECTE
+from .cadence_geny import CadenceGeny, INTERVALLE_REPRISE, REFUS, TIMEOUT_COLLECTE, journaliser_refus
 from .controle_historique import classifier, preuve_ecart_unitaire, preuve_tolerance_valide
 from .echeances_production import creneau_nocturne_geny as nuit_collecte
 from .echeances_production import creneau_w02
@@ -1121,6 +1121,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
             # Une clé de contexte peut contenir « : », interdit dans un artefact Actions.
             out = Path('resultats/incremental') / key.replace(':', '_') / str(time.time_ns())
             report, mesure = {}, {}
+            client_geny = "navigateur" if executor_reel else "collecteur_injecte"
             preuve_ecart = None
             refus, valide, fin_requete = None, False, None
             debut_requete = time.monotonic()
@@ -1138,6 +1139,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                                      or horse.get('format_structure_geny')
                                      or horse['geny'].get('preuve') == 'REPERTOIRE_GENY')):
                             from .geny_public import collecter
+                            client_geny = 'http_direct'
                             horse['lecture_incidents_v2'] = True
                             report = collecter(horse, out)
                         else:
@@ -1257,6 +1259,10 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 if refus:
                     refus_geny[refus] += 1
                     suspendre_geny(cache, state, fin_requete, refus, mesure.get('reprise_au_plus_tot_utc') if requete_reelle else None)
+                    if requete_reelle:
+                        route = report.get('url_fiche') or (horse.get('geny') or {}).get('url_geny') or horse.get('course_url') or ''
+                        journaliser_refus(fin_requete, refus, flux='historiques', client=client_geny,
+                                          route=route, mesure=mesure)
                 # Le sous-processus peut s'arrêter après la preuve et avant son bilan.
                 if not report or refus:
                     memoriser_resolution(horse,report,out,cache=cache)

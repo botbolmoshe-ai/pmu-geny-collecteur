@@ -240,7 +240,7 @@ def index_programme(cache, date, etat_path, ttl_heures=6):
     Sur 403/429 explicite, consigner le blocage pour le cooldown partagé.
     """
     from .auto_v18 import load, save
-    from .cadence_geny import reprise_serveur
+    from .cadence_geny import journaliser_refus, reprise_serveur
     from .collecte_geny_v4 import diagnostic_acces, dismiss_consent
     target = Path(cache) / 'sources_geny' / f'index_{date}.json'
     existing = load(target, {}) or {}
@@ -270,6 +270,9 @@ def index_programme(cache, date, etat_path, ttl_heures=6):
                     incident['reprise_au_plus_tot_utc'] = reprise.isoformat()
                 state['dernier_blocage_geny'] = incident
                 save(etat_path, state)
+                journaliser_refus(now, incident['code'], flux='index_programme', client='navigateur',
+                                  route=url, mesure={'http': http_status,
+                                  'reprise_au_plus_tot_utc': incident.get('reprise_au_plus_tot_utc')})
                 return {'statut':'GENY_BLOQUE','motif':verdict, 'courses':[]}
             if http_status != 200:
                 return {'statut':f'HTTP_{http_status}','courses':[]}

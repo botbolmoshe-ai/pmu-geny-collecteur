@@ -1,7 +1,9 @@
 """Cadence durable des deux files historiques, sous leur verrou de production."""
 from datetime import timedelta, timezone
 from email.utils import parsedate_to_datetime
+import json
 import os
+from urllib.parse import urlsplit
 
 from .echeances_production import instant, lire, sauver
 
@@ -23,6 +25,32 @@ def reprise_serveur(value, now):
         return deadline.replace(tzinfo=deadline.tzinfo or timezone.utc)
     except (ValueError, TypeError, OverflowError):
         return None
+
+
+def journaliser_refus(now, code, *, flux, client, route='', mesure=None):
+    """Un événement JSON par refus dans les journaux Actions, sans nouvel état."""
+    mesure = mesure or {}
+    def chemin(url):
+        try:
+            return urlsplit(url or '').path
+        except ValueError:
+            return ''
+
+    route = chemin(route)
+    http = mesure.get('http')
+    if http is None and route:
+        for demande in reversed(mesure.get('details', [])):
+            if (demande.get('type') == 'document' and demande.get('statut') is not None
+                    and chemin(demande.get('url')) == route):
+                http = demande['statut']
+                break
+    event = {'utc': now.isoformat(), 'workflow': os.getenv('GITHUB_WORKFLOW', ''),
+             'run_id': os.getenv('GITHUB_RUN_ID', ''), 'flux': flux, 'client': client,
+             'route': '/' + route.lstrip('/') if route else None, 'verdict': code,
+             'http_document': http,
+             'reponses_http_refusees': mesure.get('reponses_refusees', {}),
+             'retry_after_utc': mesure.get('reprise_au_plus_tot_utc')}
+    print('REFUS_GENY ' + json.dumps(event, sort_keys=True), flush=True)
 
 
 class CadenceGeny:

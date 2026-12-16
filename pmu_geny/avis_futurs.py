@@ -7,11 +7,14 @@ from pathlib import Path
 import time
 
 from . import avis_geny, collecte_zeturf, geny_public
-from .echeances_production import PARIS, instant, inventaire_pmu, lire, sauver
+from .cadence_geny import journaliser_refus
+from .echeances_production import (
+    AVIS_GENY_ETAT, PARIS, PAUSE_GLOBALE_GENY, instant, inventaire_pmu, lire, pause_geny_active, sauver,
+)
 from .garde_avis import avant_depart
 from .liaison_chevaux_v22 import nom_geny_concordant
 
-ETAT = 'orchestration/avis_geny_futurs.json'
+ETAT = AVIS_GENY_ETAT
 
 
 def programme(cache, now):
@@ -32,11 +35,9 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
     state = lire(path)
     now = clock()
     courses = [c for c in courses if avant_depart(cache, c, now)]
-    # Le délai explicitement demandé par le fournisseur s'applique à ses deux flux.
-    # Aucun verrou, délai interne ni succès W02/W03 n'est requis pour les avis.
-    incident = lire(cache / 'etat_persistant.json').get('dernier_blocage_geny') or {}
+    # Lire la pause commune sans charger les deux files de carrières.
     if (not courses or (instant(state.get('pause')) or now) > now
-            or (instant(incident.get('reprise_au_plus_tot_utc')) or now) > now):
+            or pause_geny_active(cache, now, prod={}, back={})):
         return
     jour = courses[0]['date']
     if state.get('jour') != jour:
@@ -48,8 +49,13 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
         if not html:
             fin = clock()
             reprise = fin + timedelta(minutes=60 if meta.get('refus') else 15)
-            state.update(pause=max(reprise, instant(meta.get('reprise_au_plus_tot_utc')) or fin).isoformat(),
-                         motif=meta['statut'])
+            serveur = instant(meta.get('reprise_au_plus_tot_utc')) or fin
+            state.update(pause=max(reprise, serveur).isoformat(), motif=meta['statut'])
+            if meta.get('refus'):
+                # Conserver la temporisation propre aux avis, sans imposer
+                # ses 60 minutes aux historiques hors consigne fournisseur.
+                state['pause_partagee_utc'] = max(fin + PAUSE_GLOBALE_GENY, serveur).isoformat()
+                journaliser_refus(fin, meta['refus'], flux='avis', client='http_direct', route=route, mesure=meta)
             sauver(path, state)
             print('::warning::Avis Geny différés', meta['statut'])
         return html
