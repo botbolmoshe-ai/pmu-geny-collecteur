@@ -45,8 +45,8 @@ def arrivee_isolee_passee(ecart, stamp, rows):
     return depart < stamp
 
 
-def preuve_ecart_unitaire(doc, *, diagnostic=None):
-    """Empreinte compacte des sorties et du seul écart, jamais une ligne inventée."""
+def preuve_ecart_unitaire(doc, *, diagnostic=None, autoriser_deux=False):
+    """Empreinte des sorties lues et des écarts, sans créer de performance."""
     def refuser(*motifs):
         if diagnostic is not None:
             diagnostic.extend(motifs)
@@ -57,14 +57,24 @@ def preuve_ecart_unitaire(doc, *, diagnostic=None):
     ecarts = doc.get('performances_isolees') or []
     stamp = doc.get('extrait_utc')
     ident = str(doc.get('identifiant_cheval') or '')
-    if type(expected) is not int or type(extracted) is not int or not 1 <= extracted == expected - 1:
+    if type(expected) is not int or type(extracted) is not int or extracted < 1:
+        return refuser('ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS')
+    manque = expected - extracted
+    if manque != 1 and not (autoriser_deux and manque == 2):
         return refuser('ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS')
     if (not ident.isdecimal() or not date_capture(stamp)
             or not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows)
-            or not isinstance(ecarts, list) or len(ecarts) > 1):
+            or not isinstance(ecarts, list) or len(ecarts) > manque):
         return refuser('DOCUMENT_DE_PREUVE_INCOMPLET')
-    if ecarts:
-        ecart = ecarts[0]
+    if manque == 2:
+        # Deux trous ne sont acceptables que s'ils correspondent à deux
+        # courses passées distinctes et identifiées, absentes des lignes lues.
+        if len(ecarts) != 2 or not all(
+            isinstance(e, dict) and arrivee_isolee_passee(e, date_capture(stamp), rows) for e in ecarts
+        ) or len({str(e['course_geny']) for e in ecarts}) != 2:
+            return refuser('DEUX_ECARTS_NON_DOCUMENTES')
+        ecarts = sorted(ecarts, key=lambda e: str(e['course_geny']))
+    for ecart in ecarts:
         motif = ecart.get('motif') if isinstance(ecart, dict) else None
         if motif not in {'INCIDENT_A_VERIFIER', 'SANS_RANG_NI_INCIDENT'} and not (
             motif == 'ARRIVEE_NON_VERIFIEE' and arrivee_isolee_passee(ecart, date_capture(stamp), rows)
@@ -85,7 +95,8 @@ def preuve_tolerance_valide(doc):
     if not isinstance(tolerance, dict):
         return False
     premiere = date_capture(tolerance.get('premiere_capture_utc'))
-    courante = preuve_ecart_unitaire(doc)
+    deux = tolerance.get('ecart') == 2 and tolerance.get('origine') == 'RATTRAPAGE_GLOBAL'
+    courante = preuve_ecart_unitaire(doc, autoriser_deux=deux)
     return bool(premiere and courante and courante['empreinte'] == tolerance.get('empreinte')
                 and premiere < date_capture(courante['capture_utc']))
 

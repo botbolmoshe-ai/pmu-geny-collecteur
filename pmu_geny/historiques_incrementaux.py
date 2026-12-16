@@ -567,7 +567,7 @@ def conserver_lignes_archivees(ident, anciennes, nouvelles):
         recente.update(ancienne, **enrichissement)
 
 
-def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante):
+def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante, stock_w03=False):
     """La première lecture conserve une empreinte, la seconde peut publier."""
     if report.get('statut') not in ('PARTIEL_HISTORIQUE', 'PARTIEL_A_CONTROLER'):
         return report, None
@@ -587,7 +587,7 @@ def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante):
     if not doc:
         return differe('CAPTURE_ABSENTE')
     diagnostic = []
-    preuve = preuve_ecart_unitaire(doc, diagnostic=diagnostic)
+    preuve = preuve_ecart_unitaire(doc, diagnostic=diagnostic, autoriser_deux=stock_w03)
     if not preuve:
         return differe(', '.join(diagnostic) or 'PREUVE_INVALIDE')
     if str(doc.get('identifiant_cheval')) != ident or (horse.get('id') and horse['id'] != ident):
@@ -605,11 +605,13 @@ def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante):
     doc['tolerance_ecart_unitaire'] = {
         'premiere_capture_utc': premiere.get('capture_utc'), 'empreinte': preuve['empreinte'],
     }
+    if doc['nombre_annonce_geny'] - doc['nombre_extrait'] == 2:
+        doc['tolerance_ecart_unitaire'].update(ecart=2, origine='RATTRAPAGE_GLOBAL')
     if not preuve_tolerance_valide(doc):
         return differe('SECONDE_CAPTURE_NON_POSTERIEURE_OU_PREUVE_INVALIDE', premiere)
     doc.update(statut='COMPLET', complet=True)
     ecrire(chemin, doc)
-    return {**report, 'complet': True, 'statut': 'COMPLET', 'motifs': ['ECART_UNITAIRE_TOLERE']}, None
+    return {**report, 'complet': True, 'statut': 'COMPLET', 'motifs': ['HISTORIQUE_VALIDE_AVEC_RESERVE']}, None
 
 
 
@@ -717,7 +719,7 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
     journal = lire(cache/'etat_persistant.json', {'version': 1, 'chevaux': {}})
     journal.setdefault('chevaux', {})[ident] = {**journal.get('chevaux', {}).get(ident, {}),
         'id': ident, 'nom': report['geny'].get('nom') or horse['nom'], 'statut': 'COMPLET',
-        'motifs': ['ECART_UNITAIRE_TOLERE'] if doc.get('tolerance_ecart_unitaire') else [],
+        'motifs': ['HISTORIQUE_VALIDE_AVEC_RESERVE'] if doc.get('tolerance_ecart_unitaire') else [],
         'nombre_extrait': doc['nombre_extrait'], 'nombre_annonce_geny': doc['nombre_annonce_geny'],
         'maj_utc': stamp, 'historique_complet_au_utc': stamp,
         'prochaine_verification_utc': horse['prochaine_verification_utc'],
@@ -1171,7 +1173,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     reprise.propager_identite(state,horse)
                 if not report.get('complet'):
                     report, preuve_ecart = traiter_ecart_unitaire(
-                        cache, horse, report, collecte_independante=requete_reelle and
+                        cache, horse, report, stock_w03=bool(reprise and not ferrures_seules),
+                        collecte_independante=requete_reelle and
                         (not executor_reel or mesure.get('requetes', 0) >
                          sum(mesure.get('cache_http_par_ressource', {}).values())),
                     )
@@ -1191,7 +1194,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     valide = True
                     if doc and doc.get('tolerance_ecart_unitaire'):
                         captures_avec_reserve.add(str(horse['id']))
-                        print('ECART_UNITAIRE_TOLERE', horse['id'],
+                        print('HISTORIQUE_VALIDE_AVEC_RESERVE', horse['id'],
                               f"{doc['nombre_extrait']}/{doc['nombre_annonce_geny']}", flush=True)
                 else:
                     from .historiques_partiels import PARTIELS
@@ -1478,7 +1481,7 @@ def afficher_bilan_passage(phase, bilan):
         ('Requêtes HTTP Geny', 'requetes_http_geny'),
         ('Carrières complètes validées', 'carrieres_completes_distinctes'),
         ('Délai première carrière validée (s)', 'premiere_carriere_validee_secondes'),
-        ('Dont carrières acceptées avec une ligne manquante', 'captures_avec_reserve'),
+        ('Dont carrières validées avec réserve', 'captures_avec_reserve'),
         ('Captures incomplètes écartées', 'captures_incompletes_rejetees'),
         ('Chevaux relus dans Sheets', 'chevaux_confirmes_sheets'),
         ('Nouvelles lignes confirmées dans Sheets', 'performances_ajoutees_et_confirmees_sheets'),
