@@ -45619,9 +45619,9 @@
       "course_url": "https://www.geny.com/course/1697688/partants-pronostics",
       "numero": "11",
       "engagement": "2026-11-11_R13C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "A_FAIRE",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "engagement_prioritaire": "2026-12-11_R4C8",
       "ferrures_manquantes": 0,
       "annee_naissance_pmu": 2023,
@@ -45638,7 +45638,7 @@
       },
       "id": "2899334",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "erreur": "",
       "lecture_incidents_v2": true,
       "dernier_echec_collecte": {
         "utc": "2026-12-16T18:59:25.474792+00:00",
@@ -45654,7 +45654,14 @@
         "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS",
         "course_url_essayee": "https://www.geny.com/course/1697688/partants-pronostics"
       },
-      "partant_course_passee": true
+      "partant_course_passee": true,
+      "historique_complet_au_utc": "2026-12-16T19:59:20.545224+00:00",
+      "derniere_verification_utc": "2026-12-16T19:59:20.545224+00:00",
+      "prochaine_verification_utc": "2026-12-17T19:59:20.545224+00:00",
+      "nombre_performances": 8,
+      "nombre_annonce_geny": 8,
+      "derniere_performance_date": "2026-12-11",
+      "format_structure_geny": true
     },
     "contexte:2586af8c33e728ddb79f8af2": {
       "nom": "NOROIT DU RIB",
@@ -127856,23 +127863,23 @@
     "travaux_distincts_restants": 17,
     "historiques_ferrures_a_completer": 2,
     "carrieres_distinctes_a_completer": 15,
-    "identifiants_sans_carriere_complete": 14,
+    "identifiants_sans_carriere_complete": 13,
     "contextes_distincts_sans_identifiant": 1,
     "noms_distincts_sans_identifiant": 1,
     "identifiants_geny_distincts": 1904,
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 30555,
     "tentatives_collecte": 0,
-    "captures_validees": 0,
+    "captures_validees": 1,
     "captures_partielles": 0,
-    "collectes_rejetees": 0
+    "collectes_rejetees": -1
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-16T19:58:54.296096+00:00",
-  "maj_utc": "2026-12-16T19:59:16.072206+00:00",
+  "maj_utc": "2026-12-16T19:59:20.669184+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 85,
@@ -129882,22 +129889,24 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-16T19:58:54.296096+00:00",
-    "controle_utc": "2026-12-16T19:59:16.072206+00:00",
+    "controle_utc": "2026-12-16T19:59:20.669184+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 0,
-    "premiere_carriere_validee_secondes": null,
+    "carrieres_completes_distinctes": 1,
+    "premiere_carriere_validee_secondes": 26.32,
     "captures_incompletes_rejetees": 0,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 1,
+    "requetes_geny_par_ressource": {
+      "document": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
-    "refus_sans_validation": 17,
-    "carrieres_validees_par_heure_cycle": 0.0,
+    "duree_acces_geny_secondes": 0.86,
+    "refus_sans_validation": 0,
+    "carrieres_validees_par_heure_cycle": 136.5,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -129910,7 +129919,7 @@
     "chevaux_differes_sans_lien_geny": 0,
     "prochain_acces_geny_utc": null
   },
-  "derniere_acquisition_validee_utc": "2026-12-13T23:10:04.678564+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-16T19:59:20.545224+00:00",
   "essais_carrieres_nuit": {
     "nuit": "2026-12-15",
     "identifiants": {
