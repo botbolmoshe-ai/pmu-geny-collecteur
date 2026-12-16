@@ -1,5 +1,6 @@
 """Priorité aux partants disponibles ; le stock utilise les créneaux libres."""
 from datetime import timedelta
+from functools import lru_cache
 from pathlib import Path
 from dashboard.trot_analytics.dates import PARIS
 from . import historiques_incrementaux as inc
@@ -9,6 +10,7 @@ from .echeances_production import (
 from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
 from .planification_v20_2 import HORIZON_PREPARATION
 from .liaison_chevaux_v22 import nom_normalise
+from .ferrures_geny import manquantes
 
 
 def courses_preparees(program, selection):
@@ -30,6 +32,22 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
     journal=inc.lire(cache/'etat_persistant.json',{'chevaux':{}})['chevaux']
     ids={}
     for ident,h in journal.items():ids.setdefault(nom_normalise(h.get('nom')),set()).add(str(ident))
+    # Les archives et résumés sont réutilisés pendant une seule évaluation.
+    lire_archive = lru_cache(maxsize=None)(inc.lire)
+
+    @lru_cache(maxsize=None)
+    def resume_historique(ident):
+        doc = inc.capture_valide(cache, ident)
+        return bool(doc), doc.get('extrait_utc') if doc else None, manquantes(doc) if doc else 0
+
+    @lru_cache(maxsize=1)
+    def index_contextes():
+        index = {}
+        for cle, cheval in state['chevaux'].items():
+            contexte = (cheval.get('engagement'), str(cheval.get('numero')), nom_normalise(cheval.get('nom')))
+            index[contexte] = None if contexte in index else cle
+        return index
+
     engagements=[];issues=[]
     fraicheur = FRAICHEUR_PREPARATION_NOCTURNE if nocturne else timedelta(hours=6)
     for offset in range(HORIZON_PREPARATION + 1):
@@ -70,7 +88,7 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
                     # L'absence de TOP3 reste un blocage du rattrapage de fond,
                     # mais ne doit pas empêcher d'enrichir les données qui
                     # permettront précisément de calculer ce TOP3.
-            cid = inc.course_geny_connue(cache, code)
+            cid = inc.course_geny_connue(cache, code, lire_archive=lire_archive)
             for number,h in horses.items():
                 if h.get('statut_np')=='NON_PARTANT':continue
                 name=nom_normalise(h.get('nom'));known=ids.get(name,set())
@@ -78,19 +96,16 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
                 ident=next(iter(known)) if len(known)==1 else ''
                 key=ident if ident in state['chevaux'] else context
                 if key not in state['chevaux']:
-                    matches=[k for k,v in state['chevaux'].items() if v.get('engagement')==code
-                             and str(v.get('numero'))==str(number) and nom_normalise(v.get('nom'))==name]
-                    key=matches[0] if len(matches)==1 else None
+                    key = index_contextes().get((code, str(number), name))
                 linked=state['chevaux'].get(key,{})
                 if not ident:ident=linked.get('id','')
-                doc=inc.capture_valide(cache,ident) if ident else None
+                complet, extrait, ferrures = resume_historique(ident) if ident else (False, None, 0)
                 if linked.get('sync')=='A_FAIRE':issues.append({'course':code,'motif':'PUBLICATION_HISTORIQUE_EN_ATTENTE'})
-                if day==today and doc and created and inc.instant(doc.get('extrait_utc')) and inc.instant(doc['extrait_utc'])>created:
+                if day==today and complet and created and (capture := inc.instant(extrait)) and capture>created:
                     issues.append({'course':code,'motif':'PREVISION_A_ACTUALISER_APRES_HISTORIQUE'})
-                from .ferrures_geny import manquantes
                 reason=inc.actualisation_requise({**linked,
-                    'historique_complet_au_utc':doc.get('extrait_utc') if doc else None,
-                    'verification_periodique':True,'ferrures_manquantes':manquantes(doc) if doc else 0},now)
+                    'historique_complet_au_utc':extrait,
+                    'verification_periodique':True,'ferrures_manquantes':ferrures},now)
                 horse_ok=not any(h.get(f) is None or str(h.get(f))=='' for f in ('nom','age_ans','sexe','gains_euros','ferrure'))
                 if not horse_ok:
                     issues.append({'course':code,'numero':str(number),'motif':'PROFIL_PMU_INCOMPLET'})
@@ -100,7 +115,7 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
                     'depart_utc': depart.isoformat(), 'premier_depart_utc': premiers_departs.get(c['code'], depart).isoformat(),
                     'motif_actualisation':reason,
                     'couverture_pmu':linked.get('couverture_derniere_sortie_pmu'),
-                    'historique_complet':bool(doc), 'hippodrome': c.get('hippodrome'),
+                    'historique_complet':complet, 'hippodrome': c.get('hippodrome'),
                     'priorite_metier': c.get('priorite_metier'),
                     'course_url':'https://www.geny.com/course/'+cid[5:]+'/partants-pronostics' if cid else ''})
     by_day={}

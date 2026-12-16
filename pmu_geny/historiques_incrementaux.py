@@ -166,19 +166,20 @@ def priorite_engagement(horse,now,*,manquant):
     return 0 if future else 1
 
 
-def course_geny_connue(cache,engagement,*,observation=None):
+def course_geny_connue(cache,engagement,*,observation=None,lire_archive=None):
     """Rapprocher un engagement à partir des seules preuves déjà sauvegardées."""
     cache=Path(cache)
+    lire_archive = lire if lire_archive is None else lire_archive
     match=re.fullmatch(r'(\d{4}-\d{2}-\d{2})_R(\d+)C(\d+)',engagement)
     if not match:return ''
     day=match[1];code='R'+match[2]+'C'+match[3]
-    course=lire(cache/'orchestration'/f'{day}.json').get('courses',{}).get(code,{})
-    cid=lire(cache/'orchestration/correspondances_geny.json').get(engagement) or course.get('identifiant_geny') or ''
+    course=lire_archive(cache/'orchestration'/f'{day}.json').get('courses',{}).get(code,{})
+    cid=lire_archive(cache/'orchestration/correspondances_geny.json').get(engagement) or course.get('identifiant_geny') or ''
     mapping=course.get('rapprochement_geny',{})
     if not cid and mapping.get('statut')=='CORRESPONDANCE_CONFIRMEE' and mapping.get('geny_id'):
         cid='GENY-'+str(mapping['geny_id'])
     if not cid:
-        index=lire(cache/'sources_geny'/f'index_{day}.json')
+        index=lire_archive(cache/'sources_geny'/f'index_{day}.json')
         if index.get('statut')=='OK':
             from .rapprochement_v20_6 import rapprocher
             decision=rapprocher({**course,'date':day,'num_reunion':int(match[2]),
