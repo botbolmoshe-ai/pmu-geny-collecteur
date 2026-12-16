@@ -5118,18 +5118,18 @@
     },
     "2653549": {
       "nom": "HIDALGO DES NOES",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "11",
       "engagement": "2026-12-16_R1C8",
       "vu_utc": "2026-12-16T11:05:59.758527+00:00",
       "id_pmu": "HIDALGO DES NOES-ROSINA DU PONT-OPIUM",
       "verification_periodique": true,
       "id": "2653549",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2653549",
         "nom": "Hidalgo des Noés",
-        "url_geny": "https://www.geny.com/cheval/2653549-hidalgo-des-noes/course/1698926",
+        "url_geny": "https://www.geny.com/cheval/2653549-hidalgo-des-noes",
         "preuve": "LIENS_COURSE_GENY",
         "nationalite_geny": "FR",
         "nom_pmu": "HIDALGO DES NOES"
@@ -5137,29 +5137,24 @@
       "rapprochement_geny": "NOM_EXACT_UNIQUE",
       "annee_naissance_pmu": 2017,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "depart_a_venir_utc": "2026-12-16T17:13:00+00:00",
       "premier_depart_reunion_utc": "2026-12-16T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-16T10:37:02.954016+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:154/155"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 155,
-        "nombre_extrait": 154,
-        "diagnostic": "resultats/incremental/2653549/1797417421828337945/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "adaf9d449f91f44264bdfc2a694e40907535af701ae56a9272b25fc491302615",
-          "capture_utc": "2026-12-16T10:37:02.774226+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-16T11:07:17.680221+00:00",
+      "derniere_verification_utc": "2026-12-16T11:07:17.680221+00:00",
+      "prochaine_verification_utc": "2026-12-17T11:07:17.680221+00:00",
+      "nombre_performances": 154,
+      "nombre_annonce_geny": 155,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-16T10:37:02.774226+00:00",
+        "empreinte": "adaf9d449f91f44264bdfc2a694e40907535af701ae56a9272b25fc491302615"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-11-18",
+      "format_structure_geny": true
     },
     "2653686": {
       "nom": "HYMNE DU GERS",
@@ -275010,14 +275005,14 @@
     }
   },
   "passage_utc": "2026-12-16T11:05:59.758527+00:00",
-  "maj_utc": "2026-12-16T11:07:12.590374+00:00",
+  "maj_utc": "2026-12-16T11:07:18.031800+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 1,
-    "captures_validees": 1,
+    "captures_validees": 2,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 5,
     "actualisations_en_attente": 5447
   },
@@ -275831,24 +275826,24 @@
   "sync_kpi_utc": "2026-12-16T10:40:31.090981+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-16T11:05:59.758527+00:00",
-    "controle_utc": "2026-12-16T11:07:12.590374+00:00",
+    "controle_utc": "2026-12-16T11:07:18.031800+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 1,
+    "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 12.81,
     "captures_incompletes_rejetees": 0,
-    "captures_avec_reserve": 1,
+    "captures_avec_reserve": 2,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 1,
+    "requetes_http_geny": 2,
     "requetes_geny_par_ressource": {
-      "document": 1
+      "document": 2
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 51.4,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 1.43,
+    "duree_acces_geny_secondes": 2.82,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 49.43,
+    "carrieres_validees_par_heure_cycle": 91.99,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -275877,7 +275872,7 @@
     "synchronisations_en_attente": 5,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-16T11:06:12.445623+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-16T11:07:17.680221+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
