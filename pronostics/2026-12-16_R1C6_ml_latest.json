@@ -1,16 +1,16 @@
 {
   "date": "2026-12-16",
   "course": "R1C6",
-  "calcul_utc": "2026-12-15T16:31:58.641959+00:00",
+  "calcul_utc": "2026-12-16T08:56:02.243869+00:00",
   "depart": "2026-12-16T17:01:00+01:00",
-  "donnees_observees_utc": "2026-12-15T16:31:54.961731+00:00",
-  "modele": "regression_logistique",
+  "donnees_observees_utc": "2026-12-16T08:55:32.295170+00:00",
+  "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-15T14:02:28.282440+00:00",
-  "dernier_label_entrainement_utc": "2026-12-15T14:01:26.822900+00:00",
-  "empreinte_modele": "5270bd1acfa29543f088d2c56b72e2f5c3b4ad998e47780cc52f865e43fe767b",
+  "entrainement_utc": "2026-12-15T18:48:36.377974+00:00",
+  "dernier_label_entrainement_utc": "2026-12-15T17:57:29.812721+00:00",
+  "empreinte_modele": "d153252175292eab7b491add7399f48b85227b1b5ee39f9de340769fd34da4a7",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -203,7 +203,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.15384615384615385,
-        "entraineur_score": null,
+        "entraineur_score": 0.3,
         "pmu_score_direct": 7.38,
         "age_ans": 5.0,
         "gains_euros": 63660.0,
@@ -296,8 +296,8 @@
         "sorties_geny_comparables_120j": 1,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.15789473684210525,
-        "entraineur_score": 0.3333333333333333,
+        "driver_score": 0.16666666666666666,
+        "entraineur_score": 0.2727272727272727,
         "pmu_score_direct": 5.56,
         "age_ans": 5.0,
         "gains_euros": 73175.0,
@@ -390,8 +390,8 @@
         "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.42857142857142855,
-        "entraineur_score": 0.2,
+        "driver_score": 0.46153846153846156,
+        "entraineur_score": null,
         "pmu_score_direct": 9.3,
         "age_ans": 5.0,
         "gains_euros": 73430.0,
@@ -482,7 +482,7 @@
         "sorties_geny_comparables_120j": 1,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.25,
+        "driver_score": 0.23529411764705882,
         "entraineur_score": null,
         "pmu_score_direct": 5.3,
         "age_ans": 5.0,
@@ -498,7 +498,7 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.3947,
         "recul_depart_m": 0,
-        "tandem_podium_lisse": 0.20833333333333334,
+        "tandem_podium_lisse": 0.19607843137254902,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 2.1001,
         "ferrures_historiques_comparees": 9,
@@ -576,7 +576,7 @@
         "sorties_geny_comparables_120j": 1,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.23529411764705882,
+        "driver_score": 0.17647058823529413,
         "entraineur_score": null,
         "pmu_score_direct": 9.36,
         "age_ans": 5.0,
@@ -639,7 +639,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2812252-luciano-royal",
-      "historique_extrait_utc": "2026-12-03T16:54:29.101681+00:00",
+      "historique_extrait_utc": "2026-12-16T06:24:22.367638+00:00",
       "intervenants_pmu": {
         "driver_score": "ACOLLETTE",
         "entraineur_score": "MMEILKUULMAN"
@@ -668,7 +668,7 @@
         "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.2,
+        "driver_score": 0.19047619047619047,
         "entraineur_score": null,
         "pmu_score_direct": 0.64,
         "age_ans": 5.0,
@@ -760,7 +760,7 @@
         "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.30434782608695654,
+        "driver_score": 0.32,
         "entraineur_score": 0.36363636363636365,
         "pmu_score_direct": 2.6,
         "age_ans": 5.0,
@@ -823,7 +823,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2815083-liouba-james",
-      "historique_extrait_utc": "2026-12-04T18:37:00.915816+00:00",
+      "historique_extrait_utc": "2026-12-16T06:25:19.710725+00:00",
       "intervenants_pmu": {
         "driver_score": "BROCHARD",
         "entraineur_score": "RCOPPENS"
@@ -831,15 +831,15 @@
       "driver_pmu_libelle": "B. ROCHARD",
       "score_direct_pmu": 4.22,
       "features": {
-        "courses_30j": 2,
-        "courses_60j": 2,
-        "courses_120j": 3,
+        "courses_30j": 3,
+        "courses_60j": 3,
+        "courses_120j": 4,
         "podiums_30j": 0.0,
-        "podiums_120j": 0.33333,
+        "podiums_120j": 0.25,
         "victoires_120j": 0,
-        "disqualifications_120j": 1,
-        "score_forme": 1.26667,
-        "forme_30j": 0.65,
+        "disqualifications_120j": 2,
+        "score_forme": 0.95,
+        "forme_30j": 0.43333,
         "forme_ancien": 2.5,
         "jours_repos": 12,
         "distance_m": 2175.0,
@@ -852,7 +852,7 @@
         "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.47619047619047616,
+        "driver_score": 0.5,
         "entraineur_score": null,
         "pmu_score_direct": 4.22,
         "age_ans": 5.0,
@@ -868,11 +868,10 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.4695,
         "recul_depart_m": 0,
-        "forme_ferrure_neutre": 2.4147,
-        "ferrures_historiques_comparees": 9,
-        "forme_ferrure_moderee": 2.4032,
-        "forme_ferrure_actuelle": 2.3902,
-        "disqualifications_120j_documentees": 1,
+        "forme_ferrure_neutre": 2.2994,
+        "ferrures_historiques_comparees": 10,
+        "forme_ferrure_moderee": 2.307,
+        "forme_ferrure_actuelle": 2.3097,
         "aptitude_hippodrome_normalisee": 0.5,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
@@ -944,7 +943,7 @@
         "sorties_geny_comparables_120j": 1,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.391304347826087,
+        "driver_score": 0.375,
         "entraineur_score": null,
         "pmu_score_direct": 5.0,
         "age_ans": 5.0,
@@ -960,7 +959,7 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 5.0,
         "recul_depart_m": 0,
-        "tandem_podium_lisse": 0.49275362318840576,
+        "tandem_podium_lisse": 0.4791666666666667,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 3.0769,
         "ferrures_historiques_comparees": 2,
@@ -1011,7 +1010,7 @@
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2801861-loyal-friend",
-      "historique_extrait_utc": "2026-12-08T06:31:11.912357+00:00",
+      "historique_extrait_utc": "2026-12-16T06:23:53.796926+00:00",
       "intervenants_pmu": {
         "driver_score": "MMETMATHIASMAISONNETTE",
         "entraineur_score": "YHENRY"
@@ -1103,7 +1102,7 @@
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2813982-l-amour",
-      "historique_extrait_utc": "2026-12-06T17:32:01.948412+00:00",
+      "historique_extrait_utc": "2026-12-16T06:24:51.176117+00:00",
       "intervenants_pmu": {
         "driver_score": "AABRIVARD",
         "entraineur_score": "NBAZIRE"
@@ -1132,8 +1131,8 @@
         "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.2608695652173913,
-        "entraineur_score": 0.2631578947368421,
+        "driver_score": 0.28,
+        "entraineur_score": 0.23809523809523808,
         "pmu_score_direct": 7.0,
         "age_ans": 5.0,
         "gains_euros": 84045.0,
@@ -1218,7 +1217,7 @@
         "sorties_geny_comparables_120j": 1,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3333333333333333,
+        "driver_score": 0.3,
         "entraineur_score": null,
         "pmu_score_direct": 0.88,
         "age_ans": 5.0,
@@ -1270,19 +1269,19 @@
       "numero": 9,
       "nom": "L'IDEALISTE",
       "cheval_id": "2834235",
-      "score_non_calibre": 0.87286
+      "score_non_calibre": 0.58802
     },
     {
-      "numero": 2,
-      "nom": "LEDORIKA",
-      "cheval_id": "2814468",
-      "score_non_calibre": 0.78116
+      "numero": 10,
+      "nom": "LOYAL FRIEND",
+      "cheval_id": "2801861",
+      "score_non_calibre": 0.43741
     },
     {
-      "numero": 4,
-      "nom": "LADY DE GREZ",
-      "cheval_id": "2782615",
-      "score_non_calibre": 0.77074
+      "numero": 1,
+      "nom": "LISA MI FOR CLARA",
+      "cheval_id": "2837750",
+      "score_non_calibre": 0.4216
     }
   ],
   "classement_complet": [
@@ -1290,73 +1289,73 @@
       "numero": 9,
       "nom": "L'IDEALISTE",
       "cheval_id": "2834235",
-      "score_non_calibre": 0.87286
-    },
-    {
-      "numero": 2,
-      "nom": "LEDORIKA",
-      "cheval_id": "2814468",
-      "score_non_calibre": 0.78116
-    },
-    {
-      "numero": 4,
-      "nom": "LADY DE GREZ",
-      "cheval_id": "2782615",
-      "score_non_calibre": 0.77074
-    },
-    {
-      "numero": 5,
-      "nom": "LE VENT DU HOULET",
-      "cheval_id": "2816215",
-      "score_non_calibre": 0.76646
-    },
-    {
-      "numero": 8,
-      "nom": "LIOUBA JAMES",
-      "cheval_id": "2815083",
-      "score_non_calibre": 0.75565
-    },
-    {
-      "numero": 7,
-      "nom": "LAVALLOISE GIRL",
-      "cheval_id": "2794701",
-      "score_non_calibre": 0.72558
-    },
-    {
-      "numero": 3,
-      "nom": "LOU DU DERBY",
-      "cheval_id": "2796474",
-      "score_non_calibre": 0.70052
-    },
-    {
-      "numero": 1,
-      "nom": "LISA MI FOR CLARA",
-      "cheval_id": "2837750",
-      "score_non_calibre": 0.65102
-    },
-    {
-      "numero": 12,
-      "nom": "LOVELY JENILOU",
-      "cheval_id": "2802343",
-      "score_non_calibre": 0.59837
-    },
-    {
-      "numero": 11,
-      "nom": "L'AMOUR",
-      "cheval_id": "2813982",
-      "score_non_calibre": 0.56948
+      "score_non_calibre": 0.58802
     },
     {
       "numero": 10,
       "nom": "LOYAL FRIEND",
       "cheval_id": "2801861",
-      "score_non_calibre": 0.53099
+      "score_non_calibre": 0.43741
+    },
+    {
+      "numero": 1,
+      "nom": "LISA MI FOR CLARA",
+      "cheval_id": "2837750",
+      "score_non_calibre": 0.4216
+    },
+    {
+      "numero": 7,
+      "nom": "LAVALLOISE GIRL",
+      "cheval_id": "2794701",
+      "score_non_calibre": 0.33218
+    },
+    {
+      "numero": 5,
+      "nom": "LE VENT DU HOULET",
+      "cheval_id": "2816215",
+      "score_non_calibre": 0.31285
+    },
+    {
+      "numero": 8,
+      "nom": "LIOUBA JAMES",
+      "cheval_id": "2815083",
+      "score_non_calibre": 0.26434
+    },
+    {
+      "numero": 3,
+      "nom": "LOU DU DERBY",
+      "cheval_id": "2796474",
+      "score_non_calibre": 0.25205
+    },
+    {
+      "numero": 2,
+      "nom": "LEDORIKA",
+      "cheval_id": "2814468",
+      "score_non_calibre": 0.23664
+    },
+    {
+      "numero": 4,
+      "nom": "LADY DE GREZ",
+      "cheval_id": "2782615",
+      "score_non_calibre": 0.23356
+    },
+    {
+      "numero": 11,
+      "nom": "L'AMOUR",
+      "cheval_id": "2813982",
+      "score_non_calibre": 0.22404
+    },
+    {
+      "numero": 12,
+      "nom": "LOVELY JENILOU",
+      "cheval_id": "2802343",
+      "score_non_calibre": 0.21216
     },
     {
       "numero": 6,
       "nom": "LUCIANO ROYAL",
       "cheval_id": "2812252",
-      "score_non_calibre": 0.46081
+      "score_non_calibre": 0.13695
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."
