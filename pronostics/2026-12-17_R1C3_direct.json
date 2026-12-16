@@ -3,8 +3,8 @@
   "course": "R1C3",
   "depart": "2026-12-17T15:05:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-15T18:06:21.150964+00:00",
-  "avis_observes_utc": "2026-12-15T18:06:21.431181+00:00",
+  "donnees_observees_utc": "2026-12-16T05:01:35.624511+00:00",
+  "avis_observes_utc": "2026-12-16T05:01:35.794147+00:00",
   "version_moteur": "direct-v34-secours-pmu",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -28,32 +28,6 @@
       },
       "source_forme": "PMU_MUSIQUE_SEULE",
       "forme_pmu_direct": 5.0,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
-      "musique_exploitable": 1,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
-    },
-    {
-      "numero": 11,
-      "nom": "OHLALA JALMA",
-      "score_direct": 3.5,
-      "score_direct_sans_avis": 3.5,
-      "avis_direct": {
-        "sources": [
-          "PMU"
-        ],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU_MUSIQUE_SEULE",
-      "forme_pmu_direct": 3.5,
       "forme_geny_direct": null,
       "poids_geny_direct": 0.0,
       "qualite_score": "PMU_NON_CONTEXTUALISE",
@@ -90,6 +64,32 @@
       "ferrures_historiques_comparees": 1,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2906109"
+    },
+    {
+      "numero": 11,
+      "nom": "OHLALA JALMA",
+      "score_direct": 2.8955,
+      "score_direct_sans_avis": 2.8955,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 3.5,
+      "forme_geny_direct": 2.1567,
+      "poids_geny_direct": 0.45,
+      "qualite_score": "CONTEXTE_PARTIEL",
+      "musique_exploitable": 1,
+      "historique_exploitable": 1,
+      "distance_proche": 0,
+      "comparabilite_moyenne": 0.175,
+      "ferrures_historiques_comparees": 1,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2905289"
     },
     {
       "numero": 5,
@@ -328,32 +328,6 @@
       "identifiant_historique": null
     },
     {
-      "numero": 11,
-      "nom": "OHLALA JALMA",
-      "score_direct": 3.5,
-      "score_direct_sans_avis": 3.5,
-      "avis_direct": {
-        "sources": [
-          "PMU"
-        ],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU_MUSIQUE_SEULE",
-      "forme_pmu_direct": 3.5,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
-      "musique_exploitable": 1,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
-    },
-    {
       "numero": 2,
       "nom": "OCCA D'OCCAGNES",
       "score_direct": 3.0045,
@@ -378,6 +352,32 @@
       "ferrures_historiques_comparees": 1,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2906109"
+    },
+    {
+      "numero": 11,
+      "nom": "OHLALA JALMA",
+      "score_direct": 2.8955,
+      "score_direct_sans_avis": 2.8955,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 3.5,
+      "forme_geny_direct": 2.1567,
+      "poids_geny_direct": 0.45,
+      "qualite_score": "CONTEXTE_PARTIEL",
+      "musique_exploitable": 1,
+      "historique_exploitable": 1,
+      "distance_proche": 0,
+      "comparabilite_moyenne": 0.175,
+      "ferrures_historiques_comparees": 1,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2905289"
     }
   ],
   "note": "Direct heuristique: musique PMU et historiques Geny anterieurs ponderes par discipline, distance, hippodrome, ferrure documentee et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Scores non calibres; facteurs manquants explicites.",
@@ -395,7 +395,7 @@
       "gains_carriere_euros": 7745.0,
       "age_ans": 2,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T18:06:21.150964+00:00",
+      "calcule_sur_releve_utc": "2026-12-16T05:01:35.624511+00:00",
       "sorties_verifiees": 2,
       "sorties_observees": 2,
       "fenetre_crack_jours": 1095,
@@ -411,7 +411,7 @@
       "historique_extrait_utc": "2026-12-02T22:16:05.522393+00:00",
       "source_historique": "https://www.geny.com/cheval/2907563-olbia-speed",
       "identifiant_historique": "2907563",
-      "calcul_utc": "2026-12-15T18:06:22.410363+00:00"
+      "calcul_utc": "2026-12-16T05:01:36.995169+00:00"
     },
     "2": {
       "nom": "OCCA D'OCCAGNES",
@@ -425,7 +425,7 @@
       "gains_carriere_euros": 6745.0,
       "age_ans": 2,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T18:06:21.150964+00:00",
+      "calcule_sur_releve_utc": "2026-12-16T05:01:35.624511+00:00",
       "sorties_verifiees": 1,
       "sorties_observees": 1,
       "fenetre_crack_jours": 1095,
@@ -441,7 +441,7 @@
       "historique_extrait_utc": "2026-12-05T07:26:04.295659+00:00",
       "source_historique": "https://www.geny.com/cheval/2906109-occa-d-occagnes",
       "identifiant_historique": "2906109",
-      "calcul_utc": "2026-12-15T18:06:22.410363+00:00"
+      "calcul_utc": "2026-12-16T05:01:36.995169+00:00"
     },
     "3": {
       "nom": "ONE TWELVE",
@@ -455,12 +455,12 @@
       "gains_carriere_euros": 5465.0,
       "age_ans": 2,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T18:06:21.150964+00:00",
+      "calcule_sur_releve_utc": "2026-12-16T05:01:35.624511+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-15T18:06:22.410363+00:00"
+      "calcul_utc": "2026-12-16T05:01:36.995169+00:00"
     },
     "4": {
       "nom": "ORFEE DANEPIERRE",
@@ -474,7 +474,7 @@
       "gains_carriere_euros": 13080.0,
       "age_ans": 2,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T18:06:21.150964+00:00",
+      "calcule_sur_releve_utc": "2026-12-16T05:01:35.624511+00:00",
       "sorties_verifiees": 4,
       "sorties_observees": 4,
       "fenetre_crack_jours": 1095,
@@ -490,7 +490,7 @@
       "historique_extrait_utc": "2026-12-09T07:06:35.430460+00:00",
       "source_historique": "https://www.geny.com/cheval/2896227-orfee-danepierre",
       "identifiant_historique": "2896227",
-      "calcul_utc": "2026-12-15T18:06:22.410363+00:00"
+      "calcul_utc": "2026-12-16T05:01:36.995169+00:00"
     },
     "5": {
       "nom": "OSMOSE TURGOT",
@@ -504,7 +504,7 @@
       "gains_carriere_euros": 4035.0,
       "age_ans": 2,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T18:06:21.150964+00:00",
+      "calcule_sur_releve_utc": "2026-12-16T05:01:35.624511+00:00",
       "sorties_verifiees": 1,
       "sorties_observees": 1,
       "fenetre_crack_jours": 1095,
@@ -520,7 +520,7 @@
       "historique_extrait_utc": "2026-12-02T22:16:42.833222+00:00",
       "source_historique": "https://www.geny.com/cheval/2907600-osmose-turgot",
       "identifiant_historique": "2907600",
-      "calcul_utc": "2026-12-15T18:06:22.410363+00:00"
+      "calcul_utc": "2026-12-16T05:01:36.995169+00:00"
     },
     "6": {
       "nom": "ODYSSEE DE MAI",
@@ -534,7 +534,7 @@
       "gains_carriere_euros": 11800.0,
       "age_ans": 2,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T18:06:21.150964+00:00",
+      "calcule_sur_releve_utc": "2026-12-16T05:01:35.624511+00:00",
       "sorties_verifiees": 4,
       "sorties_observees": 4,
       "fenetre_crack_jours": 1095,
@@ -550,7 +550,7 @@
       "historique_extrait_utc": "2026-12-04T03:55:00.015122+00:00",
       "source_historique": "https://www.geny.com/cheval/2899353-odyssee-de-mai",
       "identifiant_historique": "2899353",
-      "calcul_utc": "2026-12-15T18:06:22.410363+00:00"
+      "calcul_utc": "2026-12-16T05:01:36.995169+00:00"
     },
     "7": {
       "nom": "OLALA KERRIVOAL",
@@ -564,7 +564,7 @@
       "gains_carriere_euros": 4750.0,
       "age_ans": 2,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T18:06:21.150964+00:00",
+      "calcule_sur_releve_utc": "2026-12-16T05:01:35.624511+00:00",
       "sorties_verifiees": 2,
       "sorties_observees": 2,
       "fenetre_crack_jours": 1095,
@@ -580,7 +580,7 @@
       "historique_extrait_utc": "2026-12-09T07:08:27.154828+00:00",
       "source_historique": "https://www.geny.com/cheval/2905327-olala-kerrivoal",
       "identifiant_historique": "2905327",
-      "calcul_utc": "2026-12-15T18:06:22.410363+00:00"
+      "calcul_utc": "2026-12-16T05:01:36.995169+00:00"
     },
     "8": {
       "nom": "O'CLOCK",
@@ -594,12 +594,12 @@
       "gains_carriere_euros": 5625.0,
       "age_ans": 2,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T18:06:21.150964+00:00",
+      "calcule_sur_releve_utc": "2026-12-16T05:01:35.624511+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-15T18:06:22.410363+00:00"
+      "calcul_utc": "2026-12-16T05:01:36.995169+00:00"
     },
     "9": {
       "nom": "ONE MORE LIFE",
@@ -613,12 +613,12 @@
       "gains_carriere_euros": 10060.0,
       "age_ans": 2,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T18:06:21.150964+00:00",
+      "calcule_sur_releve_utc": "2026-12-16T05:01:35.624511+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-15T18:06:22.410363+00:00"
+      "calcul_utc": "2026-12-16T05:01:36.995169+00:00"
     },
     "10": {
       "nom": "OVERDOSE BOND",
@@ -632,12 +632,12 @@
       "gains_carriere_euros": 900.0,
       "age_ans": 2,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T18:06:21.150964+00:00",
+      "calcule_sur_releve_utc": "2026-12-16T05:01:35.624511+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-15T18:06:22.410363+00:00"
+      "calcul_utc": "2026-12-16T05:01:36.995169+00:00"
     },
     "11": {
       "nom": "OHLALA JALMA",
@@ -646,25 +646,36 @@
       "est_haut_potentiel": null,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": "Historique pré-départ vérifié indisponible",
-      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
+      "motif_crack": "Au moins six sorties récentes avec résultat interprétable sont requises",
+      "motif_haut_potentiel": "Au moins six sorties récentes avec résultat interprétable sont requises",
       "gains_carriere_euros": 3375.0,
       "age_ans": 2,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-15T18:06:21.150964+00:00",
-      "sorties_verifiees": 0,
-      "sorties_observees": 0,
+      "calcule_sur_releve_utc": "2026-12-16T05:01:35.624511+00:00",
+      "sorties_verifiees": 1,
+      "sorties_observees": 1,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-15T18:06:22.410363+00:00"
+      "jours_depuis_derniere_sortie": 12,
+      "rentree_apres_pause": false,
+      "performeur_regulier": false,
+      "specialiste_grands_rendez_vous": false,
+      "bilan_regularite": "0 victoires, 1 podiums / 1 sorties interprétables (730 j)",
+      "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
+      "bilan_disqualifications": "0/1 sorties documentées (1095 j)",
+      "profondeur_observee_jours": 12,
+      "historique_extrait_utc": "2026-12-15T21:11:23.667004+00:00",
+      "source_historique": "https://www.geny.com/cheval/2905289-ohlala-jalma",
+      "identifiant_historique": "2905289",
+      "calcul_utc": "2026-12-16T05:01:36.995169+00:00"
     }
   },
   "candidat_depart": {
     "poids": 0.1,
     "top3": [
       8,
-      11,
-      2
+      2,
+      11
     ],
     "partants_avec_forme_meme_depart": 2
   },
@@ -672,8 +683,8 @@
     "version": "geny-contexte-v2",
     "top3": [
       8,
-      11,
-      2
+      2,
+      11
     ],
     "partants_avec_signaux": 2
   },
@@ -684,11 +695,11 @@
       "ZEturf": 0
     },
     "pmu_musique": 11,
-    "geny_historique": 6,
-    "pmu_seul": 5,
+    "geny_historique": 7,
+    "pmu_seul": 4,
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-15T18:06:22.410363+00:00",
+  "calcul_utc": "2026-12-16T05:01:36.995169+00:00",
   "premier_calcul_utc": "2026-12-15T11:16:36.170953+00:00"
 }

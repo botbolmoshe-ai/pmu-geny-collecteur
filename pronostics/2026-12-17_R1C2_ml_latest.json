@@ -1,16 +1,16 @@
 {
   "date": "2026-12-17",
   "course": "R1C2",
-  "calcul_utc": "2026-12-15T18:06:20.951646+00:00",
+  "calcul_utc": "2026-12-16T05:01:34.213482+00:00",
   "depart": "2026-12-17T14:30:00+01:00",
-  "donnees_observees_utc": "2026-12-15T18:06:18.437809+00:00",
-  "modele": "regression_logistique",
+  "donnees_observees_utc": "2026-12-16T05:01:31.441171+00:00",
+  "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-15T17:58:46.494757+00:00",
+  "entrainement_utc": "2026-12-15T18:48:36.377974+00:00",
   "dernier_label_entrainement_utc": "2026-12-15T17:57:29.812721+00:00",
-  "empreinte_modele": "a2d56610c3eccb43f6acf6cb458747c2175072ff5fccfb32bf140d655b11e04c",
+  "empreinte_modele": "d153252175292eab7b491add7399f48b85227b1b5ee39f9de340769fd34da4a7",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -384,7 +384,7 @@
         "nb_partants": 15.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.29411764705882354,
+        "driver_score": 0.25,
         "entraineur_score": null,
         "pmu_score_direct": 5.58,
         "age_ans": 6.0,
@@ -470,8 +470,8 @@
         "sorties_geny_comparables_120j": 1,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.1875,
-        "entraineur_score": 0.2916666666666667,
+        "driver_score": 0.14285714285714285,
+        "entraineur_score": 0.2727272727272727,
         "pmu_score_direct": 11.04,
         "age_ans": 7.0,
         "gains_euros": 121065.0,
@@ -564,7 +564,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.34375,
-        "entraineur_score": 0.3157894736842105,
+        "entraineur_score": 0.3333333333333333,
         "pmu_score_direct": 12.1,
         "age_ans": 6.0,
         "gains_euros": 131320.0,
@@ -654,7 +654,7 @@
         "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3333333333333333,
+        "driver_score": 0.38461538461538464,
         "entraineur_score": null,
         "pmu_score_direct": 11.34,
         "age_ans": 6.0,
@@ -922,8 +922,8 @@
         "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.35714285714285715,
-        "entraineur_score": 0.3157894736842105,
+        "driver_score": 0.3,
+        "entraineur_score": 0.3333333333333333,
         "pmu_score_direct": 7.06,
         "age_ans": 7.0,
         "gains_euros": 145950.0,
@@ -1283,7 +1283,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.375,
-        "entraineur_score": 0.2916666666666667,
+        "entraineur_score": 0.2727272727272727,
         "pmu_score_direct": 0.64,
         "age_ans": 6.0,
         "gains_euros": 155250.0,
@@ -1512,19 +1512,19 @@
       "numero": 12,
       "nom": "KANSAS QUESNOT",
       "cheval_id": "2768312",
-      "score_non_calibre": 0.7921
-    },
-    {
-      "numero": 5,
-      "nom": "KEPHYR D'ESTE",
-      "cheval_id": "2779707",
-      "score_non_calibre": 0.78573
+      "score_non_calibre": 0.47918
     },
     {
       "numero": 8,
       "nom": "KALIMERO JASMA",
       "cheval_id": "",
-      "score_non_calibre": 0.68948
+      "score_non_calibre": 0.38798
+    },
+    {
+      "numero": 3,
+      "nom": "KHEOPS DORE",
+      "cheval_id": "",
+      "score_non_calibre": 0.36463
     }
   ],
   "classement_complet": [
@@ -1532,91 +1532,91 @@
       "numero": 12,
       "nom": "KANSAS QUESNOT",
       "cheval_id": "2768312",
-      "score_non_calibre": 0.7921
-    },
-    {
-      "numero": 5,
-      "nom": "KEPHYR D'ESTE",
-      "cheval_id": "2779707",
-      "score_non_calibre": 0.78573
+      "score_non_calibre": 0.47918
     },
     {
       "numero": 8,
       "nom": "KALIMERO JASMA",
       "cheval_id": "",
-      "score_non_calibre": 0.68948
+      "score_non_calibre": 0.38798
     },
     {
       "numero": 3,
       "nom": "KHEOPS DORE",
       "cheval_id": "",
-      "score_non_calibre": 0.67309
-    },
-    {
-      "numero": 6,
-      "nom": "KAIROUAN GLAM",
-      "cheval_id": "2769008",
-      "score_non_calibre": 0.65857
-    },
-    {
-      "numero": 4,
-      "nom": "JOISO POKER PRO",
-      "cheval_id": "2710894",
-      "score_non_calibre": 0.6399
-    },
-    {
-      "numero": 11,
-      "nom": "JAMAIQUE DAIRPET",
-      "cheval_id": "2735421",
-      "score_non_calibre": 0.5705
-    },
-    {
-      "numero": 13,
-      "nom": "KARNA DES BAULTS",
-      "cheval_id": "2796132",
-      "score_non_calibre": 0.54942
-    },
-    {
-      "numero": 15,
-      "nom": "KELVALSE CASTELETS",
-      "cheval_id": "2759646",
-      "score_non_calibre": 0.53122
+      "score_non_calibre": 0.36463
     },
     {
       "numero": 2,
       "nom": "KOREA",
       "cheval_id": "2802383",
-      "score_non_calibre": 0.51015
+      "score_non_calibre": 0.30691
+    },
+    {
+      "numero": 5,
+      "nom": "KEPHYR D'ESTE",
+      "cheval_id": "2779707",
+      "score_non_calibre": 0.30275
+    },
+    {
+      "numero": 15,
+      "nom": "KELVALSE CASTELETS",
+      "cheval_id": "2759646",
+      "score_non_calibre": 0.27559
     },
     {
       "numero": 1,
       "nom": "KIRIKOU DU DROPT",
       "cheval_id": "2806372",
-      "score_non_calibre": 0.50206
+      "score_non_calibre": 0.26307
     },
     {
-      "numero": 7,
-      "nom": "JOPLIN DES CROUAS",
-      "cheval_id": "2739056",
-      "score_non_calibre": 0.49204
+      "numero": 11,
+      "nom": "JAMAIQUE DAIRPET",
+      "cheval_id": "2735421",
+      "score_non_calibre": 0.26228
     },
     {
       "numero": 10,
       "nom": "JINA FOUTEAU",
       "cheval_id": "",
-      "score_non_calibre": 0.48175
-    },
-    {
-      "numero": 9,
-      "nom": "JACANA DE BLARY",
-      "cheval_id": "2728743",
-      "score_non_calibre": 0.46519
+      "score_non_calibre": 0.23784
     },
     {
       "numero": 14,
       "nom": "KISS ME SIMON",
       "cheval_id": "",
-      "score_non_calibre": 0.42455
+      "score_non_calibre": 0.23517
+    },
+    {
+      "numero": 9,
+      "nom": "JACANA DE BLARY",
+      "cheval_id": "2728743",
+      "score_non_calibre": 0.22686
+    },
+    {
+      "numero": 6,
+      "nom": "KAIROUAN GLAM",
+      "cheval_id": "2769008",
+      "score_non_calibre": 0.21893
+    },
+    {
+      "numero": 13,
+      "nom": "KARNA DES BAULTS",
+      "cheval_id": "2796132",
+      "score_non_calibre": 0.1856
+    },
+    {
+      "numero": 4,
+      "nom": "JOISO POKER PRO",
+      "cheval_id": "2710894",
+      "score_non_calibre": 0.14681
+    },
+    {
+      "numero": 7,
+      "nom": "JOPLIN DES CROUAS",
+      "cheval_id": "2739056",
+      "score_non_calibre": 0.14325
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."

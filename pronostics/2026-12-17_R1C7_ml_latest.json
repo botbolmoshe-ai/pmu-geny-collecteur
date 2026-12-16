@@ -1,16 +1,16 @@
 {
   "date": "2026-12-17",
   "course": "R1C7",
-  "calcul_utc": "2026-12-15T18:06:34.900304+00:00",
+  "calcul_utc": "2026-12-16T05:01:55.389982+00:00",
   "depart": "2026-12-17T17:25:00+01:00",
-  "donnees_observees_utc": "2026-12-15T18:06:32.437445+00:00",
-  "modele": "regression_logistique",
+  "donnees_observees_utc": "2026-12-16T05:01:52.630564+00:00",
+  "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-15T17:58:46.494757+00:00",
+  "entrainement_utc": "2026-12-15T18:48:36.377974+00:00",
   "dernier_label_entrainement_utc": "2026-12-15T17:57:29.812721+00:00",
-  "empreinte_modele": "a2d56610c3eccb43f6acf6cb458747c2175072ff5fccfb32bf140d655b11e04c",
+  "empreinte_modele": "d153252175292eab7b491add7399f48b85227b1b5ee39f9de340769fd34da4a7",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -100,7 +100,7 @@
     "nb_partants": 13,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
-    "driver_score": 13,
+    "driver_score": 12,
     "entraineur_score": 10,
     "pmu_score_direct": 13,
     "age_ans": 13,
@@ -200,7 +200,7 @@
         "sorties_geny_comparables_120j": 4,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3247863247863248,
+        "driver_score": 0.31896551724137934,
         "entraineur_score": 0.30434782608695654,
         "pmu_score_direct": 2.24,
         "age_ans": 8.0,
@@ -218,7 +218,7 @@
         "est_crack": 0,
         "est_haut_potentiel": 0,
         "recul_depart_m": 0,
-        "tandem_podium_lisse": 0.2706552706552707,
+        "tandem_podium_lisse": 0.26580459770114945,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.0227,
         "ferrures_historiques_comparees": 10,
@@ -300,7 +300,7 @@
         "sorties_geny_comparables_120j": 5,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3048780487804878,
+        "driver_score": 0.31645569620253167,
         "entraineur_score": null,
         "pmu_score_direct": 9.26,
         "age_ans": 7.0,
@@ -397,7 +397,7 @@
         "nb_partants": 13.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.21052631578947367,
+        "driver_score": 0.21505376344086022,
         "entraineur_score": null,
         "pmu_score_direct": 9.06,
         "age_ans": 8.0,
@@ -563,7 +563,7 @@
         "sorties_geny_comparables_120j": 4,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.19298245614035087,
+        "driver_score": 0.18867924528301888,
         "entraineur_score": 0.1,
         "pmu_score_direct": 3.74,
         "age_ans": 8.0,
@@ -762,8 +762,8 @@
         "sorties_geny_comparables_120j": 5,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.26666666666666666,
-        "entraineur_score": 0.12,
+        "driver_score": null,
+        "entraineur_score": 0.125,
         "pmu_score_direct": 0.0,
         "age_ans": 9.0,
         "gains_euros": 268215.0,
@@ -863,7 +863,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.4827586206896552,
-        "entraineur_score": 0.5961538461538461,
+        "entraineur_score": 0.5957446808510638,
         "pmu_score_direct": 5.7,
         "age_ans": 7.0,
         "gains_euros": 283770.0,
@@ -963,7 +963,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.3,
-        "entraineur_score": 0.4230769230769231,
+        "entraineur_score": 0.4117647058823529,
         "pmu_score_direct": 9.34,
         "age_ans": 7.0,
         "gains_euros": 285470.0,
@@ -1059,7 +1059,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.13114754098360656,
-        "entraineur_score": 0.17647058823529413,
+        "entraineur_score": 0.15384615384615385,
         "pmu_score_direct": 4.82,
         "age_ans": 7.0,
         "gains_euros": 291620.0,
@@ -1163,7 +1163,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.42735042735042733,
-        "entraineur_score": 0.4,
+        "entraineur_score": 0.3076923076923077,
         "pmu_score_direct": 5.54,
         "age_ans": 9.0,
         "gains_euros": 295555.0,
@@ -1247,7 +1247,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2736842105263158,
-        "entraineur_score": 0.17647058823529413,
+        "entraineur_score": 0.1875,
         "pmu_score_direct": 0.0,
         "age_ans": 7.0,
         "gains_euros": 298050.0,
@@ -1347,7 +1347,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.1839080459770115,
-        "entraineur_score": 0.25,
+        "entraineur_score": 0.26666666666666666,
         "pmu_score_direct": 4.54,
         "age_ans": 8.0,
         "gains_euros": 300575.0,
@@ -1406,102 +1406,102 @@
   ],
   "top3": [
     {
-      "numero": 11,
-      "nom": "HARMONY LA NUIT",
-      "cheval_id": "",
-      "score_non_calibre": 0.736
-    },
-    {
-      "numero": 7,
-      "nom": "HAPPY DANOVER",
-      "cheval_id": "2690281",
-      "score_non_calibre": 0.73214
-    },
-    {
-      "numero": 3,
-      "nom": "ISKO D'IQUAINE",
-      "cheval_id": "",
-      "score_non_calibre": 0.70136
-    }
-  ],
-  "classement_complet": [
-    {
-      "numero": 11,
-      "nom": "HARMONY LA NUIT",
-      "cheval_id": "",
-      "score_non_calibre": 0.736
-    },
-    {
-      "numero": 7,
-      "nom": "HAPPY DANOVER",
-      "cheval_id": "2690281",
-      "score_non_calibre": 0.73214
-    },
-    {
-      "numero": 3,
-      "nom": "ISKO D'IQUAINE",
-      "cheval_id": "",
-      "score_non_calibre": 0.70136
-    },
-    {
-      "numero": 1,
-      "nom": "INTERIM BOY",
-      "cheval_id": "2728838",
-      "score_non_calibre": 0.62968
-    },
-    {
       "numero": 8,
       "nom": "JACK DES ASS",
       "cheval_id": "2713967",
-      "score_non_calibre": 0.62754
-    },
-    {
-      "numero": 4,
-      "nom": "ISEA DU QUENNE",
-      "cheval_id": "",
-      "score_non_calibre": 0.60265
-    },
-    {
-      "numero": 5,
-      "nom": "IVON DE LA MONERIE",
-      "cheval_id": "2690523",
-      "score_non_calibre": 0.44542
-    },
-    {
-      "numero": 6,
-      "nom": "JASMIN VIVANCIERE",
-      "cheval_id": "2729847",
-      "score_non_calibre": 0.35288
-    },
-    {
-      "numero": 13,
-      "nom": "INHERIT",
-      "cheval_id": "2697533",
-      "score_non_calibre": 0.23039
+      "score_non_calibre": 0.70637
     },
     {
       "numero": 9,
       "nom": "JERENAL D'HAMELINE",
       "cheval_id": "2743787",
-      "score_non_calibre": 0.13548
-    },
-    {
-      "numero": 12,
-      "nom": "JOJO TOONS",
-      "cheval_id": "2741169",
-      "score_non_calibre": 0.1165
+      "score_non_calibre": 0.58835
     },
     {
       "numero": 10,
       "nom": "JASMINE DE VAU",
       "cheval_id": "2734875",
-      "score_non_calibre": 0.03118
+      "score_non_calibre": 0.5131
+    }
+  ],
+  "classement_complet": [
+    {
+      "numero": 8,
+      "nom": "JACK DES ASS",
+      "cheval_id": "2713967",
+      "score_non_calibre": 0.70637
+    },
+    {
+      "numero": 9,
+      "nom": "JERENAL D'HAMELINE",
+      "cheval_id": "2743787",
+      "score_non_calibre": 0.58835
+    },
+    {
+      "numero": 10,
+      "nom": "JASMINE DE VAU",
+      "cheval_id": "2734875",
+      "score_non_calibre": 0.5131
     },
     {
       "numero": 2,
       "nom": "J'ADORE CELESTE",
       "cheval_id": "2750989",
-      "score_non_calibre": 0.00269
+      "score_non_calibre": 0.37427
+    },
+    {
+      "numero": 11,
+      "nom": "HARMONY LA NUIT",
+      "cheval_id": "",
+      "score_non_calibre": 0.34039
+    },
+    {
+      "numero": 3,
+      "nom": "ISKO D'IQUAINE",
+      "cheval_id": "",
+      "score_non_calibre": 0.33644
+    },
+    {
+      "numero": 4,
+      "nom": "ISEA DU QUENNE",
+      "cheval_id": "",
+      "score_non_calibre": 0.25648
+    },
+    {
+      "numero": 12,
+      "nom": "JOJO TOONS",
+      "cheval_id": "2741169",
+      "score_non_calibre": 0.21274
+    },
+    {
+      "numero": 1,
+      "nom": "INTERIM BOY",
+      "cheval_id": "2728838",
+      "score_non_calibre": 0.19734
+    },
+    {
+      "numero": 13,
+      "nom": "INHERIT",
+      "cheval_id": "2697533",
+      "score_non_calibre": 0.16596
+    },
+    {
+      "numero": 5,
+      "nom": "IVON DE LA MONERIE",
+      "cheval_id": "2690523",
+      "score_non_calibre": 0.13122
+    },
+    {
+      "numero": 6,
+      "nom": "JASMIN VIVANCIERE",
+      "cheval_id": "2729847",
+      "score_non_calibre": 0.12112
+    },
+    {
+      "numero": 7,
+      "nom": "HAPPY DANOVER",
+      "cheval_id": "2690281",
+      "score_non_calibre": 0.06397
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."

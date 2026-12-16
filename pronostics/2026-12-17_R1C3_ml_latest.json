@@ -1,16 +1,16 @@
 {
   "date": "2026-12-17",
   "course": "R1C3",
-  "calcul_utc": "2026-12-15T18:06:23.604068+00:00",
+  "calcul_utc": "2026-12-16T05:01:38.414858+00:00",
   "depart": "2026-12-17T15:05:00+01:00",
-  "donnees_observees_utc": "2026-12-15T18:06:21.150964+00:00",
-  "modele": "regression_logistique",
+  "donnees_observees_utc": "2026-12-16T05:01:35.624511+00:00",
+  "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-15T17:58:46.494757+00:00",
+  "entrainement_utc": "2026-12-15T18:48:36.377974+00:00",
   "dernier_label_entrainement_utc": "2026-12-15T17:57:29.812721+00:00",
-  "empreinte_modele": "a2d56610c3eccb43f6acf6cb458747c2175072ff5fccfb32bf140d655b11e04c",
+  "empreinte_modele": "d153252175292eab7b491add7399f48b85227b1b5ee39f9de340769fd34da4a7",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -82,19 +82,19 @@
     "confrontations_gagnees_pct"
   ],
   "couverture_variables": {
-    "courses_30j": 6,
-    "courses_60j": 6,
-    "courses_120j": 6,
-    "podiums_30j": 5,
-    "podiums_120j": 6,
-    "victoires_120j": 6,
-    "disqualifications_120j": 6,
-    "score_forme": 6,
-    "forme_30j": 5,
+    "courses_30j": 7,
+    "courses_60j": 7,
+    "courses_120j": 7,
+    "podiums_30j": 6,
+    "podiums_120j": 7,
+    "victoires_120j": 7,
+    "disqualifications_120j": 7,
+    "score_forme": 7,
+    "forme_30j": 6,
     "forme_ancien": 6,
-    "jours_repos": 6,
+    "jours_repos": 7,
     "distance_m": 11,
-    "distance_ecart_m": 6,
+    "distance_ecart_m": 7,
     "aptitude_hippodrome": 4,
     "taux_podium_distance": 5,
     "nb_partants": 11,
@@ -117,9 +117,9 @@
     "discipline_montee": 11,
     "forme_pmu_discipline": 11,
     "forme_geny_comparable": 5,
-    "forme_ferrure_neutre": 6,
-    "forme_ferrure_moderee": 6,
-    "forme_ferrure_actuelle": 6,
+    "forme_ferrure_neutre": 7,
+    "forme_ferrure_moderee": 7,
+    "forme_ferrure_actuelle": 7,
     "chrono_comparable_mediane_sec_km": 0,
     "chrono_comparable_nb_sorties": 0,
     "tandem_podium_lisse": 2,
@@ -135,8 +135,8 @@
     "recul_depart_m": 0,
     "est_crack": 0,
     "est_haut_potentiel": 0,
-    "sorties_geny_comparables_120j": 6,
-    "ferrures_historiques_comparees": 6,
+    "sorties_geny_comparables_120j": 7,
+    "ferrures_historiques_comparees": 7,
     "duo_sorties": 3,
     "duo_victoires_pct": 3,
     "duo_podiums_pct": 3,
@@ -307,8 +307,8 @@
         "sorties_geny_comparables_120j": 2,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.23636363636363636,
-        "entraineur_score": 0.14814814814814814,
+        "driver_score": 0.18181818181818182,
+        "entraineur_score": 0.1111111111111111,
         "pmu_score_direct": 6.32,
         "age_ans": 2.0,
         "gains_euros": 6745.0,
@@ -327,7 +327,7 @@
         "position_autostart_absolue": 2,
         "ligne_autostart": 1,
         "position_autostart_relative": 0.1111111111111111,
-        "tandem_podium_lisse": 0.3636363636363636,
+        "tandem_podium_lisse": 0.3181818181818182,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 2.6566,
         "ferrures_historiques_comparees": 1,
@@ -409,7 +409,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": null,
-        "entraineur_score": 0.36363636363636365,
+        "entraineur_score": 0.3,
         "pmu_score_direct": 5.58,
         "age_ans": 2.0,
         "gains_euros": 5465.0,
@@ -618,7 +618,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.42735042735042733,
-        "entraineur_score": 0.3055555555555556,
+        "entraineur_score": 0.3142857142857143,
         "pmu_score_direct": 3.08,
         "age_ans": 2.0,
         "gains_euros": 4035.0,
@@ -833,8 +833,8 @@
         "sorties_geny_comparables_120j": 2,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3247863247863248,
-        "entraineur_score": 0.36363636363636365,
+        "driver_score": 0.31896551724137934,
+        "entraineur_score": 0.3,
         "pmu_score_direct": 4.22,
         "age_ans": 2.0,
         "gains_euros": 4750.0,
@@ -1122,8 +1122,8 @@
         "nb_partants": 11.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.38095238095238093,
-        "entraineur_score": 0.2,
+        "driver_score": 0.42105263157894735,
+        "entraineur_score": 0.20930232558139536,
         "pmu_score_direct": 1.0,
         "age_ans": 2.0,
         "gains_euros": 900.0,
@@ -1170,6 +1170,8 @@
       "cheval_id": "2905289",
       "nom": "OHLALA JALMA",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -1184,11 +1186,11 @@
         "corde_pmu": "NON_COLLECTE",
         "categorie_pmu": "QUALIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
+      "historique_ok": true,
+      "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "source_historique": "https://www.geny.com/cheval/2905289-ohlala-jalma",
+      "historique_extrait_utc": "2026-12-15T21:11:23.667004+00:00",
       "intervenants_pmu": {
         "driver_score": "DTHOMAIN",
         "entraineur_score": "STEENTCHRISTOPHECLIN"
@@ -1196,24 +1198,25 @@
       "driver_pmu_libelle": "D. THOMAIN",
       "score_direct_pmu": 3.5,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
-        "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
-        "forme_30j": null,
+        "courses_30j": 1,
+        "courses_60j": 1,
+        "courses_120j": 1,
+        "podiums_30j": 1.0,
+        "podiums_120j": 1.0,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
+        "score_forme": 3.5,
+        "forme_30j": 3.5,
         "forme_ancien": null,
-        "jours_repos": null,
+        "jours_repos": 12,
         "distance_m": 2100.0,
         "discipline_montee": 0,
         "forme_geny_comparable": null,
-        "distance_ecart_m": null,
+        "distance_ecart_m": 650.0,
         "aptitude_hippodrome": null,
         "taux_podium_distance": null,
         "nb_partants": 11.0,
+        "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2736842105263158,
@@ -1236,6 +1239,11 @@
         "position_autostart_absolue": 11,
         "ligne_autostart": 2,
         "position_autostart_relative": 0.1111111111111111,
+        "forme_ferrure_neutre": 2.1567,
+        "ferrures_historiques_comparees": 1,
+        "forme_ferrure_moderee": 2.1567,
+        "forme_ferrure_actuelle": 2.1567,
+        "disqualifications_120j_documentees": 0,
         "autostart_pmu_atteste": 1,
         "position_auto_pmu_attestee": 11,
         "ligne_auto_pmu_attestee": 2,
@@ -1262,90 +1270,90 @@
   ],
   "top3": [
     {
-      "numero": 5,
-      "nom": "OSMOSE TURGOT",
-      "cheval_id": "2907600",
-      "score_non_calibre": 0.91238
-    },
-    {
-      "numero": 7,
-      "nom": "OLALA KERRIVOAL",
-      "cheval_id": "2905327",
-      "score_non_calibre": 0.76888
-    },
-    {
-      "numero": 1,
-      "nom": "OLBIA SPEED",
-      "cheval_id": "2907563",
-      "score_non_calibre": 0.76142
-    }
-  ],
-  "classement_complet": [
-    {
-      "numero": 5,
-      "nom": "OSMOSE TURGOT",
-      "cheval_id": "2907600",
-      "score_non_calibre": 0.91238
-    },
-    {
-      "numero": 7,
-      "nom": "OLALA KERRIVOAL",
-      "cheval_id": "2905327",
-      "score_non_calibre": 0.76888
-    },
-    {
-      "numero": 1,
-      "nom": "OLBIA SPEED",
-      "cheval_id": "2907563",
-      "score_non_calibre": 0.76142
-    },
-    {
       "numero": 2,
       "nom": "OCCA D'OCCAGNES",
       "cheval_id": "2906109",
-      "score_non_calibre": 0.70159
-    },
-    {
-      "numero": 8,
-      "nom": "O'CLOCK",
-      "cheval_id": "",
-      "score_non_calibre": 0.66694
-    },
-    {
-      "numero": 4,
-      "nom": "ORFEE DANEPIERRE",
-      "cheval_id": "2896227",
-      "score_non_calibre": 0.63839
-    },
-    {
-      "numero": 3,
-      "nom": "ONE TWELVE",
-      "cheval_id": "",
-      "score_non_calibre": 0.54437
-    },
-    {
-      "numero": 11,
-      "nom": "OHLALA JALMA",
-      "cheval_id": "2905289",
-      "score_non_calibre": 0.48351
+      "score_non_calibre": 0.49934
     },
     {
       "numero": 6,
       "nom": "ODYSSEE DE MAI",
       "cheval_id": "2899353",
-      "score_non_calibre": 0.36589
+      "score_non_calibre": 0.48684
     },
     {
-      "numero": 9,
-      "nom": "ONE MORE LIFE",
+      "numero": 8,
+      "nom": "O'CLOCK",
       "cheval_id": "",
-      "score_non_calibre": 0.35937
+      "score_non_calibre": 0.34141
+    }
+  ],
+  "classement_complet": [
+    {
+      "numero": 2,
+      "nom": "OCCA D'OCCAGNES",
+      "cheval_id": "2906109",
+      "score_non_calibre": 0.49934
+    },
+    {
+      "numero": 6,
+      "nom": "ODYSSEE DE MAI",
+      "cheval_id": "2899353",
+      "score_non_calibre": 0.48684
+    },
+    {
+      "numero": 8,
+      "nom": "O'CLOCK",
+      "cheval_id": "",
+      "score_non_calibre": 0.34141
     },
     {
       "numero": 10,
       "nom": "OVERDOSE BOND",
       "cheval_id": "",
-      "score_non_calibre": 0.3393
+      "score_non_calibre": 0.32773
+    },
+    {
+      "numero": 3,
+      "nom": "ONE TWELVE",
+      "cheval_id": "",
+      "score_non_calibre": 0.30624
+    },
+    {
+      "numero": 4,
+      "nom": "ORFEE DANEPIERRE",
+      "cheval_id": "2896227",
+      "score_non_calibre": 0.26855
+    },
+    {
+      "numero": 11,
+      "nom": "OHLALA JALMA",
+      "cheval_id": "2905289",
+      "score_non_calibre": 0.24242
+    },
+    {
+      "numero": 1,
+      "nom": "OLBIA SPEED",
+      "cheval_id": "2907563",
+      "score_non_calibre": 0.2156
+    },
+    {
+      "numero": 7,
+      "nom": "OLALA KERRIVOAL",
+      "cheval_id": "2905327",
+      "score_non_calibre": 0.20209
+    },
+    {
+      "numero": 9,
+      "nom": "ONE MORE LIFE",
+      "cheval_id": "",
+      "score_non_calibre": 0.13926
+    },
+    {
+      "numero": 5,
+      "nom": "OSMOSE TURGOT",
+      "cheval_id": "2907600",
+      "score_non_calibre": 0.13635
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."

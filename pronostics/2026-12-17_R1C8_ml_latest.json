@@ -1,16 +1,16 @@
 {
   "date": "2026-12-17",
   "course": "R1C8",
-  "calcul_utc": "2026-12-15T18:06:37.749201+00:00",
+  "calcul_utc": "2026-12-16T05:01:59.444862+00:00",
   "depart": "2026-12-17T18:00:00+01:00",
-  "donnees_observees_utc": "2026-12-15T18:06:35.149806+00:00",
-  "modele": "regression_logistique",
+  "donnees_observees_utc": "2026-12-16T05:01:56.686446+00:00",
+  "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-15T17:58:46.494757+00:00",
+  "entrainement_utc": "2026-12-15T18:48:36.377974+00:00",
   "dernier_label_entrainement_utc": "2026-12-15T17:57:29.812721+00:00",
-  "empreinte_modele": "a2d56610c3eccb43f6acf6cb458747c2175072ff5fccfb32bf140d655b11e04c",
+  "empreinte_modele": "d153252175292eab7b491add7399f48b85227b1b5ee39f9de340769fd34da4a7",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -201,7 +201,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.42735042735042733,
-        "entraineur_score": 0.15,
+        "entraineur_score": 0.15789473684210525,
         "pmu_score_direct": 6.86,
         "age_ans": 4.0,
         "gains_euros": 54560.0,
@@ -384,8 +384,8 @@
         "sorties_geny_comparables_120j": 3,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3048780487804878,
-        "entraineur_score": 0.4634146341463415,
+        "driver_score": 0.31645569620253167,
+        "entraineur_score": 0.47368421052631576,
         "pmu_score_direct": 5.36,
         "age_ans": 4.0,
         "gains_euros": 55710.0,
@@ -404,7 +404,7 @@
         "recul_depart_m": 0,
         "geny_forme_tandem": 0.0,
         "geny_forme_niveau": 0.0,
-        "tandem_podium_lisse": 0.2540650406504065,
+        "tandem_podium_lisse": 0.26371308016877637,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.7609,
         "ferrures_historiques_comparees": 8,
@@ -483,8 +483,8 @@
         "sorties_geny_comparables_120j": 1,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.2909090909090909,
-        "entraineur_score": 0.43137254901960786,
+        "driver_score": 0.28703703703703703,
+        "entraineur_score": 0.42,
         "pmu_score_direct": 1.0,
         "age_ans": 4.0,
         "gains_euros": 56950.0,
@@ -507,7 +507,7 @@
         "geny_forme_tandem": 2.25,
         "geny_chrono_parcours": 72.3,
         "geny_forme_niveau": 1.0,
-        "tandem_podium_lisse": 0.24242424242424243,
+        "tandem_podium_lisse": 0.2391975308641975,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.5009,
         "ferrures_historiques_comparees": 8,
@@ -1026,7 +1026,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.22857142857142856,
-        "entraineur_score": 0.1282051282051282,
+        "entraineur_score": 0.05714285714285714,
         "pmu_score_direct": 1.64,
         "age_ans": 4.0,
         "gains_euros": 60380.0,
@@ -1121,7 +1121,7 @@
         "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.21052631578947367,
+        "driver_score": 0.21505376344086022,
         "entraineur_score": null,
         "pmu_score_direct": 9.5,
         "age_ans": 4.0,
@@ -1216,7 +1216,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.3,
-        "entraineur_score": 0.4230769230769231,
+        "entraineur_score": 0.4117647058823529,
         "pmu_score_direct": 16.72,
         "age_ans": 4.0,
         "gains_euros": 61330.0,
@@ -1297,7 +1297,7 @@
         "nb_partants": 16.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3247863247863248,
+        "driver_score": 0.31896551724137934,
         "entraineur_score": null,
         "pmu_score_direct": 6.88,
         "age_ans": 4.0,
@@ -1381,7 +1381,7 @@
         "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.21153846153846154,
+        "driver_score": 0.2,
         "entraineur_score": 0.07142857142857142,
         "pmu_score_direct": 3.5,
         "age_ans": 4.0,
@@ -1471,8 +1471,8 @@
         "nb_partants": 16.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.2608695652173913,
-        "entraineur_score": 0.24324324324324326,
+        "driver_score": 0.2,
+        "entraineur_score": 0.1875,
         "pmu_score_direct": 8.58,
         "age_ans": 4.0,
         "gains_euros": 62570.0,
@@ -1555,8 +1555,8 @@
         "sorties_geny_comparables_120j": 1,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.26666666666666666,
-        "entraineur_score": 0.2,
+        "driver_score": 0.21428571428571427,
+        "entraineur_score": 0.1,
         "pmu_score_direct": 7.26,
         "age_ans": 4.0,
         "gains_euros": 62615.0,
@@ -1573,7 +1573,7 @@
         "est_crack": 0,
         "est_haut_potentiel": 0,
         "recul_depart_m": 0,
-        "tandem_podium_lisse": 0.2222222222222222,
+        "tandem_podium_lisse": 0.17857142857142858,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 2.1892,
         "ferrures_historiques_comparees": 14,
@@ -1609,19 +1609,19 @@
       "numero": 12,
       "nom": "MILORD DU LUPIN",
       "cheval_id": "",
-      "score_non_calibre": 0.87372
+      "score_non_calibre": 0.8163
     },
     {
-      "numero": 15,
-      "nom": "MISTER D'ECROVILLE",
-      "cheval_id": "",
-      "score_non_calibre": 0.68021
+      "numero": 3,
+      "nom": "MALIGNO",
+      "cheval_id": "2844311",
+      "score_non_calibre": 0.56698
     },
     {
-      "numero": 13,
-      "nom": "MADE IN MARETTES",
-      "cheval_id": "",
-      "score_non_calibre": 0.67275
+      "numero": 4,
+      "nom": "MOZART SAUTONNE",
+      "cheval_id": "2843196",
+      "score_non_calibre": 0.38418
     }
   ],
   "classement_complet": [
@@ -1629,97 +1629,97 @@
       "numero": 12,
       "nom": "MILORD DU LUPIN",
       "cheval_id": "",
-      "score_non_calibre": 0.87372
-    },
-    {
-      "numero": 15,
-      "nom": "MISTER D'ECROVILLE",
-      "cheval_id": "",
-      "score_non_calibre": 0.68021
-    },
-    {
-      "numero": 13,
-      "nom": "MADE IN MARETTES",
-      "cheval_id": "",
-      "score_non_calibre": 0.67275
-    },
-    {
-      "numero": 9,
-      "nom": "MYLEY ELDE",
-      "cheval_id": "",
-      "score_non_calibre": 0.64465
-    },
-    {
-      "numero": 14,
-      "nom": "MOODY DE VIVE",
-      "cheval_id": "2833638",
-      "score_non_calibre": 0.57546
-    },
-    {
-      "numero": 1,
-      "nom": "MILANO DARLING",
-      "cheval_id": "2864784",
-      "score_non_calibre": 0.56889
-    },
-    {
-      "numero": 5,
-      "nom": "MARSHAL DE CELLAND",
-      "cheval_id": "2816293",
-      "score_non_calibre": 0.53515
-    },
-    {
-      "numero": 11,
-      "nom": "MISTER MORO",
-      "cheval_id": "2857225",
-      "score_non_calibre": 0.5231
-    },
-    {
-      "numero": 2,
-      "nom": "MIRABEAU",
-      "cheval_id": "2828241",
-      "score_non_calibre": 0.51836
-    },
-    {
-      "numero": 8,
-      "nom": "MODERN STYLE",
-      "cheval_id": "",
-      "score_non_calibre": 0.41695
-    },
-    {
-      "numero": 7,
-      "nom": "MY DREAM",
-      "cheval_id": "",
-      "score_non_calibre": 0.35729
-    },
-    {
-      "numero": 10,
-      "nom": "MOZART DU DOLLAR",
-      "cheval_id": "2837779",
-      "score_non_calibre": 0.33285
-    },
-    {
-      "numero": 4,
-      "nom": "MOZART SAUTONNE",
-      "cheval_id": "2843196",
-      "score_non_calibre": 0.14379
+      "score_non_calibre": 0.8163
     },
     {
       "numero": 3,
       "nom": "MALIGNO",
       "cheval_id": "2844311",
-      "score_non_calibre": 0.14148
+      "score_non_calibre": 0.56698
     },
     {
-      "numero": 16,
-      "nom": "MAESTRO TEJY",
-      "cheval_id": "2841620",
-      "score_non_calibre": 0.09537
+      "numero": 4,
+      "nom": "MOZART SAUTONNE",
+      "cheval_id": "2843196",
+      "score_non_calibre": 0.38418
+    },
+    {
+      "numero": 1,
+      "nom": "MILANO DARLING",
+      "cheval_id": "2864784",
+      "score_non_calibre": 0.35587
     },
     {
       "numero": 6,
       "nom": "MALABAR MAGO",
       "cheval_id": "2832520",
-      "score_non_calibre": 0.007
+      "score_non_calibre": 0.30587
+    },
+    {
+      "numero": 13,
+      "nom": "MADE IN MARETTES",
+      "cheval_id": "",
+      "score_non_calibre": 0.2983
+    },
+    {
+      "numero": 14,
+      "nom": "MOODY DE VIVE",
+      "cheval_id": "2833638",
+      "score_non_calibre": 0.27568
+    },
+    {
+      "numero": 15,
+      "nom": "MISTER D'ECROVILLE",
+      "cheval_id": "",
+      "score_non_calibre": 0.27446
+    },
+    {
+      "numero": 9,
+      "nom": "MYLEY ELDE",
+      "cheval_id": "",
+      "score_non_calibre": 0.26839
+    },
+    {
+      "numero": 11,
+      "nom": "MISTER MORO",
+      "cheval_id": "2857225",
+      "score_non_calibre": 0.23745
+    },
+    {
+      "numero": 2,
+      "nom": "MIRABEAU",
+      "cheval_id": "2828241",
+      "score_non_calibre": 0.18833
+    },
+    {
+      "numero": 16,
+      "nom": "MAESTRO TEJY",
+      "cheval_id": "2841620",
+      "score_non_calibre": 0.16689
+    },
+    {
+      "numero": 8,
+      "nom": "MODERN STYLE",
+      "cheval_id": "",
+      "score_non_calibre": 0.1656
+    },
+    {
+      "numero": 5,
+      "nom": "MARSHAL DE CELLAND",
+      "cheval_id": "2816293",
+      "score_non_calibre": 0.14076
+    },
+    {
+      "numero": 7,
+      "nom": "MY DREAM",
+      "cheval_id": "",
+      "score_non_calibre": 0.13023
+    },
+    {
+      "numero": 10,
+      "nom": "MOZART DU DOLLAR",
+      "cheval_id": "2837779",
+      "score_non_calibre": 0.08667
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."
