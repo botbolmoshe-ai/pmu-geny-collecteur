@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "horodatage_utc": "2026-12-16T17:15:58.020709+00:00",
+  "horodatage_utc": "2026-12-16T17:51:42.058884+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/16122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 8,
@@ -42,7 +42,6 @@
         "offresInternet",
         "parisEvenement",
         "pays",
-        "prochaineCourse",
         "specialites",
         "statut",
         "timezoneOffset"
@@ -673,9 +672,13 @@
       "date": "2026-12-16",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-16T18:13:00+01:00",
-      "statut_pmu": "FAUX_DEPART",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        8,
+        9,
+        13
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 90000,
@@ -844,17 +847,21 @@
       "code": "R4C5",
       "date": "2026-12-16",
       "hippodrome": "HIPPODROME DE PORNICHET",
-      "depart": "2026-12-16T18:30:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "depart": "2026-12-16T18:32:00+01:00",
+      "statut_pmu": "FIN_COURSE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        5,
+        9,
+        2
+      ]
     },
     {
       "code": "R4C6",
       "date": "2026-12-16",
       "hippodrome": "HIPPODROME DE PORNICHET",
       "depart": "2026-12-16T19:00:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -1119,13 +1126,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX AUGUSTE FRANCOIS",
       "depart": "2026-12-16T18:13:00+01:00",
-      "statut_pmu": "FAUX_DEPART",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 16,
       "num_reunion": 1,
       "num_course": 8,
       "distance_m": 2700,
       "discipline": "TROT_MONTE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        8,
+        9,
+        13
+      ],
       "parametres_pmu": {
         "distance": 2700,
         "discipline": "MONTE",
@@ -1139,5 +1150,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
