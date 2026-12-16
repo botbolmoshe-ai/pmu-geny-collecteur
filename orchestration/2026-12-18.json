@@ -31,26 +31,27 @@
     "PMU_ERREUR_COLLECTE: RuntimeError: PMU_HTTP_204",
     "PMU_ERREUR_COLLECTE: RuntimeError: PMU_HTTP_204",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
+    "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "diagnostic_pmu": {
     "date": "2026-12-18",
-    "horodatage_utc": "2026-12-16T12:02:26.035347+00:00",
+    "horodatage_utc": "2026-12-16T12:46:13.939199+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/18122026",
     "statut": "ZERO_COURSE_A_DIAGNOSTIQUER",
     "courses_retenues": 0,
-    "reunions_recues": 5,
-    "reunions_francaises": 3,
+    "reunions_recues": 6,
+    "reunions_francaises": 4,
     "reunions_pays_inconnu": 0,
     "reunions_etrangeres": 2,
-    "courses_recues": 40,
+    "courses_recues": 47,
     "exclusions": {
-      "metier_hors_trot": 8,
+      "metier_hors_trot": 15,
       "metier_hors_perimetre_vincennes_40k": 16,
       "pays_etranger": 2
     },
     "pays_observes": {
-      "FRA": 3,
+      "FRA": 4,
       "ARE": 1,
       "CHL": 1
     },
@@ -76,6 +77,38 @@
           "parisEvenement",
           "pays",
           "prochaineCourse",
+          "specialites",
+          "statut",
+          "timezoneOffset"
+        ],
+        "champs_hippodrome": [
+          "code",
+          "libelleCourt",
+          "libelleLong"
+        ]
+      },
+      {
+        "pays": "FRA",
+        "champs_reunion": [
+          "audience",
+          "cached",
+          "cagnottes",
+          "courses",
+          "dateReunion",
+          "derniereReunion",
+          "disciplinesMere",
+          "hippodrome",
+          "meteo",
+          "nature",
+          "numExterne",
+          "numOfficiel",
+          "numOfficielReunionPrecedente",
+          "numOfficielReunionSuivante",
+          "offresInternet",
+          "parisEvenement",
+          "pays",
+          "prochaineCourse",
+          "regionHippique",
           "specialites",
           "statut",
           "timezoneOffset"
@@ -150,37 +183,6 @@
       },
       {
         "pays": "ARE",
-        "champs_reunion": [
-          "audience",
-          "cached",
-          "cagnottes",
-          "courses",
-          "dateReunion",
-          "derniereReunion",
-          "disciplinesMere",
-          "hippodrome",
-          "meteo",
-          "nature",
-          "numExterne",
-          "numOfficiel",
-          "numOfficielReunionPrecedente",
-          "numOfficielReunionSuivante",
-          "offresInternet",
-          "parisEvenement",
-          "pays",
-          "prochaineCourse",
-          "specialites",
-          "statut",
-          "timezoneOffset"
-        ],
-        "champs_hippodrome": [
-          "code",
-          "libelleCourt",
-          "libelleLong"
-        ]
-      },
-      {
-        "pays": "CHL",
         "champs_reunion": [
           "audience",
           "cached",
@@ -301,6 +303,83 @@
         "hippodrome": "HIPPODROME DE DEAUVILLE",
         "hippodrome_normalise": "deauville",
         "nombre_partants": 16
+      },
+      {
+        "code": "R2C1",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 45000,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "hippodrome_normalise": "cagnes mer",
+        "nombre_partants": 7
+      },
+      {
+        "code": "R2C2",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 45000,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "hippodrome_normalise": "cagnes mer",
+        "nombre_partants": 6
+      },
+      {
+        "code": "R2C3",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 79000,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "hippodrome_normalise": "cagnes mer",
+        "nombre_partants": 7
+      },
+      {
+        "code": "R2C4",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 37000,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "hippodrome_normalise": "cagnes mer",
+        "nombre_partants": 10
+      },
+      {
+        "code": "R2C5",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 30000,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "hippodrome_normalise": "cagnes mer",
+        "nombre_partants": 15
+      },
+      {
+        "code": "R2C6",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 53000,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "hippodrome_normalise": "cagnes mer",
+        "nombre_partants": 13
+      },
+      {
+        "code": "R2C7",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 83000,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "hippodrome_normalise": "cagnes mer",
+        "nombre_partants": 13
       },
       {
         "code": "R3C1",
@@ -549,6 +628,69 @@
         "date": "2026-12-18",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
         "depart": "2026-12-18T20:15:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R2C1",
+        "date": "2026-12-18",
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "depart": "2026-12-18T11:48:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R2C2",
+        "date": "2026-12-18",
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "depart": "2026-12-18T12:20:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R2C3",
+        "date": "2026-12-18",
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "depart": "2026-12-18T12:52:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R2C4",
+        "date": "2026-12-18",
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "depart": "2026-12-18T13:25:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R2C5",
+        "date": "2026-12-18",
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "depart": "2026-12-18T14:00:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R2C6",
+        "date": "2026-12-18",
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "depart": "2026-12-18T14:35:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R2C7",
+        "date": "2026-12-18",
+        "hippodrome": "HIPPODROME DE CAGNES/MER",
+        "depart": "2026-12-18T15:10:00+01:00",
         "statut_pmu": "PROGRAMMEE",
         "top3_attendu": false,
         "podium_definitif_pmu": []
@@ -1018,7 +1160,7 @@
   },
   "incidents_preparation": {
     "2026-12-18_PROGRAMME|Programme PMU": {
-      "utc": "2026-12-16T12:02:26.661394+00:00",
+      "utc": "2026-12-16T12:46:14.790905+00:00",
       "course": "2026-12-18_PROGRAMME",
       "etape": "Programme PMU",
       "motif": "AUCUNE_COURSE_RETENUE",
@@ -1027,5 +1169,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-16T12:02:26.035347+00:00"
+  "dernier_controle_pmu": "2026-12-16T12:46:13.939199+00:00"
 }
