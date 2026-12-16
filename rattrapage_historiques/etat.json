@@ -50616,9 +50616,9 @@
         "PMU:2026-11-14_R3C2"
       ],
       "engagement": "2026-11-14_R3C2",
-      "sync": "SANS_MODIFICATION",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "sync": "A_FAIRE",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "numero": "4",
       "numero_reconcilie_depuis_snapshot": true,
       "engagement_prioritaire": "2026-12-12_R5C3",
@@ -50628,7 +50628,7 @@
       "course_url": "https://www.geny.com/course/1698475/partants-pronostics",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "erreur": "",
       "id": "2875475",
       "geny": {
         "id": "2875475",
@@ -50640,25 +50640,18 @@
       },
       "preuve_identite": "LIENS_COURSE_GENY",
       "lecture_incidents_v2": true,
-      "dernier_echec_collecte": {
-        "utc": "2026-12-16T20:02:14.897262+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:12/13"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 13,
-        "nombre_extrait": 12,
-        "diagnostic": "resultats/incremental/contexte_5787069b9db8c451c4080cb1/1797451334337627259/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "60d933a5df9129d2c3f272cf08cf2d215c3e0fb3ad27db6af017ab37dc579ec7",
-          "capture_utc": "2026-12-16T20:02:14.863869+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE",
-        "course_url_essayee": "https://www.geny.com/course/1698475/partants-pronostics"
+      "partant_course_passee": true,
+      "historique_complet_au_utc": "2026-12-16T23:03:54.919469+00:00",
+      "derniere_verification_utc": "2026-12-16T23:03:54.919469+00:00",
+      "prochaine_verification_utc": "2026-12-17T23:03:54.919469+00:00",
+      "nombre_performances": 12,
+      "nombre_annonce_geny": 13,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-16T20:02:14.863869+00:00",
+        "empreinte": "60d933a5df9129d2c3f272cf08cf2d215c3e0fb3ad27db6af017ab37dc579ec7"
       },
-      "partant_course_passee": true
+      "derniere_performance_date": "2026-12-12",
+      "format_structure_geny": true
     },
     "contexte:1ed29a279b332f16a09e20fa": {
       "nom": "NICKEL CHROME",
@@ -127961,23 +127954,23 @@
     "travaux_distincts_restants": 14,
     "historiques_ferrures_a_completer": 2,
     "carrieres_distinctes_a_completer": 12,
-    "identifiants_sans_carriere_complete": 11,
+    "identifiants_sans_carriere_complete": 10,
     "contextes_distincts_sans_identifiant": 1,
     "noms_distincts_sans_identifiant": 1,
     "identifiants_geny_distincts": 1904,
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 30589,
     "tentatives_collecte": 2,
-    "captures_validees": 0,
+    "captures_validees": 1,
     "captures_partielles": 0,
-    "collectes_rejetees": 2
+    "collectes_rejetees": 1
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-16T23:02:19.281114+00:00",
-  "maj_utc": "2026-12-16T23:03:51.255780+00:00",
+  "maj_utc": "2026-12-16T23:03:55.045057+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 85,
@@ -129987,24 +129980,24 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-16T23:02:19.281114+00:00",
-    "controle_utc": "2026-12-16T23:03:51.255780+00:00",
+    "controle_utc": "2026-12-16T23:03:55.045057+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 0,
-    "premiere_carriere_validee_secondes": null,
+    "carrieres_completes_distinctes": 1,
+    "premiere_carriere_validee_secondes": 95.72,
     "captures_incompletes_rejetees": 0,
-    "captures_avec_reserve": 0,
+    "captures_avec_reserve": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 2,
+    "requetes_http_geny": 3,
     "requetes_geny_par_ressource": {
-      "document": 2
+      "document": 3
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 46.51,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 0.73,
+    "duree_acces_geny_secondes": 1.19,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 0.0,
+    "carrieres_validees_par_heure_cycle": 37.59,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -130017,7 +130010,7 @@
     "chevaux_differes_sans_lien_geny": 0,
     "prochain_acces_geny_utc": null
   },
-  "derniere_acquisition_validee_utc": "2026-12-16T20:01:28.057435+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-16T23:03:54.919469+00:00",
   "essais_carrieres_nuit": {
     "nuit": "2026-12-16",
     "identifiants": {
