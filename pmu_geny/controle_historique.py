@@ -28,24 +28,32 @@ def date_capture(value):
         return None
 
 
-def preuve_ecart_unitaire(doc):
+def preuve_ecart_unitaire(doc, *, diagnostic=None):
     """Empreinte compacte des sorties et du seul écart, jamais une ligne inventée."""
+    def refuser(*motifs):
+        if diagnostic is not None:
+            diagnostic.extend(motifs)
+        return None
+
     expected, extracted = doc.get('nombre_annonce_geny'), doc.get('nombre_extrait')
     rows = doc.get('performances')
     ecarts = doc.get('performances_isolees') or []
     stamp = doc.get('extrait_utc')
     ident = str(doc.get('identifiant_cheval') or '')
-    if (type(expected) is not int or type(extracted) is not int or not 1 <= extracted == expected - 1
-            or not ident.isdecimal() or not date_capture(stamp)
+    if type(expected) is not int or type(extracted) is not int or not 1 <= extracted == expected - 1:
+        return refuser('ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS')
+    if (not ident.isdecimal() or not date_capture(stamp)
             or not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows)
             or not isinstance(ecarts, list) or len(ecarts) > 1):
-        return None
+        return refuser('DOCUMENT_DE_PREUVE_INCOMPLET')
     if ecarts and (not isinstance(ecarts[0], dict) or ecarts[0].get('motif') not in {
             'INCIDENT_A_VERIFIER', 'SANS_RANG_NI_INCIDENT'
     }):
-        return None
-    if classifier({'nombre_annonce_geny': extracted, 'nombre_extrait': extracted, 'performances': rows})[0] != 'COMPLET':
-        return None
+        motif = ecarts[0].get('motif') if isinstance(ecarts[0], dict) else None
+        return refuser(f'LIGNE_ISOLEE:{motif or "MOTIF_ABSENT"}')
+    statut, motifs = classifier({'nombre_annonce_geny': extracted, 'nombre_extrait': extracted, 'performances': rows})
+    if statut != 'COMPLET':
+        return refuser('LIGNES_LUES_NON_VALIDES', *motifs)
     cles = ('course_geny', 'date', 'hippodrome', 'discipline', 'distance_m', 'classement', 'chrono')
     signatures = sorted(tuple(str(r.get(k, '')) for k in cles) for r in rows)
     # Inclure la ligne isolée quand la source l'identifie, sans la republier.

@@ -568,31 +568,44 @@ def conserver_lignes_archivees(ident, anciennes, nouvelles):
 
 def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante):
     """La première lecture conserve une empreinte, la seconde peut publier."""
-    if not (collecte_independante and report.get('identite_verifiee') is True
-            and report.get('statut') in ('PARTIEL_HISTORIQUE', 'PARTIEL_A_CONTROLER')
-            and report.get('dossier')):
+    if report.get('statut') not in ('PARTIEL_HISTORIQUE', 'PARTIEL_A_CONTROLER'):
         return report, None
+
+    def differe(motif, preuve=None):
+        return {**report, 'diagnostic_tolerance_ecart': motif}, preuve
+
+    if not collecte_independante:
+        return differe('LECTURE_NON_INDEPENDANTE')
+    if report.get('identite_verifiee') is not True:
+        return differe('IDENTITE_NON_VERIFIEE')
+    if not report.get('dossier'):
+        return differe('CAPTURE_ABSENTE')
     ident = str((report.get('geny') or {}).get('id') or '')
     chemin = Path(report['dossier']) / 'historique_geny.json'
     doc = lire(chemin)
-    preuve = preuve_ecart_unitaire(doc)
-    if not preuve or str(doc.get('identifiant_cheval')) != ident or (horse.get('id') and horse['id'] != ident):
-        return report, None
+    if not doc:
+        return differe('CAPTURE_ABSENTE')
+    diagnostic = []
+    preuve = preuve_ecart_unitaire(doc, diagnostic=diagnostic)
+    if not preuve:
+        return differe(', '.join(diagnostic) or 'PREUVE_INVALIDE')
+    if str(doc.get('identifiant_cheval')) != ident or (horse.get('id') and horse['id'] != ident):
+        return differe('IDENTIFIANTS_NON_CONCORDANTS')
     from .identites_chevaux import source_identifiant
     if (source_identifiant(ident, doc.get('source_url')) != 'geny'
             or not nom_geny_concordant(horse.get('nom'), report['geny'])):
-        return report, None
+        return differe('SOURCE_OU_NOM_NON_CONCORDANT')
     previous = capture_valide(cache, ident)
     if previous and not previous.get('tolerance_ecart_unitaire'):
-        return report, None
+        return differe('CAPTURE_COMPLETE_DEJA_DISPONIBLE')
     premiere = (horse.get('dernier_echec_collecte') or {}).get('preuve_ecart_unitaire') or {}
     if premiere.get('empreinte') != preuve['empreinte']:
-        return report, preuve
+        return differe('EMPREINTE_MODIFIEE' if premiere else 'PREMIERE_PREUVE_CONSERVEE', preuve)
     doc['tolerance_ecart_unitaire'] = {
         'premiere_capture_utc': premiere.get('capture_utc'), 'empreinte': preuve['empreinte'],
     }
     if not preuve_tolerance_valide(doc):
-        return report, premiere
+        return differe('SECONDE_CAPTURE_NON_POSTERIEURE_OU_PREUVE_INVALIDE', premiere)
     doc.update(statut='COMPLET', complet=True)
     ecrire(chemin, doc)
     return {**report, 'complet': True, 'statut': 'COMPLET', 'motifs': ['ECART_UNITAIRE_TOLERE']}, None
@@ -1236,6 +1249,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                     'diagnostic':str(out/'resultat.json')}
                 if preuve_ecart:
                     horse['dernier_echec_collecte']['preuve_ecart_unitaire'] = preuve_ecart
+                if diagnostic_tolerance := report.get('diagnostic_tolerance_ecart'):
+                    horse['dernier_echec_collecte']['diagnostic_tolerance_ecart'] = diagnostic_tolerance
                 if requete_reelle and horse.get('course_url') and horse.get('numero'):
                     horse['dernier_echec_collecte']['course_url_essayee'] = horse['course_url']
                 if refus:
