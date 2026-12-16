@@ -122,8 +122,8 @@ Pour le stock W03, un historique à deux écarts peut être publié avec réserv
 après deux lectures indépendantes concordantes, si les deux sorties isolées
 correspondent à deux courses passées distinctes et identifiées. Seules les
 performances vérifiées sont publiées, avec les compteurs lu/annoncé conservés.
-Ce cas ne déclenche pas de relance de carrière W03 après publication et ne
-modifie pas la règle de validation de la file J/J+1. Une identité incertaine,
+Ce cas ne déclenche pas de relance de carrière W03 après publication. W02
+applique la même réserve aux partants dont la carrière manque. Une identité incertaine,
 un écart non expliqué ou un conflit de données reste à traiter séparément.
 
 **Priorité aux carrières manquantes** : en journée comme la nuit, une carrière

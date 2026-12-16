@@ -139,16 +139,28 @@ def historique_interrogeable(horse, now):
                  or actualisation_requise(horse, now) in MOTIFS_CIBLES))
 
 
+def identite_proche_sans_lien(horse, now, *, limite_jours=1):
+    from .historique_individuel import recherche_bloquee_avant_navigation
+
+    depart = instant(horse.get('depart_a_venir_utc'))
+    return (depart_dans_horizon(depart, now)
+            and (depart.astimezone(PARIS).date() - now.astimezone(PARIS).date()).days <= limite_jours
+            and horse.get('motif_actualisation') == 'HISTORIQUE_ABSENT_OU_NON_DATE'
+            and horse.get('sync') != 'A_FAIRE'
+            and recherche_bloquee_avant_navigation(horse))
+
+
 def dates_identites_en_attente(cache, now):
-    """Limiter les lectures de répertoire aux engagements sans fiche vérifiée."""
+    """Réserver le répertoire aux historiques absents, J/J+1 avant J+2/J+3."""
     file = lire(Path(cache) / QUEUE)
-    return {
-        depart.astimezone(PARIS).date().isoformat()
+    dates = {
+        instant(cheval['depart_a_venir_utc']).astimezone(PARIS).date()
         for cheval in file.get('chevaux', {}).values()
-        if not cheval.get('geny') and cheval.get('sync') != 'A_FAIRE'
-        and cheval.get('motif_actualisation') and historique_interrogeable(cheval, now)
-        and depart_dans_horizon(depart := instant(cheval.get('depart_a_venir_utc')), now)
+        if identite_proche_sans_lien(cheval, now, limite_jours=HORIZON_PREPARATION)
     }
+    demain = now.astimezone(PARIS).date() + timedelta(days=1)
+    prioritaires = {date for date in dates if date <= demain}
+    return {date.isoformat() for date in prioritaires or dates}
 
 
 def priorite_engagement(horse,now,*,manquant):
@@ -439,6 +451,7 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
     if cooldown and now < cooldown:
         return None, 'COOLDOWN'
     candidates = []
+    urgent_sans_lien = False
     for key, h in state['chevaux'].items():
         if not h.get('motif_actualisation') or h.get('sync') == 'A_FAIRE':
             continue
@@ -451,6 +464,8 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
         # Uniquement chevaux revus dans les entrées de ce passage, pas toute la carrière.
         if h.get('vu_utc') != state.get('passage_utc'):
             continue
+        if missing and not urgent_sans_lien:
+            urgent_sans_lien = identite_proche_sans_lien(h, now)
         retry = instant(h.get('prochain_essai_utc'))
         if attempts.get(('COLLECTE', key), 0) >= 1:
             continue
@@ -473,6 +488,15 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
         else:
             order = (enrichment, priorite_engagement(h, now, manquant=missing), h['engagement'], key)
         candidates.append((order,key))
+    if urgent_sans_lien and state.get('politique_collecte') == 'PROCHAINS_DEPARTS_SEULEMENT':
+        # Les carrières déjà exploitables ne consomment pas le créneau de
+        # recherche des liens manquants de J/J+1. Une vraie lacune confirmée reste éligible.
+        candidats_disponibles = [(ordre, cle) for ordre, cle in candidates
+                                 if state['chevaux'][cle].get('motif_actualisation') in {
+                                     'HISTORIQUE_ABSENT_OU_NON_DATE', 'ECART_SORTIE_PMU_GENY'}]
+        if not candidats_disponibles:
+            return None, 'IDENTITES_J_J1_PRIORITAIRES'
+        candidates = candidats_disponibles
     if candidates:
         return min(candidates)[1], 'COLLECTE'
     return None, 'TERMINE'
@@ -567,7 +591,7 @@ def conserver_lignes_archivees(ident, anciennes, nouvelles):
         recente.update(ancienne, **enrichissement)
 
 
-def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante, stock_w03=False):
+def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante, stock_w03=False, partant_w02=False):
     """La première lecture conserve une empreinte, la seconde peut publier."""
     if report.get('statut') not in ('PARTIEL_HISTORIQUE', 'PARTIEL_A_CONTROLER'):
         return report, None
@@ -587,7 +611,7 @@ def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante, stock
     if not doc:
         return differe('CAPTURE_ABSENTE')
     diagnostic = []
-    preuve = preuve_ecart_unitaire(doc, diagnostic=diagnostic, autoriser_deux=stock_w03)
+    preuve = preuve_ecart_unitaire(doc, diagnostic=diagnostic, autoriser_deux=stock_w03 or partant_w02)
     if not preuve:
         return differe(', '.join(diagnostic) or 'PREUVE_INVALIDE')
     if str(doc.get('identifiant_cheval')) != ident or (horse.get('id') and horse['id'] != ident):
@@ -606,7 +630,8 @@ def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante, stock
         'premiere_capture_utc': premiere.get('capture_utc'), 'empreinte': preuve['empreinte'],
     }
     if doc['nombre_annonce_geny'] - doc['nombre_extrait'] == 2:
-        doc['tolerance_ecart_unitaire'].update(ecart=2, origine='RATTRAPAGE_GLOBAL')
+        doc['tolerance_ecart_unitaire'].update(
+            ecart=2, origine='RATTRAPAGE_GLOBAL' if stock_w03 else 'COLLECTE_INCREMENTALE_PRODUCTION')
     if not preuve_tolerance_valide(doc):
         return differe('SECONDE_CAPTURE_NON_POSTERIEURE_OU_PREUVE_INVALIDE', premiere)
     doc.update(statut='COMPLET', complet=True)
@@ -1174,6 +1199,8 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 if not report.get('complet'):
                     report, preuve_ecart = traiter_ecart_unitaire(
                         cache, horse, report, stock_w03=bool(reprise and not ferrures_seules),
+                        partant_w02=bool(not reprise and not perimetre and prochains_depart and not nocturne
+                                        and horse.get('motif_actualisation') == 'HISTORIQUE_ABSENT_OU_NON_DATE'),
                         collecte_independante=requete_reelle and
                         (not executor_reel or mesure.get('requetes', 0) >
                          sum(mesure.get('cache_http_par_ressource', {}).values())),

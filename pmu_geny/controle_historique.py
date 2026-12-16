@@ -95,7 +95,9 @@ def preuve_tolerance_valide(doc):
     if not isinstance(tolerance, dict):
         return False
     premiere = date_capture(tolerance.get('premiere_capture_utc'))
-    deux = tolerance.get('ecart') == 2 and tolerance.get('origine') == 'RATTRAPAGE_GLOBAL'
+    deux = tolerance.get('ecart') == 2 and tolerance.get('origine') in {
+        'RATTRAPAGE_GLOBAL', 'COLLECTE_INCREMENTALE_PRODUCTION',
+    }
     courante = preuve_ecart_unitaire(doc, autoriser_deux=deux)
     return bool(premiere and courante and courante['empreinte'] == tolerance.get('empreinte')
                 and premiere < date_capture(courante['capture_utc']))

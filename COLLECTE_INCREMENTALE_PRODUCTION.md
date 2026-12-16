@@ -124,3 +124,18 @@ artefacts d'exécution, pas dans le code métier.
 
 Les tests techniques ne démontrent pas un gain prédictif. Celui-ci doit être
 mesuré séparément sur les pronostics pré-départ enregistrés.
+
+
+### Partants sans historique : liens prioritaires et réserves
+
+W02 rapproche les identités avant les relectures de carrières. Les lectures de
+répertoire existantes servent les partants sans historique de J/J+1 en premier,
+puis ceux de J+2/J+3. La cadence et les pauses restent communes. Tant qu’un
+partant de J/J+1 n’a pas de source autorisée, la file ne relit pas une carrière
+déjà exploitable pour un simple rafraîchissement. Les carrières absentes qui
+ont un lien et les écarts confirmés avec une sortie PMU restent éligibles.
+
+Pour un partant dont la carrière manque, la règle de réserve est la même que
+dans W03 : seules les lignes vérifiées sont publiées, après deux captures
+indépendantes concordantes pour un petit écart documenté. Aucun classement
+n’est créé par défaut. Les écritures et leur vérification restent indépendantes.

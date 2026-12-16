@@ -390,3 +390,38 @@ class Collectes(unittest.TestCase):
             rapport = gp.collecter(dict(nom='EXEMPLE', geny=self.link), self.cache/'diagnostic')
         self.assertEqual(rapport['statut'], 'AUCUN_DEPART_GENY')
         self.assertFalse(rapport['complet'])
+
+
+class PrioriteW02(unittest.TestCase):
+    def test_w02_ne_relit_pas_une_carriere_disponible_si_des_liens_manquent(self):
+        now = datetime(2026, 12, 16, 21, tzinfo=timezone.utc)
+        passage = now.isoformat()
+        une_course = {'depart_a_venir_utc': (now + timedelta(hours=15)).isoformat(),
+                      'preparation_pmu_ok': True, 'vu_utc': passage}
+        urgent = {**une_course, 'motif_actualisation': 'HISTORIQUE_ABSENT_OU_NON_DATE',
+                  'course_url': 'https://www.geny.com/course/123/partants-pronostics',
+                  'course_geny_deja_lue': True, 'numero': '3',
+                  'prochain_essai_utc': (now + timedelta(minutes=10)).isoformat()}
+        joiso = {**une_course, 'motif_actualisation': 'PUBLICATION_GENY_EN_ATTENTE',
+                 'historique_complet_au_utc': (now-timedelta(days=1)).isoformat(),
+                 'derniere_course_officielle_utc': (now-timedelta(hours=2)).isoformat(),
+                 'geny': {'id': '2710894'}, 'derniere_performance_date': '2026-12-10'}
+        state = {'passage_utc': passage, 'politique_collecte': 'PROCHAINS_DEPARTS_SEULEMENT',
+                 'chevaux': {'urgent': urgent, 'joiso': joiso}}
+        with tempfile.TemporaryDirectory() as dossier, patch('pmu_geny.historique_individuel.recherche_autorisee', return_value=False):
+            cache = Path(dossier)
+            sauver(cache / inc.QUEUE, state)
+            self.assertEqual(inc.dates_identites_en_attente(cache, now), {'2026-12-17'})
+            self.assertEqual(inc.prochaine_tache(state, now, {}, phase='acquisition'),
+                             (None, 'IDENTITES_J_J1_PRIORITAIRES'))
+            state['prochain_acces_geny_utc'] = (now + timedelta(minutes=20)).isoformat()
+            self.assertEqual(inc.prochaine_tache(state, now, {}, phase='acquisition'), (None, 'COOLDOWN'))
+            del state['prochain_acces_geny_utc']
+            state['chevaux']['pret'] = {**une_course, 'motif_actualisation': 'HISTORIQUE_ABSENT_OU_NON_DATE',
+                                        'geny': {'id': '99999'}}
+            self.assertEqual(inc.prochaine_tache(state, now, {}, phase='acquisition'), ('pret', 'COLLECTE'))
+            del state['chevaux']['pret']
+            urgent.update(geny={'id': '123456'}, prochain_essai_utc=None)
+            sauver(cache / inc.QUEUE, state)
+            self.assertEqual(inc.dates_identites_en_attente(cache, now), set())
+            self.assertEqual(inc.prochaine_tache(state, now, {}, phase='acquisition'), ('urgent', 'COLLECTE'))

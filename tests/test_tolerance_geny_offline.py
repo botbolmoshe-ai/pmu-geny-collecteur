@@ -178,3 +178,26 @@ class ToleranceGeny(unittest.TestCase):
         self.assertEqual(rows[0]['statut_verification'], 'EXTRACTION_GENY_AVEC_RESERVE')
         r = ReconciliationHistoriques(self.cache, rows, now=self.now)
         self.assertEqual(r.historique(self.id)[:2], ('HISTO_OK_AVEC_RESERVE', 1))
+
+    def test_partant_w02_meme_reserve_que_w03(self):
+        ecarts = [
+            {'motif': 'ARRIVEE_NON_VERIFIEE', 'course_geny': str(9876500 + n),
+             'date': (self.now - timedelta(days=n)).isoformat()}
+            for n in (3, 5)
+        ]
+        premiere = {**self.document, 'nombre_annonce_geny': 3, 'performances_isolees': ecarts}
+        _, preuve = inc.traiter_ecart_unitaire(
+            self.cache, self.horse, self.report(self.cache/'premier', premiere),
+            collecte_independante=True, partant_w02=True)
+        self.assertIsNotNone(preuve)
+        self.horse['dernier_echec_collecte'] = {'preuve_ecart_unitaire': preuve}
+        suivante = {**premiere, 'extrait_utc': (self.now - timedelta(hours=1)).isoformat()}
+        rapport, _ = inc.traiter_ecart_unitaire(
+            self.cache, self.horse, self.report(self.cache/'second', suivante),
+            collecte_independante=True, partant_w02=True)
+        self.assertTrue(rapport['complet'])
+        capture = inc.accepter(self.cache, self.horse, rapport)
+        self.assertEqual(capture['tolerance_ecart_unitaire']['origine'], 'COLLECTE_INCREMENTALE_PRODUCTION')
+        self.assertEqual(capture['performances'], self.document['performances'])
+        self.assertEqual({row['statut_verification'] for row in source_historique(self.cache).values()},
+                         {'EXTRACTION_GENY_AVEC_RESERVE'})

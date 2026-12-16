@@ -100,10 +100,10 @@ class IndexProgrammesTest(unittest.TestCase):
         self.assertLess(s.index("Cycle automatique quotidien"),s.index("Synchroniser le registre Google Sheets"))
         self.assertNotIn("index_programmes_geny", s)
         geny = workflow.with_name("historiques-incrementaux.yml").read_text(encoding="utf-8")
-        self.assertLess(geny.index("Collecter, sauvegarder et synchroniser"),
-                        geny.index("python -m pmu_geny.geny_public"))
-        self.assertLess(geny.index("--acquisition-seule --max-minutes"),
-                        geny.index("python -m pmu_geny.index_programmes_geny"))
+        self.assertLess(geny.index("python -m pmu_geny.geny_public"),
+                        geny.index("Collecter, sauvegarder et synchroniser"))
+        self.assertLess(geny.index("python -m pmu_geny.index_programmes_geny"),
+                        geny.index("--acquisition-seule --max-minutes"))
         self.assertLess(s.index("Synchroniser le registre Google Sheets"),s.index("Apprentissage ML unique apres les cycles de resultats"))
         auto = s.split("Cycle automatique quotidien",1)[1].split("Experience ML manuelle",1)[0]
         self.assertNotIn("max_discoveries=1",auto)

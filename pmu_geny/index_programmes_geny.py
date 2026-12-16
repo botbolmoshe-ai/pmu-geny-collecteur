@@ -65,6 +65,8 @@ def dates_a_traiter(cache, now, *, cible=None):
         if derniere and timedelta(0) <= now-derniere < DELAI_REPRISE:
             continue
         dates.append(date)
+    if cible is not None:
+        return sorted(dates)  # J avant J+1 parmi les dates éligibles
     minimum = datetime.min.replace(tzinfo=timezone.utc)
     return sorted(dates, key=lambda date: (instant(tentatives.get(date)) or minimum, date))
 
