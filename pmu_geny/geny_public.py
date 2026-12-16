@@ -183,11 +183,8 @@ def historique(html, cheval, stamp):
         rang = x.get('rang')
         incident = x.get('incident')
         disqualification = DISQUALIFICATIONS_GENY.get(str(incident))
-        etat = str(c.get('etatCourse'))
-        if x.get('etatParticipation') != 'PARTANT' or not (
-                etat.startswith('ARRIVEE') or (etat == 'PARTANT' and disqualification)):
-            isoler('ARRIVEE_NON_VERIFIEE')
-            continue
+        # Les statuts d'engagement restent parfois figés sur une course
+        # historique. La date et le résultat explicite font seuls foi ici.
         try:
             depart = datetime.fromisoformat(c['dateHeureCourse'])
         except (ValueError, KeyError, TypeError):
@@ -201,14 +198,13 @@ def historique(html, cheval, stamp):
         if depart >= stamp or date != depart.date().isoformat():
             isoler('DATE_NON_VERIFIEE')
             continue
-        if etat == 'PARTANT' and depart.date() >= stamp.astimezone(PARIS).date():
-            isoler('ARRIVEE_NON_VERIFIEE')
-            continue
         if disqualification:
             rang = disqualification
         elif isinstance(incident, str) and incident in codes and rang in (0, None):
             rang = codes[incident]
-        elif incident or rang is None:
+        elif incident or not (
+                (type(rang) is int and rang > 0)
+                or (isinstance(rang, str) and rang.isdecimal() and int(rang) > 0)):
             isoler('INCIDENT_A_VERIFIER' if incident else 'SANS_RANG_NI_INCIDENT')
             continue
         discipline = {'MONTE': 'Monté', 'ATTELE': 'Attelé'}.get(champ_texte(c, 'specialite'))
