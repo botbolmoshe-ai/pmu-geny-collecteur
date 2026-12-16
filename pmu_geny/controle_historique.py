@@ -9,6 +9,7 @@ from datetime import datetime
 from hashlib import sha256
 import json
 from typing import Any
+from zoneinfo import ZoneInfo
 
 PARTIELS = frozenset({"PARTIEL_A_CONTROLER", "PARTIEL_HISTORIQUE", "DONNEES_INCOMPLETES", "DONNEES_INCOHERENTES"})
 
@@ -26,6 +27,22 @@ def date_capture(value):
         return date if date.utcoffset() is not None else None
     except (TypeError, ValueError):
         return None
+
+
+def arrivee_isolee_passee(ecart, stamp, rows):
+    """L'arrivée reste non vérifiée ; seule l'identité de la course fait preuve."""
+    ident = str(ecart.get('course_geny') or '')
+    date = ecart.get('date')
+    if (not ident.isdecimal() or int(ident) <= 0 or not isinstance(date, str) or len(date) <= 10
+            or any(str(row.get('course_geny')) == ident for row in rows)):
+        return False
+    try:
+        depart = datetime.fromisoformat(date)
+    except ValueError:
+        return False
+    if depart.utcoffset() is None:
+        depart = depart.replace(tzinfo=ZoneInfo('Europe/Paris'))
+    return depart < stamp
 
 
 def preuve_ecart_unitaire(doc, *, diagnostic=None):
@@ -46,11 +63,13 @@ def preuve_ecart_unitaire(doc, *, diagnostic=None):
             or not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows)
             or not isinstance(ecarts, list) or len(ecarts) > 1):
         return refuser('DOCUMENT_DE_PREUVE_INCOMPLET')
-    if ecarts and (not isinstance(ecarts[0], dict) or ecarts[0].get('motif') not in {
-            'INCIDENT_A_VERIFIER', 'SANS_RANG_NI_INCIDENT'
-    }):
-        motif = ecarts[0].get('motif') if isinstance(ecarts[0], dict) else None
-        return refuser(f'LIGNE_ISOLEE:{motif or "MOTIF_ABSENT"}')
+    if ecarts:
+        ecart = ecarts[0]
+        motif = ecart.get('motif') if isinstance(ecart, dict) else None
+        if motif not in {'INCIDENT_A_VERIFIER', 'SANS_RANG_NI_INCIDENT'} and not (
+            motif == 'ARRIVEE_NON_VERIFIEE' and arrivee_isolee_passee(ecart, date_capture(stamp), rows)
+        ):
+            return refuser(f'LIGNE_ISOLEE:{motif or "MOTIF_ABSENT"}')
     statut, motifs = classifier({'nombre_annonce_geny': extracted, 'nombre_extrait': extracted, 'performances': rows})
     if statut != 'COMPLET':
         return refuser('LIGNES_LUES_NON_VALIDES', *motifs)
