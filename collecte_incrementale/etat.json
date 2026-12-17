@@ -137022,14 +137022,14 @@
         "url_geny": "https://www.geny.com/cheval/2847249-metallica-smart",
         "course": "1705537"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2847249",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-07T11:18:32.231161+00:00",
       "derniere_verification_utc": "2026-12-07T11:18:32.231161+00:00",
       "prochaine_verification_utc": "2026-12-08T11:18:32.231161+00:00",
       "nombre_performances": 13,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-20",
       "sync_details": {
@@ -137070,7 +137070,19 @@
       },
       "format_structure_geny": false,
       "derniere_course_officielle": "2026-12-08_R1C8",
-      "couverture_derniere_sortie_pmu": ""
+      "couverture_derniere_sortie_pmu": "",
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T14:10:07.185731+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 14,
+        "nombre_extrait": 14,
+        "diagnostic": "resultats/incremental/2847249/1797516606375968626/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703304/partants-pronostics"
+      }
     },
     "2847251": {
       "nom": "MARQUISE DES ARRIS",
@@ -279495,7 +279507,7 @@
     }
   },
   "passage_utc": "2026-12-17T13:39:59.885878+00:00",
-  "maj_utc": "2026-12-17T14:10:01.974885+00:00",
+  "maj_utc": "2026-12-17T14:10:07.227061+00:00",
   "bilan": {
     "chevaux_suivis": 6868,
     "tentatives_collecte": 72,
@@ -280387,7 +280399,7 @@
   "sync_kpi_utc": "2026-12-17T13:38:45.115588+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T13:39:59.885878+00:00",
-    "controle_utc": "2026-12-17T14:10:01.974885+00:00",
+    "controle_utc": "2026-12-17T14:10:07.227061+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 15,
     "premiere_carriere_validee_secondes": 88.15,
@@ -280395,16 +280407,16 @@
     "captures_avec_reserve": 10,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 72,
+    "requetes_http_geny": 73,
     "requetes_geny_par_ressource": {
-      "document": 72
+      "document": 73
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 898.58,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 62.21,
+    "duree_acces_geny_secondes": 63.02,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 29.97,
+    "carrieres_validees_par_heure_cycle": 29.88,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
