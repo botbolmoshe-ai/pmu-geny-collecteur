@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "horodatage_utc": "2026-12-17T15:01:19.446994+00:00",
+  "horodatage_utc": "2026-12-17T15:35:56.923296+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 8,
@@ -102,7 +102,6 @@
         "offresInternet",
         "parisEvenement",
         "pays",
-        "prochaineCourse",
         "specialites",
         "statut",
         "timezoneOffset"
@@ -650,9 +649,13 @@
       "date": "2026-12-17",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-17T15:45:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        2,
+        3,
+        12
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 18000,
@@ -678,10 +681,14 @@
       "code": "R1C5",
       "date": "2026-12-17",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-      "depart": "2026-12-17T16:17:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "depart": "2026-12-17T16:21:00+01:00",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        8,
+        5,
+        7
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 35000,
@@ -707,8 +714,8 @@
       "code": "R1C6",
       "date": "2026-12-17",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-      "depart": "2026-12-17T16:50:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-17T16:54:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -1130,16 +1137,20 @@
       "date": "2026-12-17",
       "hippodrome": "HIPPODROME DE PAU",
       "depart": "2026-12-17T16:01:00+01:00",
-      "statut_pmu": "CHEVAUX_SOUS_ORDRES",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        1,
+        11,
+        15
+      ]
     },
     {
       "code": "R4C1",
       "date": "2026-12-17",
       "hippodrome": "HIPPODROME DE DEAUVILLE",
-      "depart": "2026-12-17T16:32:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-17T16:38:00+01:00",
+      "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -1326,13 +1337,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE CLAMART",
       "depart": "2026-12-17T15:45:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 14,
       "num_reunion": 1,
       "num_course": 4,
       "distance_m": 2700,
       "discipline": "TROT_ATTELE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        2,
+        3,
+        12
+      ],
       "parametres_pmu": {
         "distance": 2700,
         "discipline": "ATTELE",
@@ -1354,14 +1369,18 @@
       "code": "R1C5",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE CONCHES",
-      "depart": "2026-12-17T16:17:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "depart": "2026-12-17T16:21:00+01:00",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 16,
       "num_reunion": 1,
       "num_course": 5,
       "distance_m": 2100,
       "discipline": "TROT_ATTELE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        8,
+        5,
+        7
+      ],
       "parametres_pmu": {
         "distance": 2100,
         "discipline": "ATTELE",
@@ -1383,8 +1402,8 @@
       "code": "R1C6",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE JUSSY",
-      "depart": "2026-12-17T16:50:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-17T16:54:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 12,
       "num_reunion": 1,
       "num_course": 6,
@@ -1462,5 +1481,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
