@@ -62,6 +62,41 @@ class ActifTests(unittest.TestCase):
         self.assertIn(ACTIVE_FEATURES.index('depart_autostart'),imputer.indicator_.features_)
         self.assertEqual(snap.read_bytes(),original)
 
+    def test_prediction_elargie_au_perimetre_retenu_attele_et_monte(self):
+        from pmu_geny.ml_v19 import pmu_rows
+        from pmu_geny.valorisation_ml import index_confrontations, confrontations
+
+        self.exemple()
+        entrainer(self.cache, self.now)
+        raw = {"participants": [{**h, "idCheval": f"CHEVAL-{h['numPmu']}"}
+                               for h in self.raw["participants"]]}
+        now = datetime(2026, 12, 19, 9, tzinfo=timezone.utc)
+        debut = {**self.course, "date": "2026-12-19", "depart": "2026-12-19T13:00:00+01:00",
+                 "hippodrome": "Cagnes-sur-Mer", "allocation_eur": 50000}
+        archive = self.cache / 'sorties_pmu/2026-12-01_R1C1.json'
+        old = {"course": "2026-12-01_R1C1", "depart": "2026-12-01T10:00:00+00:00",
+               "source": "https://online.turfinfo.api.pmu.fr/test", "sorties": [
+                   {"id_pmu": f"CHEVAL-{n}", "rang": n, "distance_m": 2700,
+                    "verifie_utc": "2026-12-01T10:30:00+00:00" if n < 3 else "2026-12-20T10:30:00+00:00"}
+                   for n in (1, 2, 3)]}
+        for discipline in ("TROT_ATTELE", "TROT_MONTE"):
+            with self.subTest(discipline=discipline):
+                course = {**debut, "discipline": discipline}
+                save(archive, {**old, 'discipline': discipline})
+                index = index_confrontations(self.cache, now)
+                proofs = confrontations(self.cache, course, {"CHEVAL-1", "CHEVAL-2", "CHEVAL-3"}, now, index=index)
+                self.assertEqual(set(proofs), {"CHEVAL-1", "CHEVAL-2"})
+                self.assertEqual(proofs["CHEVAL-1"]["confrontations_gagnees_pct"], 1)
+                with patch('pmu_geny.valorisation_ml.historique', return_value={"duo_sorties": 8}):
+                    evidence = pmu_rows(self.cache, course, raw, now, index_confrontations=lambda: index)
+                    self.assertTrue(all(h["features"]["duo_sorties"] == 8 for h in evidence[1]))
+                self.assertEqual(predict_pmu(self.cache, course, raw, now, prepared=evidence),
+                                 "ML_EXPERIMENTAL_CALCULE")
+                self.assertEqual(predict_pmu(self.cache, {**course, "hippodrome": "Vire"}, raw, now),
+                                 "HORS_PERIMETRE")
+                self.assertEqual(predict_pmu(self.cache, {**course, "allocation_eur": 40000}, raw, now),
+                                 "HORS_PERIMETRE")
+
     def test_pas_de_reentrainement_pour_des_captures_non_encore_etiquetees(self):
         self.exemple();a=entrainer(self.cache,self.now);path=modele_disponible(self.cache)
         before=path.read_bytes()
