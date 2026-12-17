@@ -62,6 +62,31 @@ class ActifTests(unittest.TestCase):
         self.assertIn(ACTIVE_FEATURES.index('depart_autostart'),imputer.indicator_.features_)
         self.assertEqual(snap.read_bytes(),original)
 
+    def test_avis_et_palmares_appris_puis_visibles_au_calcul_sans_rejouer_le_passe(self):
+        snap = self.exemple()
+        data = load(snap)
+        data.update(features_schema=MODEL_SCHEMA, source='PMU_API_PARTICIPANTS')
+        signaux = dict(avis_pmu_editorial_top3=1, avis_geny_favori=1, zeturf_ecurie_faute=1,
+                       carriere_sorties=30, saison_sorties=9, duo_sorties=4)
+        data['chevaux'][0]['features'].update(signaux)
+        save(snap, data)
+        frozen = snap.read_bytes()
+        fit = entrainer(self.cache, self.now)
+        for champ in signaux:
+            self.assertEqual(fit['couverture_variables'][champ], 1)
+        prepared = ('OK', [
+            {'numero': n, 'nom': f'Test {n}', 'cheval_id': str(n),
+             'features': signaux if n == 1 else {}}
+            for n in range(1, 5)
+        ], {'np_non_verifies': 0})
+        self.assertEqual(predict_pmu(self.cache, self.course, self.raw, self.now, prepared=prepared),
+                         'ML_EXPERIMENTAL_CALCULE')
+        out = load(self.cache/'pronostics/2026-11-17_R3C1_ml_latest.json')
+        for groupe in ('PMU', 'Geny', 'ZEturf', 'Palmarès carrière', 'Forme depuis janvier', 'Tandem cheval-driver'):
+            self.assertEqual(out['couverture_signaux'][groupe]['partants_renseignes'], 1)
+        self.assertEqual(out['couverture_signaux']['PMU']['observations_apprentissage']['avis_pmu_editorial_top3'], 1)
+        self.assertEqual(snap.read_bytes(), frozen)
+
     def test_prediction_elargie_au_perimetre_retenu_attele_et_monte(self):
         from pmu_geny.ml_v19 import pmu_rows
         from pmu_geny.valorisation_ml import index_confrontations, confrontations
