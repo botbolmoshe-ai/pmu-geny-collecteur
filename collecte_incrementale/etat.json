@@ -153144,7 +153144,7 @@
       "nombre_performances": 22,
       "nombre_annonce_geny": 22,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2858875",
         "nom": "Nano Up Star",
@@ -153171,7 +153171,20 @@
         ]
       },
       "derniere_course_officielle_utc": "2026-12-06T13:07:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T14:41:47.531889+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 23,
+        "nombre_extrait": 23,
+        "diagnostic": "resultats/incremental/2858875/1797518506595789639/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703000/partants-pronostics"
+      }
     },
     "2858886": {
       "nom": "NAOS DREAM",
@@ -279791,7 +279804,7 @@
     }
   },
   "passage_utc": "2026-12-17T14:13:33.611707+00:00",
-  "maj_utc": "2026-12-17T14:41:42.750452+00:00",
+  "maj_utc": "2026-12-17T14:41:47.580969+00:00",
   "bilan": {
     "chevaux_suivis": 6868,
     "tentatives_collecte": 68,
@@ -280598,7 +280611,7 @@
   "sync_kpi_utc": "2026-12-17T14:12:14.991773+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T14:13:33.611707+00:00",
-    "controle_utc": "2026-12-17T14:41:42.750452+00:00",
+    "controle_utc": "2026-12-17T14:41:47.580969+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -280606,14 +280619,14 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 68,
+    "requetes_http_geny": 69,
     "requetes_geny_par_ressource": {
-      "document": 68
+      "document": 69
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 899.06,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 57.65,
+    "duree_acces_geny_secondes": 58.59,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
