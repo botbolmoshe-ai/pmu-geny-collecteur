@@ -141,6 +141,42 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(path.read_bytes(), freeze)
 
 
+    def test_distance_de_base_geny_et_recul_pmu_avec_preuve(self):
+        for ident, nom, rang, chrono in (
+                ('2800330', 'Léo Perrine', '1', "1'14''8"),
+                ('2796605', 'Le Boss Danover', '6', "1'15''0")):
+            with self.subTest(cheval=nom):
+                row = self.capture(ident, nom)
+                path = self.cache / 'historiques' / ident / 'historique_geny.json'
+                doc = lire(path)
+                perf = dict(date='2026-11-13', hippodrome='Nantes', discipline='Attelé',
+                            distance_m='3000', classement=rang, chrono=chrono)
+                doc['performances'] = [perf]
+                ecrire(path, doc)
+                cle = f'PMU|2026-11-13_R10C5|ID-{ident}'
+                publiee = {**row, **perf, 'distance_m': '3025', 'cle_performance': cle,
+                           'cle_sortie_pmu': cle, 'id_cheval_pmu': f'ID-{ident}',
+                           'statut_verification': 'Confirmé par Geny'}
+                preuve = dict(cle_sortie_pmu=cle, source=doc['source_url'],
+                              verifie_utc=STAMP, motif='', distance_base_pmu='3000',
+                              performances=[perf])
+                preuve_path = self.cache / 'sorties_pmu_geny' / ident / '2026-11-13_R10C5.json'
+
+                def statut(*rows):
+                    return ReconciliationHistoriques(self.cache, rows, now=NOW).historique(ident)[:2]
+
+                self.assertEqual(statut(publiee), ('HISTO_PUBLICATION_EN_ATTENTE', 1))
+                ecrire(preuve_path, {'observations': [preuve]})
+                self.assertEqual(statut(publiee), ('HISTO_OK_NOM_ID', 1))
+                self.assertEqual(publiee['distance_m'], '3025')
+                for variante in ({'classement': '5'}, {'chrono': "1'15''9"}, {'id_cheval_pmu': 'AUTRE'}):
+                    self.assertEqual(statut({**publiee, **variante}),
+                                     ('HISTO_PUBLICATION_EN_ATTENTE', 1))
+                self.assertEqual(statut(publiee, dict(publiee)),
+                                 ('HISTO_PUBLICATION_EN_ATTENTE', 1))
+                ecrire(preuve_path, {'observations': [preuve, {**preuve, 'motif': 'conflit'}]})
+                self.assertEqual(statut(publiee), ('HISTO_PUBLICATION_EN_ATTENTE', 1))
+
     def test_capture_avec_variantes_du_meme_resultat_reste_partielle(self):
         row = self.capture('2731917', 'Jazz Pettevinière', total=2)
         path = self.cache/'historiques/2731917/historique_geny.json'
