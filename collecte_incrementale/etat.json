@@ -273000,7 +273000,7 @@
       "nombre_performances": 25,
       "nombre_annonce_geny": 25,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2823494",
         "nom": "Mélodie Béco",
@@ -273013,7 +273013,22 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "premier_depart_reunion_utc": "2026-12-17T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T05:51:47.713607+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:25/26"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 26,
+        "nombre_extrait": 25,
+        "diagnostic": "resultats/incremental/2823494/1797486706720761902/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE"
+      }
     },
     "2026-12-17_R2C1_1": {
       "nom": "MUST MAJYC",
@@ -276684,13 +276699,13 @@
     }
   },
   "passage_utc": "2026-12-17T05:35:58.449686+00:00",
-  "maj_utc": "2026-12-17T05:51:43.618771+00:00",
+  "maj_utc": "2026-12-17T05:51:47.746546+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 39,
     "captures_validees": 3,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 12,
+    "captures_incompletes_rejetees": 13,
     "collectes_rejetees": 36,
     "synchronisations_en_attente": 6,
     "actualisations_en_attente": 5423
@@ -277188,24 +277203,24 @@
   "sync_kpi_utc": "2026-12-17T05:10:16.929005+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T05:35:58.449686+00:00",
-    "controle_utc": "2026-12-17T05:51:43.618771+00:00",
+    "controle_utc": "2026-12-17T05:51:47.746546+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "premiere_carriere_validee_secondes": 756.96,
-    "captures_incompletes_rejetees": 12,
+    "captures_incompletes_rejetees": 13,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 39,
+    "requetes_http_geny": 40,
     "requetes_geny_par_ressource": {
-      "document": 39
+      "document": 40
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 553.27,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 34.47,
+    "duree_acces_geny_secondes": 35.47,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 11.43,
+    "carrieres_validees_par_heure_cycle": 11.38,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
