@@ -27,6 +27,11 @@ SCHEMAS_CAPTURES_PMU = frozenset({MODEL_SCHEMA, 'pmu-podium-v34'})
 CHAMPS_RETIRES = frozenset({'meteo_pluie_mm', 'meteo_vent_kmh',
                             'meteo_temperature_c', 'meteo_humidite_pct'})
 ACTIVE_MODEL_SCHEMA = 'pmu-podium-actif-v2'
+PALMARES_RESEARCH = {
+    'Palmarès carrière': ('carriere_sorties', 'carriere_victoires', 'carriere_podiums'),
+    'Forme depuis janvier': ('saison_sorties', 'saison_taux_victoires', 'saison_taux_podiums'),
+}
+PALMARES_FIELDS = tuple(field for group in PALMARES_RESEARCH.values() for field in group)
 FERRURE_RESEARCH = ('forme_ferrure_neutre', 'forme_ferrure_moderee', 'forme_ferrure_actuelle')
 CHRONO_RESEARCH = ('chrono_comparable_mediane_sec_km', 'chrono_comparable_nb_sorties')
 DEPART_RESEARCH = {
@@ -68,11 +73,31 @@ def features(horse, history, course, context=None, *, legacy=False):
     date=departure.date()
     rows=[]
     seen=set()
+    palmares = {}
+    documente = not legacy and history.get('statut') == 'COMPLET'
     for p in history.get('performances',[]):
         try: d=datetime.fromisoformat(p['date']).date()
         except (KeyError,ValueError,TypeError):continue
         age=(date-d).days
-        if age<=0 or age>730:continue
+        if age <= 0:
+            continue
+        if documente:
+            rang = str(p.get('classement', '')).strip().casefold()
+            if _classement(rang) is not None:
+                # Ne compter qu’une sortie identifiée ; ignorer un doublon de fiche.
+                identite = (d, normaliser_hippodrome(p.get('hippodrome')))
+                cle = p.get('course_key') or p.get('id_course')
+                if cle:
+                    identite += (str(cle),)
+                match = re.match(r'^[1-9][0-9]*', rang)
+                valeur = (d.year, _discipline(p.get('discipline')),
+                          int(match[0]) if match else None)
+                if identite not in palmares:
+                    palmares[identite] = valeur
+                elif palmares[identite] != valeur:
+                    palmares[identite] = None  # Divergence, ne pas inventer le résultat.
+        if age > 730:
+            continue
         if discipline and _discipline(p.get('discipline')) != discipline:
             continue
         rank=str(p.get('classement','')).strip().casefold()
@@ -123,6 +148,17 @@ def features(horse, history, course, context=None, *, legacy=False):
             out[key] = None
     if not legacy and history and target_dist is not None:
         out['sorties_geny_comparables_120j'] = sum(r[0] <= 120 for r in comparable)
+    attestes = [preuve for preuve in palmares.values() if preuve is not None]
+    if attestes:
+        out.update(carriere_sorties=len(attestes),
+                   carriere_victoires=sum(rang == 1 for _, _, rang in attestes),
+                   carriere_podiums=sum(rang in (1, 2, 3) for _, _, rang in attestes))
+        saison = [rang for annee, specialite, rang in attestes
+                  if annee == date.year and discipline and specialite == discipline]
+        if saison:
+            out.update(saison_sorties=len(saison),
+                       saison_taux_victoires=sum(rang == 1 for rang in saison) / len(saison),
+                       saison_taux_podiums=sum(rang in (1, 2, 3) for rang in saison) / len(saison))
     for key in FEATURES:
         if key not in out:out[key]=numeric(context.get(key))
     return out
@@ -181,7 +217,7 @@ def snapshot(cache,course,manifest,now=None):
     return 'CAPTURE'
 
 
-def pmu_rows(cache,course,raw,now,*,legacy=False):
+def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
     """Meme extraction PMU pour capture et inference; aucune requete reseau."""
     from .auto_v18 import _list, _num
     from .formes_contextuelles_v32 import (
@@ -197,7 +233,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     from .echeances_production import instant
     from .signaux_avis_geny import variables as variables_avis_geny
     from .engagement_ml import calculer as calculer_engagement
-    from .selection_metier_v20_4 import normaliser_hippodrome
+    from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
     from . import valorisation_ml
     cache=Path(cache)
     participants=_list(raw,'participants','partants')
@@ -213,11 +249,15 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     context=_valid_context(cache,course,now,legacy=legacy)
     discipline = _discipline(course.get('discipline'))
     depart = instant(course.get('depart'))
-    pilote = (not legacy and discipline == 'a' and depart and now < depart
-              and normaliser_hippodrome(course.get('hippodrome')) == 'vincennes')
+    valoriser = (not legacy and discipline in ('a', 'm') and depart and now < depart
+                 and not hippodrome_exclu(course.get('hippodrome'))
+                 and not hors_perimetre_restreint(course))
     ids_partants = {p['id_pmu'] for p in profils.values()
                     if p.get('id_pmu') and p.get('statut_np') == 'PARTANT'}
-    confrontation = valorisation_ml.confrontations(cache, course, ids_partants, now) if pilote else {}
+    confrontation = {}
+    if valoriser and len(ids_partants) >= 2:
+        index = index_confrontations() if index_confrontations is not None else None
+        confrontation = valorisation_ml.confrontations(cache, course, ids_partants, now, index=index)
     engagement = f"{course.get('date', '')}_{course.get('code', '')}"
     observations_zeturf = avis_zeturf.observations(cache, engagement, depart, now) if not legacy else {}
     has_connections = any(p.get('driver_jockey') or p.get('entraineur') for p in profils.values())
@@ -329,7 +369,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
                     cache, engagement, numero, profil, depart, now)))
                 avis_partant = avis_zeturf.champs_partant(observations_zeturf, numero, horse_name)
                 research.update(avis_zeturf.variables(avis_partant))
-                if pilote:
+                if valoriser:
                     research.update(valorisation_ml.historique(
                         course, profil, historique_forme.get('performances', []), now))
                     research.update(confrontation.get(profil.get('id_pmu'), {}))
@@ -662,7 +702,7 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipatio
     schema, fields = signature
     added = fields[len(FEATURES):]
     supported = (schema == MODEL_SCHEMA and fields[:len(FEATURES)] == FEATURES
-                 and len(set(added)) == len(added) and set(added) <= set((*OPTIONAL_FEATURES, *VALORISATION))) or (
+                 and len(set(added)) == len(added) and set(added) <= set((*OPTIONAL_FEATURES, *VALORISATION, *PALMARES_FIELDS))) or (
         signature == ('pmu-podium-v33', LEGACY_FEATURES)) or (
         experimental and schema == ACTIVE_MODEL_SCHEMA
         and fields in (PREVIOUS_ACTIVE_FEATURES, ACTIVE_FEATURES))

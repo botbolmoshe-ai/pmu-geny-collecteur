@@ -1,4 +1,4 @@
-"""Signaux pré-départ pour la valorisation des partants à Vincennes."""
+"""Signaux pré-départ pour la valorisation des partants du périmètre PMU."""
 from collections import Counter, defaultdict
 from datetime import timedelta
 from pathlib import Path
@@ -61,39 +61,63 @@ def historique(course, profil, performances, observation):
     return {**_bilan('duo', duo), **_bilan('parcours', parcours)}
 
 
-def confrontations(cache, course, ids_partants, observation):
+def index_confrontations(cache, observation):
+    """Lire les sorties une fois par passage, sans requête ni stockage supplémentaire."""
     from .ml_v19 import load, numeric
 
-    if len(ids_partants) < 2:
-        return {}
-    distance = numeric(course.get('distance_m'))
     debut = (observation.astimezone(PARIS).date() - timedelta(days=365)).isoformat()
-    rencontres, victoires = Counter(), Counter()
-    devances = defaultdict(set)
+    index = defaultdict(list)
     for path in (Path(cache) / 'sorties_pmu').glob('????-??-??_R*C*.json'):
         if path.stem[:10] < debut:
             continue
         doc = load(path, {}) or {}
         depart = instant(doc.get('depart'))
-        if (doc.get('course') != path.stem or not depart or depart >= observation
-                or not doc.get('source', '').startswith('https://online.turfinfo.api.pmu.fr/')
-                or _discipline(doc.get('discipline')) != _discipline(course.get('discipline'))):
+        discipline = _discipline(doc.get('discipline'))
+        if (doc.get('course') != path.stem or not depart or not discipline
+                or not doc.get('source', '').startswith('https://online.turfinfo.api.pmu.fr/')):
             continue
-        classes = {}
+        par_distance = defaultdict(dict)
         for row in doc.get('sorties', []):
             ident = row.get('id_pmu')
             preuve = instant(row.get('verifie_utc'))
             rang = row.get('rang')
-            if (ident in ids_partants and isinstance(rang, int) and rang > 0
-                    and preuve and depart < preuve <= observation and numeric(row.get('distance_m')) == distance):
-                classes[ident] = rang
-        for ident, rang in classes.items():
-            for adversaire, autre_rang in classes.items():
-                if ident != adversaire and rang != autre_rang:
-                    rencontres[ident] += 1
-                    if rang < autre_rang:
-                        victoires[ident] += 1
-                        devances[ident].add(adversaire)
+            distance = numeric(row.get('distance_m'))
+            if ident and isinstance(rang, int) and rang > 0 and preuve and depart < preuve:
+                par_distance[distance][ident] = (rang, preuve)
+        for distance, classes in par_distance.items():
+            entree = (path.stem, depart, classes)
+            for ident in classes:
+                index[discipline, distance, ident].append(entree)
+    return index
+
+
+def confrontations(cache, course, ids_partants, observation, *, index=None):
+    from .ml_v19 import numeric
+
+    if len(ids_partants) < 2:
+        return {}
+    if index is None:
+        index = index_confrontations(cache, observation)
+    distance = numeric(course.get('distance_m'))
+    discipline = _discipline(course.get('discipline'))
+    debut = (observation.astimezone(PARIS).date() - timedelta(days=365)).isoformat()
+    rencontres, victoires = Counter(), Counter()
+    devances = defaultdict(set)
+    vues = set()
+    for ident in ids_partants:
+        for cle, depart, releve in index.get((discipline, distance, ident), ()):
+            if cle in vues or cle[:10] < debut or depart >= observation:
+                continue
+            vues.add(cle)
+            classes = {participant: rang for participant, (rang, preuve) in releve.items()
+                       if participant in ids_partants and preuve <= observation}
+            for participant, rang in classes.items():
+                for adversaire, autre_rang in classes.items():
+                    if participant != adversaire and rang != autre_rang:
+                        rencontres[participant] += 1
+                        if rang < autre_rang:
+                            victoires[participant] += 1
+                            devances[participant].add(adversaire)
     return {ident: {'confrontations_classees': total,
                     'adversaires_devances': len(devances[ident]),
                     'confrontations_gagnees_pct': victoires[ident] / total}
