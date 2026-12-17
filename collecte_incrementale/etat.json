@@ -28756,7 +28756,7 @@
       "verification_periodique": true,
       "course_url": "https://www.geny.com/course/1698921/partants-pronostics",
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2730667",
       "geny": {
         "id": "2730667",
@@ -28769,7 +28769,7 @@
       "derniere_verification_utc": "2026-11-14T17:19:36.253834+00:00",
       "prochaine_verification_utc": "2026-11-15T17:19:36.253834+00:00",
       "nombre_performances": 57,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "derniere_performance_date": "2026-11-18",
       "sync_details": {
         "Historique chevaux": {
@@ -28797,7 +28797,22 @@
       "id_pmu": "JAMES OF CARLY-THEA DE JELMA-ROLLING D'HERIPRE",
       "format_structure_geny": false,
       "nombre_annonce_geny": 57,
-      "premier_depart_reunion_utc": "2026-12-19T12:23:00+00:00"
+      "premier_depart_reunion_utc": "2026-12-19T12:23:00+00:00",
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T17:08:14.578810+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:56/57"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 57,
+        "nombre_extrait": 56,
+        "diagnostic": "resultats/incremental/2730667/1797527293805306186/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1698921/partants-pronostics"
+      }
     },
     "2730670": {
       "nom": "JORDANIE GLAM",
@@ -280197,13 +280212,13 @@
     }
   },
   "passage_utc": "2026-12-17T16:39:39.309906+00:00",
-  "maj_utc": "2026-12-17T17:08:10.300489+00:00",
+  "maj_utc": "2026-12-17T17:08:14.613940+00:00",
   "bilan": {
     "chevaux_suivis": 6869,
     "tentatives_collecte": 70,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 16,
+    "captures_incompletes_rejetees": 17,
     "collectes_rejetees": 69,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5440
@@ -280809,22 +280824,22 @@
   "sync_kpi_utc": "2026-12-17T16:38:27.897073+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T16:39:39.309906+00:00",
-    "controle_utc": "2026-12-17T17:08:10.300489+00:00",
+    "controle_utc": "2026-12-17T17:08:14.613940+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 1569.74,
-    "captures_incompletes_rejetees": 16,
+    "captures_incompletes_rejetees": 17,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 70,
+    "requetes_http_geny": 71,
     "requetes_geny_par_ressource": {
-      "document": 70
+      "document": 71
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 945.06,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 54.58,
+    "duree_acces_geny_secondes": 55.35,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 2.1,
     "carrieres_publiees_par_heure_cycle": 0.0,
