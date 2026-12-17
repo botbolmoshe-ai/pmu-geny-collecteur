@@ -228,6 +228,17 @@ class IntegrationV32(unittest.TestCase):
             self.assertEqual(avis["signaux"]["engagement"]["favorable"], ["PMU", "Geny"])
             self.assertEqual(avis["signaux"]["faute"]["defavorable"], ["ZEturf"])
             self.assertEqual(doc["top3"][1]["avis_direct"]["sources"], [])
+            from pmu_geny.ml_v19 import ACTIVE_FEATURES, AVIS_MODELE, pmu_rows
+
+            self.assertTrue(set(AVIS_MODELE) <= set(ACTIVE_FEATURES))
+            status, rows, _ = pmu_rows(cache, COURSE, raw, NOW)
+            self.assertEqual(status, "OK")
+            features = {row["numero"]: row["features"] for row in rows}
+            self.assertAlmostEqual(features[4]["avis_pmu_score_texte"], 0.1)
+            self.assertEqual(features[4]["avis_geny_favori"], 1)
+            self.assertEqual(features[4]["zeturf_ecurie_faute"], 1)
+            self.assertNotIn("zeturf_commentaire_engagement", features[4])
+            self.assertTrue(set(AVIS_MODELE).isdisjoint(features[1]))
 
     def test_pmu_geny_palimpseste_scores_sources_et_np(self):
         with tempfile.TemporaryDirectory() as tmp:
