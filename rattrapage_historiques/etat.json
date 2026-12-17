@@ -73499,7 +73499,7 @@
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
       "dernier_echec_collecte": {
-        "utc": "2026-12-16T23:02:47.258313+00:00",
+        "utc": "2026-12-17T23:02:09.263455+00:00",
         "statut": "AUCUN_DEPART_GENY",
         "motifs": [
           "AUCUN_DEPART_GENY"
@@ -73508,7 +73508,7 @@
         "identite_verifiee": null,
         "nombre_annonce_geny": 0,
         "nombre_extrait": 0,
-        "diagnostic": "resultats/incremental/contexte_0dc55f960e01226d630b8d63/1797462166778307747/resultat.json",
+        "diagnostic": "resultats/incremental/contexte_0dc55f960e01226d630b8d63/1797548528576799292/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1697679/partants-pronostics"
       },
       "lecture_incidents_v2": true
@@ -128188,7 +128188,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-17T23:01:48.325833+00:00",
-  "maj_utc": "2026-12-17T23:02:05.628627+00:00",
+  "maj_utc": "2026-12-17T23:02:09.299995+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 77,
@@ -130223,7 +130223,7 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-17T23:01:48.325833+00:00",
-    "controle_utc": "2026-12-17T23:02:05.628627+00:00",
+    "controle_utc": "2026-12-17T23:02:09.299995+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -130231,12 +130231,14 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 1,
+    "requetes_geny_par_ressource": {
+      "document": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 30,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 0.68,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
@@ -130253,13 +130255,9 @@
   },
   "derniere_acquisition_validee_utc": "2026-12-16T23:22:58.117772+00:00",
   "essais_carrieres_nuit": {
-    "nuit": "2026-12-16",
+    "nuit": "2026-12-17",
     "identifiants": {
-      "2907573": 2,
-      "2907571": 2,
-      "2577759": 1,
-      "2802988": 2,
-      "2690544": 2
+      "2907573": 2
     }
   }
 }
