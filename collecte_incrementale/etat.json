@@ -278237,7 +278237,22 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-19T12:23:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T13:27:27.213652+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:39/40"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 40,
+        "nombre_extrait": 39,
+        "diagnostic": "resultats/incremental/2759217/1797514046817312566/resultat.json",
+        "diagnostic_tolerance_ecart": "LIGNE_ISOLEE:DISTANCE_NON_VERIFIEE"
+      }
     },
     "2765556": {
       "nom": "KAYNE RICHER",
@@ -278677,13 +278692,13 @@
     }
   },
   "passage_utc": "2026-12-17T13:05:58.744627+00:00",
-  "maj_utc": "2026-12-17T13:27:23.507499+00:00",
+  "maj_utc": "2026-12-17T13:27:27.245519+00:00",
   "bilan": {
     "chevaux_suivis": 6868,
     "tentatives_collecte": 34,
     "captures_validees": 21,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 13,
+    "captures_incompletes_rejetees": 14,
     "collectes_rejetees": 13,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5477
@@ -279719,24 +279734,24 @@
   "sync_kpi_utc": "2026-12-17T12:38:35.212594+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T13:05:58.744627+00:00",
-    "controle_utc": "2026-12-17T13:27:23.507499+00:00",
+    "controle_utc": "2026-12-17T13:27:27.245519+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 21,
     "premiere_carriere_validee_secondes": 318.33,
-    "captures_incompletes_rejetees": 13,
+    "captures_incompletes_rejetees": 14,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 34,
+    "requetes_http_geny": 35,
     "requetes_geny_par_ressource": {
-      "document": 34
+      "document": 35
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 913.9,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 31.46,
+    "duree_acces_geny_secondes": 31.86,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 58.84,
+    "carrieres_validees_par_heure_cycle": 58.67,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
