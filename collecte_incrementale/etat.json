@@ -145990,7 +145990,7 @@
       "verification_periodique": true,
       "course_url": "https://www.geny.com/course/1699741/partants-pronostics",
       "id": "2854176",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2854176",
         "nom": "Mandarine",
@@ -146004,7 +146004,7 @@
       "derniere_verification_utc": "2026-11-13T20:28:47.011828+00:00",
       "prochaine_verification_utc": "2026-11-14T20:28:47.011828+00:00",
       "nombre_performances": 21,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "derniere_performance_date": "2026-11-25",
       "sync_details": {
         "Historique chevaux": {
@@ -146031,7 +146031,22 @@
       "preparation_pmu_ok": true,
       "nombre_annonce_geny": 21,
       "id_pmu": "MANDARINE-HONORA AVIS-FACE TIME BOURBON",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T05:52:11.568222+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:20/21"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 21,
+        "nombre_extrait": 20,
+        "diagnostic": "resultats/incremental/2854176/1797486730901666191/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1699741/partants-pronostics"
+      }
     },
     "2854273": {
       "nom": "NAMARETTI DEVOL",
@@ -276699,13 +276714,13 @@
     }
   },
   "passage_utc": "2026-12-17T05:35:58.449686+00:00",
-  "maj_utc": "2026-12-17T05:52:07.767663+00:00",
+  "maj_utc": "2026-12-17T05:52:11.599827+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 40,
     "captures_validees": 3,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 13,
+    "captures_incompletes_rejetees": 14,
     "collectes_rejetees": 37,
     "synchronisations_en_attente": 6,
     "actualisations_en_attente": 5423
@@ -277203,24 +277218,24 @@
   "sync_kpi_utc": "2026-12-17T05:10:16.929005+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T05:35:58.449686+00:00",
-    "controle_utc": "2026-12-17T05:52:07.767663+00:00",
+    "controle_utc": "2026-12-17T05:52:11.599827+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "premiere_carriere_validee_secondes": 756.96,
-    "captures_incompletes_rejetees": 13,
+    "captures_incompletes_rejetees": 14,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 40,
+    "requetes_http_geny": 41,
     "requetes_geny_par_ressource": {
-      "document": 40
+      "document": 41
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 567.59,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 35.47,
+    "duree_acces_geny_secondes": 36.13,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 11.14,
+    "carrieres_validees_par_heure_cycle": 11.1,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
