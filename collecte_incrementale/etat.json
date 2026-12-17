@@ -93957,7 +93957,7 @@
         "url_geny": "https://www.geny.com/cheval/2809409-lewis-river",
         "course": "1705531"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2809409",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-02T22:37:13.677124+00:00",
@@ -93965,7 +93965,7 @@
       "prochaine_verification_utc": "2026-12-03T22:37:13.677124+00:00",
       "nombre_performances": 33,
       "nombre_annonce_geny": 33,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-05",
       "sync_details": {
@@ -93991,7 +93991,19 @@
       },
       "sync_utc": "2026-12-02T22:37:35.230406+00:00",
       "derniere_course_officielle_utc": "2026-12-03T16:35:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T14:43:01.422557+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 34,
+        "nombre_extrait": 34,
+        "diagnostic": "resultats/incremental/2809409/1797518581071141370/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702103/partants-pronostics"
+      }
     },
     "2809769": {
       "nom": "LEOPOLD DU BANNEY",
@@ -279828,7 +279840,7 @@
     }
   },
   "passage_utc": "2026-12-17T14:13:33.611707+00:00",
-  "maj_utc": "2026-12-17T14:42:57.303493+00:00",
+  "maj_utc": "2026-12-17T14:43:01.465967+00:00",
   "bilan": {
     "chevaux_suivis": 6868,
     "tentatives_collecte": 71,
@@ -280635,7 +280647,7 @@
   "sync_kpi_utc": "2026-12-17T14:12:14.991773+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T14:13:33.611707+00:00",
-    "controle_utc": "2026-12-17T14:42:57.303493+00:00",
+    "controle_utc": "2026-12-17T14:43:01.465967+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -280643,14 +280655,14 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 71,
+    "requetes_http_geny": 72,
     "requetes_geny_par_ressource": {
-      "document": 71
+      "document": 72
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 938.98,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 60.38,
+    "duree_acces_geny_secondes": 60.73,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
