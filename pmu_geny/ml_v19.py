@@ -12,6 +12,12 @@ from collections import defaultdict
 
 from .profils_partants import SIGNAUX_PROFILS
 from .valorisation_ml import CHAMPS as VALORISATION
+from .avis_zeturf import GROUPES_ML as GROUPES_ZETURF
+from .signaux_avis_geny import AVIS_FEATURES, STATUT_FEATURES
+
+AVIS_PMU = ('avis_pmu_editorial_top3', 'avis_pmu_score_texte')
+AVIS_MODELE = (*AVIS_PMU, *STATUT_FEATURES, *AVIS_FEATURES,
+               *(champ for groupe in GROUPES_ZETURF.values() for champ in groupe))
 
 FEATURES = ('courses_30j','courses_60j','courses_120j','podiums_30j','podiums_120j',
             'victoires_120j','disqualifications_120j','score_forme','forme_30j','forme_ancien',
@@ -40,7 +46,8 @@ OPTIONAL_FEATURES = (*FERRURE_RESEARCH, *CHRONO_RESEARCH, 'tandem_podium_lisse',
                      *(field for fields in DEPART_RESEARCH.values() for field in fields))
 PREVIOUS_ACTIVE_FEATURES = (*FEATURES, *OPTIONAL_FEATURES, *SIGNAUX_PROFILS,
                    'sorties_geny_comparables_120j', 'ferrures_historiques_comparees')
-ACTIVE_FEATURES = (*PREVIOUS_ACTIVE_FEATURES, *VALORISATION)
+ACTIVE_FEATURES_AVANT_AVIS = (*PREVIOUS_ACTIVE_FEATURES, *VALORISATION)
+ACTIVE_FEATURES = (*ACTIVE_FEATURES_AVANT_AVIS, *AVIS_MODELE)
 
 
 def load(path, default=None):
@@ -194,6 +201,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     from .criteres_ml import programme_qualifie, relever
     from . import avis_zeturf
     from .avis_geny import champs_sheet as champs_avis_geny
+    from .avis_direct import observations_pmu, variables_pmu
     from .echeances_production import instant
     from .signaux_avis_geny import variables as variables_avis_geny
     from .engagement_ml import calculer as calculer_engagement
@@ -220,6 +228,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
     confrontation = valorisation_ml.confrontations(cache, course, ids_partants, now) if pilote else {}
     engagement = f"{course.get('date', '')}_{course.get('code', '')}"
     observations_zeturf = avis_zeturf.observations(cache, engagement, depart, now) if not legacy else {}
+    avis_pmu = observations_pmu(cache, course, depart, now) if depart and not legacy else {}
     has_connections = any(p.get('driver_jockey') or p.get('entraineur') for p in profils.values())
     connection_scores = scores_intervenants(cache, now, discipline) if (
         not legacy and discipline and has_connections) else {}
@@ -325,6 +334,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False):
             research.update(candidates)
             research.update(engagement_ml.get(numero, {}))
             if depart and course.get('date') and course.get('code'):
+                research.update(variables_pmu(avis_pmu, numero, horse_name))
                 research.update(variables_avis_geny(champs_avis_geny(
                     cache, engagement, numero, profil, depart, now)))
                 avis_partant = avis_zeturf.champs_partant(observations_zeturf, numero, horse_name)
@@ -662,10 +672,10 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipatio
     schema, fields = signature
     added = fields[len(FEATURES):]
     supported = (schema == MODEL_SCHEMA and fields[:len(FEATURES)] == FEATURES
-                 and len(set(added)) == len(added) and set(added) <= set((*OPTIONAL_FEATURES, *VALORISATION))) or (
+                 and len(set(added)) == len(added) and set(added) <= set((*OPTIONAL_FEATURES, *VALORISATION, *AVIS_MODELE))) or (
         signature == ('pmu-podium-v33', LEGACY_FEATURES)) or (
         experimental and schema == ACTIVE_MODEL_SCHEMA
-        and fields in (PREVIOUS_ACTIVE_FEATURES, ACTIVE_FEATURES))
+        and fields in (PREVIOUS_ACTIVE_FEATURES, ACTIVE_FEATURES_AVANT_AVIS, ACTIVE_FEATURES))
     if not supported:
         return 'MODELE_SCHEMA_OBSOLETE_REENTRAINEMENT_REQUIS'
     if experimental:
