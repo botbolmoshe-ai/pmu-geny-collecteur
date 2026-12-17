@@ -12229,7 +12229,7 @@
       "verification_periodique": true,
       "course_url": "https://www.geny.com/course/1701291/partants-pronostics",
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2684515",
       "geny": {
         "id": "2684515",
@@ -12242,7 +12242,7 @@
       "derniere_verification_utc": "2026-11-14T17:13:19.501636+00:00",
       "prochaine_verification_utc": "2026-11-15T17:13:19.501636+00:00",
       "nombre_performances": 74,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "derniere_performance_date": "2026-11-30",
       "sync_details": {
         "Historique chevaux": {
@@ -12270,7 +12270,22 @@
       "nombre_annonce_geny": 74,
       "premier_depart_reunion_utc": "2026-12-19T12:23:00+00:00",
       "preparation_pmu_ok": true,
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T16:34:18.097265+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:73/74"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 74,
+        "nombre_extrait": 73,
+        "diagnostic": "resultats/incremental/2684515/1797525257132327474/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1701291/partants-pronostics"
+      }
     },
     "2684530": {
       "nom": "IN LOVE DE L'ITON",
@@ -280024,13 +280039,13 @@
     }
   },
   "passage_utc": "2026-12-17T16:05:54.988375+00:00",
-  "maj_utc": "2026-12-17T16:34:13.101062+00:00",
+  "maj_utc": "2026-12-17T16:34:18.145396+00:00",
   "bilan": {
     "chevaux_suivis": 6868,
     "tentatives_collecte": 67,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 19,
+    "captures_incompletes_rejetees": 20,
     "collectes_rejetees": 66,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5440
@@ -280691,24 +280706,24 @@
   "sync_kpi_utc": "2026-12-17T15:38:42.107564+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T16:05:54.988375+00:00",
-    "controle_utc": "2026-12-17T16:34:13.101062+00:00",
+    "controle_utc": "2026-12-17T16:34:18.145396+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 1576.58,
-    "captures_incompletes_rejetees": 19,
+    "captures_incompletes_rejetees": 20,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 67,
+    "requetes_http_geny": 68,
     "requetes_geny_par_ressource": {
-      "document": 67
+      "document": 68
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 831.24,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 70.55,
+    "duree_acces_geny_secondes": 71.51,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 2.12,
+    "carrieres_validees_par_heure_cycle": 2.11,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
