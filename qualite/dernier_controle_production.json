@@ -1,17 +1,21 @@
 {
-  "controle_utc": "2026-12-17T16:32:21.293382+00:00",
+  "controle_utc": "2026-12-17T17:01:53.911212+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-17T16:30:57.940187+00:00",
+    "plan_utc": "2026-12-17T17:01:08.761944+00:00",
     "date": "2026-12-17",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "GLOBAL",
-    "date_preparation": null,
-    "preparation_j1": null,
+    "mode": "PREPARATION_J1",
+    "date_preparation": "2026-12-17",
+    "preparation_j1": {
+      "date": "2026-12-18",
+      "creneau": "2026-12-17T18:00:00+01:00",
+      "controle_21h": false
+    },
     "date_bilan": null,
-    "global_du": true,
+    "global_du": false,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-17T12:55:00+00:00",
     "selection": [],
@@ -21,181 +25,8 @@
     "prochain_rapprochement_utc": "2026-12-17T17:30:00+00:00",
     "prochain_besoin_utc": "2026-12-17T17:15:00+00:00"
   },
-  "courses": [
-    {
-      "course": "2026-12-17_R1C8",
-      "top3_direct_et_ml": true,
-      "jalons": {
-        "H4": {
-          "echeance": "2026-12-17T08:55:00+00:00",
-          "controle_utc": "2026-12-17T08:57:11.575395+00:00",
-          "reference_utc": "2026-12-17T12:55:00+00:00",
-          "demarrage_utc": "2026-12-17T08:55:22.264205+00:00",
-          "version_jalons": "H3_H2_QUOTIDIENS",
-          "fin_calcul_utc": "2026-12-17T08:56:19.535267+00:00",
-          "publication_utc": "2026-12-17T08:57:11.413693+00:00",
-          "statut": "PUBLIE_A_TEMPS",
-          "retard_secondes": 131.413693,
-          "versions": {
-            "direct": {
-              "calcul_utc": "2026-12-17T08:56:17.545419+00:00",
-              "publication_utc": "2026-12-17T08:57:11.413693+00:00",
-              "sha256": "5c5abb1ecd1ea4915a23eb34c4bb0ba31912c7c5811f84584930bd0380e6caa2",
-              "fichier": "jalons/2026-12-17_R1C8/H4_direct_20261217T085617545419Z.json",
-              "empreinte_modele": null,
-              "lecture_sheets_utc": "2026-12-17T08:57:11.413693+00:00",
-              "capture_partants_utc": "2026-12-17T08:55:37.413554+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-17",
-                  "code": "R1C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE DIVONNE-LES-BAINS",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2175
-                },
-                "depart": "2026-12-17T18:00:00+01:00"
-              }
-            },
-            "ml": {
-              "calcul_utc": "2026-12-17T08:56:19.535267+00:00",
-              "publication_utc": "2026-12-17T08:57:11.413693+00:00",
-              "sha256": "ff3d07581907ba8ac577732f88e71094e467e9c38ef931242631c362f33a265a",
-              "fichier": "jalons/2026-12-17_R1C8/H4_ml_20261217T085619535267Z.json",
-              "empreinte_modele": "6a7566202f68b160ebb0fa8e22752e0c045a016b6f3a36afd8bed224c24cdd67",
-              "lecture_sheets_utc": "2026-12-17T08:57:11.413693+00:00",
-              "capture_partants_utc": "2026-12-17T08:55:37.413554+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-17",
-                  "code": "R1C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE DIVONNE-LES-BAINS",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2175
-                },
-                "depart": "2026-12-17T18:00:00+01:00"
-              }
-            }
-          }
-        },
-        "H3": {
-          "echeance": "2026-12-17T09:55:00+00:00",
-          "controle_utc": "2026-12-17T09:57:22.725564+00:00",
-          "reference_utc": "2026-12-17T12:55:00+00:00",
-          "demarrage_utc": "2026-12-17T09:55:27.818492+00:00",
-          "version_jalons": "H3_H2_QUOTIDIENS",
-          "fin_calcul_utc": "2026-12-17T09:56:36.781089+00:00",
-          "publication_utc": "2026-12-17T09:57:22.555958+00:00",
-          "statut": "PUBLIE_A_TEMPS",
-          "retard_secondes": 142.555958,
-          "versions": {
-            "direct": {
-              "calcul_utc": "2026-12-17T09:56:34.325794+00:00",
-              "publication_utc": "2026-12-17T09:57:22.555958+00:00",
-              "sha256": "0e54a75394a425009ae2050c7f50a8d0e3677b01a7244581523bba1443041937",
-              "fichier": "jalons/2026-12-17_R1C8/H3_direct_20261217T095634325794Z.json",
-              "empreinte_modele": null,
-              "lecture_sheets_utc": "2026-12-17T09:57:22.555958+00:00",
-              "capture_partants_utc": "2026-12-17T09:55:44.734017+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-17",
-                  "code": "R1C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE DIVONNE-LES-BAINS",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2175
-                },
-                "depart": "2026-12-17T18:00:00+01:00"
-              }
-            },
-            "ml": {
-              "calcul_utc": "2026-12-17T09:56:36.781089+00:00",
-              "publication_utc": "2026-12-17T09:57:22.555958+00:00",
-              "sha256": "51180ffdf601e36c073d8d0d6224aa852272b1a95656ae032bdd8087bf342236",
-              "fichier": "jalons/2026-12-17_R1C8/H3_ml_20261217T095636781089Z.json",
-              "empreinte_modele": "6a7566202f68b160ebb0fa8e22752e0c045a016b6f3a36afd8bed224c24cdd67",
-              "lecture_sheets_utc": "2026-12-17T09:57:22.555958+00:00",
-              "capture_partants_utc": "2026-12-17T09:55:44.734017+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-17",
-                  "code": "R1C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE DIVONNE-LES-BAINS",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2175
-                },
-                "depart": "2026-12-17T18:00:00+01:00"
-              }
-            }
-          }
-        },
-        "H2": {
-          "echeance": "2026-12-17T10:55:00+00:00",
-          "controle_utc": "2026-12-17T10:56:32.261336+00:00",
-          "reference_utc": "2026-12-17T12:55:00+00:00",
-          "demarrage_utc": "2026-12-17T10:55:17.946503+00:00",
-          "version_jalons": "H3_H2_QUOTIDIENS",
-          "fin_calcul_utc": "2026-12-17T10:55:56.687232+00:00",
-          "publication_utc": "2026-12-17T10:56:32.137969+00:00",
-          "statut": "PUBLIE_A_TEMPS",
-          "retard_secondes": 92.137969,
-          "versions": {
-            "direct": {
-              "calcul_utc": "2026-12-17T10:55:55.335437+00:00",
-              "publication_utc": "2026-12-17T10:56:32.137969+00:00",
-              "sha256": "9cff02b2d007266be99cd77eb4a74bd139e1bd21b8701b2be0297ef2cdbf5f80",
-              "fichier": "jalons/2026-12-17_R1C8/H2_direct_20261217T105555335437Z.json",
-              "empreinte_modele": null,
-              "lecture_sheets_utc": "2026-12-17T10:56:32.137969+00:00",
-              "capture_partants_utc": "2026-12-17T10:55:27.926716+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-17",
-                  "code": "R1C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE DIVONNE-LES-BAINS",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2175
-                },
-                "depart": "2026-12-17T18:00:00+01:00"
-              }
-            },
-            "ml": {
-              "calcul_utc": "2026-12-17T10:55:56.687232+00:00",
-              "publication_utc": "2026-12-17T10:56:32.137969+00:00",
-              "sha256": "b89ee327f88e403a7adf8f4c2fab4cc4939d802be78c9412aa8c3fb357741cf0",
-              "fichier": "jalons/2026-12-17_R1C8/H2_ml_20261217T105556687232Z.json",
-              "empreinte_modele": "6a7566202f68b160ebb0fa8e22752e0c045a016b6f3a36afd8bed224c24cdd67",
-              "lecture_sheets_utc": "2026-12-17T10:56:32.137969+00:00",
-              "capture_partants_utc": "2026-12-17T10:55:27.926716+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-17",
-                  "code": "R1C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE DIVONNE-LES-BAINS",
-                  "discipline": "TROT_ATTELE",
-                  "distance_m": 2175
-                },
-                "depart": "2026-12-17T18:00:00+01:00"
-              }
-            }
-          }
-        }
-      }
-    }
-  ],
+  "courses": [],
   "erreurs": [],
-  "global": {
-    "statut": "PUBLIE",
-    "programmes": {
-      "2026-12-17": "2026-12-17T16:31:06.881443+00:00",
-      "2026-12-18": "2026-12-17T16:31:08.998755+00:00"
-    }
-  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-17",
@@ -291,5 +122,6 @@
     },
     "reference_utc": "2026-12-17T12:55:00+00:00"
   },
-  "ipr_jalons_figes": {}
+  "ipr_jalons_figes": {},
+  "ipr_controle": "INDISPONIBLE"
 }
