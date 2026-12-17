@@ -8,7 +8,7 @@ from dashboard.trot_analytics.correspondance_geny import AMBIGUE, CHAMP, CONFIRM
 from dashboard.trot_analytics.dates import PARIS, afficher_instant, meme_date_sheets
 from .controle_historique import classifier
 from .controle_sync_sheets import cle_sportive
-from .sorties_pmu import CONFIRME
+from .sorties_pmu import CONFIRME, PREUVES
 from .historiques_incrementaux import QUEUE, course_geny_connue, instant, lire
 from .controle_transmission_geny import lire_snapshot
 from .identites_chevaux import (IndexGeny, TentativesGeny, canoniser_ligne,
@@ -44,6 +44,7 @@ class ReconciliationHistoriques:
         self.historique = lru_cache(maxsize=None)(self.historique)
         self.journal = lire(cache/'etat_persistant.json').get('chevaux', {})
         self.publications = defaultdict(set)
+        self.sorties_pmu_confirmees = defaultdict(list)
         for original in historique_publie:
             if original.get('cle_sortie_pmu') and original.get('statut_verification') != CONFIRME:
                 continue
@@ -57,7 +58,48 @@ class ReconciliationHistoriques:
             self.index.ajouter(nom, ident, url, 'SHEETS_SOURCE_GENY')
             key = cle_sportive(row)
             if key and row.get('cle_performance'):
-                self.publications[ident].add((nom_normalise(nom), key))
+                nom_canonique = nom_normalise(nom)
+                self.publications[ident].add((nom_canonique, key))
+                cle_pmu = original.get('cle_sortie_pmu')
+                id_pmu = original.get('id_cheval_pmu')
+                if cle_pmu and id_pmu and original.get('statut_verification') == CONFIRME:
+                    self.sorties_pmu_confirmees[key[:4]].append((nom_canonique, key, cle_pmu, id_pmu))
+
+    def correspondances_distance_pmu(self, ident, attendues, publiees):
+        """Reconnaître une sortie déjà publiée avec son handicap PMU attesté."""
+        manquantes = attendues - publiees
+        if not manquantes:
+            return set()
+        contextes_attendus = Counter(key[:4] for key in attendues)
+        contextes_publies = Counter(key[:4] for key in publiees)
+        reconnues = set()
+        for key in manquantes:
+            contexte = key[:4]
+            candidates = self.sorties_pmu_confirmees.get(contexte, ())
+            if (contextes_attendus[contexte] != 1 or contextes_publies[contexte] != 1
+                    or len(candidates) != 1):
+                continue
+            nom, canonique, cle, id_pmu = candidates[0]
+            if (canonique not in publiees or nom not in self.index.noms_par_id[ident]
+                    or canonique[5:] != key[5:]):
+                continue
+            match = re.fullmatch(r'PMU\|(\d{4}-\d{2}-\d{2}_R\d+C\d+)\|([^|]+)', str(cle))
+            if not match or match[1].split('_')[0] != key[1] or match[2] != str(id_pmu):
+                continue
+            observations = lire(self.cache / PREUVES / ident / f'{match[1]}.json').get('observations', ())
+            preuve = next((p for p in reversed(observations) if p.get('cle_sortie_pmu') == cle), {})
+            perfs = preuve.get('performances', ())
+            verifie = instant(preuve.get('verifie_utc'))
+            if (preuve.get('motif') != '' or not verifie or verifie > self.now
+                    or not key[4] or preuve.get('distance_base_pmu') != key[4]
+                    or source_identifiant(ident, preuve.get('source')) != 'geny'
+                    or len(perfs) != 1):
+                continue
+            perf = perfs[0]
+            if cle_sportive({**perf, 'identifiant_cheval': ident,
+                             'date_course_historique': perf.get('date')}) == key:
+                reconnues.add(key)
+        return reconnues
 
     def course(self, engagement):
         return (course_geny_connue(self.cache, engagement),
@@ -89,7 +131,8 @@ class ReconciliationHistoriques:
                 return ('HISTO_PARTIEL_GENY', len(keys), stamp.isoformat(),
                         f'{len(attendues)}/{total} signatures sportives distinctes dans la capture Geny. '
                         'Vérifier les variantes source avant toute nouvelle publication.')
-            manquantes = attendues - keys
+            relues = (attendues & keys) | self.correspondances_distance_pmu(ident, attendues, keys)
+            manquantes = attendues - relues
             if not manquantes:
                 if reserve:
                     return ('HISTO_OK_AVEC_RESERVE', len(keys), stamp.isoformat(),
@@ -99,7 +142,7 @@ class ReconciliationHistoriques:
                         f'Capture Geny validée et relue dans Sheets ({total}/{total}).')
             return ('HISTO_PUBLICATION_EN_ATTENTE', len(keys), stamp.isoformat(),
                     f'Capture Geny validée le {afficher_instant(stamp)} (Paris). '
-                    f'{len(attendues & keys)}/{total_capture} performances de la capture relues dans Sheets. Reprendre la publication.')
+                    f'{len(relues)}/{total_capture} performances de la capture relues dans Sheets. Reprendre la publication.')
         partielle = (partial.get('identite_verifiee') is True
                      and str(partial.get('identifiant_cheval', ident)) == ident
                      and source_identifiant(ident, partial.get('source_url')) == 'geny'
