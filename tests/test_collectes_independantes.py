@@ -127,6 +127,33 @@ class Collectes(unittest.TestCase):
         avis.geny(self.cache, [self.course], lambda: self.now, fetch)
         fetch.assert_not_called()
 
+    def test_avis_collectifs_en_une_requete_et_fiche_seulement_si_identite_non_concordante(self):
+        second = dict(id=67890, nom='Second', discipline='TROT', slug='second')
+        lien = dict(self.link, id='67890', nom='Second', url_geny='https://www.geny.com/cheval/67890-second')
+        index = lire(self.index)
+        index['liens']['mauquenchy|1|14:00:00']['2'] = lien
+        sauver(self.index, index)
+        partants = lire(self.fichier)
+        partants['chevaux']['2'] = dict(nom='Second', statut_np='PARTANT')
+        sauver(self.fichier, partants)
+        champs = dict(zip(avis.avis_geny.COLONNES, ['Outsider', 'Un avis contextualisé']))
+        for ident, routes in (
+                (67890, ['course/45678/partants-pronostics']),
+                (99999, ['course/45678/partants-pronostics', 'cheval/67890-second/course/45678'])):
+            with self.subTest(ident=ident):
+                fetch = Mock(return_value=('page', {'statut': 'OK'}))
+                with patch.object(avis.avis_geny, 'extraire_course_structuree', return_value={
+                    '1': (self.cheval, champs), '2': (dict(second, id=ident), champs),
+                }), patch.object(avis.avis_geny, 'extraire_fiche_structuree', return_value={}):
+                    avis.geny(self.cache, [self.course], lambda: self.now, fetch, sleep=Mock())
+                self.assertEqual([c.args[0] for c in fetch.call_args_list], routes)
+                for numero in ('1', '2'):
+                    capture = self.cache / avis.avis_geny.DOSSIER / (self.engagement + '_' + numero + '.json')
+                    self.assertEqual(bool(lire(capture).get(avis.avis_geny.COLONNES[1])),
+                                     numero == '1' or ident == 67890)
+                    capture.unlink(missing_ok=True)
+                (self.cache / avis.ETAT).unlink()
+
     def test_avis_geny_reutilise_un_ancien_libelle_sans_confondre_les_fiches(self):
         course = dict(self.course, hippodrome='HIPPODROME DU CROISE LAROCHE')
         chemin = self.cache / gp.DOSSIER / f'{self.jour}.json'
