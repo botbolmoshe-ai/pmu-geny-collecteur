@@ -40967,7 +40967,7 @@
         "url_geny": "https://www.geny.com/cheval/2751059-joss-aimef",
         "course": "1705530"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2751059",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-30T02:55:49.712589+00:00",
@@ -40975,7 +40975,7 @@
       "prochaine_verification_utc": "2026-12-01T02:55:49.712589+00:00",
       "nombre_performances": 58,
       "nombre_annonce_geny": 58,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-10",
       "sync_details": {
@@ -41011,7 +41011,19 @@
           "avis_geny_synthetise"
         ]
       },
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T14:39:44.222205+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 60,
+        "nombre_extrait": 60,
+        "diagnostic": "resultats/incremental/2751059/1797518383495471979/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1701292/partants-pronostics"
+      }
     },
     "2751065": {
       "nom": "JALTO DU TREMONT",
@@ -279736,7 +279748,7 @@
     }
   },
   "passage_utc": "2026-12-17T14:13:33.611707+00:00",
-  "maj_utc": "2026-12-17T14:39:39.641372+00:00",
+  "maj_utc": "2026-12-17T14:39:44.324454+00:00",
   "bilan": {
     "chevaux_suivis": 6868,
     "tentatives_collecte": 63,
@@ -280543,7 +280555,7 @@
   "sync_kpi_utc": "2026-12-17T14:12:14.991773+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T14:13:33.611707+00:00",
-    "controle_utc": "2026-12-17T14:39:39.641372+00:00",
+    "controle_utc": "2026-12-17T14:39:44.324454+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -280551,14 +280563,14 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 63,
+    "requetes_http_geny": 64,
     "requetes_geny_par_ressource": {
-      "document": 63
+      "document": 64
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 832.35,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 53.53,
+    "duree_acces_geny_secondes": 54.25,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
