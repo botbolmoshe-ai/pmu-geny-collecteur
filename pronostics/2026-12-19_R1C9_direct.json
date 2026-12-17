@@ -3,8 +3,8 @@
   "course": "R1C9",
   "depart": "2026-12-19T18:10:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-17T12:02:29.824919+00:00",
-  "avis_observes_utc": "2026-12-17T12:02:30.054791+00:00",
+  "donnees_observees_utc": "2026-12-17T14:16:53.131368+00:00",
+  "avis_observes_utc": "2026-12-17T14:16:53.322109+00:00",
   "version_moteur": "direct-v34-secours-pmu",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -62,26 +62,26 @@
     {
       "numero": 10,
       "nom": "KAYNE RICHER",
-      "score_direct": 2.4632,
-      "score_direct_sans_avis": 2.4632,
+      "score_direct": 2.4885,
+      "score_direct_sans_avis": 2.4885,
       "avis_direct": {
         "sources": [],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
       },
-      "source_forme": "PMU_MUSIQUE_SEULE",
+      "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.4632,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
+      "forme_geny_direct": 2.4993,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
+      "historique_exploitable": 13,
+      "distance_proche": 11,
+      "comparabilite_moyenne": 0.3816,
+      "ferrures_historiques_comparees": 13,
       "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
+      "identifiant_historique": "2765556"
     },
     {
       "numero": 8,
@@ -204,6 +204,30 @@
       "identifiant_historique": "2741141"
     },
     {
+      "numero": 11,
+      "nom": "KONDOR",
+      "score_direct": 0.9897,
+      "score_direct_sans_avis": 0.9897,
+      "avis_direct": {
+        "sources": [],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 0.3474,
+      "forme_geny_direct": 1.265,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 10,
+      "distance_proche": 10,
+      "comparabilite_moyenne": 0.6462,
+      "ferrures_historiques_comparees": 10,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2742405"
+    },
+    {
       "numero": 9,
       "nom": "KOQUERY DU BUISSON",
       "score_direct": 0.9393,
@@ -298,30 +322,6 @@
       "ferrures_historiques_comparees": 22,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2743826"
-    },
-    {
-      "numero": 11,
-      "nom": "KONDOR",
-      "score_direct": 0.3474,
-      "score_direct_sans_avis": 0.3474,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU_MUSIQUE_SEULE",
-      "forme_pmu_direct": 0.3474,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
     }
   ],
   "top3": [
@@ -376,26 +376,26 @@
     {
       "numero": 10,
       "nom": "KAYNE RICHER",
-      "score_direct": 2.4632,
-      "score_direct_sans_avis": 2.4632,
+      "score_direct": 2.4885,
+      "score_direct_sans_avis": 2.4885,
       "avis_direct": {
         "sources": [],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
       },
-      "source_forme": "PMU_MUSIQUE_SEULE",
+      "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.4632,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
+      "forme_geny_direct": 2.4993,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
+      "historique_exploitable": 13,
+      "distance_proche": 11,
+      "comparabilite_moyenne": 0.3816,
+      "ferrures_historiques_comparees": 13,
       "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
+      "identifiant_historique": "2765556"
     }
   ],
   "note": "Direct heuristique: musique PMU et historiques Geny anterieurs ponderes par discipline, distance, hippodrome, ferrure documentee et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Scores non calibres; facteurs manquants explicites.",
@@ -413,7 +413,7 @@
       "gains_carriere_euros": 114910.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-17T12:02:29.824919+00:00",
+      "calcule_sur_releve_utc": "2026-12-17T14:16:53.131368+00:00",
       "sorties_verifiees": 29,
       "sorties_observees": 29,
       "fenetre_crack_jours": 1095,
@@ -429,7 +429,7 @@
       "historique_extrait_utc": "2026-11-30T04:22:51.305409+00:00",
       "source_historique": "https://www.geny.com/cheval/2743826-kocktail-wood",
       "identifiant_historique": "2743826",
-      "calcul_utc": "2026-12-17T12:02:32.112723+00:00"
+      "calcul_utc": "2026-12-17T14:16:55.120413+00:00"
     },
     "2": {
       "nom": "KRUNCHY",
@@ -443,7 +443,7 @@
       "gains_carriere_euros": 116310.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-17T12:02:29.824919+00:00",
+      "calcule_sur_releve_utc": "2026-12-17T14:16:53.131368+00:00",
       "sorties_verifiees": 30,
       "sorties_observees": 30,
       "fenetre_crack_jours": 1095,
@@ -459,7 +459,7 @@
       "historique_extrait_utc": "2026-11-25T20:52:42.422370+00:00",
       "source_historique": "https://www.geny.com/cheval/2764522-krunchy/course/1697676",
       "identifiant_historique": "2764522",
-      "calcul_utc": "2026-12-17T12:02:32.112723+00:00"
+      "calcul_utc": "2026-12-17T14:16:55.120413+00:00"
     },
     "3": {
       "nom": "KAIROS DE BOMO",
@@ -473,7 +473,7 @@
       "gains_carriere_euros": 119870.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-17T12:02:29.824919+00:00",
+      "calcule_sur_releve_utc": "2026-12-17T14:16:53.131368+00:00",
       "sorties_verifiees": 31,
       "sorties_observees": 31,
       "fenetre_crack_jours": 1095,
@@ -489,7 +489,7 @@
       "historique_extrait_utc": "2026-11-25T21:07:43.353000+00:00",
       "source_historique": "https://www.geny.com/cheval/2741470-kairos-de-bomo/course/1697676",
       "identifiant_historique": "2741470",
-      "calcul_utc": "2026-12-17T12:02:32.112723+00:00"
+      "calcul_utc": "2026-12-17T14:16:55.120413+00:00"
     },
     "4": {
       "nom": "KEN FERFAY",
@@ -503,7 +503,7 @@
       "gains_carriere_euros": 120685.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-17T12:02:29.824919+00:00",
+      "calcule_sur_releve_utc": "2026-12-17T14:16:53.131368+00:00",
       "sorties_verifiees": 31,
       "sorties_observees": 32,
       "fenetre_crack_jours": 1095,
@@ -519,7 +519,7 @@
       "historique_extrait_utc": "2026-11-25T20:51:14.886836+00:00",
       "source_historique": "https://www.geny.com/cheval/2743831-ken-ferfay/course/1697676",
       "identifiant_historique": "2743831",
-      "calcul_utc": "2026-12-17T12:02:32.112723+00:00"
+      "calcul_utc": "2026-12-17T14:16:55.120413+00:00"
     },
     "5": {
       "nom": "KAZAN BEACH",
@@ -533,7 +533,7 @@
       "gains_carriere_euros": 129595.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-17T12:02:29.824919+00:00",
+      "calcule_sur_releve_utc": "2026-12-17T14:16:53.131368+00:00",
       "sorties_verifiees": 33,
       "sorties_observees": 33,
       "fenetre_crack_jours": 1095,
@@ -549,7 +549,7 @@
       "historique_extrait_utc": "2026-11-30T04:20:15.798895+00:00",
       "source_historique": "https://www.geny.com/cheval/2762526-kazan-beach",
       "identifiant_historique": "2762526",
-      "calcul_utc": "2026-12-17T12:02:32.112723+00:00"
+      "calcul_utc": "2026-12-17T14:16:55.120413+00:00"
     },
     "6": {
       "nom": "KING FROMENTRO",
@@ -563,7 +563,7 @@
       "gains_carriere_euros": 139235.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-17T12:02:29.824919+00:00",
+      "calcule_sur_releve_utc": "2026-12-17T14:16:53.131368+00:00",
       "sorties_verifiees": 28,
       "sorties_observees": 28,
       "fenetre_crack_jours": 1095,
@@ -579,7 +579,7 @@
       "historique_extrait_utc": "2026-11-20T08:49:32.926487+00:00",
       "source_historique": "https://www.geny.com/cheval/2778451-king-fromentro/course/1699164",
       "identifiant_historique": "2778451",
-      "calcul_utc": "2026-12-17T12:02:32.112723+00:00"
+      "calcul_utc": "2026-12-17T14:16:55.120413+00:00"
     },
     "7": {
       "nom": "KRONO DU TRIO",
@@ -593,12 +593,12 @@
       "gains_carriere_euros": 139820.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-17T12:02:29.824919+00:00",
+      "calcule_sur_releve_utc": "2026-12-17T14:16:53.131368+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-17T12:02:32.112723+00:00"
+      "calcul_utc": "2026-12-17T14:16:55.120413+00:00"
     },
     "8": {
       "nom": "KIFF L'OSEILLE",
@@ -612,7 +612,7 @@
       "gains_carriere_euros": 140180.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-17T12:02:29.824919+00:00",
+      "calcule_sur_releve_utc": "2026-12-17T14:16:53.131368+00:00",
       "sorties_verifiees": 19,
       "sorties_observees": 19,
       "fenetre_crack_jours": 1095,
@@ -628,7 +628,7 @@
       "historique_extrait_utc": "2026-11-15T21:14:50.643066+00:00",
       "source_historique": "https://www.geny.com/cheval/2768263-kiff-l-oseille/course/1698536",
       "identifiant_historique": "2768263",
-      "calcul_utc": "2026-12-17T12:02:32.112723+00:00"
+      "calcul_utc": "2026-12-17T14:16:55.120413+00:00"
     },
     "9": {
       "nom": "KOQUERY DU BUISSON",
@@ -642,7 +642,7 @@
       "gains_carriere_euros": 140710.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-17T12:02:29.824919+00:00",
+      "calcule_sur_releve_utc": "2026-12-17T14:16:53.131368+00:00",
       "sorties_verifiees": 35,
       "sorties_observees": 35,
       "fenetre_crack_jours": 1095,
@@ -658,45 +658,67 @@
       "historique_extrait_utc": "2026-11-20T08:52:23.647924+00:00",
       "source_historique": "https://www.geny.com/cheval/2781317-koquery-du-buisson/course/1699164",
       "identifiant_historique": "2781317",
-      "calcul_utc": "2026-12-17T12:02:32.112723+00:00"
+      "calcul_utc": "2026-12-17T14:16:55.120413+00:00"
     },
     "10": {
       "nom": "KAYNE RICHER",
       "statut": "",
-      "est_crack": null,
-      "est_haut_potentiel": null,
+      "est_crack": false,
+      "est_haut_potentiel": false,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": "Historique pré-départ vérifié indisponible",
-      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
+      "motif_crack": null,
+      "motif_haut_potentiel": null,
       "gains_carriere_euros": 140825.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-17T12:02:29.824919+00:00",
-      "sorties_verifiees": 0,
-      "sorties_observees": 0,
+      "calcule_sur_releve_utc": "2026-12-17T14:16:53.131368+00:00",
+      "sorties_verifiees": 28,
+      "sorties_observees": 28,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-17T12:02:32.112723+00:00"
+      "jours_depuis_derniere_sortie": 8,
+      "rentree_apres_pause": false,
+      "performeur_regulier": true,
+      "specialiste_grands_rendez_vous": false,
+      "bilan_regularite": "8 victoires, 12 podiums / 20 sorties interprétables (730 j)",
+      "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
+      "bilan_disqualifications": "4/28 sorties documentées (1095 j)",
+      "profondeur_observee_jours": 1056,
+      "historique_extrait_utc": "2026-12-17T13:27:51.632305+00:00",
+      "source_historique": "https://www.geny.com/cheval/2765556-kayne-richer",
+      "identifiant_historique": "2765556",
+      "calcul_utc": "2026-12-17T14:16:55.120413+00:00"
     },
     "11": {
       "nom": "KONDOR",
       "statut": "",
-      "est_crack": null,
-      "est_haut_potentiel": null,
+      "est_crack": false,
+      "est_haut_potentiel": false,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": "Historique pré-départ vérifié indisponible",
-      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
+      "motif_crack": null,
+      "motif_haut_potentiel": null,
       "gains_carriere_euros": 141520.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-17T12:02:29.824919+00:00",
-      "sorties_verifiees": 0,
-      "sorties_observees": 0,
+      "calcule_sur_releve_utc": "2026-12-17T14:16:53.131368+00:00",
+      "sorties_verifiees": 19,
+      "sorties_observees": 19,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-17T12:02:32.112723+00:00"
+      "jours_depuis_derniere_sortie": 48,
+      "rentree_apres_pause": false,
+      "performeur_regulier": false,
+      "specialiste_grands_rendez_vous": false,
+      "bilan_regularite": "1 victoires, 4 podiums / 17 sorties interprétables (730 j)",
+      "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
+      "bilan_disqualifications": "1/19 sorties documentées (1095 j)",
+      "profondeur_observee_jours": 1051,
+      "historique_extrait_utc": "2026-12-17T13:45:13.687336+00:00",
+      "source_historique": "https://www.geny.com/cheval/2742405-kondor",
+      "identifiant_historique": "2742405",
+      "calcul_utc": "2026-12-17T14:16:55.120413+00:00"
     },
     "12": {
       "nom": "KART HAUFOR",
@@ -710,7 +732,7 @@
       "gains_carriere_euros": 141645.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-17T12:02:29.824919+00:00",
+      "calcule_sur_releve_utc": "2026-12-17T14:16:53.131368+00:00",
       "sorties_verifiees": 20,
       "sorties_observees": 20,
       "fenetre_crack_jours": 1095,
@@ -726,7 +748,7 @@
       "historique_extrait_utc": "2026-11-25T21:06:17.548287+00:00",
       "source_historique": "https://www.geny.com/cheval/2787856-kart-haufor/course/1697676",
       "identifiant_historique": "2787856",
-      "calcul_utc": "2026-12-17T12:02:32.112723+00:00"
+      "calcul_utc": "2026-12-17T14:16:55.120413+00:00"
     },
     "13": {
       "nom": "KENTUCKY WOOD",
@@ -740,7 +762,7 @@
       "gains_carriere_euros": 143270.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-17T12:02:29.824919+00:00",
+      "calcule_sur_releve_utc": "2026-12-17T14:16:53.131368+00:00",
       "sorties_verifiees": 38,
       "sorties_observees": 38,
       "fenetre_crack_jours": 1095,
@@ -756,7 +778,7 @@
       "historique_extrait_utc": "2026-11-30T21:41:06.437572+00:00",
       "source_historique": "https://www.geny.com/cheval/2741141-kentucky-wood",
       "identifiant_historique": "2741141",
-      "calcul_utc": "2026-12-17T12:02:32.112723+00:00"
+      "calcul_utc": "2026-12-17T14:16:55.120413+00:00"
     }
   },
   "candidat_geny": {
@@ -764,7 +786,7 @@
     "top3": [
       12,
       7,
-      6
+      10
     ],
     "partants_avec_signaux": 9
   },
@@ -775,11 +797,11 @@
       "ZEturf": 0
     },
     "pmu_musique": 13,
-    "geny_historique": 10,
-    "pmu_seul": 3,
+    "geny_historique": 12,
+    "pmu_seul": 1,
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-17T12:02:32.112723+00:00",
+  "calcul_utc": "2026-12-17T14:16:55.120413+00:00",
   "premier_calcul_utc": "2026-12-17T12:02:32.112723+00:00"
 }
