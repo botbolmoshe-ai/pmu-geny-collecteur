@@ -272831,7 +272831,7 @@
       "nombre_performances": 73,
       "nombre_annonce_geny": 73,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2728743",
         "nom": "Jacana de Blary",
@@ -272844,7 +272844,22 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "premier_depart_reunion_utc": "2026-12-17T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T05:48:59.160378+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:70/73"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 73,
+        "nombre_extrait": 70,
+        "diagnostic": "resultats/incremental/2728743/1797486538435377939/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS"
+      }
     },
     "2899353": {
       "nom": "ODYSSEE DE MAI",
@@ -276608,13 +276623,13 @@
     }
   },
   "passage_utc": "2026-12-17T05:35:58.449686+00:00",
-  "maj_utc": "2026-12-17T05:48:55.353062+00:00",
+  "maj_utc": "2026-12-17T05:48:59.190116+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 32,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 10,
+    "captures_incompletes_rejetees": 11,
     "collectes_rejetees": 31,
     "synchronisations_en_attente": 6,
     "actualisations_en_attente": 5423
@@ -277112,24 +277127,24 @@
   "sync_kpi_utc": "2026-12-17T05:10:16.929005+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T05:35:58.449686+00:00",
-    "controle_utc": "2026-12-17T05:48:55.353062+00:00",
+    "controle_utc": "2026-12-17T05:48:59.190116+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 756.96,
-    "captures_incompletes_rejetees": 10,
+    "captures_incompletes_rejetees": 11,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 32,
+    "requetes_http_geny": 33,
     "requetes_geny_par_ressource": {
-      "document": 32
+      "document": 33
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 453.79,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 28.94,
+    "duree_acces_geny_secondes": 29.67,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 4.63,
+    "carrieres_validees_par_heure_cycle": 4.61,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
