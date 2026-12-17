@@ -100502,7 +100502,7 @@
       "historique_complet_au_utc": "2026-12-05T01:30:32.108523+00:00",
       "derniere_performance_date": "2026-12-02",
       "nombre_performances": 30,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2816166",
         "nom": "Manzana",
@@ -100521,7 +100521,23 @@
       "nombre_annonce_geny": 30,
       "premier_depart_reunion_utc": "2026-12-17T12:55:00+00:00",
       "preparation_pmu_ok": true,
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T05:50:11.616953+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:28/30"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 30,
+        "nombre_extrait": 28,
+        "diagnostic": "resultats/incremental/2816166/1797486610937505581/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS",
+        "course_url_essayee": "https://www.geny.com/course/1701816/partants-pronostics"
+      }
     },
     "2816189": {
       "nom": "LOULOU DEL GREEN",
@@ -276639,13 +276655,13 @@
     }
   },
   "passage_utc": "2026-12-17T05:35:58.449686+00:00",
-  "maj_utc": "2026-12-17T05:50:07.816943+00:00",
+  "maj_utc": "2026-12-17T05:50:11.648262+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 35,
     "captures_validees": 2,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 11,
+    "captures_incompletes_rejetees": 12,
     "collectes_rejetees": 33,
     "synchronisations_en_attente": 6,
     "actualisations_en_attente": 5423
@@ -277143,24 +277159,24 @@
   "sync_kpi_utc": "2026-12-17T05:10:16.929005+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T05:35:58.449686+00:00",
-    "controle_utc": "2026-12-17T05:50:07.816943+00:00",
+    "controle_utc": "2026-12-17T05:50:11.648262+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 756.96,
-    "captures_incompletes_rejetees": 11,
+    "captures_incompletes_rejetees": 12,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 35,
+    "requetes_http_geny": 36,
     "requetes_geny_par_ressource": {
-      "document": 35
+      "document": 36
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 496.52,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 31.82,
+    "duree_acces_geny_secondes": 32.5,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 8.48,
+    "carrieres_validees_par_heure_cycle": 8.44,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
