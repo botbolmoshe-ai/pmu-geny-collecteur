@@ -135215,7 +135215,7 @@
         "course": "1705529"
       },
       "id": "2846199",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2022,
       "recherche_geny_par_nom": false,
@@ -135229,7 +135229,7 @@
       "prochaine_verification_utc": "2026-12-10T07:56:57.755543+00:00",
       "nombre_performances": 17,
       "nombre_annonce_geny": 17,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-29",
       "sync_details": {
@@ -135257,7 +135257,19 @@
       "derniere_course_officielle_utc": "2026-12-10T16:07:00+00:00",
       "format_structure_geny": false,
       "derniere_course_officielle": "2026-12-10_R4C2",
-      "couverture_derniere_sortie_pmu": ""
+      "couverture_derniere_sortie_pmu": "",
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T13:58:54.571688+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 18,
+        "nombre_extrait": 18,
+        "diagnostic": "resultats/incremental/2846199/1797515934228722217/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703750/partants-pronostics"
+      }
     },
     "2846201": {
       "nom": "MARIE DI LEONE",
@@ -279217,7 +279229,7 @@
     }
   },
   "passage_utc": "2026-12-17T13:39:59.885878+00:00",
-  "maj_utc": "2026-12-17T13:58:50.185540+00:00",
+  "maj_utc": "2026-12-17T13:58:54.615519+00:00",
   "bilan": {
     "chevaux_suivis": 6868,
     "tentatives_collecte": 45,
@@ -280109,7 +280121,7 @@
   "sync_kpi_utc": "2026-12-17T13:38:45.115588+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T13:39:59.885878+00:00",
-    "controle_utc": "2026-12-17T13:58:50.185540+00:00",
+    "controle_utc": "2026-12-17T13:58:54.615519+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 10,
     "premiere_carriere_validee_secondes": 88.15,
@@ -280117,16 +280129,16 @@
     "captures_avec_reserve": 10,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 45,
+    "requetes_http_geny": 46,
     "requetes_geny_par_ressource": {
-      "document": 45
+      "document": 46
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 564.02,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 40.82,
+    "duree_acces_geny_secondes": 41.16,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 31.85,
+    "carrieres_validees_par_heure_cycle": 31.73,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
