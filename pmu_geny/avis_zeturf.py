@@ -4,7 +4,6 @@ import re
 from urllib.parse import urlsplit
 
 from .echeances_production import instant
-from .liaison_chevaux_v22 import nom_normalise
 from .rapprochement_v20_6 import norm
 
 DOSSIER = 'avis_zeturf_predepart'
@@ -31,6 +30,7 @@ GROUPES_ML = {
 
 def observations(cache, engagement, depart, observation):
     """Sélectionner le dernier relevé admissible de chaque identité."""
+    from .liaison_chevaux_v22 import nom_normalise
     if not (depart and observation and re.fullmatch(r'\d{4}-\d{2}-\d{2}_R\d+C\d+', engagement)):
         return {}
     date, course = engagement.split('_')
@@ -71,6 +71,7 @@ def observations(cache, engagement, depart, observation):
 
 
 def champs_partant(releves, numero, nom):
+    from .liaison_chevaux_v22 import nom_normalise
     return releves.get((str(numero), nom_normalise(nom)), {})
 
 
