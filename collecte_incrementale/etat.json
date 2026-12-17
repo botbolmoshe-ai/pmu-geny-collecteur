@@ -15516,7 +15516,7 @@
         "url_geny": "https://www.geny.com/cheval/2694549-ixor-de-l-iton",
         "course": "1705536"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2694549",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-30T03:50:49.139727+00:00",
@@ -15524,7 +15524,7 @@
       "prochaine_verification_utc": "2026-12-01T03:50:49.139727+00:00",
       "nombre_performances": 70,
       "nombre_annonce_geny": 70,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-10",
       "sync_details": {
@@ -15550,7 +15550,22 @@
       },
       "sync_utc": "2026-11-30T03:51:11.193435+00:00",
       "derniere_course_officielle_utc": "2026-11-30T15:50:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T14:08:27.888631+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:69/71"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 71,
+        "nombre_extrait": 69,
+        "diagnostic": "resultats/incremental/2694549/1797516506915488187/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS",
+        "course_url_essayee": "https://www.geny.com/course/1701291/partants-pronostics"
+      }
     },
     "2694882": {
       "nom": "CHITCHAT",
@@ -279441,13 +279456,13 @@
     }
   },
   "passage_utc": "2026-12-17T13:39:59.885878+00:00",
-  "maj_utc": "2026-12-17T14:08:22.664585+00:00",
+  "maj_utc": "2026-12-17T14:08:27.921495+00:00",
   "bilan": {
     "chevaux_suivis": 6868,
     "tentatives_collecte": 68,
     "captures_validees": 15,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 18,
+    "captures_incompletes_rejetees": 19,
     "collectes_rejetees": 53,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5455
@@ -280333,24 +280348,24 @@
   "sync_kpi_utc": "2026-12-17T13:38:45.115588+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T13:39:59.885878+00:00",
-    "controle_utc": "2026-12-17T14:08:22.664585+00:00",
+    "controle_utc": "2026-12-17T14:08:27.921495+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 15,
     "premiere_carriere_validee_secondes": 88.15,
-    "captures_incompletes_rejetees": 18,
+    "captures_incompletes_rejetees": 19,
     "captures_avec_reserve": 10,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 68,
+    "requetes_http_geny": 69,
     "requetes_geny_par_ressource": {
-      "document": 68
+      "document": 69
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 849.14,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 59.63,
+    "duree_acces_geny_secondes": 60.61,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 31.71,
+    "carrieres_validees_par_heure_cycle": 31.62,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
