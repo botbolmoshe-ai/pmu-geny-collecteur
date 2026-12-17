@@ -143,7 +143,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R2C7": {
@@ -188,7 +188,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C3": {
@@ -213,7 +213,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C4": {
@@ -238,7 +238,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C5": {
@@ -263,7 +263,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C6": {
@@ -288,7 +288,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C7": {
@@ -313,7 +313,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C8": {
@@ -338,7 +338,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     }
   },
@@ -361,7 +361,7 @@
   ],
   "diagnostic_pmu": {
     "date": "2026-12-17",
-    "horodatage_utc": "2026-12-17T09:55:40.451690+00:00",
+    "horodatage_utc": "2026-12-17T10:31:14.791412+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 8,
@@ -1145,9 +1145,13 @@
         "date": "2026-12-17",
         "hippodrome": "HIPPODROME DE BEAUMONT DE LOMAGNE",
         "depart": "2026-12-17T11:05:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          5,
+          4,
+          2
+        ],
         "priorite_metier": null,
         "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
         "allocation_eur": 17500,
@@ -1173,8 +1177,8 @@
         "code": "R2C2",
         "date": "2026-12-17",
         "hippodrome": "HIPPODROME DE BEAUMONT DE LOMAGNE",
-        "depart": "2026-12-17T11:35:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-17T11:40:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": [],
         "priorite_metier": null,
@@ -1348,7 +1352,7 @@
         "date": "2026-12-17",
         "hippodrome": "HIPPODROME DE PAU",
         "depart": "2026-12-17T11:21:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_PROVISOIRE",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -1356,7 +1360,7 @@
         "code": "R3C2",
         "date": "2026-12-17",
         "hippodrome": "HIPPODROME DE PAU",
-        "depart": "2026-12-17T11:51:00+01:00",
+        "depart": "2026-12-17T11:56:00+01:00",
         "statut_pmu": "PROGRAMMEE",
         "top3_attendu": false,
         "podium_definitif_pmu": []
@@ -1753,5 +1757,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-17T09:55:40.451690+00:00"
+  "dernier_controle_pmu": "2026-12-17T10:31:14.791412+00:00"
 }
