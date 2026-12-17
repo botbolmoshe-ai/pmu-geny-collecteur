@@ -148755,7 +148755,7 @@
       "historique_complet_au_utc": "2026-11-22T23:44:50.387371+00:00",
       "derniere_performance_date": "2026-11-22",
       "nombre_performances": 25,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2855806",
         "nom": "Ismaele",
@@ -148774,7 +148774,7 @@
       "preparation_pmu_ok": true,
       "derniere_verification_utc": "2026-11-22T23:44:50.387371+00:00",
       "prochaine_verification_utc": "2026-11-23T23:44:50.387371+00:00",
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "sync_details": {
         "Historique chevaux": {
           "lignes_ajoutees": 1,
@@ -148805,7 +148805,19 @@
       "sync_utc": "2026-11-22T23:45:03.343863+00:00",
       "nombre_annonce_geny": 25,
       "id_pmu": "ISMAELE-VIOLA DI CASEI-SCEICCO",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T17:09:28.585358+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 25,
+        "nombre_extrait": 25,
+        "diagnostic": "resultats/incremental/2855806/1797527367717462147/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699524/partants-pronostics"
+      }
     },
     "2855987": {
       "nom": "MOOREA",
@@ -280228,7 +280240,7 @@
     }
   },
   "passage_utc": "2026-12-17T16:39:39.309906+00:00",
-  "maj_utc": "2026-12-17T17:09:24.286246+00:00",
+  "maj_utc": "2026-12-17T17:09:28.626002+00:00",
   "bilan": {
     "chevaux_suivis": 6869,
     "tentatives_collecte": 73,
@@ -280840,7 +280852,7 @@
   "sync_kpi_utc": "2026-12-17T16:38:27.897073+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T16:39:39.309906+00:00",
-    "controle_utc": "2026-12-17T17:09:24.286246+00:00",
+    "controle_utc": "2026-12-17T17:09:28.626002+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 1569.74,
@@ -280848,16 +280860,16 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 73,
+    "requetes_http_geny": 74,
     "requetes_geny_par_ressource": {
-      "document": 73
+      "document": 74
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 985.21,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 57.42,
+    "duree_acces_geny_secondes": 58.29,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 4.03,
+    "carrieres_validees_par_heure_cycle": 4.02,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
