@@ -31,6 +31,24 @@ def perf(date="2026-10-25", rang="1", distance="2700", hippodrome="Vincennes",
 
 
 class ScoresV32(unittest.TestCase):
+    def test_palmares_toute_carriere_separe_de_la_saison_et_de_la_forme(self):
+        from pmu_geny.ml_v19 import features
+
+        sortie = perf("2026-09-10", "2")
+        historique = hist([
+            perf("2022-10-25", "1"), perf("2026-09-09", "1", discipline="Monté"),
+            sortie, sortie.copy(), perf("2026-10-29", "4"),
+            perf("2026-11-15", "1"), perf("2026-11-17", "1"),
+        ])
+        result = features({}, historique, COURSE)
+        self.assertEqual(tuple(result[k] for k in (
+            "carriere_sorties", "carriere_victoires", "carriere_podiums")), (4, 2, 3))
+        self.assertEqual(tuple(result[k] for k in (
+            "saison_sorties", "saison_taux_victoires", "saison_taux_podiums")), (2, 0, 0.5))
+        self.assertEqual(result["forme_30j"], 1.3)
+        historique["statut"] = "PARTIEL"
+        self.assertNotIn("carriere_victoires", features({}, historique, COURSE))
+
     def test_musique_pas_de_confusion_monte_attele(self):
         score, count = _musique_pmu({"musique": "1m 3a 2a 4m"}, "a")
         self.assertEqual(count, 2)
