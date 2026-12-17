@@ -1,16 +1,16 @@
 {
   "date": "2026-12-19",
   "course": "R2C5",
-  "calcul_utc": "2026-12-17T16:31:15.406797+00:00",
+  "calcul_utc": "2026-12-17T18:46:17.377159+00:00",
   "depart": "2026-12-19T12:47:00+01:00",
-  "donnees_observees_utc": "2026-12-17T16:31:10.861584+00:00",
+  "donnees_observees_utc": "2026-12-17T18:46:11.996011+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-16T17:44:47.059510+00:00",
-  "dernier_label_entrainement_utc": "2026-12-16T17:43:28.809990+00:00",
-  "empreinte_modele": "6a7566202f68b160ebb0fa8e22752e0c045a016b6f3a36afd8bed224c24cdd67",
+  "entrainement_utc": "2026-12-17T17:35:55.330688+00:00",
+  "dernier_label_entrainement_utc": "2026-12-17T17:34:31.269269+00:00",
+  "empreinte_modele": "8b4735e0ddd269eb4405969310f06a155149ed6a87b93e34abeba0bea5ca615a",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -79,7 +79,28 @@
     "preparation_longue_attestee",
     "confrontations_classees",
     "adversaires_devances",
-    "confrontations_gagnees_pct"
+    "confrontations_gagnees_pct",
+    "avis_pmu_editorial_top3",
+    "avis_pmu_score_texte",
+    "avis_geny_favori",
+    "avis_geny_opposant",
+    "avis_geny_outsider",
+    "avis_geny_delaisse",
+    "avis_geny_aptitude_parcours",
+    "avis_geny_risque_faute",
+    "avis_geny_preparation",
+    "zeturf_commentaire_parcours",
+    "zeturf_commentaire_faute",
+    "zeturf_commentaire_engagement",
+    "zeturf_ecurie_parcours",
+    "zeturf_ecurie_faute",
+    "zeturf_ecurie_engagement",
+    "carriere_sorties",
+    "carriere_victoires",
+    "carriere_podiums",
+    "saison_sorties",
+    "saison_taux_victoires",
+    "saison_taux_podiums"
   ],
   "couverture_variables": {
     "courses_30j": 15,
@@ -148,16 +169,86 @@
     "preparation_longue_attestee": 0,
     "confrontations_classees": 0,
     "adversaires_devances": 0,
-    "confrontations_gagnees_pct": 0
+    "confrontations_gagnees_pct": 0,
+    "avis_pmu_editorial_top3": 0,
+    "avis_pmu_score_texte": 0,
+    "avis_geny_favori": 0,
+    "avis_geny_opposant": 0,
+    "avis_geny_outsider": 0,
+    "avis_geny_delaisse": 0,
+    "avis_geny_aptitude_parcours": 0,
+    "avis_geny_risque_faute": 0,
+    "avis_geny_preparation": 0,
+    "zeturf_commentaire_parcours": 0,
+    "zeturf_commentaire_faute": 0,
+    "zeturf_commentaire_engagement": 0,
+    "zeturf_ecurie_parcours": 0,
+    "zeturf_ecurie_faute": 0,
+    "zeturf_ecurie_engagement": 0,
+    "carriere_sorties": 10,
+    "carriere_victoires": 10,
+    "carriere_podiums": 10,
+    "saison_sorties": 10,
+    "saison_taux_victoires": 10,
+    "saison_taux_podiums": 10
   },
   "couverture_signaux": {
     "PMU": {
       "partants_renseignes": 0,
-      "observations_apprentissage": {}
+      "observations_apprentissage": {
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0,
+        "avis_pmu_structure": 0
+      }
+    },
+    "Geny": {
+      "partants_renseignes": 0,
+      "observations_apprentissage": {
+        "avis_geny_favori": 1027,
+        "avis_geny_opposant": 1027,
+        "avis_geny_outsider": 1027,
+        "avis_geny_delaisse": 1027,
+        "avis_geny_aptitude_parcours": 697,
+        "avis_geny_risque_faute": 697,
+        "avis_geny_preparation": 697
+      }
+    },
+    "ZEturf": {
+      "partants_renseignes": 0,
+      "observations_apprentissage": {
+        "zeturf_commentaire_parcours": 0,
+        "zeturf_commentaire_faute": 0,
+        "zeturf_commentaire_engagement": 0,
+        "zeturf_ecurie_parcours": 0,
+        "zeturf_ecurie_faute": 0,
+        "zeturf_ecurie_engagement": 0
+      }
+    },
+    "Palmarès carrière": {
+      "partants_renseignes": 10,
+      "observations_apprentissage": {
+        "carriere_sorties": 0,
+        "carriere_victoires": 0,
+        "carriere_podiums": 0
+      }
+    },
+    "Forme depuis janvier": {
+      "partants_renseignes": 10,
+      "observations_apprentissage": {
+        "saison_sorties": 0,
+        "saison_taux_victoires": 0,
+        "saison_taux_podiums": 0
+      }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 1,
-      "observations_apprentissage": {}
+      "observations_apprentissage": {
+        "tandem_courses": 201,
+        "tandem_podium_lisse": 201,
+        "duo_sorties": 103,
+        "duo_victoires_pct": 103,
+        "duo_podiums_pct": 103
+      }
     }
   },
   "entrees_modele": [
@@ -209,7 +300,7 @@
         "sorties_geny_comparables_120j": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.16666666666666666,
+        "driver_score": 0.15384615384615385,
         "entraineur_score": null,
         "pmu_score_direct": 0.64,
         "age_ans": 8.0,
@@ -394,7 +485,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2,
-        "entraineur_score": 0.1875,
+        "entraineur_score": 0.17647058823529413,
         "pmu_score_direct": 8.5,
         "age_ans": 9.0,
         "gains_euros": 281110.0,
@@ -1441,7 +1532,7 @@
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2624995-helios-si",
-      "historique_extrait_utc": "2026-12-12T23:55:53.042586+00:00",
+      "historique_extrait_utc": "2026-12-17T16:32:11.342053+00:00",
       "intervenants_pmu": {
         "driver_score": "DBROUWER",
         "entraineur_score": "XTHIELENS"
@@ -1521,19 +1612,19 @@
       "numero": 14,
       "nom": "JOUR DE FETE",
       "cheval_id": "2725629",
-      "score_non_calibre": 0.54086
+      "score_non_calibre": 0.55634
     },
     {
       "numero": 7,
       "nom": "JOJOBA DE QUERAY",
       "cheval_id": "",
-      "score_non_calibre": 0.48758
+      "score_non_calibre": 0.43097
     },
     {
-      "numero": 9,
-      "nom": "HESCORT LOVE",
-      "cheval_id": "2663705",
-      "score_non_calibre": 0.40971
+      "numero": 8,
+      "nom": "INSTINCT SAINT BAR",
+      "cheval_id": "2693715",
+      "score_non_calibre": 0.34987
     }
   ],
   "classement_complet": [
@@ -1541,91 +1632,91 @@
       "numero": 14,
       "nom": "JOUR DE FETE",
       "cheval_id": "2725629",
-      "score_non_calibre": 0.54086
+      "score_non_calibre": 0.55634
     },
     {
       "numero": 7,
       "nom": "JOJOBA DE QUERAY",
       "cheval_id": "",
-      "score_non_calibre": 0.48758
-    },
-    {
-      "numero": 9,
-      "nom": "HESCORT LOVE",
-      "cheval_id": "2663705",
-      "score_non_calibre": 0.40971
-    },
-    {
-      "numero": 10,
-      "nom": "KELLE BEAUTE",
-      "cheval_id": "2758452",
-      "score_non_calibre": 0.38595
-    },
-    {
-      "numero": 11,
-      "nom": "KHAL'S FELLA",
-      "cheval_id": "2760505",
-      "score_non_calibre": 0.37881
+      "score_non_calibre": 0.43097
     },
     {
       "numero": 8,
       "nom": "INSTINCT SAINT BAR",
       "cheval_id": "2693715",
-      "score_non_calibre": 0.31251
+      "score_non_calibre": 0.34987
+    },
+    {
+      "numero": 9,
+      "nom": "HESCORT LOVE",
+      "cheval_id": "2663705",
+      "score_non_calibre": 0.31131
+    },
+    {
+      "numero": 11,
+      "nom": "KHAL'S FELLA",
+      "cheval_id": "2760505",
+      "score_non_calibre": 0.31027
+    },
+    {
+      "numero": 10,
+      "nom": "KELLE BEAUTE",
+      "cheval_id": "2758452",
+      "score_non_calibre": 0.25774
     },
     {
       "numero": 12,
       "nom": "JASON",
       "cheval_id": "",
-      "score_non_calibre": 0.25612
-    },
-    {
-      "numero": 5,
-      "nom": "HORS BORD",
-      "cheval_id": "",
-      "score_non_calibre": 0.20507
-    },
-    {
-      "numero": 2,
-      "nom": "KISS ME HONEY",
-      "cheval_id": "2765176",
-      "score_non_calibre": 0.18597
+      "score_non_calibre": 0.25094
     },
     {
       "numero": 13,
       "nom": "IRON MESLOIS",
       "cheval_id": "2660412",
-      "score_non_calibre": 0.16714
+      "score_non_calibre": 0.24729
     },
     {
-      "numero": 4,
-      "nom": "IRIS FROM",
+      "numero": 5,
+      "nom": "HORS BORD",
       "cheval_id": "",
-      "score_non_calibre": 0.13465
+      "score_non_calibre": 0.21198
     },
     {
-      "numero": 3,
-      "nom": "HIGH FIRE DAIRPET",
-      "cheval_id": "2628420",
-      "score_non_calibre": 0.09512
+      "numero": 2,
+      "nom": "KISS ME HONEY",
+      "cheval_id": "2765176",
+      "score_non_calibre": 0.19339
     },
     {
       "numero": 6,
       "nom": "GREAT DANCER",
       "cheval_id": "2607222",
-      "score_non_calibre": 0.09192
+      "score_non_calibre": 0.1668
+    },
+    {
+      "numero": 3,
+      "nom": "HIGH FIRE DAIRPET",
+      "cheval_id": "2628420",
+      "score_non_calibre": 0.15144
+    },
+    {
+      "numero": 4,
+      "nom": "IRIS FROM",
+      "cheval_id": "",
+      "score_non_calibre": 0.14364
     },
     {
       "numero": 15,
       "nom": "HELIOS SI",
       "cheval_id": "2624995",
-      "score_non_calibre": 0.06329
+      "score_non_calibre": 0.0995
     },
     {
       "numero": 1,
       "nom": "IPALIO",
       "cheval_id": "",
-      "score_non_calibre": 0.05523
+      "score_non_calibre": 0.07414
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."

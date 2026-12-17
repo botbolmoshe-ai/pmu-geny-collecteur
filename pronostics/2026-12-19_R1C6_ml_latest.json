@@ -1,16 +1,16 @@
 {
   "date": "2026-12-19",
   "course": "R1C6",
-  "calcul_utc": "2026-12-17T16:31:33.911453+00:00",
+  "calcul_utc": "2026-12-17T18:46:43.658089+00:00",
   "depart": "2026-12-19T16:25:00+01:00",
-  "donnees_observees_utc": "2026-12-17T16:31:31.183585+00:00",
+  "donnees_observees_utc": "2026-12-17T18:46:39.617964+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-16T17:44:47.059510+00:00",
-  "dernier_label_entrainement_utc": "2026-12-16T17:43:28.809990+00:00",
-  "empreinte_modele": "6a7566202f68b160ebb0fa8e22752e0c045a016b6f3a36afd8bed224c24cdd67",
+  "entrainement_utc": "2026-12-17T17:35:55.330688+00:00",
+  "dernier_label_entrainement_utc": "2026-12-17T17:34:31.269269+00:00",
+  "empreinte_modele": "8b4735e0ddd269eb4405969310f06a155149ed6a87b93e34abeba0bea5ca615a",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -79,7 +79,28 @@
     "preparation_longue_attestee",
     "confrontations_classees",
     "adversaires_devances",
-    "confrontations_gagnees_pct"
+    "confrontations_gagnees_pct",
+    "avis_pmu_editorial_top3",
+    "avis_pmu_score_texte",
+    "avis_geny_favori",
+    "avis_geny_opposant",
+    "avis_geny_outsider",
+    "avis_geny_delaisse",
+    "avis_geny_aptitude_parcours",
+    "avis_geny_risque_faute",
+    "avis_geny_preparation",
+    "zeturf_commentaire_parcours",
+    "zeturf_commentaire_faute",
+    "zeturf_commentaire_engagement",
+    "zeturf_ecurie_parcours",
+    "zeturf_ecurie_faute",
+    "zeturf_ecurie_engagement",
+    "carriere_sorties",
+    "carriere_victoires",
+    "carriere_podiums",
+    "saison_sorties",
+    "saison_taux_victoires",
+    "saison_taux_podiums"
   ],
   "couverture_variables": {
     "courses_30j": 10,
@@ -148,16 +169,86 @@
     "preparation_longue_attestee": 0,
     "confrontations_classees": 0,
     "adversaires_devances": 0,
-    "confrontations_gagnees_pct": 0
+    "confrontations_gagnees_pct": 0,
+    "avis_pmu_editorial_top3": 0,
+    "avis_pmu_score_texte": 0,
+    "avis_geny_favori": 0,
+    "avis_geny_opposant": 0,
+    "avis_geny_outsider": 0,
+    "avis_geny_delaisse": 0,
+    "avis_geny_aptitude_parcours": 0,
+    "avis_geny_risque_faute": 0,
+    "avis_geny_preparation": 0,
+    "zeturf_commentaire_parcours": 0,
+    "zeturf_commentaire_faute": 0,
+    "zeturf_commentaire_engagement": 0,
+    "zeturf_ecurie_parcours": 0,
+    "zeturf_ecurie_faute": 0,
+    "zeturf_ecurie_engagement": 0,
+    "carriere_sorties": 10,
+    "carriere_victoires": 10,
+    "carriere_podiums": 10,
+    "saison_sorties": 10,
+    "saison_taux_victoires": 10,
+    "saison_taux_podiums": 10
   },
   "couverture_signaux": {
     "PMU": {
       "partants_renseignes": 0,
-      "observations_apprentissage": {}
+      "observations_apprentissage": {
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0,
+        "avis_pmu_structure": 0
+      }
+    },
+    "Geny": {
+      "partants_renseignes": 0,
+      "observations_apprentissage": {
+        "avis_geny_favori": 1027,
+        "avis_geny_opposant": 1027,
+        "avis_geny_outsider": 1027,
+        "avis_geny_delaisse": 1027,
+        "avis_geny_aptitude_parcours": 697,
+        "avis_geny_risque_faute": 697,
+        "avis_geny_preparation": 697
+      }
+    },
+    "ZEturf": {
+      "partants_renseignes": 0,
+      "observations_apprentissage": {
+        "zeturf_commentaire_parcours": 0,
+        "zeturf_commentaire_faute": 0,
+        "zeturf_commentaire_engagement": 0,
+        "zeturf_ecurie_parcours": 0,
+        "zeturf_ecurie_faute": 0,
+        "zeturf_ecurie_engagement": 0
+      }
+    },
+    "Palmarès carrière": {
+      "partants_renseignes": 10,
+      "observations_apprentissage": {
+        "carriere_sorties": 0,
+        "carriere_victoires": 0,
+        "carriere_podiums": 0
+      }
+    },
+    "Forme depuis janvier": {
+      "partants_renseignes": 10,
+      "observations_apprentissage": {
+        "saison_sorties": 0,
+        "saison_taux_victoires": 0,
+        "saison_taux_podiums": 0
+      }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 1,
-      "observations_apprentissage": {}
+      "observations_apprentissage": {
+        "tandem_courses": 201,
+        "tandem_podium_lisse": 201,
+        "duo_sorties": 103,
+        "duo_victoires_pct": 103,
+        "duo_podiums_pct": 103
+      }
     }
   },
   "entrees_modele": [
@@ -222,7 +313,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.07142857142857142,
-        "entraineur_score": 0.10810810810810811,
+        "entraineur_score": 0.10256410256410256,
         "pmu_score_direct": 0.0,
         "age_ans": 8.0,
         "gains_euros": 331670.0,
@@ -319,7 +410,7 @@
         "saison_taux_podiums": 0.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.21428571428571427,
+        "driver_score": 0.22115384615384615,
         "entraineur_score": 0.2,
         "pmu_score_direct": 2.62,
         "age_ans": 8.0,
@@ -487,7 +578,7 @@
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2751876-kemia-du-chene",
-      "historique_extrait_utc": "2026-12-12T23:53:47.054394+00:00",
+      "historique_extrait_utc": "2026-12-17T17:09:04.175040+00:00",
       "intervenants_pmu": {
         "driver_score": "PPHPLOQUIN",
         "entraineur_score": "JLEMER"
@@ -522,7 +613,7 @@
         "saison_taux_podiums": 0.4166666666666667,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.23853211009174313,
+        "driver_score": 0.25,
         "entraineur_score": 0.1,
         "pmu_score_direct": 11.88,
         "age_ans": 6.0,
@@ -626,7 +717,7 @@
         "saison_taux_podiums": 0.5833333333333334,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3140495867768595,
+        "driver_score": 0.2992125984251969,
         "entraineur_score": null,
         "pmu_score_direct": 8.06,
         "age_ans": 8.0,
@@ -944,7 +1035,7 @@
         "saison_taux_podiums": 0.25,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3170731707317073,
+        "driver_score": 0.3218390804597701,
         "entraineur_score": null,
         "pmu_score_direct": 3.72,
         "age_ans": 6.0,
@@ -1141,7 +1232,7 @@
         "saison_taux_podiums": 0.5,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.4214876033057851,
+        "driver_score": 0.421875,
         "entraineur_score": 0.35714285714285715,
         "pmu_score_direct": 4.98,
         "age_ans": 6.0,
@@ -1190,19 +1281,19 @@
       "numero": 4,
       "nom": "KEMIA DU CHENE",
       "cheval_id": "2751876",
-      "score_non_calibre": 0.47721
+      "score_non_calibre": 0.44692
     },
     {
       "numero": 3,
       "nom": "READLY LAVEC",
       "cheval_id": "2655399",
-      "score_non_calibre": 0.4289
+      "score_non_calibre": 0.4104
     },
     {
       "numero": 10,
       "nom": "COMPETIVO",
       "cheval_id": "2783742",
-      "score_non_calibre": 0.30664
+      "score_non_calibre": 0.32155
     }
   ],
   "classement_complet": [
@@ -1210,61 +1301,61 @@
       "numero": 4,
       "nom": "KEMIA DU CHENE",
       "cheval_id": "2751876",
-      "score_non_calibre": 0.47721
+      "score_non_calibre": 0.44692
     },
     {
       "numero": 3,
       "nom": "READLY LAVEC",
       "cheval_id": "2655399",
-      "score_non_calibre": 0.4289
+      "score_non_calibre": 0.4104
     },
     {
       "numero": 10,
       "nom": "COMPETIVO",
       "cheval_id": "2783742",
-      "score_non_calibre": 0.30664
+      "score_non_calibre": 0.32155
     },
     {
       "numero": 7,
       "nom": "JACOMO BELLO",
       "cheval_id": "2713089",
-      "score_non_calibre": 0.30292
+      "score_non_calibre": 0.28526
     },
     {
       "numero": 8,
       "nom": "BICC'S TOBEE",
       "cheval_id": "2780214",
-      "score_non_calibre": 0.22701
+      "score_non_calibre": 0.2596
     },
     {
       "numero": 2,
       "nom": "COLBERT WF",
       "cheval_id": "2681882",
-      "score_non_calibre": 0.22148
-    },
-    {
-      "numero": 5,
-      "nom": "FREEDOM (NOR)",
-      "cheval_id": "2701332",
-      "score_non_calibre": 0.20752
+      "score_non_calibre": 0.24328
     },
     {
       "numero": 6,
       "nom": "LAREDO BOKO",
       "cheval_id": "2708590",
-      "score_non_calibre": 0.17
+      "score_non_calibre": 0.23229
     },
     {
-      "numero": 1,
-      "nom": "IDOLE OF LOVE",
-      "cheval_id": "2688530",
-      "score_non_calibre": 0.14677
+      "numero": 5,
+      "nom": "FREEDOM (NOR)",
+      "cheval_id": "2701332",
+      "score_non_calibre": 0.22358
     },
     {
       "numero": 9,
       "nom": "CELIAZ",
       "cheval_id": "2698532",
-      "score_non_calibre": 0.0846
+      "score_non_calibre": 0.1485
+    },
+    {
+      "numero": 1,
+      "nom": "IDOLE OF LOVE",
+      "cheval_id": "2688530",
+      "score_non_calibre": 0.14396
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."

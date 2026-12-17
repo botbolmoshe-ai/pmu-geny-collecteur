@@ -1,16 +1,16 @@
 {
   "date": "2026-12-19",
   "course": "R1C8",
-  "calcul_utc": "2026-12-17T16:31:39.830970+00:00",
+  "calcul_utc": "2026-12-17T18:46:52.132180+00:00",
   "depart": "2026-12-19T17:35:00+01:00",
-  "donnees_observees_utc": "2026-12-17T16:31:37.115802+00:00",
+  "donnees_observees_utc": "2026-12-17T18:46:48.142020+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-16T17:44:47.059510+00:00",
-  "dernier_label_entrainement_utc": "2026-12-16T17:43:28.809990+00:00",
-  "empreinte_modele": "6a7566202f68b160ebb0fa8e22752e0c045a016b6f3a36afd8bed224c24cdd67",
+  "entrainement_utc": "2026-12-17T17:35:55.330688+00:00",
+  "dernier_label_entrainement_utc": "2026-12-17T17:34:31.269269+00:00",
+  "empreinte_modele": "8b4735e0ddd269eb4405969310f06a155149ed6a87b93e34abeba0bea5ca615a",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -79,7 +79,28 @@
     "preparation_longue_attestee",
     "confrontations_classees",
     "adversaires_devances",
-    "confrontations_gagnees_pct"
+    "confrontations_gagnees_pct",
+    "avis_pmu_editorial_top3",
+    "avis_pmu_score_texte",
+    "avis_geny_favori",
+    "avis_geny_opposant",
+    "avis_geny_outsider",
+    "avis_geny_delaisse",
+    "avis_geny_aptitude_parcours",
+    "avis_geny_risque_faute",
+    "avis_geny_preparation",
+    "zeturf_commentaire_parcours",
+    "zeturf_commentaire_faute",
+    "zeturf_commentaire_engagement",
+    "zeturf_ecurie_parcours",
+    "zeturf_ecurie_faute",
+    "zeturf_ecurie_engagement",
+    "carriere_sorties",
+    "carriere_victoires",
+    "carriere_podiums",
+    "saison_sorties",
+    "saison_taux_victoires",
+    "saison_taux_podiums"
   ],
   "couverture_variables": {
     "courses_30j": 13,
@@ -148,16 +169,86 @@
     "preparation_longue_attestee": 0,
     "confrontations_classees": 0,
     "adversaires_devances": 0,
-    "confrontations_gagnees_pct": 0
+    "confrontations_gagnees_pct": 0,
+    "avis_pmu_editorial_top3": 0,
+    "avis_pmu_score_texte": 0,
+    "avis_geny_favori": 0,
+    "avis_geny_opposant": 0,
+    "avis_geny_outsider": 0,
+    "avis_geny_delaisse": 0,
+    "avis_geny_aptitude_parcours": 0,
+    "avis_geny_risque_faute": 0,
+    "avis_geny_preparation": 0,
+    "zeturf_commentaire_parcours": 0,
+    "zeturf_commentaire_faute": 0,
+    "zeturf_commentaire_engagement": 0,
+    "zeturf_ecurie_parcours": 0,
+    "zeturf_ecurie_faute": 0,
+    "zeturf_ecurie_engagement": 0,
+    "carriere_sorties": 12,
+    "carriere_victoires": 12,
+    "carriere_podiums": 12,
+    "saison_sorties": 12,
+    "saison_taux_victoires": 12,
+    "saison_taux_podiums": 12
   },
   "couverture_signaux": {
     "PMU": {
       "partants_renseignes": 0,
-      "observations_apprentissage": {}
+      "observations_apprentissage": {
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0,
+        "avis_pmu_structure": 0
+      }
+    },
+    "Geny": {
+      "partants_renseignes": 0,
+      "observations_apprentissage": {
+        "avis_geny_favori": 1027,
+        "avis_geny_opposant": 1027,
+        "avis_geny_outsider": 1027,
+        "avis_geny_delaisse": 1027,
+        "avis_geny_aptitude_parcours": 697,
+        "avis_geny_risque_faute": 697,
+        "avis_geny_preparation": 697
+      }
+    },
+    "ZEturf": {
+      "partants_renseignes": 0,
+      "observations_apprentissage": {
+        "zeturf_commentaire_parcours": 0,
+        "zeturf_commentaire_faute": 0,
+        "zeturf_commentaire_engagement": 0,
+        "zeturf_ecurie_parcours": 0,
+        "zeturf_ecurie_faute": 0,
+        "zeturf_ecurie_engagement": 0
+      }
+    },
+    "Palmarès carrière": {
+      "partants_renseignes": 12,
+      "observations_apprentissage": {
+        "carriere_sorties": 0,
+        "carriere_victoires": 0,
+        "carriere_podiums": 0
+      }
+    },
+    "Forme depuis janvier": {
+      "partants_renseignes": 12,
+      "observations_apprentissage": {
+        "saison_sorties": 0,
+        "saison_taux_victoires": 0,
+        "saison_taux_podiums": 0
+      }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 10,
-      "observations_apprentissage": {}
+      "observations_apprentissage": {
+        "tandem_courses": 201,
+        "tandem_podium_lisse": 201,
+        "duo_sorties": 103,
+        "duo_victoires_pct": 103,
+        "duo_podiums_pct": 103
+      }
     }
   },
   "entrees_modele": [
@@ -220,7 +311,7 @@
         "saison_taux_podiums": 0.2727272727272727,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3140495867768595,
+        "driver_score": 0.2992125984251969,
         "entraineur_score": 0.2,
         "pmu_score_direct": 2.42,
         "age_ans": 5.0,
@@ -326,7 +417,7 @@
         "saison_taux_podiums": 0.3076923076923077,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.4214876033057851,
+        "driver_score": 0.421875,
         "entraineur_score": 0.2608695652173913,
         "pmu_score_direct": 5.16,
         "age_ans": 5.0,
@@ -352,7 +443,7 @@
         "chrono_comparable_nb_sorties": 2,
         "geny_forme_parcours": 3.75,
         "geny_chrono_parcours": 70.65,
-        "tandem_podium_lisse": 0.5179063360881543,
+        "tandem_podium_lisse": 0.5182291666666666,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 2.0538,
         "ferrures_historiques_comparees": 13,
@@ -434,7 +525,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.07142857142857142,
-        "entraineur_score": 0.20833333333333334,
+        "entraineur_score": 0.19230769230769232,
         "pmu_score_direct": 7.28,
         "age_ans": 4.0,
         "gains_euros": 213145.0,
@@ -535,8 +626,8 @@
         "saison_taux_podiums": 0.38461538461538464,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.17142857142857143,
-        "entraineur_score": 0.1935483870967742,
+        "driver_score": 0.16666666666666666,
+        "entraineur_score": 0.1875,
         "pmu_score_direct": 5.92,
         "age_ans": 4.0,
         "gains_euros": 196900.0,
@@ -557,7 +648,7 @@
         "position_autostart_absolue": 4,
         "ligne_autostart": 1,
         "position_autostart_relative": 0.3333333333333333,
-        "tandem_podium_lisse": 0.14285714285714288,
+        "tandem_podium_lisse": 0.13888888888888887,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.5665,
         "ferrures_historiques_comparees": 13,
@@ -635,8 +726,8 @@
         "saison_taux_podiums": 0.5384615384615384,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.23853211009174313,
-        "entraineur_score": 0.3125,
+        "driver_score": 0.25,
+        "entraineur_score": 0.35294117647058826,
         "pmu_score_direct": 11.68,
         "age_ans": 5.0,
         "gains_euros": 285490.0,
@@ -661,7 +752,7 @@
         "geny_forme_niveau": 2.0,
         "forme_geny_meme_depart": 2.0922,
         "sorties_geny_meme_depart": 2,
-        "tandem_podium_lisse": 0.3654434250764526,
+        "tandem_podium_lisse": 0.375,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 2.2644,
         "ferrures_historiques_comparees": 13,
@@ -742,7 +833,7 @@
         "saison_taux_podiums": 0.2727272727272727,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.2828282828282828,
+        "driver_score": 0.2857142857142857,
         "entraineur_score": 0.16,
         "pmu_score_direct": 0.88,
         "age_ans": 5.0,
@@ -769,7 +860,7 @@
         "geny_forme_niveau": 0.5,
         "forme_geny_meme_depart": 1.6,
         "sorties_geny_meme_depart": 1,
-        "tandem_podium_lisse": 0.2356902356902357,
+        "tandem_podium_lisse": 0.23809523809523805,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.2095,
         "ferrures_historiques_comparees": 10,
@@ -937,7 +1028,7 @@
         "saison_taux_podiums": 0.5,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3170731707317073,
+        "driver_score": 0.3218390804597701,
         "entraineur_score": null,
         "pmu_score_direct": 10.1,
         "age_ans": 5.0,
@@ -1034,7 +1125,7 @@
         "saison_taux_podiums": 0.2,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.19230769230769232,
+        "driver_score": 0.18867924528301888,
         "entraineur_score": 0.2222222222222222,
         "pmu_score_direct": 3.0,
         "age_ans": 5.0,
@@ -1353,7 +1444,7 @@
         "saison_taux_podiums": 0.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.2831858407079646,
+        "driver_score": 0.29914529914529914,
         "entraineur_score": 0.3181818181818182,
         "pmu_score_direct": 0.78,
         "age_ans": 5.0,
@@ -1377,7 +1468,7 @@
         "position_autostart_relative": 0.2222222222222222,
         "forme_geny_meme_depart": 1.6304,
         "sorties_geny_meme_depart": 1,
-        "tandem_podium_lisse": 0.2359882005899705,
+        "tandem_podium_lisse": 0.2492877492877493,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.2851,
         "ferrures_historiques_comparees": 8,
@@ -1461,7 +1552,7 @@
         "saison_taux_podiums": 0.38461538461538464,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.22,
+        "driver_score": 0.2037037037037037,
         "entraineur_score": 0.2608695652173913,
         "pmu_score_direct": 4.06,
         "age_ans": 5.0,
@@ -1511,102 +1602,102 @@
   ],
   "top3": [
     {
-      "numero": 2,
-      "nom": "LOUIS VITTON MIJO",
-      "cheval_id": "2782020",
-      "score_non_calibre": 0.42333
-    },
-    {
       "numero": 5,
       "nom": "LALUNA DES FORGES",
       "cheval_id": "2793709",
-      "score_non_calibre": 0.38445
+      "score_non_calibre": 0.44314
     },
     {
       "numero": 1,
       "nom": "FAR WEST BI",
       "cheval_id": "2788947",
-      "score_non_calibre": 0.27185
-    }
-  ],
-  "classement_complet": [
-    {
-      "numero": 2,
-      "nom": "LOUIS VITTON MIJO",
-      "cheval_id": "2782020",
-      "score_non_calibre": 0.42333
-    },
-    {
-      "numero": 5,
-      "nom": "LALUNA DES FORGES",
-      "cheval_id": "2793709",
-      "score_non_calibre": 0.38445
-    },
-    {
-      "numero": 1,
-      "nom": "FAR WEST BI",
-      "cheval_id": "2788947",
-      "score_non_calibre": 0.27185
+      "score_non_calibre": 0.35503
     },
     {
       "numero": 4,
       "nom": "MAGICO DE LOU",
       "cheval_id": "2816492",
-      "score_non_calibre": 0.2304
+      "score_non_calibre": 0.33819
+    }
+  ],
+  "classement_complet": [
+    {
+      "numero": 5,
+      "nom": "LALUNA DES FORGES",
+      "cheval_id": "2793709",
+      "score_non_calibre": 0.44314
     },
     {
-      "numero": 7,
-      "nom": "IZOD ZET",
-      "cheval_id": "",
-      "score_non_calibre": 0.2197
+      "numero": 1,
+      "nom": "FAR WEST BI",
+      "cheval_id": "2788947",
+      "score_non_calibre": 0.35503
     },
     {
-      "numero": 8,
-      "nom": "PANTHERE D'INVERNE",
-      "cheval_id": "2806621",
-      "score_non_calibre": 0.20843
-    },
-    {
-      "numero": 13,
-      "nom": "LEWIS RIVER",
-      "cheval_id": "2809409",
-      "score_non_calibre": 0.15003
+      "numero": 4,
+      "nom": "MAGICO DE LOU",
+      "cheval_id": "2816492",
+      "score_non_calibre": 0.33819
     },
     {
       "numero": 3,
       "nom": "MANHATTAN EMGE",
       "cheval_id": "2823255",
-      "score_non_calibre": 0.14808
+      "score_non_calibre": 0.25151
     },
     {
-      "numero": 12,
-      "nom": "LUMINOSITY",
-      "cheval_id": "2785536",
-      "score_non_calibre": 0.14752
+      "numero": 7,
+      "nom": "IZOD ZET",
+      "cheval_id": "",
+      "score_non_calibre": 0.24531
     },
     {
-      "numero": 9,
-      "nom": "LIZZANO D'ALOUETTE",
-      "cheval_id": "2794269",
-      "score_non_calibre": 0.14289
+      "numero": 2,
+      "nom": "LOUIS VITTON MIJO",
+      "cheval_id": "2782020",
+      "score_non_calibre": 0.21897
     },
     {
-      "numero": 6,
-      "nom": "LITTLE BROWN",
-      "cheval_id": "2781646",
-      "score_non_calibre": 0.12009
+      "numero": 8,
+      "nom": "PANTHERE D'INVERNE",
+      "cheval_id": "2806621",
+      "score_non_calibre": 0.19594
     },
     {
       "numero": 11,
       "nom": "LAPIS LAZULI",
       "cheval_id": "2783469",
-      "score_non_calibre": 0.11275
+      "score_non_calibre": 0.12395
+    },
+    {
+      "numero": 12,
+      "nom": "LUMINOSITY",
+      "cheval_id": "2785536",
+      "score_non_calibre": 0.10634
+    },
+    {
+      "numero": 6,
+      "nom": "LITTLE BROWN",
+      "cheval_id": "2781646",
+      "score_non_calibre": 0.10247
+    },
+    {
+      "numero": 13,
+      "nom": "LEWIS RIVER",
+      "cheval_id": "2809409",
+      "score_non_calibre": 0.08502
+    },
+    {
+      "numero": 9,
+      "nom": "LIZZANO D'ALOUETTE",
+      "cheval_id": "2794269",
+      "score_non_calibre": 0.08355
     },
     {
       "numero": 10,
       "nom": "MAKE YOUR DAY",
       "cheval_id": "2829197",
-      "score_non_calibre": 0.08228
+      "score_non_calibre": 0.06196
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."
