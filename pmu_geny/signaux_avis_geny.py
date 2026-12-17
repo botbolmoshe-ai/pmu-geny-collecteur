@@ -19,9 +19,8 @@ AVIS_FEATURES = tuple(MENTIONS)
 def variables(doc):
     statut = doc.get('statut_geny_avis')
     avis = norm(doc.get('avis_geny_synthetise'))
-    if statut not in STATUTS:
-        return {}
-    resultat = {f'avis_geny_{etiquette}': int(nom == statut) for nom, etiquette in STATUTS.items()}
+    resultat = ({f'avis_geny_{etiquette}': int(nom == statut) for nom, etiquette in STATUTS.items()}
+                if statut in STATUTS else {})
     if avis:
         resultat.update({nom: int(bool(motif.search(avis))) for nom, motif in MENTIONS.items()})
     return resultat
@@ -30,5 +29,5 @@ def variables(doc):
 def priorite_direct(features):
     if not features:
         return 0
-    return (features['avis_geny_favori'] + features.get('avis_geny_aptitude_parcours', 0)
+    return (features.get('avis_geny_favori', 0) + features.get('avis_geny_aptitude_parcours', 0)
             - features.get('avis_geny_risque_faute', 0) - features.get('avis_geny_preparation', 0))

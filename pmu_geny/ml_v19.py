@@ -12,6 +12,15 @@ from collections import defaultdict
 
 from .profils_partants import SIGNAUX_PROFILS
 from .valorisation_ml import CHAMPS as VALORISATION
+from .avis_zeturf import GROUPES_ML as GROUPES_ZETURF
+from .signaux_avis_geny import AVIS_FEATURES, STATUT_FEATURES
+
+AVIS_PMU = ('avis_pmu_editorial_top3', 'avis_pmu_score_texte')
+GROUPES_AVIS_ML = {'PMU': (*AVIS_PMU, 'avis_pmu_structure'),
+                   'Geny': (*STATUT_FEATURES, *AVIS_FEATURES),
+                   'ZEturf': tuple(champ for groupe in GROUPES_ZETURF.values() for champ in groupe)}
+AVIS_MODELE = tuple(champ for groupe in GROUPES_AVIS_ML.values() for champ in groupe
+                   if champ != 'avis_pmu_structure')
 
 FEATURES = ('courses_30j','courses_60j','courses_120j','podiums_30j','podiums_120j',
             'victoires_120j','disqualifications_120j','score_forme','forme_30j','forme_ancien',
@@ -45,7 +54,11 @@ OPTIONAL_FEATURES = (*FERRURE_RESEARCH, *CHRONO_RESEARCH, 'tandem_podium_lisse',
                      *(field for fields in DEPART_RESEARCH.values() for field in fields))
 PREVIOUS_ACTIVE_FEATURES = (*FEATURES, *OPTIONAL_FEATURES, *SIGNAUX_PROFILS,
                    'sorties_geny_comparables_120j', 'ferrures_historiques_comparees')
-ACTIVE_FEATURES = (*PREVIOUS_ACTIVE_FEATURES, *VALORISATION)
+ACTIVE_FEATURES_AVANT_AVIS = (*PREVIOUS_ACTIVE_FEATURES, *VALORISATION)
+ACTIVE_FEATURES = (*ACTIVE_FEATURES_AVANT_AVIS, *AVIS_MODELE, *PALMARES_FIELDS)
+GROUPES_INTERPRETATION_ML = {**GROUPES_AVIS_ML, **PALMARES_RESEARCH,
+    'Tandem cheval-driver': ('tandem_courses', 'tandem_podium_lisse',
+                             'duo_sorties', 'duo_victoires_pct', 'duo_podiums_pct')}
 
 
 def load(path, default=None):
@@ -230,6 +243,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
     from .criteres_ml import programme_qualifie, relever
     from . import avis_zeturf
     from .avis_geny import champs_sheet as champs_avis_geny
+    from .avis_direct import observations_pmu, variables_pmu
     from .echeances_production import instant
     from .signaux_avis_geny import variables as variables_avis_geny
     from .engagement_ml import calculer as calculer_engagement
@@ -260,6 +274,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
         confrontation = valorisation_ml.confrontations(cache, course, ids_partants, now, index=index)
     engagement = f"{course.get('date', '')}_{course.get('code', '')}"
     observations_zeturf = avis_zeturf.observations(cache, engagement, depart, now) if not legacy else {}
+    avis_pmu = observations_pmu(cache, course, depart, now) if depart and not legacy else {}
     has_connections = any(p.get('driver_jockey') or p.get('entraineur') for p in profils.values())
     connection_scores = scores_intervenants(cache, now, discipline) if (
         not legacy and discipline and has_connections) else {}
@@ -365,6 +380,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
             research.update(candidates)
             research.update(engagement_ml.get(numero, {}))
             if depart and course.get('date') and course.get('code'):
+                research.update(variables_pmu(avis_pmu, numero, horse_name))
                 research.update(variables_avis_geny(champs_avis_geny(
                     cache, engagement, numero, profil, depart, now)))
                 avis_partant = avis_zeturf.champs_partant(observations_zeturf, numero, horse_name)
@@ -678,6 +694,23 @@ def ranking_for(packed, rows):
     return sorted(ranking, key=lambda h: (-h['score_non_calibre'], h['numero']))
 
 
+def couverture_signaux(packed, rows):
+    """Distingue donnée présente, variable du modèle et expérience d'entraînement."""
+    champs = set(packed['features'])
+    apprentissage = packed.get('couverture_apprentissage', {})
+    result = {}
+    for groupe, variables in GROUPES_INTERPRETATION_ML.items():
+        retenues = [champ for champ in variables if champ in champs]
+        if retenues:
+            result[groupe] = {
+                'partants_renseignes': sum(any(numeric(row['features'].get(champ)) is not None
+                                               for champ in retenues) for row in rows),
+                'observations_apprentissage': {champ: apprentissage[champ] for champ in retenues
+                                               if champ in apprentissage},
+            }
+    return result
+
+
 def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipation=False):
     """Inférence pré-départ : modèle promu, sinon candidat expérimental explicite."""
     from .planification_v20_2 import decision_autorisee
@@ -702,10 +735,10 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipatio
     schema, fields = signature
     added = fields[len(FEATURES):]
     supported = (schema == MODEL_SCHEMA and fields[:len(FEATURES)] == FEATURES
-                 and len(set(added)) == len(added) and set(added) <= set((*OPTIONAL_FEATURES, *VALORISATION, *PALMARES_FIELDS))) or (
+                 and len(set(added)) == len(added) and set(added) <= set((*OPTIONAL_FEATURES, *VALORISATION, *PALMARES_FIELDS, *AVIS_MODELE))) or (
         signature == ('pmu-podium-v33', LEGACY_FEATURES)) or (
         experimental and schema == ACTIVE_MODEL_SCHEMA
-        and fields in (PREVIOUS_ACTIVE_FEATURES, ACTIVE_FEATURES))
+        and fields in (PREVIOUS_ACTIVE_FEATURES, ACTIVE_FEATURES_AVANT_AVIS, ACTIVE_FEATURES))
     if not supported:
         return 'MODELE_SCHEMA_OBSOLETE_REENTRAINEMENT_REQUIS'
     if experimental:
@@ -746,6 +779,7 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipatio
                'features_schema':packed['schema'],'variables_modele':list(fields),
                'couverture_variables':{field: sum(numeric(row['features'].get(field)) is not None
                                                    for row in rows) for field in fields},
+               'couverture_signaux':couverture_signaux(packed, rows),
                'entrees_modele':rows,
                'top3':ranking[:3],'classement_complet':ranking,
                'note':'Score non calibre; cotes exclues des variables.'})

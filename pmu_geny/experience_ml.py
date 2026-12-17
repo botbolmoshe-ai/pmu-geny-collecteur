@@ -286,7 +286,7 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
     report['validation'] = validation_scores
     from sklearn.base import clone
     from .maturite_ml import CRITERIA, coverage
-    from .ml_v19 import DEPART_RESEARCH, FERRURE_RESEARCH, PALMARES_RESEARCH
+    from .ml_v19 import AVIS_PMU, DEPART_RESEARCH, FERRURE_RESEARCH, PALMARES_RESEARCH
     from .avis_zeturf import GROUPES_ML
     from .valorisation_ml import GROUPES as VALORISATION
     from .signaux_avis_geny import AVIS_FEATURES, STATUT_FEATURES
@@ -321,6 +321,8 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
         'Ferrure · coefficients actuels': (FERRURE_RESEARCH[2],),
         'Tandem cheval-driver': ('tandem_podium_lisse', 'tandem_courses'),
         'Avis PMU structuré': ('avis_pmu_structure',),
+        'PMU · Pronostic rédaction': (AVIS_PMU[0],),
+        'PMU · Commentaire': (AVIS_PMU[1],),
         'Statut Geny': STATUT_FEATURES,
         'Mentions de l’avis Geny': AVIS_FEATURES,
         'Statut et avis Geny': STATUT_FEATURES + AVIS_FEATURES,

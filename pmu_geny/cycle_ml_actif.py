@@ -57,6 +57,7 @@ def entrainer(cache,now=None):
     last=max(datetime.fromisoformat(r['verifie_utc']) for r in records).isoformat()
     packed={'model':model,'features':ACTIVE_FEATURES,'schema':ACTIVE_MODEL_SCHEMA,'statut':STATUT,
         'modele':name,'entrainement_utc':now.isoformat(),'dernier_label_entrainement_utc':last,
+        'couverture_apprentissage':result['couverture_variables'],
         'courses':courses,'lignes':len(records),'promotion_production':False}
     joblib.dump(packed,temporary);temporary.replace(path)
     result.update(statut=STATUT,entrainement_utc=now.isoformat(),
