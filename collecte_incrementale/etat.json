@@ -279968,7 +279968,7 @@
       "lecture_incidents_v2": true,
       "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "dernier_echec_collecte": {
-        "utc": "2026-12-17T22:17:23.208309+00:00",
+        "utc": "2026-12-17T22:36:01.967171+00:00",
         "statut": "PARTIEL_HISTORIQUE",
         "motifs": [
           "NB_COURSES_DIFFERENT:39/40"
@@ -279977,7 +279977,7 @@
         "identite_verifiee": true,
         "nombre_annonce_geny": 40,
         "nombre_extrait": 39,
-        "diagnostic": "resultats/incremental/2759217/1797545841673562606/resultat.json",
+        "diagnostic": "resultats/incremental/2759217/1797546961147714377/resultat.json",
         "diagnostic_tolerance_ecart": "LIGNE_ISOLEE:DISTANCE_NON_VERIFIEE"
       }
     },
@@ -280638,19 +280638,19 @@
     }
   },
   "passage_utc": "2026-12-17T22:35:50.767798+00:00",
-  "maj_utc": "2026-12-17T22:35:57.490689+00:00",
+  "maj_utc": "2026-12-17T22:36:02.013301+00:00",
   "bilan": {
     "chevaux_suivis": 6871,
     "tentatives_collecte": 0,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 0,
+    "captures_incompletes_rejetees": 1,
     "collectes_rejetees": 0,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5467
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -281188,20 +281188,22 @@
   "sync_kpi_utc": "2026-12-17T22:26:51.115647+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T22:35:50.767798+00:00",
-    "controle_utc": "2026-12-17T22:35:57.490689+00:00",
+    "controle_utc": "2026-12-17T22:36:02.013301+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
-    "captures_incompletes_rejetees": 0,
+    "captures_incompletes_rejetees": 1,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 1,
+    "requetes_geny_par_ressource": {
+      "document": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 0.82,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
