@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "horodatage_utc": "2026-12-17T14:15:59.335782+00:00",
+  "horodatage_utc": "2026-12-17T14:51:14.258701+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/17122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 8,
@@ -617,9 +617,13 @@
       "date": "2026-12-17",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-17T15:09:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        5,
+        2,
+        1
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 38000,
@@ -645,8 +649,8 @@
       "code": "R1C4",
       "date": "2026-12-17",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-      "depart": "2026-12-17T15:40:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "depart": "2026-12-17T15:45:00+01:00",
+      "statut_pmu": "ARRIVEE_PROVISOIRE",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -675,7 +679,7 @@
       "date": "2026-12-17",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-17T16:15:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -1113,16 +1117,20 @@
       "date": "2026-12-17",
       "hippodrome": "HIPPODROME DE PAU",
       "depart": "2026-12-17T15:25:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        14,
+        11,
+        10
+      ]
     },
     {
       "code": "R3C9",
       "date": "2026-12-17",
       "hippodrome": "HIPPODROME DE PAU",
-      "depart": "2026-12-17T15:57:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-17T16:01:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -1285,13 +1293,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DES FREESIAS",
       "depart": "2026-12-17T15:09:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 11,
       "num_reunion": 1,
       "num_course": 3,
       "distance_m": 2100,
       "discipline": "TROT_ATTELE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        5,
+        2,
+        1
+      ],
       "parametres_pmu": {
         "distance": 2100,
         "discipline": "ATTELE",
@@ -1313,8 +1325,8 @@
       "code": "R1C4",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE CLAMART",
-      "depart": "2026-12-17T15:40:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "depart": "2026-12-17T15:45:00+01:00",
+      "statut_pmu": "ARRIVEE_PROVISOIRE",
       "nombre_declares": 14,
       "num_reunion": 1,
       "num_course": 4,
@@ -1343,7 +1355,7 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE CONCHES",
       "depart": "2026-12-17T16:15:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 16,
       "num_reunion": 1,
       "num_course": 5,
@@ -1450,5 +1462,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
