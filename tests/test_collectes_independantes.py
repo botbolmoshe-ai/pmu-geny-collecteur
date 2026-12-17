@@ -138,8 +138,8 @@ class Collectes(unittest.TestCase):
         sauver(self.fichier, partants)
         champs = dict(zip(avis.avis_geny.COLONNES, ['Outsider', 'Un avis contextualisé']))
         for ident, routes in (
-                (67890, ['course/45678/partants-pronostics']),
-                (99999, ['course/45678/partants-pronostics', 'cheval/67890-second/course/45678'])):
+                (67890, ['course/45678-2026-12-12-mauquenchy-prix-du-test/partants-pronostics']),
+                (99999, ['course/45678-2026-12-12-mauquenchy-prix-du-test/partants-pronostics', 'cheval/67890-second/course/45678'])):
             with self.subTest(ident=ident):
                 fetch = Mock(return_value=('page', {'statut': 'OK'}))
                 with patch.object(avis.avis_geny, 'extraire_course_structuree', return_value={
@@ -153,6 +153,46 @@ class Collectes(unittest.TestCase):
                                      numero == '1' or ident == 67890)
                     capture.unlink(missing_ok=True)
                 (self.cache / avis.ETAT).unlink()
+
+    def test_route_publique_du_prix_de_roanne(self):
+        course = dict(self.course, date='2026-12-17', hippodrome='HIPPODROME DE PARIS-VINCENNES',
+                      nom='PRIX DE ROANNE')
+        self.assertEqual(avis.route_collective(course, '1705285'),
+                         'course/1705285-2026-12-17-vincennes-prix-de-roanne/partants-pronostics')
+
+    def test_redirection_collective_isolee_et_refus_respecte(self):
+        index = lire(self.index)
+        lien = dict(self.link, id='67890', nom='Second', url_geny='https://www.geny.com/cheval/67890-second')
+        index['liens']['mauquenchy|1|14:00:00']['2'] = lien
+        sauver(self.index, index)
+        partants = lire(self.fichier)
+        partants['chevaux']['2'] = dict(nom='Second', statut_np='PARTANT')
+        sauver(self.fichier, partants)
+
+        def fetch(route):
+            if route.startswith('course/'):
+                return '', dict(statut='HTTP_301', http=301)
+            return 'fiche', dict(statut='OK', http=200)
+
+        client = Mock(side_effect=fetch)
+        with patch.object(avis.avis_geny, 'extraire_fiche_structuree', return_value={}):
+            avis.geny(self.cache, [self.course], lambda: self.now, client, sleep=Mock())
+        etat = lire(self.cache / avis.ETAT)
+        self.assertIn('HTTP_301', etat['routes_collectives_indisponibles'].values())
+        self.assertNotIn('pause', etat)
+        self.assertEqual(client.call_count, 3)
+
+        (self.cache / avis.ETAT).unlink()
+        for meta in (
+            {'statut': 'ACCES_LIMITE_429', 'http': 200, 'refus': '429'},
+            {'statut': 'HTTP_301', 'http': 301,
+             'reprise_au_plus_tot_utc': (self.now + timedelta(hours=2)).isoformat()},
+        ):
+            client = Mock(return_value=('', meta))
+            avis.geny(self.cache, [self.course], lambda: self.now, client, sleep=Mock())
+            client.assert_called_once()
+            self.assertTrue(lire(self.cache / avis.ETAT).get('pause'))
+            (self.cache / avis.ETAT).unlink()
 
     def test_avis_geny_reutilise_un_ancien_libelle_sans_confondre_les_fiches(self):
         course = dict(self.course, hippodrome='HIPPODROME DU CROISE LAROCHE')
