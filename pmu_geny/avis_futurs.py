@@ -1,5 +1,6 @@
 """Deux passages autonomes bornés. Aucun accès aux files historiques ni à Sheets."""
 import argparse
+from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 import os
 import re
@@ -36,8 +37,12 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
     now = clock()
     courses = [c for c in courses if avant_depart(cache, c, now)]
     # Lire la pause commune sans charger les deux files de carrières.
-    if (not courses or (instant(state.get('pause')) or now) > now
-            or pause_geny_active(cache, now, prod={}, back={})):
+    if not courses:
+        return
+    pause = max(instant(state.get('pause')) or now,
+                pause_geny_active(cache, now, prod={}, back={}) or now)
+    if pause > now:
+        print('AVIS_GENY_PAUSE', pause.isoformat(), flush=True)
         return
     jour = courses[0]['date']
     if state.get('jour') != jour:
@@ -95,13 +100,63 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
             route = f'{base[1]}/course/{identifiant_course}'
             priorite = {'P1': 0, 'P2': 1}.get(c.get('priorite_metier'), 2)
             candidats.append((bool(precedent), priorite, depart, key, engagement, numero, p, fiche, c, route))
-    for i, (_, _, _, key, engagement, numero, p, fiche, c, route) in enumerate(sorted(candidats)[:8]):
-        if i:
+    # Tenter une page de course à la place de plusieurs fiches, dans le même
+    # budget et sans changer de client ni relancer après un refus.
+    groupes = defaultdict(list)
+    for candidat in candidats:
+        groupes[candidat[4]].append(candidat)
+    visites, complets = set(), set()
+    requetes = 0
+
+    def ouvrir(route, course):
+        nonlocal requetes
+        if requetes:
             sleep(10)
-        if not avant_depart(cache, c, clock()):
+        if not avant_depart(cache, course, clock()):
+            return '', False
+        requetes += 1
+        return lire_page(route), True
+
+    for _, _, _, key, engagement, numero, p, fiche, c, route in sorted(candidats):
+        if requetes >= 8:
+            break
+        groupe = groupes[engagement]
+        course_id = str(fiche['course'])
+        if (engagement not in visites and len(groupe) > 1
+                and all(str(item[7]['course']) == course_id for item in groupe)):
+            visites.add(engagement)
+            route_course = f'course/{course_id}/partants-pronostics'
+            page, tente = ouvrir(route_course, c)
+            if tente and not page:
+                return
+            if page:
+                capture = clock()
+                if not avant_depart(cache, c, capture):
+                    continue
+                avis = avis_geny.extraire_course_structuree(
+                    page, course_id=course_id, jour=jour, hippodrome=c['hippodrome']) or {}
+                n = 0
+                for _, _, _, cle, _, num, partant, lien, _, _ in groupe:
+                    cheval, champs = avis.get(num, ({}, {}))
+                    if (not champs or str(cheval.get('id')) != str(lien['id'])
+                            or not nom_geny_concordant(partant['nom'], cheval)):
+                        continue
+                    avis_geny.enregistrer(cache, engagement, num, partant, champs,
+                                          f'https://www.geny.com/{route_course}', capture,
+                                          structure=False)
+                    n += 1
+                    if len(champs) == len(avis_geny.COLONNES):
+                        complets.add(cle)
+                        essais[cle] = dict(termine=True, reprise=(capture + timedelta(hours=1)).isoformat())
+                if n:
+                    sauver(path, state)
+                print('AVIS_GENY_COURSE', engagement, 'partants_avec_avis', n, flush=True)
+        if key in complets or requetes >= 8:
+            continue
+        html, tente = ouvrir(route, c)
+        if not tente:
             continue
         url = f'https://www.geny.com/{route}'
-        html = lire_page(route)
         fin = clock()
         if not html:
             return
