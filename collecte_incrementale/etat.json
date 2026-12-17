@@ -106188,7 +106188,7 @@
       "historique_complet_au_utc": "2026-12-05T00:51:11.724755+00:00",
       "derniere_performance_date": "2026-11-12",
       "nombre_performances": 25,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2819366",
         "nom": "Magie de Chahains",
@@ -106207,7 +106207,20 @@
       "format_structure_geny": false,
       "nombre_annonce_geny": 25,
       "premier_depart_reunion_utc": "2026-12-19T12:23:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T16:35:59.032843+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 25,
+        "nombre_extrait": 25,
+        "diagnostic": "resultats/incremental/2819366/1797525358088609141/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698067/partants-pronostics"
+      }
     },
     "2819369": {
       "nom": "LASCAUX DU NOYER",
@@ -280078,7 +280091,7 @@
     }
   },
   "passage_utc": "2026-12-17T16:05:54.988375+00:00",
-  "maj_utc": "2026-12-17T16:35:53.953522+00:00",
+  "maj_utc": "2026-12-17T16:35:59.081810+00:00",
   "bilan": {
     "chevaux_suivis": 6868,
     "tentatives_collecte": 71,
@@ -280745,7 +280758,7 @@
   "sync_kpi_utc": "2026-12-17T15:38:42.107564+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T16:05:54.988375+00:00",
-    "controle_utc": "2026-12-17T16:35:53.953522+00:00",
+    "controle_utc": "2026-12-17T16:35:59.081810+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 1576.58,
@@ -280753,14 +280766,14 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 71,
+    "requetes_http_geny": 72,
     "requetes_geny_par_ressource": {
-      "document": 71
+      "document": 72
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 881.37,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 74.95,
+    "duree_acces_geny_secondes": 75.89,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 2.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
