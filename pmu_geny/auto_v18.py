@@ -465,6 +465,14 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                 'methode': decision.get('methode'),
                 'geny_id': decision.get('geny_id')
             }, ensure_ascii=False), flush=True)
+    from functools import lru_cache
+
+    @lru_cache(maxsize=1)
+    def index_confrontations():
+        from .valorisation_ml import index_confrontations as construire
+        return construire(cache, debut_passage)
+
+    debut_passage = now
     for c in selected:
         if continuer is not None and not continuer():
             break
@@ -555,7 +563,8 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                 # Desormais la capture ML ne depend ni de Geny ni des historiques.
                 try:
                     from .ml_v19 import pmu_rows, snapshot_pmu, predict_pmu
-                    evidence = pmu_rows(cache, c, pmu_participants, observed)
+                    evidence = pmu_rows(cache, c, pmu_participants, observed,
+                                        index_confrontations=index_confrontations)
                     if fenetre_decision:
                         entry['statut_snapshot_ml'] = snapshot_pmu(cache, c, pmu_participants, now=observed, clock=clock, prepared=evidence)
                     options = {'anticipation': True} if anticipation and not fenetre_decision else {}
