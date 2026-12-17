@@ -73314,14 +73314,14 @@
         "url_geny": "https://www.geny.com/cheval/2794269-lizzano-d-alouette",
         "course": "1705531"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2794269",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-22T23:44:04.964806+00:00",
       "derniere_verification_utc": "2026-11-22T23:44:04.964806+00:00",
       "prochaine_verification_utc": "2026-11-23T23:44:04.964806+00:00",
       "nombre_performances": 26,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-22",
       "sync_details": {
@@ -73354,7 +73354,19 @@
       "sync_utc": "2026-11-22T23:44:18.072744+00:00",
       "nombre_annonce_geny": 26,
       "id_pmu": "LIZZANO D'ALOUETTE-CADIX D'ALOUETTE-UN AMOUR D'HAUFOR",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T18:42:13.248938+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 26,
+        "nombre_extrait": 26,
+        "diagnostic": "resultats/incremental/2794269/1797532932577159538/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699519/partants-pronostics"
+      }
     },
     "2794271": {
       "nom": "LOOPING MIL",
@@ -280598,7 +280610,7 @@
     }
   },
   "passage_utc": "2026-12-17T18:12:43.926389+00:00",
-  "maj_utc": "2026-12-17T18:42:09.200337+00:00",
+  "maj_utc": "2026-12-17T18:42:13.282878+00:00",
   "bilan": {
     "chevaux_suivis": 6871,
     "tentatives_collecte": 72,
@@ -281148,7 +281160,7 @@
   "sync_kpi_utc": "2026-12-17T18:11:36.405613+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T18:12:43.926389+00:00",
-    "controle_utc": "2026-12-17T18:42:09.200337+00:00",
+    "controle_utc": "2026-12-17T18:42:13.282878+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -281156,14 +281168,14 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 72,
+    "requetes_http_geny": 73,
     "requetes_geny_par_ressource": {
-      "document": 72
+      "document": 73
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 961.65,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 55.61,
+    "duree_acces_geny_secondes": 56.28,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
