@@ -1314,7 +1314,7 @@
       "depart_a_venir_utc": "2026-12-19T11:47:00+00:00",
       "premier_depart_reunion_utc": "2026-12-19T09:41:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2607222",
         "nom": "Great Dancer",
@@ -1330,7 +1330,7 @@
       "prochaine_verification_utc": "2026-12-03T21:53:28.140498+00:00",
       "nombre_performances": 85,
       "nombre_annonce_geny": 85,
-      "erreur": "",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-08",
       "sync_details": {
@@ -1359,7 +1359,21 @@
       "hippodrome_avis": "HIPPODROME DE CAGNES/MER",
       "format_structure_geny": false,
       "derniere_course_officielle": "2026-12-12_R5C4",
-      "couverture_derniere_sortie_pmu": ""
+      "couverture_derniere_sortie_pmu": "",
+      "prochain_essai_utc": "2026-12-17T12:50:17.784811+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T12:20:17.784811+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "nombre_annonce_geny": null,
+        "nombre_extrait": null,
+        "diagnostic": "resultats/incremental/2607222/1797510014560121398/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702104/partants-pronostics"
+      }
     },
     "2607241": {
       "nom": "HORIZON DU THAY",
@@ -278346,7 +278360,7 @@
     }
   },
   "passage_utc": "2026-12-17T12:05:56.903664+00:00",
-  "maj_utc": "2026-12-17T12:20:10.680279+00:00",
+  "maj_utc": "2026-12-17T12:20:18.014920+00:00",
   "bilan": {
     "chevaux_suivis": 6820,
     "tentatives_collecte": 34,
@@ -279408,7 +279422,7 @@
   "sync_kpi_utc": "2026-12-17T11:53:51.833652+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T12:05:56.903664+00:00",
-    "controle_utc": "2026-12-17T12:20:10.680279+00:00",
+    "controle_utc": "2026-12-17T12:20:18.014920+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 86.86,
@@ -279416,19 +279430,20 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 34,
+    "requetes_http_geny": 36,
     "requetes_geny_par_ressource": {
-      "document": 34
+      "document": 35,
+      "script": 1
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 419.66,
-    "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 25.87,
-    "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 8.43,
+    "intervalle_inter_chevaux_secondes": 60,
+    "duree_acces_geny_secondes": 29.09,
+    "refus_sans_validation": 1,
+    "carrieres_validees_par_heure_cycle": 8.36,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -279436,7 +279451,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 33,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-17T12:40:17.784667+00:00",
     "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -279837,5 +279852,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-17T12:40:17.784667+00:00"
 }
