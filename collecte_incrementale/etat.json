@@ -8568,7 +8568,7 @@
         "url_geny": "https://www.geny.com/cheval/2667601-ideal-d-artonges",
         "course": "1705536"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2667601",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-30T03:53:20.473015+00:00",
@@ -8576,7 +8576,7 @@
       "prochaine_verification_utc": "2026-12-01T03:53:20.473015+00:00",
       "nombre_performances": 99,
       "nombre_annonce_geny": 99,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-16",
       "sync_details": {
@@ -8602,7 +8602,22 @@
       },
       "sync_utc": "2026-11-30T03:53:43.515010+00:00",
       "derniere_course_officielle_utc": "2026-11-30T15:50:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T14:05:06.796625+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:99/100"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 100,
+        "nombre_extrait": 99,
+        "diagnostic": "resultats/incremental/2667601/1797516306128473757/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1701291/partants-pronostics"
+      }
     },
     "2668556": {
       "nom": "HIRIUS DE GUEZ",
@@ -279330,13 +279345,13 @@
     }
   },
   "passage_utc": "2026-12-17T13:39:59.885878+00:00",
-  "maj_utc": "2026-12-17T14:05:02.116767+00:00",
+  "maj_utc": "2026-12-17T14:05:06.832650+00:00",
   "bilan": {
     "chevaux_suivis": 6868,
     "tentatives_collecte": 60,
     "captures_validees": 15,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 13,
+    "captures_incompletes_rejetees": 14,
     "collectes_rejetees": 45,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5455
@@ -280222,24 +280237,24 @@
   "sync_kpi_utc": "2026-12-17T13:38:45.115588+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T13:39:59.885878+00:00",
-    "controle_utc": "2026-12-17T14:05:02.116767+00:00",
+    "controle_utc": "2026-12-17T14:05:06.832650+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 15,
     "premiere_carriere_validee_secondes": 88.15,
-    "captures_incompletes_rejetees": 13,
+    "captures_incompletes_rejetees": 14,
     "captures_avec_reserve": 10,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 60,
+    "requetes_http_geny": 61,
     "requetes_geny_par_ressource": {
-      "document": 60
+      "document": 61
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 751.18,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 51.64,
+    "duree_acces_geny_secondes": 52.3,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 35.95,
+    "carrieres_validees_par_heure_cycle": 35.83,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
