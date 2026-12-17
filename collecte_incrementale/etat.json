@@ -59877,7 +59877,7 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2020,
       "recherche_geny_par_nom": false,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2778451",
         "nom": "King Fromentro",
@@ -59891,7 +59891,7 @@
       "derniere_verification_utc": "2026-11-20T08:49:32.926487+00:00",
       "prochaine_verification_utc": "2026-11-21T08:49:32.926487+00:00",
       "nombre_performances": 34,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-25",
       "sync_details": {
@@ -59926,7 +59926,19 @@
       "id_pmu": "KING FROMENTRO-DEESSE FROMENTRO-CARAT WILLIAMS",
       "format_structure_geny": false,
       "nombre_annonce_geny": 34,
-      "premier_depart_reunion_utc": "2026-12-19T12:23:00+00:00"
+      "premier_depart_reunion_utc": "2026-12-19T12:23:00+00:00",
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T15:16:33.971017+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 35,
+        "nombre_extrait": 35,
+        "diagnostic": "resultats/incremental/2778451/1797520593382553271/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699164/partants-pronostics"
+      }
     },
     "2778453": {
       "nom": "KING GEORGES",
@@ -279890,7 +279902,7 @@
     }
   },
   "passage_utc": "2026-12-17T14:46:59.042425+00:00",
-  "maj_utc": "2026-12-17T15:16:29.327948+00:00",
+  "maj_utc": "2026-12-17T15:16:34.014921+00:00",
   "bilan": {
     "chevaux_suivis": 6868,
     "tentatives_collecte": 70,
@@ -280652,7 +280664,7 @@
   "sync_kpi_utc": "2026-12-17T14:45:36.348832+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T14:46:59.042425+00:00",
-    "controle_utc": "2026-12-17T15:16:29.327948+00:00",
+    "controle_utc": "2026-12-17T15:16:34.014921+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -280660,14 +280672,14 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 70,
+    "requetes_http_geny": 71,
     "requetes_geny_par_ressource": {
-      "document": 70
+      "document": 71
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 873.14,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 72.31,
+    "duree_acces_geny_secondes": 72.89,
     "refus_sans_validation": 0,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
