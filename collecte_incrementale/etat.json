@@ -277886,7 +277886,7 @@
       "nombre_performances": 18,
       "nombre_annonce_geny": 18,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2855323",
         "nom": "Mexica Bella",
@@ -277899,7 +277899,19 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "VERIFICATION_PERIODIQUE",
       "premier_depart_reunion_utc": "2026-12-19T12:23:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T17:07:01.315039+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 18,
+        "nombre_extrait": 18,
+        "diagnostic": "resultats/incremental/2855323/1797527220749484305/resultat.json"
+      }
     },
     "2609381": {
       "nom": "GRAHIKA",
@@ -280158,7 +280170,7 @@
     }
   },
   "passage_utc": "2026-12-17T16:39:39.309906+00:00",
-  "maj_utc": "2026-12-17T17:06:57.503397+00:00",
+  "maj_utc": "2026-12-17T17:07:01.354792+00:00",
   "bilan": {
     "chevaux_suivis": 6869,
     "tentatives_collecte": 67,
@@ -280770,7 +280782,7 @@
   "sync_kpi_utc": "2026-12-17T16:38:27.897073+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T16:39:39.309906+00:00",
-    "controle_utc": "2026-12-17T17:06:57.503397+00:00",
+    "controle_utc": "2026-12-17T17:07:01.354792+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 1569.74,
@@ -280778,16 +280790,16 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 67,
+    "requetes_http_geny": 68,
     "requetes_geny_par_ressource": {
-      "document": 67
+      "document": 68
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 905.31,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 52.58,
+    "duree_acces_geny_secondes": 53.15,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 2.2,
+    "carrieres_validees_par_heure_cycle": 2.19,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
