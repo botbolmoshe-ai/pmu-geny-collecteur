@@ -169326,7 +169326,7 @@
       "historique_complet_au_utc": "2026-12-05T01:02:26.656162+00:00",
       "derniere_performance_date": "2026-11-12",
       "nombre_performances": 11,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2872410",
         "nom": "Nottingen",
@@ -169345,7 +169345,20 @@
       "format_structure_geny": false,
       "nombre_annonce_geny": 11,
       "premier_depart_reunion_utc": "2026-12-19T12:23:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-17T18:05:21.703979+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 11,
+        "nombre_extrait": 11,
+        "diagnostic": "resultats/incremental/2872410/1797530721183033468/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1698069/partants-pronostics"
+      }
     },
     "2872412": {
       "nom": "NINAMYS",
@@ -280578,7 +280591,7 @@
     }
   },
   "passage_utc": "2026-12-17T17:35:58.795176+00:00",
-  "maj_utc": "2026-12-17T18:05:18.004847+00:00",
+  "maj_utc": "2026-12-17T18:05:21.737624+00:00",
   "bilan": {
     "chevaux_suivis": 6871,
     "tentatives_collecte": 72,
@@ -281143,7 +281156,7 @@
   "sync_kpi_utc": "2026-12-17T17:12:15.013395+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-17T17:35:58.795176+00:00",
-    "controle_utc": "2026-12-17T18:05:18.004847+00:00",
+    "controle_utc": "2026-12-17T18:05:21.737624+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 1666.22,
@@ -281151,16 +281164,16 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 72,
+    "requetes_http_geny": 73,
     "requetes_geny_par_ressource": {
-      "document": 72
+      "document": 73
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 991.35,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 66.33,
+    "duree_acces_geny_secondes": 66.85,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 4.09,
+    "carrieres_validees_par_heure_cycle": 4.08,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
