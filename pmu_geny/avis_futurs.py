@@ -14,6 +14,8 @@ from .echeances_production import (
 )
 from .garde_avis import avant_depart
 from .liaison_chevaux_v22 import nom_geny_concordant
+from .rapprochement_v20_6 import norm
+from .repertoires_geny import hippodrome_geny
 
 ETAT = AVIS_GENY_ETAT
 
@@ -28,6 +30,18 @@ def programme(cache, now):
                 and depart.astimezone(PARIS).date().isoformat() == jour and avant_depart(cache, dict(c, date=jour), now)
                 and c.get('discipline') in ('TROT_MONTE', 'TROT_ATTELE')):
             yield dict(c, date=jour)
+
+
+def route_collective(course, ident):
+    """Adresse publique complète ; l’ID reste celui attesté par le répertoire."""
+    date = course.get('date', '')
+    piste = hippodrome_geny(course.get('hippodrome')).replace(' ', '-')
+    prix = norm(course.get('nom') or '').replace(' ', '-')
+    if (re.fullmatch(r'\d{4}-\d{2}-\d{2}', date)
+            and re.fullmatch(r'\d{4,15}', ident)
+            and all(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug) for slug in (piste, prix))):
+        return f'course/{ident}-{date}-{piste}-{prix}/partants-pronostics'
+    return ''
 
 
 def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
@@ -48,9 +62,20 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
     if state.get('jour') != jour:
         state = {'jour': jour, 'essais': {}}
     essais = state['essais']
+    routes_indisponibles = state.setdefault('routes_collectives_indisponibles', {})
 
-    def lire_page(route):
+    def lire_page(route, *, collective=False):
         html, meta = fetch(route)
+        print('AVIS_GENY_HTTP', route, 'http', meta.get('http'),
+              'verdict', meta.get('statut'), flush=True)
+        if (collective and not html and not meta.get('refus')
+                and not meta.get('reprise_au_plus_tot_utc')
+                and meta.get('statut') in {'HTTP_301', 'HTTP_302', 'HTTP_307', 'HTTP_308', 'HTTP_404'}):
+            if meta['statut'] in {'HTTP_301', 'HTTP_308'}:
+                routes_indisponibles[route] = meta['statut']
+                sauver(path, state)
+            print('AVIS_GENY_ROUTE_COLLECTIVE_INDISPONIBLE', route, meta['statut'], flush=True)
+            return None  # Cette adresse seulement ; ne pas assimiler à un refus.
         if not html:
             fin = clock()
             reprise = fin + timedelta(minutes=60 if meta.get('refus') else 15)
@@ -108,26 +133,27 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
     visites, complets = set(), set()
     requetes = 0
 
-    def ouvrir(route, course):
+    def ouvrir(route, course, *, collective=False):
         nonlocal requetes
         if requetes:
             sleep(10)
         if not avant_depart(cache, course, clock()):
             return '', False
         requetes += 1
-        return lire_page(route), True
+        return lire_page(route, collective=collective), True
 
     for _, _, _, key, engagement, numero, p, fiche, c, route in sorted(candidats):
         if requetes >= 8:
             break
         groupe = groupes[engagement]
         course_id = str(fiche['course'])
-        if (engagement not in visites and len(groupe) > 1
+        route_course = route_collective(c, course_id) if len(groupe) > 1 else ''
+        if (route_course and route_course not in routes_indisponibles
+                and engagement not in visites
                 and all(str(item[7]['course']) == course_id for item in groupe)):
             visites.add(engagement)
-            route_course = f'course/{course_id}/partants-pronostics'
-            page, tente = ouvrir(route_course, c)
-            if tente and not page:
+            page, tente = ouvrir(route_course, c, collective=True)
+            if tente and page == '':
                 return
             if page:
                 capture = clock()
