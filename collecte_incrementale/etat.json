@@ -197444,14 +197444,14 @@
         "url_geny": "https://www.geny.com/cheval/2895407-olympic-joy",
         "course": "1705814"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2895407",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-27T14:14:54.968376+00:00",
       "derniere_verification_utc": "2026-11-27T14:14:54.968376+00:00",
       "prochaine_verification_utc": "2026-11-28T14:14:54.968376+00:00",
       "nombre_performances": 5,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-16",
       "sync_details": {
@@ -197500,7 +197500,19 @@
       "sync_utc": "2026-11-27T16:36:16.041848+00:00",
       "derniere_course_officielle_utc": "2026-11-28T12:23:00+00:00",
       "nombre_annonce_geny": 5,
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-18T18:58:43.177059+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 6,
+        "nombre_extrait": 6,
+        "diagnostic": "resultats/incremental/2895407/1797620322941601851/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1700979/partants-pronostics"
+      }
     },
     "2895409": {
       "nom": "ONIRIQUE",
@@ -282929,7 +282941,7 @@
     }
   },
   "passage_utc": "2026-12-18T18:36:07.359269+00:00",
-  "maj_utc": "2026-12-18T18:58:39.200717+00:00",
+  "maj_utc": "2026-12-18T18:58:43.228260+00:00",
   "bilan": {
     "chevaux_suivis": 6911,
     "tentatives_collecte": 49,
@@ -283941,7 +283953,7 @@
   "sync_kpi_utc": "2026-12-18T18:11:22.926039+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-18T18:36:07.359269+00:00",
-    "controle_utc": "2026-12-18T18:58:39.200717+00:00",
+    "controle_utc": "2026-12-18T18:58:43.228260+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "premiere_carriere_validee_secondes": 61.64,
@@ -283949,16 +283961,16 @@
     "captures_avec_reserve": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 49,
+    "requetes_http_geny": 50,
     "requetes_geny_par_ressource": {
-      "document": 49
+      "document": 50
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 740.1,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 31.34,
+    "duree_acces_geny_secondes": 31.58,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 15.98,
+    "carrieres_validees_par_heure_cycle": 15.93,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
