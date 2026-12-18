@@ -281689,7 +281689,26 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-20T12:23:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-18T12:50:55.665829+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:89/90"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 90,
+        "nombre_extrait": 89,
+        "diagnostic": "resultats/incremental/2592618/1797598254667477967/resultat.json",
+        "preuve_ecart_unitaire": {
+          "empreinte": "338bd018aac41dcc91dbcc65266d6065ae01e9eb69703b6134c7b3f3f9534225",
+          "capture_utc": "2026-12-18T12:50:55.541622+00:00"
+        },
+        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
+      }
     },
     "2713968": {
       "nom": "JACK TONIC",
@@ -282069,13 +282088,13 @@
     }
   },
   "passage_utc": "2026-12-18T12:36:03.868723+00:00",
-  "maj_utc": "2026-12-18T12:50:50.858249+00:00",
+  "maj_utc": "2026-12-18T12:50:55.706158+00:00",
   "bilan": {
     "chevaux_suivis": 6913,
     "tentatives_collecte": 19,
     "captures_validees": 16,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 3,
+    "captures_incompletes_rejetees": 4,
     "collectes_rejetees": 3,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5511
@@ -283256,24 +283275,24 @@
   "sync_kpi_utc": "2026-12-18T12:07:24.504705+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-18T12:36:03.868723+00:00",
-    "controle_utc": "2026-12-18T12:50:50.858249+00:00",
+    "controle_utc": "2026-12-18T12:50:55.706158+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 16,
     "premiere_carriere_validee_secondes": 125.77,
-    "captures_incompletes_rejetees": 3,
+    "captures_incompletes_rejetees": 4,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 19,
+    "requetes_http_geny": 20,
     "requetes_geny_par_ressource": {
-      "document": 19
+      "document": 20
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 646.23,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 14.54,
+    "duree_acces_geny_secondes": 15.54,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 64.94,
+    "carrieres_validees_par_heure_cycle": 64.59,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
