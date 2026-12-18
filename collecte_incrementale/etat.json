@@ -280098,7 +280098,7 @@
     },
     "2688479": {
       "nom": "IPALIO",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "1",
       "engagement": "2026-12-19_R2C5",
       "vu_utc": "2026-12-18T18:36:07.359269+00:00",
@@ -280106,7 +280106,7 @@
       "id_pmu": "IPALIO-UROSIDA-DJANGO RIFF",
       "verification_periodique": true,
       "id": "2688479",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2688479",
         "nom": "Ipalio",
@@ -280117,28 +280117,25 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2018,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "premier_depart_reunion_utc": "2026-12-19T09:41:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-18T17:08:13.994425+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:75/77"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 77,
-        "nombre_extrait": 75,
-        "diagnostic": "resultats/incremental/2688479/1797613693030344422/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "3421883c44e31ee57dffb493d8ab535b2fa74ed6660554d195f632a15c0a922c",
-          "capture_utc": "2026-12-18T17:08:13.896086+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-18T18:38:14.186739+00:00",
+      "derniere_verification_utc": "2026-12-18T18:38:14.186739+00:00",
+      "prochaine_verification_utc": "2026-12-19T18:38:14.186739+00:00",
+      "nombre_performances": 75,
+      "nombre_annonce_geny": 77,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-18T17:08:13.896086+00:00",
+        "empreinte": "3421883c44e31ee57dffb493d8ab535b2fa74ed6660554d195f632a15c0a922c",
+        "ecart": 2,
+        "origine": "COLLECTE_INCREMENTALE_PRODUCTION"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-12-12",
+      "format_structure_geny": true
     },
     "2628420": {
       "nom": "HIGH FIRE DAIRPET",
@@ -282940,14 +282937,14 @@
     }
   },
   "passage_utc": "2026-12-18T18:36:07.359269+00:00",
-  "maj_utc": "2026-12-18T18:38:09.044068+00:00",
+  "maj_utc": "2026-12-18T18:38:14.417795+00:00",
   "bilan": {
     "chevaux_suivis": 6911,
     "tentatives_collecte": 1,
-    "captures_validees": 1,
+    "captures_validees": 2,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5474
   },
@@ -283952,24 +283949,24 @@
   "sync_kpi_utc": "2026-12-18T18:11:22.926039+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-18T18:36:07.359269+00:00",
-    "controle_utc": "2026-12-18T18:38:09.044068+00:00",
+    "controle_utc": "2026-12-18T18:38:14.417795+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 1,
+    "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 61.64,
     "captures_incompletes_rejetees": 0,
-    "captures_avec_reserve": 1,
+    "captures_avec_reserve": 2,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 1,
+    "requetes_http_geny": 2,
     "requetes_geny_par_ressource": {
-      "document": 1
+      "document": 2
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 99.74,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.93,
+    "duree_acces_geny_secondes": 1.84,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 29.58,
+    "carrieres_validees_par_heure_cycle": 56.67,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -283998,7 +283995,7 @@
     "synchronisations_en_attente": 1,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-18T18:37:08.814348+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-18T18:38:14.186739+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
