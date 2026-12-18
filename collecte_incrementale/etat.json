@@ -283133,16 +283133,16 @@
     }
   },
   "passage_utc": "2026-12-18T18:36:07.359269+00:00",
-  "maj_utc": "2026-12-18T19:06:07.725876+00:00",
+  "maj_utc": "2026-12-18T19:06:11.376286+00:00",
   "bilan": {
-    "chevaux_suivis": 6911,
+    "chevaux_suivis": 6907,
     "tentatives_collecte": 68,
     "captures_validees": 8,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 13,
     "collectes_rejetees": 60,
-    "synchronisations_en_attente": 1,
-    "actualisations_en_attente": 5474
+    "synchronisations_en_attente": 9,
+    "actualisations_en_attente": 5462
   },
   "statut": "PARTIEL_REPRENABLE",
   "sync_kpi": "A_REPRENDRE",
@@ -283158,30 +283158,29 @@
   },
   "priorite_collecte": "ENGAGEMENTS_JOUR",
   "preparation_prochaines_courses": {
-    "controle_utc": "2026-12-18T18:36:07.359269+00:00",
+    "controle_utc": "2026-12-18T19:06:11.207170+00:00",
     "pret": false,
     "partants_a_venir": 260,
     "couverture_par_jour": {
       "2026-12-19": {
         "partants": 135,
-        "historiques_complets": 131,
-        "sans_historique_complet": 4,
-        "historiques_a_actualiser": 68,
+        "historiques_complets": 135,
+        "sans_historique_complet": 0,
+        "historiques_a_actualiser": 64,
         "historiques_couverts_par_sortie_pmu_relue": 10
       },
       "2026-12-20": {
         "partants": 125,
-        "historiques_complets": 120,
-        "sans_historique_complet": 5,
-        "historiques_a_actualiser": 86,
+        "historiques_complets": 122,
+        "sans_historique_complet": 3,
+        "historiques_a_actualiser": 82,
         "historiques_couverts_par_sortie_pmu_relue": 0
       }
     },
     "blocages": [
       {
         "course": "2026-12-19_R2C5",
-        "numero": "1",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-19_R2C5",
@@ -283190,8 +283189,7 @@
       },
       {
         "course": "2026-12-19_R2C5",
-        "numero": "5",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-19_R2C5",
@@ -283205,8 +283203,7 @@
       },
       {
         "course": "2026-12-19_R2C5",
-        "numero": "12",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-19_R1C1",
@@ -283495,8 +283492,7 @@
       },
       {
         "course": "2026-12-19_R1C9",
-        "numero": "7",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-19_R1C9",
@@ -283535,8 +283531,7 @@
       },
       {
         "course": "2026-12-20_R1C1",
-        "numero": "4",
-        "motif": "PUBLICATION_GENY_EN_ATTENTE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-20_R1C1",
@@ -283590,8 +283585,7 @@
       },
       {
         "course": "2026-12-20_R1C2",
-        "numero": "4",
-        "motif": "PUBLICATION_GENY_EN_ATTENTE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-20_R1C2",
@@ -283705,8 +283699,7 @@
       },
       {
         "course": "2026-12-20_R1C4",
-        "numero": "7",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-20_R1C4",
@@ -283900,8 +283893,7 @@
       },
       {
         "course": "2026-12-20_R1C8",
-        "numero": "2",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-20_R1C8",
@@ -284145,7 +284137,7 @@
   "sync_kpi_utc": "2026-12-18T18:11:22.926039+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-18T18:36:07.359269+00:00",
-    "controle_utc": "2026-12-18T19:06:07.725876+00:00",
+    "controle_utc": "2026-12-18T19:06:11.376286+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 8,
     "premiere_carriere_validee_secondes": 61.64,
@@ -284162,7 +284154,7 @@
     "intervalle_inter_chevaux_secondes": 20,
     "duree_acces_geny_secondes": 40.46,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 16.0,
+    "carrieres_validees_par_heure_cycle": 15.96,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -284574,5 +284566,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "motif_fin_passage": "CADENCE_GENY_DIFFEREE"
 }
