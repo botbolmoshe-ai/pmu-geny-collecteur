@@ -200771,14 +200771,14 @@
         "url_geny": "https://www.geny.com/cheval/2896878-origine-castelle",
         "course": "1705814"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2896878",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-27T14:14:18.234499+00:00",
       "derniere_verification_utc": "2026-11-27T14:14:18.234499+00:00",
       "prochaine_verification_utc": "2026-11-28T14:14:18.234499+00:00",
       "nombre_performances": 5,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-16",
       "sync_details": {
@@ -200827,7 +200827,22 @@
       "sync_utc": "2026-11-27T16:35:48.917592+00:00",
       "derniere_course_officielle_utc": "2026-11-28T12:23:00+00:00",
       "nombre_annonce_geny": 5,
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-18T19:00:20.839410+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:5/6"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 6,
+        "nombre_extrait": 5,
+        "diagnostic": "resultats/incremental/2896878/1797620420020249860/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1700979/partants-pronostics"
+      }
     },
     "2896879": {
       "nom": "OSSAU DU PRE",
@@ -282977,13 +282992,13 @@
     }
   },
   "passage_utc": "2026-12-18T18:36:07.359269+00:00",
-  "maj_utc": "2026-12-18T19:00:16.017812+00:00",
+  "maj_utc": "2026-12-18T19:00:20.890828+00:00",
   "bilan": {
     "chevaux_suivis": 6911,
     "tentatives_collecte": 53,
     "captures_validees": 6,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 11,
+    "captures_incompletes_rejetees": 12,
     "collectes_rejetees": 47,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5474
@@ -283989,24 +284004,24 @@
   "sync_kpi_utc": "2026-12-18T18:11:22.926039+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-18T18:36:07.359269+00:00",
-    "controle_utc": "2026-12-18T19:00:16.017812+00:00",
+    "controle_utc": "2026-12-18T19:00:20.890828+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "premiere_carriere_validee_secondes": 61.64,
-    "captures_incompletes_rejetees": 11,
+    "captures_incompletes_rejetees": 12,
     "captures_avec_reserve": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 53,
+    "requetes_http_geny": 54,
     "requetes_geny_par_ressource": {
-      "document": 53
+      "document": 54
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 791.36,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 32.73,
+    "duree_acces_geny_secondes": 33.55,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 14.91,
+    "carrieres_validees_par_heure_cycle": 14.86,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
