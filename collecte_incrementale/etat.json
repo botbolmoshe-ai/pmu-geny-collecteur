@@ -153317,7 +153317,7 @@
         "course": "1705809"
       },
       "id": "2858650",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2023,
       "recherche_geny_par_nom": false,
@@ -153329,7 +153329,7 @@
       "derniere_verification_utc": "2026-11-26T02:52:31.164674+00:00",
       "prochaine_verification_utc": "2026-11-27T02:52:31.164674+00:00",
       "nombre_performances": 21,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-02",
       "sync_details": {
@@ -153363,7 +153363,19 @@
       "derniere_course_officielle_utc": "2026-11-26T14:40:00+00:00",
       "nombre_annonce_geny": 21,
       "id_pmu": "NIKITA DES CHARMES-EIFFEL TOWER-BOOSTER WINNER",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-18T19:03:37.117629+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 22,
+        "nombre_extrait": 22,
+        "diagnostic": "resultats/incremental/2858650/1797620616293552296/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1700111/partants-pronostics"
+      }
     },
     "2858656": {
       "nom": "MILOU DE TOUCHYVON",
@@ -283054,7 +283066,7 @@
     }
   },
   "passage_utc": "2026-12-18T18:36:07.359269+00:00",
-  "maj_utc": "2026-12-18T19:03:32.404078+00:00",
+  "maj_utc": "2026-12-18T19:03:37.167770+00:00",
   "bilan": {
     "chevaux_suivis": 6911,
     "tentatives_collecte": 61,
@@ -284066,7 +284078,7 @@
   "sync_kpi_utc": "2026-12-18T18:11:22.926039+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-18T18:36:07.359269+00:00",
-    "controle_utc": "2026-12-18T19:03:32.404078+00:00",
+    "controle_utc": "2026-12-18T19:03:37.167770+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 8,
     "premiere_carriere_validee_secondes": 61.64,
@@ -284074,16 +284086,16 @@
     "captures_avec_reserve": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 61,
+    "requetes_http_geny": 62,
     "requetes_geny_par_ressource": {
-      "document": 61
+      "document": 62
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 892.12,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 36.83,
+    "duree_acces_geny_secondes": 37.65,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 17.51,
+    "carrieres_validees_par_heure_cycle": 17.46,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
