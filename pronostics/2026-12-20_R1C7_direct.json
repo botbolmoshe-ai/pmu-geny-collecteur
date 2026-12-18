@@ -3,8 +3,8 @@
   "course": "R1C7",
   "depart": "2026-12-20T17:00:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-18T11:16:40.095398+00:00",
-  "avis_observes_utc": "2026-12-18T11:16:40.343736+00:00",
+  "donnees_observees_utc": "2026-12-18T13:31:30.691428+00:00",
+  "avis_observes_utc": "2026-12-18T13:31:30.937239+00:00",
   "version_moteur": "direct-v34-secours-pmu",
   "non_partants_confirmes": [],
   "statut": "PARTIEL",
@@ -60,30 +60,6 @@
       "identifiant_historique": "2810509"
     },
     {
-      "numero": 4,
-      "nom": "LEMON FLEURY",
-      "score_direct": 2.8684,
-      "score_direct_sans_avis": 2.8684,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU_MUSIQUE_SEULE",
-      "forme_pmu_direct": 2.8684,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
-    },
-    {
       "numero": 11,
       "nom": "LIONHEART",
       "score_direct": 2.6965,
@@ -106,6 +82,30 @@
       "ferrures_historiques_comparees": 4,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2790367"
+    },
+    {
+      "numero": 4,
+      "nom": "LEMON FLEURY",
+      "score_direct": 2.5788,
+      "score_direct_sans_avis": 2.5788,
+      "avis_direct": {
+        "sources": [],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 2.8684,
+      "forme_geny_direct": 2.4547,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 4,
+      "distance_proche": 4,
+      "comparabilite_moyenne": 0.763,
+      "ferrures_historiques_comparees": 4,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2803485"
     },
     {
       "numero": 8,
@@ -278,28 +278,28 @@
       "identifiant_historique": "2810509"
     },
     {
-      "numero": 4,
-      "nom": "LEMON FLEURY",
-      "score_direct": 2.8684,
-      "score_direct_sans_avis": 2.8684,
+      "numero": 11,
+      "nom": "LIONHEART",
+      "score_direct": 2.6965,
+      "score_direct_sans_avis": 2.6965,
       "avis_direct": {
         "sources": [],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
       },
-      "source_forme": "PMU_MUSIQUE_SEULE",
-      "forme_pmu_direct": 2.8684,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
+      "source_forme": "GENY_CONTEXTUEL_SEUL",
+      "forme_pmu_direct": null,
+      "forme_geny_direct": 2.6965,
+      "poids_geny_direct": 1.0,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 0,
+      "historique_exploitable": 4,
+      "distance_proche": 2,
+      "comparabilite_moyenne": 0.5225,
+      "ferrures_historiques_comparees": 4,
       "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
+      "identifiant_historique": "2790367"
     }
   ],
   "note": "Direct heuristique: musique PMU et historiques Geny anterieurs ponderes par discipline, distance, hippodrome, ferrure documentee et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Scores non calibres; facteurs manquants explicites.",
@@ -317,12 +317,12 @@
       "gains_carriere_euros": 72910.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-18T11:16:40.095398+00:00",
+      "calcule_sur_releve_utc": "2026-12-18T13:31:30.691428+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-18T11:16:41.391830+00:00"
+      "calcul_utc": "2026-12-18T13:31:32.031060+00:00"
     },
     "2": {
       "nom": "LADY DU CHATELET",
@@ -336,12 +336,12 @@
       "gains_carriere_euros": 86170.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-18T11:16:40.095398+00:00",
+      "calcule_sur_releve_utc": "2026-12-18T13:31:30.691428+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-18T11:16:41.391830+00:00"
+      "calcul_utc": "2026-12-18T13:31:32.031060+00:00"
     },
     "3": {
       "nom": "LOUVE DE REVE D'OR",
@@ -355,12 +355,12 @@
       "gains_carriere_euros": 198528.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-18T11:16:40.095398+00:00",
+      "calcule_sur_releve_utc": "2026-12-18T13:31:30.691428+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-18T11:16:41.391830+00:00"
+      "calcul_utc": "2026-12-18T13:31:32.031060+00:00"
     },
     "4": {
       "nom": "LEMON FLEURY",
@@ -374,12 +374,12 @@
       "gains_carriere_euros": 246410.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-18T11:16:40.095398+00:00",
+      "calcule_sur_releve_utc": "2026-12-18T13:31:30.691428+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-18T11:16:41.391830+00:00"
+      "calcul_utc": "2026-12-18T13:31:32.031060+00:00"
     },
     "5": {
       "nom": "LAMBADA DU GOUTIER",
@@ -393,12 +393,12 @@
       "gains_carriere_euros": 291525.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-18T11:16:40.095398+00:00",
+      "calcule_sur_releve_utc": "2026-12-18T13:31:30.691428+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-18T11:16:41.391830+00:00"
+      "calcul_utc": "2026-12-18T13:31:32.031060+00:00"
     },
     "6": {
       "nom": "LAKANA DE FELLIERE",
@@ -412,12 +412,12 @@
       "gains_carriere_euros": 368115.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-18T11:16:40.095398+00:00",
+      "calcule_sur_releve_utc": "2026-12-18T13:31:30.691428+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-18T11:16:41.391830+00:00"
+      "calcul_utc": "2026-12-18T13:31:32.031060+00:00"
     },
     "7": {
       "nom": "L'ECRIN D'OR",
@@ -431,12 +431,12 @@
       "gains_carriere_euros": 412085.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-18T11:16:40.095398+00:00",
+      "calcule_sur_releve_utc": "2026-12-18T13:31:30.691428+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-18T11:16:41.391830+00:00"
+      "calcul_utc": "2026-12-18T13:31:32.031060+00:00"
     },
     "8": {
       "nom": "LONDON",
@@ -450,12 +450,12 @@
       "gains_carriere_euros": 425770.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-18T11:16:40.095398+00:00",
+      "calcule_sur_releve_utc": "2026-12-18T13:31:30.691428+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-18T11:16:41.391830+00:00"
+      "calcul_utc": "2026-12-18T13:31:32.031060+00:00"
     },
     "9": {
       "nom": "LIBERTE DU GOUTIER",
@@ -469,12 +469,12 @@
       "gains_carriere_euros": 493830.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-18T11:16:40.095398+00:00",
+      "calcule_sur_releve_utc": "2026-12-18T13:31:30.691428+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-18T11:16:41.391830+00:00"
+      "calcul_utc": "2026-12-18T13:31:32.031060+00:00"
     },
     "10": {
       "nom": "LISBONNE DRY",
@@ -488,12 +488,12 @@
       "gains_carriere_euros": 569440.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-18T11:16:40.095398+00:00",
+      "calcule_sur_releve_utc": "2026-12-18T13:31:30.691428+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-18T11:16:41.391830+00:00"
+      "calcul_utc": "2026-12-18T13:31:32.031060+00:00"
     },
     "11": {
       "nom": "LIONHEART",
@@ -507,12 +507,12 @@
       "gains_carriere_euros": 786700.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-18T11:16:40.095398+00:00",
+      "calcule_sur_releve_utc": "2026-12-18T13:31:30.691428+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-18T11:16:41.391830+00:00"
+      "calcul_utc": "2026-12-18T13:31:32.031060+00:00"
     }
   },
   "couverture_sources": {
@@ -522,11 +522,11 @@
       "ZEturf": 0
     },
     "pmu_musique": 8,
-    "geny_historique": 7,
-    "pmu_seul": 2,
+    "geny_historique": 8,
+    "pmu_seul": 1,
     "sans_score": 2,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-18T11:16:41.391830+00:00",
+  "calcul_utc": "2026-12-18T13:31:32.031060+00:00",
   "premier_calcul_utc": "2026-12-18T11:16:41.391830+00:00"
 }
