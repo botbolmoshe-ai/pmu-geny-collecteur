@@ -76,6 +76,13 @@ def preuve_ecart_unitaire(doc, *, diagnostic=None, autoriser_deux=False):
         ecarts = sorted(ecarts, key=lambda e: str(e['course_geny']))
     for ecart in ecarts:
         motif = ecart.get('motif') if isinstance(ecart, dict) else None
+        if motif == 'DISTANCE_NON_VERIFIEE' and manque == 1:
+            # La sortie est identifiée mais reste exclue des données sportives.
+            # Deux captures indépendantes et identiques restent obligatoires.
+            rang = str(ecart.get('rang') or '')
+            if (not ecart.get('incident') and rang.isdecimal() and int(rang) > 0
+                    and arrivee_isolee_passee(ecart, date_capture(stamp), rows)):
+                continue
         if motif not in {'INCIDENT_A_VERIFIER', 'SANS_RANG_NI_INCIDENT'} and not (
             motif == 'ARRIVEE_NON_VERIFIEE' and arrivee_isolee_passee(ecart, date_capture(stamp), rows)
         ):
