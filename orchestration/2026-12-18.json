@@ -70,11 +70,12 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
+    "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "diagnostic_pmu": {
     "date": "2026-12-18",
-    "horodatage_utc": "2026-12-18T11:16:18.449437+00:00",
+    "horodatage_utc": "2026-12-18T12:01:16.596766+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/18122026",
     "statut": "ZERO_COURSE_A_DIAGNOSTIQUER",
     "courses_retenues": 0,
@@ -689,16 +690,20 @@
         "date": "2026-12-18",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-18T12:21:00+01:00",
-        "statut_pmu": "JOKEYS_MONTENT_A_CHEVAL",
+        "statut_pmu": "FIN_COURSE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          2,
+          6,
+          3
+        ]
       },
       {
         "code": "R2C3",
         "date": "2026-12-18",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-18T12:52:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -776,9 +781,13 @@
         "date": "2026-12-18",
         "hippodrome": "HIPPODROME DE MESLAY DU MAINE",
         "depart": "2026-12-18T12:06:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          13,
+          2,
+          7
+        ],
         "priorite_metier": null,
         "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
         "allocation_eur": 18500,
@@ -805,9 +814,13 @@
         "date": "2026-12-18",
         "hippodrome": "HIPPODROME DE MESLAY DU MAINE",
         "depart": "2026-12-18T12:36:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          5,
+          11,
+          15
+        ],
         "priorite_metier": null,
         "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
         "allocation_eur": 17500,
@@ -834,7 +847,7 @@
         "date": "2026-12-18",
         "hippodrome": "HIPPODROME DE MESLAY DU MAINE",
         "depart": "2026-12-18T13:08:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": [],
         "priorite_metier": null,
@@ -1211,7 +1224,7 @@
   },
   "incidents_preparation": {
     "2026-12-18_PROGRAMME|Programme PMU": {
-      "utc": "2026-12-18T11:16:19.554187+00:00",
+      "utc": "2026-12-18T12:01:17.594326+00:00",
       "course": "2026-12-18_PROGRAMME",
       "etape": "Programme PMU",
       "motif": "AUCUNE_COURSE_RETENUE",
@@ -1220,5 +1233,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-18T11:16:18.449437+00:00"
+  "dernier_controle_pmu": "2026-12-18T12:01:16.596766+00:00"
 }

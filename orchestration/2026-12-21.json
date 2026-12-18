@@ -10,27 +10,61 @@
     "PMU_ERREUR_COLLECTE: RuntimeError: PMU_HTTP_204",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
+    "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "diagnostic_pmu": {
     "date": "2026-12-21",
-    "horodatage_utc": "2026-12-18T11:16:48.640221+00:00",
+    "horodatage_utc": "2026-12-18T12:02:10.944909+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/21122026",
     "statut": "ZERO_COURSE_A_DIAGNOSTIQUER",
     "courses_retenues": 0,
-    "reunions_recues": 2,
-    "reunions_francaises": 0,
+    "reunions_recues": 3,
+    "reunions_francaises": 1,
     "reunions_pays_inconnu": 0,
     "reunions_etrangeres": 2,
-    "courses_recues": 16,
+    "courses_recues": 25,
     "exclusions": {
+      "metier_hors_trot": 9,
       "pays_etranger": 2
     },
     "pays_observes": {
+      "FRA": 1,
       "CHL": 1,
       "ARG": 1
     },
     "exemples_reunions": [
+      {
+        "pays": "FRA",
+        "champs_reunion": [
+          "audience",
+          "cached",
+          "cagnottes",
+          "courses",
+          "dateReunion",
+          "derniereReunion",
+          "disciplinesMere",
+          "hippodrome",
+          "meteo",
+          "nature",
+          "numExterne",
+          "numOfficiel",
+          "numOfficielReunionPrecedente",
+          "numOfficielReunionSuivante",
+          "offresInternet",
+          "parisEvenement",
+          "pays",
+          "prochaineCourse",
+          "specialites",
+          "statut",
+          "timezoneOffset"
+        ],
+        "champs_hippodrome": [
+          "code",
+          "libelleCourt",
+          "libelleLong"
+        ]
+      },
       {
         "pays": "CHL",
         "champs_reunion": [
@@ -96,14 +130,196 @@
     ],
     "courses_p1": 0,
     "courses_p2": 0,
-    "decisions_metier": [],
+    "decisions_metier": [
+      {
+        "code": "R1C1",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 50900,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "hippodrome_normalise": "deauville",
+        "nombre_partants": 16
+      },
+      {
+        "code": "R1C2",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 15400,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "hippodrome_normalise": "deauville",
+        "nombre_partants": 14
+      },
+      {
+        "code": "R1C3",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 17300,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "hippodrome_normalise": "deauville",
+        "nombre_partants": 14
+      },
+      {
+        "code": "R1C4",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 19200,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "hippodrome_normalise": "deauville",
+        "nombre_partants": 15
+      },
+      {
+        "code": "R1C5",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 21100,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "hippodrome_normalise": "deauville",
+        "nombre_partants": 15
+      },
+      {
+        "code": "R1C6",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 25900,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "hippodrome_normalise": "deauville",
+        "nombre_partants": 15
+      },
+      {
+        "code": "R1C7",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 18200,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "hippodrome_normalise": "deauville",
+        "nombre_partants": 12
+      },
+      {
+        "code": "R1C8",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 47600,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "hippodrome_normalise": "deauville",
+        "nombre_partants": 16
+      },
+      {
+        "code": "R1C9",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 14600,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "hippodrome_normalise": "deauville",
+        "nombre_partants": 13
+      }
+    ],
     "hippodromes_a_verifier": [],
-    "inventaire_reunions": [],
+    "inventaire_reunions": [
+      {
+        "code": "R1C1",
+        "date": "2026-12-21",
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "depart": "2026-12-21T13:55:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R1C2",
+        "date": "2026-12-21",
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "depart": "2026-12-21T14:30:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R1C3",
+        "date": "2026-12-21",
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "depart": "2026-12-21T15:05:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R1C4",
+        "date": "2026-12-21",
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "depart": "2026-12-21T15:40:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R1C5",
+        "date": "2026-12-21",
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "depart": "2026-12-21T16:15:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R1C6",
+        "date": "2026-12-21",
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "depart": "2026-12-21T16:50:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R1C7",
+        "date": "2026-12-21",
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "depart": "2026-12-21T17:25:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R1C8",
+        "date": "2026-12-21",
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "depart": "2026-12-21T18:00:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R1C9",
+        "date": "2026-12-21",
+        "hippodrome": "HIPPODROME DE DEAUVILLE",
+        "depart": "2026-12-21T18:37:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      }
+    ],
     "courses_jalons": []
   },
   "incidents_preparation": {
     "2026-12-21_PROGRAMME|Programme PMU": {
-      "utc": "2026-12-18T11:16:49.057656+00:00",
+      "utc": "2026-12-18T12:02:11.486699+00:00",
       "course": "2026-12-21_PROGRAMME",
       "etape": "Programme PMU",
       "motif": "AUCUNE_COURSE_RETENUE",
@@ -112,5 +328,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-18T11:16:48.640221+00:00"
+  "dernier_controle_pmu": "2026-12-18T12:02:10.944909+00:00"
 }
