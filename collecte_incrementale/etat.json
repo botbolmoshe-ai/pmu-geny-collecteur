@@ -282036,23 +282036,16 @@
       "premier_depart_reunion_utc": "2026-12-20T12:23:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
       "dernier_echec_collecte": {
-        "utc": "2026-12-18T12:50:55.665829+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:89/90"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 90,
-        "nombre_extrait": 89,
-        "diagnostic": "resultats/incremental/2592618/1797598254667477967/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "338bd018aac41dcc91dbcc65266d6065ae01e9eb69703b6134c7b3f3f9534225",
-          "capture_utc": "2026-12-18T12:50:55.541622+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
+        "utc": "2026-12-18T15:10:16.001726+00:00",
+        "statut": "HTTP_500",
+        "motifs": [],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "nombre_annonce_geny": null,
+        "nombre_extrait": null,
+        "diagnostic": "resultats/incremental/2592618/1797606610462281028/resultat.json"
       }
     },
     "2713968": {
@@ -282851,7 +282844,7 @@
     }
   },
   "passage_utc": "2026-12-18T15:05:52.506276+00:00",
-  "maj_utc": "2026-12-18T15:10:07.198238+00:00",
+  "maj_utc": "2026-12-18T15:10:16.032533+00:00",
   "bilan": {
     "chevaux_suivis": 6913,
     "tentatives_collecte": 3,
@@ -283898,7 +283891,7 @@
   "sync_kpi_utc": "2026-12-18T14:38:17.367057+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-18T15:05:52.506276+00:00",
-    "controle_utc": "2026-12-18T15:10:07.198238+00:00",
+    "controle_utc": "2026-12-18T15:10:16.032533+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -283906,14 +283899,14 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 3,
+    "requetes_http_geny": 4,
     "requetes_geny_par_ressource": {
-      "document": 3
+      "document": 4
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 211.52,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 7.11,
+    "duree_acces_geny_secondes": 12.65,
     "refus_sans_validation": 4,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
