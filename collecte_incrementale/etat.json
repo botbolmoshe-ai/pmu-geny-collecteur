@@ -197224,7 +197224,7 @@
         "course": "1705814"
       },
       "id": "2895403",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2024,
       "recherche_geny_par_nom": false,
@@ -197238,7 +197238,7 @@
       "prochaine_verification_utc": "2026-12-07T18:17:41.784103+00:00",
       "nombre_performances": 3,
       "nombre_annonce_geny": 3,
-      "erreur": "PermissionError: ACCES_REFUSE_403",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-08",
       "sync_details": {
@@ -197265,20 +197265,18 @@
       "sync_utc": "2026-12-06T19:18:36.608543+00:00",
       "derniere_course_officielle_utc": "2026-12-07T14:40:00+00:00",
       "format_structure_geny": false,
-      "prochain_essai_utc": "2026-12-18T12:23:34.878694+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-18T11:53:34.878694+00:00",
-        "statut": "ACCES_REFUSE_403",
-        "motifs": [
-          "ACCES_REFUSE_403"
-        ],
-        "erreur": "ACCES_REFUSE_403",
-        "identite_verifiee": false,
-        "nombre_annonce_geny": null,
-        "nombre_extrait": null,
-        "diagnostic": "resultats/incremental/2895403/1797594813359232277/resultat.json",
+        "utc": "2026-12-18T18:57:54.638132+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 4,
+        "nombre_extrait": 4,
+        "diagnostic": "resultats/incremental/2895403/1797620274072386500/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1703052/partants-pronostics"
-      }
+      },
+      "lecture_incidents_v2": true
     },
     "2895405": {
       "nom": "ODILLIA DU CAMPUS",
@@ -282919,7 +282917,7 @@
     }
   },
   "passage_utc": "2026-12-18T18:36:07.359269+00:00",
-  "maj_utc": "2026-12-18T18:57:50.295462+00:00",
+  "maj_utc": "2026-12-18T18:57:54.690655+00:00",
   "bilan": {
     "chevaux_suivis": 6911,
     "tentatives_collecte": 47,
@@ -283931,7 +283929,7 @@
   "sync_kpi_utc": "2026-12-18T18:11:22.926039+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-18T18:36:07.359269+00:00",
-    "controle_utc": "2026-12-18T18:57:50.295462+00:00",
+    "controle_utc": "2026-12-18T18:57:54.690655+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "premiere_carriere_validee_secondes": 61.64,
@@ -283939,16 +283937,16 @@
     "captures_avec_reserve": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 47,
+    "requetes_http_geny": 48,
     "requetes_geny_par_ressource": {
-      "document": 47
+      "document": 48
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 714.46,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 30.34,
+    "duree_acces_geny_secondes": 30.9,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 16.58,
+    "carrieres_validees_par_heure_cycle": 16.52,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
