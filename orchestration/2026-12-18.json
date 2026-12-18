@@ -79,11 +79,12 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
+    "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "diagnostic_pmu": {
     "date": "2026-12-18",
-    "horodatage_utc": "2026-12-18T18:06:06.452805+00:00",
+    "horodatage_utc": "2026-12-18T18:46:06.662515+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/18122026",
     "statut": "ZERO_COURSE_A_DIAGNOSTIQUER",
     "courses_retenues": 0,
@@ -247,7 +248,6 @@
           "offresInternet",
           "parisEvenement",
           "pays",
-          "prochaineCourse",
           "specialites",
           "statut",
           "timezoneOffset"
@@ -677,16 +677,20 @@
         "date": "2026-12-18",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
         "depart": "2026-12-18T19:03:00+01:00",
-        "statut_pmu": "DEPART_CONFIRME",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          9,
+          10,
+          14
+        ]
       },
       {
         "code": "R1C7",
         "date": "2026-12-18",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
-        "depart": "2026-12-18T19:33:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-18T19:36:00+01:00",
+        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -1257,9 +1261,13 @@
         "date": "2026-12-18",
         "hippodrome": "HIPPODROME DE CABOURG",
         "depart": "2026-12-18T19:18:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          9,
+          6,
+          4
+        ],
         "priorite_metier": null,
         "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
         "allocation_eur": 22000,
@@ -1286,7 +1294,7 @@
         "date": "2026-12-18",
         "hippodrome": "HIPPODROME DE CABOURG",
         "depart": "2026-12-18T19:50:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": [],
         "priorite_metier": null,
@@ -1315,7 +1323,7 @@
   },
   "incidents_preparation": {
     "2026-12-18_PROGRAMME|Programme PMU": {
-      "utc": "2026-12-18T18:06:07.239441+00:00",
+      "utc": "2026-12-18T18:46:07.669909+00:00",
       "course": "2026-12-18_PROGRAMME",
       "etape": "Programme PMU",
       "motif": "AUCUNE_COURSE_RETENUE",
@@ -1324,5 +1332,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-18T18:06:06.452805+00:00"
+  "dernier_controle_pmu": "2026-12-18T18:46:06.662515+00:00"
 }
