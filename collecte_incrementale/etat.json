@@ -280536,7 +280536,7 @@
     },
     "2724441": {
       "nom": "JASON",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "12",
       "engagement": "2026-12-19_R2C5",
       "vu_utc": "2026-12-18T18:36:07.359269+00:00",
@@ -280544,7 +280544,7 @@
       "id_pmu": "JASON-BEGUM FROMENTRO-LOVE YOU",
       "verification_periodique": true,
       "id": "2724441",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2724441",
         "nom": "Jason",
@@ -280555,28 +280555,23 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2019,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "premier_depart_reunion_utc": "2026-12-19T09:41:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-18T17:10:22.124998+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:49/50"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 50,
-        "nombre_extrait": 49,
-        "diagnostic": "resultats/incremental/2724441/1797613821446568246/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "9f4974947df799a0d1468def75ce29ce7619ed6fc1067fff98341c128b357b57",
-          "capture_utc": "2026-12-18T17:10:22.050354+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-18T18:39:20.056795+00:00",
+      "derniere_verification_utc": "2026-12-18T18:39:20.056795+00:00",
+      "prochaine_verification_utc": "2026-12-19T18:39:20.056795+00:00",
+      "nombre_performances": 49,
+      "nombre_annonce_geny": 50,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-18T17:10:22.050354+00:00",
+        "empreinte": "9f4974947df799a0d1468def75ce29ce7619ed6fc1067fff98341c128b357b57"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-12-12",
+      "format_structure_geny": true
     },
     "2660412": {
       "nom": "IRON MESLOIS",
@@ -282937,14 +282932,14 @@
     }
   },
   "passage_utc": "2026-12-18T18:36:07.359269+00:00",
-  "maj_utc": "2026-12-18T18:39:14.402699+00:00",
+  "maj_utc": "2026-12-18T18:39:20.260862+00:00",
   "bilan": {
     "chevaux_suivis": 6911,
     "tentatives_collecte": 2,
-    "captures_validees": 2,
+    "captures_validees": 3,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 0,
-    "collectes_rejetees": 0,
+    "collectes_rejetees": -1,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5474
   },
@@ -283949,24 +283944,24 @@
   "sync_kpi_utc": "2026-12-18T18:11:22.926039+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-18T18:36:07.359269+00:00",
-    "controle_utc": "2026-12-18T18:39:14.402699+00:00",
+    "controle_utc": "2026-12-18T18:39:20.260862+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 2,
+    "carrieres_completes_distinctes": 3,
     "premiere_carriere_validee_secondes": 61.64,
     "captures_incompletes_rejetees": 0,
-    "captures_avec_reserve": 2,
+    "captures_avec_reserve": 3,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 2,
+    "requetes_http_geny": 3,
     "requetes_geny_par_ressource": {
-      "document": 2
+      "document": 3
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 152.1,
-    "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 1.84,
+    "intervalle_inter_chevaux_secondes": 20,
+    "duree_acces_geny_secondes": 2.9,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 38.49,
+    "carrieres_validees_par_heure_cycle": 55.99,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -283995,7 +283990,7 @@
     "synchronisations_en_attente": 1,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-18T18:38:14.186739+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-18T18:39:20.056795+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
