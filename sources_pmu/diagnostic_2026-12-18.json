@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "horodatage_utc": "2026-12-18T18:06:06.452805+00:00",
+  "horodatage_utc": "2026-12-18T18:41:00.059101+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/18122026",
   "statut": "ZERO_COURSE_A_DIAGNOSTIQUER",
   "courses_retenues": 0,
@@ -164,7 +164,6 @@
         "offresInternet",
         "parisEvenement",
         "pays",
-        "prochaineCourse",
         "specialites",
         "statut",
         "timezoneOffset"
@@ -594,16 +593,20 @@
       "date": "2026-12-18",
       "hippodrome": "HIPPODROME DE DEAUVILLE",
       "depart": "2026-12-18T19:03:00+01:00",
-      "statut_pmu": "DEPART_CONFIRME",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        9,
+        10,
+        14
+      ]
     },
     {
       "code": "R1C7",
       "date": "2026-12-18",
       "hippodrome": "HIPPODROME DE DEAUVILLE",
-      "depart": "2026-12-18T19:33:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-18T19:36:00+01:00",
+      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -1174,9 +1177,13 @@
       "date": "2026-12-18",
       "hippodrome": "HIPPODROME DE CABOURG",
       "depart": "2026-12-18T19:18:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        9,
+        6,
+        4
+      ],
       "priorite_metier": null,
       "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
       "allocation_eur": 22000,
@@ -1203,7 +1210,7 @@
       "date": "2026-12-18",
       "hippodrome": "HIPPODROME DE CABOURG",
       "depart": "2026-12-18T19:50:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": [],
       "priorite_metier": null,
@@ -1228,5 +1235,6 @@
       }
     }
   ],
-  "courses_jalons": []
+  "courses_jalons": [],
+  "partants_a_reprendre": []
 }
