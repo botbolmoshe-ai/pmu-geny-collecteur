@@ -282278,7 +282278,7 @@
     },
     "2827415": {
       "nom": "MARDOUK DE GODREL",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "5",
       "engagement": "2026-12-20_R1C9",
       "vu_utc": "2026-12-18T15:05:52.506276+00:00",
@@ -282286,7 +282286,7 @@
       "id_pmu": "MARDOUK DE GODREL-SARDANE DE GODREL-DOBERMAN",
       "verification_periodique": true,
       "id": "2827415",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2827415",
         "nom": "Mardouk de Godrel",
@@ -282297,28 +282297,23 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2022,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "premier_depart_reunion_utc": "2026-12-20T12:23:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-18T12:54:38.863474+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:22/23"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 23,
-        "nombre_extrait": 22,
-        "diagnostic": "resultats/incremental/2827415/1797598477830415782/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "b61b9e9c55d332516abce5aa914767317849d8a8fb10982a7dcebc56b04a1631",
-          "capture_utc": "2026-12-18T12:54:38.817084+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-18T15:12:24.905473+00:00",
+      "derniere_verification_utc": "2026-12-18T15:12:24.905473+00:00",
+      "prochaine_verification_utc": "2026-12-19T15:12:24.905473+00:00",
+      "nombre_performances": 22,
+      "nombre_annonce_geny": 23,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-18T12:54:38.817084+00:00",
+        "empreinte": "b61b9e9c55d332516abce5aa914767317849d8a8fb10982a7dcebc56b04a1631"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-07-18",
+      "format_structure_geny": true
     },
     "2833064": {
       "nom": "MAYA DU SURF",
@@ -282844,14 +282839,14 @@
     }
   },
   "passage_utc": "2026-12-18T15:05:52.506276+00:00",
-  "maj_utc": "2026-12-18T15:12:20.024303+00:00",
+  "maj_utc": "2026-12-18T15:12:25.428899+00:00",
   "bilan": {
     "chevaux_suivis": 6913,
     "tentatives_collecte": 5,
-    "captures_validees": 0,
+    "captures_validees": 1,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 3,
-    "collectes_rejetees": 5,
+    "collectes_rejetees": 4,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5483
   },
@@ -283891,24 +283886,24 @@
   "sync_kpi_utc": "2026-12-18T14:38:17.367057+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-18T15:05:52.506276+00:00",
-    "controle_utc": "2026-12-18T15:12:20.024303+00:00",
+    "controle_utc": "2026-12-18T15:12:25.428899+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 0,
-    "premiere_carriere_validee_secondes": null,
+    "carrieres_completes_distinctes": 1,
+    "premiere_carriere_validee_secondes": 392.46,
     "captures_incompletes_rejetees": 3,
-    "captures_avec_reserve": 0,
+    "captures_avec_reserve": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 5,
+    "requetes_http_geny": 6,
     "requetes_geny_par_ressource": {
-      "document": 5
+      "document": 6
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 317.83,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 13.11,
-    "refus_sans_validation": 4,
-    "carrieres_validees_par_heure_cycle": 0.0,
+    "duree_acces_geny_secondes": 14.18,
+    "refus_sans_validation": 0,
+    "carrieres_validees_par_heure_cycle": 9.16,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -283937,7 +283932,7 @@
     "synchronisations_en_attente": 1,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-18T12:56:42.676569+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-18T15:12:24.905473+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
