@@ -280368,7 +280368,6 @@
     "2660300": {
       "nom": "HORS BORD",
       "sync": "SANS_MODIFICATION",
-      "prochain_essai_utc": "2026-12-18T16:06:03.849359+00:00",
       "numero": "5",
       "engagement": "2026-12-19_R2C5",
       "vu_utc": "2026-12-18T17:06:08.775519+00:00",
@@ -280389,7 +280388,26 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-19T09:41:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-18T17:07:09.574862+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:89/90"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 90,
+        "nombre_extrait": 89,
+        "diagnostic": "resultats/incremental/2660300/1797613628949489895/resultat.json",
+        "preuve_ecart_unitaire": {
+          "empreinte": "eebf4b4bdb23b7033e1f22bb5ecaa03f18dab9916f36f6cfe5444cfdc204f0c8",
+          "capture_utc": "2026-12-18T17:07:09.480924+00:00"
+        },
+        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
+      }
     },
     "2729838": {
       "nom": "JOJOBA DE QUERAY",
@@ -282861,19 +282879,19 @@
     }
   },
   "passage_utc": "2026-12-18T17:06:08.775519+00:00",
-  "maj_utc": "2026-12-18T17:07:05.919546+00:00",
+  "maj_utc": "2026-12-18T17:07:09.605162+00:00",
   "bilan": {
     "chevaux_suivis": 6913,
     "tentatives_collecte": 0,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 0,
+    "captures_incompletes_rejetees": 1,
     "collectes_rejetees": 0,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5482
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -283903,20 +283921,22 @@
   "sync_kpi_utc": "2026-12-18T16:38:06.050040+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-18T17:06:08.775519+00:00",
-    "controle_utc": "2026-12-18T17:07:05.919546+00:00",
+    "controle_utc": "2026-12-18T17:07:09.605162+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
-    "captures_incompletes_rejetees": 0,
+    "captures_incompletes_rejetees": 1,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 1,
+    "requetes_geny_par_ressource": {
+      "document": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 51.48,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 0.62,
     "refus_sans_validation": 3,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
