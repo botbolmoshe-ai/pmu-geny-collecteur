@@ -1,9 +1,9 @@
 {
   "date": "2026-12-20",
   "course": "R1C5",
-  "calcul_utc": "2026-12-18T15:46:58.693436+00:00",
+  "calcul_utc": "2026-12-18T18:06:36.504698+00:00",
   "depart": "2026-12-20T15:50:00+01:00",
-  "donnees_observees_utc": "2026-12-18T15:46:54.145537+00:00",
+  "donnees_observees_utc": "2026-12-18T18:06:31.779796+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -113,11 +113,11 @@
     "score_forme": 8,
     "forme_30j": 7,
     "forme_ancien": 6,
-    "jours_repos": 10,
+    "jours_repos": 11,
     "distance_m": 12,
-    "distance_ecart_m": 10,
-    "aptitude_hippodrome": 10,
-    "taux_podium_distance": 10,
+    "distance_ecart_m": 11,
+    "aptitude_hippodrome": 11,
+    "taux_podium_distance": 11,
     "nb_partants": 12,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -138,11 +138,11 @@
     "discipline_montee": 12,
     "forme_pmu_discipline": 11,
     "forme_geny_comparable": 7,
-    "forme_ferrure_neutre": 10,
-    "forme_ferrure_moderee": 10,
-    "forme_ferrure_actuelle": 10,
-    "chrono_comparable_mediane_sec_km": 6,
-    "chrono_comparable_nb_sorties": 6,
+    "forme_ferrure_neutre": 11,
+    "forme_ferrure_moderee": 11,
+    "forme_ferrure_actuelle": 11,
+    "chrono_comparable_mediane_sec_km": 7,
+    "chrono_comparable_nb_sorties": 7,
     "tandem_podium_lisse": 3,
     "tandem_courses": 3,
     "avis_pmu_structure": 0,
@@ -157,13 +157,13 @@
     "est_crack": 0,
     "est_haut_potentiel": 0,
     "sorties_geny_comparables_120j": 12,
-    "ferrures_historiques_comparees": 10,
+    "ferrures_historiques_comparees": 11,
     "duo_sorties": 2,
     "duo_victoires_pct": 2,
     "duo_podiums_pct": 2,
-    "parcours_sorties": 8,
-    "parcours_victoires_pct": 8,
-    "parcours_podiums_pct": 8,
+    "parcours_sorties": 9,
+    "parcours_victoires_pct": 9,
+    "parcours_podiums_pct": 9,
     "objectif_course_annonce": 0,
     "course_transition_annoncee": 0,
     "preparation_longue_attestee": 0,
@@ -185,12 +185,12 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 11,
-    "carriere_victoires": 11,
-    "carriere_podiums": 11,
-    "saison_sorties": 10,
-    "saison_taux_victoires": 10,
-    "saison_taux_podiums": 10
+    "carriere_sorties": 12,
+    "carriere_victoires": 12,
+    "carriere_podiums": 12,
+    "saison_sorties": 11,
+    "saison_taux_victoires": 11,
+    "saison_taux_podiums": 11
   },
   "couverture_signaux": {
     "PMU": {
@@ -225,7 +225,7 @@
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 11,
+      "partants_renseignes": 12,
       "observations_apprentissage": {
         "carriere_sorties": 0,
         "carriere_victoires": 0,
@@ -233,7 +233,7 @@
       }
     },
     "Forme depuis janvier": {
-      "partants_renseignes": 10,
+      "partants_renseignes": 11,
       "observations_apprentissage": {
         "saison_sorties": 0,
         "saison_taux_victoires": 0,
@@ -343,9 +343,11 @@
     },
     {
       "numero": 2,
-      "cheval_id": "",
+      "cheval_id": "2833748",
       "nom": "MELODY DE VIVOIN",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "disqualifications_documentees": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -358,11 +360,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2833748-melody-de-vivoin",
+      "historique_extrait_utc": "2026-12-18T17:16:45.702148+00:00",
       "intervenants_pmu": {
         "driver_score": "GLENAIN",
         "entraineur_score": "EVARIN"
@@ -380,15 +382,21 @@
         "score_forme": null,
         "forme_30j": null,
         "forme_ancien": null,
-        "jours_repos": null,
+        "jours_repos": 128,
         "distance_m": 2700.0,
         "discipline_montee": 1,
         "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.28571,
+        "taux_podium_distance": 0.21429,
         "nb_partants": 12.0,
         "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 28,
+        "carriere_victoires": 1,
+        "carriere_podiums": 6,
+        "saison_sorties": 7,
+        "saison_taux_victoires": 0.0,
+        "saison_taux_podiums": 0.14285714285714285,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.35714285714285715,
@@ -407,11 +415,21 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 0.0,
         "recul_depart_m": 0,
+        "chrono_comparable_mediane_sec_km": 74.75,
+        "chrono_comparable_nb_sorties": 4,
+        "forme_ferrure_neutre": 0.9889,
+        "ferrures_historiques_comparees": 7,
+        "forme_ferrure_moderee": 0.9887,
+        "forme_ferrure_actuelle": 0.9885,
+        "aptitude_hippodrome_normalisee": 0.2857142857142857,
         "piste_pmu_grande": 1,
         "piste_pmu_petite": 0,
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 12,
-        "rang_gains_lot": 11
+        "rang_gains_lot": 11,
+        "parcours_sorties": 2,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     },
     {
@@ -1393,12 +1411,6 @@
       "score_non_calibre": 0.26536
     },
     {
-      "numero": 2,
-      "nom": "MELODY DE VIVOIN",
-      "cheval_id": "",
-      "score_non_calibre": 0.24774
-    },
-    {
       "numero": 8,
       "nom": "MANITAS DE TRUCHON",
       "cheval_id": "2816823",
@@ -1415,6 +1427,12 @@
       "nom": "MADEMOISELLE JANE",
       "cheval_id": "2819365",
       "score_non_calibre": 0.16424
+    },
+    {
+      "numero": 2,
+      "nom": "MELODY DE VIVOIN",
+      "cheval_id": "2833748",
+      "score_non_calibre": 0.13714
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."
