@@ -1,0 +1,792 @@
+{
+  "reunion": "2026-12-19_R2",
+  "date": "2026-12-19",
+  "hippodrome": "HIPPODROME DE CAGNES/MER",
+  "echeance": "2026-12-19T13:51:00+00:00",
+  "premiere_lecture_sheets_utc": null,
+  "reference_utc": "2026-12-19T13:21:00+00:00",
+  "inventaire_pmu_verifie": true,
+  "declenchement_utc": "2026-12-19T13:51:28.244425+00:00",
+  "retard_declenchement_secondes": 28.244425,
+  "dernier_demarrage_utc": "2026-12-19T13:51:28.244425+00:00",
+  "fin_utc": "2026-12-19T13:51:29.662865+00:00",
+  "statut": "COMPLET",
+  "arrivees_a_reprendre": [],
+  "prochaine_reprise_utc": null,
+  "courses": {
+    "R2C5": {
+      "statut": "ARRIVEE_OFFICIELLE",
+      "rapproche_utc": "2026-12-19T13:51:29.662855+00:00",
+      "podium": [
+        7,
+        15,
+        11
+      ],
+      "top3_attendu": true,
+      "scores": {
+        "H4_direct": {
+          "hits_top3": 1,
+          "sha256": "00a3ecacff2983eb2b8d38d4f0e46c5f0af92018307f1ccb3a61b7d85293f9b2",
+          "numeros": [
+            7,
+            6,
+            14
+          ],
+          "calcul_utc": "2026-12-19T07:47:57.338007+00:00",
+          "statut_modele": "COMPLET",
+          "diagnostic": {
+            "troisieme": 14,
+            "ecarts": [
+              {
+                "numero": 6,
+                "nom": "GREAT DANCER",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 2,
+                "rang_pmu": 6,
+                "ecart_score_au_3e": 0.006,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    2.1632,
+                    4.2579
+                  ],
+                  "score de forme Geny": [
+                    3.005,
+                    2.0987
+                  ],
+                  "sorties Geny exploitables": [
+                    20,
+                    13
+                  ],
+                  "sorties à distance proche": [
+                    4,
+                    7
+                  ],
+                  "ferrures comparées": [
+                    19,
+                    13
+                  ]
+                }
+              },
+              {
+                "numero": 14,
+                "nom": "JOUR DE FETE",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 3,
+                "rang_pmu": 12,
+                "ecart_score_au_3e": 0.0,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {}
+              },
+              {
+                "numero": 15,
+                "nom": "HELIOS SI",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 14,
+                "rang_pmu": 2,
+                "ecart_score_au_3e": -1.8228,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    0.2927,
+                    4.2579
+                  ],
+                  "score de forme Geny": [
+                    1.1942,
+                    2.0987
+                  ],
+                  "sorties à distance proche": [
+                    10,
+                    7
+                  ]
+                }
+              },
+              {
+                "numero": 11,
+                "nom": "KHAL'S FELLA",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 10,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -1.154,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    1.5263,
+                    4.2579
+                  ],
+                  "score de forme Geny": [
+                    1.6208,
+                    2.0987
+                  ],
+                  "sorties Geny exploitables": [
+                    5,
+                    13
+                  ],
+                  "sorties à distance proche": [
+                    4,
+                    7
+                  ],
+                  "ferrures comparées": [
+                    5,
+                    13
+                  ]
+                }
+              }
+            ],
+            "rejeu_distance_v1": {
+              "top3": [
+                7,
+                6,
+                8
+              ],
+              "hits": 1,
+              "delta": 0
+            }
+          }
+        },
+        "H4_ml": {
+          "hits_top3": 1,
+          "sha256": "7ff2eac8d65cc716332b4000589bec6f7f31d9d55c807fe81adc70eb5a671f0e",
+          "numeros": [
+            14,
+            7,
+            8
+          ],
+          "calcul_utc": "2026-12-19T07:48:00.388663+00:00",
+          "statut_modele": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
+          "diagnostic": {
+            "troisieme": 8,
+            "ecarts": [
+              {
+                "numero": 14,
+                "nom": "JOUR DE FETE",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 1,
+                "rang_pmu": 12,
+                "ecart_score_au_3e": 0.20647,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    1.16667,
+                    1.0
+                  ],
+                  "forme PMU": [
+                    4.2579,
+                    3.2927
+                  ],
+                  "forme avec cette ferrure": [
+                    2.0987,
+                    2.4049
+                  ],
+                  "taux podium à la distance": [
+                    0.33333,
+                    0.4375
+                  ]
+                }
+              },
+              {
+                "numero": 8,
+                "nom": "INSTINCT SAINT BAR",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 3,
+                "rang_pmu": 11,
+                "ecart_score_au_3e": 0.0,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {}
+              },
+              {
+                "numero": 15,
+                "nom": "HELIOS SI",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 14,
+                "rang_pmu": 2,
+                "ecart_score_au_3e": -0.25037,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    0.0,
+                    1.0
+                  ],
+                  "forme PMU": [
+                    0.2927,
+                    3.2927
+                  ],
+                  "forme avec cette ferrure": [
+                    1.1942,
+                    2.4049
+                  ],
+                  "taux podium à la distance": [
+                    0.19048,
+                    0.4375
+                  ]
+                }
+              },
+              {
+                "numero": 11,
+                "nom": "KHAL'S FELLA",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 5,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -0.0396,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    0.5,
+                    1.0
+                  ],
+                  "forme PMU": [
+                    1.5263,
+                    3.2927
+                  ],
+                  "forme avec cette ferrure": [
+                    1.6208,
+                    2.4049
+                  ],
+                  "taux podium à la distance": [
+                    0.22222,
+                    0.4375
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "H3_direct": {
+          "hits_top3": 1,
+          "sha256": "2353c9e6ba3782382666cf3ed211794e6afb314c2c79374192c5872557ebccce",
+          "numeros": [
+            7,
+            6,
+            14
+          ],
+          "calcul_utc": "2026-12-19T08:47:35.705636+00:00",
+          "statut_modele": "COMPLET",
+          "diagnostic": {
+            "troisieme": 14,
+            "ecarts": [
+              {
+                "numero": 6,
+                "nom": "GREAT DANCER",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 2,
+                "rang_pmu": 6,
+                "ecart_score_au_3e": 0.006,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    2.1632,
+                    4.2579
+                  ],
+                  "score de forme Geny": [
+                    3.005,
+                    2.0987
+                  ],
+                  "sorties Geny exploitables": [
+                    20,
+                    13
+                  ],
+                  "sorties à distance proche": [
+                    4,
+                    7
+                  ],
+                  "ferrures comparées": [
+                    19,
+                    13
+                  ]
+                }
+              },
+              {
+                "numero": 14,
+                "nom": "JOUR DE FETE",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 3,
+                "rang_pmu": 12,
+                "ecart_score_au_3e": 0.0,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {}
+              },
+              {
+                "numero": 15,
+                "nom": "HELIOS SI",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 14,
+                "rang_pmu": 2,
+                "ecart_score_au_3e": -1.8228,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    0.2927,
+                    4.2579
+                  ],
+                  "score de forme Geny": [
+                    1.1942,
+                    2.0987
+                  ],
+                  "sorties à distance proche": [
+                    10,
+                    7
+                  ]
+                }
+              },
+              {
+                "numero": 11,
+                "nom": "KHAL'S FELLA",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 10,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -1.154,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    1.5263,
+                    4.2579
+                  ],
+                  "score de forme Geny": [
+                    1.6208,
+                    2.0987
+                  ],
+                  "sorties Geny exploitables": [
+                    5,
+                    13
+                  ],
+                  "sorties à distance proche": [
+                    4,
+                    7
+                  ],
+                  "ferrures comparées": [
+                    5,
+                    13
+                  ]
+                }
+              }
+            ],
+            "rejeu_distance_v1": {
+              "top3": [
+                7,
+                6,
+                8
+              ],
+              "hits": 1,
+              "delta": 0
+            }
+          }
+        },
+        "H3_ml": {
+          "hits_top3": 1,
+          "sha256": "8f97c12e4db675d480558b3acb0263875a2277685426eaa9c17f5cd3ca114591",
+          "numeros": [
+            14,
+            7,
+            8
+          ],
+          "calcul_utc": "2026-12-19T08:47:38.100678+00:00",
+          "statut_modele": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
+          "diagnostic": {
+            "troisieme": 8,
+            "ecarts": [
+              {
+                "numero": 14,
+                "nom": "JOUR DE FETE",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 1,
+                "rang_pmu": 12,
+                "ecart_score_au_3e": 0.20647,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    1.16667,
+                    1.0
+                  ],
+                  "forme PMU": [
+                    4.2579,
+                    3.2927
+                  ],
+                  "forme avec cette ferrure": [
+                    2.0987,
+                    2.4049
+                  ],
+                  "taux podium à la distance": [
+                    0.33333,
+                    0.4375
+                  ]
+                }
+              },
+              {
+                "numero": 8,
+                "nom": "INSTINCT SAINT BAR",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 3,
+                "rang_pmu": 11,
+                "ecart_score_au_3e": 0.0,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {}
+              },
+              {
+                "numero": 15,
+                "nom": "HELIOS SI",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 14,
+                "rang_pmu": 2,
+                "ecart_score_au_3e": -0.25037,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    0.0,
+                    1.0
+                  ],
+                  "forme PMU": [
+                    0.2927,
+                    3.2927
+                  ],
+                  "forme avec cette ferrure": [
+                    1.1942,
+                    2.4049
+                  ],
+                  "taux podium à la distance": [
+                    0.19048,
+                    0.4375
+                  ]
+                }
+              },
+              {
+                "numero": 11,
+                "nom": "KHAL'S FELLA",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 5,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -0.0396,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    0.5,
+                    1.0
+                  ],
+                  "forme PMU": [
+                    1.5263,
+                    3.2927
+                  ],
+                  "forme avec cette ferrure": [
+                    1.6208,
+                    2.4049
+                  ],
+                  "taux podium à la distance": [
+                    0.22222,
+                    0.4375
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "H2_direct": {
+          "hits_top3": 1,
+          "sha256": "969191b568d067cab1c9e2d9d09a65f48c66bda15c1fb57cab910aa8753e40d6",
+          "numeros": [
+            7,
+            6,
+            14
+          ],
+          "calcul_utc": "2026-12-19T09:47:41.591569+00:00",
+          "statut_modele": "COMPLET",
+          "diagnostic": {
+            "troisieme": 14,
+            "ecarts": [
+              {
+                "numero": 6,
+                "nom": "GREAT DANCER",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 2,
+                "rang_pmu": 6,
+                "ecart_score_au_3e": 0.006,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    2.1632,
+                    4.2579
+                  ],
+                  "score de forme Geny": [
+                    3.005,
+                    2.0987
+                  ],
+                  "sorties Geny exploitables": [
+                    20,
+                    13
+                  ],
+                  "sorties à distance proche": [
+                    4,
+                    7
+                  ],
+                  "ferrures comparées": [
+                    19,
+                    13
+                  ]
+                }
+              },
+              {
+                "numero": 14,
+                "nom": "JOUR DE FETE",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 3,
+                "rang_pmu": 12,
+                "ecart_score_au_3e": 0.0,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {}
+              },
+              {
+                "numero": 15,
+                "nom": "HELIOS SI",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 14,
+                "rang_pmu": 2,
+                "ecart_score_au_3e": -1.8228,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    0.2927,
+                    4.2579
+                  ],
+                  "score de forme Geny": [
+                    1.1942,
+                    2.0987
+                  ],
+                  "sorties à distance proche": [
+                    10,
+                    7
+                  ]
+                }
+              },
+              {
+                "numero": 11,
+                "nom": "KHAL'S FELLA",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 10,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -1.154,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": "PMU+GENY_CONTEXTUEL",
+                "indices_vs_troisieme": {
+                  "score de forme PMU": [
+                    1.5263,
+                    4.2579
+                  ],
+                  "score de forme Geny": [
+                    1.6208,
+                    2.0987
+                  ],
+                  "sorties Geny exploitables": [
+                    5,
+                    13
+                  ],
+                  "sorties à distance proche": [
+                    4,
+                    7
+                  ],
+                  "ferrures comparées": [
+                    5,
+                    13
+                  ]
+                }
+              }
+            ],
+            "rejeu_distance_v1": {
+              "top3": [
+                7,
+                6,
+                8
+              ],
+              "hits": 1,
+              "delta": 0
+            }
+          }
+        },
+        "H2_ml": {
+          "hits_top3": 1,
+          "sha256": "85c3317b63cee2abb33caab89f2d8bb2982ab7179e19815d03a86a3776a7d03c",
+          "numeros": [
+            14,
+            7,
+            8
+          ],
+          "calcul_utc": "2026-12-19T09:47:44.578958+00:00",
+          "statut_modele": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
+          "diagnostic": {
+            "troisieme": 8,
+            "ecarts": [
+              {
+                "numero": 14,
+                "nom": "JOUR DE FETE",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 1,
+                "rang_pmu": 12,
+                "ecart_score_au_3e": 0.20647,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    1.16667,
+                    1.0
+                  ],
+                  "forme PMU": [
+                    4.2579,
+                    3.2927
+                  ],
+                  "forme avec cette ferrure": [
+                    2.0987,
+                    2.4049
+                  ],
+                  "taux podium à la distance": [
+                    0.33333,
+                    0.4375
+                  ]
+                }
+              },
+              {
+                "numero": 8,
+                "nom": "INSTINCT SAINT BAR",
+                "type": "SELECTION_HORS_PODIUM",
+                "rang_modele": 3,
+                "rang_pmu": 11,
+                "ecart_score_au_3e": 0.0,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {}
+              },
+              {
+                "numero": 15,
+                "nom": "HELIOS SI",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 14,
+                "rang_pmu": 2,
+                "ecart_score_au_3e": -0.25037,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    0.0,
+                    1.0
+                  ],
+                  "forme PMU": [
+                    0.2927,
+                    3.2927
+                  ],
+                  "forme avec cette ferrure": [
+                    1.1942,
+                    2.4049
+                  ],
+                  "taux podium à la distance": [
+                    0.19048,
+                    0.4375
+                  ]
+                }
+              },
+              {
+                "numero": 11,
+                "nom": "KHAL'S FELLA",
+                "type": "PODIUM_MANQUE",
+                "rang_modele": 5,
+                "rang_pmu": 3,
+                "ecart_score_au_3e": -0.0396,
+                "incident_pmu": null,
+                "participation_pmu": "PARTANT",
+                "source_forme": null,
+                "indices_vs_troisieme": {
+                  "forme Geny comparable": [
+                    0.5,
+                    1.0
+                  ],
+                  "forme PMU": [
+                    1.5263,
+                    3.2927
+                  ],
+                  "forme avec cette ferrure": [
+                    1.6208,
+                    2.4049
+                  ],
+                  "taux podium à la distance": [
+                    0.22222,
+                    0.4375
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "rejets": {}
+    }
+  },
+  "performances": {
+    "H4_direct": {
+      "courses": 1,
+      "moyenne_sur_3": 1.0,
+      "exact_3_sur_3": 0
+    },
+    "H4_ml": {
+      "courses": 1,
+      "moyenne_sur_3": 1.0,
+      "exact_3_sur_3": 0
+    },
+    "H3_direct": {
+      "courses": 1,
+      "moyenne_sur_3": 1.0,
+      "exact_3_sur_3": 0
+    },
+    "H3_ml": {
+      "courses": 1,
+      "moyenne_sur_3": 1.0,
+      "exact_3_sur_3": 0
+    },
+    "H2_direct": {
+      "courses": 1,
+      "moyenne_sur_3": 1.0,
+      "exact_3_sur_3": 0
+    },
+    "H2_ml": {
+      "courses": 1,
+      "moyenne_sur_3": 1.0,
+      "exact_3_sur_3": 0
+    }
+  }
+}
