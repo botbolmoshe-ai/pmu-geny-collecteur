@@ -112436,17 +112436,17 @@
       ],
       "numero": "2",
       "engagement": "2026-11-18_R1C1",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "ferrures_manquantes": 0,
       "engagement_prioritaire": "2026-12-06_R1C4",
-      "collecte": "A_REPRENDRE",
-      "motif_actualisation": "HISTORIQUE_ABSENT_PARTIEL_OU_NON_DATE",
+      "collecte": "COMPLET",
+      "motif_actualisation": "",
       "annee_naissance_pmu": 2018,
       "rapprochement_geny": "NOM_EXACT_UNIQUE",
       "course_url": "https://www.geny.com/course/1698926/partants-pronostics",
       "recherche_geny_par_nom": false,
       "course_geny_deja_lue": false,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "erreur": "",
       "id": "2690544",
       "geny": {
         "id": "2690544",
@@ -112458,25 +112458,21 @@
       },
       "preuve_identite": "LIENS_COURSE_GENY",
       "lecture_incidents_v2": true,
-      "dernier_echec_collecte": {
-        "utc": "2026-12-19T21:02:01.439122+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:86/88"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 88,
-        "nombre_extrait": 86,
-        "diagnostic": "resultats/incremental/contexte_151182c8c70eb4e7dcadde69/1797714120204900562/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "2d418e37c11e5cee102b73c8ebcfd5328fde946671aa1184aa2798fb84122d26",
-          "capture_utc": "2026-12-19T21:02:01.305589+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE",
-        "course_url_essayee": "https://www.geny.com/course/1698926/partants-pronostics"
+      "partant_course_passee": true,
+      "historique_complet_au_utc": "2026-12-19T23:05:58.190129+00:00",
+      "derniere_verification_utc": "2026-12-19T23:05:58.190129+00:00",
+      "prochaine_verification_utc": "2026-12-20T23:05:58.190129+00:00",
+      "nombre_performances": 86,
+      "nombre_annonce_geny": 88,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-19T21:02:01.305589+00:00",
+        "empreinte": "2d418e37c11e5cee102b73c8ebcfd5328fde946671aa1184aa2798fb84122d26",
+        "ecart": 2,
+        "origine": "RATTRAPAGE_GLOBAL",
+        "mode": "ECART_RESIDUEL"
       },
-      "partant_course_passee": true
+      "derniere_performance_date": "2026-12-06",
+      "format_structure_geny": true
     },
     "contexte:b88b3ba96df1429656246290": {
       "nom": "LIGHT MY FIRE",
@@ -128203,23 +128199,23 @@
     "travaux_distincts_restants": 6,
     "historiques_ferrures_a_completer": 2,
     "carrieres_distinctes_a_completer": 4,
-    "identifiants_sans_carriere_complete": 3,
+    "identifiants_sans_carriere_complete": 2,
     "contextes_distincts_sans_identifiant": 1,
     "noms_distincts_sans_identifiant": 1,
     "identifiants_geny_distincts": 1904,
     "identites_non_resolues": 2,
     "liens_a_resoudre": 0,
     "identites_a_verifier": 0,
-    "synchronisations_en_attente": 0,
+    "synchronisations_en_attente": 1,
     "ajouts_confirmes": 30984,
     "tentatives_collecte": 3,
-    "captures_validees": 1,
+    "captures_validees": 2,
     "captures_partielles": 0,
-    "collectes_rejetees": 2
+    "collectes_rejetees": 1
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-19T23:02:24.983946+00:00",
-  "maj_utc": "2026-12-19T23:05:54.519422+00:00",
+  "maj_utc": "2026-12-19T23:05:58.346557+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -130347,25 +130343,25 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-19T23:02:24.983946+00:00",
-    "controle_utc": "2026-12-19T23:05:54.519422+00:00",
+    "controle_utc": "2026-12-19T23:05:58.346557+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 1,
+    "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 149.45,
     "captures_incompletes_rejetees": 0,
-    "captures_avec_reserve": 1,
+    "captures_avec_reserve": 2,
     "chevaux_confirmes_sheets": 1,
     "performances_ajoutees_et_confirmees_sheets": 30,
-    "requetes_http_geny": 3,
+    "requetes_http_geny": 4,
     "requetes_geny_par_ressource": {
-      "document": 3
+      "document": 4
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 127.17,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 2.49,
+    "duree_acces_geny_secondes": 3.54,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 17.18,
-    "carrieres_publiees_par_heure_cycle": 17.18,
+    "carrieres_validees_par_heure_cycle": 33.75,
+    "carrieres_publiees_par_heure_cycle": 16.87,
     "refus_geny": {
       "403": 0,
       "429": 0
@@ -130377,7 +130373,7 @@
     "chevaux_differes_sans_lien_geny": 0,
     "prochain_acces_geny_utc": null
   },
-  "derniere_acquisition_validee_utc": "2026-12-19T23:04:54.353515+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-19T23:05:58.190129+00:00",
   "essais_carrieres_nuit": {
     "nuit": "2026-12-19",
     "identifiants": {
