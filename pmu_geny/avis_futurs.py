@@ -10,7 +10,8 @@ import time
 from . import avis_geny, collecte_zeturf, geny_public
 from .cadence_geny import journaliser_refus
 from .echeances_production import (
-    AVIS_GENY_ETAT, PARIS, PAUSE_GLOBALE_GENY, instant, inventaire_pmu, lire, pause_geny_active, sauver,
+    AVIS_GENY_ETAT, PARIS, PAUSE_GLOBALE_GENY, STATUTS_PUBLIES, identite_course,
+    instant, inventaire_pmu, lire, pause_geny_active, sauver,
 )
 from .garde_avis import avant_depart
 from .liaison_chevaux_v22 import nom_geny_concordant
@@ -20,16 +21,34 @@ from .repertoires_geny import hippodrome_geny
 ETAT = AVIS_GENY_ETAT
 
 
+def h2_certifie(cache, course, now):
+    """Le dernier calcul publié clôt les avis pour cette identité de course."""
+    identite = identite_course(course)
+    if not identite:
+        return False
+    h2 = lire(cache / 'jalons' / f"{course['date']}_{course['code']}.json").get('H2', {})
+    publication = instant(h2.get('publication_utc'))
+    if h2.get('statut') not in STATUTS_PUBLIES or not publication or publication > now:
+        return False
+    versions = h2.get('versions', {})
+    return all(
+        versions.get(kind, {}).get('programme_pmu', {}).get('identite') == identite
+        for kind in ('direct', 'ml')
+    )
+
+
 def programme(cache, now):
     jour = now.astimezone(PARIS).date().isoformat()
     doc = lire(cache / 'sources_pmu' / f'programme_{jour}.json')
     courses = {c['code']: c for c in [*inventaire_pmu(doc), *doc.get('programme', [])]}
     for c in sorted(courses.values(), key=lambda c: c.get('depart') or ''):
+        c = dict(c, date=jour)
         depart = instant(c.get('depart'))
         if (depart and now < depart <= now + timedelta(hours=3)
-                and depart.astimezone(PARIS).date().isoformat() == jour and avant_depart(cache, dict(c, date=jour), now)
-                and c.get('discipline') in ('TROT_MONTE', 'TROT_ATTELE')):
-            yield dict(c, date=jour)
+                and depart.astimezone(PARIS).date().isoformat() == jour and avant_depart(cache, c, now)
+                and c.get('discipline') in ('TROT_MONTE', 'TROT_ATTELE')
+                and not h2_certifie(cache, c, now)):
+            yield c
 
 
 def route_collective(course, ident):
