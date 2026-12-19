@@ -109234,7 +109234,6 @@
       "preuve_identite": "LIENS_COURSE_GENY",
       "erreur": "",
       "lecture_incidents_v2": true,
-      "partant_course_passee": true,
       "historique_complet_au_utc": "2026-12-19T23:04:54.353515+00:00",
       "derniere_verification_utc": "2026-12-19T23:04:54.353515+00:00",
       "prochaine_verification_utc": "2026-12-20T23:04:54.353515+00:00",
@@ -109273,7 +109272,8 @@
       },
       "sync_utc": "2026-12-19T23:05:33.335458+00:00",
       "rattrapage_complet_au_utc": "2026-12-19T23:04:54.353515+00:00",
-      "ajouts_confirmes": 30
+      "ajouts_confirmes": 30,
+      "partant_course_passee": true
     },
     "contexte:4d05da78095ab2a687bb146c": {
       "nom": "LORD MIL",
@@ -112458,7 +112458,6 @@
       },
       "preuve_identite": "LIENS_COURSE_GENY",
       "lecture_incidents_v2": true,
-      "partant_course_passee": true,
       "historique_complet_au_utc": "2026-12-19T23:05:58.190129+00:00",
       "derniere_verification_utc": "2026-12-19T23:05:58.190129+00:00",
       "prochaine_verification_utc": "2026-12-20T23:05:58.190129+00:00",
@@ -112497,7 +112496,8 @@
       },
       "sync_utc": "2026-12-19T23:06:34.908936+00:00",
       "rattrapage_complet_au_utc": "2026-12-19T23:05:58.190129+00:00",
-      "ajouts_confirmes": 86
+      "ajouts_confirmes": 86,
+      "partant_course_passee": true
     },
     "contexte:b88b3ba96df1429656246290": {
       "nom": "LIGHT MY FIRE",
@@ -128214,7 +128214,7 @@
       "autre_contexte_meme_nom": "2812241"
     }
   },
-  "sync_kpi": "A_REPRENDRE",
+  "sync_kpi": "OK",
   "lignes_historique_initiales": 15484,
   "bilan": {
     "cibles_inventoriees": 2584,
@@ -128240,11 +128240,11 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-19T23:02:24.983946+00:00",
-  "maj_utc": "2026-12-19T23:06:34.927885+00:00",
+  "maj_utc": "2026-12-19T23:07:31.962052+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
-      "indicateurs_actualises": 0,
-      "indicateurs_verifies": 81
+      "indicateurs_actualises": 71,
+      "indicateurs_verifies": 71
     }
   },
   "dernier_controle_inventaire": {
@@ -128548,12 +128548,12 @@
     "participations_a_confirmer": 0,
     "bilan": {
       "ABSENT_DE_LA_FILE": 3727,
-      "A_REPRENDRE": 3,
-      "COMPLET": 1858,
+      "A_REPRENDRE": 1,
+      "COMPLET": 1860,
       "FERRURES_A_COMPLETER": 2
     },
     "noms_distincts": 5590,
-    "controle_utc": "2026-12-19T23:02:24.983946+00:00"
+    "controle_utc": "2026-12-19T23:06:37.563382+00:00"
   },
   "cles_initiales": [
     "1717076",
@@ -130346,12 +130346,12 @@
   ],
   "collecte_tentee_utc": "2026-12-19T23:05:54.489284+00:00",
   "dernier_creneau_reserve_utc": "2026-11-19T20:07:22.244110+00:00",
-  "controle_ordonnancement_utc": "2026-12-19T21:04:15.103964+00:00",
-  "sync_kpi_utc": "2026-12-19T21:05:31.520738+00:00",
+  "controle_ordonnancement_utc": "2026-12-19T23:06:37.563373+00:00",
+  "sync_kpi_utc": "2026-12-19T23:07:31.960443+00:00",
   "causes_contextes_sans_geny": {
     "NOM_AMBIGU": 1
   },
-  "motif_ordonnancement": "TERMINE_PASSAGE",
+  "motif_ordonnancement": "IDENTITE_GENY_SANS_LIEN_AUTORISE",
   "dernier_controle_nocturne": {
     "utc": "2026-12-19T04:41:08.807400+00:00",
     "creneau": 998697,
@@ -130368,7 +130368,7 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-19T23:02:24.983946+00:00",
-    "controle_utc": "2026-12-19T23:06:34.927885+00:00",
+    "controle_utc": "2026-12-19T23:07:31.962052+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 149.45,
@@ -130385,8 +130385,8 @@
     "intervalle_inter_chevaux_secondes": 60,
     "duree_acces_geny_secondes": 3.54,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 28.81,
-    "carrieres_publiees_par_heure_cycle": 28.81,
+    "carrieres_validees_par_heure_cycle": 23.45,
+    "carrieres_publiees_par_heure_cycle": 23.45,
     "refus_geny": {
       "403": 0,
       "429": 0
@@ -130405,5 +130405,6 @@
       "2907573": 2,
       "2907571": 2
     }
-  }
+  },
+  "motif_fin_passage": "IDENTITE_GENY_SANS_LIEN_AUTORISE"
 }
