@@ -10,8 +10,9 @@ import time
 from . import avis_geny, collecte_zeturf, geny_public
 from .cadence_geny import journaliser_refus
 from .echeances_production import (
-    AVIS_GENY_ETAT, PARIS, PAUSE_GLOBALE_GENY, STATUTS_PUBLIES, identite_course,
-    instant, inventaire_pmu, lire, pause_geny_active, sauver,
+    AVIS_GENY_ETAT, PARIS, PAUSE_GLOBALE_GENY, PHASES, STATUTS_PUBLIES,
+    echeances_en_fenetre, identite_course, instant, inventaire_pmu, lire,
+    pause_geny_active, sauver, selection_predictive,
 )
 from .garde_avis import avant_depart
 from .liaison_chevaux_v22 import nom_geny_concordant
@@ -41,10 +42,20 @@ def programme(cache, now):
     jour = now.astimezone(PARIS).date().isoformat()
     doc = lire(cache / 'sources_pmu' / f'programme_{jour}.json')
     courses = {c['code']: c for c in [*inventaire_pmu(doc), *doc.get('programme', [])]}
+    # Les deux modèles calculent à H−2 de la première course retenue.
+    # Ouvrir aussi les autres courses retenues au passage de préparation H−3.
+    retenues = selection_predictive(doc)
+    reference = instant(lire(cache / 'jalons/jours' / f'{jour}.json').get('reference_utc'))
+    if reference is None:
+        reference = min((d for c in retenues.values() if (d := instant(c.get('depart')))
+                         and d.astimezone(PARIS).date().isoformat() == jour), default=None)
+    h2 = echeances_en_fenetre(reference).get('H2') if reference else None
+    preparation = bool(h2 and h2 - (PHASES['H3'] - PHASES['H2']) <= now < h2)
     for c in sorted(courses.values(), key=lambda c: c.get('depart') or ''):
         c = dict(c, date=jour)
         depart = instant(c.get('depart'))
-        if (depart and now < depart <= now + timedelta(hours=3)
+        if (depart and now < depart
+                and (depart <= now + PHASES['H3'] or (preparation and c['code'] in retenues))
                 and depart.astimezone(PARIS).date().isoformat() == jour and avant_depart(cache, c, now)
                 and c.get('discipline') in ('TROT_MONTE', 'TROT_ATTELE')
                 and not h2_certifie(cache, c, now)):

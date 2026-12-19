@@ -40,3 +40,31 @@ class AvisApresH2Tests(unittest.TestCase):
         sauver(dossier / 'jalons/2026-12-19_R1C1.json', {'H3': preuve})
         self.assertEqual([c['code'] for c in avis_futurs.programme(dossier, now)],
                          ['R1C1'] if bloque else ['R2C5', 'R1C1'])
+
+
+    def test_preparation_du_h2_commun_ouvre_les_courses_retenues_plus_tardives(self):
+        day = '2026-12-19'
+        cagnes = dict(date=day, code='R2C5', hippodrome='CAGNES/MER',
+                      nom='PRIX OURASI', discipline='TROT_ATTELE', distance_m=2925,
+                      allocation_eur=50000, depart=f'{day}T12:47:00+01:00')
+        tardive = dict(cagnes, code='R1C9', hippodrome='VINCENNES',
+                       nom='PRIX TARDIF', depart=f'{day}T18:14:00+01:00')
+        hors_prevision = dict(tardive, code='R1C10', top3_attendu=False)
+        with TemporaryDirectory() as dossier, patch.object(avis_futurs, 'avant_depart', return_value=True):
+            cache = Path(dossier)
+            sauver(cache / 'sources_pmu' / f'programme_{day}.json',
+                   {'programme': [cagnes, tardive],
+                    'inventaire_reunions': [cagnes, tardive, hors_prevision]})
+
+            def courses_a(heure):
+                now = datetime.fromisoformat(f'{day}T{heure}:00+01:00')
+                return [c['code'] for c in avis_futurs.programme(cache, now)]
+
+            self.assertEqual(courses_a('09:46'), [])
+            self.assertEqual(courses_a('09:47'), ['R2C5', 'R1C9'])
+            self.assertEqual(courses_a('10:46'), ['R2C5', 'R1C9'])
+            self.assertEqual(courses_a('10:47'), ['R2C5'])
+            sauver(cache / 'jalons/jours' / f'{day}.json',
+                   {'reference_utc': f'{day}T12:50:00+01:00'})
+            self.assertEqual(courses_a('09:49'), ['R2C5'])
+            self.assertEqual(courses_a('09:50'), ['R2C5', 'R1C9'])
