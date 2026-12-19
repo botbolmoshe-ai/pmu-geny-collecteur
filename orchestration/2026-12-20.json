@@ -213,32 +213,65 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-19T08:16:40.022159+00:00",
+  "dernier_controle_pmu": "2026-12-19T09:01:51.851942+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-20",
-    "horodatage_utc": "2026-12-19T08:16:40.022159+00:00",
+    "horodatage_utc": "2026-12-19T09:01:51.851942+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/20122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 9,
-    "reunions_recues": 6,
+    "reunions_recues": 8,
     "reunions_francaises": 3,
     "reunions_pays_inconnu": 0,
-    "reunions_etrangeres": 3,
-    "courses_recues": 48,
+    "reunions_etrangeres": 5,
+    "courses_recues": 55,
     "exclusions": {
-      "pays_etranger": 3,
+      "pays_etranger": 5,
       "metier_hors_perimetre_vincennes_40k": 8,
       "metier_hors_trot": 8
     },
     "pays_observes": {
       "FRA": 3,
+      "HKG": 1,
       "DEU": 1,
       "ARG": 1,
+      "AUS": 1,
       "URY": 1
     },
     "exemples_reunions": [
       {
         "pays": "FRA",
+        "champs_reunion": [
+          "audience",
+          "cached",
+          "cagnottes",
+          "courses",
+          "dateReunion",
+          "derniereReunion",
+          "disciplinesMere",
+          "hippodrome",
+          "meteo",
+          "nature",
+          "numExterne",
+          "numOfficiel",
+          "numOfficielReunionPrecedente",
+          "numOfficielReunionSuivante",
+          "offresInternet",
+          "parisEvenement",
+          "pays",
+          "prochaineCourse",
+          "specialites",
+          "statut",
+          "timezoneOffset"
+        ],
+        "champs_hippodrome": [
+          "code",
+          "libelleCourt",
+          "libelleLong"
+        ]
+      },
+      {
+        "pays": "HKG",
         "champs_reunion": [
           "audience",
           "cached",
@@ -352,37 +385,6 @@
           "pays",
           "prochaineCourse",
           "regionHippique",
-          "specialites",
-          "statut",
-          "timezoneOffset"
-        ],
-        "champs_hippodrome": [
-          "code",
-          "libelleCourt",
-          "libelleLong"
-        ]
-      },
-      {
-        "pays": "ARG",
-        "champs_reunion": [
-          "audience",
-          "cached",
-          "cagnottes",
-          "courses",
-          "dateReunion",
-          "derniereReunion",
-          "disciplinesMere",
-          "hippodrome",
-          "meteo",
-          "nature",
-          "numExterne",
-          "numOfficiel",
-          "numOfficielReunionPrecedente",
-          "numOfficielReunionSuivante",
-          "offresInternet",
-          "parisEvenement",
-          "pays",
-          "prochaineCourse",
           "specialites",
           "statut",
           "timezoneOffset"
