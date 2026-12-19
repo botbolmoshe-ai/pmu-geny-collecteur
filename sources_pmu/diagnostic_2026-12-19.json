@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "horodatage_utc": "2026-12-19T17:16:05.590019+00:00",
+  "horodatage_utc": "2026-12-19T17:48:53.585925+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/19122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 10,
@@ -904,9 +904,13 @@
       "date": "2026-12-19",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-19T18:14:00+01:00",
-      "statut_pmu": "DEPART_CONFIRME",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        10,
+        9,
+        8
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 46000,
@@ -1353,16 +1357,20 @@
       "date": "2026-12-19",
       "hippodrome": "HIPPODROME DE LYON LA SOIE",
       "depart": "2026-12-19T18:30:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        1,
+        2,
+        4
+      ]
     },
     {
       "code": "R4C6",
       "date": "2026-12-19",
       "hippodrome": "HIPPODROME DE LYON LA SOIE",
       "depart": "2026-12-19T19:02:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -1924,13 +1932,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE CAUMONT",
       "depart": "2026-12-19T18:14:00+01:00",
-      "statut_pmu": "DEPART_CONFIRME",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 13,
       "num_reunion": 1,
       "num_course": 9,
       "distance_m": 2700,
       "discipline": "TROT_ATTELE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        10,
+        9,
+        8
+      ],
       "parametres_pmu": {
         "distance": 2700,
         "discipline": "ATTELE",
@@ -1977,5 +1989,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
