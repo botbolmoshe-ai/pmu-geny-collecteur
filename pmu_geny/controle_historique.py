@@ -45,7 +45,7 @@ def arrivee_isolee_passee(ecart, stamp, rows):
     return depart < stamp
 
 
-def preuve_ecart_unitaire(doc, *, diagnostic=None, autoriser_deux=False):
+def preuve_ecart_unitaire(doc, *, diagnostic=None, autoriser_deux=False, residuel=False):
     """Empreinte des sorties lues et des écarts, sans créer de performance."""
     def refuser(*motifs):
         if diagnostic is not None:
@@ -60,33 +60,40 @@ def preuve_ecart_unitaire(doc, *, diagnostic=None, autoriser_deux=False):
     if type(expected) is not int or type(extracted) is not int or extracted < 1:
         return refuser('ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS')
     manque = expected - extracted
-    if manque != 1 and not (autoriser_deux and manque == 2):
+    if manque != 1 and not ((autoriser_deux or residuel) and manque == 2):
         return refuser('ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS')
     if (not ident.isdecimal() or not date_capture(stamp)
             or not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows)
             or not isinstance(ecarts, list) or len(ecarts) > manque):
         return refuser('DOCUMENT_DE_PREUVE_INCOMPLET')
-    if manque == 2:
-        # Deux trous ne sont acceptables que s'ils correspondent à deux
-        # courses passées distinctes et identifiées, absentes des lignes lues.
-        if len(ecarts) != 2 or not all(
-            isinstance(e, dict) and arrivee_isolee_passee(e, date_capture(stamp), rows) for e in ecarts
-        ) or len({str(e['course_geny']) for e in ecarts}) != 2:
-            return refuser('DEUX_ECARTS_NON_DOCUMENTES')
-        ecarts = sorted(ecarts, key=lambda e: str(e['course_geny']))
-    for ecart in ecarts:
-        motif = ecart.get('motif') if isinstance(ecart, dict) else None
-        if motif == 'DISTANCE_NON_VERIFIEE' and manque == 1:
-            # La sortie est identifiée mais reste exclue des données sportives.
-            # Deux captures indépendantes et identiques restent obligatoires.
-            rang = str(ecart.get('rang') or '')
-            if (not ecart.get('incident') and rang.isdecimal() and int(rang) > 0
-                    and arrivee_isolee_passee(ecart, date_capture(stamp), rows)):
-                continue
-        if motif not in {'INCIDENT_A_VERIFIER', 'SANS_RANG_NI_INCIDENT'} and not (
-            motif == 'ARRIVEE_NON_VERIFIEE' and arrivee_isolee_passee(ecart, date_capture(stamp), rows)
-        ):
-            return refuser(f'LIGNE_ISOLEE:{motif or "MOTIF_ABSENT"}')
+    if residuel:
+        # Ces lignes ne seront jamais publiées : elles ne servent qu'à
+        # constater le même écart sur deux lectures indépendantes.
+        if not all(isinstance(e, dict) for e in ecarts):
+            return refuser('DOCUMENT_DE_PREUVE_INCOMPLET')
+        ecarts = sorted(ecarts, key=lambda e: json.dumps(e, sort_keys=True))
+    else:
+        if manque == 2:
+            # Deux trous ne sont acceptables que s'ils correspondent à deux
+            # courses passées distinctes et identifiées, absentes des lignes lues.
+            if len(ecarts) != 2 or not all(
+                isinstance(e, dict) and arrivee_isolee_passee(e, date_capture(stamp), rows) for e in ecarts
+            ) or len({str(e['course_geny']) for e in ecarts}) != 2:
+                return refuser('DEUX_ECARTS_NON_DOCUMENTES')
+            ecarts = sorted(ecarts, key=lambda e: str(e['course_geny']))
+        for ecart in ecarts:
+            motif = ecart.get('motif') if isinstance(ecart, dict) else None
+            if motif == 'DISTANCE_NON_VERIFIEE' and manque == 1:
+                # La sortie est identifiée mais reste exclue des données sportives.
+                # Deux captures indépendantes et identiques restent obligatoires.
+                rang = str(ecart.get('rang') or '')
+                if (not ecart.get('incident') and rang.isdecimal() and int(rang) > 0
+                        and arrivee_isolee_passee(ecart, date_capture(stamp), rows)):
+                    continue
+            if motif not in {'INCIDENT_A_VERIFIER', 'SANS_RANG_NI_INCIDENT'} and not (
+                motif == 'ARRIVEE_NON_VERIFIEE' and arrivee_isolee_passee(ecart, date_capture(stamp), rows)
+            ):
+                return refuser(f'LIGNE_ISOLEE:{motif or "MOTIF_ABSENT"}')
     statut, motifs = classifier({'nombre_annonce_geny': extracted, 'nombre_extrait': extracted, 'performances': rows})
     if statut != 'COMPLET':
         return refuser('LIGNES_LUES_NON_VALIDES', *motifs)
@@ -105,7 +112,10 @@ def preuve_tolerance_valide(doc):
     deux = tolerance.get('ecart') == 2 and tolerance.get('origine') in {
         'RATTRAPAGE_GLOBAL', 'COLLECTE_INCREMENTALE_PRODUCTION',
     }
-    courante = preuve_ecart_unitaire(doc, autoriser_deux=deux)
+    residuel = tolerance.get('mode') == 'ECART_RESIDUEL' and tolerance.get('origine') in {
+        'RATTRAPAGE_GLOBAL', 'COLLECTE_INCREMENTALE_PRODUCTION',
+    }
+    courante = preuve_ecart_unitaire(doc, autoriser_deux=deux, residuel=residuel)
     return bool(premiere and courante and courante['empreinte'] == tolerance.get('empreinte')
                 and premiere < date_capture(courante['capture_utc']))
 
