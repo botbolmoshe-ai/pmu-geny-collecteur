@@ -621,6 +621,9 @@ def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante, stock
         return differe('CAPTURE_ABSENTE')
     diagnostic = []
     preuve = preuve_ecart_unitaire(doc, diagnostic=diagnostic, autoriser_deux=stock_w03 or partant_w02)
+    residuel = not preuve and (stock_w03 or partant_w02)
+    if residuel:
+        preuve = preuve_ecart_unitaire(doc, residuel=True)
     if not preuve:
         return differe(', '.join(diagnostic) or 'PREUVE_INVALIDE')
     if str(doc.get('identifiant_cheval')) != ident or (horse.get('id') and horse['id'] != ident):
@@ -638,9 +641,12 @@ def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante, stock
     doc['tolerance_ecart_unitaire'] = {
         'premiere_capture_utc': premiere.get('capture_utc'), 'empreinte': preuve['empreinte'],
     }
-    if doc['nombre_annonce_geny'] - doc['nombre_extrait'] == 2:
+    ecart = doc['nombre_annonce_geny'] - doc['nombre_extrait']
+    if ecart == 2 or residuel:
         doc['tolerance_ecart_unitaire'].update(
-            ecart=2, origine='RATTRAPAGE_GLOBAL' if stock_w03 else 'COLLECTE_INCREMENTALE_PRODUCTION')
+            ecart=ecart, origine='RATTRAPAGE_GLOBAL' if stock_w03 else 'COLLECTE_INCREMENTALE_PRODUCTION')
+    if residuel:
+        doc['tolerance_ecart_unitaire']['mode'] = 'ECART_RESIDUEL'
     if not preuve_tolerance_valide(doc):
         return differe('SECONDE_CAPTURE_NON_POSTERIEURE_OU_PREUVE_INVALIDE', premiere)
     doc.update(statut='COMPLET', complet=True)
