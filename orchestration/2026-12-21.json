@@ -27,32 +27,65 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
+    "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "diagnostic_pmu": {
     "date": "2026-12-21",
-    "horodatage_utc": "2026-12-19T09:01:52.956786+00:00",
+    "horodatage_utc": "2026-12-19T09:52:51.378855+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/21122026",
     "statut": "ZERO_COURSE_A_DIAGNOSTIQUER",
     "courses_retenues": 0,
-    "reunions_recues": 5,
+    "reunions_recues": 6,
     "reunions_francaises": 3,
     "reunions_pays_inconnu": 0,
-    "reunions_etrangeres": 2,
-    "courses_recues": 41,
+    "reunions_etrangeres": 3,
+    "courses_recues": 46,
     "exclusions": {
       "metier_hors_trot": 9,
-      "metier_hors_perimetre_vincennes_40k": 16,
-      "pays_etranger": 2
+      "pays_etranger": 3,
+      "metier_hors_perimetre_vincennes_40k": 16
     },
     "pays_observes": {
       "FRA": 3,
+      "MAR": 1,
       "CHL": 1,
       "ARG": 1
     },
     "exemples_reunions": [
       {
         "pays": "FRA",
+        "champs_reunion": [
+          "audience",
+          "cached",
+          "cagnottes",
+          "courses",
+          "dateReunion",
+          "derniereReunion",
+          "disciplinesMere",
+          "hippodrome",
+          "meteo",
+          "nature",
+          "numExterne",
+          "numOfficiel",
+          "numOfficielReunionPrecedente",
+          "numOfficielReunionSuivante",
+          "offresInternet",
+          "parisEvenement",
+          "pays",
+          "prochaineCourse",
+          "specialites",
+          "statut",
+          "timezoneOffset"
+        ],
+        "champs_hippodrome": [
+          "code",
+          "libelleCourt",
+          "libelleLong"
+        ]
+      },
+      {
+        "pays": "MAR",
         "champs_reunion": [
           "audience",
           "cached",
@@ -147,37 +180,6 @@
       },
       {
         "pays": "CHL",
-        "champs_reunion": [
-          "audience",
-          "cached",
-          "cagnottes",
-          "courses",
-          "dateReunion",
-          "derniereReunion",
-          "disciplinesMere",
-          "hippodrome",
-          "meteo",
-          "nature",
-          "numExterne",
-          "numOfficiel",
-          "numOfficielReunionPrecedente",
-          "numOfficielReunionSuivante",
-          "offresInternet",
-          "parisEvenement",
-          "pays",
-          "prochaineCourse",
-          "specialites",
-          "statut",
-          "timezoneOffset"
-        ],
-        "champs_hippodrome": [
-          "code",
-          "libelleCourt",
-          "libelleLong"
-        ]
-      },
-      {
-        "pays": "ARG",
         "champs_reunion": [
           "audience",
           "cached",
@@ -1037,7 +1039,7 @@
   },
   "incidents_preparation": {
     "2026-12-21_PROGRAMME|Programme PMU": {
-      "utc": "2026-12-19T09:01:53.525326+00:00",
+      "utc": "2026-12-19T09:52:52.024865+00:00",
       "course": "2026-12-21_PROGRAMME",
       "etape": "Programme PMU",
       "motif": "AUCUNE_COURSE_RETENUE",
@@ -1046,5 +1048,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-19T09:01:52.956786+00:00"
+  "dernier_controle_pmu": "2026-12-19T09:52:51.378855+00:00"
 }
