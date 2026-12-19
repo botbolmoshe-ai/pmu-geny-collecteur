@@ -73081,7 +73081,7 @@
       "geny": {
         "id": "2793720",
         "nom": "Louve de Bais",
-        "url_geny": "https://www.geny.com/cheval/2793720-louve-de-bais/course/1700109",
+        "url_geny": "https://www.geny.com/cheval/2793720-louve-de-bais",
         "preuve": "LIENS_COURSE_GENY",
         "nationalite_geny": null,
         "nom_pmu": "LOUVE DE BAIS"
@@ -73096,7 +73096,27 @@
       "derniere_course_officielle_utc": "2026-11-26T15:15:00+00:00",
       "id_pmu": "LOUVE DE BAIS-TOPAZE DE GOURNAY-UNICLOVE",
       "premier_depart_reunion_utc": "2026-12-22T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-19T11:40:22.814519+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:28/29"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 29,
+        "nombre_extrait": 28,
+        "diagnostic": "resultats/incremental/2793720/1797680421845898269/resultat.json",
+        "preuve_ecart_unitaire": {
+          "empreinte": "dad36b5b68335037680bc0fa351c5995b89c17ef4f6d80b7eda50fed5f515c07",
+          "capture_utc": "2026-12-19T11:40:22.747673+00:00"
+        },
+        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE",
+        "course_url_essayee": "https://www.geny.com/course/1700109/partants-pronostics"
+      }
     },
     "2793724": {
       "nom": "LOLLIPOP D'UNEVIE",
@@ -284283,13 +284303,13 @@
     }
   },
   "passage_utc": "2026-12-19T11:36:07.129867+00:00",
-  "maj_utc": "2026-12-19T11:40:18.219251+00:00",
+  "maj_utc": "2026-12-19T11:40:22.862410+00:00",
   "bilan": {
     "chevaux_suivis": 6904,
     "tentatives_collecte": 3,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 2,
+    "captures_incompletes_rejetees": 3,
     "collectes_rejetees": 2,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5445
@@ -285667,24 +285687,24 @@
   "sync_kpi_utc": "2026-12-19T11:09:01.639965+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-19T11:36:07.129867+00:00",
-    "controle_utc": "2026-12-19T11:40:18.219251+00:00",
+    "controle_utc": "2026-12-19T11:40:22.862410+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 191.07,
-    "captures_incompletes_rejetees": 2,
+    "captures_incompletes_rejetees": 3,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 3,
+    "requetes_http_geny": 4,
     "requetes_geny_par_ressource": {
-      "document": 3
+      "document": 4
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 206.84,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 2.72,
+    "duree_acces_geny_secondes": 3.69,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 14.34,
+    "carrieres_validees_par_heure_cycle": 14.08,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
