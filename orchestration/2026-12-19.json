@@ -80,7 +80,7 @@
       "identifiant_geny": null,
       "etat": "GENY_NON_ASSOCIE",
       "tentative_anticipation_utc": "2026-12-18T18:46:26.820464+00:00",
-      "depart": "2026-12-19T14:33:00+01:00",
+      "depart": "2026-12-19T14:37:00+01:00",
       "nom": "PRIX DE GISORS",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nombre_declares": 16,
@@ -98,7 +98,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C4": {
@@ -123,7 +123,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C5": {
@@ -148,7 +148,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C6": {
@@ -173,7 +173,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C7": {
@@ -198,7 +198,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C8": {
@@ -223,7 +223,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C9": {
@@ -248,7 +248,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     }
   },
@@ -285,7 +285,7 @@
   ],
   "diagnostic_pmu": {
     "date": "2026-12-19",
-    "horodatage_utc": "2026-12-19T12:46:03.311405+00:00",
+    "horodatage_utc": "2026-12-19T13:31:10.230370+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/19122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 10,
@@ -358,7 +358,6 @@
           "offresInternet",
           "parisEvenement",
           "pays",
-          "prochaineCourse",
           "regionHippique",
           "specialites",
           "statut",
@@ -960,9 +959,13 @@
         "date": "2026-12-19",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-19T14:02:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "FIN_COURSE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          10,
+          11,
+          6
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 120000,
@@ -988,8 +991,8 @@
         "code": "R1C3",
         "date": "2026-12-19",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-        "depart": "2026-12-19T14:33:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-19T14:37:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -1391,9 +1394,13 @@
         "date": "2026-12-19",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-19T13:51:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "FIN_COURSE",
         "top3_attendu": false,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          7,
+          2,
+          10
+        ],
         "priorite_metier": null,
         "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
         "allocation_eur": 23000,
@@ -1420,7 +1427,7 @@
         "date": "2026-12-19",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-19T14:21:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_PROVISOIRE",
         "top3_attendu": false,
         "podium_definitif_pmu": [],
         "priorite_metier": null,
@@ -1501,16 +1508,20 @@
         "date": "2026-12-19",
         "hippodrome": "HIPPODROME DE PAU",
         "depart": "2026-12-19T13:44:00+01:00",
-        "statut_pmu": "DEPART_CONFIRME",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          7,
+          5,
+          10
+        ]
       },
       {
         "code": "R3C6",
         "date": "2026-12-19",
         "hippodrome": "HIPPODROME DE PAU",
-        "depart": "2026-12-19T14:15:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-19T14:21:00+01:00",
+        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -1609,9 +1620,13 @@
         "date": "2026-12-19",
         "hippodrome": "HIPPODROME DU CROISE LAROCHE",
         "depart": "2026-12-19T14:00:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          11,
+          2,
+          9
+        ],
         "priorite_metier": null,
         "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
         "allocation_eur": 15000,
@@ -1638,7 +1653,7 @@
         "date": "2026-12-19",
         "hippodrome": "HIPPODROME DU CROISE LAROCHE",
         "depart": "2026-12-19T14:30:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "DEPART_CONFIRME",
         "top3_attendu": false,
         "podium_definitif_pmu": [],
         "priorite_metier": null,
@@ -1880,13 +1895,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX EMMANUEL MARGOUTY",
         "depart": "2026-12-19T14:02:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "FIN_COURSE",
         "nombre_declares": 11,
         "num_reunion": 1,
         "num_course": 2,
         "distance_m": 2700,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          10,
+          11,
+          6
+        ],
         "parametres_pmu": {
           "distance": 2700,
           "discipline": "ATTELE",
@@ -1908,8 +1927,8 @@
         "code": "R1C3",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE GISORS",
-        "depart": "2026-12-19T14:33:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-19T14:37:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 16,
         "num_reunion": 1,
         "num_course": 3,
@@ -2150,5 +2169,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-19T12:46:03.311405+00:00"
+  "dernier_controle_pmu": "2026-12-19T13:31:10.230370+00:00"
 }
