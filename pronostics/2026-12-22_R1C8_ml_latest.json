@@ -1,16 +1,16 @@
 {
   "date": "2026-12-22",
   "course": "R1C8",
-  "calcul_utc": "2026-12-19T13:32:12.536941+00:00",
+  "calcul_utc": "2026-12-19T15:47:00.518302+00:00",
   "depart": "2026-12-22T18:00:00+01:00",
-  "donnees_observees_utc": "2026-12-19T13:32:08.108252+00:00",
+  "donnees_observees_utc": "2026-12-19T15:46:55.776353+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-17T17:35:55.330688+00:00",
-  "dernier_label_entrainement_utc": "2026-12-17T17:34:31.269269+00:00",
-  "empreinte_modele": "8b4735e0ddd269eb4405969310f06a155149ed6a87b93e34abeba0bea5ca615a",
+  "entrainement_utc": "2026-12-19T13:52:47.029027+00:00",
+  "dernier_label_entrainement_utc": "2026-12-19T13:51:28.984268+00:00",
+  "empreinte_modele": "ffbd4e21a281f2990abdd2403927191d705f6efc533c693af7b47c52973dc9b7",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -103,21 +103,21 @@
     "saison_taux_podiums"
   ],
   "couverture_variables": {
-    "courses_30j": 11,
-    "courses_60j": 11,
-    "courses_120j": 11,
-    "podiums_30j": 9,
-    "podiums_120j": 11,
-    "victoires_120j": 11,
-    "disqualifications_120j": 11,
-    "score_forme": 11,
-    "forme_30j": 9,
-    "forme_ancien": 11,
-    "jours_repos": 11,
+    "courses_30j": 12,
+    "courses_60j": 12,
+    "courses_120j": 12,
+    "podiums_30j": 10,
+    "podiums_120j": 12,
+    "victoires_120j": 12,
+    "disqualifications_120j": 12,
+    "score_forme": 12,
+    "forme_30j": 10,
+    "forme_ancien": 12,
+    "jours_repos": 12,
     "distance_m": 14,
-    "distance_ecart_m": 11,
-    "aptitude_hippodrome": 11,
-    "taux_podium_distance": 11,
+    "distance_ecart_m": 12,
+    "aptitude_hippodrome": 12,
+    "taux_podium_distance": 12,
     "nb_partants": 14,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -137,12 +137,12 @@
     "ferrure_pp": 14,
     "discipline_montee": 14,
     "forme_pmu_discipline": 14,
-    "forme_geny_comparable": 10,
-    "forme_ferrure_neutre": 11,
-    "forme_ferrure_moderee": 11,
-    "forme_ferrure_actuelle": 11,
-    "chrono_comparable_mediane_sec_km": 5,
-    "chrono_comparable_nb_sorties": 5,
+    "forme_geny_comparable": 11,
+    "forme_ferrure_neutre": 12,
+    "forme_ferrure_moderee": 12,
+    "forme_ferrure_actuelle": 12,
+    "chrono_comparable_mediane_sec_km": 6,
+    "chrono_comparable_nb_sorties": 6,
     "tandem_podium_lisse": 7,
     "tandem_courses": 7,
     "avis_pmu_structure": 0,
@@ -154,16 +154,16 @@
     "forme_geny_meme_depart": 0,
     "sorties_geny_meme_depart": 0,
     "recul_depart_m": 14,
-    "est_crack": 11,
-    "est_haut_potentiel": 11,
-    "sorties_geny_comparables_120j": 11,
-    "ferrures_historiques_comparees": 11,
+    "est_crack": 12,
+    "est_haut_potentiel": 12,
+    "sorties_geny_comparables_120j": 12,
+    "ferrures_historiques_comparees": 12,
     "duo_sorties": 9,
     "duo_victoires_pct": 9,
     "duo_podiums_pct": 9,
-    "parcours_sorties": 11,
-    "parcours_victoires_pct": 11,
-    "parcours_podiums_pct": 11,
+    "parcours_sorties": 12,
+    "parcours_victoires_pct": 12,
+    "parcours_podiums_pct": 12,
     "objectif_course_annonce": 0,
     "course_transition_annoncee": 0,
     "preparation_longue_attestee": 0,
@@ -185,19 +185,19 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 11,
-    "carriere_victoires": 11,
-    "carriere_podiums": 11,
-    "saison_sorties": 11,
-    "saison_taux_victoires": 11,
-    "saison_taux_podiums": 11
+    "carriere_sorties": 12,
+    "carriere_victoires": 12,
+    "carriere_podiums": 12,
+    "saison_sorties": 12,
+    "saison_taux_victoires": 12,
+    "saison_taux_podiums": 12
   },
   "couverture_signaux": {
     "PMU": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "avis_pmu_editorial_top3": 0,
-        "avis_pmu_score_texte": 0,
+        "avis_pmu_editorial_top3": 15,
+        "avis_pmu_score_texte": 7,
         "avis_pmu_structure": 0
       }
     },
@@ -225,26 +225,26 @@
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 11,
+      "partants_renseignes": 12,
       "observations_apprentissage": {
-        "carriere_sorties": 0,
-        "carriere_victoires": 0,
-        "carriere_podiums": 0
+        "carriere_sorties": 15,
+        "carriere_victoires": 15,
+        "carriere_podiums": 15
       }
     },
     "Forme depuis janvier": {
-      "partants_renseignes": 11,
+      "partants_renseignes": 12,
       "observations_apprentissage": {
-        "saison_sorties": 0,
-        "saison_taux_victoires": 0,
-        "saison_taux_podiums": 0
+        "saison_sorties": 15,
+        "saison_taux_victoires": 15,
+        "saison_taux_podiums": 15
       }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 10,
       "observations_apprentissage": {
-        "tandem_courses": 201,
-        "tandem_podium_lisse": 201,
+        "tandem_courses": 202,
+        "tandem_podium_lisse": 202,
         "duo_sorties": 103,
         "duo_victoires_pct": 103,
         "duo_podiums_pct": 103
@@ -662,6 +662,7 @@
       "cheval_id": "2793720",
       "nom": "LOUVE DE BAIS",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "QUALIFIE",
         "avis": "NON_VERIFIE",
@@ -672,11 +673,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
+      "historique_ok": true,
+      "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "source_historique": "https://www.geny.com/cheval/2793720-louve-de-bais",
+      "historique_extrait_utc": "2026-12-19T13:39:26.901888+00:00",
       "intervenants_pmu": {
         "driver_score": "GGELORMINI",
         "entraineur_score": "NRAIMBEAUX"
@@ -684,24 +685,31 @@
       "driver_pmu_libelle": "G. GELORMINI",
       "score_direct_pmu": 5.46,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
-        "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
-        "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "courses_30j": 1,
+        "courses_60j": 2,
+        "courses_120j": 5,
+        "podiums_30j": 0.0,
+        "podiums_120j": 0.4,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
+        "score_forme": 1.46,
+        "forme_30j": 1.3,
+        "forme_ancien": 1.5,
+        "jours_repos": 26,
         "distance_m": 2700.0,
         "discipline_montee": 0,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "forme_geny_comparable": 1.5,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.375,
+        "taux_podium_distance": 0.33333,
         "nb_partants": 14.0,
+        "sorties_geny_comparables_120j": 4,
+        "carriere_sorties": 28,
+        "carriere_victoires": 3,
+        "carriere_podiums": 10,
+        "saison_sorties": 13,
+        "saison_taux_victoires": 0.07692307692307693,
+        "saison_taux_podiums": 0.3076923076923077,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.18867924528301888,
@@ -719,9 +727,19 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.4368,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
+        "chrono_comparable_mediane_sec_km": 73.65,
+        "chrono_comparable_nb_sorties": 4,
         "tandem_podium_lisse": 0.15723270440251572,
         "tandem_courses": 1,
+        "forme_ferrure_neutre": 1.3406,
+        "ferrures_historiques_comparees": 13,
+        "forme_ferrure_moderee": 1.39,
+        "forme_ferrure_actuelle": 1.4312,
+        "disqualifications_120j_documentees": 0,
+        "aptitude_hippodrome_normalisee": 0.375,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -738,7 +756,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 6170.0,
         "effectif_partants_releve": 14,
-        "rang_gains_lot": 10
+        "rang_gains_lot": 10,
+        "parcours_sorties": 3,
+        "parcours_victoires_pct": 0.3333333333333333,
+        "parcours_podiums_pct": 0.3333333333333333
       }
     },
     {
@@ -1687,108 +1708,108 @@
   ],
   "top3": [
     {
-      "numero": 10,
-      "nom": "LESPANA DU BOCAGE",
-      "cheval_id": "2821361",
-      "score_non_calibre": 0.36559
-    },
-    {
       "numero": 9,
       "nom": "LAMBADA GIRL",
       "cheval_id": "2807984",
-      "score_non_calibre": 0.32304
+      "score_non_calibre": 0.33928
+    },
+    {
+      "numero": 10,
+      "nom": "LESPANA DU BOCAGE",
+      "cheval_id": "2821361",
+      "score_non_calibre": 0.32482
     },
     {
       "numero": 13,
       "nom": "LOLITA STEED",
       "cheval_id": "2800195",
-      "score_non_calibre": 0.31425
+      "score_non_calibre": 0.31679
     }
   ],
   "classement_complet": [
     {
-      "numero": 10,
-      "nom": "LESPANA DU BOCAGE",
-      "cheval_id": "2821361",
-      "score_non_calibre": 0.36559
-    },
-    {
       "numero": 9,
       "nom": "LAMBADA GIRL",
       "cheval_id": "2807984",
-      "score_non_calibre": 0.32304
+      "score_non_calibre": 0.33928
+    },
+    {
+      "numero": 10,
+      "nom": "LESPANA DU BOCAGE",
+      "cheval_id": "2821361",
+      "score_non_calibre": 0.32482
     },
     {
       "numero": 13,
       "nom": "LOLITA STEED",
       "cheval_id": "2800195",
-      "score_non_calibre": 0.31425
+      "score_non_calibre": 0.31679
     },
     {
       "numero": 6,
       "nom": "LETTY DE BEYLEV",
       "cheval_id": "",
-      "score_non_calibre": 0.2741
-    },
-    {
-      "numero": 5,
-      "nom": "LOUVE DE BAIS",
-      "cheval_id": "2793720",
-      "score_non_calibre": 0.2598
+      "score_non_calibre": 0.24211
     },
     {
       "numero": 8,
       "nom": "LITTLE ROAD",
       "cheval_id": "2812262",
-      "score_non_calibre": 0.25064
+      "score_non_calibre": 0.23129
     },
     {
       "numero": 1,
       "nom": "LOLITA DE MIELOUI",
       "cheval_id": "2808572",
-      "score_non_calibre": 0.21235
-    },
-    {
-      "numero": 12,
-      "nom": "LAIKA DES MARES",
-      "cheval_id": "2792417",
-      "score_non_calibre": 0.17738
+      "score_non_calibre": 0.22215
     },
     {
       "numero": 3,
       "nom": "LAST QUEEN",
       "cheval_id": "2799330",
-      "score_non_calibre": 0.16057
+      "score_non_calibre": 0.18581
     },
     {
       "numero": 14,
       "nom": "LEGENDE DE NILREM",
       "cheval_id": "2807359",
-      "score_non_calibre": 0.15185
+      "score_non_calibre": 0.18499
     },
     {
-      "numero": 2,
-      "nom": "LOUISIANE GIRL",
-      "cheval_id": "2816318",
-      "score_non_calibre": 0.12388
+      "numero": 5,
+      "nom": "LOUVE DE BAIS",
+      "cheval_id": "2793720",
+      "score_non_calibre": 0.14425
+    },
+    {
+      "numero": 12,
+      "nom": "LAIKA DES MARES",
+      "cheval_id": "2792417",
+      "score_non_calibre": 0.13833
     },
     {
       "numero": 11,
       "nom": "LUCIOLE DU VERTAIN",
       "cheval_id": "2789460",
-      "score_non_calibre": 0.12077
+      "score_non_calibre": 0.12254
+    },
+    {
+      "numero": 2,
+      "nom": "LOUISIANE GIRL",
+      "cheval_id": "2816318",
+      "score_non_calibre": 0.12204
     },
     {
       "numero": 7,
       "nom": "LASSIE",
       "cheval_id": "2813990",
-      "score_non_calibre": 0.10707
+      "score_non_calibre": 0.10667
     },
     {
       "numero": 4,
       "nom": "LAPONIE D'EMMA",
       "cheval_id": "",
-      "score_non_calibre": 0.09261
+      "score_non_calibre": 0.10536
     }
   ],
   "note": "Score non calibre; cotes exclues des variables."
