@@ -109235,7 +109235,7 @@
       "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "lecture_incidents_v2": true,
       "dernier_echec_collecte": {
-        "utc": "2026-12-18T23:22:18.544865+00:00",
+        "utc": "2026-12-19T21:00:57.022572+00:00",
         "statut": "PARTIEL_HISTORIQUE",
         "motifs": [
           "NB_COURSES_DIFFERENT:30/32"
@@ -109244,8 +109244,12 @@
         "identite_verifiee": true,
         "nombre_annonce_geny": 32,
         "nombre_extrait": 30,
-        "diagnostic": "resultats/incremental/contexte_99dba2f28c0ee16ac9b6b2e6/1797636137745383430/resultat.json",
-        "diagnostic_tolerance_ecart": "DEUX_ECARTS_NON_DOCUMENTES",
+        "diagnostic": "resultats/incremental/contexte_99dba2f28c0ee16ac9b6b2e6/1797714055955520701/resultat.json",
+        "preuve_ecart_unitaire": {
+          "empreinte": "d2b42c78831c99b4ea9e3502cc11d5d3d3f76fae810cfc76075cc49c8fbc970a",
+          "capture_utc": "2026-12-19T21:00:56.971783+00:00"
+        },
+        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE",
         "course_url_essayee": "https://www.geny.com/course/1698723/partants-pronostics"
       },
       "partant_course_passee": true
@@ -128190,7 +128194,7 @@
   },
   "statut": "PARTIEL_REPRENABLE",
   "passage_utc": "2026-12-19T21:00:30.649938+00:00",
-  "maj_utc": "2026-12-19T21:00:53.154071+00:00",
+  "maj_utc": "2026-12-19T21:00:57.064632+00:00",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -130318,20 +130322,22 @@
   },
   "collecte_cycle": {
     "debut_utc": "2026-12-19T21:00:30.649938+00:00",
-    "controle_utc": "2026-12-19T21:00:53.154071+00:00",
+    "controle_utc": "2026-12-19T21:00:57.064632+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
-    "captures_incompletes_rejetees": 0,
+    "captures_incompletes_rejetees": 1,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 0,
-    "requetes_geny_par_ressource": {},
+    "requetes_http_geny": 1,
+    "requetes_geny_par_ressource": {
+      "document": 1
+    },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 0.0,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 0.0,
+    "duree_acces_geny_secondes": 1.06,
     "refus_sans_validation": 9,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
