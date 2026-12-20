@@ -1,7 +1,7 @@
 from datetime import datetime
 import unittest
 
-from pmu_geny.records_parcours import calculer, comparer, candidat_direct
+from pmu_geny.records_parcours import appliquer_ml, calculer, comparer, candidat_direct
 
 
 class RecordsParcoursTests(unittest.TestCase):
@@ -55,3 +55,24 @@ class RecordsParcoursTests(unittest.TestCase):
         classement = [{'numero': i, 'score_direct': 3. - i/10} for i in range(1, 6)]
         self.assertEqual(candidat_direct(classement, {}, records)['top3'], [1,2,3])
         self.assertTrue(all('record_parcours' not in row for row in classement))
+
+    def test_ml_service_reordonne_un_ecart_faible_et_garde_le_score_brut(self):
+        rows = [{'numero': i, 'features': values} for i, values in enumerate((
+            {'chrono_record_sec_km': 70.0, 'chrono_parcours_recent_nb_sorties': 3},
+            {'chrono_record_sec_km': 73.0, 'chrono_parcours_recent_nb_sorties': 2},
+            {'chrono_record_sec_km': 74.0, 'chrono_parcours_recent_nb_sorties': 1},
+            {}, {},
+        ), 1)]
+        ranking = [{'numero': i, 'score_non_calibre': score}
+                   for i, score in [(2, .5), (1, .49), (3, .4), (4, .39), (5, .2)]]
+        report = appliquer_ml(ranking, rows)
+        self.assertEqual(report['partants_documentes'], 3)
+        self.assertEqual(report['scores_modifies'], 1)
+        self.assertEqual(ranking[0]['numero'], 1)
+        self.assertEqual(ranking[0]['score_non_calibre'], .505)
+        self.assertEqual(ranking[0]['score_ml_brut_non_calibre'], .49)
+        self.assertEqual(ranking[3], {'numero': 4, 'score_non_calibre': .39})
+        rows[0]['features']['chrono_parcours_recent_nb_sorties'] = 1
+        fresh = [{'numero': i, 'score_non_calibre': s} for i, s in [(2,.5),(1,.49),(3,.4),(4,.39),(5,.2)]]
+        self.assertEqual(appliquer_ml(fresh, rows)['scores_modifies'], 0)
+        self.assertEqual(fresh[0]['numero'], 2)
