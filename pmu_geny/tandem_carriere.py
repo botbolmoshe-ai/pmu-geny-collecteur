@@ -13,7 +13,9 @@ from .structure_geny import structurer
 CARRIERE = ('tandem_c_sorties', 'tandem_c_victoires_pct', 'tandem_c_podiums_pct',
             'tandem_c_leader_victoires', 'tandem_c_leader_podiums')
 PARCOURS = ('tandem_c_parcours_sorties', 'tandem_c_parcours_podiums_pct')
-CHAMPS = CARRIERE + PARCOURS
+CONTEXTE = ('tandem_c_ecart_age_dernier_podium', 'tandem_c_podiums_age_proche_pct',
+            'tandem_c_forme_podiums_120j', 'tandem_c_forme_sorties_120j')
+CHAMPS = CARRIERE + PARCOURS + CONTEXTE
 BONUS_MAX = 0.15
 
 
@@ -65,12 +67,16 @@ def evaluer(course, profil, lien, observation):
         metres = _distance(ligne.get('distance_m'))
         regroupes[jour, lieu, metres].add((conducteur, rang))
     par_driver = defaultdict(list)
-    for (_, lieu, metres), preuves in regroupes.items():
+    dates_driver = defaultdict(list)
+    forme = []
+    for (jour, lieu, metres), preuves in regroupes.items():
         if len(preuves) != 1:
             continue  # Ni double comptage ni résultat choisi arbitrairement.
         conducteur, rang = next(iter(preuves))
+        forme.append((jour, rang))
         if conducteur:
             par_driver[conducteur].append((rang, lieu, metres))
+            dates_driver[conducteur].append((jour, rang))
     if actuel not in par_driver:
         return {}  # Inconnu n'est pas zéro.
     bilans = {driver: _bilan(sorties) for driver, sorties in par_driver.items()}
@@ -94,18 +100,55 @@ def evaluer(course, profil, lien, observation):
     if n >= 3 and p >= 2 and autres_n >= 3 and (premier(1) or premier(2)):
         ecart = max(0.0, p/n - autres_p/autres_n)
         bonus = min(BONUS_MAX, ecart * n/(n+5) * (0.35 if nc >= 2 and pc >= 2 else 0.25))
-    return {'variables': features, 'bonus_direct': round(bonus, 4), 'sorties': n,
+    # L'âge en soi n'est jamais un malus. On compare l'âge actuel au
+    # stade de carrière des résultats attestés avec ce même driver.
+    age = profil.get('age_ans')
+    podiums_dates = [jour for jour, rang in dates_driver[actuel] if 1 <= rang <= 3]
+    facteur_age = 1.0
+    age_dernier_podium = None
+    if type(age) is int and age > 0 and podiums_dates:
+        ecart_age = limite.year - max(podiums_dates).year
+        if age - ecart_age >= 2:
+            age_dernier_podium = age - ecart_age
+            features['tandem_c_ecart_age_dernier_podium'] = ecart_age
+            age_proche = [rang for jour, rang in dates_driver[actuel] if limite.year - jour.year <= 1]
+            if age_proche:
+                features['tandem_c_podiums_age_proche_pct'] = sum(1 <= r <= 3 for r in age_proche)/len(age_proche)
+            if ecart_age > 1:
+                facteur_age = 0.6
+
+    # Les résultats récents et le repos sont des indices, pas un état de santé.
+    # Une capture ancienne ou deux résultats non vérifiables ne font pas un malus.
+    facteur_forme = 1.0
+    repos = None
+    if forme and (limite - jour_capture).days <= 30:
+        repos = (limite - max(jour for jour, _ in forme)).days
+        recents = [rang for jour, rang in forme if (limite - jour).days <= 120]
+        features['tandem_c_forme_sorties_120j'] = len(recents)
+        if len(recents) >= 2:
+            taux = sum(1 <= r <= 3 for r in recents)/len(recents)
+            features['tandem_c_forme_podiums_120j'] = taux
+            if taux < 0.25:
+                facteur_forme = 0.75
+        elif repos >= 120:
+            facteur_forme = 0.75  # Une rentrée réduit la confiance dans le bonus seul.
+
+    return {'variables': features, 'bonus_direct': round(bonus, 4),
+            'bonus_direct_age_forme': round(bonus * facteur_age * facteur_forme, 4),
+            'age_dernier_podium_tandem': age_dernier_podium,
+            'jours_depuis_derniere_sortie_documentee': repos, 'sorties': n,
             'victoires': v, 'podiums': p, 'sorties_parcours': nc, 'podiums_parcours': pc,
             'capture_historique_utc': capture.isoformat()}
 
 
-def candidat_direct(classement, priorites):
+def candidat_direct(classement, priorites, *, age_forme=False):
     """Le classement candidat reste séparé du TOP3 effectivement publié."""
     observes = sum(bool(h.get('tandem_carriere')) for h in classement)
     if not observes:
         return {}
+    cle = 'bonus_direct_age_forme' if age_forme else 'bonus_direct'
     def score(h):
-        bonus = h.get('tandem_carriere', {}).get('bonus_direct', 0)
+        bonus = h.get('tandem_carriere', {}).get(cle, 0)
         return min(ECHELLE, round(h['score_direct'] + bonus, 4))
     ordonnes = sorted(classement, key=lambda h: (-score(h), -priorites.get(h['numero'], 0), h['numero']))
     return {'top3': [h['numero'] for h in ordonnes[:3]], 'partants_documentes': observes,
