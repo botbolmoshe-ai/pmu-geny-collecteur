@@ -78,8 +78,11 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
     # Une seule lecture du répertoire, puis au plus huit fiches avant départ.
     path = cache / ETAT
     state = lire(path)
+    def eligible(course, at):
+        return avant_depart(cache, course, at) and not h2_certifie(cache, course, at)
+
     now = clock()
-    courses = [c for c in courses if avant_depart(cache, c, now)]
+    courses = [c for c in courses if eligible(c, now)]
     # Lire la pause commune sans charger les deux files de carrières.
     if not courses:
         return
@@ -125,7 +128,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
     stamp = instant(index.get('capture'))
     frais = stamp and timedelta(0) <= now - stamp < timedelta(hours=2)
     if not frais:
-        if not any(avant_depart(cache, c, clock()) for c in courses):
+        if not any(eligible(c, clock()) for c in courses):
             return
         html = lire_page('chevaux/' + jour)
         if not html:
@@ -145,6 +148,8 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
             key = engagement + '_' + numero
             precedent = essais.get(key, {})
             if precedent.get('termine') or (instant(precedent.get('reprise')) or now) > now:
+                continue
+            if avis_geny.COLONNES[1] in avis_geny.champs_sheet(cache, engagement, numero, p, depart, now):
                 continue
             # La fiche générique porte la carrière, pas nécessairement la participation du jour.
             # L'identifiant de course est attesté par le répertoire (même cheval, numéro et départ).
@@ -167,13 +172,15 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
         nonlocal requetes
         if requetes:
             sleep(10)
-        if not avant_depart(cache, course, clock()):
+        if not eligible(course, clock()):
             return '', False
         requetes += 1
         return lire_page(route, collective=collective), True
 
-    for _, _, _, key, engagement, numero, p, fiche, c, route in sorted(candidats):
-        if requetes >= 8:
+    ordre = sorted(candidats)
+    # Réserver la moitié du budget aux fiches si les pages par course sont vides.
+    for _, _, _, _, engagement, _, _, fiche, c, _ in ordre:
+        if requetes >= 4:
             break
         groupe = groupes[engagement]
         course_id = str(fiche['course'])
@@ -187,7 +194,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
                 return
             if page:
                 capture = clock()
-                if not avant_depart(cache, c, capture):
+                if not eligible(c, capture):
                     continue
                 avis = avis_geny.extraire_course_structuree(
                     page, course_id=course_id, jour=jour, hippodrome=c['hippodrome']) or {}
@@ -201,13 +208,16 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
                                           f'https://www.geny.com/{route_course}', capture,
                                           structure=False)
                     n += 1
-                    if len(champs) == len(avis_geny.COLONNES):
+                    if champs.get(avis_geny.COLONNES[1]):
                         complets.add(cle)
                         essais[cle] = dict(termine=True, reprise=(capture + timedelta(hours=1)).isoformat())
                 if n:
                     sauver(path, state)
                 print('AVIS_GENY_COURSE', engagement, 'partants_avec_avis', n, flush=True)
-        if key in complets or requetes >= 8:
+    for _, _, _, key, engagement, numero, p, fiche, c, route in ordre:
+        if requetes >= 8:
+            break
+        if key in complets:
             continue
         html, tente = ouvrir(route, c)
         if not tente:
@@ -216,7 +226,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
         fin = clock()
         if not html:
             return
-        if not avant_depart(cache, c, fin):
+        if not eligible(c, fin):
             continue
         valeurs = avis_geny.extraire_fiche_structuree(
             html, identifiant=fiche['id'], course_id=fiche['course'], jour=jour,
