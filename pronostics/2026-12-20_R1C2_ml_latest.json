@@ -1,9 +1,9 @@
 {
   "date": "2026-12-20",
   "course": "R1C2",
-  "calcul_utc": "2026-12-19T18:46:21.257884+00:00",
+  "calcul_utc": "2026-12-20T08:23:44.686604+00:00",
   "depart": "2026-12-20T13:58:00+01:00",
-  "donnees_observees_utc": "2026-12-19T18:46:16.658897+00:00",
+  "donnees_observees_utc": "2026-12-20T08:23:35.266105+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -103,21 +103,21 @@
     "saison_taux_podiums"
   ],
   "couverture_variables": {
-    "courses_30j": 11,
-    "courses_60j": 11,
-    "courses_120j": 11,
+    "courses_30j": 12,
+    "courses_60j": 12,
+    "courses_120j": 12,
     "podiums_30j": 5,
-    "podiums_120j": 11,
-    "victoires_120j": 11,
-    "disqualifications_120j": 11,
-    "score_forme": 11,
+    "podiums_120j": 12,
+    "victoires_120j": 12,
+    "disqualifications_120j": 12,
+    "score_forme": 12,
     "forme_30j": 5,
-    "forme_ancien": 11,
-    "jours_repos": 11,
+    "forme_ancien": 12,
+    "jours_repos": 12,
     "distance_m": 12,
-    "distance_ecart_m": 11,
+    "distance_ecart_m": 12,
     "aptitude_hippodrome": 9,
-    "taux_podium_distance": 11,
+    "taux_podium_distance": 12,
     "nb_partants": 12,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -138,9 +138,9 @@
     "discipline_montee": 12,
     "forme_pmu_discipline": 12,
     "forme_geny_comparable": 4,
-    "forme_ferrure_neutre": 11,
-    "forme_ferrure_moderee": 11,
-    "forme_ferrure_actuelle": 11,
+    "forme_ferrure_neutre": 12,
+    "forme_ferrure_moderee": 12,
+    "forme_ferrure_actuelle": 12,
     "chrono_comparable_mediane_sec_km": 3,
     "chrono_comparable_nb_sorties": 3,
     "tandem_podium_lisse": 3,
@@ -154,10 +154,10 @@
     "forme_geny_meme_depart": 5,
     "sorties_geny_meme_depart": 5,
     "recul_depart_m": 0,
-    "est_crack": 11,
-    "est_haut_potentiel": 11,
-    "sorties_geny_comparables_120j": 11,
-    "ferrures_historiques_comparees": 11,
+    "est_crack": 12,
+    "est_haut_potentiel": 12,
+    "sorties_geny_comparables_120j": 12,
+    "ferrures_historiques_comparees": 12,
     "duo_sorties": 7,
     "duo_victoires_pct": 7,
     "duo_podiums_pct": 7,
@@ -170,8 +170,8 @@
     "confrontations_classees": 0,
     "adversaires_devances": 0,
     "confrontations_gagnees_pct": 0,
-    "avis_pmu_editorial_top3": 0,
-    "avis_pmu_score_texte": 0,
+    "avis_pmu_editorial_top3": 12,
+    "avis_pmu_score_texte": 6,
     "avis_geny_favori": 0,
     "avis_geny_opposant": 0,
     "avis_geny_outsider": 0,
@@ -185,16 +185,16 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 11,
-    "carriere_victoires": 11,
-    "carriere_podiums": 11,
-    "saison_sorties": 11,
-    "saison_taux_victoires": 11,
-    "saison_taux_podiums": 11
+    "carriere_sorties": 12,
+    "carriere_victoires": 12,
+    "carriere_podiums": 12,
+    "saison_sorties": 12,
+    "saison_taux_victoires": 12,
+    "saison_taux_podiums": 12
   },
   "couverture_signaux": {
     "PMU": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 12,
       "observations_apprentissage": {
         "avis_pmu_editorial_top3": 135,
         "avis_pmu_score_texte": 76,
@@ -225,7 +225,7 @@
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 11,
+      "partants_renseignes": 12,
       "observations_apprentissage": {
         "carriere_sorties": 135,
         "carriere_victoires": 135,
@@ -233,7 +233,7 @@
       }
     },
     "Forme depuis janvier": {
-      "partants_renseignes": 11,
+      "partants_renseignes": 12,
       "observations_apprentissage": {
         "saison_sorties": 131,
         "saison_taux_victoires": 131,
@@ -269,12 +269,12 @@
         "classe_pmu": "INVALIDE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2869477-noire-intense/course/1698062",
       "historique_extrait_utc": "2026-11-22T23:55:13.533026+00:00",
       "intervenants_pmu": {
@@ -348,7 +348,9 @@
         "piste_pmu_petite": 0,
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 12,
-        "rang_gains_lot": 4
+        "rang_gains_lot": 4,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0
       }
     },
     {
@@ -368,7 +370,7 @@
         "classe_pmu": "INVALIDE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
@@ -449,6 +451,8 @@
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 12,
         "rang_gains_lot": 9,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0,
         "duo_sorties": 4,
         "duo_victoires_pct": 0.25,
         "duo_podiums_pct": 0.5
@@ -471,12 +475,12 @@
         "classe_pmu": "INVALIDE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2866199-nafi-de-reve-d-or/course/1698062",
       "historique_extrait_utc": "2026-11-22T23:54:51.475720+00:00",
       "intervenants_pmu": {
@@ -559,6 +563,7 @@
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 12,
         "rang_gains_lot": 6,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 4,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.25,
@@ -584,7 +589,7 @@
         "classe_pmu": "INVALIDE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
@@ -665,6 +670,8 @@
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 12,
         "rang_gains_lot": 3,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0,
         "duo_sorties": 2,
         "duo_victoires_pct": 0.5,
         "duo_podiums_pct": 1.0
@@ -687,12 +694,12 @@
         "classe_pmu": "INVALIDE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2856362-new-wave",
       "historique_extrait_utc": "2026-12-05T00:24:56.875381+00:00",
       "intervenants_pmu": {
@@ -768,6 +775,7 @@
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 12,
         "rang_gains_lot": 7,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 6,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.16666666666666666,
@@ -793,12 +801,12 @@
         "classe_pmu": "INVALIDE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2866423-nina-time",
       "historique_extrait_utc": "2026-12-05T00:27:20.634273+00:00",
       "intervenants_pmu": {
@@ -875,6 +883,8 @@
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 12,
         "rang_gains_lot": 5,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0,
         "duo_sorties": 2,
         "duo_victoires_pct": 1.0,
         "duo_podiums_pct": 1.0
@@ -882,9 +892,11 @@
     },
     {
       "numero": 7,
-      "cheval_id": "",
+      "cheval_id": "2863177",
       "nom": "IDRA PAL BAR",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -896,14 +908,14 @@
         "classe_pmu": "INVALIDE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "ID_PMU_VERIFIE",
+      "source_historique": "https://www.geny.com/cheval/2863177-idra-pal-bar",
+      "historique_extrait_utc": "2026-12-20T05:06:52.958752+00:00",
       "intervenants_pmu": {
         "driver_score": "GGELORMINI",
         "entraineur_score": "AGOCCIADORO"
@@ -911,24 +923,31 @@
       "driver_pmu_libelle": "G. GELORMINI",
       "score_direct_pmu": 6.34,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 1,
+        "courses_120j": 4,
         "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
+        "podiums_120j": 0.25,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
+        "score_forme": 1.6,
         "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "forme_ancien": 1.6,
+        "jours_repos": 49,
         "distance_m": 2100.0,
         "discipline_montee": 0,
         "forme_geny_comparable": null,
-        "distance_ecart_m": null,
+        "distance_ecart_m": 0.0,
         "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "taux_podium_distance": 0.75,
         "nb_partants": 12.0,
+        "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 18,
+        "carriere_victoires": 6,
+        "carriere_podiums": 10,
+        "saison_sorties": 14,
+        "saison_taux_victoires": 0.35714285714285715,
+        "saison_taux_podiums": 0.5714285714285714,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.17543859649122806,
@@ -946,11 +965,18 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.6684,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "depart_autostart": 1,
         "distance_autostart": 2100.0,
         "position_autostart_absolue": 7,
         "ligne_autostart": 1,
         "position_autostart_relative": 0.6666666666666666,
+        "forme_ferrure_neutre": 2.5515,
+        "ferrures_historiques_comparees": 14,
+        "forme_ferrure_moderee": 2.5671,
+        "forme_ferrure_actuelle": 2.5814,
+        "disqualifications_120j_documentees": 0,
         "autostart_pmu_atteste": 1,
         "position_auto_pmu_attestee": 7,
         "ligne_auto_pmu_attestee": 1,
@@ -959,7 +985,9 @@
         "piste_pmu_petite": 0,
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 12,
-        "rang_gains_lot": 8
+        "rang_gains_lot": 8,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0
       }
     },
     {
@@ -980,12 +1008,12 @@
         "classe_pmu": "INVALIDE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2855776-intesa-ek",
       "historique_extrait_utc": "2026-12-18T12:38:09.543764+00:00",
       "intervenants_pmu": {
@@ -1057,7 +1085,9 @@
         "piste_pmu_petite": 0,
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 12,
-        "rang_gains_lot": 1
+        "rang_gains_lot": 1,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0
       }
     },
     {
@@ -1077,12 +1107,12 @@
         "classe_pmu": "INVALIDE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2861476-nymphe-d-elle",
       "historique_extrait_utc": "2026-12-05T00:26:32.971718+00:00",
       "intervenants_pmu": {
@@ -1159,7 +1189,8 @@
         "piste_pmu_petite": 0,
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 12,
-        "rang_gains_lot": 2
+        "rang_gains_lot": 2,
+        "avis_pmu_editorial_top3": 0
       }
     },
     {
@@ -1179,12 +1210,12 @@
         "classe_pmu": "INVALIDE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2885686-under-pressure",
       "historique_extrait_utc": "2026-12-05T00:29:53.110924+00:00",
       "intervenants_pmu": {
@@ -1262,6 +1293,7 @@
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 12,
         "rang_gains_lot": 12,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 9,
         "duo_victoires_pct": 0.5555555555555556,
         "duo_podiums_pct": 0.6666666666666666,
@@ -1288,12 +1320,12 @@
         "classe_pmu": "INVALIDE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2856841-ice-killer-gar",
       "historique_extrait_utc": "2026-12-18T12:39:14.119827+00:00",
       "intervenants_pmu": {
@@ -1365,7 +1397,8 @@
         "piste_pmu_petite": 0,
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 12,
-        "rang_gains_lot": 10
+        "rang_gains_lot": 10,
+        "avis_pmu_editorial_top3": 0
       }
     },
     {
@@ -1385,12 +1418,12 @@
         "classe_pmu": "INVALIDE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2865354-neuilly",
       "historique_extrait_utc": "2026-11-30T21:35:24.921248+00:00",
       "intervenants_pmu": {
@@ -1471,6 +1504,7 @@
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 12,
         "rang_gains_lot": 11,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 3,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.3333333333333333
@@ -1482,7 +1516,7 @@
       "numero": 4,
       "nom": "NAYA PIYA",
       "cheval_id": "2882308",
-      "score_non_calibre": 0.47614
+      "score_non_calibre": 0.47381
     },
     {
       "numero": 6,
@@ -1494,7 +1528,7 @@
       "numero": 2,
       "nom": "NOTE REBELLE",
       "cheval_id": "2882204",
-      "score_non_calibre": 0.3161
+      "score_non_calibre": 0.33867
     }
   ],
   "classement_complet": [
@@ -1502,7 +1536,7 @@
       "numero": 4,
       "nom": "NAYA PIYA",
       "cheval_id": "2882308",
-      "score_non_calibre": 0.47614
+      "score_non_calibre": 0.47381
     },
     {
       "numero": 6,
@@ -1514,13 +1548,19 @@
       "numero": 2,
       "nom": "NOTE REBELLE",
       "cheval_id": "2882204",
-      "score_non_calibre": 0.3161
+      "score_non_calibre": 0.33867
+    },
+    {
+      "numero": 8,
+      "nom": "INTESA EK",
+      "cheval_id": "2855776",
+      "score_non_calibre": 0.22454
     },
     {
       "numero": 7,
       "nom": "IDRA PAL BAR",
-      "cheval_id": "",
-      "score_non_calibre": 0.28478
+      "cheval_id": "2863177",
+      "score_non_calibre": 0.21154
     },
     {
       "numero": 1,
@@ -1545,12 +1585,6 @@
       "nom": "UNDER PRESSURE",
       "cheval_id": "2885686",
       "score_non_calibre": 0.185
-    },
-    {
-      "numero": 8,
-      "nom": "INTESA EK",
-      "cheval_id": "2855776",
-      "score_non_calibre": 0.16956
     },
     {
       "numero": 9,
