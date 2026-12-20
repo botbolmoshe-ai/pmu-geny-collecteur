@@ -231,7 +231,7 @@ def snapshot(cache,course,manifest,now=None):
     return 'CAPTURE'
 
 
-def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
+def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None,observation_avis=None):
     """Meme extraction PMU pour capture et inference; aucune requete reseau."""
     from .auto_v18 import _list, _num
     from .formes_contextuelles_v32 import (
@@ -264,6 +264,8 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
     context=_valid_context(cache,course,now,legacy=legacy)
     discipline = _discipline(course.get('discipline'))
     depart = instant(course.get('depart'))
+    avis_at = observation_avis if (not legacy and depart and observation_avis
+                                  and observation_avis.tzinfo and now <= observation_avis < depart) else now
     valoriser = (not legacy and discipline in ('a', 'm') and depart and now < depart
                  and not hippodrome_exclu(course.get('hippodrome'))
                  and not hors_perimetre_restreint(course))
@@ -274,8 +276,8 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
         index = index_confrontations() if index_confrontations is not None else None
         confrontation = valorisation_ml.confrontations(cache, course, ids_partants, now, index=index)
     engagement = f"{course.get('date', '')}_{course.get('code', '')}"
-    observations_zeturf = avis_zeturf.observations(cache, engagement, depart, now) if not legacy else {}
-    avis_pmu = observations_pmu(cache, course, depart, now) if depart and not legacy else {}
+    observations_zeturf = avis_zeturf.observations(cache, engagement, depart, avis_at) if not legacy else {}
+    avis_pmu = observations_pmu(cache, course, depart, avis_at) if depart and not legacy else {}
     has_connections = any(p.get('driver_jockey') or p.get('entraineur') for p in profils.values())
     connection_scores = scores_intervenants(cache, now, discipline) if (
         not legacy and discipline and has_connections) else {}
@@ -384,7 +386,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
             if depart and course.get('date') and course.get('code'):
                 research.update(variables_pmu(avis_pmu, numero, horse_name))
                 research.update(variables_avis_geny(champs_avis_geny(
-                    cache, engagement, numero, profil, depart, now)))
+                    cache, engagement, numero, profil, depart, avis_at)))
                 avis_partant = avis_zeturf.champs_partant(observations_zeturf, numero, horse_name)
                 research.update(avis_zeturf.variables(avis_partant))
                 if valoriser:
@@ -397,7 +399,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
                         research.update(records[numero])
                     research.update(confrontation.get(profil.get('id_pmu'), {}))
                     research.update(valorisation_ml.intention_course(
-                        cache, engagement, course, numero, horse_name, avis_partant, now))
+                        cache, engagement, course, numero, horse_name, avis_partant, avis_at))
             qualification = {'qualite_criteres': etats}
         rows.append({'numero':numero,'cheval_id':ident,'nom':horse_name, **qualification,
                      'historique_ok':bool(histo),'historique_complet':bool(histo) and histo.get('statut')=='COMPLET',
@@ -416,7 +418,8 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
     if course.get('nombre_declares') and len(seen)!=int(course['nombre_declares']):
         return 'LISTE_PARTANTS_INCOMPLETE',[],{}
     return 'OK',rows,{'historiques_complets_reutilises':with_history,
-                      'historiques_partiels_reutilises':with_partial,'np_non_verifies':unknown_np}
+                      'historiques_partiels_reutilises':with_partial,'np_non_verifies':unknown_np,
+                      'avis_observes_utc':avis_at.isoformat()}
 
 
 def snapshot_pmu(cache,course,raw,now=None,clock=None,*,prepared=None):
@@ -433,11 +436,13 @@ def snapshot_pmu(cache,course,raw,now=None,clock=None,*,prepared=None):
     if status!='OK':return status
     if metadata['np_non_verifies']:return 'NP_NON_VERIFIE'
     captured=clock() if clock else now
-    if captured>=departure:return 'TROP_TARD'
+    from .echeances_production import instant
+    avis_at = instant(metadata.get('avis_observes_utc')) or now
+    if not now <= avis_at <= captured < departure:return 'TROP_TARD'
     save(base,{'date':course['date'],'code':course['code'],'depart':course['depart'],
                'hippodrome':course.get('hippodrome'),
                'capture_utc':captured.astimezone(timezone.utc).isoformat(),
-               'observation_utc':now.astimezone(timezone.utc).isoformat(),'features_schema':MODEL_SCHEMA,
+               'observation_utc':avis_at.astimezone(timezone.utc).isoformat(),'features_schema':MODEL_SCHEMA,
                'source':'PMU_API_PARTICIPANTS','nombre_chevaux':len(rows),
                **metadata,'chevaux':rows,
                'regle':'capture PMU pre-depart immutable, ni cote ni arrivee utilisee'})
@@ -792,7 +797,10 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipatio
     else:
         bilan_record = None
     created=clock() if clock else now
-    if not decision_autorisee(created,course['date'],departure, anticipation=anticipation):return 'HORS_FENETRE_DECISION'
+    from .echeances_production import instant
+    avis_at = instant(metadata.get('avis_observes_utc')) or now
+    if not now <= avis_at <= created or not decision_autorisee(created,course['date'],departure, anticipation=anticipation):
+        return 'HORS_FENETRE_DECISION'
     base=Path(cache)/'pronostics'/f"{course['date']}_{course['code']}_ml_latest.json"
     old=load(base,{}) or {}
     if old.get('calcul_utc'):
@@ -800,7 +808,9 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipatio
         archive=base.parent/'versions'/f"{course['date']}_{course['code']}_ml_{stamp}.json"
         if not archive.exists():save(archive,old)
     save(base,{'date':course['date'],'course':course['code'],'calcul_utc':created.astimezone(timezone.utc).isoformat(),
-               'depart':course['depart'],'donnees_observees_utc':now.astimezone(timezone.utc).isoformat(),'modele':packed['modele'],'statut':packed['statut'],
+               'depart':course['depart'],'donnees_observees_utc':now.astimezone(timezone.utc).isoformat(),
+               'avis_observes_utc':avis_at.astimezone(timezone.utc).isoformat(),
+               'modele':packed['modele'],'statut':packed['statut'],
                'experimental':experimental,'promotion_production':not experimental,
                'entrainement_utc':packed.get('entrainement_utc'),
                'dernier_label_entrainement_utc':packed.get('dernier_label_entrainement_utc'),
