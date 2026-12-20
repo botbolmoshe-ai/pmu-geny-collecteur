@@ -352,6 +352,8 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
         'Tandem carrière · victoires et podiums': TANDEM_CARRIERE,
         'Tandem carrière · parcours exact': TANDEM_CARRIERE + TANDEM_PARCOURS,
         'Tandem carrière · âge et forme récente': TANDEM_CARRIERE + TANDEM_CONTEXTE,
+        'Tandem carrière · préparation attestée': TANDEM_CARRIERE + (
+            'objectif_course_annonce', 'course_transition_annoncee'),
     }
     report['variantes_validation'] = {}
     chosen_fields = FEATURES
