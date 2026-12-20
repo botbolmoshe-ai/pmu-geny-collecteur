@@ -88,6 +88,11 @@ class AvisDirect:
             'Geny': (geny.get('avis_geny_synthetise'),),
             'ZEturf': (zet.get(avis_zeturf.COMMENTAIRE), zet.get(avis_zeturf.BRUIT)),
         }
+        # Qualification distincte du score éditorial : une intention attribuée
+        # à l'entourage, sans contradiction entre les textes déjà chargés.
+        from .experience_interactions_ml import intention
+        preparation, preuve = intention(tuple(
+            avis for fragment in textes.values() for avis in fragment if isinstance(avis, str)))
         textes = {source: [norm(fragment) for texte in avis if isinstance(texte, str)
                            for fragment in re.split(r'[.!?;,:]', texte) if norm(fragment)]
                   for source, avis in textes.items()}
@@ -115,5 +120,6 @@ class AvisDirect:
             'sources': sources,
             'signaux': signaux,
             'soutien_editorial': soutien,
+            **({'preparation_attestee': preparation} if preuve == 'ENTOURAGE_ATTRIBUE' else {}),
             'ajustement': round(max(-0.25, min(0.25, ajustement)), 4),
         }
