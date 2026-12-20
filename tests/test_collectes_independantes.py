@@ -307,6 +307,29 @@ class Collectes(unittest.TestCase):
         sauver(self.cache/'sources_pmu'/f'programme_{self.jour}.json', dict(programme=programme))
         self.assertEqual([x['code'] for x in avis.programme(self.cache, self.now)], ['R11C3'])
 
+    def test_preparation_j1_unique_et_source_independante_sur_jour_vide(self):
+        demain = (self.now + timedelta(days=1)).date().isoformat()
+        today = self.cache / 'sources_pmu' / f'{self.jour}.json'
+        candidat = dict(self.course, date=demain,
+                         depart=(self.now + timedelta(days=1, hours=1)).isoformat(), nombre_declares=1,
+                         priorite_metier='P1', hippodrome='Vincennes')
+        futur = self.cache / 'sources_pmu' / f'{demain}.json'
+        sauver(futur, {'date_controle_utc': self.now.isoformat(), 'programme': [candidat]})
+        self.assertEqual(avis.preparation_j1(self.cache, 'geny', self.now), [])
+        sauver(today, {'date_controle_utc': self.now.isoformat(), 'programme': [],
+                       'inventaire_reunions': [dict(self.course, priorite_metier=None,
+                                                   motif_selection='HORS_PERIMETRE_VINCENNES_40K')]})
+        self.assertEqual(avis.preparation_j1(self.cache, 'geny', self.now), [])
+        sauver(self.cache / 'partants_actuels' / f"{demain}_{candidat['code']}.json",
+               {'capture_utc': self.now.isoformat(), 'chevaux': {'1': {'nom': 'Exemple'}}})
+        self.assertEqual(avis.preparation_j1(self.cache, 'geny', self.now), [candidat])
+        sauver(self.cache / avis.ANTICIPATION['geny'], {'date_cible': demain})
+        self.assertEqual(avis.preparation_j1(self.cache, 'geny', self.now), [])
+        self.assertEqual(avis.preparation_j1(self.cache, 'zeturf', self.now), [candidat])
+        sauver(today, {'date_controle_utc': self.now.isoformat(), 'programme': [dict(self.course,
+                               hippodrome='Vincennes', priorite_metier='P1')]})
+        self.assertEqual(avis.preparation_j1(self.cache, 'zeturf', self.now), [])
+
     def test_zeturf_borne_sans_reprise_geny(self):
         with patch.object(avis.collecte_zeturf, 'collecter', return_value='OK') as lire_page:
             avis.zeturf(self.cache, [self.course]*9, lambda: self.now, False, sleep=Mock())
