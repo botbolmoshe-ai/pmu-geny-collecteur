@@ -104041,7 +104041,7 @@
       "historique_complet_au_utc": "2026-11-28T15:32:08.146933+00:00",
       "derniere_performance_date": "2026-11-12",
       "nombre_performances": 40,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2818134",
         "nom": "Koogoo Gaagaa",
@@ -104061,7 +104061,7 @@
       "preparation_pmu_ok": true,
       "derniere_verification_utc": "2026-11-28T15:32:08.146933+00:00",
       "prochaine_verification_utc": "2026-11-29T15:32:08.146933+00:00",
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "sync_details": {
         "Historique chevaux": {
           "lignes_ajoutees": 1,
@@ -104107,7 +104107,19 @@
       },
       "sync_utc": "2026-11-28T15:33:44.892963+00:00",
       "nombre_annonce_geny": 40,
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-20T15:49:26.842399+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 41,
+        "nombre_extrait": 41,
+        "diagnostic": "resultats/incremental/2818134/1797781766223852252/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1700980/partants-pronostics"
+      }
     },
     "2818139": {
       "nom": "L'OR DU MELEUC",
@@ -284882,7 +284894,7 @@
     }
   },
   "passage_utc": "2026-12-20T15:35:51.213774+00:00",
-  "maj_utc": "2026-12-20T15:49:23.086197+00:00",
+  "maj_utc": "2026-12-20T15:49:26.873105+00:00",
   "bilan": {
     "chevaux_suivis": 6933,
     "tentatives_collecte": 28,
@@ -285514,7 +285526,7 @@
   "sync_kpi_utc": "2026-12-20T15:08:02.313302+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T15:35:51.213774+00:00",
-    "controle_utc": "2026-12-20T15:49:23.086197+00:00",
+    "controle_utc": "2026-12-20T15:49:26.873105+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 20,
     "premiere_carriere_validee_secondes": 61.98,
@@ -285522,16 +285534,16 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 28,
+    "requetes_http_geny": 29,
     "requetes_geny_par_ressource": {
-      "document": 28
+      "document": 29
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 518.01,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 20.28,
+    "duree_acces_geny_secondes": 20.9,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 88.68,
+    "carrieres_validees_par_heure_cycle": 88.27,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
