@@ -137,7 +137,7 @@ def tester_profils_direct(cache, test):
     from .signaux_avis_geny import priorite_direct, variables as variables_avis_geny
 
     with_geny, reference_geny = {}, {}
-    with_tandem, reference_tandem = {}, {}
+    with_tandem, reference_tandem, with_age_forme = {}, {}, {}
     observations_geny = selections_geny_differentes = 0
     fields = {'sans': (), **{champ: (champ,) for champ in SIGNAUX_PROFILS},
               'avec_les_deux': SIGNAUX_PROFILS}
@@ -193,6 +193,9 @@ def tester_profils_direct(cache, test):
             if len(variante_tandem) == 3 and variante_tandem <= partants.keys():
                 with_tandem[course] = len(variante_tandem & podium)
                 reference_tandem[course] = len(top3_publie & podium)
+                ajuste = set(doc.get('candidat_tandem_age_forme', {}).get('top3', []))
+                if len(ajuste) == 3 and ajuste <= partants.keys():
+                    with_age_forme[course] = len(ajuste & podium)
             avis = {h['numero']: variables_avis_geny(champs_avis_geny(
                 cache, course, h['numero'], h, depart, observation)) for h in classement}
             avec_avis = sum(bool(note) for note in avis.values())
@@ -230,6 +233,11 @@ def tester_profils_direct(cache, test):
     resultats['tandem_carriere'] = (
         {**summary(with_tandem), 'ecart_avec_direct_publie': paired_interval(with_tandem, reference_tandem)}
         if with_tandem else {'etat': 'DONNEES_INSUFFISANTES', 'courses': 0})
+    resultats['tandem_age_forme'] = (
+        {**summary(with_age_forme),
+         'ecart_avec_tandem_seul': paired_interval(with_age_forme, with_tandem),
+         'ecart_avec_direct_publie': paired_interval(with_age_forme, reference_tandem)}
+        if with_age_forme else {'etat': 'DONNEES_INSUFFISANTES', 'courses': 0})
     resultats['statut'] = 'EVALUE' if any(couverture.values()) or with_geny or with_tandem else 'DONNEES_INSUFFISANTES'
     return resultats
 
@@ -298,7 +306,8 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
     from .ml_v19 import AVIS_PMU, DEPART_RESEARCH, FERRURE_RESEARCH, PALMARES_RESEARCH
     from .avis_zeturf import GROUPES_ML
     from .valorisation_ml import GROUPES as VALORISATION
-    from .tandem_carriere import CARRIERE as TANDEM_CARRIERE, PARCOURS as TANDEM_PARCOURS
+    from .tandem_carriere import (CARRIERE as TANDEM_CARRIERE, PARCOURS as TANDEM_PARCOURS,
+                                 CONTEXTE as TANDEM_CONTEXTE)
     from .signaux_avis_geny import AVIS_FEATURES, STATUT_FEATURES
     report['ablation_validation'] = {}
     ablations = {**CRITERIA,
@@ -342,6 +351,9 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
         **VALORISATION,
         'Tandem carrière · victoires et podiums': TANDEM_CARRIERE,
         'Tandem carrière · parcours exact': TANDEM_CARRIERE + TANDEM_PARCOURS,
+        'Tandem carrière · âge et forme récente': TANDEM_CARRIERE + TANDEM_CONTEXTE,
+        'Tandem carrière · préparation attestée': TANDEM_CARRIERE + (
+            'objectif_course_annonce', 'course_transition_annoncee'),
     }
     report['variantes_validation'] = {}
     chosen_fields = FEATURES
