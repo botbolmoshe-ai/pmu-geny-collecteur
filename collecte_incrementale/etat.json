@@ -124890,7 +124890,7 @@
         "url_geny": "https://www.geny.com/cheval/2837747-monnaie-courante",
         "course": "1706071"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2837747",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-30T03:13:26.076736+00:00",
@@ -124898,7 +124898,7 @@
       "prochaine_verification_utc": "2026-12-01T03:13:26.076736+00:00",
       "nombre_performances": 25,
       "nombre_annonce_geny": 25,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-12",
       "sync_details": {
@@ -124924,7 +124924,22 @@
       },
       "sync_utc": "2026-11-30T03:13:56.895229+00:00",
       "derniere_course_officielle_utc": "2026-11-30T14:05:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-20T16:01:29.336376+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:25/26"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 26,
+        "nombre_extrait": 25,
+        "diagnostic": "resultats/incremental/2837747/1797782488749726859/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1701290/partants-pronostics"
+      }
     },
     "2837748": {
       "nom": "MILLESIME PIYA",
@@ -285123,13 +285138,13 @@
     }
   },
   "passage_utc": "2026-12-20T15:35:51.213774+00:00",
-  "maj_utc": "2026-12-20T16:01:25.431425+00:00",
+  "maj_utc": "2026-12-20T16:01:29.374323+00:00",
   "bilan": {
     "chevaux_suivis": 6933,
     "tentatives_collecte": 58,
     "captures_validees": 25,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 8,
+    "captures_incompletes_rejetees": 9,
     "collectes_rejetees": 33,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5495
@@ -285755,24 +285770,24 @@
   "sync_kpi_utc": "2026-12-20T15:08:02.313302+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T15:35:51.213774+00:00",
-    "controle_utc": "2026-12-20T16:01:25.431425+00:00",
+    "controle_utc": "2026-12-20T16:01:29.374323+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 25,
     "premiere_carriere_validee_secondes": 61.98,
-    "captures_incompletes_rejetees": 8,
+    "captures_incompletes_rejetees": 9,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 58,
+    "requetes_http_geny": 59,
     "requetes_geny_par_ressource": {
-      "document": 58
+      "document": 59
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 936.19,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 42.59,
+    "duree_acces_geny_secondes": 43.18,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 58.66,
+    "carrieres_validees_par_heure_cycle": 58.51,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
