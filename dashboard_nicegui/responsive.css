@@ -1,0 +1,29 @@
+/* Dispositions communes aux écrans NiceGUI ; aucun style lié aux données. */
+.pmu-shell { inline-size: 100%; max-inline-size: 80rem; margin-inline: auto; padding: clamp(.625rem, 2vw, 1.25rem); }
+.pmu-body { inline-size: 100%; min-inline-size: 0; overflow-wrap: anywhere; }
+.pmu-header { flex-wrap: nowrap; gap: .25rem; padding-inline: .5rem; }
+.pmu-header .q-btn { flex: 0 0 auto; min-inline-size: 44px; min-block-size: 44px; }
+.pmu-header-title { min-inline-size: 0; font-size: clamp(1rem, 4vw, 1.25rem); }
+.pmu-login { inline-size: min(20rem, calc(100% - 1.5rem)); }
+.pmu-grid { display: grid; inline-size: 100%; gap: .75rem; align-items: stretch; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.pmu-grid > * { min-inline-size: 0; max-inline-size: 100%; }
+.pmu-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); align-items: center; }
+.pmu-programme { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) auto; }
+.pmu-race-line { display: grid; inline-size: 100%; grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem; align-items: center; }
+.pmu-race-time { min-inline-size: 3.2rem; }
+.pmu-data-table { inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; }
+.pmu-data-table .q-table__middle { overflow-x: auto; }
+.pmu-data-table .q-table th { white-space: normal; min-inline-size: 5rem; }
+.pmu-data-table .q-table td { min-inline-size: 5rem; max-inline-size: 24rem; overflow-wrap: anywhere; }
+.pmu-scroll-hint { display: none; }
+.pmu-data-table .q-table__bottom { flex-wrap: wrap; }
+.pmu-select .q-field__native > span { min-inline-size: 0; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .pmu-programme { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pmu-programme > .q-btn { grid-column: 1 / -1; justify-self: start; }
+  .pmu-filters:not(.pmu-programme) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pmu-race-line { grid-template-columns: auto minmax(0, 1fr); }
+  .pmu-race-line > .q-btn { grid-column: 2; justify-self: start; }
+  .pmu-programme .q-btn, .pmu-race-line .q-btn, .pmu-filters .q-btn { min-block-size: 44px; }
+  .pmu-scroll-hint { display: block; }
+}
