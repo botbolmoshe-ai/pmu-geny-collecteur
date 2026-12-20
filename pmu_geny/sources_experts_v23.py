@@ -11,7 +11,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
-from .garde_avis import avant_depart
+from .garde_avis import avant_depart, h2_certifie
+from .echeances_production import instant
 from .ml_v19 import load, save
 from .liaison_chevaux_v22 import nom_normalise
 
@@ -63,6 +64,7 @@ def collecter(cache, course, raw, now=None, fetch=None):
     clock=(lambda:now) if now is not None else (lambda:datetime.now(timezone.utc))
     started=clock();departure=datetime.fromisoformat(course['depart'])
     if not avant_depart(cache, course, started):return 'APRES_DEPART'
+    if h2_certifie(cache, course, started):return 'H2_DEJA_PUBLIE'
     fetch=fetch or fetch_public
     cache=Path(cache);path=cache/'avis_experts'/f"{course['date']}_{course['code']}.json"
     old=load(path,{}) or {}
@@ -72,12 +74,12 @@ def collecter(cache, course, raw, now=None, fetch=None):
     def page(url):
         ident=hashlib.sha256(url.encode()).hexdigest()
         file=pages/(ident+'.json');prior=load(file,{}) or {}
-        try:fresh=(started-datetime.fromisoformat(prior['capture_utc'])).total_seconds()<3600
-        except (ValueError,KeyError):fresh=False
+        stamp = instant(prior.get('capture_utc'))
+        fresh = stamp is not None and 0 <= (started - stamp).total_seconds() < 3600
         if fresh:
             if prior.get('erreur'):raise RuntimeError(prior['erreur'])
             return prior['html'],prior['capture_utc']
-        if not avant_depart(cache, course, clock()):
+        if not avant_depart(cache, course, clock()) or h2_certifie(cache, course, clock()):
             raise ValueError('COLLECTE_APRES_DEPART')
         try:
             html=fetch(url)
@@ -96,8 +98,21 @@ def collecter(cache, course, raw, now=None, fetch=None):
             try:
                 html,capture=page(url);doc=parser_pmu(json.loads(html),course,participants)
             except Exception as exc:
-                capture=clock().isoformat()
-                doc={'chevaux':{},'pronostic':[],'erreur_pronostic':type(exc).__name__,'parametres':{}}
+                # Ne pas remplacer un avis déjà sourcé par des profils vides après un échec.
+                prior = (old.get('sources') or {}).get(source, {})
+                releve = instant(prior.get('capture_utc'))
+                if (old.get('version') == 23 and old.get('date') == course['date']
+                        and old.get('course') == course['code'] and releve and releve <= clock()
+                        and releve < departure and prior.get('chevaux')):
+                    doc = {**prior, 'chevaux': {
+                        n: dict(item) for n, item in prior['chevaux'].items()
+                        if matched(participants, number(n), item.get('nom', ''))},
+                        'dernier_controle': {'controle_utc': clock().isoformat(),
+                                            'statut': 'INDISPONIBLE', 'erreur': type(exc).__name__}}
+                    capture = prior['capture_utc']
+                else:
+                    capture=clock().isoformat()
+                    doc={'chevaux':{},'pronostic':[],'erreur_pronostic':type(exc).__name__,'parametres':{}}
             doc['parametres']={**course.get('parametres_pmu',{}),**{k:course[k] for k in ('discipline','distance_m','depart','nom','hippodrome') if course.get(k) is not None}}
             for n,p in participants.items():
                 doc['chevaux'].setdefault(n,{'nom':p.get('nom','')})['profil']=p
@@ -105,7 +120,12 @@ def collecter(cache, course, raw, now=None, fetch=None):
             sources[source]={**doc,'url':url,'capture_utc':capture,
                              'statut':'RECUPERE' if doc['chevaux'] else 'AUCUN_PARTANT_ASSOCIE',
                              'statut_pronostic':'PUBLIE' if doc['pronostic'] else 'NON_PUBLIE_OU_NON_ACCESSIBLE',
-                             'partants_associes':len(doc['chevaux']),'partants_attendus':len(participants)}
+                             'partants_associes':len(doc['chevaux']),'partants_attendus':len(participants),
+                             'partants_avec_commentaire':sum(
+                                 isinstance(e.get('commentaire'), str) and bool(e['commentaire'].strip())
+                                 for n, e in doc['chevaux'].items()
+                                 if participants.get(n, {}).get('statut_np') == 'PARTANT'),
+                             'partants_confirmes':sum(p.get('statut_np') == 'PARTANT' for p in participants.values())}
         except Exception as exc:
             sources[source]={'url':url,'statut':'INDISPONIBLE','erreur':f'{type(exc).__name__}: {str(exc)[:120]}',
                              'controle_utc':clock().isoformat(),'statut_pronostic':'NON_VERIFIE'}
@@ -127,7 +147,7 @@ def collecter(cache, course, raw, now=None, fetch=None):
                'avis_identiques':[],'politique_sources':'PMU_SEUL',
                'regle':'Avant départ; identité attestée; caractéristiques et avis PMU uniquement'})
     completer_partants(cache,course)
-    print(f"EXPERTS_SOURCES {course['date']} {course['code']} "+' | '.join(s.upper()+':'+str(d.get('partants_associes',0))+'/'+str(len(participants))+' prono='+d.get('statut_pronostic','NON_VERIFIE') for s,d in sources.items()),flush=True)
+    print(f"EXPERTS_SOURCES {course['date']} {course['code']} "+' | '.join(s.upper()+':'+str(d.get('partants_associes',0))+'/'+str(len(participants))+' commentaires='+str(d.get('partants_avec_commentaire',0))+'/'+str(d.get('partants_confirmes',0))+' prono='+d.get('statut_pronostic','NON_VERIFIE') for s,d in sources.items()),flush=True)
     return 'EXPERTS_'+str(sum(s.get('statut')=='RECUPERE' for s in sources.values()))+'_SUR_'+str(len(SOURCES))
 
 def completer_partants(cache,course):
