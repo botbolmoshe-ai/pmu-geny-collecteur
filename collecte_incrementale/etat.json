@@ -125506,14 +125506,14 @@
         "url_geny": "https://www.geny.com/cheval/2837830-marisa-du-chatelet",
         "course": "1706071"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2837830",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-20T10:52:39.651269+00:00",
       "derniere_verification_utc": "2026-11-20T10:52:39.651269+00:00",
       "prochaine_verification_utc": "2026-11-21T10:52:39.651269+00:00",
       "nombre_performances": 25,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-08",
       "sync_details": {
@@ -125548,7 +125548,19 @@
       "id_pmu": "MARISA DU CHATELET-VENUS PETTEVINIERE-CYPRIN D'ERABLE",
       "format_structure_geny": false,
       "nombre_annonce_geny": 25,
-      "premier_depart_reunion_utc": "2026-12-22T12:55:00+00:00"
+      "premier_depart_reunion_utc": "2026-12-22T12:55:00+00:00",
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-20T16:01:53.371203+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 26,
+        "nombre_extrait": 26,
+        "diagnostic": "resultats/incremental/2837830/1797782512746908083/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699161/partants-pronostics"
+      }
     },
     "2837831": {
       "nom": "MELODY DE L'EPINE",
@@ -285138,7 +285150,7 @@
     }
   },
   "passage_utc": "2026-12-20T15:35:51.213774+00:00",
-  "maj_utc": "2026-12-20T16:01:49.391964+00:00",
+  "maj_utc": "2026-12-20T16:01:53.405326+00:00",
   "bilan": {
     "chevaux_suivis": 6933,
     "tentatives_collecte": 59,
@@ -285770,7 +285782,7 @@
   "sync_kpi_utc": "2026-12-20T15:08:02.313302+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T15:35:51.213774+00:00",
-    "controle_utc": "2026-12-20T16:01:49.391964+00:00",
+    "controle_utc": "2026-12-20T16:01:53.405326+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 25,
     "premiere_carriere_validee_secondes": 61.98,
@@ -285778,16 +285790,16 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 59,
+    "requetes_http_geny": 60,
     "requetes_geny_par_ressource": {
-      "document": 59
+      "document": 60
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 950.18,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 43.18,
+    "duree_acces_geny_secondes": 43.8,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 57.76,
+    "carrieres_validees_par_heure_cycle": 57.61,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
