@@ -9,7 +9,6 @@ from pathlib import Path
 from dashboard.trot_analytics.dates import meme_date_sheets
 
 from .echeances_production import fichier_j1, instant, inventaire_pmu, lire, sauver, selection_predictive
-from .preparation_prochaines import evaluer
 
 
 def courses_attendues(cache, date):
@@ -88,6 +87,8 @@ def relire_partants(cache, date, rows):
 
 
 def controler(cache, obligation, now, preuve, *, streamlit=None):
+    from .preparation_prochaines import evaluer
+
     date = obligation['date']
     diagnostic = lire(cache / 'sources_pmu' / f'diagnostic_{date}.json')
     courses = courses_attendues(cache, date)
