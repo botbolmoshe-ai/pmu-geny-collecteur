@@ -126,7 +126,8 @@ def confrontations(cache, course, ids_partants, observation, *, index=None):
 
 def intention_course(cache, cle, course, numero, nom, avis_zeturf, observation):
     from .avis_zeturf import BRUIT, COMMENTAIRE
-    from .experience_interactions_ml import intention, textes_avant_course
+    from .experience_interactions_ml import textes_avant_course
+    from .preparation_course import intention
 
     textes = (*textes_avant_course(cache, cle, observation,
                                    {'depart': course['depart'], 'numero': numero, 'nom': nom}),
