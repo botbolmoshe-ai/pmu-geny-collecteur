@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 from trot_analytics.dates import DATETIME_DISPLAY, EPOCH, PARIS, afficher_instant
-from trot_analytics.logic import couverture_reunions, records, selected, number, timestamp, result_matching
+from trot_analytics.logic import couverture_reunions, records, selected, number, timestamp, result_matching, cote_affichee
 from trot_analytics.quality import render_quality
 from trot_analytics.correspondance_geny import COLONNE as COLONNE_GENY, STATUTS as STATUTS_GENY, libelle_historique, statut_ligne
 from trot_analytics.performance import performance_rows, render_performance
@@ -16,8 +16,8 @@ from trot_analytics.avis_pmu import relever_mentions
 from trot_analytics.engagement import ecart_plafond
 from trot_analytics.usages import GENY_HISTORIQUE, IPR
 from trot_analytics.profils import (
-    AUCUN_PROFIL, COLONNE_INDICES, COLONNE_PROFIL, NON_EVALUABLE, PALETTE,
-    SEPARATEUR_PROFILS, libelles_profils,
+    AUCUN_PROFIL, COLONNE_INDICES, COLONNE_PROFIL, NON_EVALUABLE, HORS_PERIMETRE, PALETTE,
+    SEPARATEUR_PROFILS, libelles_profils, profils_ligne,
 )
 
 st.set_page_config(page_title="TROT Analytics",page_icon="📊",layout="wide")
@@ -214,13 +214,8 @@ elif page=="Courses":
             for fond, texte, icone in (PALETTE[libelle],)
         )
 
-    def profils_ligne(row):
-        if row.get("Non-partant (NP)") == "NON_PARTANT":
-            return ()
-        return libelles_profils(row.get(COLONNE_PROFIL)) or (NON_EVALUABLE,)
-
     profil_filtre = st.multiselect("Filtrer les partants par profil",
-                                  [*PALETTE, NON_EVALUABLE, AUCUN_PROFIL], key="profils_filtre")
+                                  [*PALETTE, NON_EVALUABLE, AUCUN_PROFIL, HORS_PERIMETRE], key="profils_filtre")
     geny_filtre = st.multiselect("Filtrer par correspondance PMU–Geny", list(STATUTS_GENY),
                                  format_func=lambda code: STATUTS_GENY[code][0])
     if groups:
@@ -288,14 +283,10 @@ elif page=="Courses":
             odds = []
             odds_times = []
             for row in rows:
-                stamp = timestamp(row.get("Cotes · Relevé UTC"))
-                value = number(row.get("Cotes · Valeur"))
-                if (value is not None and value > 0 and stamp and depart and stamp < depart
-                        and stamp <= now and row.get("Non-partant (NP)") != "NON_PARTANT"):
-                    odds.append(value)
+                value, stamp = cote_affichee(row, depart, now)
+                odds.append(value)
+                if stamp:
                     odds_times.append(stamp)
-                else:
-                    odds.append(None)
             latest_odds = max(odds_times, default=None)
             if latest_odds:
                 st.caption("Dernier relevé PMU à " + afficher_instant(latest_odds)
