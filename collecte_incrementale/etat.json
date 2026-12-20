@@ -284522,7 +284522,26 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-22T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-20T15:44:37.629862+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:6/7"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 7,
+        "nombre_extrait": 6,
+        "diagnostic": "resultats/incremental/2882982/1797781477055070193/resultat.json",
+        "preuve_ecart_unitaire": {
+          "empreinte": "cd427d261e76d6e5b4bde05c9824e1369a4012174eb9c74cf7a97d96fcb08492",
+          "capture_utc": "2026-12-20T15:44:37.611878+00:00"
+        },
+        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
+      }
     },
     "2771894": {
       "nom": "KRISTALE D'ERABLE",
@@ -284726,13 +284745,13 @@
     }
   },
   "passage_utc": "2026-12-20T15:35:51.213774+00:00",
-  "maj_utc": "2026-12-20T15:44:33.915239+00:00",
+  "maj_utc": "2026-12-20T15:44:37.668858+00:00",
   "bilan": {
     "chevaux_suivis": 6933,
     "tentatives_collecte": 16,
     "captures_validees": 14,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 2,
+    "captures_incompletes_rejetees": 3,
     "collectes_rejetees": 2,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5495
@@ -285358,24 +285377,24 @@
   "sync_kpi_utc": "2026-12-20T15:08:02.313302+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T15:35:51.213774+00:00",
-    "controle_utc": "2026-12-20T15:44:33.915239+00:00",
+    "controle_utc": "2026-12-20T15:44:37.668858+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 14,
     "premiere_carriere_validee_secondes": 61.98,
-    "captures_incompletes_rejetees": 2,
+    "captures_incompletes_rejetees": 3,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 16,
+    "requetes_http_geny": 17,
     "requetes_geny_par_ressource": {
-      "document": 16
+      "document": 17
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 352.4,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 12.0,
+    "duree_acces_geny_secondes": 12.57,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 96.42,
+    "carrieres_validees_par_heure_cycle": 95.73,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
