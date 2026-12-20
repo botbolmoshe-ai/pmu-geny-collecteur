@@ -2,6 +2,7 @@
 import re
 import unicodedata
 from datetime import datetime
+from functools import lru_cache
 
 FIELDS = {
     'Date': ('date_course_historique', 'Date historique', 'Date'),
@@ -17,9 +18,11 @@ FIELDS = {
     'Allocation (€)': ('Geny · Allocation (€)', 'allocation_geny_eur'),
 }
 
+@lru_cache(maxsize=16384)
 def norm(value):
     return ' '.join(''.join(c for c in unicodedata.normalize('NFKD', str(value or '').casefold()) if not unicodedata.combining(c)).split())
 
+@lru_cache(maxsize=16384)
 def date_key(value):
     for fmt in ('%d/%m/%Y', '%Y-%m-%d', '%d/%m/%Y %H:%M', '%d/%m/%y'):
         try:
@@ -59,3 +62,22 @@ def filter_rows(rows, start='', end='', horse='', driver='', hip='Tous', rank='T
             continue
         result.append(row)
     return sorted(result, key=lambda row: date_key(row['Date']), reverse=True)
+
+def column_a1(index):
+    label = ''
+    while index >= 0:
+        index, rest = divmod(index, 26)
+        label = chr(65 + rest) + label
+        index -= 1
+    return label
+
+
+def row_blocks(rows, max_gap=4):
+    """Regrouper des lignes proches, sans requête par performance."""
+    blocks = []
+    for row in sorted(set(rows)):
+        if not blocks or row - blocks[-1][1] > max_gap:
+            blocks.append((row, row))
+        else:
+            blocks[-1] = (blocks[-1][0], row)
+    return blocks
