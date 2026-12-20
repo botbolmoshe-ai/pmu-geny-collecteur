@@ -6,7 +6,7 @@ import unittest
 
 from pmu_geny.apprentissage_h2 import VERSION, SOURCE
 from pmu_geny.echeances_production import VERSION_JALONS, sauver
-from pmu_geny.ml_v19 import MODEL_SCHEMA, dataset
+from pmu_geny.ml_v19 import MODEL_SCHEMA, dataset, pmu_rows
 
 
 class ApprentissageH2Tests(unittest.TestCase):
@@ -43,11 +43,13 @@ class ApprentissageH2Tests(unittest.TestCase):
             'arrivee': [{'numero': i, 'rang': i} for i in (1, 2, 3)]})
         sauver(self.cache / 'jalons' / 'jours' / f'{self.day}.json', {'reference_utc': self.depart})
 
-    def h2(self, *, contrat=True, photo=None, publication=None):
+    def h2(self, *, contrat=True, photo=None, publication=None, avis_observes=None):
         rows = self.sorties(1) if photo is None else photo
         doc = {'date': self.day, 'course': 'R1C1', 'depart': self.depart, 'calcul_utc': self.calcul,
                'donnees_observees_utc': self.observation, 'entrees_modele': rows,
                'classement_complet': rows, 'top3': rows[:3]}
+        if avis_observes:
+            doc['avis_observes_utc'] = avis_observes
         if contrat:
             doc.update(contrat_entrees_apprentissage=VERSION, source_entrees_apprentissage=SOURCE,
                        schema_entrees_apprentissage=MODEL_SCHEMA)
@@ -96,3 +98,28 @@ class ApprentissageH2Tests(unittest.TestCase):
                 rows, n = dataset(self.cache, self.now)
                 self.assertEqual((n, len(rows)), (1, 4))
                 self.assertEqual(rows[0]['features']['avis_pmu_score_texte'], 0)
+
+    def test_ml_inclut_un_commentaire_recu_entre_partants_et_calcul(self):
+        course = {**self.reference, 'depart': self.depart, 'nombre_declares': 3}
+        raw = {'participants': [{'numPmu': n, 'nom': f'Cheval {n}', 'nonPartant': False}
+                                for n in (1, 2, 3)]}
+        capture = datetime.fromisoformat(self.observation)
+        avis_at = self.day + 'T11:55:35+01:00'
+        sauver(self.cache / 'avis_experts' / f'{self.key}.json',
+               {'version': 23, 'date': self.day, 'course': 'R1C1', 'sources': {'pmu': {
+                   'capture_utc': avis_at, 'chevaux': {'1': {'nom': 'Cheval 1',
+                                        'commentaire': 'En grande forme'}}}}})
+        avant = pmu_rows(self.cache, course, raw, capture)
+        apres = pmu_rows(self.cache, course, raw, capture, observation_avis=datetime.fromisoformat(avis_at))
+        invalide = pmu_rows(self.cache, course, raw, capture, observation_avis=datetime.fromisoformat(self.depart))
+        self.assertEqual((avant[0], apres[0], invalide[0]), ('OK', 'OK', 'OK'))
+        self.assertNotIn('avis_pmu_score_texte', avant[1][0]['features'])
+        self.assertIn('avis_pmu_score_texte', apres[1][0]['features'])
+        self.assertNotIn('avis_pmu_score_texte', invalide[1][0]['features'])
+
+    def test_photo_h2_reutilise_l_heure_reelle_des_avis_sans_fuite(self):
+        avis_at = self.day + 'T11:55:35+01:00'
+        self.h2(avis_observes=avis_at)
+        self.assertEqual(dataset(self.cache, self.now)[0][0]['observation_utc'], avis_at)
+        self.h2(avis_observes=self.day + 'T11:56:01+01:00')
+        self.assertEqual(dataset(self.cache, self.now)[0][0]['features']['avis_pmu_score_texte'], 0)
