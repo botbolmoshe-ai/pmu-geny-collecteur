@@ -12,6 +12,16 @@ def number(value):
 def timestamp(value):
     return instant_iso(value)
 
+def cote_affichee(row, depart, now):
+    """Lire le rapport PMU publié, sans inventer ni prolonger une cote."""
+    stamp = timestamp(row.get('Cotes · Rapport PMU UTC', row.get('Cotes · Relevé UTC')))
+    value = number(row.get('Cotes · Valeur'))
+    if (row.get('Non-partant (NP)') == 'PARTANT' and value is not None
+            and value > 0 and stamp and depart and stamp < depart and stamp <= now):
+        return value, stamp
+    return None, None
+
+
 def matching(value):
     x=number(value)
     return round(x*100/3,2) if x in (0,1,2,3) else None
