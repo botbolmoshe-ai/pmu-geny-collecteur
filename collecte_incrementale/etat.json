@@ -102344,14 +102344,14 @@
         "url_geny": "https://www.geny.com/cheval/2816318-louisiane-girl",
         "course": "1706069"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2816318",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-26T02:55:55.132835+00:00",
       "derniere_verification_utc": "2026-11-26T02:55:55.132835+00:00",
       "prochaine_verification_utc": "2026-11-27T02:55:55.132835+00:00",
       "nombre_performances": 19,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-03",
       "sync_details": {
@@ -102385,7 +102385,19 @@
       "derniere_course_officielle_utc": "2026-11-26T15:15:00+00:00",
       "nombre_annonce_geny": 19,
       "id_pmu": "LOUISIANE GIRL-TAHITIENNE GIRL-NIKY",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-20T16:28:42.432400+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 20,
+        "nombre_extrait": 20,
+        "diagnostic": "resultats/incremental/2816318/1797784121909293638/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1700109/partants-pronostics"
+      }
     },
     "2816492": {
       "nom": "MAGICO DE LOU",
@@ -285695,7 +285707,7 @@
     }
   },
   "passage_utc": "2026-12-20T16:11:43.950499+00:00",
-  "maj_utc": "2026-12-20T16:28:38.318406+00:00",
+  "maj_utc": "2026-12-20T16:28:42.478962+00:00",
   "bilan": {
     "chevaux_suivis": 6932,
     "tentatives_collecte": 41,
@@ -286152,7 +286164,7 @@
   "sync_kpi_utc": "2026-12-20T16:10:17.001515+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T16:11:43.950499+00:00",
-    "controle_utc": "2026-12-20T16:28:38.318406+00:00",
+    "controle_utc": "2026-12-20T16:28:42.478962+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
     "premiere_carriere_validee_secondes": 36.59,
@@ -286160,16 +286172,16 @@
     "captures_avec_reserve": 4,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 41,
+    "requetes_http_geny": 42,
     "requetes_geny_par_ressource": {
-      "document": 41
+      "document": 42
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 533.13,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 31.46,
+    "duree_acces_geny_secondes": 31.98,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 14.2,
+    "carrieres_validees_par_heure_cycle": 14.14,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
