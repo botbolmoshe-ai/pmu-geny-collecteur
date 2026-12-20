@@ -284730,7 +284730,26 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-22T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-20T15:46:13.822264+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:12/13"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 13,
+        "nombre_extrait": 12,
+        "diagnostic": "resultats/incremental/2817598/1797781573254731877/resultat.json",
+        "preuve_ecart_unitaire": {
+          "empreinte": "2301d6687a02a797e8b73d2de82c498f13775b75da8b13aea18f18d7669f92e8",
+          "capture_utc": "2026-12-20T15:46:13.799814+00:00"
+        },
+        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
+      }
     },
     "2809185": {
       "nom": "LAPONIE D'EMMA",
@@ -284784,13 +284803,13 @@
     }
   },
   "passage_utc": "2026-12-20T15:35:51.213774+00:00",
-  "maj_utc": "2026-12-20T15:46:10.101629+00:00",
+  "maj_utc": "2026-12-20T15:46:13.851154+00:00",
   "bilan": {
     "chevaux_suivis": 6933,
     "tentatives_collecte": 20,
     "captures_validees": 16,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 4,
+    "captures_incompletes_rejetees": 5,
     "collectes_rejetees": 4,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5495
@@ -285416,24 +285435,24 @@
   "sync_kpi_utc": "2026-12-20T15:08:02.313302+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T15:35:51.213774+00:00",
-    "controle_utc": "2026-12-20T15:46:10.101629+00:00",
+    "controle_utc": "2026-12-20T15:46:13.851154+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 16,
     "premiere_carriere_validee_secondes": 61.98,
-    "captures_incompletes_rejetees": 4,
+    "captures_incompletes_rejetees": 5,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 20,
+    "requetes_http_geny": 21,
     "requetes_geny_par_ressource": {
-      "document": 20
+      "document": 21
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 408.03,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 14.64,
+    "duree_acces_geny_secondes": 15.2,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 93.07,
+    "carrieres_validees_par_heure_cycle": 92.51,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
