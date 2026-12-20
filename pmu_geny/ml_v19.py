@@ -12,6 +12,7 @@ from collections import defaultdict
 
 from .profils_partants import SIGNAUX_PROFILS
 from .valorisation_ml import CHAMPS as VALORISATION
+from .tandem_carriere import CHAMPS as TANDEM_CARRIERE
 from .avis_zeturf import GROUPES_ML as GROUPES_ZETURF
 from .signaux_avis_geny import AVIS_FEATURES, STATUT_FEATURES
 
@@ -248,7 +249,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
     from .signaux_avis_geny import variables as variables_avis_geny
     from .engagement_ml import calculer as calculer_engagement
     from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
-    from . import valorisation_ml
+    from . import tandem_carriere, valorisation_ml
     cache=Path(cache)
     participants=_list(raw,'participants','partants')
     if len(participants)<3:return 'PARTANTS_INSUFFISANTS',[],{}
@@ -388,6 +389,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
                 if valoriser:
                     research.update(valorisation_ml.historique(
                         course, profil, historique_forme.get('performances', []), now))
+                    research.update(tandem_carriere.evaluer(course, profil, link, now).get('variables', {}))
                     research.update(confrontation.get(profil.get('id_pmu'), {}))
                     research.update(valorisation_ml.intention_course(
                         cache, engagement, course, numero, horse_name, avis_partant, now))
@@ -735,7 +737,7 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipatio
     schema, fields = signature
     added = fields[len(FEATURES):]
     supported = (schema == MODEL_SCHEMA and fields[:len(FEATURES)] == FEATURES
-                 and len(set(added)) == len(added) and set(added) <= set((*OPTIONAL_FEATURES, *VALORISATION, *PALMARES_FIELDS, *AVIS_MODELE))) or (
+                 and len(set(added)) == len(added) and set(added) <= set((*OPTIONAL_FEATURES, *VALORISATION, *PALMARES_FIELDS, *AVIS_MODELE, *TANDEM_CARRIERE))) or (
         signature == ('pmu-podium-v33', LEGACY_FEATURES)) or (
         experimental and schema == ACTIVE_MODEL_SCHEMA
         and fields in (PREVIOUS_ACTIVE_FEATURES, ACTIVE_FEATURES_AVANT_AVIS, ACTIVE_FEATURES))
