@@ -23,7 +23,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C2": {
@@ -48,7 +48,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C3": {
@@ -73,7 +73,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C4": {
@@ -98,7 +98,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C5": {
@@ -123,7 +123,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C6": {
@@ -148,7 +148,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C7": {
@@ -173,7 +173,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C8": {
@@ -198,7 +198,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C9": {
@@ -223,7 +223,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     }
   },
@@ -258,10 +258,10 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-20T11:16:08.160886+00:00",
+  "dernier_controle_pmu": "2026-12-20T12:01:26.366341+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-20",
-    "horodatage_utc": "2026-12-20T11:16:08.160886+00:00",
+    "horodatage_utc": "2026-12-20T12:01:26.366341+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/20122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 9,
@@ -726,7 +726,7 @@
         "date": "2026-12-20",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-20T13:23:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -1054,9 +1054,13 @@
         "date": "2026-12-20",
         "hippodrome": "HIPPODROME DE PONTCHATEAU",
         "depart": "2026-12-20T12:31:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          12,
+          5,
+          11
+        ],
         "priorite_metier": null,
         "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
         "allocation_eur": 19500,
@@ -1083,7 +1087,7 @@
         "date": "2026-12-20",
         "hippodrome": "HIPPODROME DE PONTCHATEAU",
         "depart": "2026-12-20T13:03:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
         "top3_attendu": false,
         "podium_definitif_pmu": [],
         "priorite_metier": null,
@@ -1306,7 +1310,7 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX UNE DE MAI",
         "depart": "2026-12-20T13:23:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 12,
         "num_reunion": 1,
         "num_course": 1,
