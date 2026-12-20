@@ -232,13 +232,26 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
 
 
 def zeturf(cache, courses, clock, publier, sleep=time.sleep):
+    precedents = lire(cache / collecte_zeturf.ETAT).get('courses', {})
+
+    def priorite(course):
+        engagement = f"{course['date']}_{course['code']}"
+        precedent = precedents.get(engagement, {})
+        # Ne pas épuiser le passage sur les mêmes courses : première lecture,
+        # puis les sources encore vides, puis les avis déjà relevés.
+        if not instant(precedent.get('tentative_utc')):
+            return 0
+        return 2 if (precedent.get('dernier_releve')
+                     or precedent.get('statut') == 'AVIS_RECUS') else 1
+
     total = 0
-    for course in courses:
+    for course in sorted(courses, key=priorite):
         if total >= 6:
             break
         if total:
             sleep(5)
-        if not avant_depart(cache, course, clock()):
+        now = clock()
+        if not avant_depart(cache, course, now) or h2_certifie(cache, course, now):
             continue
         statut = collecte_zeturf.collecter(cache, course, clock, publier=publier)
         print('ZETURF', course['code'], statut)
