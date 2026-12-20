@@ -105,7 +105,7 @@ class AppTests(unittest.TestCase):
         self.assertEqual(len(self.app.exception),0)
         self.mock_build.assert_not_called()
         self.mock_coverage.assert_not_called()
-        self.assertTrue(any('Version interface :' in x.value for x in self.app.caption))
+        self.assertTrue(any('Lecture seule' in x.value for x in self.app.caption))
 
     def test_performance_couverture_journaliere_et_lecture_en_cache(self):
         import json
@@ -192,8 +192,7 @@ class AppTests(unittest.TestCase):
         self.app.selectbox(key='course_consultation').set_value(self.today.isoformat() + '|R1C4').run()
         self.assertFalse(self.app.exception)
         self.assertEqual(len(self.app.dataframe), 1)
-        self.assertIn('PRIX DE BRIARE', self.app.expander[0].label)
-        self.assertEqual(len(self.app.expander), 1)
+        self.assertEqual([x.value for x in self.app.subheader], ['PRIX DE BRIARE'])
         self.assertEqual(self.app.dataframe[0].value['Cheval'].tolist(), ['Briare 1', 'Briare 2', 'Briare 3'])
         self.assertTrue(any('Cotes 3/3' in c.value for c in self.app.caption))
         self.app.checkbox(key='details_partants').check().run()
@@ -272,7 +271,7 @@ class AppTests(unittest.TestCase):
         self.app.radio[0].set_value('Courses').run()
         self.assertEqual(len(self.app.exception), 0)
         tableau = self.app.dataframe[0]
-        self.assertIn('PRIX TEST', self.app.expander[0].label)
+        self.assertIn('PRIX TEST', [heading.value for heading in self.app.subheader])
         captions = [caption.value for caption in self.app.caption]
         self.assertTrue(any('Course C' in line and '53\u202f000 €' in line for line in captions))
         self.assertTrue(any('5 ans' in line and 'Grande piste · Autostart' in line for line in captions))
