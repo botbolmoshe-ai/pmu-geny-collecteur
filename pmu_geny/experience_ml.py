@@ -138,6 +138,8 @@ def tester_profils_direct(cache, test):
 
     with_geny, reference_geny = {}, {}
     with_tandem, reference_tandem, with_age_forme = {}, {}, {}
+    with_record, reference_record = {}, {}
+    selections_record_differentes = 0
     observations_geny = selections_geny_differentes = 0
     fields = {'sans': (), **{champ: (champ,) for champ in SIGNAUX_PROFILS},
               'avec_les_deux': SIGNAUX_PROFILS}
@@ -188,6 +190,11 @@ def tester_profils_direct(cache, test):
                 evaluations[nom] = {h['numero'] for h in sorted(classement, key=ordre)[:3]}
             if evaluations['avec_les_deux'] != top3_publie:
                 continue
+            record = set(doc.get('candidat_record_parcours', {}).get('top3', []))
+            if len(record) == 3 and record <= partants.keys():
+                with_record[course] = len(record & podium)
+                reference_record[course] = len(top3_publie & podium)
+                selections_record_differentes += record != top3_publie
             tandem = doc.get('candidat_tandem_carriere', {})
             variante_tandem = set(tandem.get('top3', []))
             if len(variante_tandem) == 3 and variante_tandem <= partants.keys():
@@ -238,7 +245,12 @@ def tester_profils_direct(cache, test):
          'ecart_avec_tandem_seul': paired_interval(with_age_forme, with_tandem),
          'ecart_avec_direct_publie': paired_interval(with_age_forme, reference_tandem)}
         if with_age_forme else {'etat': 'DONNEES_INSUFFISANTES', 'courses': 0})
-    resultats['statut'] = 'EVALUE' if any(couverture.values()) or with_geny or with_tandem else 'DONNEES_INSUFFISANTES'
+    resultats['record_parcours'] = (
+        {**summary(with_record), 'selections_modifiees': selections_record_differentes,
+         'ecart_avec_direct_publie': paired_interval(with_record, reference_record)}
+        if with_record else {'etat': 'DONNEES_INSUFFISANTES', 'courses': 0})
+    resultats['statut'] = ('EVALUE' if any(couverture.values()) or with_geny or with_tandem or with_record
+                          else 'DONNEES_INSUFFISANTES')
     return resultats
 
 
@@ -308,6 +320,7 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
     from .valorisation_ml import GROUPES as VALORISATION
     from .tandem_carriere import (CARRIERE as TANDEM_CARRIERE, PARCOURS as TANDEM_PARCOURS,
                                  CONTEXTE as TANDEM_CONTEXTE)
+    from .records_parcours import RECORD as RECORD_PARCOURS, RECENT as CHRONO_RECENT, RELATIF as CHRONO_RELATIF
     from .signaux_avis_geny import AVIS_FEATURES, STATUT_FEATURES
     report['ablation_validation'] = {}
     ablations = {**CRITERIA,
@@ -349,6 +362,9 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
         **PALMARES_RESEARCH,
         **GROUPES_ML,
         **VALORISATION,
+        'Record sur le même parcours': RECORD_PARCOURS,
+        'Record et repère face au lot': RECORD_PARCOURS + CHRONO_RELATIF,
+        'Record et chronos récents': RECORD_PARCOURS + CHRONO_RECENT,
         'Tandem carrière · victoires et podiums': TANDEM_CARRIERE,
         'Tandem carrière · parcours exact': TANDEM_CARRIERE + TANDEM_PARCOURS,
         'Tandem carrière · âge et forme récente': TANDEM_CARRIERE + TANDEM_CONTEXTE,

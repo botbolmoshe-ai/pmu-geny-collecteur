@@ -249,7 +249,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
     from .signaux_avis_geny import variables as variables_avis_geny
     from .engagement_ml import calculer as calculer_engagement
     from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
-    from . import tandem_carriere, valorisation_ml
+    from . import records_parcours, tandem_carriere, valorisation_ml
     cache=Path(cache)
     participants=_list(raw,'participants','partants')
     if len(participants)<3:return 'PARTANTS_INSUFFISANTS',[],{}
@@ -282,6 +282,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
     from .avis_experts_v22 import POSITIVE
     preuve_programme = programme_qualifie(course) if not legacy else None
     rows=[];seen=set();with_history=0;with_partial=0;unknown_np=0
+    records = {}
     for item in participants:
         if not isinstance(item,dict):continue
         numero=_num(item,'numPmu','num','numero','numeroPmu')
@@ -390,6 +391,10 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
                     research.update(valorisation_ml.historique(
                         course, profil, historique_forme.get('performances', []), now))
                     research.update(tandem_carriere.evaluer(course, profil, link, now).get('variables', {}))
+                    if profil.get('statut_np') == 'PARTANT':
+                        records[numero] = records_parcours.calculer(
+                            course, link, now, recul_m=depart_trot.get('recul_m', 0))
+                        research.update(records[numero])
                     research.update(confrontation.get(profil.get('id_pmu'), {}))
                     research.update(valorisation_ml.intention_course(
                         cache, engagement, course, numero, horse_name, avis_partant, now))
@@ -403,6 +408,10 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None):
                      'driver_pmu_libelle':profil.get('driver_jockey'),
                      'score_direct_pmu':direct,
                      'features':{**features_values, **research}})
+    if records:
+        relatifs = records_parcours.comparer(records, len(rows))
+        for row in rows:
+            row['features'].update(relatifs.get(row['numero'], {}))
     if len(rows)<3:return 'PARTANTS_INSUFFISANTS',[],{}
     if course.get('nombre_declares') and len(seen)!=int(course['nombre_declares']):
         return 'LISTE_PARTANTS_INCOMPLETE',[],{}
