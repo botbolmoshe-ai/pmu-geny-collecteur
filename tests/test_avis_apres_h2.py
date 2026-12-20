@@ -68,3 +68,72 @@ class AvisApresH2Tests(unittest.TestCase):
                    {'reference_utc': f'{day}T12:50:00+01:00'})
             self.assertEqual(courses_a('09:49'), ['R2C5'])
             self.assertEqual(courses_a('09:50'), ['R2C5', 'R1C9'])
+
+
+
+class RepriseAvisJ1Tests(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.cache = Path(tmp.name)
+        self.date = '2026-12-22'
+        self.recu = {'date_cible': self.date, 'controle_utc': '2026-12-21T07:15:00+01:00'}
+        self.courses = [
+            dict(date=self.date, code=f'R1C{i}', hippodrome='VINCENNES',
+                 nom=f'PRIX TEST {i}', discipline='TROT_ATTELE', distance_m=2700,
+                 allocation_eur=52000, depart=f'{self.date}T1{i+3}:00:00+01:00', nombre_declares=2)
+            for i in (1, 2)
+        ]
+        sauver(self.cache / 'sources_pmu/programme_2026-12-21.json',
+               {'date_controle_utc': '2026-12-21T06:00:00+01:00', 'programme': [],
+                'inventaire_reunions': [{'code': 'R2C1', 'hippodrome': 'AUTRE'}]})
+        sauver(self.cache / f'sources_pmu/programme_{self.date}.json',
+               {'date_controle_utc': '2026-12-21T06:00:00+01:00', 'programme': self.courses})
+        for i in (1, 2):
+            sauver(self.cache / f'partants_actuels/{self.date}_R1C{i}.json',
+                   {'capture_utc': '2026-12-21T07:00:00+01:00',
+                    'chevaux': {'1': {'nom': 'Éclair', 'statut_np': 'PARTANT'},
+                                '2': {'nom': 'Absent', 'statut_np': 'NON_PARTANT'}}})
+
+    def reprise(self, source, heure):
+        now = datetime.fromisoformat('2026-12-21T' + heure + ':00+01:00')
+        return avis_futurs.preparation_j1(self.cache, source, now)
+
+    def test_geny_statut_seul_ne_solde_pas_course_et_reprise_unique(self):
+        receipt = self.cache / avis_futurs.ANTICIPATION['geny']
+        self.assertEqual(len(self.reprise('geny', '07:15')), 2)
+        sauver(receipt, self.recu)
+        from pmu_geny import avis_geny
+        for i in (1, 2):
+            doc = {'capture_utc': '2026-12-21T07:15:00+01:00', 'cheval': 'ECLAIR',
+                   avis_geny.COLONNES[0]: next(iter(avis_geny.STATUTS))}
+            if i == 1:
+                doc[avis_geny.COLONNES[1]] = 'Commentaire avéré'
+            sauver(self.cache / avis_geny.DOSSIER / f'{self.date}_R1C{i}_1.json', doc)
+        self.assertFalse(self.reprise('geny', '17:59'))
+        sauver(self.cache / avis_futurs.ETAT, {'pause': '2026-12-21T18:35:00+01:00'})
+        self.assertFalse(self.reprise('geny', '18:15'))
+        routes = self.reprise('geny', '18:45')
+        self.assertEqual([(c['code'], c['reprise_avis_j1']) for c in routes], [('R1C2', True)])
+        sauver(receipt, dict(self.recu, reprise_soir_utc='2026-12-21T18:45:00+01:00'))
+        self.assertFalse(self.reprise('geny', '19:15'))
+
+    def test_zeturf_preuve_publiee_exclut_course_complete(self):
+        from pmu_geny import avis_zeturf
+        sauver(self.cache / avis_futurs.ANTICIPATION['zeturf'], self.recu)
+        for i in (1, 2):
+            key = f'{self.date}_R1C{i}'
+            sauver(self.cache / avis_zeturf.DOSSIER / key / '20261221T061500000000Z.json',
+                   {'version': 1, 'engagement': key, 'capture_utc': '2026-12-21T07:15:00+01:00',
+                    'url': f'https://www.zeturf.fr/fr/course-du-jour/{self.date}/R1C{i}-vincennes-prix-test',
+                    'chevaux': {'1': {'nom': 'ECLAIR',
+                                      ('commentaire' if i == 1 else 'bruit_ecurie'): 'Texte sourcé recevable'}}})
+        from pmu_geny import collecte_zeturf
+        sauver(self.cache / collecte_zeturf.ETAT, {'pause_jusque': '2026-12-21T18:40:00+01:00'})
+        self.assertFalse(self.reprise('zeturf', '18:25'))
+        self.assertEqual([c['code'] for c in self.reprise('zeturf', '18:55')], ['R1C2'])
+
+    def test_pas_de_double_passage_si_le_premier_a_deja_eu_lieu_le_soir(self):
+        sauver(self.cache / avis_futurs.ANTICIPATION['geny'],
+               dict(self.recu, controle_utc='2026-12-21T18:15:00+01:00'))
+        self.assertFalse(self.reprise('geny', '18:45'))
