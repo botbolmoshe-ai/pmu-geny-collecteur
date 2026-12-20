@@ -100,6 +100,29 @@ class AppTests(unittest.TestCase):
         table = next(item.value for item in self.app.dataframe if 'Avancement' in item.value)
         self.assertEqual(table['Avancement'].tolist(), [.6])
 
+    def test_ouverture_sur_un_processus_qui_conserve_les_anciens_modules(self):
+        from types import ModuleType
+        from trot_analytics import logic, profils
+
+        modules = {}
+        for source, absents in ((logic, ('cote_affichee',)),
+                                (profils, ('HORS_PERIMETRE', 'profils_ligne'))):
+            module = ModuleType(source.__name__)
+            module.__dict__.update({k: v for k, v in vars(source).items() if k not in absents})
+            modules[source.__name__] = module
+        self.source(odds=True)
+        self.app.session_state.authenticated = True
+        with patch.dict('sys.modules', modules):
+            import sys
+            sys.modules.pop('trot_analytics.affichage_registre_v2', None)
+            with self.assertRaises(ImportError):
+                exec('from trot_analytics.logic import cote_affichee', {})
+            self.app.run()
+            self.assertFalse(self.app.exception)
+            self.app.radio[0].set_value('Courses').run()
+            self.assertFalse(self.app.exception)
+            self.assertEqual(self.app.dataframe[0].value['Cote PMU'].iloc[0], 7.5)
+
     def test_authentication_blocks_reads_until_login(self):
         self.app.run()
         self.assertEqual(len(self.app.exception),0)
