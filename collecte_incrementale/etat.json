@@ -140126,14 +140126,14 @@
         "url_geny": "https://www.geny.com/cheval/2848155-my-darling-haufor",
         "course": "1706071"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2848155",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-22T22:53:17.595038+00:00",
       "derniere_verification_utc": "2026-11-22T22:53:17.595038+00:00",
       "prochaine_verification_utc": "2026-11-23T22:53:17.595038+00:00",
       "nombre_performances": 12,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-22",
       "sync_details": {
@@ -140166,7 +140166,19 @@
       "sync_utc": "2026-11-22T22:53:32.932918+00:00",
       "nombre_annonce_geny": 12,
       "id_pmu": "MY DARLING HAUFOR-DARLING HAUFOR-SCIPION DU GOUTIER",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-20T16:34:01.778101+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 12,
+        "nombre_extrait": 12,
+        "diagnostic": "resultats/incremental/2848155/1797784441166699118/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699527/partants-pronostics"
+      }
     },
     "2848309": {
       "nom": "MILLESIMA",
@@ -285838,7 +285850,7 @@
     }
   },
   "passage_utc": "2026-12-20T16:11:43.950499+00:00",
-  "maj_utc": "2026-12-20T16:33:57.259956+00:00",
+  "maj_utc": "2026-12-20T16:34:01.827253+00:00",
   "bilan": {
     "chevaux_suivis": 6932,
     "tentatives_collecte": 54,
@@ -286295,7 +286307,7 @@
   "sync_kpi_utc": "2026-12-20T16:10:17.001515+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T16:11:43.950499+00:00",
-    "controle_utc": "2026-12-20T16:33:57.259956+00:00",
+    "controle_utc": "2026-12-20T16:34:01.827253+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "premiere_carriere_validee_secondes": 36.59,
@@ -286303,16 +286315,16 @@
     "captures_avec_reserve": 4,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 54,
+    "requetes_http_geny": 55,
     "requetes_geny_par_ressource": {
-      "document": 54
+      "document": 55
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 702.4,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 40.83,
+    "duree_acces_geny_secondes": 41.44,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 16.2,
+    "carrieres_validees_par_heure_cycle": 16.14,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
