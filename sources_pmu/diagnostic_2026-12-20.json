@@ -1,6 +1,6 @@
 {
   "date": "2026-12-20",
-  "horodatage_utc": "2026-12-20T13:31:16.890421+00:00",
+  "horodatage_utc": "2026-12-20T14:06:04.205753+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/20122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 9,
@@ -530,9 +530,13 @@
       "date": "2026-12-20",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-20T14:33:00+01:00",
-      "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        11,
+        10,
+        12
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 240000,
@@ -559,7 +563,7 @@
       "date": "2026-12-20",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-20T15:15:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -932,9 +936,13 @@
       "date": "2026-12-20",
       "hippodrome": "HIPPODROME DE PONTCHATEAU",
       "depart": "2026-12-20T14:50:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        4,
+        9,
+        12
+      ],
       "priorite_metier": null,
       "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
       "allocation_eur": 20000,
@@ -1134,13 +1142,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE VINCENNES",
       "depart": "2026-12-20T14:33:00+01:00",
-      "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 13,
       "num_reunion": 1,
       "num_course": 3,
       "distance_m": 2700,
       "discipline": "TROT_MONTE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        11,
+        10,
+        12
+      ],
       "parametres_pmu": {
         "distance": 2700,
         "discipline": "MONTE",
@@ -1164,7 +1176,7 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE BRIARE",
       "depart": "2026-12-20T15:15:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 18,
       "num_reunion": 1,
       "num_course": 4,
@@ -1329,5 +1341,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
