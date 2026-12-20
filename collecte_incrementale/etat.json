@@ -285233,7 +285233,7 @@
     },
     "2882982": {
       "nom": "NEFERHOTEP",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "15",
       "engagement": "2026-12-22_R1C4",
       "vu_utc": "2026-12-20T16:11:43.950499+00:00",
@@ -285241,7 +285241,7 @@
       "id_pmu": "NEFERHOTEP-OPPORTUNE D'ORTIGE-CLIF DU POMMEREUX",
       "verification_periodique": true,
       "id": "2882982",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2882982",
         "nom": "Neferhotep",
@@ -285252,28 +285252,23 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2023,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "premier_depart_reunion_utc": "2026-12-22T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-20T15:44:37.629862+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:6/7"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 7,
-        "nombre_extrait": 6,
-        "diagnostic": "resultats/incremental/2882982/1797781477055070193/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "cd427d261e76d6e5b4bde05c9824e1369a4012174eb9c74cf7a97d96fcb08492",
-          "capture_utc": "2026-12-20T15:44:37.611878+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-20T16:12:44.962748+00:00",
+      "derniere_verification_utc": "2026-12-20T16:12:44.962748+00:00",
+      "prochaine_verification_utc": "2026-12-21T16:12:44.962748+00:00",
+      "nombre_performances": 6,
+      "nombre_annonce_geny": 7,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-20T15:44:37.611878+00:00",
+        "empreinte": "cd427d261e76d6e5b4bde05c9824e1369a4012174eb9c74cf7a97d96fcb08492"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-08-13",
+      "format_structure_geny": true
     },
     "2771894": {
       "nom": "KRISTALE D'ERABLE",
@@ -285707,14 +285702,14 @@
     }
   },
   "passage_utc": "2026-12-20T16:11:43.950499+00:00",
-  "maj_utc": "2026-12-20T16:12:40.584428+00:00",
+  "maj_utc": "2026-12-20T16:12:45.094046+00:00",
   "bilan": {
     "chevaux_suivis": 6932,
     "tentatives_collecte": 2,
-    "captures_validees": 1,
+    "captures_validees": 2,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 1,
-    "collectes_rejetees": 1,
+    "collectes_rejetees": 0,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5469
   },
@@ -286164,24 +286159,24 @@
   "sync_kpi_utc": "2026-12-20T16:10:17.001515+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T16:11:43.950499+00:00",
-    "controle_utc": "2026-12-20T16:12:40.584428+00:00",
+    "controle_utc": "2026-12-20T16:12:45.094046+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 1,
+    "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 36.59,
     "captures_incompletes_rejetees": 1,
-    "captures_avec_reserve": 1,
+    "captures_avec_reserve": 2,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 2,
+    "requetes_http_geny": 3,
     "requetes_geny_par_ressource": {
-      "document": 2
+      "document": 3
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 25.17,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 1.84,
+    "duree_acces_geny_secondes": 2.57,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 63.57,
+    "carrieres_validees_par_heure_cycle": 117.76,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -286193,7 +286188,7 @@
     },
     "chevaux_differes_sans_lien_geny": 0,
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AVEC_REJETS",
+    "statut_acquisition": "VALIDEE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
@@ -286210,7 +286205,7 @@
     "synchronisations_en_attente": 1,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-20T16:12:20.392630+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-20T16:12:44.962748+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
