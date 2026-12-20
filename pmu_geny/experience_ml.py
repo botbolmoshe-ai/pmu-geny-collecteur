@@ -308,6 +308,7 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
     from .valorisation_ml import GROUPES as VALORISATION
     from .tandem_carriere import (CARRIERE as TANDEM_CARRIERE, PARCOURS as TANDEM_PARCOURS,
                                  CONTEXTE as TANDEM_CONTEXTE)
+    from .records_parcours import RECORD as RECORD_PARCOURS, RECENT as CHRONO_RECENT, RELATIF as CHRONO_RELATIF
     from .signaux_avis_geny import AVIS_FEATURES, STATUT_FEATURES
     report['ablation_validation'] = {}
     ablations = {**CRITERIA,
@@ -349,6 +350,9 @@ def run(cache, output, validation_day, test_day, now=None, *, select_research=Fa
         **PALMARES_RESEARCH,
         **GROUPES_ML,
         **VALORISATION,
+        'Record sur le même parcours': RECORD_PARCOURS,
+        'Record et repère face au lot': RECORD_PARCOURS + CHRONO_RELATIF,
+        'Record et chronos récents': RECORD_PARCOURS + CHRONO_RECENT,
         'Tandem carrière · victoires et podiums': TANDEM_CARRIERE,
         'Tandem carrière · parcours exact': TANDEM_CARRIERE + TANDEM_PARCOURS,
         'Tandem carrière · âge et forme récente': TANDEM_CARRIERE + TANDEM_CONTEXTE,
