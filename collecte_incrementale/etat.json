@@ -97222,14 +97222,14 @@
         "url_geny": "https://www.geny.com/cheval/2812262-little-road",
         "course": "1706069"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2812262",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-23T00:03:51.832648+00:00",
       "derniere_verification_utc": "2026-11-23T00:03:51.832648+00:00",
       "prochaine_verification_utc": "2026-11-24T00:03:51.832648+00:00",
       "nombre_performances": 19,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-22",
       "sync_details": {
@@ -97262,7 +97262,19 @@
       "sync_utc": "2026-11-23T00:04:07.194710+00:00",
       "nombre_annonce_geny": 19,
       "id_pmu": "LITTLE ROAD-APPLE ROAD-VERY NICE MARCEAUX",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-20T16:36:29.084750+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 19,
+        "nombre_extrait": 19,
+        "diagnostic": "resultats/incremental/2812262/1797784588539492233/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1699523/partants-pronostics"
+      }
     },
     "2812304": {
       "nom": "LICORNE D'OURVILLE",
@@ -285914,7 +285926,7 @@
     }
   },
   "passage_utc": "2026-12-20T16:11:43.950499+00:00",
-  "maj_utc": "2026-12-20T16:36:24.581249+00:00",
+  "maj_utc": "2026-12-20T16:36:29.136799+00:00",
   "bilan": {
     "chevaux_suivis": 6932,
     "tentatives_collecte": 60,
@@ -286371,7 +286383,7 @@
   "sync_kpi_utc": "2026-12-20T16:10:17.001515+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T16:11:43.950499+00:00",
-    "controle_utc": "2026-12-20T16:36:24.581249+00:00",
+    "controle_utc": "2026-12-20T16:36:29.136799+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "premiere_carriere_validee_secondes": 36.59,
@@ -286379,16 +286391,16 @@
     "captures_avec_reserve": 4,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 60,
+    "requetes_http_geny": 61,
     "requetes_geny_par_ressource": {
-      "document": 60
+      "document": 61
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 780.8,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 44.88,
+    "duree_acces_geny_secondes": 45.43,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 14.59,
+    "carrieres_validees_par_heure_cycle": 14.54,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
