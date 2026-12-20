@@ -1,16 +1,17 @@
 {
   "date": "2026-12-22",
   "course": "R1C7",
-  "calcul_utc": "2026-12-20T16:31:37.566438+00:00",
+  "calcul_utc": "2026-12-20T18:46:48.716193+00:00",
   "depart": "2026-12-22T17:25:00+01:00",
-  "donnees_observees_utc": "2026-12-20T16:31:34.953780+00:00",
+  "donnees_observees_utc": "2026-12-20T18:46:44.585265+00:00",
+  "avis_observes_utc": "2026-12-20T18:46:44.778097+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-19T17:46:12.904191+00:00",
-  "dernier_label_entrainement_utc": "2026-12-19T17:44:36.391777+00:00",
-  "empreinte_modele": "03b05dfc2d27a52f476f0ebf84b067efbc383b12c1ad810aabab3a61600c6a59",
+  "entrainement_utc": "2026-12-20T17:42:14.609520+00:00",
+  "dernier_label_entrainement_utc": "2026-12-20T17:40:38.510705+00:00",
+  "empreinte_modele": "0f235af14b5c85511256c96c2675eb0e2f41244ad206faf0a30a7137369c7930",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -170,8 +171,8 @@
     "confrontations_classees": 0,
     "adversaires_devances": 0,
     "confrontations_gagnees_pct": 0,
-    "avis_pmu_editorial_top3": 0,
-    "avis_pmu_score_texte": 0,
+    "avis_pmu_editorial_top3": 11,
+    "avis_pmu_score_texte": 6,
     "avis_geny_favori": 0,
     "avis_geny_opposant": 0,
     "avis_geny_outsider": 0,
@@ -194,10 +195,10 @@
   },
   "couverture_signaux": {
     "PMU": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 11,
       "observations_apprentissage": {
-        "avis_pmu_editorial_top3": 135,
-        "avis_pmu_score_texte": 76,
+        "avis_pmu_editorial_top3": 259,
+        "avis_pmu_score_texte": 145,
         "avis_pmu_structure": 0
       }
     },
@@ -227,27 +228,27 @@
     "Palmarès carrière": {
       "partants_renseignes": 11,
       "observations_apprentissage": {
-        "carriere_sorties": 135,
-        "carriere_victoires": 135,
-        "carriere_podiums": 135
+        "carriere_sorties": 258,
+        "carriere_victoires": 258,
+        "carriere_podiums": 258
       }
     },
     "Forme depuis janvier": {
       "partants_renseignes": 11,
       "observations_apprentissage": {
-        "saison_sorties": 131,
-        "saison_taux_victoires": 131,
-        "saison_taux_podiums": 131
+        "saison_sorties": 246,
+        "saison_taux_victoires": 246,
+        "saison_taux_podiums": 246
       }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 8,
       "observations_apprentissage": {
-        "tandem_courses": 242,
-        "tandem_podium_lisse": 242,
-        "duo_sorties": 149,
-        "duo_victoires_pct": 149,
-        "duo_podiums_pct": 149
+        "tandem_courses": 284,
+        "tandem_podium_lisse": 284,
+        "duo_sorties": 193,
+        "duo_victoires_pct": 193,
+        "duo_podiums_pct": 193
       }
     }
   },
@@ -309,7 +310,7 @@
         "saison_taux_podiums": 0.07142857142857142,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.34285714285714286,
+        "driver_score": 0.34210526315789475,
         "entraineur_score": null,
         "pmu_score_direct": 1.78,
         "age_ans": 8.0,
@@ -353,6 +354,7 @@
         "marge_plafond_gains_eur": 87525.0,
         "effectif_partants_releve": 11,
         "rang_gains_lot": 11,
+        "avis_pmu_editorial_top3": 0,
         "parcours_sorties": 2,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.5,
@@ -458,7 +460,8 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 86899.0,
         "effectif_partants_releve": 11,
-        "rang_gains_lot": 10
+        "rang_gains_lot": 10,
+        "avis_pmu_editorial_top3": 0
       }
     },
     {
@@ -518,7 +521,7 @@
         "saison_taux_podiums": 1.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.2037037037037037,
+        "driver_score": 0.22807017543859648,
         "entraineur_score": null,
         "pmu_score_direct": 13.52,
         "age_ans": 7.0,
@@ -534,7 +537,7 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 4.2021,
         "recul_depart_m": 0,
-        "tandem_podium_lisse": 0.3364197530864197,
+        "tandem_podium_lisse": 0.3567251461988304,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 3.2761,
         "ferrures_historiques_comparees": 1,
@@ -559,6 +562,8 @@
         "marge_plafond_gains_eur": 78938.0,
         "effectif_partants_releve": 11,
         "rang_gains_lot": 9,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 1.0,
         "parcours_podiums_pct": 1.0
@@ -621,7 +626,7 @@
         "saison_taux_podiums": 0.4444444444444444,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.15,
+        "driver_score": 0.14285714285714285,
         "entraineur_score": 0.2,
         "pmu_score_direct": 0.0,
         "age_ans": 8.0,
@@ -666,6 +671,7 @@
         "marge_plafond_gains_eur": 70930.0,
         "effectif_partants_releve": 11,
         "rang_gains_lot": 8,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 7,
         "duo_victoires_pct": 0.14285714285714285,
         "duo_podiums_pct": 0.42857142857142855,
@@ -739,7 +745,7 @@
         "saison_taux_podiums": 0.38461538461538464,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.23529411764705882,
+        "driver_score": 0.2222222222222222,
         "entraineur_score": null,
         "pmu_score_direct": 9.48,
         "age_ans": 9.0,
@@ -784,6 +790,7 @@
         "marge_plafond_gains_eur": 70470.0,
         "effectif_partants_releve": 11,
         "rang_gains_lot": 7,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 4,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.5,
@@ -858,8 +865,8 @@
         "saison_taux_podiums": 0.4444444444444444,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.2962962962962963,
-        "entraineur_score": 0.4166666666666667,
+        "driver_score": 0.3333333333333333,
+        "entraineur_score": 0.46153846153846156,
         "pmu_score_direct": 3.72,
         "age_ans": 8.0,
         "gains_euros": 336456.0,
@@ -880,7 +887,7 @@
         "geny_forme_tandem": 2.5,
         "geny_chrono_parcours": 73.1,
         "geny_forme_niveau": 2.5,
-        "tandem_podium_lisse": 0.24691358024691357,
+        "tandem_podium_lisse": 0.27777777777777773,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.8497,
         "ferrures_historiques_comparees": 8,
@@ -905,6 +912,7 @@
         "marge_plafond_gains_eur": 58544.0,
         "effectif_partants_releve": 11,
         "rang_gains_lot": 6,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 7,
         "duo_victoires_pct": 0.2857142857142857,
         "duo_podiums_pct": 0.5714285714285714,
@@ -1028,6 +1036,8 @@
         "marge_plafond_gains_eur": 56120.0,
         "effectif_partants_releve": 11,
         "rang_gains_lot": 5,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0,
         "duo_sorties": 8,
         "duo_victoires_pct": 0.375,
         "duo_podiums_pct": 0.625,
@@ -1104,8 +1114,8 @@
         "saison_taux_podiums": 0.5,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.46,
-        "entraineur_score": 0.36363636363636365,
+        "driver_score": 0.4339622641509434,
+        "entraineur_score": 0.34782608695652173,
         "pmu_score_direct": 11.56,
         "age_ans": 7.0,
         "gains_euros": 343200.0,
@@ -1126,7 +1136,7 @@
         "geny_forme_tandem": 1.0,
         "geny_chrono_parcours": 72.8,
         "geny_forme_niveau": 1.0,
-        "tandem_podium_lisse": 0.55,
+        "tandem_podium_lisse": 0.5283018867924528,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 2.5549,
         "ferrures_historiques_comparees": 5,
@@ -1151,6 +1161,8 @@
         "marge_plafond_gains_eur": 51800.0,
         "effectif_partants_releve": 11,
         "rang_gains_lot": 4,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0,
         "duo_sorties": 5,
         "duo_victoires_pct": 0.4,
         "duo_podiums_pct": 0.4,
@@ -1227,7 +1239,7 @@
         "saison_taux_podiums": 0.3333333333333333,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.2222222222222222,
+        "driver_score": 0.21052631578947367,
         "entraineur_score": null,
         "pmu_score_direct": 3.86,
         "age_ans": 8.0,
@@ -1264,7 +1276,9 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 21936.0,
         "effectif_partants_releve": 11,
-        "rang_gains_lot": 3
+        "rang_gains_lot": 3,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0
       }
     },
     {
@@ -1371,6 +1385,8 @@
         "marge_plafond_gains_eur": 16365.0,
         "effectif_partants_releve": 11,
         "rang_gains_lot": 2,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0,
         "duo_sorties": 8,
         "duo_victoires_pct": 0.125,
         "duo_podiums_pct": 0.75,
@@ -1447,7 +1463,7 @@
         "saison_taux_podiums": 0.4444444444444444,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3448275862068966,
+        "driver_score": 0.34375,
         "entraineur_score": null,
         "pmu_score_direct": 4.1,
         "age_ans": 7.0,
@@ -1491,30 +1507,43 @@
         "marge_plafond_gains_eur": 10140.0,
         "effectif_partants_releve": 11,
         "rang_gains_lot": 1,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0,
         "parcours_sorties": 4,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.25
       }
     }
   ],
+  "contrat_entrees_apprentissage": "entrees-h2-v1",
+  "source_entrees_apprentissage": "PMU_API_PARTICIPANTS",
+  "schema_entrees_apprentissage": "pmu-podium-v35",
+  "record_parcours_ml_service": {
+    "version": "record-parcours-departage-v1",
+    "comparaison_disponible": false,
+    "effectif": 11,
+    "partants_documentes": 0,
+    "scores_modifies": 0,
+    "bonus_max": 0.015
+  },
   "top3": [
     {
       "numero": 8,
       "nom": "JACARANDA",
       "cheval_id": "2738192",
-      "score_non_calibre": 0.46582
+      "score_non_calibre": 0.64483
     },
     {
       "numero": 11,
       "nom": "JUPITER DE PLAY",
       "cheval_id": "2732324",
-      "score_non_calibre": 0.42307
+      "score_non_calibre": 0.52532
     },
     {
       "numero": 3,
       "nom": "DAYAK (ITY)",
       "cheval_id": "2732245",
-      "score_non_calibre": 0.32003
+      "score_non_calibre": 0.44733
     }
   ],
   "classement_complet": [
@@ -1522,68 +1551,68 @@
       "numero": 8,
       "nom": "JACARANDA",
       "cheval_id": "2738192",
-      "score_non_calibre": 0.46582
+      "score_non_calibre": 0.64483
     },
     {
       "numero": 11,
       "nom": "JUPITER DE PLAY",
       "cheval_id": "2732324",
-      "score_non_calibre": 0.42307
+      "score_non_calibre": 0.52532
     },
     {
       "numero": 3,
       "nom": "DAYAK (ITY)",
       "cheval_id": "2732245",
-      "score_non_calibre": 0.32003
+      "score_non_calibre": 0.44733
     },
     {
       "numero": 6,
       "nom": "IT'S MY DREAM",
       "cheval_id": "2674371",
-      "score_non_calibre": 0.28665
-    },
-    {
-      "numero": 4,
-      "nom": "IKURO JIEL",
-      "cheval_id": "2665747",
-      "score_non_calibre": 0.27611
+      "score_non_calibre": 0.42043
     },
     {
       "numero": 10,
       "nom": "HOLD UP DES VENTES",
       "cheval_id": "2662934",
-      "score_non_calibre": 0.22112
-    },
-    {
-      "numero": 5,
-      "nom": "HIS DREAM DE CAHOT",
-      "cheval_id": "2657594",
-      "score_non_calibre": 0.17346
-    },
-    {
-      "numero": 7,
-      "nom": "HURIEL LUDOIS",
-      "cheval_id": "2644431",
-      "score_non_calibre": 0.16028
-    },
-    {
-      "numero": 1,
-      "nom": "IGO CLEA",
-      "cheval_id": "2686531",
-      "score_non_calibre": 0.15833
+      "score_non_calibre": 0.19123
     },
     {
       "numero": 2,
       "nom": "EDIBEAR",
       "cheval_id": "2661422",
-      "score_non_calibre": 0.14606
+      "score_non_calibre": 0.16359
+    },
+    {
+      "numero": 4,
+      "nom": "IKURO JIEL",
+      "cheval_id": "2665747",
+      "score_non_calibre": 0.13426
+    },
+    {
+      "numero": 7,
+      "nom": "HURIEL LUDOIS",
+      "cheval_id": "2644431",
+      "score_non_calibre": 0.13345
     },
     {
       "numero": 9,
       "nom": "NINEPOINTS LASSE",
       "cheval_id": "2673005",
-      "score_non_calibre": 0.12529
+      "score_non_calibre": 0.11303
+    },
+    {
+      "numero": 5,
+      "nom": "HIS DREAM DE CAHOT",
+      "cheval_id": "2657594",
+      "score_non_calibre": 0.10583
+    },
+    {
+      "numero": 1,
+      "nom": "IGO CLEA",
+      "cheval_id": "2686531",
+      "score_non_calibre": 0.08296
     }
   ],
-  "note": "Score non calibre; cotes exclues des variables."
+  "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
 }
