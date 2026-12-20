@@ -123,7 +123,9 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
                            'ferrures_historiques_comparees':info.get('ferrures_historiques_comparees',0),
                            'source_ferrure_courante':profils.get(n,{}).get('source_ferrure','PMU' if profils.get(n,{}).get('ferrure') else 'NON_DOCUMENTEE'),
                            'identifiant_historique':info.get('identifiant_historique')})
-            if tandem := evaluer_tandem(course, profil, lien, now):
+            if tandem := evaluer_tandem(
+                    course, profil, lien, now, preparation=synthese.get('preparation_attestee'),
+                    transition_deja_comptee=bool(synthese['signaux'].get('preparation', {}).get('defavorable'))):
                 direct[-1]['tandem_carriere'] = tandem
             forme_depart = forme_meme_depart(lien.get('historique') or {}, course, profil, now)
             if forme_depart:
