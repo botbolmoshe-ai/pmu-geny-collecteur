@@ -79,3 +79,20 @@ class TandemCarriere(unittest.TestCase):
         result = evaluer(self.course, dict(self.profil, age_ans=10), self.link, self.obs)
         self.assertNotIn('tandem_c_forme_podiums_120j', result['variables'])
         self.assertEqual(result['bonus_direct'], result['bonus_direct_age_forme'])
+
+
+    def test_preparation_attribuee_nuance_le_bonus_sans_double_malus(self):
+        for day in ('2026-03-10', '2026-04-20', '2026-05-10'):
+            self.ajouter(day)
+        for day in ('2026-03-11', '2026-04-21', '2026-05-11'):
+            self.ajouter(day, driver='K. Champenois', rang='8')
+        profil = dict(self.profil, age_ans=6)
+        neutre = evaluer(self.course, profil, self.link, self.obs)
+        objectif = evaluer(self.course, profil, self.link, self.obs, preparation='OBJECTIF_COURSE')
+        transition = evaluer(self.course, profil, self.link, self.obs, preparation='TRANSITION')
+        deja = evaluer(self.course, profil, self.link, self.obs, preparation='TRANSITION',
+                       transition_deja_comptee=True)
+        self.assertGreater(objectif['bonus_direct_age_forme'], neutre['bonus_direct_age_forme'])
+        self.assertLess(transition['bonus_direct_age_forme'], neutre['bonus_direct_age_forme'])
+        self.assertEqual(deja['bonus_direct_age_forme'], neutre['bonus_direct_age_forme'])
+        self.assertEqual(objectif['bonus_direct'], transition['bonus_direct'])
