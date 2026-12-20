@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 import time
 
-from . import avis_geny, collecte_zeturf, geny_public
+from . import avis_geny, avis_zeturf, collecte_zeturf, geny_public
 from .cadence_geny import journaliser_refus
 from .echeances_production import (
     AVIS_GENY_ETAT, PARIS, PAUSE_GLOBALE_GENY, PHASES,
@@ -21,6 +21,7 @@ from .repertoires_geny import hippodrome_geny
 
 ETAT = AVIS_GENY_ETAT
 ANTICIPATION = {s: Path(f'orchestration/avis_j1_{s}.json') for s in ('geny', 'zeturf')}
+REPRISE_J1_HEURE_PARIS = 18
 
 
 def programme(cache, now):
@@ -56,14 +57,42 @@ def jour_confirme_sans_course(cache, now):
             and not selection_predictive(doc))
 
 
+def commentaire_incomplet(cache, source, course, depart, now):
+    engagement = f"{course['date']}_{course['code']}"
+    profils = lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {})
+    partants = [(n, p) for n, p in profils.items() if p.get('statut_np') == 'PARTANT']
+    if not partants or any(p.get('statut_np') not in ('PARTANT', 'NON_PARTANT') for p in profils.values()):
+        return True
+    if source == 'geny':
+        return any(avis_geny.COLONNES[1] not in avis_geny.champs_sheet(cache, engagement, n, p, depart, now)
+                   for n, p in partants)
+    releves = avis_zeturf.observations(cache, engagement, depart, now)
+    return any(avis_zeturf.COMMENTAIRE not in avis_zeturf.champs_partant(releves, n, p.get('nom') or '')
+               for n, p in partants)
+
+
 def preparation_j1(cache, source, now):
-    """Occuper un seul passage déjà prévu, sans empiéter sur les courses du jour."""
+    """Passage ordonnancé initial, puis une reprise du soir si nécessaire."""
     if not jour_confirme_sans_course(cache, now):
         return []
-    demain = now.astimezone(PARIS).date() + timedelta(days=1)
+    locale = now.astimezone(PARIS)
+    demain = locale.date() + timedelta(days=1)
     date = demain.isoformat()
-    if lire(cache / ANTICIPATION[source]).get('date_cible') == date:
-        return []
+    recu = lire(cache / ANTICIPATION[source])
+    reprise = recu.get('date_cible') == date
+    if reprise:
+        premier = instant(recu.get('controle_utc'))
+        if (recu.get('reprise_soir_utc') or locale.hour < REPRISE_J1_HEURE_PARIS
+                or not premier or premier >= now or premier.astimezone(PARIS).date() != locale.date()
+                or premier.astimezone(PARIS).hour >= REPRISE_J1_HEURE_PARIS):
+            return []
+        if source == 'geny':
+            pause = max(instant(lire(cache / ETAT).get('pause')) or now,
+                        pause_geny_active(cache, now, prod={}, back={}) or now)
+        else:
+            pause = instant(lire(cache / collecte_zeturf.ETAT).get('pause_jusque')) or now
+        if pause > now:
+            return []
     doc = lire(cache / 'sources_pmu' / f'programme_{date}.json')
     stamp = instant(doc.get('date_controle_utc'))
     if not stamp or stamp > now:
@@ -75,8 +104,9 @@ def preparation_j1(cache, source, now):
                 and depart.astimezone(PARIS).date() == demain
                 and c.get('discipline') in ('TROT_MONTE', 'TROT_ATTELE')
                 and avant_depart(cache, c, now) and not h2_certifie(cache, c, now)
-                and profil_preparation_disponible(cache, date, c, now)):
-            valides.append(c)
+                and profil_preparation_disponible(cache, date, c, now)
+                and (not reprise or commentaire_incomplet(cache, source, c, depart, now))):
+            valides.append({**c, 'reprise_avis_j1': True} if reprise else c)
     return sorted(valides, key=lambda c: instant(c['depart']))
 
 
@@ -110,6 +140,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
         print('AVIS_GENY_PAUSE', pause.isoformat(), flush=True)
         return
     jour = courses[0]['date']
+    reprise_j1 = bool(courses[0].get('reprise_avis_j1'))
     if state.get('jour') != jour:
         state = {'jour': jour, 'essais': {}}
     essais = state['essais']
@@ -167,10 +198,11 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
                 continue
             key = engagement + '_' + numero
             precedent = essais.get(key, {})
-            if precedent.get('termine') or (instant(precedent.get('reprise')) or now) > now:
+            if (not reprise_j1 and precedent.get('termine')) or (instant(precedent.get('reprise')) or now) > now:
                 continue
             connus[key] = set(avis_geny.champs_sheet(cache, engagement, numero, p, depart, now))
-            if all(champ in connus[key] for champ in avis_geny.COLONNES):
+            if (avis_geny.COLONNES[1] in connus[key] if reprise_j1
+                    else all(champ in connus[key] for champ in avis_geny.COLONNES)):
                 continue
             # La fiche générique porte la carrière, pas nécessairement la participation du jour.
             # L'identifiant de course est attesté par le répertoire (même cheval, numéro et départ).
@@ -236,8 +268,10 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
                                           structure=False)
                     n += 1
                     connus[cle].update(champ for champ, texte in champs.items() if texte)
-                    if all(champ in connus[cle] for champ in avis_geny.COLONNES):
+                    complet = all(champ in connus[cle] for champ in avis_geny.COLONNES)
+                    if complet or (reprise_j1 and avis_geny.COLONNES[1] in connus[cle]):
                         complets.add(cle)
+                    if complet:
                         essais[cle] = dict(termine=True, reprise=(capture + timedelta(hours=1)).isoformat())
                 if n:
                     sauver(path, state)
@@ -325,10 +359,18 @@ def main():
         chemins = (collecte_zeturf.ETAT, collecte_zeturf.DOSSIER)
     if jour_vide:
         receipt = ANTICIPATION[source]
-        sauver(cache / receipt, {'date_cible': courses[0]['date'], 'controle_utc': maintenant.isoformat(),
-                                 'courses_a_verifier': [c['code'] for c in courses]})
+        codes = [c['code'] for c in courses]
+        if courses[0].get('reprise_avis_j1'):
+            recu = lire(cache / receipt)
+            recu.update(reprise_soir_utc=maintenant.isoformat(), courses_reprise_soir=codes)
+            etiquette = 'AVIS_ANTICIPES_J1_REPRISE_SOIR'
+        else:
+            recu = {'date_cible': courses[0]['date'], 'controle_utc': maintenant.isoformat(),
+                    'courses_a_verifier': codes}
+            etiquette = 'AVIS_ANTICIPES_J1'
+        sauver(cache / receipt, recu)
         chemins = (*chemins, receipt)
-        print('AVIS_ANTICIPES_J1', source, courses[0]['date'], len(courses), flush=True)
+        print(etiquette, source, courses[0]['date'], len(courses), flush=True)
     try:
         if source == 'geny':
             geny(cache, courses, clock)
