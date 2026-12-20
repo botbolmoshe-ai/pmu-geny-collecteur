@@ -185,10 +185,11 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
         candidat = candidat_classement([(h['numero'], h['score_direct_sans_avis']) for h in ranking], historiques)
         if candidat:
             doc['candidat_geny'] = candidat
-        if tandem := candidat_tandem(ranking, {
-                h['numero']: PRIORITE.get(signaux.get(str(h['numero']), {}).get('statut'), 0)
-                for h in ranking}):
+        priorites = {h['numero']: PRIORITE.get(signaux.get(str(h['numero']), {}).get('statut'), 0)
+                     for h in ranking}
+        if tandem := candidat_tandem(ranking, priorites):
             doc['candidat_tandem_carriere'] = tandem
+            doc['candidat_tandem_age_forme'] = candidat_tandem(ranking, priorites, age_forme=True)
     doc['couverture_sources'] = {
         'avis_direct':{source: sum(source in h.get('avis_direct', {}).get('sources', []) for h in ranking)
                        for source in ('PMU', 'Geny', 'ZEturf')},
