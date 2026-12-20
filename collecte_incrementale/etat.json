@@ -8757,14 +8757,14 @@
         "url_geny": "https://www.geny.com/cheval/2668581-image-d-atalante",
         "course": "1706068"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2668581",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-04T19:09:29.536034+00:00",
       "derniere_verification_utc": "2026-12-04T19:09:29.536034+00:00",
       "prochaine_verification_utc": "2026-12-05T19:09:29.536034+00:00",
       "nombre_performances": 81,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-22",
       "sync_details": {
@@ -8795,7 +8795,19 @@
         "engagement": "2026-12-05_R1C4",
         "utc": "2026-12-04T15:50:55.765571+00:00"
       },
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-20T15:52:16.233077+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 82,
+        "nombre_extrait": 82,
+        "diagnostic": "resultats/incremental/2668581/1797781934900605577/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702734/partants-pronostics"
+      }
     },
     "2668905": {
       "nom": "REDBULL PELLINI",
@@ -284945,7 +284957,7 @@
     }
   },
   "passage_utc": "2026-12-20T15:35:51.213774+00:00",
-  "maj_utc": "2026-12-20T15:52:11.674928+00:00",
+  "maj_utc": "2026-12-20T15:52:16.265527+00:00",
   "bilan": {
     "chevaux_suivis": 6933,
     "tentatives_collecte": 35,
@@ -285577,7 +285589,7 @@
   "sync_kpi_utc": "2026-12-20T15:08:02.313302+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T15:35:51.213774+00:00",
-    "controle_utc": "2026-12-20T15:52:11.674928+00:00",
+    "controle_utc": "2026-12-20T15:52:16.265527+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 20,
     "premiere_carriere_validee_secondes": 61.98,
@@ -285585,16 +285597,16 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 35,
+    "requetes_http_geny": 36,
     "requetes_geny_par_ressource": {
-      "document": 35
+      "document": 36
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 616.27,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 26.04,
+    "duree_acces_geny_secondes": 27.37,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 73.43,
+    "carrieres_validees_par_heure_cycle": 73.09,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
