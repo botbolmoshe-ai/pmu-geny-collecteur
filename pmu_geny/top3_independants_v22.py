@@ -63,6 +63,7 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
     from .liaison_chevaux_v22 import etablir
     from .partants_actuels_v21 import extraire_partants
     from .signaux_geny import candidat_classement, signaux as signaux_historiques
+    from .tandem_carriere import candidat_direct as candidat_tandem, evaluer as evaluer_tandem
     profils=extraire_partants(raw)
     # Les critères courants proviennent exclusivement du relevé PMU fourni.
     identites=[{'numero':numero, **profil}
@@ -122,6 +123,8 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
                            'ferrures_historiques_comparees':info.get('ferrures_historiques_comparees',0),
                            'source_ferrure_courante':profils.get(n,{}).get('source_ferrure','PMU' if profils.get(n,{}).get('ferrure') else 'NON_DOCUMENTEE'),
                            'identifiant_historique':info.get('identifiant_historique')})
+            if tandem := evaluer_tandem(course, profil, lien, now):
+                direct[-1]['tandem_carriere'] = tandem
             forme_depart = forme_meme_depart(lien.get('historique') or {}, course, profil, now)
             if forme_depart:
                 direct[-1].update(forme_geny_meme_depart=forme_depart['score'],
@@ -182,6 +185,10 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
         candidat = candidat_classement([(h['numero'], h['score_direct_sans_avis']) for h in ranking], historiques)
         if candidat:
             doc['candidat_geny'] = candidat
+        if tandem := candidat_tandem(ranking, {
+                h['numero']: PRIORITE.get(signaux.get(str(h['numero']), {}).get('statut'), 0)
+                for h in ranking}):
+            doc['candidat_tandem_carriere'] = tandem
     doc['couverture_sources'] = {
         'avis_direct':{source: sum(source in h.get('avis_direct', {}).get('sources', []) for h in ranking)
                        for source in ('PMU', 'Geny', 'ZEturf')},
