@@ -1,9 +1,9 @@
 {
   "date": "2026-12-22",
   "course": "R1C3",
-  "calcul_utc": "2026-12-20T14:16:22.749549+00:00",
+  "calcul_utc": "2026-12-20T16:31:25.921826+00:00",
   "depart": "2026-12-22T15:05:00+01:00",
-  "donnees_observees_utc": "2026-12-20T14:16:19.477566+00:00",
+  "donnees_observees_utc": "2026-12-20T16:31:23.261382+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -106,17 +106,17 @@
     "courses_30j": 11,
     "courses_60j": 11,
     "courses_120j": 11,
-    "podiums_30j": 10,
+    "podiums_30j": 11,
     "podiums_120j": 11,
     "victoires_120j": 11,
     "disqualifications_120j": 11,
     "score_forme": 11,
-    "forme_30j": 10,
+    "forme_30j": 11,
     "forme_ancien": 8,
     "jours_repos": 11,
     "distance_m": 11,
     "distance_ecart_m": 11,
-    "aptitude_hippodrome": 7,
+    "aptitude_hippodrome": 8,
     "taux_podium_distance": 8,
     "nb_partants": 11,
     "avis_experts_score": 0,
@@ -138,9 +138,9 @@
     "discipline_montee": 11,
     "forme_pmu_discipline": 11,
     "forme_geny_comparable": 8,
-    "forme_ferrure_neutre": 10,
-    "forme_ferrure_moderee": 10,
-    "forme_ferrure_actuelle": 10,
+    "forme_ferrure_neutre": 11,
+    "forme_ferrure_moderee": 11,
+    "forme_ferrure_actuelle": 11,
     "chrono_comparable_mediane_sec_km": 0,
     "chrono_comparable_nb_sorties": 0,
     "tandem_podium_lisse": 7,
@@ -154,16 +154,16 @@
     "forme_geny_meme_depart": 0,
     "sorties_geny_meme_depart": 0,
     "recul_depart_m": 11,
-    "est_crack": 2,
-    "est_haut_potentiel": 2,
+    "est_crack": 3,
+    "est_haut_potentiel": 3,
     "sorties_geny_comparables_120j": 11,
-    "ferrures_historiques_comparees": 10,
+    "ferrures_historiques_comparees": 11,
     "duo_sorties": 6,
     "duo_victoires_pct": 6,
     "duo_podiums_pct": 6,
-    "parcours_sorties": 2,
-    "parcours_victoires_pct": 2,
-    "parcours_podiums_pct": 2,
+    "parcours_sorties": 3,
+    "parcours_victoires_pct": 3,
+    "parcours_podiums_pct": 3,
     "objectif_course_annonce": 0,
     "course_transition_annoncee": 0,
     "preparation_longue_attestee": 0,
@@ -185,12 +185,12 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 10,
-    "carriere_victoires": 10,
-    "carriere_podiums": 10,
-    "saison_sorties": 10,
-    "saison_taux_victoires": 10,
-    "saison_taux_podiums": 10
+    "carriere_sorties": 11,
+    "carriere_victoires": 11,
+    "carriere_podiums": 11,
+    "saison_sorties": 11,
+    "saison_taux_victoires": 11,
+    "saison_taux_podiums": 11
   },
   "couverture_signaux": {
     "PMU": {
@@ -225,7 +225,7 @@
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 10,
+      "partants_renseignes": 11,
       "observations_apprentissage": {
         "carriere_sorties": 135,
         "carriere_victoires": 135,
@@ -233,7 +233,7 @@
       }
     },
     "Forme depuis janvier": {
-      "partants_renseignes": 10,
+      "partants_renseignes": 11,
       "observations_apprentissage": {
         "saison_sorties": 131,
         "saison_taux_victoires": 131,
@@ -355,9 +355,11 @@
     },
     {
       "numero": 2,
-      "cheval_id": "",
+      "cheval_id": "2911000",
       "nom": "OMAR BECO",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -368,11 +370,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2911000-omar-beco",
+      "historique_extrait_utc": "2026-12-20T15:43:02.020624+00:00",
       "intervenants_pmu": {
         "driver_score": "MBEZIER",
         "entraineur_score": "MBEZIER"
@@ -399,6 +401,12 @@
         "taux_podium_distance": null,
         "nb_partants": 11.0,
         "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 1,
+        "carriere_victoires": 0,
+        "carriere_podiums": 0,
+        "saison_sorties": 1,
+        "saison_taux_victoires": 0.0,
+        "saison_taux_podiums": 0.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.13333333333333333,
@@ -417,6 +425,11 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 0.0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 1.5915,
+        "ferrures_historiques_comparees": 1,
+        "forme_ferrure_moderee": 1.5915,
+        "forme_ferrure_actuelle": 1.5915,
+        "disqualifications_120j_documentees": 0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -534,7 +547,13 @@
         "rang_gains_lot": 9,
         "duo_sorties": 1,
         "duo_victoires_pct": 0.0,
-        "duo_podiums_pct": 0.0
+        "duo_podiums_pct": 0.0,
+        "tandem_c_sorties": 1,
+        "tandem_c_victoires_pct": 0.0,
+        "tandem_c_podiums_pct": 0.0,
+        "tandem_c_leader_victoires": 0,
+        "tandem_c_leader_podiums": 0,
+        "tandem_c_forme_sorties_120j": 1
       }
     },
     {
@@ -543,7 +562,6 @@
       "nom": "OURASI NESLOIS",
       "qualite_criteres": {
         "historique": "QUALIFIE",
-        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -558,7 +576,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2904334-ourasi-neslois",
-      "historique_extrait_utc": "2026-11-30T21:19:55.510503+00:00",
+      "historique_extrait_utc": "2026-12-20T15:55:29.655392+00:00",
       "intervenants_pmu": {
         "driver_score": "BROCHARD",
         "entraineur_score": "GLEFEBVRE"
@@ -566,29 +584,29 @@
       "driver_pmu_libelle": "B. ROCHARD",
       "score_direct_pmu": 2.32,
       "features": {
-        "courses_30j": 0,
-        "courses_60j": 3,
-        "courses_120j": 4,
-        "podiums_30j": null,
+        "courses_30j": 1,
+        "courses_60j": 4,
+        "courses_120j": 5,
+        "podiums_30j": 0.0,
         "podiums_120j": 0.0,
         "victoires_120j": 0,
         "disqualifications_120j": 1,
-        "score_forme": 0.325,
-        "forme_30j": null,
+        "score_forme": 0.46,
+        "forme_30j": 1.0,
         "forme_ancien": 0.325,
-        "jours_repos": 37,
+        "jours_repos": 21,
         "distance_m": 2700.0,
         "discipline_montee": 0,
-        "forme_geny_comparable": 0.65,
-        "distance_ecart_m": 75.0,
-        "aptitude_hippodrome": null,
+        "forme_geny_comparable": 0.76667,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.0,
         "taux_podium_distance": 0.0,
         "nb_partants": 11.0,
-        "sorties_geny_comparables_120j": 2,
-        "carriere_sorties": 4,
+        "sorties_geny_comparables_120j": 3,
+        "carriere_sorties": 5,
         "carriere_victoires": 0,
         "carriere_podiums": 0,
-        "saison_sorties": 4,
+        "saison_sorties": 5,
         "saison_taux_victoires": 0.0,
         "saison_taux_podiums": 0.0,
         "avis_experts_score": null,
@@ -609,11 +627,12 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 0.6105,
         "recul_depart_m": 0,
-        "forme_ferrure_neutre": 1.3921,
-        "ferrures_historiques_comparees": 4,
-        "forme_ferrure_moderee": 1.3921,
-        "forme_ferrure_actuelle": 1.3921,
+        "forme_ferrure_neutre": 1.2833,
+        "ferrures_historiques_comparees": 5,
+        "forme_ferrure_moderee": 1.2833,
+        "forme_ferrure_actuelle": 1.2833,
         "disqualifications_120j_documentees": 1,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -630,7 +649,10 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 11270.0,
         "effectif_partants_releve": 11,
-        "rang_gains_lot": 8
+        "rang_gains_lot": 8,
+        "parcours_sorties": 1,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     },
     {
@@ -734,7 +756,18 @@
         "duo_podiums_pct": 0.5,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
-        "parcours_podiums_pct": 1.0
+        "parcours_podiums_pct": 1.0,
+        "tandem_c_sorties": 2,
+        "tandem_c_victoires_pct": 0.0,
+        "tandem_c_podiums_pct": 0.5,
+        "tandem_c_leader_victoires": 0,
+        "tandem_c_leader_podiums": 1,
+        "tandem_c_parcours_sorties": 1,
+        "tandem_c_parcours_podiums_pct": 1.0,
+        "tandem_c_ecart_age_dernier_podium": 0,
+        "tandem_c_podiums_age_proche_pct": 0.5,
+        "tandem_c_forme_sorties_120j": 2,
+        "tandem_c_forme_podiums_120j": 0.5
       }
     },
     {
@@ -834,7 +867,16 @@
         "rang_gains_lot": 6,
         "duo_sorties": 3,
         "duo_victoires_pct": 0.0,
-        "duo_podiums_pct": 0.3333333333333333
+        "duo_podiums_pct": 0.3333333333333333,
+        "tandem_c_sorties": 3,
+        "tandem_c_victoires_pct": 0.0,
+        "tandem_c_podiums_pct": 0.3333333333333333,
+        "tandem_c_leader_victoires": 0,
+        "tandem_c_leader_podiums": 1,
+        "tandem_c_ecart_age_dernier_podium": 0,
+        "tandem_c_podiums_age_proche_pct": 0.3333333333333333,
+        "tandem_c_forme_sorties_120j": 3,
+        "tandem_c_forme_podiums_120j": 0.3333333333333333
       }
     },
     {
@@ -1035,7 +1077,16 @@
         "rang_gains_lot": 4,
         "duo_sorties": 4,
         "duo_victoires_pct": 0.0,
-        "duo_podiums_pct": 0.25
+        "duo_podiums_pct": 0.25,
+        "tandem_c_sorties": 4,
+        "tandem_c_victoires_pct": 0.0,
+        "tandem_c_podiums_pct": 0.25,
+        "tandem_c_leader_victoires": 0,
+        "tandem_c_leader_podiums": 0,
+        "tandem_c_ecart_age_dernier_podium": 0,
+        "tandem_c_podiums_age_proche_pct": 0.25,
+        "tandem_c_forme_sorties_120j": 8,
+        "tandem_c_forme_podiums_120j": 0.125
       }
     },
     {
@@ -1138,7 +1189,14 @@
         "rang_gains_lot": 3,
         "duo_sorties": 3,
         "duo_victoires_pct": 0.0,
-        "duo_podiums_pct": 0.0
+        "duo_podiums_pct": 0.0,
+        "tandem_c_sorties": 3,
+        "tandem_c_victoires_pct": 0.0,
+        "tandem_c_podiums_pct": 0.0,
+        "tandem_c_leader_victoires": 0,
+        "tandem_c_leader_podiums": 0,
+        "tandem_c_forme_sorties_120j": 9,
+        "tandem_c_forme_podiums_120j": 0.1111111111111111
       }
     },
     {
@@ -1237,7 +1295,16 @@
         "rang_gains_lot": 2,
         "duo_sorties": 2,
         "duo_victoires_pct": 0.0,
-        "duo_podiums_pct": 1.0
+        "duo_podiums_pct": 1.0,
+        "tandem_c_sorties": 2,
+        "tandem_c_victoires_pct": 0.0,
+        "tandem_c_podiums_pct": 1.0,
+        "tandem_c_leader_victoires": 0,
+        "tandem_c_leader_podiums": 1,
+        "tandem_c_ecart_age_dernier_podium": 0,
+        "tandem_c_podiums_age_proche_pct": 1.0,
+        "tandem_c_forme_sorties_120j": 2,
+        "tandem_c_forme_podiums_120j": 1.0
       }
     },
     {
@@ -1260,7 +1327,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2894477-oracio-de-launi",
-      "historique_extrait_utc": "2026-12-09T07:10:19.105659+00:00",
+      "historique_extrait_utc": "2026-12-20T15:55:05.780116+00:00",
       "intervenants_pmu": {
         "driver_score": "CHNICOLE",
         "entraineur_score": "CHNICOLE"
@@ -1310,13 +1377,15 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.1632,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
         "tandem_podium_lisse": 0.16666666666666666,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.521,
-        "ferrures_historiques_comparees": 5,
-        "forme_ferrure_moderee": 1.5215,
-        "forme_ferrure_actuelle": 1.5217,
+        "ferrures_historiques_comparees": 6,
+        "forme_ferrure_moderee": 1.521,
+        "forme_ferrure_actuelle": 1.521,
         "disqualifications_120j_documentees": 0,
         "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
@@ -1356,7 +1425,7 @@
       "numero": 4,
       "nom": "OURASI NESLOIS",
       "cheval_id": "2904334",
-      "score_non_calibre": 0.26261
+      "score_non_calibre": 0.28336
     }
   ],
   "classement_complet": [
@@ -1376,7 +1445,7 @@
       "numero": 4,
       "nom": "OURASI NESLOIS",
       "cheval_id": "2904334",
-      "score_non_calibre": 0.26261
+      "score_non_calibre": 0.28336
     },
     {
       "numero": 5,
@@ -1399,8 +1468,8 @@
     {
       "numero": 2,
       "nom": "OMAR BECO",
-      "cheval_id": "",
-      "score_non_calibre": 0.1594
+      "cheval_id": "2911000",
+      "score_non_calibre": 0.16221
     },
     {
       "numero": 1,
