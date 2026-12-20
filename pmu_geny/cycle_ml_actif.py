@@ -35,6 +35,7 @@ def entrainer(cache,now=None):
     result={'statut':'ML_EXPERIMENTAL_ATTENTE_DONNEES','verification_utc':now.isoformat(),
         'version_corpus':VERSION_CORPUS,'empreinte_entrainement':digest,'courses':courses,'lignes':len(records),
         'modele':name,'promotion_production':False,'schema':ACTIVE_MODEL_SCHEMA,
+        'courses_photo_h2':len({r['course'] for r in records if r.get('photo_apprentissage') == 'H2_CERTIFIE'}),
         'variables_modele':list(ACTIVE_FEATURES),
         'nature':'CANDIDAT_EXPERIMENTAL_NON_CALIBRE',
         'evaluation':'A_MESURER_SUR_LES_PREVISIONS_FUTURES_ENREGISTREES'}
