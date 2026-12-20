@@ -154,6 +154,36 @@ class Collectes(unittest.TestCase):
                     capture.unlink(missing_ok=True)
                 (self.cache / avis.ETAT).unlink()
 
+    def test_pages_collectives_avant_fiches_et_budget(self):
+        index = lire(self.index)
+        courses = []
+        champs = {avis.avis_geny.COLONNES[1]: 'Commentaire attesté'}
+        for n in range(1, 10):
+            course = dict(self.course, code=f'R11C{n}', nom=f'Prix {n}')
+            courses.append(course)
+            key = self.jour + '_' + course['code']
+            partants, liens = {}, {}
+            for num, name in (('1', 'Exemple'), ('2', 'Second')):
+                ident = '12345' if num == '1' else '67890'
+                partants[num] = dict(nom=name, statut_np='PARTANT')
+                liens[num] = dict(self.link, course=str(45677+n), id=ident, nom=name,
+                                  url_geny=f'https://www.geny.com/cheval/{ident}-{name.lower()}')
+            index['liens'][f'mauquenchy|{n}|14:00:00'] = liens
+            sauver(self.cache / 'partants_actuels' / (key + '.json'), {'chevaux': partants})
+            if n == 1:
+                avis.avis_geny.enregistrer(self.cache, key, '1', partants['1'],
+                                          champs, 'https://www.geny.com/test', self.now)
+        sauver(self.index, index)
+        client = Mock(return_value=('page', {'statut': 'OK'}))
+        with patch.object(avis.avis_geny, 'extraire_course_structuree', return_value={}), \
+             patch.object(avis.avis_geny, 'extraire_fiche_structuree', return_value={}):
+            avis.geny(self.cache, courses, lambda: self.now, client, sleep=Mock())
+        routes = [call.args[0] for call in client.call_args_list]
+        self.assertEqual(len(routes), 8)
+        self.assertTrue(all(route.startswith('course/') for route in routes[:4]))
+        self.assertTrue(all(route.startswith('cheval/') for route in routes[4:]))
+        self.assertNotIn('cheval/12345-exemple/course/45678', routes)
+
     def test_route_publique_du_prix_de_roanne(self):
         course = dict(self.course, date='2026-12-17', hippodrome='HIPPODROME DE PARIS-VINCENNES',
                       nom='PRIX DE ROANNE')
