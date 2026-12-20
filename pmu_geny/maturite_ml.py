@@ -107,6 +107,7 @@ def score_shadow(cache, course, raw, observed, clock, *, prepared=None):
     status, rows, metadata = prepared if prepared is not None else pmu_rows(cache, course, raw, observed)
     if status != 'OK' or metadata['np_non_verifies']:
         return
+    avis_at = instant(metadata.get('avis_observes_utc')) or observed
     partants = {h['numero'] for h in rows}
     direct_top = [h['numero'] for h in direct.get('top3', [])]
     if len(set(direct_top)) != 3 or not set(direct_top) <= partants:
@@ -139,11 +140,11 @@ def score_shadow(cache, course, raw, observed, clock, *, prepared=None):
             comparaison = {'precedent': [h['numero'] for h in reference[:3]],
                            'sha256_precedent': precedent['sha256']}
         created = clock()
-        if not observed <= created < depart or not prevision_valide(direct, depart, created, key=key):
+        if not observed <= avis_at <= created < depart or not prevision_valide(direct, depart, created, key=key):
             continue
         save(target, {
             'course': key, 'depart': depart.isoformat(), 'calcul_utc': created.isoformat(),
-            'observation_utc': observed.isoformat(), 'direct_sha256': sha(direct_path),
+            'observation_utc': avis_at.isoformat(), 'direct_sha256': sha(direct_path),
             'direct': direct_top, 'ml': [h['numero'] for h in classement[:3]],
             'partants': sorted(partants), 'couverture': coverage(rows), **comparaison,
         })
