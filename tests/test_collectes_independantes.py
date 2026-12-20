@@ -309,11 +309,11 @@ class Collectes(unittest.TestCase):
 
     def test_preparation_j1_unique_et_source_independante_sur_jour_vide(self):
         demain = (self.now + timedelta(days=1)).date().isoformat()
-        today = self.cache / 'sources_pmu' / f'{self.jour}.json'
+        today = self.cache / 'sources_pmu' / f'programme_{self.jour}.json'
         candidat = dict(self.course, date=demain,
                          depart=(self.now + timedelta(days=1, hours=1)).isoformat(), nombre_declares=1,
                          priorite_metier='P1', hippodrome='Vincennes')
-        futur = self.cache / 'sources_pmu' / f'{demain}.json'
+        futur = self.cache / 'sources_pmu' / f'programme_{demain}.json'
         sauver(futur, {'date_controle_utc': self.now.isoformat(), 'programme': [candidat]})
         self.assertEqual(avis.preparation_j1(self.cache, 'geny', self.now), [])
         sauver(today, {'date_controle_utc': self.now.isoformat(), 'programme': [],
