@@ -4,7 +4,6 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 import json
 from pathlib import Path
-import re
 
 from . import avis_zeturf
 from .audit_ml import marche
@@ -16,24 +15,10 @@ from .experience_ml import evaluate, matrix
 from .liaison_chevaux_v22 import nom_normalise
 from .ml_v19 import load, numeric
 from .rapprochement_v20_6 import norm
+from .preparation_course import intention
 from .selection_metier_v20_4 import normaliser_hippodrome
 from .statistiques_predictions import paired_interval, summary
 
-OBJECTIF = re.compile(
-    r"\b(?:a fait de cette course (?:un|son) objectif|"
-    r"(?:cette course|cet engagement|cette epreuve) (?:est|constitue) (?:(?:un|son) (?:bel )?)?objectif|"
-    r"(?:a ete|est) prepare (?:specialement )?pour (?:cette course|cet engagement|cette epreuve))\b"
-)
-TRANSITION = re.compile(
-    r"\b(?:course (?:de preparation|de transition|pour le remettre en route)|"
-    r"prepare (?:un autre|ses prochains|son prochain) objectifs?|"
-    r"(?:cette course|cette epreuve) (?:lui )?servira de preparation|court pour preparer)\b"
-)
-ATTRIBUTION = re.compile(
-    r"\b(?:selon|d apres) (?:son|sa|l) (?:entraineur|driver)|"
-    r"\b(?:son|sa|l) (?:entraineur|driver) (?:indique|annonce|precise|explique)\b"
-)
-NEGATION = re.compile(r"\b(?:pas|sans|jamais|aucun|aucune|ni|ne|non)\b")
 FACTEURS = ('parcours', 'forme_ecurie_30j', 'risque_faute', 'engagement_lot',
             'objectif_annonce', 'transition_annoncee')
 INTERACTIONS = (
@@ -44,25 +29,6 @@ INTERACTIONS = (
     ('parcours', 'transition_annoncee'), ('engagement_lot', 'transition_annoncee'),
     ('risque_faute', 'transition_annoncee'),
 )
-
-
-def intention(textes):
-    """Qualifier le sens du texte et conserver l'attribution comme axe distinct."""
-    attestations = defaultdict(set)
-    for texte in textes:
-        for phrase in re.split(r'[.;!?]', texte or ''):
-            phrase = norm(phrase)
-            # Une phrase ambiguë ou négative ne produit aucune inférence.
-            if NEGATION.search(phrase):
-                continue
-            for etiquette, motif in (('OBJECTIF_COURSE', OBJECTIF), ('TRANSITION', TRANSITION)):
-                if motif.search(phrase):
-                    attestations[etiquette].add('ENTOURAGE_ATTRIBUE' if ATTRIBUTION.search(phrase)
-                                                else 'MENTION_EDITORIALE')
-    if len(attestations) != 1:
-        return 'CONTRADICTOIRE' if attestations else 'INCONNUE', None
-    etiquette, preuves = next(iter(attestations.items()))
-    return etiquette, 'ENTOURAGE_ATTRIBUE' if 'ENTOURAGE_ATTRIBUE' in preuves else 'MENTION_EDITORIALE'
 
 
 def textes_avant_course(cache, cle, observation, row):
