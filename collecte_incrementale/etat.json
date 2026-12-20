@@ -285542,7 +285542,7 @@
     },
     "2817598": {
       "nom": "MAKE IT RIGHT",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "12",
       "engagement": "2026-12-22_R1C6",
       "vu_utc": "2026-12-20T16:11:43.950499+00:00",
@@ -285550,7 +285550,7 @@
       "id_pmu": "MAKE IT RIGHT-GREENHOUSE-ROYAL DREAM",
       "verification_periodique": true,
       "id": "2817598",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2817598",
         "nom": "Make It Right",
@@ -285561,28 +285561,23 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2022,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "premier_depart_reunion_utc": "2026-12-22T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-20T15:46:13.822264+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:12/13"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 13,
-        "nombre_extrait": 12,
-        "diagnostic": "resultats/incremental/2817598/1797781573254731877/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "2301d6687a02a797e8b73d2de82c498f13775b75da8b13aea18f18d7669f92e8",
-          "capture_utc": "2026-12-20T15:46:13.799814+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-20T16:13:33.907309+00:00",
+      "derniere_verification_utc": "2026-12-20T16:13:33.907309+00:00",
+      "prochaine_verification_utc": "2026-12-21T16:13:33.907309+00:00",
+      "nombre_performances": 12,
+      "nombre_annonce_geny": 13,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-20T15:46:13.799814+00:00",
+        "empreinte": "2301d6687a02a797e8b73d2de82c498f13775b75da8b13aea18f18d7669f92e8"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-05-15",
+      "format_structure_geny": true
     },
     "2809185": {
       "nom": "LAPONIE D'EMMA",
@@ -285700,14 +285695,14 @@
     }
   },
   "passage_utc": "2026-12-20T16:11:43.950499+00:00",
-  "maj_utc": "2026-12-20T16:13:29.804738+00:00",
+  "maj_utc": "2026-12-20T16:13:34.046527+00:00",
   "bilan": {
     "chevaux_suivis": 6932,
     "tentatives_collecte": 4,
-    "captures_validees": 3,
+    "captures_validees": 4,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 1,
-    "collectes_rejetees": 1,
+    "collectes_rejetees": 0,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5469
   },
@@ -286157,24 +286152,24 @@
   "sync_kpi_utc": "2026-12-20T16:10:17.001515+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T16:11:43.950499+00:00",
-    "controle_utc": "2026-12-20T16:13:29.804738+00:00",
+    "controle_utc": "2026-12-20T16:13:34.046527+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 3,
+    "carrieres_completes_distinctes": 4,
     "premiere_carriere_validee_secondes": 36.59,
     "captures_incompletes_rejetees": 1,
-    "captures_avec_reserve": 3,
+    "captures_avec_reserve": 4,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 4,
+    "requetes_http_geny": 5,
     "requetes_geny_par_ressource": {
-      "document": 4
+      "document": 5
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 51.35,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 3.57,
+    "duree_acces_geny_secondes": 4.11,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 102.03,
+    "carrieres_validees_par_heure_cycle": 130.79,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -286186,7 +286181,7 @@
     },
     "chevaux_differes_sans_lien_geny": 0,
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AVEC_REJETS",
+    "statut_acquisition": "VALIDEE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
@@ -286203,7 +286198,7 @@
     "synchronisations_en_attente": 1,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-20T16:13:09.618266+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-20T16:13:33.907309+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
