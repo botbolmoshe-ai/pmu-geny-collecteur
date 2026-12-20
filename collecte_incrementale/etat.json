@@ -4779,7 +4779,7 @@
         "url_geny": "https://www.geny.com/cheval/2649359-hercule-de-leau",
         "course": "1706068"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2649359",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-02T21:57:38.128424+00:00",
@@ -4787,7 +4787,7 @@
       "prochaine_verification_utc": "2026-12-03T21:57:38.128424+00:00",
       "nombre_performances": 67,
       "nombre_annonce_geny": 67,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-16",
       "sync_details": {
@@ -4813,7 +4813,22 @@
       },
       "sync_utc": "2026-12-02T21:57:59.679752+00:00",
       "derniere_course_officielle_utc": "2026-12-03T12:55:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-20T15:51:51.598099+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:66/68"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 68,
+        "nombre_extrait": 66,
+        "diagnostic": "resultats/incremental/2649359/1797781910751051393/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS",
+        "course_url_essayee": "https://www.geny.com/course/1702104/partants-pronostics"
+      }
     },
     "2649362": {
       "nom": "HILTON DU HOULET",
@@ -284930,13 +284945,13 @@
     }
   },
   "passage_utc": "2026-12-20T15:35:51.213774+00:00",
-  "maj_utc": "2026-12-20T15:51:47.637233+00:00",
+  "maj_utc": "2026-12-20T15:51:51.628519+00:00",
   "bilan": {
     "chevaux_suivis": 6933,
     "tentatives_collecte": 34,
     "captures_validees": 20,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 6,
+    "captures_incompletes_rejetees": 7,
     "collectes_rejetees": 14,
     "synchronisations_en_attente": 1,
     "actualisations_en_attente": 5495
@@ -285562,24 +285577,24 @@
   "sync_kpi_utc": "2026-12-20T15:08:02.313302+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T15:35:51.213774+00:00",
-    "controle_utc": "2026-12-20T15:51:47.637233+00:00",
+    "controle_utc": "2026-12-20T15:51:51.628519+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 20,
     "premiere_carriere_validee_secondes": 61.98,
-    "captures_incompletes_rejetees": 6,
+    "captures_incompletes_rejetees": 7,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 34,
+    "requetes_http_geny": 35,
     "requetes_geny_par_ressource": {
-      "document": 34
+      "document": 35
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 602.35,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 25.19,
+    "duree_acces_geny_secondes": 26.04,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 75.28,
+    "carrieres_validees_par_heure_cycle": 74.97,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
