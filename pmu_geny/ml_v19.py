@@ -450,6 +450,7 @@ def dataset(cache, now=None):
     """Exemples pre-depart avec podium complet et labels deja observes."""
     now=now or datetime.now(timezone.utc)
     from functools import lru_cache
+    from .apprentissage_h2 import capture_h2
     from .echeances_production import instant, inventaire_pmu
     from .selection_metier_v20_4 import hippodrome_exclu, hors_perimetre_restreint
 
@@ -464,8 +465,11 @@ def dataset(cache, now=None):
         }
 
     examples=[];course_count=0
-    for snap in sorted((Path(cache)/'ml'/'instantanes').glob('*.json')):
-        s=load(snap,{}) or {};arr=load(Path(cache)/'arrivees'/snap.name,{}) or {}
+    for arrivee in sorted((cache/'arrivees').glob('*.json')):
+        arr = load(arrivee, {}) or {}
+        s = capture_h2(cache, arrivee.stem, arr, SCHEMAS_CAPTURES_PMU)
+        if s is None:
+            s = load(cache/'ml'/'instantanes'/arrivee.name, {}) or {}
         try:
             depart=datetime.fromisoformat(s['depart']);capt=datetime.fromisoformat(s['capture_utc'])
             checked=datetime.fromisoformat(arr['verifie_utc'])
@@ -474,14 +478,14 @@ def dataset(cache, now=None):
             if arr.get('source') not in (None, 'PMU_API_PARTICIPANTS'):
                 continue
             key=s['date']+'_'+s['code']
-            if snap.stem!=key or arr.get('date',s['date'])!=s['date'] or arr.get('course',s['code'])!=s['code']:continue
+            if arrivee.stem!=key or arr.get('date',s['date'])!=s['date'] or arr.get('course',s['code'])!=s['code']:continue
             if (s['code'] in lieux(s['date'])
                     or hippodrome_exclu(s.get('hippodrome'))
                     or hippodrome_exclu(arr.get('hippodrome'))):
                 continue
             # Repli pour une arrivée ancienne sans lieu inscrit dans le programme.
             if not (s.get('hippodrome') or arr.get('hippodrome')):
-                sorties = load(cache/'sorties_pmu'/snap.name, {}) or {}
+                sorties = load(cache/'sorties_pmu'/arrivee.name, {}) or {}
                 if hippodrome_exclu(sorties.get('hippodrome')):
                     continue
             podium=[x for x in arr.get('arrivee',[]) if x.get('rang') in (1,2,3)]
@@ -500,6 +504,7 @@ def dataset(cache, now=None):
             examples.append({'course':key,'depart':s['depart'],'capture_utc':s['capture_utc'],
                 'verifie_utc':arr['verifie_utc'],'observation_utc':observed_raw,'numero':int(row['numero']),
                 'cheval_id':str(row.get('cheval_id') or ''),'nom':row.get('nom'),
+                **({'photo_apprentissage': s['photo_apprentissage']} if s.get('photo_apprentissage') else {}),
                 'capture_qualifiante': s.get('features_schema') in SCHEMAS_CAPTURES_PMU
                     and s.get('source') == 'PMU_API_PARTICIPANTS'
                     and arr.get('source') == 'PMU_API_PARTICIPANTS',
@@ -773,6 +778,12 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipatio
     if status!='OK':return status
     if metadata['np_non_verifies']:return 'NP_NON_VERIFIE'
     ranking = ranking_for(packed, rows)
+    contrat_entrees = {}
+    if not legacy:
+        from .apprentissage_h2 import SOURCE, VERSION
+        contrat_entrees = {'contrat_entrees_apprentissage': VERSION,
+                           'source_entrees_apprentissage': SOURCE,
+                           'schema_entrees_apprentissage': MODEL_SCHEMA}
     # Modifier le service expérimental publié, pas les preuves du candidat
     # dont l'identité et la règle sont figées pour la promotion prospective.
     if experimental:
@@ -798,7 +809,7 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipatio
                'couverture_variables':{field: sum(numeric(row['features'].get(field)) is not None
                                                    for row in rows) for field in fields},
                'couverture_signaux':couverture_signaux(packed, rows),
-               'entrees_modele':rows,
+               'entrees_modele':rows, **contrat_entrees,
                **({'record_parcours_ml_service': bilan_record} if bilan_record is not None else {}),
                'top3':ranking[:3],'classement_complet':ranking,
                'note': ('Score de classement non calibre; departage chrono trace; cotes exclues.'
