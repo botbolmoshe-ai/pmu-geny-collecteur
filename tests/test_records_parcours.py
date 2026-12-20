@@ -1,7 +1,7 @@
 from datetime import datetime
 import unittest
 
-from pmu_geny.records_parcours import calculer, comparer, candidat_direct
+from pmu_geny.records_parcours import appliquer_direct, calculer, comparer, candidat_direct
 
 
 class RecordsParcoursTests(unittest.TestCase):
@@ -55,3 +55,18 @@ class RecordsParcoursTests(unittest.TestCase):
         classement = [{'numero': i, 'score_direct': 3. - i/10} for i in range(1, 6)]
         self.assertEqual(candidat_direct(classement, {}, records)['top3'], [1,2,3])
         self.assertTrue(all('record_parcours' not in row for row in classement))
+
+    def test_integration_direct_trace_et_plafond_sans_penaliser_inconnu(self):
+        rows = [{'numero': i, 'score_direct': 4.95 if i == 1 else 3.0} for i in range(1, 6)]
+        records = {1: {'chrono_record_sec_km': 70.0, 'chrono_parcours_recent_nb_sorties': 3},
+                   2: {'chrono_record_sec_km': 73.0, 'chrono_parcours_recent_nb_sorties': 3},
+                   3: {'chrono_record_sec_km': 74.0, 'chrono_parcours_recent_nb_sorties': 3}}
+        bilan = appliquer_direct(rows, records, score_max=5.)
+        self.assertEqual(bilan['scores_modifies'], 1)
+        self.assertEqual(rows[0]['score_direct'], 5.0)
+        self.assertEqual(rows[0]['score_direct_sans_record_parcours'], 4.95)
+        self.assertEqual(rows[0]['ajustement_record_parcours'], .05)
+        self.assertEqual(rows[3], {'numero': 4, 'score_direct': 3.0})
+        insufficient = [{'numero': i, 'score_direct': 3.0} for i in range(1, 8)]
+        self.assertFalse(appliquer_direct(insufficient, records, score_max=5.)['comparaison_disponible'])
+        self.assertTrue(all(row['score_direct'] == 3.0 for row in insufficient))
