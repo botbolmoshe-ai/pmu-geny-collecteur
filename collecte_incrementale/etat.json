@@ -85436,7 +85436,7 @@
         "url_geny": "https://www.geny.com/cheval/2803493-louve-de-reve-d-or",
         "course": "1705811"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2803493",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-02T22:42:12.687213+00:00",
@@ -85444,7 +85444,7 @@
       "prochaine_verification_utc": "2026-12-03T22:42:12.687213+00:00",
       "nombre_performances": 28,
       "nombre_annonce_geny": 28,
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-23",
       "sync_details": {
@@ -85470,7 +85470,19 @@
       },
       "sync_utc": "2026-12-02T22:42:39.297186+00:00",
       "derniere_course_officielle_utc": "2026-12-03T16:35:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-20T15:48:39.061600+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 29,
+        "nombre_extrait": 29,
+        "diagnostic": "resultats/incremental/2803493/1797781718540517600/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702103/partants-pronostics"
+      }
     },
     "2803495": {
       "nom": "LUCRECE DE CORDAY",
@@ -284855,7 +284867,7 @@
     }
   },
   "passage_utc": "2026-12-20T15:35:51.213774+00:00",
-  "maj_utc": "2026-12-20T15:48:35.501551+00:00",
+  "maj_utc": "2026-12-20T15:48:39.133818+00:00",
   "bilan": {
     "chevaux_suivis": 6933,
     "tentatives_collecte": 26,
@@ -285487,7 +285499,7 @@
   "sync_kpi_utc": "2026-12-20T15:08:02.313302+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T15:35:51.213774+00:00",
-    "controle_utc": "2026-12-20T15:48:35.501551+00:00",
+    "controle_utc": "2026-12-20T15:48:39.133818+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 20,
     "premiere_carriere_validee_secondes": 61.98,
@@ -285495,16 +285507,16 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 26,
+    "requetes_http_geny": 27,
     "requetes_geny_par_ressource": {
-      "document": 26
+      "document": 27
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 489.8,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 19.13,
+    "duree_acces_geny_secondes": 19.65,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 94.21,
+    "carrieres_validees_par_heure_cycle": 93.76,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
