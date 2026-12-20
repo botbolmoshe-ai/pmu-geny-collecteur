@@ -247,6 +247,31 @@ class Collectes(unittest.TestCase):
             self.assertEqual(lire_page.call_count, 6)
         self.assertFalse((self.cache/avis.ETAT).exists())
 
+    def test_zeturf_rejeu_neuf_courses_six_deja_lues(self):
+        # Trace du 20 décembre : R1C1–4 avaient des avis ; R1C5–6 étaient
+        # vides ; R1C7–9 n'avaient jamais été ouvertes.
+        courses = [dict(self.course, code=f'R1C{n}') for n in range(1, 10)]
+        sauver(self.cache / avis.collecte_zeturf.ETAT, {'courses': {
+            f'{self.jour}_R1C{n}': {
+                'tentative_utc': (self.now - timedelta(minutes=30)).isoformat(),
+                'statut': 'AVIS_RECUS' if n <= 4 else 'AUCUN_AVIS',
+            } for n in range(1, 7)
+        }})
+        with patch.object(avis.collecte_zeturf, 'collecter', return_value='AUCUN_AVIS') as lire_page:
+            sommeils = Mock()
+            avis.zeturf(self.cache, courses, lambda: self.now, True, sleep=sommeils)
+        self.assertEqual([x.args[1]['code'] for x in lire_page.call_args_list],
+                         ['R1C7', 'R1C8', 'R1C9', 'R1C5', 'R1C6', 'R1C1'])
+        self.assertEqual(sommeils.call_count, 5)
+
+    def test_zeturf_priorite_ne_rouvre_pas_un_h2_et_respecte_le_refus(self):
+        courses = [dict(self.course, code=f'R1C{n}') for n in (1, 2, 3)]
+        with patch.object(avis, 'h2_certifie', side_effect=lambda cache, c, now: c['code'] == 'R1C1'), \
+             patch.object(avis.collecte_zeturf, 'collecter', return_value='HTTP_429') as lire_page:
+            avis.zeturf(self.cache, courses, lambda: self.now, True, sleep=Mock())
+        lire_page.assert_called_once()
+        self.assertEqual(lire_page.call_args.args[1]['code'], 'R1C2')
+
     def test_429_masque_dans_http_200(self):
         def reponse(args, **kwargs):
             Path(args[args.index('--output') + 1]).write_bytes(b'<title>Trop de requetes - Geny</title>')
