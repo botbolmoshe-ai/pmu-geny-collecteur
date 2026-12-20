@@ -108,17 +108,41 @@ def comparer(par_numero, effectif):
             for n, v in records.items()}
 
 
+def _bonus(n, chronos, relatifs):
+    v = chronos.get(n, {})
+    avance = -relatifs.get(n, {}).get(RELATIF[0], 0)
+    fiabilite = min(1., v.get(RECENT[1], 0) / 3)
+    return min(BONUS_MAX, max(0., avance) * .05) * fiabilite
+
+
+def appliquer_direct(classement, chronos, *, score_max):
+    """Publier un seul score, avec une trace de l'ajustement réversible."""
+    relatifs = comparer(chronos, len(classement))
+    modifies = 0
+    for ligne in classement:
+        n = ligne['numero']
+        if not chronos.get(n):
+            continue
+        ligne['record_parcours'] = {**chronos[n], **relatifs.get(n, {})}
+        avant = ligne['score_direct']
+        apres = min(score_max, round(avant + _bonus(n, chronos, relatifs), 4))
+        if apres > avant:
+            ligne['score_direct_sans_record_parcours'] = avant
+            ligne['ajustement_record_parcours'] = round(apres - avant, 4)
+            ligne['score_direct'] = apres
+            modifies += 1
+    return {'partants_documentes': sum(bool(v) for v in chronos.values()),
+            'effectif': len(classement), 'comparaison_disponible': bool(relatifs),
+            'scores_modifies': modifies, 'bonus_max': BONUS_MAX}
+
+
 def candidat_direct(classement, priorites, chronos):
+    """Rejouer les archives sans toucher au classement publié."""
     relatifs = comparer(chronos, len(classement))
     if not relatifs:
         return {}
     def score(ligne):
-        n = ligne['numero']
-        v = chronos.get(n, {})
-        avance = -relatifs.get(n, {}).get(RELATIF[0], 0)
-        fiabilite = min(1., v.get(RECENT[1], 0) / 3)
-        bonus = min(BONUS_MAX, max(0., avance) * .05) * fiabilite
-        return ligne['score_direct'] + bonus
+        return ligne['score_direct'] + _bonus(ligne['numero'], chronos, relatifs)
     tries = sorted(classement, key=lambda l: (-score(l), -priorites.get(l['numero'], 0), l['numero']))
     return {'top3': [l['numero'] for l in tries[:3]], 'partants_documentes': len(relatifs),
             'promotion_production': False, 'bonus_max': BONUS_MAX}
