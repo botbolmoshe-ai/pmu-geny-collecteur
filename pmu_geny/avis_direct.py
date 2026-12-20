@@ -90,7 +90,7 @@ class AvisDirect:
         }
         # Qualification distincte du score éditorial : une intention attribuée
         # à l'entourage, sans contradiction entre les textes déjà chargés.
-        from .experience_interactions_ml import intention
+        from .preparation_course import intention
         preparation, preuve = intention(tuple(
             avis for fragment in textes.values() for avis in fragment if isinstance(avis, str)))
         textes = {source: [norm(fragment) for texte in avis if isinstance(texte, str)
