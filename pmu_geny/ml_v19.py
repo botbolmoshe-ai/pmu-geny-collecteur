@@ -773,6 +773,13 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipatio
     if status!='OK':return status
     if metadata['np_non_verifies']:return 'NP_NON_VERIFIE'
     ranking = ranking_for(packed, rows)
+    # Modifier le service expérimental publié, pas les preuves du candidat
+    # dont l'identité et la règle sont figées pour la promotion prospective.
+    if experimental:
+        from .records_parcours import appliquer_ml
+        bilan_record = appliquer_ml(ranking, rows)
+    else:
+        bilan_record = None
     created=clock() if clock else now
     if not decision_autorisee(created,course['date'],departure, anticipation=anticipation):return 'HORS_FENETRE_DECISION'
     base=Path(cache)/'pronostics'/f"{course['date']}_{course['code']}_ml_latest.json"
@@ -792,8 +799,10 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipatio
                                                    for row in rows) for field in fields},
                'couverture_signaux':couverture_signaux(packed, rows),
                'entrees_modele':rows,
+               **({'record_parcours_ml_service': bilan_record} if bilan_record is not None else {}),
                'top3':ranking[:3],'classement_complet':ranking,
-               'note':'Score non calibre; cotes exclues des variables.'})
+               'note': ('Score de classement non calibre; departage chrono trace; cotes exclues.'
+                        if bilan_record is not None else 'Score non calibre; cotes exclues des variables.')})
     return 'ML_EXPERIMENTAL_CALCULE' if experimental else 'ML_CALCULE'
 
 
