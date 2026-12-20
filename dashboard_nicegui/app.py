@@ -8,6 +8,7 @@ import tomllib
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from collections import defaultdict
+from pathlib import Path
 
 from google.oauth2.service_account import Credentials
 from google.auth.transport.requests import AuthorizedSession
@@ -17,6 +18,7 @@ from history_view import render_history
 
 PARIS = ZoneInfo('Europe/Paris')
 UTC = timezone.utc
+RESPONSIVE_CSS = Path(__file__).with_name('responsive.css').read_text(encoding='utf-8')
 CACHE = {}
 LOCK = asyncio.Lock()
 TABS = ['Courses & Prévisions', 'Résultats & Analyse', 'Data Quality & KPI']
@@ -117,7 +119,8 @@ def table(rows, fields):
         ui.label('Aucune donnée disponible pour cette sélection.').classes('text-grey')
         return
     cols = [{'name': f, 'label': f, 'field': f, 'align': 'left', 'sortable': True} for f in fields]
-    ui.table(columns=cols, rows=[{**{f: str(r.get(f, '')) for f in fields}, '_row': i} for i,r in enumerate(rows)], row_key='_row', pagination=15).classes('w-full').props('dense wrap-cells')
+    ui.label('Faites défiler le tableau pour voir les autres colonnes.').classes('pmu-scroll-hint text-xs text-slate-600')
+    ui.table(columns=cols, rows=[{**{f: str(r.get(f, '')) for f in fields}, '_row': i} for i,r in enumerate(rows)], row_key='_row', pagination=15).classes('pmu-data-table').props('dense wrap-cells')
 
 @app.get('/health')
 def health():
@@ -125,8 +128,9 @@ def health():
 
 @ui.page('/')
 async def index():
+    ui.add_css(RESPONSIVE_CSS)
     if not app.storage.user.get('authenticated'):
-        with ui.card().classes('absolute-center w-80 max-w-full'):
+        with ui.card().classes('absolute-center pmu-login'):
             ui.label('PMU Intelligence').classes('text-2xl font-bold')
             ui.label('Accès privé')
             pwd = ui.input('Mot de passe', password=True, password_toggle_button=True).classes('w-full')
@@ -139,17 +143,17 @@ async def index():
             ui.button('Connexion', on_click=login).classes('w-full')
             pwd.on('keydown.enter', login)
         return
-    state = {'page': 'Accueil', 'day': datetime.now(PARIS).date().isoformat(), 'hip': 'Tous', 'race': None, 'perf_days': '30', 'perf_hip': 'Tous', 'perf_jalon': 'Tous', 'perf_scope': 'Commun disponible'}
+    state = {'page': 'Accueil', 'day': datetime.now(PARIS).date().isoformat(), 'hip': 'Tous', 'race': None, 'perf_days': '30', 'perf_hip': 'Tous', 'perf_jalon': 'Tous', 'perf_scope': 'Commun disponible', 'history_horse': ''}
     methods = ('Direct','ML','Cotes')
-    with ui.header().classes('items-center justify-between bg-slate-900 text-white'):
-        ui.button(icon='menu', on_click=lambda: drawer.toggle()).props('flat color=white')
-        ui.label('PMU Intelligence').classes('text-xl font-bold')
+    with ui.header().classes('pmu-header items-center justify-between bg-slate-900 text-white'):
+        ui.button(icon='menu', on_click=lambda: drawer.toggle()).props('flat color=white aria-label=Menu')
+        ui.label('PMU Intelligence').classes('pmu-header-title font-bold')
         def logout():
             app.storage.user.clear()
             ui.navigate.to('/')
-        ui.button(icon='logout', on_click=logout).props('flat color=white')
-    async def set_page(name, race=None):
-        state.update(page=name, race=race)
+        ui.button(icon='logout', on_click=logout).props('flat color=white aria-label=Déconnexion')
+    async def set_page(name, race=None, horse=''):
+        state.update(page=name, race=race, history_horse=horse)
         await render()
     async def change_day(e):
         state.update(day=e.value, hip='Tous', race=None)
@@ -157,25 +161,26 @@ async def index():
     async def change_hip(e):
         state.update(hip=e.value, race=None)
         await render()
-    with ui.left_drawer(value=False).classes('bg-slate-50') as drawer:
+    with ui.left_drawer(value=False).props('overlay').classes('bg-slate-50') as drawer:
         for name in ('Accueil','Courses','Prévisions','Résultats','Performance','Historiques des chevaux','Cracks & potentiels','Data Quality'):
             async def nav(n=name):
+                drawer.hide()
                 await set_page(n)
             ui.button(name, on_click=nav).props('flat align=left').classes('w-full')
-    with ui.column().classes('w-full max-w-screen-xl mx-auto p-4 gap-3'):
-        with ui.row().classes('w-full items-center'):
-            ui.input('Date', value=state['day'], on_change=change_day).props('type=date').classes('w-44')
-            hip_select = ui.select(['Tous'], value='Tous', label='Hippodrome', on_change=change_hip).classes('min-w-40 grow')
+    with ui.column().classes('pmu-shell gap-3'):
+        with ui.element('div').classes('pmu-grid pmu-filters pmu-programme'):
+            ui.input('Date', value=state['day'], on_change=change_day).props('type=date')
+            hip_select = ui.select(['Tous'], value='Tous', label='Hippodrome', on_change=change_hip).classes('pmu-select')
             async def refresh():
                 await render(force=True)
             ui.button('Actualiser', icon='refresh', on_click=refresh).props('outline')
-        body = ui.column().classes('w-full gap-3')
+        body = ui.column().classes('pmu-body gap-3')
     async def render(force=False):
         body.clear()
         with body:
             if state['page'] == 'Historiques des chevaux':
                 ui.label(state['page']).classes('text-2xl font-bold')
-                await render_history(credentials, SID, force)
+                await render_history(credentials, SID, force, horse=state['history_horse'])
                 return
             try:
                 data, loaded = await registry(force)
@@ -212,9 +217,9 @@ async def index():
             ui.label(state['page']).classes('text-2xl font-bold')
             ui.label(f"Date : {state['day']} · {state['hip']} · Lecture : {loaded:%Hh%M} Paris").classes('text-sm text-grey')
             if state['page'] == 'Accueil':
-                with ui.row().classes('w-full gap-3'):
+                with ui.element('div').classes('pmu-grid'):
                     for label, value in [('Courses', len(groups)), ('Partants confirmés', sum(r.get('Non-partant (NP)') == 'PARTANT' for g in groups.values() for r in g))] + [(m, sum(bool(top(g,m)) for g in groups.values())) for m in methods]:
-                        with ui.card().classes('grow min-w-32'):
+                        with ui.card():
                             ui.label(str(value)).classes('text-2xl font-bold')
                             ui.label(label).classes('text-sm')
                 now = datetime.now(PARIS)
@@ -233,9 +238,9 @@ async def index():
                         ui.label(f'{reunion} — {hip}').classes('text-lg font-bold')
                         for k,g in entries:
                             r=g[0]
-                            with ui.row().classes('w-full items-center gap-2'):
-                                ui.label(hour(r)).classes('text-lg font-bold text-blue-700 w-16')
-                                with ui.column().classes('grow gap-0'):
+                            with ui.element('div').classes('pmu-race-line'):
+                                ui.label(hour(r)).classes('text-lg font-bold text-blue-700 pmu-race-time')
+                                with ui.column().classes('min-w-0 gap-0'):
                                     ui.label(f"{r.get('Course R/C','')} — {r.get('Course · Nom PMU','')}")
                                     ui.label('Prévisions : '+(', '.join(m for m in methods if top(g,m)) or 'indisponibles')).classes('text-xs text-grey')
                                 async def open_race(key=k):
@@ -250,16 +255,28 @@ async def index():
                 async def select_race(e):
                     state['race'] = e.value
                     await render()
-                ui.select(labels, value=key, label='Course', on_change=select_race).classes('w-full')
+                ui.select(labels, value=key, label='Course', on_change=select_race).classes('w-full pmu-select')
                 g = groups[key]
                 ui.label(hour(g[0])+' — départ prévu').classes('text-2xl font-bold')
-                with ui.row().classes('w-full'):
+                with ui.element('div').classes('pmu-grid'):
                     for m in methods:
-                        with ui.card().classes('grow min-w-36'):
+                        with ui.card():
                             ui.label('TOP 3 '+m).classes('font-bold')
                             picks = top(g,m)
                             ui.label(' · '.join(str(r.get('N°')) for r in picks) or 'Indisponible').classes('text-xl')
                             ui.label(' / '.join(str(r.get('Cheval','')) for r in picks)).classes('text-sm')
+                chevaux = {str(r['Cheval']): f"{r.get('N°', '')} · {r['Cheval']}"
+                           for r in g if r.get('Cheval')}
+                if chevaux:
+                    with ui.element('div').classes('pmu-grid pmu-filters'):
+                        choix_cheval = ui.select(chevaux, label='Historique d’un cheval').classes('pmu-select')
+
+                        async def ouvrir_historique():
+                            if choix_cheval.value:
+                                await set_page('Historiques des chevaux', horse=choix_cheval.value)
+
+                        bouton_historique = ui.button('Voir la carrière', on_click=ouvrir_historique).props('outline')
+                        bouton_historique.bind_enabled_from(choix_cheval, 'value', backward=bool)
                 table(g,['N°','Cheval','Profil du cheval','Cotes · Valeur','Ferrure · Course du jour','Musique PMU','Statut Geny','Non-partant (NP)'])
             elif state['page'] == 'Résultats':
                 selected = [r for r in data[TABS[1]] if day_of(r.get('Date')) == state['day'] and (state['hip']=='Tous' or r.get('Hippodrome')==state['hip'])]
@@ -273,11 +290,11 @@ async def index():
                     state[field] = e.value
                     await render()
                 all_hips = ['Tous'] + sorted({r.get('Hippodrome') for r in data[TABS[1]] if r.get('Hippodrome')})
-                with ui.row().classes('w-full items-center'):
-                    ui.select({'7':'7 jours','30':'30 jours','60':'60 jours','90':'90 jours','365':'365 jours'}, value=state['perf_days'], label='Période', on_change=lambda e: perf_change('perf_days', e)).classes('w-36')
-                    ui.select(all_hips, value=state['perf_hip'], label='Hippodrome performance', on_change=lambda e: perf_change('perf_hip', e)).classes('min-w-40 grow')
-                    ui.select(['Tous','H-3','H-2'], value=state['perf_jalon'], label='Jalon Direct/ML', on_change=lambda e: perf_change('perf_jalon', e)).classes('w-36')
-                    ui.select(['Commun disponible','Commun 3 méthodes','Individuel'], value=state['perf_scope'], label='Comparaison', on_change=lambda e: perf_change('perf_scope', e)).classes('min-w-48')
+                with ui.element('div').classes('pmu-grid pmu-filters'):
+                    ui.select({'7':'7 jours','30':'30 jours','60':'60 jours','90':'90 jours','365':'365 jours'}, value=state['perf_days'], label='Période', on_change=lambda e: perf_change('perf_days', e)).classes('pmu-select')
+                    ui.select(all_hips, value=state['perf_hip'], label='Hippodrome performance', on_change=lambda e: perf_change('perf_hip', e)).classes('pmu-select')
+                    ui.select(['Tous','H-3','H-2'], value=state['perf_jalon'], label='Jalon Direct/ML', on_change=lambda e: perf_change('perf_jalon', e)).classes('pmu-select')
+                    ui.select(['Commun disponible','Commun 3 méthodes','Individuel'], value=state['perf_scope'], label='Comparaison', on_change=lambda e: perf_change('perf_scope', e)).classes('pmu-select')
                 eligible = evaluate(data[TABS[1]], rows, start.isoformat(), end.isoformat(), state['perf_hip'], state['perf_jalon'])
                 available = [m for m in METHODS if any(m in r for r in eligible)]
                 scope = state['perf_scope']
@@ -285,11 +302,11 @@ async def index():
                 sample = common(eligible, compared) if compared and scope != 'Individuel' else eligible
                 ui.label(f'{len(eligible)} courses évaluées · {len(sample)} dans le périmètre affiché · {", ".join(compared) or "aucun modèle disponible"}').classes('text-sm')
                 colors = {'Cotes':'#64748b','Direct':'#2563eb','ML':'#059669'}
-                with ui.row().classes('w-full gap-3'):
+                with ui.element('div').classes('pmu-grid'):
                     for m in METHODS:
                         k = metrics(sample,m)
                         total = metrics(eligible,m)['n']
-                        with ui.card().classes('grow min-w-40'):
+                        with ui.card():
                             ui.label('TOP3 '+m).classes('font-bold').style(f'color:{colors[m]}')
                             ui.label(f"{k['mean']:.2f} / 3" if k['n'] else 'N/D').classes('text-2xl font-bold')
                             ui.label(f"{k['n']} courses · {total} disponibles").classes('text-xs')
