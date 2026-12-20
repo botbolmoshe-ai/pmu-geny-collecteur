@@ -3,8 +3,8 @@ from datetime import datetime
 import json
 import unittest
 
-from trot_analytics.logic import cote_affichee
-from trot_analytics.profils import AUCUN_PROFIL, HORS_PERIMETRE, NON_EVALUABLE, profils_ligne
+from trot_analytics.affichage_registre_v2 import HORS_PERIMETRE, cote_affichee, profils_ligne
+from trot_analytics.profils import AUCUN_PROFIL, NON_EVALUABLE
 
 
 class AffichageRegistre(unittest.TestCase):
