@@ -551,10 +551,11 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                                     or direct.get('depart') != c['depart']
                                     or ml.get('depart') != c['depart'])
             if recalcul:
+                observation_avis = clock()
                 try:
                     from .top3_independants_v22 import calculer
                     direct = calculer(cache, c, pmu_participants, now=observed, clock=clock,
-                                      inclure_cotes=False, jalon=prioritaire, observation_avis=clock())
+                                      inclure_cotes=False, jalon=prioritaire, observation_avis=observation_avis)
                     if isinstance(direct, dict):
                         entry['paliers_independants'] = {**direct, 'cotes': entry.get('statut_top3_cotes')}
                 except Exception as exc:
@@ -564,7 +565,8 @@ def run(cache:Path, date:str, selection:list[str], max_new:int, phase:str='auto'
                 try:
                     from .ml_v19 import pmu_rows, snapshot_pmu, predict_pmu
                     evidence = pmu_rows(cache, c, pmu_participants, observed,
-                                        index_confrontations=index_confrontations)
+                                        index_confrontations=index_confrontations,
+                                        observation_avis=observation_avis)
                     if fenetre_decision:
                         entry['statut_snapshot_ml'] = snapshot_pmu(cache, c, pmu_participants, now=observed, clock=clock, prepared=evidence)
                     options = {'anticipation': True} if anticipation and not fenetre_decision else {}
