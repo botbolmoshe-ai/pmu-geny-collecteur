@@ -70365,7 +70365,7 @@
       "nombre_performances": 42,
       "nombre_annonce_geny": 42,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2789460",
         "nom": "Luciole du Vertain",
@@ -70383,7 +70383,7 @@
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
       "derniere_verification_utc": "2026-12-08T16:12:43.719835+00:00",
       "prochaine_verification_utc": "2026-12-09T16:12:43.719835+00:00",
-      "erreur": "",
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
       "sync_details": {
         "Historique chevaux": {
           "controle": {
@@ -70419,7 +70419,19 @@
       "derniere_course_officielle_utc": "2026-12-08T16:25:00+00:00",
       "format_structure_geny": false,
       "derniere_course_officielle": "2026-12-08_R1C7",
-      "couverture_derniere_sortie_pmu": ""
+      "couverture_derniere_sortie_pmu": "",
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-20T16:03:54.874387+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 43,
+        "nombre_extrait": 43,
+        "diagnostic": "resultats/incremental/2789460/1797782633936328749/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1703306/partants-pronostics"
+      }
     },
     "2790013": {
       "nom": "LAMSOU SAN",
@@ -285201,7 +285213,7 @@
     }
   },
   "passage_utc": "2026-12-20T15:35:51.213774+00:00",
-  "maj_utc": "2026-12-20T16:03:50.745195+00:00",
+  "maj_utc": "2026-12-20T16:03:54.899632+00:00",
   "bilan": {
     "chevaux_suivis": 6933,
     "tentatives_collecte": 64,
@@ -285833,7 +285845,7 @@
   "sync_kpi_utc": "2026-12-20T15:08:02.313302+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T15:35:51.213774+00:00",
-    "controle_utc": "2026-12-20T16:03:50.745195+00:00",
+    "controle_utc": "2026-12-20T16:03:54.899632+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 25,
     "premiere_carriere_validee_secondes": 61.98,
@@ -285841,16 +285853,16 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 64,
+    "requetes_http_geny": 65,
     "requetes_geny_par_ressource": {
-      "document": 64
+      "document": 65
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 1019.74,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 48.05,
+    "duree_acces_geny_secondes": 48.99,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 53.59,
+    "carrieres_validees_par_heure_cycle": 53.45,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
