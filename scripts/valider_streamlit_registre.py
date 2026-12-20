@@ -1,11 +1,12 @@
 """Vérifier les parcours de l'interface Streamlit sur le registre réel, en lecture seule."""
-from datetime import date
+from datetime import date, datetime, timezone
 import json
 import os
+import re
 from pathlib import Path
 
-from streamlit.testing.v1 import AppTest
 from dashboard.trot_analytics.quality_schema import AXES
+from pmu_geny.preparation_j1 import courses_attendues, sans_course_confirme
 
 
 def verifier_qualite(app):
@@ -31,7 +32,24 @@ def verifier_qualite(app):
             raise RuntimeError(f'Échec de rendu Streamlit pour le mode Qualité {mode}')
 
 
+def verifier_courses_j1(app, cible, attendues, *, jour_vide=False):
+    app.radio[0].set_value('Courses').run()
+    app.date_input(key='date_consultation').set_value(date.fromisoformat(cible)).run()
+    course = next((w for w in app.selectbox if w.key == 'course_consultation'), None)
+    affichees = {m.group(1) for option in (course.options if course else [])
+                 if (m := re.search(r' · (R\d+C\d+) · ', option))}
+    rendu_vide = course is None and any('Aucune course' in message.value for message in app.info)
+    correct = (rendu_vide if jour_vide and not attendues else
+               bool(attendues and course and len(course.options) == len(affichees)
+                    and affichees == attendues))
+    if app.exception or app.error or not correct:
+        raise RuntimeError(f'STREAMLIT_J1 {cible} attendues={sorted(attendues)} affichées={sorted(affichees)}')
+    return affichees
+
+
 def main():
+    from streamlit.testing.v1 import AppTest
+
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / 'dashboard' / 'app.py'), default_timeout=90)
     app.secrets['app_password'] = 'test-interne-github-actions'
     app.secrets['google_service_account'] = json.loads(os.environ['GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON'])
@@ -42,12 +60,16 @@ def main():
         raise RuntimeError('Échec de lecture du registre Streamlit')
     if cible := os.getenv('PMU_DATE_STREAMLIT'):
         preuve = json.loads(Path('resultats/synchronisation/preuves_top3.json').read_text(encoding='utf-8'))
-        attendues = set(preuve['preparation_j1']['codes_relus'])
-        app.radio[0].set_value('Courses').run()
-        app.date_input[0].set_value(date.fromisoformat(cible)).run()
-        affichees = {item.label.split(' · ', 1)[0] for item in app.expander}
-        if app.exception or app.error or not attendues or affichees != attendues:
-            raise RuntimeError(f'STREAMLIT_J1 {cible} attendues={sorted(attendues)} affichées={sorted(affichees)}')
+        cache = Path('cache_pmu')
+        plan = json.loads(Path('resultats/plan_production.json').read_text(encoding='utf-8'))
+        obligation = plan.get('preparation_j1') or {}
+        attendues = set(courses_attendues(cache, cible))
+        lecture = preuve.get('preparation_j1') or {}
+        if lecture.get('date') != cible or set(lecture.get('codes_relus') or []) != attendues:
+            raise RuntimeError(f'STREAMLIT_J1 {cible} : les courses PMU et Sheets ne concordent pas')
+        jour_vide = obligation.get('date') == cible and sans_course_confirme(
+            cache, obligation, datetime.now(timezone.utc))
+        affichees = verifier_courses_j1(app, cible, attendues, jour_vide=jour_vide)
         print(f'STREAMLIT_J1_VERIFIE date={cible} courses={len(affichees)}')
         return
     for page in ('Courses', 'Résultats', 'Performance', 'Qualité'):
