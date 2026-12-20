@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 from trot_analytics.dates import DATETIME_DISPLAY, EPOCH, PARIS, afficher_instant
-from trot_analytics.logic import couverture_reunions, records, selected, number, timestamp, result_matching
+from trot_analytics.logic import couverture_reunions, records, selected, number, timestamp, result_matching, cote_affichee
 from trot_analytics.quality import render_quality
 from trot_analytics.correspondance_geny import COLONNE as COLONNE_GENY, STATUTS as STATUTS_GENY, libelle_historique, statut_ligne
 from trot_analytics.performance import performance_rows, render_performance
@@ -16,11 +16,11 @@ from trot_analytics.avis_pmu import relever_mentions
 from trot_analytics.engagement import ecart_plafond
 from trot_analytics.usages import GENY_HISTORIQUE, IPR
 from trot_analytics.profils import (
-    AUCUN_PROFIL, COLONNE_INDICES, COLONNE_PROFIL, NON_EVALUABLE, PALETTE,
-    SEPARATEUR_PROFILS, libelles_profils,
+    AUCUN_PROFIL, COLONNE_INDICES, COLONNE_PROFIL, NON_EVALUABLE, HORS_PERIMETRE, PALETTE,
+    SEPARATEUR_PROFILS, libelles_profils, profils_ligne,
 )
 
-st.set_page_config(page_title="TROT Analytics",page_icon="📊",layout="wide")
+st.set_page_config(page_title="TROT Analytics", page_icon="📊", layout="wide", initial_sidebar_state="collapsed")
 TABS=("Courses & Prévisions","Résultats & Analyse","Data Quality & KPI")
 HISTORY_TAB="Historique qualité"
 SUPERVISION_TAB="PMU_DATA"
@@ -131,8 +131,8 @@ def render_geny(page):
 
 
 st.title("TROT Analytics")
-st.caption("Observatoire des courses · France · Lecture seule")
-st.caption("Version interface : 2026.11.26 · Correspondances Geny")
+st.caption("Courses, pronostics et résultats · Lecture seule")
+
 # Fail closed even if a public code repository is used for deployment.
 # A separate app password prevents accidental public disclosure.
 try:
@@ -153,12 +153,15 @@ if not st.session_state.get("authenticated"):
         else: st.error("Accès refusé.")
     st.stop()
 
-toolbar=st.columns(2)
-if toolbar[0].button("Actualiser"):
+with st.sidebar:
+    st.caption("Version interface : 2026.12 · Vue course")
+    actualiser = st.button("Actualiser")
+    deconnexion = st.button("Déconnexion")
+if actualiser:
     read_registry.clear()
     read_geny_history.clear()
     lire_couverture.clear()
-if toolbar[1].button("Déconnexion"):
+if deconnexion:
     st.session_state.authenticated=False
     st.rerun()
 try:
@@ -168,22 +171,28 @@ except Exception:
     st.error("Registre inaccessible ou configuration incompatible. Aucune donnée simulée.")
     st.stop()
 now=datetime.now(timezone.utc)
-st.caption("Registre lu à "+afficher_instant(loaded)+" (Paris) · fraîcheur des fiches distincte")
-page=st.radio("Navigation",["Accueil","Courses","Résultats","Performance","Historique","Qualité"],horizontal=True,label_visibility="collapsed")
+st.sidebar.caption("Registre lu à " + afficher_instant(loaded) + " (Paris).")
+page=st.radio("Navigation",["Accueil","Courses","Résultats","Performance","Historique","Qualité"],horizontal=True, label_visibility="collapsed", key="navigation")
 if page in ("Accueil","Courses","Résultats"):
-    dates=sorted({str(r.get("Date")) for r in courses if r.get("Date")})
-    today=now.astimezone(PARIS).date().isoformat()
-    day=st.date_input("Date",value=now.astimezone(PARIS).date(),format="DD/MM/YYYY").isoformat()
+    filtres_programme = st.popover("Date et hippodrome")
+    day = filtres_programme.date_input("Date", value=now.astimezone(PARIS).date(),
+                                      format="DD/MM/YYYY", key="date_consultation").isoformat()
     groups={}
     for row in courses:
         if str(row.get("Date"))==day and row.get("Clé course (technique)"):
             groups.setdefault(row["Clé course (technique)"],[]).append(row)
     groups=dict(sorted(groups.items(),key=lambda kv: str(kv[1][0].get("Départ (Paris)",""))))
     hips=sorted({str(rows[0].get("Hippodrome","")) for rows in groups.values()} | ({str(r.get("Hippodrome","")) for r in results if str(r.get("Date"))==day} if page=="Résultats" else set()))
-    hip=st.selectbox("Hippodrome",["Tous"]+hips)
+    hip = filtres_programme.selectbox("Hippodrome", ["Tous"] + hips, key="hippodrome_consultation")
+    st.caption(f"{day[8:10]}/{day[5:7]}/{day[:4]} · {hip if hip != 'Tous' else 'Tous les hippodromes'}")
     groups={key:rows for key,rows in groups.items() if hip=="Tous" or rows[0].get("Hippodrome")==hip}
     day_results=[r for r in results if str(r.get("Date"))==day and (hip=="Tous" or r.get("Hippodrome")==hip)]
 if page=="Accueil":
+    def ouvrir_courses():
+        st.session_state["navigation"] = "Courses"
+
+    if groups:
+        st.button("Voir les pronostics et les partants", type="primary", on_click=ouvrir_courses)
     cols=st.columns(2)
     cols[0].metric("Courses",len(groups))
     cols[1].metric("TOP3 directs",sum(bool(selected(r,"direct")) for r in groups.values()))
@@ -214,27 +223,36 @@ elif page=="Courses":
             for fond, texte, icone in (PALETTE[libelle],)
         )
 
-    def profils_ligne(row):
-        if row.get("Non-partant (NP)") == "NON_PARTANT":
-            return ()
-        return libelles_profils(row.get(COLONNE_PROFIL)) or (NON_EVALUABLE,)
-
-    profil_filtre = st.multiselect("Filtrer les partants par profil",
-                                  [*PALETTE, NON_EVALUABLE, AUCUN_PROFIL], key="profils_filtre")
-    geny_filtre = st.multiselect("Filtrer par correspondance PMU–Geny", list(STATUTS_GENY),
-                                 format_func=lambda code: STATUTS_GENY[code][0])
-    if groups:
-        st.html(badges(PALETTE))
-        st.caption("Le violet/or est prioritaire sur la ligne si les deux profils sont présents. "
-                   "Non évaluable indique que les preuves nécessaires ne sont pas disponibles.")
+    if not groups:
+        st.info("Aucune course pour cette date et cet hippodrome. Change la date ou élargis le filtre.")
     else:
-        st.info("Aucune course pour ce filtre.")
-    for key,rows in groups.items():
-        first=rows[0]; depart=timestamp(first.get("Départ (Paris)"))
-        label=first.get("Course R/C","")+" · "+str(first.get("Hippodrome",""))+" · "+(afficher_instant(depart) if depart else "heure inconnue")
-        if first.get("Course · Nom PMU"):
-            label += " · " + str(first["Course · Nom PMU"])
-        with st.expander(label,expanded=len(groups)==1):
+        def libelle_course(key):
+            row = groups[key][0]
+            depart = timestamp(row.get("Départ (Paris)"))
+            heure = depart.astimezone(PARIS).strftime("%H:%M") if depart else "Heure inconnue"
+            return " · ".join(str(item) for item in (
+                heure, row.get("Course R/C"), row.get("Hippodrome"), row.get("Course · Nom PMU")
+            ) if item)
+
+        keys = list(groups)
+        heures = {k: timestamp(groups[k][0].get("Départ (Paris)")) for k in keys}
+        prochain = min((k for k in keys if heures[k] and heures[k] > now),
+                       key=heures.__getitem__, default=None)
+        dernier = max((k for k in keys if heures[k]), key=heures.__getitem__, default=keys[0])
+        selection_key = "course_consultation"
+        scope = (day, hip)
+        if (st.session_state.get("selection_scope") != scope
+                or st.session_state.get(selection_key) not in keys):
+            st.session_state.pop(selection_key, None)
+        st.session_state["selection_scope"] = scope
+        course = st.selectbox("Course", keys, index=keys.index(prochain or dernier),
+                              format_func=libelle_course, key=selection_key)
+    for key, rows in ([(course, groups[course])] if groups else []):
+        first = rows[0]
+        depart = timestamp(first.get("Départ (Paris)"))
+        titre = str(first.get("Course · Nom PMU") or first.get("Course R/C") or "Course")
+        with st.container():
+            st.subheader(titre, anchor=False)
             st.caption("Course passée — prévisions archivées" if depart and depart<=now else "Prévisions stockées · non recalculées")
             discipline = {"TROT_ATTELE": "Trot attelé", "TROT_MONTE": "Trot monté"}.get(
                 first.get("Discipline"), first.get("Discipline"))
@@ -264,42 +282,68 @@ elif page=="Courses":
             if conditions:
                 with st.popover("Conditions détaillées"):
                     st.write(conditions)
-            for method,title in [("direct","TOP3 direct"),("ml","TOP3 ML")]:
-                chosen=selected(rows,method)
-                if chosen:
-                    st.markdown("**"+title+" : "+" — ".join(str(h["N°"]) for h in chosen)+"**")
-                    st.caption(" / ".join(str(h.get("Cheval","")) for h in chosen))
-                else: st.caption(title+" : sélection indisponible ou non vérifiée")
-                winner_label = "Gagnant potentiel " + title.removeprefix("TOP3 ")
-                if chosen and chosen[0].get(winner_label + " · Sélection") == "OUI":
-                    winner = chosen[0]
-                    st.markdown(f"**{winner_label} : {winner['N°']} — {winner.get('Cheval') or '—'}**")
+            st.markdown("#### Les pronostics")
+            st.caption("Sélections enregistrées · aucun nouveau calcul.")
+            direct_card, ml_card, cotes_card = st.columns(3)
+            for card, method, title in ((direct_card, "direct", "TOP3 direct"), (ml_card, "ml", "TOP3 ML")):
+                with card.container(border=True):
+                    chosen = selected(rows, method)
+                    if chosen:
+                        st.markdown("**" + title + " : " + " — ".join(str(h["N°"]) for h in chosen) + "**")
+                        st.caption(" / ".join(str(h.get("Cheval", "")) for h in chosen))
+                    else:
+                        st.caption(title + " : sélection indisponible ou non vérifiée")
+            with cotes_card.container(border=True):
+                odds_top3 = selected(rows, "cotes")
+                if odds_top3:
+                    state = " (partiel)" if odds_top3[0].get("Cotes · État") == "PARTIEL" else ""
+                    st.markdown(f"**TOP3 Cotes{state}** · " + " — ".join(str(h["N°"]) for h in odds_top3))
+                    st.caption(" / ".join(str(h.get("Cheval", "")) for h in odds_top3))
                 else:
-                    st.caption(winner_label + " : indisponible")
-            st.caption("Calcul direct : "+(afficher_instant(first.get("TOP3 direct · Calcul UTC")) + " (Paris)" if timestamp(first.get("TOP3 direct · Calcul UTC")) else "non renseigné"))
-            st.caption("ML : "+str(first.get("ML · État du modèle") or "non renseigné"))
-            st.caption("NP : "+", ".join(str(h["N°"]) for h in rows if h.get("Non-partant (NP)")=="NON_PARTANT") if any(h.get("Non-partant (NP)")=="NON_PARTANT" for h in rows) else "Aucun NP enregistré (voir fraîcheur des fiches)")
-            odds_top3 = selected(rows, "cotes")
-            if odds_top3:
-                state = " (partiel)" if odds_top3[0].get("Cotes · État") == "PARTIEL" else ""
-                st.markdown(f"**TOP3 Cotes{state}** · " + " — ".join(str(h["N°"]) for h in odds_top3))
-            else:
-                st.caption("TOP3 Cotes indisponible")
+                    st.caption("TOP3 Cotes indisponible")
+            with st.popover("Détails des pronostics"):
+                for method, title in (("direct", "direct"), ("ml", "ML")):
+                    chosen = selected(rows, method)
+                    winner_label = "Gagnant potentiel " + title
+                    if chosen and chosen[0].get(winner_label + " · Sélection") == "OUI":
+                        winner = chosen[0]
+                        st.markdown(f"**{winner_label} : {winner['N°']} — {winner.get('Cheval') or '—'}**")
+                    else:
+                        st.caption(winner_label + " : indisponible")
+                calcul = afficher_instant(first.get("TOP3 direct · Calcul UTC"))
+                st.caption("Calcul direct : " + (calcul + " (Paris)" if calcul else "non renseigné"))
+                st.caption("ML : " + str(first.get("ML · État du modèle") or "non renseigné"))
+            np = [str(h["N°"]) for h in rows if h.get("Non-partant (NP)") == "NON_PARTANT"]
+            if np:
+                st.caption("Non-partants enregistrés : " + ", ".join(np))
             odds = []
             odds_times = []
             for row in rows:
-                stamp = timestamp(row.get("Cotes · Relevé UTC"))
-                value = number(row.get("Cotes · Valeur"))
-                if (value is not None and value > 0 and stamp and depart and stamp < depart
-                        and stamp <= now and row.get("Non-partant (NP)") != "NON_PARTANT"):
-                    odds.append(value)
+                value, stamp = cote_affichee(row, depart, now)
+                odds.append(value)
+                if stamp:
                     odds_times.append(stamp)
-                else:
-                    odds.append(None)
             latest_odds = max(odds_times, default=None)
             if latest_odds:
                 st.caption("Dernier relevé PMU à " + afficher_instant(latest_odds)
                            + " (Paris)")
+            confirms = [(row, cote) for row, cote in zip(rows, odds) if row.get("Non-partant (NP)") == "PARTANT"]
+            if confirms:
+                couverts = sum(cote is not None for _, cote in confirms)
+                historiques = sum((number(row.get("Historique · Nb performances récupérées")) or 0) > 0
+                                   for row, _ in confirms)
+                st.caption(f"Données disponibles · Cotes {couverts}/{len(confirms)} · "
+                           f"Historiques {historiques}/{len(confirms)} partants confirmés")
+
+            st.markdown("#### Les partants")
+            with st.popover("Filtres et colonnes"):
+                profil_filtre = st.multiselect(
+                    "Filtrer les partants par profil",
+                    [*PALETTE, NON_EVALUABLE, AUCUN_PROFIL, HORS_PERIMETRE], key="profils_filtre")
+                geny_filtre = st.multiselect("Filtrer par correspondance PMU–Geny", list(STATUTS_GENY),
+                                            format_func=lambda code: STATUTS_GENY[code][0])
+                details_partants = st.checkbox("Afficher les colonnes détaillées", key="details_partants")
+                st.caption("Un profil absent n’empêche pas un pronostic.")
             visibles = [
                 (not profil_filtre or bool(set(profil_filtre).intersection(profils_ligne(row))))
                 and (not geny_filtre or statut_ligne(row) in geny_filtre)
@@ -344,17 +388,27 @@ elif page=="Courses":
             partants = partants.style.apply(lambda _: styles, subset=["Cheval", COLONNE_PROFIL])
             partants = partants.map(lambda label: f"background-color: {fonds_geny[label]}; color: #172033",
                                    subset=[COLONNE_GENY])
+            colonnes_compactes = ("N°", "Cheval", "Cote PMU", "Ferrure", "Non-partant (NP)",
+                                  COLONNE_PROFIL, "Historique courant")
             st.dataframe(partants, hide_index=True, use_container_width=True,
-                         column_config={"Cote PMU": st.column_config.NumberColumn(format="localized", width="small")})
+                         column_order=None if details_partants else colonnes_compactes,
+                         column_config={"N°": st.column_config.NumberColumn(width="small"),
+                                        "Cote PMU": st.column_config.NumberColumn(format="localized", width="small"),
+                                        "Non-partant (NP)": st.column_config.TextColumn("Statut")})
             fiches = [row for row, visible in zip(rows, visibles) if visible]
             if observations := tableau_observations(fiches, IPR):
                 st.markdown("#### Indice de performance relative")
                 st.html(observations)
-            fiche = st.selectbox("Fiche cheval", range(len(fiches)), index=None,
-                                 format_func=lambda i: f"{fiches[i]['N°']} · {fiches[i]['Cheval']}",
-                                 key=f"fiche_{key}")
+            st.markdown("#### La fiche individuelle")
+            fiches_par_numero = {str(row["N°"]): row for row in fiches}
+            fiche_key = f"fiche_{key}"
+            if st.session_state.get(fiche_key) not in fiches_par_numero:
+                st.session_state.pop(fiche_key, None)
+            fiche = st.selectbox("Fiche cheval", list(fiches_par_numero), index=None,
+                                 format_func=lambda n: f"{n} · {fiches_par_numero[n]['Cheval']}",
+                                 placeholder="Choisir un cheval", key=fiche_key)
             if fiche is not None:
-                row = fiches[fiche]
+                row = fiches_par_numero[fiche]
                 st.write(STATUTS_GENY[statut_ligne(row)][0])
                 st.write(libelle_historique(row.get("Historique · État")))
                 if row.get("Détail du rapprochement Geny"):
