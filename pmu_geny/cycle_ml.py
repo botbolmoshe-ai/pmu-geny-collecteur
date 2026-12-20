@@ -19,6 +19,7 @@ def run(cache, now=None, force=False):
     if now.tzinfo is None:
         raise ValueError('Fuseau horaire obligatoire')
     local = now.astimezone(PARIS)
+    from .apprentissage_h2 import reference_h2
     from .maturite_ml import thresholds
     from .performance_prospective import mesurer
     prospective=mesurer(cache,now)
@@ -27,12 +28,15 @@ def run(cache, now=None, force=False):
         for path in sorted((cache / folder).glob('*.json')):
             digest.update(str(path.relative_to(cache)).encode())
             digest.update(path.read_bytes())
+            if folder == 'arrivees' and (refs := reference_h2(cache, path.stem)):
+                cert, preuve, fichier = refs
+                digest.update(json.dumps([cert, fichier.is_file()], sort_keys=True).encode())
     for path in sorted((cache / 'ml/prospectif').glob('*/*.publication.json')):
         digest.update(str(path.relative_to(cache)).encode())
         digest.update(path.read_bytes())
     for module_file in (Path(__file__), Path(__file__).with_name('ml_v19.py'),
                         *(Path(__file__).with_name(name) for name in ('maturite_ml.py', 'experience_ml.py',
-                            'cycle_ml_experimental.py', 'formes_contextuelles_v32.py', 'garde_modele_ml.py'))):
+                            'cycle_ml_experimental.py', 'formes_contextuelles_v32.py', 'garde_modele_ml.py', 'apprentissage_h2.py'))):
         digest.update(module_file.read_bytes())
     if FEU_VERT.is_file():
         digest.update(FEU_VERT.read_bytes())
