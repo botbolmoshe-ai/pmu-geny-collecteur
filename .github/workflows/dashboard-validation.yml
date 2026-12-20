@@ -2,9 +2,9 @@ name: 05 — Validation TROT Analytics
 on:
   push:
     branches: [main]
-    paths: ['dashboard/**', 'pmu_geny/sync_google_sheets.py', 'pmu_geny/kpi_registre.py', '.github/workflows/dashboard-validation.yml', '.streamlit/config.toml', '.devcontainer/devcontainer.json']
+    paths: ['dashboard/**', 'dashboard_nicegui/**', 'pmu_geny/sync_google_sheets.py', 'pmu_geny/kpi_registre.py', '.github/workflows/dashboard-validation.yml', '.streamlit/config.toml', '.devcontainer/devcontainer.json']
   pull_request:
-    paths: ['dashboard/**', 'pmu_geny/sync_google_sheets.py', 'pmu_geny/kpi_registre.py', '.github/workflows/dashboard-validation.yml', '.streamlit/config.toml', '.devcontainer/devcontainer.json']
+    paths: ['dashboard/**', 'dashboard_nicegui/**', 'pmu_geny/sync_google_sheets.py', 'pmu_geny/kpi_registre.py', '.github/workflows/dashboard-validation.yml', '.streamlit/config.toml', '.devcontainer/devcontainer.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,3 +23,14 @@ jobs:
       - run: pip install -r dashboard/requirements.txt
       - run: python -m unittest discover -s dashboard -p 'test_*.py' -v
       - run: python -c "import streamlit,pandas,plotly,googleapiclient"
+
+  nicegui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r dashboard_nicegui/requirements.txt
+      - run: python -m compileall -q dashboard_nicegui
+      - run: python -m unittest discover -s dashboard_nicegui -p 'test_*.py' -v
