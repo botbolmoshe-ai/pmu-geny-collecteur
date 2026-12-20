@@ -1,6 +1,6 @@
 {
   "date": "2026-12-20",
-  "horodatage_utc": "2026-12-20T12:01:26.366341+00:00",
+  "horodatage_utc": "2026-12-20T12:35:53.598489+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/20122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 9,
@@ -104,7 +104,6 @@
         "offresInternet",
         "parisEvenement",
         "pays",
-        "prochaineCourse",
         "specialites",
         "statut",
         "timezoneOffset"
@@ -465,9 +464,13 @@
       "date": "2026-12-20",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-20T13:23:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        11,
+        7,
+        6
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 120000,
@@ -494,7 +497,7 @@
       "date": "2026-12-20",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-20T13:58:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -826,9 +829,13 @@
       "date": "2026-12-20",
       "hippodrome": "HIPPODROME DE PONTCHATEAU",
       "depart": "2026-12-20T13:03:00+01:00",
-      "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        9,
+        1,
+        13
+      ],
       "priorite_metier": null,
       "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
       "allocation_eur": 17500,
@@ -855,7 +862,7 @@
       "date": "2026-12-20",
       "hippodrome": "HIPPODROME DE PONTCHATEAU",
       "depart": "2026-12-20T13:40:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": [],
       "priorite_metier": null,
@@ -1049,13 +1056,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX UNE DE MAI",
       "depart": "2026-12-20T13:23:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE",
       "nombre_declares": 12,
       "num_reunion": 1,
       "num_course": 1,
       "distance_m": 2700,
       "discipline": "TROT_ATTELE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        11,
+        7,
+        6
+      ],
       "parametres_pmu": {
         "distance": 2700,
         "discipline": "ATTELE",
@@ -1078,7 +1089,7 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX RFM (PRIX ALBERT RAYON)",
       "depart": "2026-12-20T13:58:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 12,
       "num_reunion": 1,
       "num_course": 2,
@@ -1302,5 +1313,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
