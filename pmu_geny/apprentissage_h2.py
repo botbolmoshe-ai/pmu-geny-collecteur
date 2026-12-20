@@ -73,7 +73,9 @@ def capture_h2(cache, key, arrivee, schemas):
     try:
         # Cette fonction vérifie notamment le SHA-256 du fichier et le TOP3 publié.
         doc, _ = prevision_publiee(cache, key, 'ml', preuve, depart)
-        if (doc.get('contrat_entrees_apprentissage') != VERSION
+        avis_at = instant(doc.get('avis_observes_utc')) or capture
+        if (not capture <= avis_at <= calcul
+                or doc.get('contrat_entrees_apprentissage') != VERSION
                 or doc.get('source_entrees_apprentissage') != SOURCE
                 or doc.get('schema_entrees_apprentissage') not in schemas
                 or instant(doc.get('donnees_observees_utc')) != capture):
@@ -93,6 +95,6 @@ def capture_h2(cache, key, arrivee, schemas):
         return None
     return {'date': date, 'code': code, 'depart': doc['depart'],
             'hippodrome': identite['hippodrome'],
-            'capture_utc': doc['calcul_utc'], 'observation_utc': doc['donnees_observees_utc'],
+            'capture_utc': doc['calcul_utc'], 'observation_utc': avis_at.isoformat(),
             'features_schema': doc['schema_entrees_apprentissage'], 'source': SOURCE,
             'chevaux': chevaux, 'photo_apprentissage': 'H2_CERTIFIE'}
