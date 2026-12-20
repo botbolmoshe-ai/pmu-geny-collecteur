@@ -63,6 +63,8 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
     from .liaison_chevaux_v22 import etablir
     from .partants_actuels_v21 import extraire_partants
     from .signaux_geny import candidat_classement, signaux as signaux_historiques
+    from . import records_parcours
+    from .departs_trot import depart_partant_pmu
     from .tandem_carriere import candidat_direct as candidat_tandem, evaluer as evaluer_tandem
     profils=extraire_partants(raw)
     # Les critères courants proviennent exclusivement du relevé PMU fourni.
@@ -84,6 +86,7 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
     eligible=[];direct=[]
     signaux = {}
     historiques = {}
+    chronos = {}
     for item in participants:
         if not isinstance(item,dict):continue
         n=_num(item,'numPmu','num','numero','numeroPmu')
@@ -104,6 +107,9 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
         if label:
             signaux[str(n)] = evaluer_profils(course, lien, profil, now)
         if info['score'] is not None and label:
+            if profil.get('statut_np') == 'PARTANT':
+                chronos[n] = records_parcours.calculer(
+                    course, lien, now, recul_m=depart_partant_pmu(course, item).get('recul_m', 0))
             historiques[n] = signaux_historiques(course, profil, lien, now)
             synthese = avis.synthese(n, profil)
             score = round(max(0.0, min(ECHELLE, info['score'] + synthese['ajustement'])), 4)
@@ -189,6 +195,13 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
             doc['candidat_geny'] = candidat
         priorites = {h['numero']: PRIORITE.get(signaux.get(str(h['numero']), {}).get('statut'), 0)
                      for h in ranking}
+        relatifs = records_parcours.comparer(chronos, len(ranking))
+        for cheval in ranking:
+            numero = cheval['numero']
+            if chronos.get(numero):
+                cheval['record_parcours'] = {**chronos[numero], **relatifs.get(numero, {})}
+        if candidat_chrono := records_parcours.candidat_direct(ranking, priorites, chronos):
+            doc['candidat_record_parcours'] = candidat_chrono
         if tandem := candidat_tandem(ranking, priorites):
             doc['candidat_tandem_carriere'] = tandem
             doc['candidat_tandem_age_forme'] = candidat_tandem(ranking, priorites, age_forme=True)
