@@ -155,6 +155,9 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
         reuse_previous = True
         observed_at = old.get('donnees_observees_utc', old['calcul_utc'])
         signaux = {n: signal for n, signal in old.get('profils_partants', {}).items() if int(n) not in known_np}
+    bilan_records = None
+    if complete_list and len(ranking) == len(eligible) and len(eligible) >= 3 and not reuse_previous:
+        bilan_records = records_parcours.appliquer_direct(ranking, chronos, score_max=ECHELLE)
     ranking.sort(key=lambda h: (-h['score_direct'], -PRIORITE.get(
         signaux.get(str(h['numero']), {}).get('statut'), 0), h['numero']))
     sufficient = len(ranking) >= 3 and not (complete_list and len(eligible) < 3)
@@ -167,7 +170,9 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
            'classement_complet':ranking if sufficient else [],'top3':ranking[:3] if sufficient else [],
            'note':'Direct heuristique: musique PMU et historiques Geny anterieurs'
                   ' ponderes par discipline, distance, hippodrome, ferrure documentee'
-                  ' et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Scores non calibres; facteurs manquants explicites.'}
+                  ' et anciennete. Ajustements bornes : avis et chronos comparables documentes. Scores non calibres; facteurs manquants explicites.'}
+    if bilan_records is not None:
+        doc['record_parcours_direct'] = bilan_records
     if not reuse_previous or old.get('version_profils'):
         doc['version_profils'] = old['version_profils'] if reuse_previous else VERSION_PROFILS
         doc['profils_partants'] = signaux
@@ -195,13 +200,6 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
             doc['candidat_geny'] = candidat
         priorites = {h['numero']: PRIORITE.get(signaux.get(str(h['numero']), {}).get('statut'), 0)
                      for h in ranking}
-        relatifs = records_parcours.comparer(chronos, len(ranking))
-        for cheval in ranking:
-            numero = cheval['numero']
-            if chronos.get(numero):
-                cheval['record_parcours'] = {**chronos[numero], **relatifs.get(numero, {})}
-        if candidat_chrono := records_parcours.candidat_direct(ranking, priorites, chronos):
-            doc['candidat_record_parcours'] = candidat_chrono
         if tandem := candidat_tandem(ranking, priorites):
             doc['candidat_tandem_carriere'] = tandem
             doc['candidat_tandem_age_forme'] = candidat_tandem(ranking, priorites, age_forme=True)
