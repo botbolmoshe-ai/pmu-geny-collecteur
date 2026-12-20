@@ -174,6 +174,35 @@ class AppTests(unittest.TestCase):
         self.assertEqual(len(self.app.get('plotly_chart')), 1)
         self.assertEqual(self.app.metric[1].value, '0/0')
 
+    def test_mobile_parcours_course_ecran_unique_et_colonnes(self):
+        self.source()
+        values = self.api.spreadsheets().values().batchGet().execute.return_value['valueRanges'][0]['values']
+        idx = {label: n for n, label in enumerate(values[0])}
+        copies = [row.copy() for row in values[1:]]
+        for row in copies:
+            row[idx['Clé course (technique)']] = self.today.isoformat() + '|R1C4'
+            row[idx['Course R/C']] = 'R1C4'
+            row[idx['Course · Nom PMU']] = 'PRIX DE BRIARE'
+            row[idx['Cheval']] = 'Briare ' + str(row[idx['N°']])
+        values.extend(copies)
+        self.app.session_state.authenticated = True
+        self.app.run()
+        next(b for b in self.app.button if b.label == "Voir les pronostics et les partants").click().run()
+        self.assertEqual(self.app.radio(key='navigation').value, 'Courses')
+        self.app.selectbox(key='course_consultation').set_value(self.today.isoformat() + '|R1C4').run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(len(self.app.dataframe), 1)
+        self.assertIn('PRIX DE BRIARE', self.app.expander[0].label)
+        self.assertEqual(len(self.app.expander), 1)
+        self.assertEqual(self.app.dataframe[0].value['Cheval'].tolist(), ['Briare 1', 'Briare 2', 'Briare 3'])
+        self.assertTrue(any('Cotes 3/3' in c.value for c in self.app.caption))
+        self.app.checkbox(key='details_partants').check().run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(self.app.dataframe[0].value['Âge (ans)'].tolist(), [5, 5, 5])
+        self.app.date_input(key='date_consultation').set_value(self.today + timedelta(days=1)).run()
+        self.assertFalse(self.app.exception)
+        self.assertTrue(any('Aucune course' in message.value for message in self.app.info))
+
     def test_navigation_date_filters_and_optional_history(self):
         self.source()
         self.app.session_state.authenticated=True
@@ -296,7 +325,7 @@ class AppTests(unittest.TestCase):
         self.assertFalse(self.app.exception)
         self.assertEqual(list(self.app.dataframe[0].value['N°']), [1, 2])
         fiche = next(widget for widget in self.app.selectbox if widget.label == 'Fiche cheval')
-        fiche.set_value(0).run()
+        fiche.set_value("1").run()
         self.assertFalse(self.app.exception)
         self.assertTrue(any('Geny : preuves des deux profils' in x.value for x in self.app.text))
         badge = self.app.get('html')[-1].proto.body
@@ -315,7 +344,7 @@ class AppTests(unittest.TestCase):
         self.app.radio[0].set_value('Courses').run()
         self.assertEqual(self.app.dataframe[0].value['Statut Geny'].iloc[0], 'Opposant')
         fiche = next(widget for widget in self.app.selectbox if widget.label == 'Fiche cheval')
-        fiche.set_value(0).run()
+        fiche.set_value("1").run()
         self.assertFalse(self.app.exception)
         self.assertIn('Statut Geny · Opposant', [item.value for item in self.app.caption])
         self.assertIn('Synthèse du registre', [item.value for item in self.app.text])
