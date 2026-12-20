@@ -145550,7 +145550,7 @@
       "historique_complet_au_utc": "2026-12-05T01:40:49.366108+00:00",
       "derniere_performance_date": "2026-11-26",
       "nombre_performances": 20,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2851938",
         "nom": "Mafia Ringeat",
@@ -145569,7 +145569,20 @@
       "preparation_pmu_ok": true,
       "nombre_annonce_geny": 20,
       "id_pmu": "MAFIA RINGEAT-QUERIDA DES FOUEES-ALTO DE VIETTE",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: REGRESSION_HISTORIQUE_A_CONTROLER",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-20T16:34:50.943946+00:00",
+        "statut": "COMPLET",
+        "motifs": [],
+        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 20,
+        "nombre_extrait": 20,
+        "diagnostic": "resultats/incremental/2851938/1797784490299417991/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1700146/partants-pronostics"
+      }
     },
     "2851940": {
       "nom": "MIA DU BLEQUIN",
@@ -285862,7 +285875,7 @@
     }
   },
   "passage_utc": "2026-12-20T16:11:43.950499+00:00",
-  "maj_utc": "2026-12-20T16:34:46.276109+00:00",
+  "maj_utc": "2026-12-20T16:34:50.994704+00:00",
   "bilan": {
     "chevaux_suivis": 6932,
     "tentatives_collecte": 56,
@@ -286319,7 +286332,7 @@
   "sync_kpi_utc": "2026-12-20T16:10:17.001515+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-20T16:11:43.950499+00:00",
-    "controle_utc": "2026-12-20T16:34:46.276109+00:00",
+    "controle_utc": "2026-12-20T16:34:50.994704+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 6,
     "premiere_carriere_validee_secondes": 36.59,
@@ -286327,16 +286340,16 @@
     "captures_avec_reserve": 4,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 56,
+    "requetes_http_geny": 57,
     "requetes_geny_par_ressource": {
-      "document": 56
+      "document": 57
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 728.28,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 41.97,
+    "duree_acces_geny_secondes": 42.62,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 15.63,
+    "carrieres_validees_par_heure_cycle": 15.57,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
