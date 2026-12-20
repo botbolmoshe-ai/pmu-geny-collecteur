@@ -28,7 +28,7 @@ def _bilan(sorties):
     return len(sorties), sum(r == 1 for r, _, _ in sorties), sum(1 <= r <= 3 for r, _, _ in sorties)
 
 
-def evaluer(course, profil, lien, observation):
+def evaluer(course, profil, lien, observation, *, preparation=None, transition_deja_comptee=False):
     doc = lien.get('historique') or {}
     capture = instant(doc.get('extrait_utc'))
     depart = instant(course.get('depart'))
@@ -130,11 +130,13 @@ def evaluer(course, profil, lien, observation):
             features['tandem_c_forme_podiums_120j'] = taux
             if taux < 0.25:
                 facteur_forme = 0.75
-        elif repos >= 120:
+        elif repos >= 120 and preparation != 'OBJECTIF_COURSE':
             facteur_forme = 0.75  # Une rentrée réduit la confiance dans le bonus seul.
+    facteur_preparation = 0.8 if preparation == 'TRANSITION' and not transition_deja_comptee else 1.0
 
     return {'variables': features, 'bonus_direct': round(bonus, 4),
-            'bonus_direct_age_forme': round(bonus * facteur_age * facteur_forme, 4),
+            'bonus_direct_age_forme': round(bonus * facteur_age * facteur_forme * facteur_preparation, 4),
+            **({'preparation_attestee': preparation} if preparation else {}),
             'age_dernier_podium_tandem': age_dernier_podium,
             'jours_depuis_derniere_sortie_documentee': repos, 'sorties': n,
             'victoires': v, 'podiums': p, 'sorties_parcours': nc, 'podiums_parcours': pc,
