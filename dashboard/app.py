@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 from trot_analytics.dates import DATETIME_DISPLAY, EPOCH, PARIS, afficher_instant
-from trot_analytics.logic import couverture_reunions, records, selected, number, timestamp, result_matching, cote_affichee
+from trot_analytics.logic import couverture_reunions, records, selected, number, timestamp, result_matching
 from trot_analytics.quality import render_quality
 from trot_analytics.correspondance_geny import COLONNE as COLONNE_GENY, STATUTS as STATUTS_GENY, libelle_historique, statut_ligne
 from trot_analytics.performance import performance_rows, render_performance
@@ -16,9 +16,10 @@ from trot_analytics.avis_pmu import relever_mentions
 from trot_analytics.engagement import ecart_plafond
 from trot_analytics.usages import GENY_HISTORIQUE, IPR
 from trot_analytics.profils import (
-    AUCUN_PROFIL, COLONNE_INDICES, COLONNE_PROFIL, NON_EVALUABLE, HORS_PERIMETRE, PALETTE,
-    SEPARATEUR_PROFILS, libelles_profils, profils_ligne,
+    AUCUN_PROFIL, COLONNE_INDICES, COLONNE_PROFIL, NON_EVALUABLE, PALETTE,
+    SEPARATEUR_PROFILS, libelles_profils,
 )
+from trot_analytics.affichage_registre_v2 import HORS_PERIMETRE, cote_affichee, profils_ligne
 
 st.set_page_config(page_title="TROT Analytics", page_icon="📊", layout="wide", initial_sidebar_state="collapsed")
 TABS=("Courses & Prévisions","Résultats & Analyse","Data Quality & KPI")
