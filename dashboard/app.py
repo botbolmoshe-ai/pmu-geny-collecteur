@@ -20,7 +20,7 @@ from trot_analytics.profils import (
     SEPARATEUR_PROFILS, libelles_profils, profils_ligne,
 )
 
-st.set_page_config(page_title="TROT Analytics",page_icon="📊",layout="wide")
+st.set_page_config(page_title="TROT Analytics", page_icon="📊", layout="wide", initial_sidebar_state="collapsed")
 TABS=("Courses & Prévisions","Résultats & Analyse","Data Quality & KPI")
 HISTORY_TAB="Historique qualité"
 SUPERVISION_TAB="PMU_DATA"
@@ -132,7 +132,7 @@ def render_geny(page):
 
 st.title("TROT Analytics")
 st.caption("Courses, pronostics et résultats · Lecture seule")
-st.caption("Version interface : 2026.12 · Vue course")
+
 # Fail closed even if a public code repository is used for deployment.
 # A separate app password prevents accidental public disclosure.
 try:
@@ -153,12 +153,15 @@ if not st.session_state.get("authenticated"):
         else: st.error("Accès refusé.")
     st.stop()
 
-toolbar=st.columns(2)
-if toolbar[0].button("Actualiser"):
+with st.sidebar:
+    st.caption("Version interface : 2026.12 · Vue course")
+    actualiser = st.button("Actualiser")
+    deconnexion = st.button("Déconnexion")
+if actualiser:
     read_registry.clear()
     read_geny_history.clear()
     lire_couverture.clear()
-if toolbar[1].button("Déconnexion"):
+if deconnexion:
     st.session_state.authenticated=False
     st.rerun()
 try:
@@ -168,17 +171,20 @@ except Exception:
     st.error("Registre inaccessible ou configuration incompatible. Aucune donnée simulée.")
     st.stop()
 now=datetime.now(timezone.utc)
-st.caption("Registre lu à "+afficher_instant(loaded)+" (Paris) · fraîcheur des fiches distincte")
+st.sidebar.caption("Registre lu à " + afficher_instant(loaded) + " (Paris).")
 page=st.radio("Navigation",["Accueil","Courses","Résultats","Performance","Historique","Qualité"],horizontal=True, label_visibility="collapsed", key="navigation")
 if page in ("Accueil","Courses","Résultats"):
-    day=st.date_input("Date",value=now.astimezone(PARIS).date(),format="DD/MM/YYYY", key="date_consultation").isoformat()
+    filtres_programme = st.popover("Date et hippodrome")
+    day = filtres_programme.date_input("Date", value=now.astimezone(PARIS).date(),
+                                      format="DD/MM/YYYY", key="date_consultation").isoformat()
     groups={}
     for row in courses:
         if str(row.get("Date"))==day and row.get("Clé course (technique)"):
             groups.setdefault(row["Clé course (technique)"],[]).append(row)
     groups=dict(sorted(groups.items(),key=lambda kv: str(kv[1][0].get("Départ (Paris)",""))))
     hips=sorted({str(rows[0].get("Hippodrome","")) for rows in groups.values()} | ({str(r.get("Hippodrome","")) for r in results if str(r.get("Date"))==day} if page=="Résultats" else set()))
-    hip=st.selectbox("Hippodrome", ["Tous"] + hips, key="hippodrome_consultation")
+    hip = filtres_programme.selectbox("Hippodrome", ["Tous"] + hips, key="hippodrome_consultation")
+    st.caption(f"{day[8:10]}/{day[5:7]}/{day[:4]} · {hip if hip != 'Tous' else 'Tous les hippodromes'}")
     groups={key:rows for key,rows in groups.items() if hip=="Tous" or rows[0].get("Hippodrome")==hip}
     day_results=[r for r in results if str(r.get("Date"))==day and (hip=="Tous" or r.get("Hippodrome")==hip)]
 if page=="Accueil":
@@ -242,11 +248,11 @@ elif page=="Courses":
         course = st.selectbox("Course", keys, index=keys.index(prochain or dernier),
                               format_func=libelle_course, key=selection_key)
     for key, rows in ([(course, groups[course])] if groups else []):
-        first=rows[0]; depart=timestamp(first.get("Départ (Paris)"))
-        label=first.get("Course R/C","")+" · "+str(first.get("Hippodrome",""))+" · "+(afficher_instant(depart) if depart else "heure inconnue")
-        if first.get("Course · Nom PMU"):
-            label += " · " + str(first["Course · Nom PMU"])
-        with st.expander(label, expanded=True):
+        first = rows[0]
+        depart = timestamp(first.get("Départ (Paris)"))
+        titre = str(first.get("Course · Nom PMU") or first.get("Course R/C") or "Course")
+        with st.container():
+            st.subheader(titre, anchor=False)
             st.caption("Course passée — prévisions archivées" if depart and depart<=now else "Prévisions stockées · non recalculées")
             discipline = {"TROT_ATTELE": "Trot attelé", "TROT_MONTE": "Trot monté"}.get(
                 first.get("Discipline"), first.get("Discipline"))
