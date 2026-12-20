@@ -12,7 +12,7 @@ from .cadence_geny import journaliser_refus
 from .echeances_production import (
     AVIS_GENY_ETAT, PARIS, PAUSE_GLOBALE_GENY, PHASES,
     echeances_en_fenetre, instant, inventaire_pmu, lire,
-    pause_geny_active, sauver, selection_predictive,
+    pause_geny_active, profil_preparation_disponible, sauver, selection_predictive,
 )
 from .garde_avis import avant_depart, h2_certifie
 from .liaison_chevaux_v22 import nom_geny_concordant
@@ -20,6 +20,7 @@ from .rapprochement_v20_6 import norm
 from .repertoires_geny import hippodrome_geny
 
 ETAT = AVIS_GENY_ETAT
+ANTICIPATION = {s: Path(f'orchestration/avis_j1_{s}.json') for s in ('geny', 'zeturf')}
 
 
 def programme(cache, now):
@@ -44,6 +45,39 @@ def programme(cache, now):
                 and c.get('discipline') in ('TROT_MONTE', 'TROT_ATTELE')
                 and not h2_certifie(cache, c, now)):
             yield c
+
+
+def jour_confirme_sans_course(cache, now):
+    """Un programme absent n'est pas une journée confirmée hors périmètre."""
+    jour = now.astimezone(PARIS).date().isoformat()
+    doc = lire(cache / 'sources_pmu' / f'programme_{jour}.json')
+    stamp = instant(doc.get('date_controle_utc'))
+    return (stamp is not None and stamp <= now and bool(inventaire_pmu(doc))
+            and not selection_predictive(doc))
+
+
+def preparation_j1(cache, source, now):
+    """Occuper un seul passage déjà prévu, sans empiéter sur les courses du jour."""
+    if not jour_confirme_sans_course(cache, now):
+        return []
+    demain = now.astimezone(PARIS).date() + timedelta(days=1)
+    date = demain.isoformat()
+    if lire(cache / ANTICIPATION[source]).get('date_cible') == date:
+        return []
+    doc = lire(cache / 'sources_pmu' / f'programme_{date}.json')
+    stamp = instant(doc.get('date_controle_utc'))
+    if not stamp or stamp > now:
+        return []
+    valides = []
+    for c in selection_predictive(doc).values():
+        depart = instant(c.get('depart'))
+        if (c.get('date') == date and depart and now < depart
+                and depart.astimezone(PARIS).date() == demain
+                and c.get('discipline') in ('TROT_MONTE', 'TROT_ATTELE')
+                and avant_depart(cache, c, now) and not h2_certifie(cache, c, now)
+                and profil_preparation_disponible(cache, date, c, now)):
+            valides.append(c)
+    return sorted(valides, key=lambda c: instant(c['depart']))
 
 
 def route_collective(course, ident):
@@ -276,19 +310,34 @@ def main():
     cache = Path('cache_pmu')
     def clock():
         return datetime.now(timezone.utc)
-    courses = list(programme(cache, clock()))
+    maintenant = clock()
+    jour_vide = jour_confirme_sans_course(cache, maintenant)
+    courses = preparation_j1(cache, source, maintenant) if jour_vide else list(programme(cache, maintenant))
     print('AVIS_AVANT_DEPART', source, 'courses_eligibles', len(courses), flush=True)
     if not courses:
         return
     if source == 'geny':
-        geny(cache, courses, clock)
         chemins = (ETAT, avis_geny.DOSSIER)
     else:
         actif = os.getenv('ZETURF_COLLECTE_AUTORISEE') == 'true'
         if not actif and os.getenv('ZETURF_PILOTE_ACTIF') != 'true':
             return
-        zeturf(cache, courses, clock, actif)
         chemins = (collecte_zeturf.ETAT, collecte_zeturf.DOSSIER)
+    if jour_vide:
+        receipt = ANTICIPATION[source]
+        sauver(cache / receipt, {'date_cible': courses[0]['date'], 'controle_utc': maintenant.isoformat(),
+                                 'courses_a_verifier': [c['code'] for c in courses]})
+        chemins = (*chemins, receipt)
+        print('AVIS_ANTICIPES_J1', source, courses[0]['date'], len(courses), flush=True)
+    try:
+        if source == 'geny':
+            geny(cache, courses, clock)
+        else:
+            zeturf(cache, courses, clock, actif)
+    except Exception:
+        if jour_vide:
+            publier(cache, chemins=chemins, message='Avis avant départ : ' + source)
+        raise
     publier(cache, chemins=chemins, message='Avis avant départ : ' + source)
 
 
