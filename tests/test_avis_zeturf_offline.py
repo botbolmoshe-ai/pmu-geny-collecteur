@@ -25,6 +25,8 @@ class AvisZeturfTests(unittest.TestCase):
             }
             (dossier / 'premier.json').write_text(json.dumps(releve), encoding='utf-8')
             releve['capture_utc'] = '2026-12-08T10:15:00Z'
+            # Un relevé limité aux bruits d'écurie ne doit pas masquer l'avis précédent.
+            releve['chevaux']['1'].pop('commentaire')
             releve['chevaux']['1']['bruit_ecurie'] = 'Elle est idéalement engagée.'
             (dossier / 'second.json').write_text(json.dumps(releve), encoding='utf-8')
             releve['capture_utc'] = '2026-12-08T13:15:00Z'
@@ -39,6 +41,9 @@ class AvisZeturfTests(unittest.TestCase):
             self.assertIn(avis.COMMENTAIRE, ancien)
             self.assertNotIn(avis.BRUIT, ancien)
             self.assertIn(avis.BRUIT, nouveau)
+            self.assertEqual(nouveau[avis.COMMENTAIRE], ancien[avis.COMMENTAIRE])
+            self.assertIn('09:30:00+00:00', nouveau[avis.SOURCE])
+            self.assertIn('10:15:00+00:00', nouveau[avis.SOURCE])
             self.assertEqual(h2, apres)
             self.assertFalse(avis.champs_partant(h2, 1, 'Autre cheval'))
             self.assertFalse(avis.champs_partant(h2, 4, 'Sans avis'))

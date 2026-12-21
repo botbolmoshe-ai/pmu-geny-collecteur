@@ -311,15 +311,28 @@ def capturer(cache, horse, rapport, *, html=None, retrospectif=False):
         return False
     avis = extraire_fiche_structuree(html, identifiant=geny['id'], course_id=identifiant_course, jour=jour,
                                      hippodrome=course.get('hippodrome'), numero=numero, nom=geny['nom'])
-    if avis is not None:
-        rapport['avis_geny_lu'] = 'SOURCE_STRUCTUREE'
+    structure = avis is not None
+    if not structure or len(avis) < len(COLONNES):
+        cartouche = extraire(html, jour=jour, code=code, hippodrome=course.get('hippodrome'),
+                            numero=numero, nom=geny['nom'])
+        if not structure:
+            avis = cartouche
+            if avis:
+                rapport['avis_geny_lu'] = 'SOURCE_CARTOUCHE'
+        elif (cartouche and not any(champ in avis and avis[champ] != texte
+                                   for champ, texte in cartouche.items())):
+            # L'avis peut être visible sans être complet dans le JSON hydraté.
+            # Compléter uniquement depuis ce même document et ce même contexte.
+            supplement = {champ: texte for champ, texte in cartouche.items() if champ not in avis}
+            if supplement:
+                avis = {**avis, **supplement}
+                rapport['avis_geny_lu'] = 'SOURCE_STRUCTUREE_ET_CARTOUCHE'
+    if structure:
+        rapport.setdefault('avis_geny_lu', 'SOURCE_STRUCTUREE')
+    if avis or structure:
         rapport['avis_geny_champs'] = list(avis)
-        return enregistrer(cache, engagement, numero, horse, avis, source, capture, structure=True, dossier=dossier)
-    avis = extraire(html, jour=jour, code=code, hippodrome=course.get('hippodrome'), numero=numero, nom=geny['nom'])
-    if avis:
-        rapport['avis_geny_lu'] = 'SOURCE_CARTOUCHE'
-        rapport['avis_geny_champs'] = list(avis)
-    return enregistrer(cache, engagement, numero, horse, avis, source, capture, dossier=dossier)
+    return enregistrer(cache, engagement, numero, horse, avis, source, capture,
+                       structure=structure, dossier=dossier)
 
 
 def champs_sheet(cache, engagement, numero, partant, depart, maintenant):

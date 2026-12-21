@@ -29,7 +29,7 @@ GROUPES_ML = {
 
 
 def observations(cache, engagement, depart, observation):
-    """Sélectionner le dernier relevé admissible de chaque identité."""
+    """Sélectionner le dernier relevé admissible de chaque champ et identité."""
     from .liaison_chevaux_v22 import nom_normalise
     if not (depart and observation and re.fullmatch(r'\d{4}-\d{2}-\d{2}_R\d+C\d+', engagement)):
         return {}
@@ -57,17 +57,25 @@ def observations(cache, engagement, depart, observation):
                 continue
             nom = nom_normalise(cheval['nom'])
             cle = (numero, nom)
-            if not nom or (cle in resultat and resultat[cle][0] >= capture):
+            if not nom:
                 continue
-            champs = {}
             for etiquette, colonne in (('commentaire', COMMENTAIRE), ('bruit_ecurie', BRUIT)):
                 texte = cheval.get(etiquette)
                 if isinstance(texte, str) and norm(texte) and not GENERIQUE.fullmatch(norm(texte)):
-                    champs[colonne] = ' '.join(texte.split())
-            if champs:
-                champs[SOURCE] = f'{doc["url"]} · {capture.isoformat()}'
-                resultat[cle] = (capture, champs)
-    return {cle: champs for cle, (_, champs) in resultat.items()}
+                    champs = resultat.setdefault(cle, {})
+                    if colonne not in champs or capture > champs[colonne][0]:
+                        champs[colonne] = (capture, doc['url'], ' '.join(texte.split()))
+
+    def projeter(champs):
+        valeurs = {colonne: texte for colonne, (_, _, texte) in champs.items()}
+        sources = {colonne: f'{url} · {capture.isoformat()}'
+                   for colonne, (capture, url, _) in champs.items()}
+        uniques = set(sources.values())
+        valeurs[SOURCE] = (next(iter(uniques)) if len(uniques) == 1 else
+                           f'Commentaire : {sources[COMMENTAIRE]} | Écurie : {sources[BRUIT]}')
+        return valeurs
+
+    return {cle: projeter(champs) for cle, champs in resultat.items()}
 
 
 def champs_partant(releves, numero, nom):
