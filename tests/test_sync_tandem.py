@@ -107,3 +107,35 @@ def test_ajoute_la_cle_nouvelle_sans_ecraser_les_autres_champs():
                             for x in ('Jolly', '17', 'Attelé')]
     assert cellules[3:22] == [{}] * 19
     assert len(cellules) == 24
+
+
+def test_nouvelle_course_seulement_relecture_et_reprise_sur_echec():
+    from pathlib import Path
+    from unittest.mock import patch
+    from pmu_geny import echeances_production, sync_tandem
+
+    moteur = Moteur()
+    moteur.cache = Path('cache')
+    capture = {}
+    base = {'_id_geny_correspondance': '17', 'cheval': 'Jolly', 'rncn': 'R1C1',
+            'date_course': '2026-12-22', 'discipline': 'TROT_ATTELE', 'non_partant': 'PARTANT'}
+    jour = date(2026, 12, 21)
+    with (patch.object(echeances_production, 'lire', side_effect=lambda _: dict(capture)),
+          patch.object(echeances_production, 'sauver', side_effect=lambda _, data: capture.update(data)),
+          patch.object(sync_tandem, 'actualiser', side_effect=[2, RuntimeError('Sheets'), 1]) as projection):
+        assert sync_tandem.actualiser_nouvelles_courses(moteur, [base], jour) == 2
+        # H4/H3/H2 d'une même course, capture plus récente mais engagement identique.
+        assert sync_tandem.actualiser_nouvelles_courses(
+            moteur, [{**base, 'actuel_maj_utc': '2026-12-22T11:53:00Z'}], jour) == 0
+        assert projection.call_count == 1
+        nouveau = {**base, 'rncn': 'R1C2'}
+        try:
+            sync_tandem.actualiser_nouvelles_courses(moteur, [nouveau], jour)
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("l'échec doit laisser la course à reprendre")
+        assert list(capture) == ['2026-12-22|R1C1|17|Attelé']
+        assert sync_tandem.actualiser_nouvelles_courses(moteur, [nouveau], jour) == 1
+        assert projection.call_count == 3
+        assert sorted(capture) == ['2026-12-22|R1C1|17|Attelé', '2026-12-22|R1C2|17|Attelé']
