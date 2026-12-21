@@ -1397,6 +1397,21 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
         engine.synchroniser_tables({tab: rows}, scope='CYCLE_PMU' if mode == 'GLOBAL' else mode,
                                    full_source=mode == 'GLOBAL' and tab != historique,
                                    allow_structure=tab != historique, **({'lot': True} if tab == historique else {}))
+        if tab == courses and instant_publication is not None:
+            from .echeances_production import instant
+            from .moteur_sheets import verrou_local
+            from .sync_tandem import actualiser, chevaux_cibles
+
+            try:
+                cibles = chevaux_cibles(row for row in rows.values()
+                    if (depart := instant(row.get('heure_depart_paris'))) and depart > instant_publication)
+                if cibles:
+                    with verrou_local(engine.spreadsheet):
+                        n = actualiser(engine, cibles)
+                    print(f'TANDEM_PARTANTS cibles={len(cibles)} cellules_actualisees={n}', flush=True)
+            except Exception as exc:
+                print(f'::warning title=Tandem cheval-driver::{type(exc).__name__} (publication non bloquée)',
+                      flush=True)
 
     for tab, rows in tables.items():
         try:
