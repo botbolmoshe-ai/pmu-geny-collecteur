@@ -162,8 +162,15 @@ def actualiser(engine, cibles):
         batch = plages[debut:debut + 35]
         reponse = engine.check(engine.session.get(engine.base + '/values:batchGet',
             params=[('valueRenderOption', 'UNFORMATTED_VALUE')]
+                + ([('ranges', f"'{HIST}'!A1:Q1")] if debut == 0 else [])
                 + [('ranges', f"'{HIST}'!A{a}:Q{b}") for a, b in batch],
             timeout=12)).get('valueRanges', [])
+        if debut == 0 and reponse:
+            entetes = reponse.pop(0).get('values', [[]])[0]
+            attendus = {0: 'identifiant_cheval', 2: 'date_course_historique',
+                        4: 'discipline', 6: 'classement', 16: 'Geny · Driver / Jockey'}
+            if any(i >= len(entetes) or entetes[i] != titre for i, titre in attendus.items()):
+                raise ValueError('Colonnes historiques déplacées')
         if len(reponse) != len(batch):
             raise ValueError('Historique ciblé incomplet')
         for (a, b), partie in zip(batch, reponse):
