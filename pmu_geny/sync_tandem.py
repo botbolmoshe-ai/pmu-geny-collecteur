@@ -43,6 +43,38 @@ def chevaux_cibles(partants):
     return cibles
 
 
+def actualiser_nouvelles_courses(engine, partants, jour):
+    """Un reçu par engagement et cheval, restauré par la persistance W01 existante.
+
+    Une preuve absente n'entraîne pas un nouveau balayage à chaque version du
+    même pronostic. Si l'identité est établie plus tard, le nouvel ID reste dû.
+    Un échec de lecture/écriture, lui, ne produit aucun reçu.
+    """
+    from .echeances_production import lire, sauver
+
+    chemin = engine.cache / 'orchestration/tandem_publications.json'
+    date_min = jour - timedelta(days=7)
+    recus = {cle: date_
+             for cle, date_ in lire(chemin).items()
+             if (date_course(date_) or date.min) >= date_min}
+    a_actualiser = {}
+    for ligne in partants:
+        cibles = chevaux_cibles([ligne])
+        course = str(ligne.get('rncn') or '').strip()
+        if not cibles or not course:
+            continue
+        (ident, type_course), (date_engagement, _) = next(iter(cibles.items()))
+        cle = f'{date_engagement}|{course}|{ident}|{type_course}'
+        if cle not in recus:
+            a_actualiser[cle] = ligne
+    if not a_actualiser:
+        return 0
+    n = actualiser(engine, chevaux_cibles(a_actualiser.values()))
+    recus.update((cle, cle.split('|', 1)[0]) for cle in a_actualiser)
+    sauver(chemin, recus)
+    return n
+
+
 def taux(n, d):
     return f'{100*n/d:.1f}'.rstrip('0').rstrip('.').replace('.', ',') + ' %'
 
