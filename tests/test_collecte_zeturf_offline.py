@@ -84,15 +84,15 @@ class CollecteZeturfTests(unittest.TestCase):
         self.assertEqual(self.requetes, [url_course(COURSE)])
         depart = datetime.fromisoformat(COURSE['depart'])
         r = avis.observations(self.cache, '2026-12-09_R1C1', depart, veille)
-        self.assertEqual(set(r), {('1', 'astre'), ('2', 'etoile')})
-        self.assertEqual(r['1', 'astre'][avis.COMMENTAIRE], 'Apprécie ce parcours.')
-        self.assertIn('préparé', r['1', 'astre'][avis.BRUIT])
+        self.assertEqual(set(r), {('1', 'ASTRE'), ('2', 'ETOILE')})
+        self.assertEqual(r['1', 'ASTRE'][avis.COMMENTAIRE], 'Apprécie ce parcours.')
+        self.assertIn('préparé', r['1', 'ASTRE'][avis.BRUIT])
         self.assertFalse(avis.observations(self.cache, '2026-12-09_R1C1', depart, veille - timedelta(seconds=1)))
         self.assertEqual(collecter(self.cache, COURSE, lambda: NOW, publier=True, lire_page=charger), 'AVIS_RECUS')
         r = avis.observations(self.cache, '2026-12-09_R1C1', depart, NOW)
-        self.assertIn('Apprécie ce parcours.', r['1', 'astre'][avis.COMMENTAIRE])
-        self.assertIn('parcours favori', r['1', 'astre'][avis.COMMENTAIRE])
-        self.assertNotIn('doit rester sage', r['1', 'astre'][avis.COMMENTAIRE])
+        self.assertIn('Apprécie ce parcours.', r['1', 'ASTRE'][avis.COMMENTAIRE])
+        self.assertIn('parcours favori', r['1', 'ASTRE'][avis.COMMENTAIRE])
+        self.assertNotIn('doit rester sage', r['1', 'ASTRE'][avis.COMMENTAIRE])
 
     def test_pas_de_capture_si_course_partie_ou_erreur_de_correspondance(self):
         for html, statut in (('<h3>Arrivée officielle</h3>' + HTML, 'COURSE_PARTIE'),
