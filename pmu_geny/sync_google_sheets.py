@@ -1435,6 +1435,20 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
                     relues.discard(reunion)
                     if erreurs_rapprochements is not None:
                         erreurs_rapprochements[reunion] = 'Publication des sorties PMU à reprendre'
+        if relues and historique in tables and now is not None:
+            from .moteur_sheets import verrou_local
+            from .sync_profils_hiver import actualiser
+
+            try:
+                engagements = {f"{row['date_course']}_{row['rncn']}" for row in scope.values()
+                               if row['reunion_pmu'] in relues
+                               and row.get('rapprochement_arrivee_statut') == 'ARRIVEE_OFFICIELLE'}
+                if engagements:
+                    with verrou_local(engine.spreadsheet):
+                        nombre = actualiser(engine, lignes_historiques.values(), engagements, clock())
+                    print(f'PROFILS_APRES_ARRIVEE courses={len(engagements)} profils_actualises={nombre}', flush=True)
+            except Exception as exc:
+                print(f'::warning title=Référentiel chevaux::{type(exc).__name__} (résultats non bloqués)', flush=True)
         return relues
     except (ErreurSynchronisation, ValueError, RuntimeError, OSError) as exc:
         if publications is None:
