@@ -10,7 +10,6 @@ TAB = 'Tandem cheval–driver'
 HIST = 'Historique chevaux'
 TITRES = ['Tandem qui ressort · Victoires', 'Tandem qui ressort · Podiums']
 SIGLES = {'attele': 'Attelé', 'monté': 'Monté', 'monte': 'Monté', 'attelé': 'Attelé'}
-VIDES = ('', None)
 NON_PARTANTS = {'np', 'non partant', 'non-partant', 'non_partant', 'forfait'}
 
 
@@ -175,13 +174,11 @@ def actualiser(engine, cibles):
     modifications = []
     for cle, n in actives.items():
         comparatif = comparer(historique[cle], cibles[cle][0])
-        if comparatif is None or not any(comparatif):
+        if comparatif is None:
             continue
         avant = existants[n-5] if n-5 < len(existants) else []
-        # Une absence de signal ne permet jamais d'effacer la synthèse
-        # précédente. En revanche une preuve calculée peut actualiser W ou X.
         for j, champ in enumerate(comparatif):
-            if champ and (j >= len(avant) or champ != avant[j]):
+            if champ != (avant[j] if j < len(avant) else ''):
                 col = 'WX'[j]
                 modifications.append({'range': f"'{TAB}'!{col}{n}", 'values': [[champ]]})
     if modifications:
