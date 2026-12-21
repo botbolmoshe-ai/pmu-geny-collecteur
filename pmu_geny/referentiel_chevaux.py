@@ -100,7 +100,7 @@ def palmares_documente(performances, limite, niveau):
     return total, n, podiums, podiums / total, victoires, victoires / total, ' · '.join(reserves)
 
 
-def lignes(cache, now):
+def lignes(cache, now, *, profils_hiver=False):
     index = IndexGeny(cache, observation=now)
     journal = lire(cache / 'etat_persistant.json').get('chevaux', {})
     fiches = {}
@@ -157,7 +157,18 @@ def lignes(cache, now):
 
     from .palmares_officiel import charger_palmares
 
-    palmares = charger_palmares(cache, now)
+    palmares = charger_palmares(cache, now) if not profils_hiver else {}
+    if profils_hiver:
+        from .profils_hiver import classer, preuves_pmu
+        from .sync_google_sheets import source_historique
+        preuves_hiver = preuves_pmu(cache, now, index=index)
+        compte_ids_pmu = Counter(str(profil.get('id_pmu')) for _, profil, _, _ in observations.values()
+                                 if profil.get('id_pmu'))
+        sorties_classees = defaultdict(list)
+        for ligne in source_historique(cache).values():
+            ident = str(ligne.get('identifiant_cheval') or '')
+            if ident in fiches:
+                sorties_classees[ident].append(ligne)
     rows = [ENTETES]
     for ident, (priorite, nom, count, derniere_sortie, url, document) in sorted(
             fiches.items(), key=lambda item: (nom_normalise(item[1][1]), item[0])):
@@ -171,7 +182,13 @@ def lignes(cache, now):
                            *(p[0] for p in preuves))
         age = now.astimezone(PARIS).year - naissance if naissance is not None else None
         signal = evaluer_carriere(ident, nom, document, horse.get('gains_euros'), age, profil_stamp)
-        nature, indices = afficher_profils(signal, preuves)
+        if profils_hiver:
+            preuves_cheval = list(preuves_hiver.get(('GENY', ident), ()))
+            if (id_pmu := str(horse.get('id_pmu') or '')) and compte_ids_pmu[id_pmu] == 1:
+                preuves_cheval.extend(preuves_hiver.get(('PMU', id_pmu, nom_normalise(horse.get('nom'))), ()))
+            nature, indices = classer(ident, sorties_classees[ident], preuves_cheval, now)
+        else:
+            nature, indices = afficher_profils(signal, preuves)
         rows.append((
             ident, nom, nature, indices, date_paris(profil_stamp),
             horse.get('id_pmu'), horse.get('sexe'), naissance, horse.get('age_ans'),
@@ -223,12 +240,22 @@ def pourcentages(sheet_id, taille):
     }} for col in (len(ENTETES) - 4, len(ENTETES) - 2)]
 
 
-def publier(engine, rows):
+CRITERES_HIVER = (
+    ('Nature du cheval', '', 'Profils descriptifs · palmarès hivernal et résultats documentés'),
+    ('Crack confirmé', '', 'Podium officiel dans un Groupe I du meeting d’hiver de Vincennes. Discipline précisée.'),
+    ('Candidat Crack', '', 'Départ officiel en qualification Amérique Races ou Cornulier Races, ou engagement disputé en finale, sans podium hivernal qualifiant documenté.'),
+    ('Performeur Régulier', '', '10 sorties au moins à l’attelé sur 365 jours, et 3 victoires ou au moins 50 % de podiums.'),
+    ('Possible Gagnant', '', 'Plus de 65 % de podiums sur au moins 10 sorties documentées, sans plafond d’âge. Les victoires sont incluses une fois.'),
+    ('Périmètre', '', 'Saisons 2025–26 et 2026–27, plus palmarès antérieurs attestés. Résultats inconnus non comptés comme succès. Les profils ne changent pas les scores Direct/ML.'),
+)
+
+
+def publier(engine, rows, *, criteres=CRITERES):
     if len(rows) < 2:
         raise ValueError('Référentiel chevaux vide')
     info = engine.metadata().get(ONGLET)
     ident = info['sheetId'] if info else SHEET_ID
-    grille = [*CRITERES, *rows]
+    grille = [*criteres, *rows]
     taille = max(len(grille), info['gridProperties']['rowCount'] if info else 2)
     requests = [structure(info, taille), valeurs(grille, ident, taille), filtres(ident, len(grille)),
                 *pourcentages(ident, len(grille))]
@@ -239,8 +266,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cache', type=Path, required=True)
     parser.add_argument('--json', type=Path)
+    parser.add_argument('--profils-hiver', action='store_true')
     args = parser.parse_args()
-    rows = lignes(args.cache, datetime.now(timezone.utc))
+    rows = lignes(args.cache, datetime.now(timezone.utc), profils_hiver=args.profils_hiver)
     if args.json:
         args.json.write_text(json.dumps(rows, ensure_ascii=False))
     else:
@@ -248,7 +276,7 @@ def main():
 
         engine = SynchroniseurSheets(args.cache, os.environ['GOOGLE_SHEETS_ID'])
         try:
-            publier(engine, rows)
+            publier(engine, rows, criteres=CRITERES_HIVER if args.profils_hiver else CRITERES)
         finally:
             engine.fermer()
     print(f'{len(rows) - 1} chevaux avec historique documenté')
