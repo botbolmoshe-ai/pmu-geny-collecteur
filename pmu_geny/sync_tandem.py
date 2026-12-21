@@ -14,7 +14,7 @@ NON_PARTANTS = {'np', 'non partant', 'non-partant', 'non_partant', 'forfait'}
 
 
 def discipline(valeur):
-    return SIGLES.get(str(valeur or '').strip().casefold())
+    return SIGLES.get(str(valeur or '').strip().casefold().removeprefix('trot_'))
 
 
 def date_course(valeur):
@@ -116,12 +116,15 @@ def valeurs(engine, plage):
 
 
 def blocs(cibles):
-    for i in cibles:
-        if i - 1 not in cibles:
-            fin = i
-            while fin + 1 in cibles:
-                fin += 1
-            yield i, fin
+    debut = fin = None
+    for i in sorted(cibles):
+        if fin is None or i - fin > 6:
+            if fin is not None:
+                yield debut, fin
+            debut = i
+        fin = i
+    if fin is not None:
+        yield debut, fin
 
 
 def actualiser(engine, cibles):
@@ -165,6 +168,8 @@ def actualiser(engine, cibles):
             if len(lignes) != b - a + 1:
                 raise ValueError('Historique ciblé déplacé')
             for n, ligne in enumerate(lignes, a):
+                if n not in positions:
+                    continue
                 if not ligne or str(ligne[0]).strip() != positions[n]:
                     raise ValueError('Identité historique déplacée')
                 ligne = (ligne + [''] * 17)[:17]
