@@ -22,30 +22,65 @@ from .repertoires_geny import hippodrome_geny
 ETAT = AVIS_GENY_ETAT
 ANTICIPATION = {s: Path(f'orchestration/avis_j1_{s}.json') for s in ('geny', 'zeturf')}
 REPRISE_J1_HEURE_PARIS = 18
+FENETRES_AVIS = (('H3', PHASES['H3']), ('H4', PHASES['H4']), ('H10', timedelta(hours=10)))
+PASSAGES_JOUR = {s: Path(f'orchestration/avis_jour_{s}.json') for s in ANTICIPATION}
 
 
-def programme(cache, now):
+def fenetre_avis(cache, now):
     jour = now.astimezone(PARIS).date().isoformat()
     doc = lire(cache / 'sources_pmu' / f'programme_{jour}.json')
-    courses = {c['code']: c for c in [*inventaire_pmu(doc), *doc.get('programme', [])]}
-    # Les deux modèles calculent à H−2 de la première course retenue.
-    # Ouvrir aussi les autres courses retenues au passage de préparation H−3.
     retenues = selection_predictive(doc)
     reference = instant(lire(cache / 'jalons/jours' / f'{jour}.json').get('reference_utc'))
     if reference is None:
         reference = min((d for c in retenues.values() if (d := instant(c.get('depart')))
                          and d.astimezone(PARIS).date().isoformat() == jour), default=None)
     h2 = echeances_en_fenetre(reference).get('H2') if reference else None
-    preparation = bool(h2 and h2 - (PHASES['H3'] - PHASES['H2']) <= now < h2)
-    for c in sorted(courses.values(), key=lambda c: c.get('depart') or ''):
-        c = dict(c, date=jour)
+    if not h2 or now >= h2:
+        return None, []
+    phase = next((nom for nom, delai in FENETRES_AVIS if reference - delai <= now), None)
+    if not phase:
+        return None, []
+    courses = []
+    for c in sorted(retenues.values(), key=lambda c: c.get('depart') or ''):
+        c = dict(c, date=jour, limite_avis_utc=h2.isoformat())
         depart = instant(c.get('depart'))
-        if (depart and now < depart
-                and (depart <= now + PHASES['H3'] or (preparation and c['code'] in retenues))
-                and depart.astimezone(PARIS).date().isoformat() == jour and avant_depart(cache, c, now)
-                and c.get('discipline') in ('TROT_MONTE', 'TROT_ATTELE')
-                and not h2_certifie(cache, c, now)):
-            yield c
+        if (depart and now < depart and depart.astimezone(PARIS).date().isoformat() == jour
+                and c.get('discipline') in ('TROT_MONTE', 'TROT_ATTELE') and avis_ouvert(cache, c, now)):
+            courses.append(c)
+    return phase, courses
+
+
+def programme(cache, now):
+    return iter(fenetre_avis(cache, now)[1])
+
+
+def avis_ouvert(cache, course, now):
+    limite = instant(course.get('limite_avis_utc'))
+    return (not limite or now < limite) and avant_depart(cache, course, now) and not h2_certifie(cache, course, now)
+
+
+def source_en_pause(cache, source, now):
+    if source == 'geny':
+        pause = max(instant(lire(cache / ETAT).get('pause')) or now,
+                    pause_geny_active(cache, now, prod={}, back={}) or now)
+    else:
+        pause = instant(lire(cache / collecte_zeturf.ETAT).get('pause_jusque')) or now
+    return pause > now
+
+
+def preparation_jour(cache, source, now):
+    """Un passage ordinaire maximum par phase et source, jamais en pause."""
+    phase, courses = fenetre_avis(cache, now)
+    if not courses:
+        return None, [], {}
+    jour = courses[0]['date']
+    recu = lire(cache / PASSAGES_JOUR[source])
+    passages = dict(recu.get('passages', {})) if recu.get('date_cible') == jour else {}
+    if phase in passages or source_en_pause(cache, source, now):
+        return None, [], {}
+    manquants = [c for c in courses if profil_preparation_disponible(cache, jour, c, now)
+                 and commentaire_incomplet(cache, source, c, instant(c['depart']), now)]
+    return phase, manquants, passages
 
 
 def jour_confirme_sans_course(cache, now):
@@ -86,12 +121,7 @@ def preparation_j1(cache, source, now):
                 or not premier or premier >= now or premier.astimezone(PARIS).date() != locale.date()
                 or premier.astimezone(PARIS).hour >= REPRISE_J1_HEURE_PARIS):
             return []
-        if source == 'geny':
-            pause = max(instant(lire(cache / ETAT).get('pause')) or now,
-                        pause_geny_active(cache, now, prod={}, back={}) or now)
-        else:
-            pause = instant(lire(cache / collecte_zeturf.ETAT).get('pause_jusque')) or now
-        if pause > now:
+        if source_en_pause(cache, source, now):
             return []
     doc = lire(cache / 'sources_pmu' / f'programme_{date}.json')
     stamp = instant(doc.get('date_controle_utc'))
@@ -127,7 +157,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
     path = cache / ETAT
     state = lire(path)
     def eligible(course, at):
-        return avant_depart(cache, course, at) and not h2_certifie(cache, course, at)
+        return avis_ouvert(cache, course, at)
 
     now = clock()
     courses = [c for c in courses if eligible(c, now)]
@@ -326,7 +356,7 @@ def zeturf(cache, courses, clock, publier, sleep=time.sleep):
         if total:
             sleep(5)
         now = clock()
-        if not avant_depart(cache, course, now) or h2_certifie(cache, course, now):
+        if not avis_ouvert(cache, course, now):
             continue
         statut = collecte_zeturf.collecter(cache, course, clock, publier=publier)
         print('ZETURF', course['code'], statut)
@@ -346,7 +376,10 @@ def main():
         return datetime.now(timezone.utc)
     maintenant = clock()
     jour_vide = jour_confirme_sans_course(cache, maintenant)
-    courses = preparation_j1(cache, source, maintenant) if jour_vide else list(programme(cache, maintenant))
+    if jour_vide:
+        courses = preparation_j1(cache, source, maintenant)
+    else:
+        phase, courses, passages = preparation_jour(cache, source, maintenant)
     print('AVIS_AVANT_DEPART', source, 'courses_eligibles', len(courses), flush=True)
     if not courses:
         return
@@ -371,14 +404,19 @@ def main():
         sauver(cache / receipt, recu)
         chemins = (*chemins, receipt)
         print(etiquette, source, courses[0]['date'], len(courses), flush=True)
+    else:
+        receipt = PASSAGES_JOUR[source]
+        passages[phase] = maintenant.isoformat()
+        sauver(cache / receipt, {'date_cible': courses[0]['date'], 'passages': passages})
+        chemins = (*chemins, receipt)
+        print('AVIS_PHASE_JOUR', source, phase, len(courses), flush=True)
     try:
         if source == 'geny':
             geny(cache, courses, clock)
         else:
             zeturf(cache, courses, clock, actif)
     except Exception:
-        if jour_vide:
-            publier(cache, chemins=chemins, message='Avis avant départ : ' + source)
+        publier(cache, chemins=chemins, message='Avis avant départ : ' + source)
         raise
     publier(cache, chemins=chemins, message='Avis avant départ : ' + source)
 
