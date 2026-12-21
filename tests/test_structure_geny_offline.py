@@ -49,6 +49,24 @@ class StructureGeny(unittest.TestCase):
                 self.assertEqual(parsed['geny_parsing_motifs'], 'OK')
         self.assertNotIn('driver_geny', structurer(ENGHIEN.replace('J-M. Lesne | ', '')))
 
+    def test_driver_ready_star_independant_de_la_devise_et_du_chrono(self):
+        debut = "26/09/26 | Aby (Göteborg) | Attelé | 2 640 | G | Auto | Dur | "
+        for montant in ("1 030 000 kr", "1 030 000 SEK", "25 000 CHF", ""):
+            with self.subTest(montant=montant):
+                texte = debut + (montant + " | " if montant else "") + "M-E. Djuse | 1'11''6 | 2 | e"
+                parsed = structurer(texte)
+                self.assertEqual(parsed['driver_geny'], 'M-E. Djuse')
+                self.assertEqual(parsed['chrono_geny_sec_km'], 71.6)
+                self.assertNotIn('allocation_geny_eur', parsed)
+        dai = structurer(debut + "329 000 kr | J. Westholm | Dai")
+        self.assertEqual(dai['driver_geny'], 'J. Westholm')
+        self.assertNotIn('chrono_geny_sec_km', dai)
+
+    def test_sans_montant_ne_confond_pas_groupe_et_driver(self):
+        debut = "26/09/26 | Aby | Attelé | 2 640 | G | Dur | Gr. II | "
+        self.assertNotIn('driver_geny', structurer(debut + "1'11''6 | 2 | e"))
+        self.assertNotIn('driver_geny', structurer(debut + "M-E. Djuse | J. Westholm | 1'11''6 | 2 | e"))
+
     def test_collection_keeps_raw(self):
         row, = parse_career('CARRIÈRE\n' + ENGHIEN, [ENGHIEN])['performances']
         self.assertEqual(row['texte_source'], ENGHIEN)
