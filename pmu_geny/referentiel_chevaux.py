@@ -1,9 +1,10 @@
 """Publier une fiche par identité Geny avec historique documenté."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 import json
 import os
+import re
 from pathlib import Path
 
 from dashboard.trot_analytics.profils import CRACK_CONFIRME, HAUT_POTENTIEL
@@ -12,6 +13,8 @@ from .echeances_production import PARIS, instant
 from .historiques_incrementaux import course_geny_connue, lire
 from .identites_chevaux import IndexGeny, source_identifiant
 from .liaison_chevaux_v22 import nom_normalise
+from .formes_contextuelles_v32 import _classement, _discipline
+from .selection_metier_v20_4 import normaliser, normaliser_hippodrome
 from .profils_partants import (
     DISQUALIFICATIONS_MAX_CRACK_PCT, DISQUALIFICATIONS_MAX_POTENTIEL_PCT,
     ECART_MINIMUM_RENDEZ_VOUS_JOURS, GAINS_MINIMUM_CRACK_EUROS,
@@ -21,13 +24,18 @@ from .profils_partants import (
 
 ONGLET = 'Référentiel chevaux'
 SHEET_ID = 810023
+COLONNES_PALMARES = (
+    'Carrière · Sorties documentées', 'Carrière · Résultats connus', 'Carrière · Podiums',
+    'Carrière · Taux de podiums', 'Carrière · Victoires', 'Carrière · Taux de victoires',
+    'Carrière · Réserve palmarès',
+)
 ENTETES = (
     'ID Geny', 'Cheval', 'Nature du cheval', 'Profil · Indices', 'Profil · Relevé Paris',
     'ID PMU', 'Sexe', 'Année de naissance (déduite)', 'Âge au dernier relevé',
     'Gains carrière (€)', 'Dernier entraîneur observé', 'Dernier propriétaire observé',
     'Dernier driver observé', 'Dernière ferrure observée', 'Dernier relevé PMU (Paris)',
     'Course du relevé PMU', 'État historique', 'Performances datées', 'Dernière sortie historique',
-    'Capture historique (Paris)', 'Fiche Geny',
+    'Capture historique (Paris)', 'Fiche Geny', *COLONNES_PALMARES,
 )
 
 
@@ -52,6 +60,44 @@ CRITERES = (
 
 def date_paris(stamp):
     return stamp.astimezone(PARIS).strftime('%d/%m/%Y %H:%M') if stamp else ''
+
+
+def palmares_documente(performances, limite, niveau):
+    """Toutes disciplines : sorties documentées, succès et taux sur ces sorties."""
+    preuves = defaultdict(set)
+    for sortie in performances:
+        try:
+            jour = date.fromisoformat(sortie['date'])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if jour > limite:
+            continue
+        brut = str(sortie.get('classement', '')).strip().casefold()
+        if brut and normaliser(brut) in {'np', 'n p', 'non partant', 'non partante', 'forfait'}:
+            continue
+        distance = re.sub(r'\s+', '', str(sortie.get('distance_m') or ''))
+        groupe = (jour, normaliser_hippodrome(sortie.get('hippodrome')),
+                  _discipline(sortie.get('discipline')) or normaliser(sortie.get('discipline')), distance)
+        rang = re.fullmatch(r'(\d{1,2})(?:er|e|eme|ème)?', brut)
+        # NC et les incidents classés comme une sortie sont des résultats connus sans podium.
+        resultat = int(rang[1]) if rang else 0 if _classement(brut) is not None else None
+        preuves[groupe]
+        if resultat is not None:
+            preuves[groupe].add(resultat)
+
+    connus = [next(iter(rangs)) for rangs in preuves.values() if len(rangs) == 1]
+    total, n = len(preuves), len(connus)
+    reserves = []
+    if niveau < 2:
+        reserves.append('Historique avec réserve' if niveau == 1 else 'Historique partiel')
+    if total > n:
+        reserves.append(f'{total - n} résultat(s) inconnu(s) ou contradictoire(s) ; taux minimums')
+    if not n:
+        reserves.append('Aucun résultat connu')
+        return total, 0, None, None, None, None, ' · '.join(reserves)
+    podiums = sum(1 <= rang <= 3 for rang in connus)
+    victoires = sum(rang == 1 for rang in connus)
+    return total, n, podiums, podiums / total, victoires, victoires / total, ' · '.join(reserves)
 
 
 def lignes(cache, now):
@@ -133,6 +179,7 @@ def lignes(cache, now):
             horse.get('driver_jockey'), horse.get('ferrure'), date_paris(stamp), course,
             {2: 'Complet', 1: 'Complet avec réserve', 0: 'Partiel'}[niveau], count, derniere_sortie.strftime('%d/%m/%Y'),
             date_paris(capture), url,
+            *palmares_documente(document.get('performances', []), capture.astimezone(PARIS).date(), niveau),
         ))
     return rows
 
@@ -154,7 +201,8 @@ def valeurs(rows, sheet_id, taille, *, debut=0):
 
 def structure(info, taille):
     props = {'sheetId': info['sheetId'] if info else SHEET_ID,
-             'gridProperties': {'rowCount': taille, 'columnCount': len(ENTETES),
+             'gridProperties': {'rowCount': taille,
+                                'columnCount': max(len(ENTETES), (info or {}).get('gridProperties', {}).get('columnCount', 0)),
                                 'frozenRowCount': len(CRITERES) + 1, 'frozenColumnCount': 2}}
     if not info:
         return {'addSheet': {'properties': {**props, 'title': ONGLET}}}
@@ -166,6 +214,15 @@ def filtres(sheet_id, taille):
             'endRowIndex': taille, 'startColumnIndex': 0, 'endColumnIndex': len(ENTETES)}}}}
 
 
+def pourcentages(sheet_id, taille):
+    return [{'repeatCell': {
+        'range': {'sheetId': sheet_id, 'startRowIndex': len(CRITERES) + 1,
+                  'endRowIndex': taille, 'startColumnIndex': col, 'endColumnIndex': col + 1},
+        'cell': {'userEnteredFormat': {'numberFormat': {'type': 'PERCENT', 'pattern': '0.0%'}}},
+        'fields': 'userEnteredFormat.numberFormat',
+    }} for col in (len(ENTETES) - 4, len(ENTETES) - 2)]
+
+
 def publier(engine, rows):
     if len(rows) < 2:
         raise ValueError('Référentiel chevaux vide')
@@ -173,7 +230,8 @@ def publier(engine, rows):
     ident = info['sheetId'] if info else SHEET_ID
     grille = [*CRITERES, *rows]
     taille = max(len(grille), info['gridProperties']['rowCount'] if info else 2)
-    requests = [structure(info, taille), valeurs(grille, ident, taille), filtres(ident, len(grille))]
+    requests = [structure(info, taille), valeurs(grille, ident, taille), filtres(ident, len(grille)),
+                *pourcentages(ident, len(grille))]
     engine.check(engine.session.post(engine.base + ':batchUpdate', json={'requests': requests}, timeout=120))
 
 
