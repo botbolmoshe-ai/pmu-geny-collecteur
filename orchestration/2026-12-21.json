@@ -76,11 +76,12 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
+    "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "diagnostic_pmu": {
     "date": "2026-12-21",
-    "horodatage_utc": "2026-12-21T15:46:07.124532+00:00",
+    "horodatage_utc": "2026-12-21T16:31:28.763029+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/21122026",
     "statut": "ZERO_COURSE_A_DIAGNOSTIQUER",
     "courses_retenues": 0,
@@ -607,16 +608,20 @@
         "date": "2026-12-21",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
         "depart": "2026-12-21T16:50:00+01:00",
-        "statut_pmu": "CHEVAUX_ENTRENT_EN_PISTE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          8,
+          6,
+          12
+        ]
       },
       {
         "code": "R1C7",
         "date": "2026-12-21",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
         "depart": "2026-12-21T17:25:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -940,9 +945,13 @@
         "date": "2026-12-21",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-21T17:07:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          17,
+          15,
+          8
+        ],
         "priorite_metier": null,
         "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
         "allocation_eur": 22000,
@@ -969,7 +978,7 @@
         "date": "2026-12-21",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-21T17:42:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": [],
         "priorite_metier": null,
@@ -1143,7 +1152,7 @@
   },
   "incidents_preparation": {
     "2026-12-21_PROGRAMME|Programme PMU": {
-      "utc": "2026-12-21T15:46:08.169855+00:00",
+      "utc": "2026-12-21T16:31:29.694832+00:00",
       "course": "2026-12-21_PROGRAMME",
       "etape": "Programme PMU",
       "motif": "AUCUNE_COURSE_RETENUE",
@@ -1152,5 +1161,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-21T15:46:07.124532+00:00"
+  "dernier_controle_pmu": "2026-12-21T16:31:28.763029+00:00"
 }
