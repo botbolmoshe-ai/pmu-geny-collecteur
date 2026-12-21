@@ -94,6 +94,29 @@ class AvisGenyTests(unittest.TestCase):
                     }, html=HTML.replace('Apte à ce parcours.', 'Confirmé sur le parcours.')))
 
 
+    def test_capture_structure_partielle_completee_par_cartouche_sans_confondre_course(self):
+        with tempfile.TemporaryDirectory() as dossier:
+            cache = Path(dossier)
+            horse = {'engagement': '2026-12-04_R1C1', 'numero': '8', 'nom': 'Cheval Exemple',
+                     'id_pmu': 'pmu8'}
+            rapport = {'identite_verifiee': True, 'geny': {'id': '12345', 'nom': 'Cheval Exemple'},
+                       'dossier': dossier, 'url_fiche': 'https://www.geny.com/cheval/12345-cheval-exemple',
+                       'fin_utc': '2026-12-03T17:00:00+00:00'}
+            course = {'depart': '2026-12-04T17:23:00+00:00', 'hippodrome': CONTEXTE['hippodrome']}
+            depart = datetime.fromisoformat(course['depart'])
+            contexte = (cache, horse['engagement'], '8')
+            with patch('pmu_geny.sync_google_sheets.course_info', return_value=course), \
+                 patch('pmu_geny.avis_geny.extraire_fiche_structuree',
+                       return_value={COLONNES[0]: 'Favori'}):
+                mauvaise = HTML.replace('R1C1', 'R1C2')
+                self.assertTrue(capturer(cache, horse, rapport, html=mauvaise))
+                obs = datetime.fromisoformat('2026-12-03T18:00:00+00:00')
+                self.assertEqual(champs_sheet(*contexte, horse, depart, obs), {COLONNES[0]: 'Favori'})
+                self.assertFalse(capturer(cache, horse, rapport, html=HTML.replace('Favori', 'Outsider')))
+                self.assertTrue(capturer(cache, horse, rapport, html=HTML))
+                self.assertEqual(champs_sheet(*contexte, horse, depart, obs), AVIS)
+                self.assertEqual(rapport['avis_geny_lu'], 'SOURCE_STRUCTUREE_ET_CARTOUCHE')
+
     def test_rejeu_archive_par_partant_sans_requete(self):
         with tempfile.TemporaryDirectory() as dossier:
             cache = Path(dossier)

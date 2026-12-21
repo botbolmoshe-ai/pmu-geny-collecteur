@@ -67,6 +67,16 @@ def extraire(html, *, jour, code, hippodrome, numero, nom):
     return resultat
 
 
+def completer_cartouche(html, avis, **contexte):
+    """Compléter un avis reconnu depuis le même document, sans autre appel."""
+    if len(avis) >= len(COLONNES):
+        return avis
+    cartouche = extraire(html, **contexte)
+    if any(champ in avis and avis[champ] != texte for champ, texte in cartouche.items()):
+        return avis
+    return {**cartouche, **avis}
+
+
 def requetes(html, type_requete, identifiant, *, type_donnees=dict):
     """Lire les réponses Hydration de Geny déjà présentes dans le document."""
     pile = list(documents(html))
@@ -311,15 +321,24 @@ def capturer(cache, horse, rapport, *, html=None, retrospectif=False):
         return False
     avis = extraire_fiche_structuree(html, identifiant=geny['id'], course_id=identifiant_course, jour=jour,
                                      hippodrome=course.get('hippodrome'), numero=numero, nom=geny['nom'])
-    if avis is not None:
-        rapport['avis_geny_lu'] = 'SOURCE_STRUCTUREE'
+    structure = avis is not None
+    contexte = dict(jour=jour, code=code, hippodrome=course.get('hippodrome'),
+                    numero=numero, nom=geny['nom'])
+    if structure:
+        enrichi = completer_cartouche(html, avis, **contexte)
+        if enrichi != avis:
+            rapport['avis_geny_lu'] = 'SOURCE_STRUCTUREE_ET_CARTOUCHE'
+        avis = enrichi
+    else:
+        avis = extraire(html, **contexte)
+        if avis:
+            rapport['avis_geny_lu'] = 'SOURCE_CARTOUCHE'
+    if structure:
+        rapport.setdefault('avis_geny_lu', 'SOURCE_STRUCTUREE')
+    if avis or structure:
         rapport['avis_geny_champs'] = list(avis)
-        return enregistrer(cache, engagement, numero, horse, avis, source, capture, structure=True, dossier=dossier)
-    avis = extraire(html, jour=jour, code=code, hippodrome=course.get('hippodrome'), numero=numero, nom=geny['nom'])
-    if avis:
-        rapport['avis_geny_lu'] = 'SOURCE_CARTOUCHE'
-        rapport['avis_geny_champs'] = list(avis)
-    return enregistrer(cache, engagement, numero, horse, avis, source, capture, dossier=dossier)
+    return enregistrer(cache, engagement, numero, horse, avis, source, capture,
+                       structure=structure, dossier=dossier)
 
 
 def champs_sheet(cache, engagement, numero, partant, depart, maintenant):
