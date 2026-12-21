@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "horodatage_utc": "2026-12-21T12:01:23.231933+00:00",
+  "horodatage_utc": "2026-12-21T12:36:17.645550+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/21122026",
   "statut": "ZERO_COURSE_A_DIAGNOSTIQUER",
   "courses_retenues": 0,
@@ -72,7 +72,6 @@
         "offresInternet",
         "parisEvenement",
         "pays",
-        "prochaineCourse",
         "specialites",
         "statut",
         "timezoneOffset"
@@ -464,7 +463,7 @@
       "date": "2026-12-21",
       "hippodrome": "HIPPODROME DE DEAUVILLE",
       "depart": "2026-12-21T13:55:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -611,9 +610,13 @@
       "date": "2026-12-21",
       "hippodrome": "HIPPODROME D'ARGENTAN",
       "depart": "2026-12-21T12:55:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        8,
+        16,
+        9
+      ],
       "priorite_metier": null,
       "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
       "allocation_eur": 18000,
@@ -640,7 +643,7 @@
       "date": "2026-12-21",
       "hippodrome": "HIPPODROME D'ARGENTAN",
       "depart": "2026-12-21T13:27:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ARRIVEE_PROVISOIRE",
       "top3_attendu": false,
       "podium_definitif_pmu": [],
       "priorite_metier": null,
@@ -1013,5 +1016,6 @@
       }
     }
   ],
-  "courses_jalons": []
+  "courses_jalons": [],
+  "partants_a_reprendre": []
 }
