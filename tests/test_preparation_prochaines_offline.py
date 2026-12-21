@@ -69,6 +69,23 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(inc.prochaine_tache(s,self.now,{('COLLECTE',k):1}),(None,'TERMINE'))
         self.assertIsNotNone(autoriser_fond(self.cache,self.now))
 
+    def test_carriere_complete_non_relue_sur_age_seul_mais_ecart_prioritaire(self):
+        engagement, key = self.course('R1C1', '2026-11-16T18:00:00+01:00')
+        state = self.state(engagement, key)
+        horse = state['chevaux'][key]
+        horse['id'] = '123456'
+        extrait = (self.now - timedelta(days=4)).isoformat()
+        with patch.object(inc, 'capture_valide', return_value={'extrait_utc': extrait, 'performances': []}):
+            appliquer(self.cache, state, self.now)
+            self.assertEqual(horse['motif_actualisation'], '')
+            self.assertEqual(inc.prochaine_tache(state, self.now, {}, phase='acquisition'), (None, 'TERMINE'))
+            horse.update(historique_complet_au_utc=extrait,
+                         derniere_course_officielle_utc=(self.now - timedelta(days=1)).isoformat(),
+                         couverture_derniere_sortie_pmu='ECART')
+            appliquer(self.cache, state, self.now)
+            self.assertEqual(horse['motif_actualisation'], 'ECART_SORTIE_PMU_GENY')
+            self.assertEqual(inc.prochaine_tache(state, self.now, {}, phase='acquisition'), (key, 'COLLECTE'))
+
     def test_partants_tardifs_des_jalons_integrent_la_file_geny(self):
         tardive, cle = self.course('R1C7', '2026-11-16T22:16:00+01:00')
         apres_23h, _ = self.course('R1C8', '2026-11-16T23:10:00+01:00', nom='Après le créneau de collecte')
