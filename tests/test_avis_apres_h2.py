@@ -25,11 +25,12 @@ class AvisApresH2Tests(unittest.TestCase):
     def verifier_programme(self, dossier, statut, publication, identite_ml, bloque):
         now = datetime.fromisoformat('2026-12-19T11:00:00+01:00')
         cagnes = dict(date='2026-12-19', code='R2C5', hippodrome='CAGNES/MER',
-                      nom='PRIX OURASI', discipline='TROT_ATTELE', distance_m=2925,
+                      nom='PRIX OURASI', discipline='TROT_ATTELE', distance_m=2925, allocation_eur=50000,
                       depart='2026-12-19T12:47:00+01:00')
         vincennes = dict(cagnes, code='R1C1', hippodrome='VINCENNES',
                          nom='PRIX DE GUERET', distance_m=2850, depart='2026-12-19T13:23:00+01:00')
         sauver(dossier / 'sources_pmu/programme_2026-12-19.json', {'programme': [cagnes, vincennes]})
+        sauver(dossier / 'jalons/jours/2026-12-19.json', {'reference_utc': '2026-12-19T14:00:00+01:00'})
         ids = identite_course(cagnes)
         preuve = {'statut': statut, 'publication_utc': publication,
                   'versions': {'direct': {'programme_pmu': {'identite': ids}}}}
@@ -60,14 +61,35 @@ class AvisApresH2Tests(unittest.TestCase):
                 now = datetime.fromisoformat(f'{day}T{heure}:00+01:00')
                 return [c['code'] for c in avis_futurs.programme(cache, now)]
 
-            self.assertEqual(courses_a('09:46'), [])
+            self.assertEqual(courses_a('02:46'), [])
+            self.assertEqual(courses_a('02:47'), ['R2C5', 'R1C9'])
+            self.assertEqual(courses_a('08:47'), ['R2C5', 'R1C9'])
             self.assertEqual(courses_a('09:47'), ['R2C5', 'R1C9'])
             self.assertEqual(courses_a('10:46'), ['R2C5', 'R1C9'])
-            self.assertEqual(courses_a('10:47'), ['R2C5'])
+            self.assertEqual(courses_a('10:47'), [])
             sauver(cache / 'jalons/jours' / f'{day}.json',
                    {'reference_utc': f'{day}T12:50:00+01:00'})
-            self.assertEqual(courses_a('09:49'), ['R2C5'])
-            self.assertEqual(courses_a('09:50'), ['R2C5', 'R1C9'])
+            self.assertEqual(courses_a('02:49'), [])
+            self.assertEqual(courses_a('02:50'), ['R2C5', 'R1C9'])
+            self.assertEqual(courses_a('10:50'), [])
+
+            def phase_a(heure):
+                now = datetime.fromisoformat(f'{day}T{heure}:00+01:00')
+                return avis_futurs.preparation_jour(cache, 'geny', now)
+
+            with patch.object(avis_futurs, 'profil_preparation_disponible', return_value=True), \
+                 patch.object(avis_futurs, 'commentaire_incomplet', side_effect=lambda *a: a[2]['code'] == 'R1C9'):
+                self.assertEqual([c['code'] for c in phase_a('06:15')[1]], ['R1C9'])
+                self.assertEqual(phase_a('08:49')[0], 'H10')
+                sauver(cache / avis_futurs.PASSAGES_JOUR['geny'],
+                       {'date_cible': day, 'passages': {'H10': f'{day}T06:15:00+01:00'}})
+                self.assertFalse(phase_a('08:49')[1])
+                self.assertEqual(phase_a('08:50')[0], 'H4')
+                self.assertEqual(phase_a('09:50')[0], 'H3')
+                sauver(cache / avis_futurs.ETAT, {'pause': f'{day}T10:25:00+01:00'})
+                self.assertFalse(phase_a('10:24')[1])
+                self.assertEqual(phase_a('10:25')[0], 'H3')
+                self.assertFalse(phase_a('10:50')[1])
 
 
 
