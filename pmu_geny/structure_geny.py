@@ -15,6 +15,18 @@ def est_url(value):
     return isinstance(value, str) and bool(re.fullmatch(r'https?://[^\s|]+', value.strip(), re.I))
 
 
+MONTANT = re.compile(r"(\d[\d\s]*)\s*(€|EUR|kr\.?|SEK|NOK|DKK|CHF|GBP|USD|CAD|£|\$)", re.I)
+
+
+def nom_driver(nom):
+    avec_initiale_point = (re.fullmatch(r"[^\W\d_][\w .’'\-]*", nom)
+                           and re.search(r'\.\s*[^\W\d_]', nom))
+    initiale_sans_point = re.fullmatch(r"[^\W\d_]\s+[^\W\d_][\w’'\-]+", nom)
+    statut_titulaire = nom.endswith(' (T)') and re.fullmatch(
+        r"[^\W\d_]\.\s+[^\W\d_][\w’'\-]+", nom[:-4])
+    return bool(avec_initiale_point or initiale_sans_point or statut_titulaire)
+
+
 def structurer(texte):
     if not isinstance(texte, str) or not texte.strip() or est_url(texte):
         return {}
@@ -35,12 +47,12 @@ def structurer(texte):
         elif candidates:
             motifs.append('ambigu_' + field)
 
-    money = [(i, int(''.join(p[:-1].split()))) for i, p in enumerate(body)
-             if re.fullmatch(r'\d[\d\s]*\s*€', p)]
+    money = [(i, m) for i, p in enumerate(body) if (m := MONTANT.fullmatch(p))]
     limit = money[0][0] if len(money) == 1 else len(body)
     context = body[:limit]
     context_patterns = []
-    unique('allocation_geny_eur', [value for _, value in money])
+    unique('allocation_geny_eur', [int(''.join(m[1].split())) for _, m in money
+                                  if m[2].upper() in {'€', 'EUR'}])
     for field, pattern in (
         ('piste_geny', r'GP|PP|GPP'), ('corde_geny', r'G|D'),
         ('depart_geny', r'Auto'), ('terrain_geny', r'Dur|Herbe'),
@@ -61,15 +73,8 @@ def structurer(texte):
     ])
     if len(money) == 1:
         tail = [p for p in body[limit + 1:] if p and p != '-']
-        if tail:
-            nom = tail[0]
-            avec_initiale_point = (re.fullmatch(r"[^\W\d_][\w .’'\-]*", nom)
-                                   and re.search(r'\.\s*[^\W\d_]', nom))
-            initiale_sans_point = re.fullmatch(r"[^\W\d_]\s+[^\W\d_][\w’'\-]+", nom)
-            statut_titulaire = nom.endswith(' (T)') and re.fullmatch(
-                r"[^\W\d_]\.\s+[^\W\d_][\w’'\-]+", nom[:-4])
-            if avec_initiale_point or initiale_sans_point or statut_titulaire:
-                result['driver_geny'] = tail.pop(0)
+        if tail and nom_driver(tail[0]):
+            result['driver_geny'] = tail.pop(0)
         if tail and chrono.fullmatch(tail[0]):
             tail.pop(0)
         if len(tail) >= 3 and tail[-2] == '/' and all(
@@ -88,6 +93,15 @@ def structurer(texte):
                 result['cote_geny_historique'] = odds
         elif tail:
             motifs.append('fin_de_ligne_inconnue')
+    elif not money:
+        # Sans montant, ne retenir qu'une initiale de driver non ambiguë
+        # dans le contexte avant chrono, sans transformer un groupe en nom.
+        borne = next((i for i, p in enumerate(body) if chrono.fullmatch(p)), len(body))
+        candidates = [p for p in body[:borne]
+                      if re.match(r"[^\W\d_](?:(?:-|\.)[^\W\d_])?\.?\s", p)
+                      and nom_driver(p)
+                      and not any(re.fullmatch(pattern, p, re.I) for pattern in context_patterns)]
+        unique('driver_geny', candidates)
     result['geny_parsing_motifs'] = ', '.join(motifs) or 'OK'
     return result
 
