@@ -1,0 +1,190 @@
+"""Projection W:X des tandems, à partir de l'historique déjà publié."""
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+from urllib.parse import quote
+
+from .identite_driver import identite_driver
+
+
+TAB = 'Tandem cheval–driver'
+HIST = 'Historique chevaux'
+TITRES = ['Tandem qui ressort · Victoires', 'Tandem qui ressort · Podiums']
+SIGLES = {'attele': 'Attelé', 'monté': 'Monté', 'monte': 'Monté', 'attelé': 'Attelé'}
+VIDES = ('', None)
+NON_PARTANTS = {'np', 'non partant', 'non-partant', 'non_partant', 'forfait'}
+
+
+def discipline(valeur):
+    return SIGLES.get(str(valeur or '').strip().casefold())
+
+
+def date_course(valeur):
+    if isinstance(valeur, (int, float)):
+        return date(1899, 12, 30) + timedelta(days=int(valeur))
+    try:
+        return date.fromisoformat(str(valeur))
+    except ValueError:
+        return None
+
+
+def chevaux_cibles(partants):
+    cibles = {}
+    for ligne in partants:
+        ident = str(ligne.get('_id_geny_correspondance') or '').strip()
+        type_course = discipline(ligne.get('discipline'))
+        jour = date_course(ligne.get('date_course'))
+        nom = str(ligne.get('cheval') or '').strip()
+        if not (ident.isascii() and ident.isdecimal() and type_course and jour and nom
+                and ligne.get('non_partant') == 'PARTANT'):
+            continue
+        cle = (ident, type_course)
+        if cle not in cibles or jour > cibles[cle][0]:
+            cibles[cle] = (jour, nom)
+    return cibles
+
+
+def taux(n, d):
+    return f'{100*n/d:.1f}'.rstrip('0').rstrip('.').replace('.', ',') + ' %'
+
+
+def comparer(lignes, date_limite):
+    """Prendre uniquement les sorties datées avant la prochaine course et sans doublon."""
+    uniques = {}
+    ambigues = set()
+    for ligne in lignes:
+        jour = date_course(ligne[2])
+        rang = str(ligne[6] or '').strip().casefold()
+        if not jour or jour >= date_limite or rang in NON_PARTANTS:
+            continue
+        # Une sortie quotidienne suffit : privilégier l'absence de signal
+        # lorsqu'un doublon journalier contredit le rang ou le driver.
+        nom = str(ligne[16] or '').strip()
+        driver = identite_driver(nom)
+        if jour in ambigues:
+            continue
+        if jour in uniques:
+            ancien, identite, _ = uniques[jour]
+            if ((ancien and rang and ancien != rang)
+                    or (identite and driver and identite != driver)):
+                del uniques[jour]
+                ambigues.add(jour)
+                continue
+            if ancien and (identite or not driver):
+                continue
+        uniques[jour] = (rang, driver, nom)
+    if ambigues or any(not rang for rang, _, _ in uniques.values()):
+        return None
+    if not uniques:
+        return None
+    duo = defaultdict(list)
+    for rang, driver, nom in uniques.values():
+        if driver:
+            duo[driver].append((rang, nom))
+    total = len(uniques)
+    # Ne pas comparer un duo à des sorties dont le driver est inconnu : le
+    # dénominateur « reste » pourrait en réalité contenir ses propres courses.
+    if sum(map(len, duo.values())) != total:
+        return None
+    reponse = []
+    for positifs, libelle in [({'1'}, 'victoires'), ({'1', '2', '3'}, 'podiums')]:
+        total_ok = sum(r in positifs for r, _, _ in uniques.values())
+        candidats = []
+        for valeurs in duo.values():
+            n = len(valeurs)
+            ok = sum(r in positifs for r, _ in valeurs)
+            reste = total - n
+            autre = total_ok - ok
+            if n < 3 or reste < 3 or ok < 2 or ok * reste <= autre * n:
+                continue
+            nom = Counter(p for _, p in valeurs).most_common(1)[0][0]
+            candidats.append((ok, ok / n, n, nom, autre, reste))
+        if not candidats:
+            reponse.append('')
+            continue
+        ok, _, n, nom, autre, reste = max(candidats)
+        reponse.append(f'{nom} : {ok}/{n} ({taux(ok,n)}) · reste {autre}/{reste} '
+                       f'({taux(autre,reste)}) · {n}/{total} sorties ensemble '
+                       f'({taux(n,total)}) · {total_ok}/{total} {libelle} sur sorties carrière '
+                       f'({taux(total_ok,total)})')
+    return reponse
+
+
+def valeurs(engine, plage):
+    chemin = quote(plage, safe="!:'")
+    return engine.check(engine.session.get(engine.base + '/values/' + chemin,
+                        params={'valueRenderOption': 'UNFORMATTED_VALUE'},
+                        timeout=12)).get('values', [])
+
+
+def blocs(cibles):
+    for i in cibles:
+        if i - 1 not in cibles:
+            fin = i
+            while fin + 1 in cibles:
+                fin += 1
+            yield i, fin
+
+
+def actualiser(engine, cibles):
+    if not cibles:
+        return 0
+    # Ne toucher qu'aux lignes déjà identifiées dans cet onglet : les
+    # informations manuelles A:V, les en-têtes et les formats sont intacts.
+    colonnes = valeurs(engine, f"'{TAB}'!B5:C")
+    if not colonnes or colonnes[0] != ['ID historique', 'Discipline']:
+        raise ValueError('Structure Tandem inconnue')
+    numeros = defaultdict(list)
+    for numero, ligne in enumerate(colonnes[1:], 6):
+        if len(ligne) == 2:
+            cle = (str(ligne[0]).strip(), discipline(ligne[1]))
+            if cle in cibles:
+                numeros[cle].append(numero)
+    actives = {cle: ns[0] for cle, ns in numeros.items() if len(ns) == 1}
+    if not actives:
+        return 0
+    existants = valeurs(engine, f"'{TAB}'!W5:X")
+    if not existants or existants[0] != TITRES:
+        raise ValueError('Colonnes comparatives Tandem inconnues')
+    id_cibles = {id_ for id_, _ in actives}
+    index = valeurs(engine, f"'{HIST}'!A1:A")
+    if not index or index[0] != ['identifiant_cheval']:
+        raise ValueError('Structure Historique inconnue')
+    positions = {i: str(l[0]).strip() for i, l in enumerate(index[1:], 2)
+                 if l and str(l[0]).strip() in id_cibles}
+    historique = defaultdict(list)
+    plages = list(blocs(positions))
+    for debut in range(0, len(plages), 35):
+        batch = plages[debut:debut + 35]
+        reponse = engine.check(engine.session.get(engine.base + '/values:batchGet',
+            params=[('valueRenderOption', 'UNFORMATTED_VALUE')]
+                + [('ranges', f"'{HIST}'!A{a}:Q{b}") for a, b in batch],
+            timeout=12)).get('valueRanges', [])
+        if len(reponse) != len(batch):
+            raise ValueError('Historique ciblé incomplet')
+        for (a, b), partie in zip(batch, reponse):
+            lignes = partie.get('values', [])
+            if len(lignes) != b - a + 1:
+                raise ValueError('Historique ciblé déplacé')
+            for n, ligne in enumerate(lignes, a):
+                if not ligne or str(ligne[0]).strip() != positions[n]:
+                    raise ValueError('Identité historique déplacée')
+                ligne = (ligne + [''] * 17)[:17]
+                cle = (positions[n], discipline(ligne[4]))
+                if cle in actives:
+                    historique[cle].append(ligne)
+    modifications = []
+    for cle, n in actives.items():
+        comparatif = comparer(historique[cle], cibles[cle][0])
+        if comparatif is None or not any(comparatif):
+            continue
+        avant = existants[n-5] if n-5 < len(existants) else []
+        # Une absence de signal ne permet jamais d'effacer la synthèse
+        # précédente. En revanche une preuve calculée peut actualiser W ou X.
+        for j, champ in enumerate(comparatif):
+            if champ and (j >= len(avant) or champ != avant[j]):
+                col = 'WX'[j]
+                modifications.append({'range': f"'{TAB}'!{col}{n}", 'values': [[champ]]})
+    if modifications:
+        engine.check(engine.session.post(engine.base + '/values:batchUpdate',
+            json={'valueInputOption': 'RAW', 'data': modifications}, timeout=12))
+    return len(modifications)
