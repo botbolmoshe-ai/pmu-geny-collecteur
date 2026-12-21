@@ -41,6 +41,13 @@ class ConfirmationDistanceTests(TestCase):
         mock.start()
         self.addCleanup(mock.stop)
 
+    def test_alias_mauquenchy_ne_fusionne_pas_les_sites_de_rouen(self):
+        from pmu_geny.selection_metier_v20_4 import normaliser_hippodrome
+        self.assertEqual(normaliser_hippodrome('Rouen-Mauquenchy'),
+                         normaliser_hippodrome('Hippodrome de Mauquenchy'))
+        self.assertNotEqual(normaliser_hippodrome('Rouen-Mauquenchy'),
+                            normaliser_hippodrome('Rouen'))
+
     def test_rejeu_confirmable_sans_ecriture_puis_application_idempotente(self):
         self.assertEqual(rejouer(self.cache)['confirmations'], {self.key: 'Test'})
         self.assertFalse((self.cache / 'sorties_pmu_geny').exists())
