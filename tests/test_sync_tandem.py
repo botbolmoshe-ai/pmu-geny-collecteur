@@ -57,8 +57,11 @@ class Moteur:
             return {'values': [['identifiant_cheval']] + [['17']] * 6 + [['19']]}
         assert url.endswith('values:batchGet')
         assert params == [('valueRenderOption', 'UNFORMATTED_VALUE'),
+                          ('ranges', "'Historique chevaux'!A1:Q1"),
                           ('ranges', "'Historique chevaux'!A2:Q7")]
-        return {'valueRanges': [{'values': historique()}]}
+        entetes = ['identifiant_cheval', 'cheval', 'date_course_historique', 'hippodrome',
+                   'discipline', 'distance_m', 'classement'] + [''] * 9 + ['Geny · Driver / Jockey']
+        return {'valueRanges': [{'values': [entetes]}, {'values': historique()}]}
 
     def post(self, url, json, timeout):
         assert url.endswith('values:batchUpdate')
