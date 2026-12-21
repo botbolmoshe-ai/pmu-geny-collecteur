@@ -42,7 +42,7 @@ def fenetre_avis(cache, now):
         return None, []
     courses = []
     for c in sorted(retenues.values(), key=lambda c: c.get('depart') or ''):
-        c = dict(c, date=jour, limite_avis_utc=h2.isoformat())
+        c = dict(c, date=jour, limite_avis_utc=h2.isoformat(), phase_avis=phase)
         depart = instant(c.get('depart'))
         if (depart and now < depart and depart.astimezone(PARIS).date().isoformat() == jour
                 and c.get('discipline') in ('TROT_MONTE', 'TROT_ATTELE') and avis_ouvert(cache, c, now)):
@@ -171,6 +171,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
         return
     jour = courses[0]['date']
     reprise_j1 = bool(courses[0].get('reprise_avis_j1'))
+    collectif_seul = courses[0].get('phase_avis') == 'H10'
     if state.get('jour') != jour:
         state = {'jour': jour, 'essais': {}}
     essais = state['essais']
@@ -266,7 +267,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
     collectives = sorted(ordre, key=lambda x: (
         bool(collectifs.get(x[4])), collectifs.get(x[4], ''), x[1], x[2]))
     for _, _, _, _, engagement, _, _, fiche, c, _ in collectives:
-        if requetes >= 4:
+        if requetes >= (8 if collectif_seul else 4):
             break
         groupe = groupes[engagement]
         course_id = str(fiche['course'])
@@ -306,6 +307,8 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
                 if n:
                     sauver(path, state)
                 print('AVIS_GENY_COURSE', engagement, 'partants_avec_avis', n, flush=True)
+    if collectif_seul:
+        return
     # Les partants sans commentaire d'abord ; ne pas relire un duo statut + commentaire complet.
     for _, _, _, key, engagement, numero, p, fiche, c, route in sorted(
             ordre, key=lambda x: avis_geny.COLONNES[1] in connus[x[3]]):
