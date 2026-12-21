@@ -69,11 +69,12 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
+    "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "diagnostic_pmu": {
     "date": "2026-12-21",
-    "horodatage_utc": "2026-12-21T10:31:21.832909+00:00",
+    "horodatage_utc": "2026-12-21T11:16:06.466086+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/21122026",
     "statut": "ZERO_COURSE_A_DIAGNOSTIQUER",
     "courses_retenues": 0,
@@ -618,9 +619,13 @@
         "date": "2026-12-21",
         "hippodrome": "HIPPODROME D'ARGENTAN",
         "depart": "2026-12-21T11:51:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          14,
+          8,
+          15
+        ],
         "priorite_metier": null,
         "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
         "allocation_eur": 6000,
@@ -647,7 +652,7 @@
         "date": "2026-12-21",
         "hippodrome": "HIPPODROME D'ARGENTAN",
         "depart": "2026-12-21T12:23:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": [],
         "priorite_metier": null,
@@ -1082,7 +1087,7 @@
   },
   "incidents_preparation": {
     "2026-12-21_PROGRAMME|Programme PMU": {
-      "utc": "2026-12-21T10:31:22.698306+00:00",
+      "utc": "2026-12-21T11:16:07.534803+00:00",
       "course": "2026-12-21_PROGRAMME",
       "etape": "Programme PMU",
       "motif": "AUCUNE_COURSE_RETENUE",
@@ -1091,5 +1096,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-21T10:31:21.832909+00:00"
+  "dernier_controle_pmu": "2026-12-21T11:16:06.466086+00:00"
 }
