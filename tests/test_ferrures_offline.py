@@ -164,12 +164,35 @@ class FerruresTests(unittest.TestCase):
         self.assertEqual(saved['nombre_extrait'],old['nombre_extrait'])
         self.assertEqual(horse['ferrures_manquantes'],0)
 
-    def test_ferrure_connue_est_conservee_et_une_contradiction_bloque(self):
+    def test_ferrure_connue_est_conservee_sans_bloquer_la_carriere(self):
         self.seed_capture(ferrure='F')
         inc.accepter(self.cache,{'id':'123456','nom':'Test'},self.report())
         self.assertEqual(inc.capture_valide(self.cache,'123456')['performances'][0]['ferrure'],'F')
-        with self.assertRaisesRegex(ValueError,'REGRESSION_FERRURE'):
-            inc.accepter(self.cache,{'id':'123456','nom':'Test'},self.report(ferrure='D4'))
+        saved = inc.accepter(self.cache, {'id':'123456','nom':'Test'}, self.report(ferrure='D4'))
+        self.assertEqual(saved['performances'][0]['ferrure'], 'F')
+        self.assertEqual(saved['nombre_extrait'], 1)
+
+    def test_nouvelle_sortie_publiee_meme_si_le_format_des_anciennes_change(self):
+        old = self.seed_capture(ferrure='F')
+        tab = 'Historique chevaux'
+        before = source_rows(self.cache)[tab]
+        report = self.report()
+        updated = dict(perf(), hippodrome='HIPPODROME DE PARIS-VINCENNES',
+                       texte_source='autre présentation de la même sortie')
+        new = perf(date='2026-01-03', rank='4')
+        inc.ecrire(Path(report['dossier'])/'historique_geny.json', doc(self.now, [updated, new]))
+        saved = inc.accepter(self.cache, {'id':'123456','nom':'Test'}, report)
+        self.assertEqual([row['date'] for row in saved['performances']], ['2026-01-01', '2026-01-03'])
+        self.assertEqual(saved['performances'][0]['ferrure'], 'F')
+        self.assertEqual(saved['performances'][0]['hippodrome'], 'Vincennes')
+        after = source_rows(self.cache)[tab]
+        self.assertEqual(len(after), 2)
+        self.assertTrue(before.keys() <= after.keys())
+        _, _, appends = plan_sheet(['cle_performance'], list(before.values()), after, tab)
+        self.assertEqual(len(appends), 1)
+        archives = list((self.cache/'historiques_versions/123456').glob('*.json'))
+        self.assertEqual(len(archives), 1)
+        self.assertEqual(inc.lire(archives[0]), old)
 
     def test_reparation_archive_reproductible_et_date_de_capture_intacte(self):
         original=self.seed_capture();folder=self.cache/'diagnostics/GENY-1698061/123456';folder.mkdir(parents=True)

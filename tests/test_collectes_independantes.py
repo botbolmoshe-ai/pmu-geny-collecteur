@@ -386,14 +386,13 @@ class Collectes(unittest.TestCase):
         ligne = dict(avant, texte_source='json', course_geny=12345)
         for champ, valeur in [('classement', '2'), ('chrono', "1'15"), ('distance_m', '2750')]:
             autre = dict(ligne, **{champ: valeur})
-            inc.conserver_lignes_archivees('12345', [avant], [autre])
+            inc.conserver_lignes_archivees([avant], [autre], conserver_format=True)
             self.assertEqual(autre['texte_source'], 'json')
-        inc.conserver_lignes_archivees('12345', [avant], [ligne, dict(ligne)])
+        inc.conserver_lignes_archivees([avant], [ligne, dict(ligne)], conserver_format=True)
         self.assertEqual(ligne['texte_source'], 'json')
-        with self.assertRaises(ValueError):
-            inc.conserver_lignes_archivees('12345', [avant], [dict(ligne, ferrure='D4')])
-        inc.conserver_lignes_archivees('12345', [avant], [ligne])
-        self.assertEqual(ligne, avant)
+        conflit = dict(ligne, ferrure='D4', ferrure_source='nouvelle preuve')
+        inc.conserver_lignes_archivees([avant], [conflit], conserver_format=True)
+        self.assertEqual(conflit, dict(avant, course_geny=12345))
 
     def test_historique_complet_puis_projection_et_partiel(self):
         course = dict(id=11111, etatCourse='ARRIVEE_DEFINITIVE', dateHeureCourse='2026-12-10T12:15:00',
