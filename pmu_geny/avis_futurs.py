@@ -329,6 +329,9 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
             html, identifiant=fiche['id'], course_id=fiche['course'], jour=jour,
             hippodrome=c['hippodrome'], numero=numero, nom=p['nom'])
         if valeurs is not None:
+            valeurs = avis_geny.completer_cartouche(
+                html, valeurs, jour=jour, code=c['code'], hippodrome=c['hippodrome'],
+                numero=numero, nom=p['nom'])
             avis_geny.enregistrer(cache, engagement, numero, p, valeurs, url, fin, structure=True)
         connus[key].update(champ for champ, texte in (valeurs or {}).items() if texte)
         essais[key] = dict(termine=all(champ in connus[key] for champ in avis_geny.COLONNES),
