@@ -83,3 +83,24 @@ def test_ligne_ambigue_non_modifiee():
     moteur.get = lambda *a, **k: {'values': [['ID historique', 'Discipline'], ['17', 'Attelé'], ['17', 'Attelé']]}
     assert actualiser(moteur, {('17', 'Attelé'): (date(2026, 12, 22), 'Jolly')}) == 0
     assert not moteur.postes
+
+
+def test_ajoute_la_cle_nouvelle_sans_ecraser_les_autres_champs():
+    moteur = Moteur()
+    get = moteur.get
+    moteur.get = lambda url, params, timeout: (
+        {'values': [['ID historique', 'Discipline']]}
+        if url.endswith('B5:C') else get(url, params, timeout))
+    moteur.metadata = lambda: {TAB: {'sheetId': 812026220}}
+    moteur.post = lambda url, json, timeout: moteur.postes.append((url, json)) or {}
+    cible = {('17', 'Attelé'): (date(2026, 12, 22), 'Jolly')}
+    assert actualiser(moteur, cible) == 2
+    url, payload = moteur.postes[0]
+    assert url.endswith(':batchUpdate')
+    requete = payload['requests'][0]['appendCells']
+    assert requete['sheetId'] == 812026220
+    cellules = requete['rows'][0]['values']
+    assert cellules[:3] == [{'userEnteredValue': {'stringValue': x}}
+                            for x in ('Jolly', '17', 'Attelé')]
+    assert cellules[3:22] == [{}] * 19
+    assert len(cellules) == 24
