@@ -1037,6 +1037,9 @@ def source_historique(cache, identifiants=None):
                 doc['texte_source'] = legacy
                 if r.get('course_geny'):
                     doc.update({k: r[k] for k in FIELDS if k in r})
+                    # La preuve structurée prime ; le texte peut compléter un driver absent.
+                    if not doc.get('driver_geny') and (driver := structurer(legacy).get('driver_geny')):
+                        doc['driver_geny'] = driver
                 else:
                     doc.update(structurer(legacy))
             doc['cle_performance']=k
