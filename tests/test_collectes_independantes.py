@@ -301,11 +301,15 @@ class Collectes(unittest.TestCase):
             avis.geny(self.cache, [self.course], lambda: next(horloge), lambda _: ('page', {}))
             write.assert_not_called()
 
-    def test_avis_expire_ou_trop_lointain(self):
-        programme = [dict(self.course, code=f'R11C{i}', depart=(self.now+timedelta(hours=h)).isoformat())
-                     for i, h in enumerate([-1, 0, 1, 4], 1)]
+    def test_avis_eligibilite_avant_depart_et_gel_h2_commun(self):
+        programme = [dict(self.course, code=f'R11C{i}', hippodrome='Vincennes',
+                          depart=(self.now+timedelta(hours=h)).isoformat())
+                     for i, h in enumerate([-1, 0, 3, 4], 1)]
         sauver(self.cache/'sources_pmu'/f'programme_{self.jour}.json', dict(programme=programme))
-        self.assertEqual([x['code'] for x in avis.programme(self.cache, self.now)], ['R11C3'])
+        sauver(self.cache/'jalons/jours'/f'{self.jour}.json',
+               {'reference_utc': (self.now + timedelta(hours=3)).isoformat()})
+        self.assertEqual([x['code'] for x in avis.programme(self.cache, self.now)], ['R11C3', 'R11C4'])
+        self.assertEqual(list(avis.programme(self.cache, self.now + timedelta(hours=1))), [])
 
     def test_preparation_j1_unique_et_source_independante_sur_jour_vide(self):
         demain = (self.now + timedelta(days=1)).date().isoformat()
