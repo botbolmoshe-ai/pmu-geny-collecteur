@@ -34,6 +34,8 @@ def normaliser_hippodrome(value):
     hp=re.sub(r'^(?:hippodrome\s+(?:de\s+|d\s+|du\s+|des\s+|de\s+la\s+|de\s+l\s+)?)', '', hp)
     hp=re.sub(r'^paris\s+', '', hp)
     # Les qualifications officielles demeurent : Lyon-Parilly != Lyon-La-Soie.
+    if hp == "rouen mauquenchy":
+        return "mauquenchy"
     return hp.strip()
 
 def signature_hippodrome(nom):
