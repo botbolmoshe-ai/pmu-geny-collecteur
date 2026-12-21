@@ -8,6 +8,7 @@ from .identite_driver import identite_driver
 
 TAB = 'Tandem cheval–driver'
 HIST = 'Historique chevaux'
+GID = 812026220
 TITRES = ['Tandem qui ressort · Victoires', 'Tandem qui ressort · Podiums']
 SIGLES = {'attele': 'Attelé', 'monté': 'Monté', 'monte': 'Monté', 'attelé': 'Attelé'}
 NON_PARTANTS = {'np', 'non partant', 'non-partant', 'non_partant', 'forfait'}
@@ -142,12 +143,14 @@ def actualiser(engine, cibles):
             if cle in cibles:
                 numeros[cle].append(numero)
     actives = {cle: ns[0] for cle, ns in numeros.items() if len(ns) == 1}
-    if not actives:
+    nouvelles = cibles.keys() - numeros.keys()
+    retenues = actives.keys() | nouvelles
+    if not retenues:
         return 0
     existants = valeurs(engine, f"'{TAB}'!W5:X")
     if not existants or existants[0] != TITRES:
         raise ValueError('Colonnes comparatives Tandem inconnues')
-    id_cibles = {id_ for id_, _ in actives}
+    id_cibles = {id_ for id_, _ in retenues}
     index = valeurs(engine, f"'{HIST}'!A1:A")
     if not index or index[0] != ['identifiant_cheval']:
         raise ValueError('Structure Historique inconnue')
@@ -174,7 +177,7 @@ def actualiser(engine, cibles):
                     raise ValueError('Identité historique déplacée')
                 ligne = (ligne + [''] * 17)[:17]
                 cle = (positions[n], discipline(ligne[4]))
-                if cle in actives:
+                if cle in retenues:
                     historique[cle].append(ligne)
     modifications = []
     for cle, n in actives.items():
@@ -189,4 +192,20 @@ def actualiser(engine, cibles):
     if modifications:
         engine.check(engine.session.post(engine.base + '/values:batchUpdate',
             json={'valueInputOption': 'RAW', 'data': modifications}, timeout=12))
-    return len(modifications)
+    ajouts = []
+    for cle in sorted(nouvelles):
+        jour, nom = cibles[cle]
+        comparaison = comparer(historique[cle], jour)
+        if comparaison and any(comparaison):
+            ident, type_course = cle
+            ajouts.append([nom, ident, type_course] + [''] * 19 + comparaison)
+    if ajouts:
+        proprietes = engine.metadata().get(TAB, {})
+        if proprietes.get('sheetId') != GID:
+            raise ValueError('Onglet Tandem différent du registre')
+        engine.check(engine.session.post(engine.base + ':batchUpdate', json={'requests': [{
+            'appendCells': {'sheetId': GID, 'fields': 'userEnteredValue', 'rows': [
+                {'values': [{'userEnteredValue': {'stringValue': x}} if x else {} for x in ligne]}
+                for ligne in ajouts]}
+        }]}, timeout=12))
+    return len(modifications) + sum(bool(champ) for ligne in ajouts for champ in ligne[22:])
