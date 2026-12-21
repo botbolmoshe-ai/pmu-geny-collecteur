@@ -103,9 +103,11 @@ def evaluer(cache, now, state=None, *, nocturne=False, date_cible=None):
                 if linked.get('sync')=='A_FAIRE':issues.append({'course':code,'motif':'PUBLICATION_HISTORIQUE_EN_ATTENTE'})
                 if day==today and complet and created and (capture := inc.instant(extrait)) and capture>created:
                     issues.append({'course':code,'motif':'PREVISION_A_ACTUALISER_APRES_HISTORIQUE'})
+                # Une échéance de 72 h seule ne justifie pas de relire une carrière validée.
+                # Les écarts, sorties officielles et ferrures manquantes restent éligibles.
                 reason=inc.actualisation_requise({**linked,
                     'historique_complet_au_utc':extrait,
-                    'verification_periodique':True,'ferrures_manquantes':ferrures},now)
+                    'verification_periodique':False,'ferrures_manquantes':ferrures},now)
                 horse_ok=not any(h.get(f) is None or str(h.get(f))=='' for f in ('nom','age_ans','sexe','gains_euros','ferrure'))
                 if not horse_ok:
                     issues.append({'course':code,'numero':str(number),'motif':'PROFIL_PMU_INCOMPLET'})
