@@ -326,12 +326,12 @@ class IncrementalTests(unittest.TestCase):
                 result = inc.run(self.cache, collect=refuse)
                 self.assertEqual(result['bilan']['tentatives_collecte'], 0)
 
-    def test_historique_plus_pauvre_ne_remplace_pas_existant(self):
+    def test_capture_vide_ne_remplace_pas_un_historique_existant(self):
         old = self.seed()
         report = self.collect({}, None)
         reduced = doc(self.now, [])
         inc.ecrire(Path(report['dossier'])/'historique_geny.json', reduced)
-        with self.assertRaisesRegex(ValueError, 'REGRESSION'):
+        with self.assertRaisesRegex(ValueError, 'CAPTURE_GENY_VIDE'):
             inc.accepter(self.cache, {'nom': 'Test', 'id': '123456'}, report)
         self.assertEqual(inc.capture_valide(self.cache, '123456'), old)
 

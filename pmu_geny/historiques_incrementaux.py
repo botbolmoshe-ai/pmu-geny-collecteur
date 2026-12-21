@@ -573,31 +573,42 @@ def memoriser_resolution(horse, report, out, *, cache=None):
             horse['rapprochement_geny'] = 'NOM_AMBIGU'
 
 
-def conserver_lignes_archivees(ident, anciennes, nouvelles):
-    from .controle_sync_sheets import cle_sportive
+def conserver_lignes_archivees(anciennes, nouvelles, *, conserver_format=False):
+    """Réutiliser les données validées uniquement pour une sortie reconnue sans ambiguïté."""
+    from .sorties_pmu import conditions, contexte_sortie, resultat_geny
 
     def par_signature(lignes):
         index = {}
         for ligne in lignes:
-            cle = cle_sportive(dict(ligne, identifiant_cheval=ident,
-                                    date_course_historique=ligne['date']))
-            if cle:
+            date, lieu = contexte_sortie(ligne)
+            discipline, distance = conditions(ligne)
+            rang = resultat_geny(ligne)
+            if all((date, lieu, discipline, distance, rang)):
+                chrono = str(ligne.get('chrono') or '').strip().casefold()
+                cle = date, lieu, discipline, distance, rang, chrono
                 index[cle] = ligne if cle not in index else None
         return index
 
     recentes = par_signature(nouvelles)
     for cle, ancienne in par_signature(anciennes).items():
         recente = recentes.get(cle)
-        if not ancienne or not recente or ancienne.get('course_geny'):
+        if not ancienne or not recente:
             continue
-        if any(ancienne.get(k) and recente.get(k) and ancienne[k] != recente[k]
-               for k in ('ferrure', 'depart_trot')):
-            raise ValueError('REGRESSION_HISTORIQUE_A_CONTROLER')
-        # La comparaison stricte qui suit doit encore valider toutes les lignes.
-        enrichissement = {k: recente[k] for k in ('ferrure', 'depart_trot')
-                          if recente.get(k) and not ancienne.get(k)}
-        recente.clear()
-        recente.update(ancienne, **enrichissement)
+        # Conserver le libellé déjà publié pour un alias prouvé par la clé locale.
+        recente['hippodrome'] = ancienne['hippodrome']
+        if conserver_format and not ancienne.get('course_geny'):
+            # Une sortie ancienne conserve sa présentation déjà publiée.
+            champs_a_enrichir = {'ferrure', 'ferrure_source', 'ferrure_qualification', 'depart_trot'}
+            recente.update({k: v for k, v in ancienne.items() if k not in champs_a_enrichir})
+        if ancienne.get('ferrure') and (ancienne['ferrure'] != recente.get('ferrure')
+                                       or recente.get('ferrure_qualification') == 'CONFLIT'):
+            # Un désaccord de ferrure n'annule pas la collecte du cheval.
+            for champ in ('ferrure', 'ferrure_source', 'ferrure_qualification'):
+                recente.pop(champ, None)
+                if champ in ancienne:
+                    recente[champ] = ancienne[champ]
+        if ancienne.get('depart_trot') and not recente.get('depart_trot'):
+            recente['depart_trot'] = ancienne['depart_trot']
 
 
 def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante, stock_w03=False, partant_w02=False):
@@ -656,7 +667,7 @@ def traiter_ecart_unitaire(cache, horse, report, *, collecte_independante, stock
 
 
 def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'):
-    """Ne jamais remplacer un historique complet par un partiel ou une régression."""
+    """Publier une capture Geny valide et versionner la précédente."""
     if not report.get('complet') or not report.get('identite_verifiee'):
         raise ValueError('HISTORIQUE_NON_VALIDE')
     ident = str(report['geny']['id'])
@@ -677,53 +688,22 @@ def accepter(cache, horse, report, *, origine='COLLECTE_INCREMENTALE_PRODUCTION'
     doc.update(statut='COMPLET', complet=True, champs_detail_valides=True)
     previous = capture_valide(cache, ident)
     if previous:
-        # Les mêmes dates peuvent contenir plusieurs courses : comparer les lignes complètes.
-        from .structure_geny import FIELDS
-
-        def indexed(d):
-            result={}
-            for row in d['performances']:
-                clean={k:v for k,v in row.items() if k not in ('ferrure','ferrure_source','ferrure_qualification','depart_trot', *FIELDS)}
-                clean['texte_source']=re.sub(r'\s*\|\s*\d{1,2}:\d{2}\s*\|\s*/\s*\|\s*\d{1,2}:\d{2}\s*$',
-                                             '',str(clean.get('texte_source','')))
-                result.setdefault(json.dumps(clean, sort_keys=True, ensure_ascii=False),[]).append(row)
-            return result
-        # Une fiche JSON ne reproduit pas le texte de l'ancien tableau.
-        # Conserver la ligne archivée seulement si sa signature est unique.
-        if doc['performances'] and all(r.get('course_geny') for r in doc['performances']):
-            conserver_lignes_archivees(ident, previous['performances'], doc['performances'])
-            if classifier(doc)[0] != 'COMPLET':
-                raise ValueError('REGRESSION_HISTORIQUE_A_CONTROLER')
-        before,after=indexed(previous),indexed(doc)
-        if not set(before).issubset(after):
-            enrichi = None
-            if horse.get('motif_actualisation') == 'FERRURES_HISTORIQUES_A_COMPLETER':
-                from .ferrures_geny import completer_ferrures_capture
-
-                enrichi = completer_ferrures_capture(previous, doc, ident)
-            if not enrichi:
-                raise ValueError('REGRESSION_HISTORIQUE_A_CONTROLER')
-            doc = enrichi
-            after = indexed(doc)
-        for key,rows in before.items():
-            for old in rows:
-                ferrure=old.get('ferrure')
-                for new in after[key]:
-                    if old.get('depart_trot') and not new.get('depart_trot'):
-                        new['depart_trot'] = old['depart_trot']
-                    if not ferrure:continue
-                    if ((new.get('ferrure') and new['ferrure']!=ferrure)
-                            or (new.get('ferrure_qualification') == 'CONFLIT'
-                                and old.get('ferrure_qualification') != 'CONFLIT')):
-                        raise ValueError('REGRESSION_FERRURE_A_CONTROLER')
-                    if not new.get('ferrure'):
-                        new['ferrure']=ferrure
-                        for champ in ('ferrure_source', 'ferrure_qualification'):
-                            if old.get(champ):
-                                new[champ] = old[champ]
+        if previous['performances'] and not doc['performances']:
+            raise ValueError('CAPTURE_GENY_VIDE_POUR_CHEVAL_AYANT_COURU')
         oldtime = instant(previous.get('extrait_utc'))
         if oldtime and instant(doc['extrait_utc']) < oldtime:
             raise ValueError('CAPTURE_PLUS_ANCIENNE')
+        # La nouvelle capture a déjà validé identité, date et complétude.
+        # Les différences avec l'ancienne ne bloquent pas les nouvelles sorties.
+        # Conserver la version intacte et réutiliser seulement les champs sûrs.
+        captures = [dict(row) for row in doc['performances']]
+        conserver_lignes_archivees(
+            previous['performances'], doc['performances'],
+            conserver_format=bool(captures and not doc.get('tolerance_ecart_unitaire')
+                                  and all(row.get('course_geny') for row in captures)),
+        )
+        if classifier(doc)[0] != 'COMPLET':
+            doc['performances'] = captures
         archive = cache/'historiques_versions'/ident/(hashlib.sha256(json.dumps(previous, sort_keys=True).encode()).hexdigest()+'.json')
         ecrire(archive, previous)
     destination = cache/'historiques'/ident
