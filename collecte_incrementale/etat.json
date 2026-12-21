@@ -205648,7 +205648,7 @@
       "depart_a_venir_utc": null,
       "premier_depart_reunion_utc": "2026-12-11T14:45:00+00:00",
       "preparation_pmu_ok": true,
-      "erreur": "",
+      "erreur": "ReadTimeout: HTTPSConnectionPool(host='sheets.googleapis.com', port=443): Read timed out. (read timeout=30)",
       "course_url": "https://www.geny.com/course/1702763/partants-pronostics",
       "dernier_avis_geny": {
         "engagement": "2026-12-06_R11C2",
@@ -205685,7 +205685,8 @@
           "cellules_actualisees": 0
         }
       },
-      "sync_utc": "2026-12-21T08:54:36.750049+00:00"
+      "sync_utc": "2026-12-21T08:54:36.750049+00:00",
+      "prochaine_sync_utc": "2026-12-21T09:34:06.357489+00:00"
     },
     "2899337": {
       "nom": "NOTABLE DES GLENAN",
@@ -286338,7 +286339,7 @@
     }
   },
   "passage_utc": "2026-12-21T09:05:58.974206+00:00",
-  "maj_utc": "2026-12-21T09:23:02.016482+00:00",
+  "maj_utc": "2026-12-21T09:24:06.357611+00:00",
   "bilan": {
     "chevaux_suivis": 6931,
     "tentatives_collecte": 42,
@@ -286711,17 +286712,17 @@
     "statut_publication": "EN_ATTENTE"
   },
   "publication_cycle": {
-    "debut_utc": "2026-12-21T08:54:14.025397+00:00",
-    "controle_utc": "2026-12-21T08:55:28.411988+00:00",
-    "chevaux_confirmes_sheets": 1,
+    "debut_utc": "2026-12-21T09:23:34.410775+00:00",
+    "controle_utc": "2026-12-21T09:24:06.357611+00:00",
+    "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "erreurs_sync": 0,
-    "motif_fin_passage": "PUBLICATIONS_DUES_TRAITEES",
+    "erreurs_sync": 1,
+    "motif_fin_passage": "BUDGET_TEMPS_ATTEINT",
     "statut_acquisition": "HORS_PHASE",
     "statut_sauvegarde": "CAPTURES_RESTAUREES",
-    "statut_publication": "EN_ATTENTE",
+    "statut_publication": "EN_ECHEC",
     "synchronisations_en_attente": 1,
-    "statut_reconciliation": "OK"
+    "statut_reconciliation": "A_REPRENDRE"
   },
   "derniere_acquisition_validee_utc": "2026-12-20T16:31:35.078425+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
