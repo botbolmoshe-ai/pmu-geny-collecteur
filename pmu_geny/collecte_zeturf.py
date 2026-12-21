@@ -96,7 +96,30 @@ def extraire(html, course, url, observation, *, diagnostic=None):
     for cle in ambigus:
         del noms[cle]
 
-    chevaux = {}
+    # Les avis individuels du programme figurent dans les lignes du tableau,
+    # distincts des actualités horodatées et du commentaire générique de chance.
+    tableau = {}
+    contradictoires = set()
+    for ligne in soup.select('table.table-runners tbody tr'):
+        numero_tag = ligne.select_one('td.numero')
+        lien = ligne.select_one('td.cheval a.horse-name[data-popup-name][href]')
+        avis = ligne.select_one('td.info > span.score-ia-hidden')
+        if not (numero_tag and lien and avis):
+            continue
+        numero = numero_tag.get_text(strip=True)
+        nom = noms.get(numero)
+        if (not nom or lien['href'] != f'{chemin}/{numero}/infos'
+                or nom_normalise(lien['data-popup-name'].removeprefix('Fiche Partant : ')) != nom_normalise(nom)):
+            continue
+        texte = avis.get_text(' ', strip=True)
+        if not norm(texte) or GENERIQUE.fullmatch(norm(texte)):
+            continue
+        if numero in tableau and norm(tableau[numero]) != norm(texte):
+            contradictoires.add(numero)
+        tableau[numero] = texte
+
+    chevaux = {numero: {'nom': noms[numero], 'commentaire': texte}
+               for numero, texte in tableau.items() if numero not in contradictoires}
     commentaires = {}
     for ligne in soup.select('ul.dernieres-minutes-liste > li'):
         info = ligne.select_one('.informations-dermin')
@@ -121,7 +144,14 @@ def extraire(html, course, url, observation, *, diagnostic=None):
             commentaires.setdefault(numero, set()).add((publication, texte))
 
     for numero, avis in commentaires.items():
-        chevaux[numero] = {'nom': noms[numero], 'commentaire': ' '.join(texte for _, texte in sorted(avis))}
+        row = chevaux.setdefault(numero, {'nom': noms[numero]})
+        textes = [row['commentaire']] if row.get('commentaire') else []
+        deja_vus = {norm(texte) for texte in textes}
+        for _, texte in sorted(avis):
+            if norm(texte) not in deja_vus:
+                textes.append(texte)
+                deja_vus.add(norm(texte))
+        row['commentaire'] = ' '.join(textes)
     for carte in soup.select('#tab-informations .bruits > div'):
         numero_tag = carte.select_one('.numero-cheval-card')
         avis = carte.select_one('p.wysiwyg')

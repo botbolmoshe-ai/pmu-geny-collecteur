@@ -57,6 +57,43 @@ class CollecteZeturfTests(unittest.TestCase):
                                    publier=True, lire_page=self.lire_page), 'AVIS_RECUS')
         self.assertEqual(len(list((self.cache / avis.DOSSIER).rglob('*.json'))), 2)
 
+    def test_tableau_individuel_lu_la_veille_sans_requete_par_cheval(self):
+        def ligne(numero, fiche, nom, texte):
+            path = url_course(COURSE).split('www.zeturf.fr', 1)[1]
+            return f'''<tr><td class="numero"><span class="partant">{numero}</span></td>
+                <td class="cheval"><a class="horse-name popupLink" data-popup-name="Fiche Partant : {nom}"
+                href="{path}/{fiche}/infos">{nom}</a></td>
+                <td class="info"><span class="score-ia-hidden">{texte}</span></td></tr>'''
+
+        html = HTML + '<table class="table-runners"><tbody>' + ''.join((
+            ligne(1, 1, 'ASTRE', '<strong>Apprécie ce parcours.</strong>'),
+            ligne(2, 2, 'ÉTOILE', 'Peut finir vite si le rythme est soutenu.'),
+            ligne(3, 3, 'CÉLESTE', 'Tous les paramètres sont réunis pour envisager la victoire'),
+            ligne(4, 5, 'COMÈTE', 'Numéro de lien différent.'),
+            ligne(6, 6, 'POLLUX', 'Première version contradictoire.'),
+            ligne(6, 6, 'POLLUX', 'Seconde version contradictoire.'),
+            '<tr class="child"><td><span class="score-ia-hidden">Copie mobile.</span></td></tr>',
+        )) + '</tbody></table>'
+
+        def charger(url):
+            self.requetes.append(url)
+            return html.encode()
+
+        veille = NOW - timedelta(hours=14)
+        self.assertEqual(collecter(self.cache, COURSE, lambda: veille, publier=True, lire_page=charger), 'AVIS_RECUS')
+        self.assertEqual(self.requetes, [url_course(COURSE)])
+        depart = datetime.fromisoformat(COURSE['depart'])
+        r = avis.observations(self.cache, '2026-12-09_R1C1', depart, veille)
+        self.assertEqual(set(r), {('1', 'astre'), ('2', 'etoile')})
+        self.assertEqual(r['1', 'astre'][avis.COMMENTAIRE], 'Apprécie ce parcours.')
+        self.assertIn('préparé', r['1', 'astre'][avis.BRUIT])
+        self.assertFalse(avis.observations(self.cache, '2026-12-09_R1C1', depart, veille - timedelta(seconds=1)))
+        self.assertEqual(collecter(self.cache, COURSE, lambda: NOW, publier=True, lire_page=charger), 'AVIS_RECUS')
+        r = avis.observations(self.cache, '2026-12-09_R1C1', depart, NOW)
+        self.assertIn('Apprécie ce parcours.', r['1', 'astre'][avis.COMMENTAIRE])
+        self.assertIn('parcours favori', r['1', 'astre'][avis.COMMENTAIRE])
+        self.assertNotIn('doit rester sage', r['1', 'astre'][avis.COMMENTAIRE])
+
     def test_pas_de_capture_si_course_partie_ou_erreur_de_correspondance(self):
         for html, statut in (('<h3>Arrivée officielle</h3>' + HTML, 'COURSE_PARTIE'),
                              (HTML.replace('Prix Exemple', 'Autre Prix'), 'COURSE_NON_CONCORDE')):
