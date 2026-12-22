@@ -454,10 +454,14 @@ jobs:
           PMU_BILAN_PUBLICATION: ${{ steps.publication.conclusion }}
           PMU_BILAN_CERTIFICATION: ${{ steps.certification.conclusion }}
           PMU_BILAN_PERSISTANCE: ${{ steps.persistance_preuves.conclusion }}
+          PMU_MODE_EFFECTIF: ${{ steps.perimetre.outputs.mode }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          export PMU_CREATION_RUN="$(timeout 8s gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)" || true
-          export PMU_DEBUT_JOB="$(timeout 8s gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" --jq '.jobs[] | select(.name == "traiter-course") | .started_at')" || true
+          # Le bilan de clôture n'enregistre aucun cycle ni ces deux horodatages.
+          if [ "$PMU_MODE_EFFECTIF" != "BILAN" ]; then
+            export PMU_CREATION_RUN="$(timeout 8s gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)" || true
+            export PMU_DEBUT_JOB="$(timeout 8s gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" --jq '.jobs[] | select(.name == "traiter-course") | .started_at')" || true
+          fi
           python -m pmu_geny.retrospective_production
       - name: Conserver les preuves meme si le controle fonctionnel echoue
         id: persistance_finale
@@ -479,8 +483,12 @@ jobs:
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
           PMU_CACHE: cache_pmu
           PMU_SUPERVISION_ONLY: ${{ steps.perimetre.outputs.mode == 'PREPARATION_J1' && 'supervision' || 'true' }}
+          PUBLICATION_SHEETS: ${{ steps.publication.conclusion }}
         run: |
-          python -m pip install -q google-auth==2.43.0 requests
+          # Une publication réussie dans ce même job a déjà installé ces dépendances.
+          if [ "$PUBLICATION_SHEETS" != "success" ]; then
+            python -m pip install -q google-auth==2.43.0 requests
+          fi
           python -m pmu_geny.sync_google_sheets
       - name: Archiver le plan et le controle de production
         if: always() && steps.plan.outputs.executer == 'true'

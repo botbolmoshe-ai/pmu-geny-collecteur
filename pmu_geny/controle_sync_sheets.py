@@ -123,6 +123,12 @@ def verifier_avant(headers, existing, incoming, appends, *, full_source=False, o
         sem=cle_sportive(row)
         if sem is not None and sem in sport_existing and (
                 sport_existing[sem] != str(row.get(KEY) or '').strip()):
+            # Préciser le conflit dans le journal existant, sans relire Sheets
+            # ni modifier la protection contre une véritable duplication.
+            report.update(cle_existante=sport_existing[sem],
+                          cle_source=str(row.get(KEY) or '').strip(),
+                          identifiant_cheval=sem[0], date_course_historique=sem[1],
+                          hippodrome=sem[2])
             bloquer(report, 'REINSERTION_MEME_PERFORMANCE_SOUS_AUTRE_CLE')
     if full_source and before['rows'] and not source:
         bloquer(report, 'SOURCE_COMPLETE_INATTENDUE_VIDE')

@@ -14,7 +14,6 @@ import time
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 
 DEFAULT_URL = "https://www.geny.com/cheval/2775817-kelle-belle-jasma/course/1683699"
 DATE_RE = re.compile(r"(?<!\d)(\d{2})/(\d{2})/(20\d{2}|\d{2})(?!\d)")
@@ -270,6 +269,8 @@ def sauver_refus_ou_limitation(outdir: Path, url: str, status: int | None, titre
 def collecter_page(page, url: str, outdir: Path, *, page_chargee=False, http_status=None,
                    arreter=None, fiche_seule=False) -> int:
     """Lire dans la session courante ; aucune reconnexion ni navigation de secours."""
+    from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
+
     outdir=Path(outdir);outdir.mkdir(parents=True,exist_ok=True)
     text=""; dom_rows=[];cookie_status="NON_TESTE"
     # Ne jamais réutiliser par accident un ancien succès après un échec.
@@ -408,6 +409,7 @@ def main() -> int:
 
 
 def collecter_url(url, sortie, *, headless=True):
+    from playwright.sync_api import sync_playwright
     from .liens_geny_course import url_fiche_canonique
 
     url = url_fiche_canonique(url)
