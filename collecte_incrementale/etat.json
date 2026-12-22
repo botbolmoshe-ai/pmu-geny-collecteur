@@ -92425,7 +92425,7 @@
       "nombre_performances": 24,
       "nombre_annonce_geny": 24,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2807359",
         "nom": "LEGENDE DE NILREM",
@@ -92445,7 +92445,7 @@
       "course_url": "https://www.geny.com/course/1703306/partants-pronostics",
       "derniere_verification_utc": "2026-12-07T10:36:56.625820+00:00",
       "prochaine_verification_utc": "2026-12-08T10:36:56.625820+00:00",
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "sync_details": {
         "Historique chevaux": {
           "controle": {
@@ -92483,19 +92483,19 @@
       "couverture_derniere_sortie_pmu": "",
       "lecture_incidents_v2": true,
       "dernier_echec_collecte": {
-        "utc": "2026-12-22T06:08:21.620799+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
+        "utc": "2026-12-22T07:38:31.018357+00:00",
+        "statut": "ACCES_REFUSE_403",
         "motifs": [
-          "NB_COURSES_DIFFERENT:24/25"
+          "ACCES_REFUSE_403"
         ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 25,
-        "nombre_extrait": 24,
-        "diagnostic": "resultats/incremental/2807359/1797919700998360821/resultat.json",
-        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "nombre_annonce_geny": null,
+        "nombre_extrait": null,
+        "diagnostic": "resultats/incremental/2807359/1797925108246475548/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1703306/partants-pronostics"
-      }
+      },
+      "prochain_essai_utc": "2026-12-22T08:08:31.018357+00:00"
     },
     "2807579": {
       "nom": "LADY DE MAI",
@@ -286318,7 +286318,7 @@
     }
   },
   "passage_utc": "2026-12-22T07:36:04.235264+00:00",
-  "maj_utc": "2026-12-22T07:38:24.517209+00:00",
+  "maj_utc": "2026-12-22T07:38:31.231046+00:00",
   "bilan": {
     "chevaux_suivis": 6932,
     "tentatives_collecte": 5,
@@ -286573,7 +286573,7 @@
   "sync_kpi_utc": "2026-12-22T07:08:16.647560+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-22T07:36:04.235264+00:00",
-    "controle_utc": "2026-12-22T07:38:24.517209+00:00",
+    "controle_utc": "2026-12-22T07:38:31.231046+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -286581,19 +286581,20 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 5,
+    "requetes_http_geny": 7,
     "requetes_geny_par_ressource": {
-      "document": 5
+      "document": 6,
+      "script": 1
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 74.15,
-    "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 3.75,
-    "refus_sans_validation": 0,
+    "intervalle_inter_chevaux_secondes": 60,
+    "duree_acces_geny_secondes": 6.52,
+    "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -286601,7 +286602,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 0,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-22T07:58:31.018243+00:00",
     "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -287002,5 +287003,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-22T07:58:31.018243+00:00"
 }
