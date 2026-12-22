@@ -1,10 +1,10 @@
 {
   "date": "2026-12-24",
   "course": "R1C2",
-  "calcul_utc": "2026-12-22T14:16:22.844682+00:00",
+  "calcul_utc": "2026-12-22T16:31:34.995422+00:00",
   "depart": "2026-12-24T12:48:00+01:00",
-  "donnees_observees_utc": "2026-12-22T14:16:18.731135+00:00",
-  "avis_observes_utc": "2026-12-22T14:16:19.143045+00:00",
+  "donnees_observees_utc": "2026-12-22T16:31:30.206543+00:00",
+  "avis_observes_utc": "2026-12-22T16:31:30.486198+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -107,17 +107,17 @@
     "courses_30j": 13,
     "courses_60j": 13,
     "courses_120j": 13,
-    "podiums_30j": 10,
+    "podiums_30j": 11,
     "podiums_120j": 12,
     "victoires_120j": 13,
     "disqualifications_120j": 13,
     "score_forme": 12,
-    "forme_30j": 10,
+    "forme_30j": 11,
     "forme_ancien": 10,
     "jours_repos": 13,
     "distance_m": 13,
     "distance_ecart_m": 13,
-    "aptitude_hippodrome": 8,
+    "aptitude_hippodrome": 11,
     "taux_podium_distance": 12,
     "nb_partants": 13,
     "avis_experts_score": 0,
@@ -138,7 +138,7 @@
     "ferrure_pp": 13,
     "discipline_montee": 13,
     "forme_pmu_discipline": 13,
-    "forme_geny_comparable": 10,
+    "forme_geny_comparable": 11,
     "forme_ferrure_neutre": 13,
     "forme_ferrure_moderee": 13,
     "forme_ferrure_actuelle": 13,
@@ -171,8 +171,8 @@
     "confrontations_classees": 0,
     "adversaires_devances": 0,
     "confrontations_gagnees_pct": 0,
-    "avis_pmu_editorial_top3": 0,
-    "avis_pmu_score_texte": 0,
+    "avis_pmu_editorial_top3": 13,
+    "avis_pmu_score_texte": 6,
     "avis_geny_favori": 0,
     "avis_geny_opposant": 0,
     "avis_geny_outsider": 0,
@@ -195,7 +195,7 @@
   },
   "couverture_signaux": {
     "PMU": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 13,
       "observations_apprentissage": {
         "avis_pmu_editorial_top3": 259,
         "avis_pmu_score_texte": 145,
@@ -259,8 +259,6 @@
       "nom": "NARUTO UZUMAKI",
       "qualite_criteres": {
         "historique": "QUALIFIE",
-        "disqualifications_documentees": "INEXISTANT",
-        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "QUALIFIE",
         "avis": "NON_VERIFIE",
@@ -275,7 +273,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2872283-naruto-uzumaki",
-      "historique_extrait_utc": "2026-12-02T08:16:51.705927+00:00",
+      "historique_extrait_utc": "2026-12-22T16:10:27.845065+00:00",
       "intervenants_pmu": {
         "driver_score": "ALHERETE",
         "entraineur_score": "ANTOINELHERETE"
@@ -283,9 +281,9 @@
       "driver_pmu_libelle": "A. LHERETE",
       "score_direct_pmu": 5.12,
       "features": {
-        "courses_30j": 1,
-        "courses_60j": 1,
-        "courses_120j": 1,
+        "courses_30j": 3,
+        "courses_60j": 3,
+        "courses_120j": 3,
         "podiums_30j": 0.0,
         "podiums_120j": 0.0,
         "victoires_120j": 0,
@@ -296,18 +294,18 @@
         "jours_repos": 10,
         "distance_m": 2850.0,
         "discipline_montee": 0,
-        "forme_geny_comparable": null,
+        "forme_geny_comparable": 0.0,
         "distance_ecart_m": 25.0,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": 0.33333,
+        "aptitude_hippodrome": 0.0,
+        "taux_podium_distance": 0.25,
         "nb_partants": 13.0,
-        "sorties_geny_comparables_120j": 0,
-        "carriere_sorties": 5,
+        "sorties_geny_comparables_120j": 1,
+        "carriere_sorties": 7,
         "carriere_victoires": 1,
         "carriere_podiums": 1,
-        "saison_sorties": 4,
-        "saison_taux_victoires": 0.25,
-        "saison_taux_podiums": 0.25,
+        "saison_sorties": 6,
+        "saison_taux_victoires": 0.16666666666666666,
+        "saison_taux_podiums": 0.16666666666666666,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.125,
@@ -329,10 +327,11 @@
         "geny_forme_tandem": 3.25,
         "tandem_podium_lisse": 0.10416666666666667,
         "tandem_courses": 1,
-        "forme_ferrure_neutre": 2.0974,
-        "ferrures_historiques_comparees": 3,
-        "forme_ferrure_moderee": 2.1141,
-        "forme_ferrure_actuelle": 2.1226,
+        "forme_ferrure_neutre": 1.4329,
+        "ferrures_historiques_comparees": 5,
+        "forme_ferrure_moderee": 1.4407,
+        "forme_ferrure_actuelle": 1.4447,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -350,6 +349,7 @@
         "marge_plafond_gains_eur": 7005.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 13,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 3,
         "duo_victoires_pct": 0.3333333333333333,
         "duo_podiums_pct": 0.3333333333333333,
@@ -360,7 +360,8 @@
         "tandem_c_leader_podiums": 1,
         "tandem_c_ecart_age_dernier_podium": 0,
         "tandem_c_podiums_age_proche_pct": 0.25,
-        "tandem_c_forme_sorties_120j": 0
+        "tandem_c_forme_sorties_120j": 2,
+        "tandem_c_forme_podiums_120j": 0.0
       }
     },
     {
@@ -456,7 +457,8 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 5895.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 12
+        "rang_gains_lot": 12,
+        "avis_pmu_editorial_top3": 0
       }
     },
     {
@@ -465,7 +467,6 @@
       "nom": "NELSON DES DAMES",
       "qualite_criteres": {
         "historique": "QUALIFIE",
-        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "QUALIFIE",
         "avis": "NON_VERIFIE",
@@ -479,8 +480,8 @@
       "historique_ok": true,
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
-      "source_historique": "https://www.geny.com/cheval/2880554-nelson-des-dames/course/1700112",
-      "historique_extrait_utc": "2026-11-26T01:04:21.030954+00:00",
+      "source_historique": "https://www.geny.com/cheval/2880554-nelson-des-dames",
+      "historique_extrait_utc": "2026-12-22T16:11:32.537079+00:00",
       "intervenants_pmu": {
         "driver_score": "FNIVARD",
         "entraineur_score": "JBLAVETTE"
@@ -488,31 +489,31 @@
       "driver_pmu_libelle": "F. NIVARD",
       "score_direct_pmu": 6.5,
       "features": {
-        "courses_30j": 0,
-        "courses_60j": 2,
-        "courses_120j": 4,
-        "podiums_30j": null,
-        "podiums_120j": 0.75,
+        "courses_30j": 1,
+        "courses_60j": 3,
+        "courses_120j": 5,
+        "podiums_30j": 0.0,
+        "podiums_120j": 0.6,
         "victoires_120j": 0,
         "disqualifications_120j": 0,
-        "score_forme": 2.375,
-        "forme_30j": null,
+        "score_forme": 1.9,
+        "forme_30j": 0.0,
         "forme_ancien": 2.375,
-        "jours_repos": 39,
+        "jours_repos": 28,
         "distance_m": 2850.0,
         "discipline_montee": 0,
         "forme_geny_comparable": 3.0,
         "distance_ecart_m": 50.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.0,
         "taux_podium_distance": 0.4,
         "nb_partants": 13.0,
         "sorties_geny_comparables_120j": 2,
-        "carriere_sorties": 10,
+        "carriere_sorties": 11,
         "carriere_victoires": 0,
         "carriere_podiums": 4,
-        "saison_sorties": 10,
+        "saison_sorties": 11,
         "saison_taux_victoires": 0.0,
-        "saison_taux_podiums": 0.4,
+        "saison_taux_podiums": 0.36363636363636365,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.13157894736842105,
@@ -535,11 +536,12 @@
         "recul_depart_m": 0,
         "tandem_podium_lisse": 0.10964912280701754,
         "tandem_courses": 1,
-        "forme_ferrure_neutre": 1.9016,
-        "ferrures_historiques_comparees": 10,
-        "forme_ferrure_moderee": 1.9111,
-        "forme_ferrure_actuelle": 1.92,
+        "forme_ferrure_neutre": 1.7538,
+        "ferrures_historiques_comparees": 11,
+        "forme_ferrure_moderee": 1.7498,
+        "forme_ferrure_actuelle": 1.746,
         "disqualifications_120j_documentees": 0,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -556,7 +558,9 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 5385.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 11
+        "rang_gains_lot": 11,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0
       }
     },
     {
@@ -565,7 +569,6 @@
       "nom": "NEW CHAPTER",
       "qualite_criteres": {
         "historique": "QUALIFIE",
-        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "QUALIFIE",
         "avis": "NON_VERIFIE",
@@ -580,7 +583,7 @@
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2864796-new-chapter",
-      "historique_extrait_utc": "2026-12-06T17:36:19.570867+00:00",
+      "historique_extrait_utc": "2026-12-22T15:41:45.639835+00:00",
       "intervenants_pmu": {
         "driver_score": "JDUBOIS",
         "entraineur_score": "JDUBOIS"
@@ -633,14 +636,15 @@
         "est_crack": 0,
         "est_haut_potentiel": 0,
         "recul_depart_m": 0,
-        "geny_forme_tandem": 2.5,
+        "geny_forme_tandem": 5.0,
         "tandem_podium_lisse": 0.11904761904761903,
         "tandem_courses": 1,
-        "forme_ferrure_neutre": 1.5267,
-        "ferrures_historiques_comparees": 5,
-        "forme_ferrure_moderee": 1.5546,
-        "forme_ferrure_actuelle": 1.5728,
+        "forme_ferrure_neutre": 1.4615,
+        "ferrures_historiques_comparees": 6,
+        "forme_ferrure_moderee": 1.4752,
+        "forme_ferrure_actuelle": 1.4857,
         "disqualifications_120j_documentees": 2,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -658,17 +662,18 @@
         "marge_plafond_gains_eur": 4930.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 10,
-        "duo_sorties": 5,
-        "duo_victoires_pct": 0.4,
-        "duo_podiums_pct": 0.4,
-        "tandem_c_sorties": 6,
-        "tandem_c_victoires_pct": 0.3333333333333333,
-        "tandem_c_podiums_pct": 0.3333333333333333,
+        "avis_pmu_editorial_top3": 0,
+        "duo_sorties": 4,
+        "duo_victoires_pct": 0.5,
+        "duo_podiums_pct": 0.5,
+        "tandem_c_sorties": 5,
+        "tandem_c_victoires_pct": 0.4,
+        "tandem_c_podiums_pct": 0.4,
         "tandem_c_leader_victoires": 1,
         "tandem_c_leader_podiums": 1,
         "tandem_c_ecart_age_dernier_podium": 0,
-        "tandem_c_podiums_age_proche_pct": 0.3333333333333333,
-        "tandem_c_forme_sorties_120j": 2,
+        "tandem_c_podiums_age_proche_pct": 0.4,
+        "tandem_c_forme_sorties_120j": 3,
         "tandem_c_forme_podiums_120j": 0.0
       }
     },
@@ -692,7 +697,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2885581-new-friend",
-      "historique_extrait_utc": "2026-12-06T18:08:15.621135+00:00",
+      "historique_extrait_utc": "2026-12-22T16:13:25.500335+00:00",
       "intervenants_pmu": {
         "driver_score": "JMBAZIRE",
         "entraineur_score": "NBAZIRE"
@@ -752,11 +757,11 @@
         "tandem_podium_lisse": 0.27777777777777773,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.2694,
-        "ferrures_historiques_comparees": 8,
-        "forme_ferrure_moderee": 1.2278,
-        "forme_ferrure_actuelle": 1.1927,
-        "disqualifications_120j_documentees": 1,
-        "aptitude_hippodrome_normalisee": 0.3333333333333333,
+        "ferrures_historiques_comparees": 9,
+        "forme_ferrure_moderee": 1.2219,
+        "forme_ferrure_actuelle": 1.1839,
+        "disqualifications_120j_documentees": 2,
+        "aptitude_hippodrome_normalisee": 0.25,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -774,6 +779,7 @@
         "marge_plafond_gains_eur": 3410.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 9,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 3,
         "duo_victoires_pct": 0.3333333333333333,
         "duo_podiums_pct": 0.6666666666666666,
@@ -789,8 +795,13 @@
         "tandem_c_parcours_podiums_pct": 1.0,
         "tandem_c_ecart_age_dernier_podium": 0,
         "tandem_c_podiums_age_proche_pct": 0.6666666666666666,
-        "tandem_c_forme_sorties_120j": 4,
-        "tandem_c_forme_podiums_120j": 0.25
+        "tandem_c_forme_sorties_120j": 5,
+        "tandem_c_forme_podiums_120j": 0.2,
+        "chrono_record_sec_km": 75.5,
+        "chrono_record_nb_sorties": 1,
+        "chrono_record_age_jours": 28,
+        "chrono_parcours_recent_sec_km": 75.5,
+        "chrono_parcours_recent_nb_sorties": 1
       }
     },
     {
@@ -813,7 +824,7 @@
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2881455-nuevo-mannetot",
-      "historique_extrait_utc": "2026-12-06T17:38:14.681313+00:00",
+      "historique_extrait_utc": "2026-12-22T16:12:37.029116+00:00",
       "intervenants_pmu": {
         "driver_score": "JBRUNEAU",
         "entraineur_score": "CHMBRUNEAU"
@@ -869,11 +880,11 @@
         "geny_forme_parcours": 0.0,
         "geny_forme_tandem": 0.0,
         "geny_forme_niveau": 0.0,
-        "forme_ferrure_neutre": 0.7224,
-        "ferrures_historiques_comparees": 10,
-        "forme_ferrure_moderee": 0.7548,
-        "forme_ferrure_actuelle": 0.7801,
-        "disqualifications_120j_documentees": 2,
+        "forme_ferrure_neutre": 0.7598,
+        "ferrures_historiques_comparees": 11,
+        "forme_ferrure_moderee": 0.7897,
+        "forme_ferrure_actuelle": 0.8137,
+        "disqualifications_120j_documentees": 3,
         "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
@@ -892,23 +903,29 @@
         "marge_plafond_gains_eur": 3370.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 8,
-        "duo_sorties": 8,
-        "duo_victoires_pct": 0.25,
-        "duo_podiums_pct": 0.25,
+        "avis_pmu_editorial_top3": 0,
+        "duo_sorties": 7,
+        "duo_victoires_pct": 0.14285714285714285,
+        "duo_podiums_pct": 0.14285714285714285,
         "parcours_sorties": 2,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.0,
-        "tandem_c_sorties": 8,
-        "tandem_c_victoires_pct": 0.25,
-        "tandem_c_podiums_pct": 0.25,
+        "tandem_c_sorties": 7,
+        "tandem_c_victoires_pct": 0.14285714285714285,
+        "tandem_c_podiums_pct": 0.14285714285714285,
         "tandem_c_leader_victoires": 1,
         "tandem_c_leader_podiums": 1,
         "tandem_c_parcours_sorties": 1,
         "tandem_c_parcours_podiums_pct": 0.0,
         "tandem_c_ecart_age_dernier_podium": 0,
-        "tandem_c_podiums_age_proche_pct": 0.25,
-        "tandem_c_forme_sorties_120j": 5,
-        "tandem_c_forme_podiums_120j": 0.0
+        "tandem_c_podiums_age_proche_pct": 0.14285714285714285,
+        "tandem_c_forme_sorties_120j": 6,
+        "tandem_c_forme_podiums_120j": 0.0,
+        "chrono_record_sec_km": 76.8,
+        "chrono_record_nb_sorties": 1,
+        "chrono_record_age_jours": 42,
+        "chrono_parcours_recent_sec_km": 76.8,
+        "chrono_parcours_recent_nb_sorties": 1
       }
     },
     {
@@ -1004,7 +1021,9 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 2460.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 7
+        "rang_gains_lot": 7,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0
       }
     },
     {
@@ -1013,7 +1032,6 @@
       "nom": "NEL DE QUELAINES",
       "qualite_criteres": {
         "historique": "QUALIFIE",
-        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -1028,7 +1046,7 @@
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2884829-nel-de-quelaines",
-      "historique_extrait_utc": "2026-12-02T08:19:59.863882+00:00",
+      "historique_extrait_utc": "2026-12-22T16:13:01.314766+00:00",
       "intervenants_pmu": {
         "driver_score": "BROCHARD",
         "entraineur_score": "MHELBERT"
@@ -1036,31 +1054,31 @@
       "driver_pmu_libelle": "B. ROCHARD",
       "score_direct_pmu": 6.68,
       "features": {
-        "courses_30j": 1,
-        "courses_60j": 2,
-        "courses_120j": 2,
+        "courses_30j": 2,
+        "courses_60j": 3,
+        "courses_120j": 3,
         "podiums_30j": 0.0,
         "podiums_120j": 0.0,
         "victoires_120j": 0,
-        "disqualifications_120j": 0,
-        "score_forme": 0.5,
-        "forme_30j": 1.0,
+        "disqualifications_120j": 1,
+        "score_forme": 0.33333,
+        "forme_30j": 0.5,
         "forme_ancien": 0.0,
-        "jours_repos": 29,
+        "jours_repos": 22,
         "distance_m": 2850.0,
         "discipline_montee": 0,
-        "forme_geny_comparable": 0.5,
+        "forme_geny_comparable": 0.33333,
         "distance_ecart_m": 25.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.0,
         "taux_podium_distance": 0.2,
         "nb_partants": 13.0,
-        "sorties_geny_comparables_120j": 2,
-        "carriere_sorties": 8,
+        "sorties_geny_comparables_120j": 3,
+        "carriere_sorties": 9,
         "carriere_victoires": 2,
         "carriere_podiums": 3,
-        "saison_sorties": 8,
-        "saison_taux_victoires": 0.25,
-        "saison_taux_podiums": 0.375,
+        "saison_sorties": 9,
+        "saison_taux_victoires": 0.2222222222222222,
+        "saison_taux_podiums": 0.3333333333333333,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.42857142857142855,
@@ -1081,11 +1099,12 @@
         "est_crack": 0,
         "est_haut_potentiel": 0,
         "recul_depart_m": 0,
-        "forme_ferrure_neutre": 1.5871,
-        "ferrures_historiques_comparees": 8,
-        "forme_ferrure_moderee": 1.6039,
-        "forme_ferrure_actuelle": 1.6185,
-        "disqualifications_120j_documentees": 0,
+        "forme_ferrure_neutre": 1.2644,
+        "ferrures_historiques_comparees": 9,
+        "forme_ferrure_moderee": 1.2581,
+        "forme_ferrure_actuelle": 1.2528,
+        "disqualifications_120j_documentees": 1,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1102,7 +1121,9 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 1860.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 6
+        "rang_gains_lot": 6,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0
       }
     },
     {
@@ -1111,8 +1132,6 @@
       "nom": "NANGO DU YUCCA",
       "qualite_criteres": {
         "historique": "QUALIFIE",
-        "disqualifications_documentees": "INEXISTANT",
-        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "QUALIFIE",
         "avis": "NON_VERIFIE",
@@ -1127,7 +1146,7 @@
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2890923-nango-du-yucca",
-      "historique_extrait_utc": "2026-12-14T06:23:22.413267+00:00",
+      "historique_extrait_utc": "2026-12-22T16:13:49.959198+00:00",
       "intervenants_pmu": {
         "driver_score": "DBONNE",
         "entraineur_score": "YHENRY"
@@ -1181,9 +1200,11 @@
         "tandem_podium_lisse": 0.15804597701149425,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 2.3033,
-        "ferrures_historiques_comparees": 3,
-        "forme_ferrure_moderee": 2.3279,
-        "forme_ferrure_actuelle": 2.3404,
+        "ferrures_historiques_comparees": 4,
+        "forme_ferrure_moderee": 2.3033,
+        "forme_ferrure_actuelle": 2.3033,
+        "disqualifications_120j_documentees": 0,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1200,7 +1221,8 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 1615.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 5
+        "rang_gains_lot": 5,
+        "avis_pmu_editorial_top3": 0
       }
     },
     {
@@ -1299,6 +1321,8 @@
         "marge_plafond_gains_eur": 1300.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 4,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0,
         "duo_sorties": 2,
         "duo_victoires_pct": 0.5,
         "duo_podiums_pct": 0.5,
@@ -1406,7 +1430,9 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 825.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 3
+        "rang_gains_lot": 3,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0
       }
     },
     {
@@ -1506,7 +1532,8 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 580.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 2
+        "rang_gains_lot": 2,
+        "avis_pmu_editorial_top3": 0
       }
     },
     {
@@ -1529,7 +1556,7 @@
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2866426-norman-de-blary",
-      "historique_extrait_utc": "2026-12-06T17:36:48.121582+00:00",
+      "historique_extrait_utc": "2026-12-22T15:42:50.358419+00:00",
       "intervenants_pmu": {
         "driver_score": "MMOTTIER",
         "entraineur_score": "MMOTTIER"
@@ -1586,11 +1613,11 @@
         "tandem_podium_lisse": 0.453125,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.5243,
-        "ferrures_historiques_comparees": 9,
-        "forme_ferrure_moderee": 1.5101,
-        "forme_ferrure_actuelle": 1.4994,
+        "ferrures_historiques_comparees": 10,
+        "forme_ferrure_moderee": 1.5167,
+        "forme_ferrure_actuelle": 1.51,
         "disqualifications_120j_documentees": 1,
-        "aptitude_hippodrome_normalisee": 0.0,
+        "aptitude_hippodrome_normalisee": 0.5,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1608,6 +1635,8 @@
         "marge_plafond_gains_eur": 150.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 1,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.1,
         "duo_sorties": 2,
         "duo_victoires_pct": 0.5,
         "duo_podiums_pct": 0.5,
@@ -1618,8 +1647,8 @@
         "tandem_c_leader_podiums": 0,
         "tandem_c_ecart_age_dernier_podium": 0,
         "tandem_c_podiums_age_proche_pct": 0.5,
-        "tandem_c_forme_sorties_120j": 3,
-        "tandem_c_forme_podiums_120j": 0.6666666666666666
+        "tandem_c_forme_sorties_120j": 4,
+        "tandem_c_forme_podiums_120j": 0.75
       }
     }
   ],
@@ -1630,7 +1659,7 @@
     "version": "record-parcours-departage-v1",
     "comparaison_disponible": false,
     "effectif": 13,
-    "partants_documentes": 0,
+    "partants_documentes": 2,
     "scores_modifies": 0,
     "bonus_max": 0.015
   },
@@ -1639,19 +1668,19 @@
       "numero": 13,
       "nom": "NORMAN DE BLARY",
       "cheval_id": "2866426",
-      "score_non_calibre": 0.49596
+      "score_non_calibre": 0.60569
     },
     {
       "numero": 8,
       "nom": "NEL DE QUELAINES",
       "cheval_id": "2884829",
-      "score_non_calibre": 0.35503
+      "score_non_calibre": 0.48093
     },
     {
-      "numero": 9,
-      "nom": "NANGO DU YUCCA",
-      "cheval_id": "2890923",
-      "score_non_calibre": 0.32887
+      "numero": 11,
+      "nom": "NORRINGTON",
+      "cheval_id": "2900142",
+      "score_non_calibre": 0.46966
     }
   ],
   "classement_complet": [
@@ -1659,25 +1688,25 @@
       "numero": 13,
       "nom": "NORMAN DE BLARY",
       "cheval_id": "2866426",
-      "score_non_calibre": 0.49596
+      "score_non_calibre": 0.60569
     },
     {
       "numero": 8,
       "nom": "NEL DE QUELAINES",
       "cheval_id": "2884829",
-      "score_non_calibre": 0.35503
+      "score_non_calibre": 0.48093
+    },
+    {
+      "numero": 11,
+      "nom": "NORRINGTON",
+      "cheval_id": "2900142",
+      "score_non_calibre": 0.46966
     },
     {
       "numero": 9,
       "nom": "NANGO DU YUCCA",
       "cheval_id": "2890923",
       "score_non_calibre": 0.32887
-    },
-    {
-      "numero": 11,
-      "nom": "NORRINGTON",
-      "cheval_id": "2900142",
-      "score_non_calibre": 0.31817
     },
     {
       "numero": 2,
@@ -1692,16 +1721,10 @@
       "score_non_calibre": 0.2374
     },
     {
-      "numero": 1,
-      "nom": "NARUTO UZUMAKI",
-      "cheval_id": "2872283",
-      "score_non_calibre": 0.23726
-    },
-    {
       "numero": 3,
       "nom": "NELSON DES DAMES",
       "cheval_id": "2880554",
-      "score_non_calibre": 0.21489
+      "score_non_calibre": 0.221
     },
     {
       "numero": 12,
@@ -1716,16 +1739,22 @@
       "score_non_calibre": 0.19844
     },
     {
+      "numero": 1,
+      "nom": "NARUTO UZUMAKI",
+      "cheval_id": "2872283",
+      "score_non_calibre": 0.18749
+    },
+    {
       "numero": 4,
       "nom": "NEW CHAPTER",
       "cheval_id": "2864796",
-      "score_non_calibre": 0.18641
+      "score_non_calibre": 0.17075
     },
     {
       "numero": 5,
       "nom": "NEW FRIEND",
       "cheval_id": "2885581",
-      "score_non_calibre": 0.1724
+      "score_non_calibre": 0.16618
     },
     {
       "numero": 6,

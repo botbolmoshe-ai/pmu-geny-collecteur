@@ -1,10 +1,10 @@
 {
   "date": "2026-12-24",
   "course": "R1C8",
-  "calcul_utc": "2026-12-22T14:16:49.022517+00:00",
+  "calcul_utc": "2026-12-22T16:32:05.771414+00:00",
   "depart": "2026-12-24T16:25:00+01:00",
-  "donnees_observees_utc": "2026-12-22T14:16:45.028683+00:00",
-  "avis_observes_utc": "2026-12-22T14:16:45.292821+00:00",
+  "donnees_observees_utc": "2026-12-22T16:32:00.952095+00:00",
+  "avis_observes_utc": "2026-12-22T16:32:01.213642+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -104,21 +104,21 @@
     "saison_taux_podiums"
   ],
   "couverture_variables": {
-    "courses_30j": 12,
-    "courses_60j": 12,
-    "courses_120j": 12,
+    "courses_30j": 13,
+    "courses_60j": 13,
+    "courses_120j": 13,
     "podiums_30j": 9,
     "podiums_120j": 12,
-    "victoires_120j": 12,
-    "disqualifications_120j": 12,
+    "victoires_120j": 13,
+    "disqualifications_120j": 13,
     "score_forme": 12,
     "forme_30j": 9,
     "forme_ancien": 12,
-    "jours_repos": 12,
+    "jours_repos": 13,
     "distance_m": 13,
-    "distance_ecart_m": 12,
-    "aptitude_hippodrome": 11,
-    "taux_podium_distance": 12,
+    "distance_ecart_m": 13,
+    "aptitude_hippodrome": 12,
+    "taux_podium_distance": 13,
     "nb_partants": 13,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -139,9 +139,9 @@
     "discipline_montee": 13,
     "forme_pmu_discipline": 13,
     "forme_geny_comparable": 11,
-    "forme_ferrure_neutre": 12,
-    "forme_ferrure_moderee": 12,
-    "forme_ferrure_actuelle": 12,
+    "forme_ferrure_neutre": 13,
+    "forme_ferrure_moderee": 13,
+    "forme_ferrure_actuelle": 13,
     "chrono_comparable_mediane_sec_km": 4,
     "chrono_comparable_nb_sorties": 4,
     "tandem_podium_lisse": 3,
@@ -155,24 +155,24 @@
     "forme_geny_meme_depart": 0,
     "sorties_geny_meme_depart": 0,
     "recul_depart_m": 13,
-    "est_crack": 12,
-    "est_haut_potentiel": 12,
-    "sorties_geny_comparables_120j": 12,
-    "ferrures_historiques_comparees": 12,
+    "est_crack": 13,
+    "est_haut_potentiel": 13,
+    "sorties_geny_comparables_120j": 13,
+    "ferrures_historiques_comparees": 13,
     "duo_sorties": 7,
     "duo_victoires_pct": 7,
     "duo_podiums_pct": 7,
-    "parcours_sorties": 9,
-    "parcours_victoires_pct": 9,
-    "parcours_podiums_pct": 9,
+    "parcours_sorties": 10,
+    "parcours_victoires_pct": 10,
+    "parcours_podiums_pct": 10,
     "objectif_course_annonce": 0,
     "course_transition_annoncee": 0,
     "preparation_longue_attestee": 0,
     "confrontations_classees": 0,
     "adversaires_devances": 0,
     "confrontations_gagnees_pct": 0,
-    "avis_pmu_editorial_top3": 0,
-    "avis_pmu_score_texte": 0,
+    "avis_pmu_editorial_top3": 13,
+    "avis_pmu_score_texte": 6,
     "avis_geny_favori": 0,
     "avis_geny_opposant": 0,
     "avis_geny_outsider": 0,
@@ -186,16 +186,16 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 12,
-    "carriere_victoires": 12,
-    "carriere_podiums": 12,
-    "saison_sorties": 12,
-    "saison_taux_victoires": 12,
-    "saison_taux_podiums": 12
+    "carriere_sorties": 13,
+    "carriere_victoires": 13,
+    "carriere_podiums": 13,
+    "saison_sorties": 13,
+    "saison_taux_victoires": 13,
+    "saison_taux_podiums": 13
   },
   "couverture_signaux": {
     "PMU": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 13,
       "observations_apprentissage": {
         "avis_pmu_editorial_top3": 259,
         "avis_pmu_score_texte": 145,
@@ -226,7 +226,7 @@
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 12,
+      "partants_renseignes": 13,
       "observations_apprentissage": {
         "carriere_sorties": 258,
         "carriere_victoires": 258,
@@ -234,7 +234,7 @@
       }
     },
     "Forme depuis janvier": {
-      "partants_renseignes": 12,
+      "partants_renseignes": 13,
       "observations_apprentissage": {
         "saison_sorties": 246,
         "saison_taux_victoires": 246,
@@ -355,6 +355,8 @@
         "marge_plafond_gains_eur": 9335.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 13,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0,
         "duo_sorties": 6,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.0,
@@ -469,7 +471,8 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 6775.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 12
+        "rang_gains_lot": 12,
+        "avis_pmu_editorial_top3": 0
       }
     },
     {
@@ -573,6 +576,7 @@
         "marge_plafond_gains_eur": 5335.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 11,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 7,
         "duo_victoires_pct": 0.14285714285714285,
         "duo_podiums_pct": 0.14285714285714285,
@@ -689,6 +693,7 @@
         "marge_plafond_gains_eur": 5195.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 10,
+        "avis_pmu_editorial_top3": 0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.0
@@ -789,7 +794,9 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 5125.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 9
+        "rang_gains_lot": 9,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0
       }
     },
     {
@@ -888,6 +895,8 @@
         "marge_plafond_gains_eur": 4475.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 8,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0,
         "duo_sorties": 2,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 1.0,
@@ -1002,6 +1011,8 @@
         "marge_plafond_gains_eur": 3825.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 7,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0,
         "duo_sorties": 3,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.3333333333333333,
@@ -1120,6 +1131,8 @@
         "marge_plafond_gains_eur": 2740.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 6,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": -0.12,
         "parcours_sorties": 2,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.0
@@ -1222,6 +1235,7 @@
         "marge_plafond_gains_eur": 1680.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 5,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 3,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.6666666666666666,
@@ -1342,6 +1356,8 @@
         "marge_plafond_gains_eur": 1195.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 4,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0,
         "duo_sorties": 5,
         "duo_victoires_pct": 0.2,
         "duo_podiums_pct": 0.2,
@@ -1463,6 +1479,7 @@
         "marge_plafond_gains_eur": 955.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 3,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 4,
         "duo_victoires_pct": 0.5,
         "duo_podiums_pct": 0.5,
@@ -1583,6 +1600,7 @@
         "marge_plafond_gains_eur": 850.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 2,
+        "avis_pmu_editorial_top3": 0,
         "parcours_sorties": 2,
         "parcours_victoires_pct": 0.5,
         "parcours_podiums_pct": 0.5
@@ -1590,9 +1608,11 @@
     },
     {
       "numero": 13,
-      "cheval_id": "",
+      "cheval_id": "2811412",
       "nom": "LUTIN DE BAFFAIS",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "disqualifications_documentees": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -1603,11 +1623,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2811412-lutin-de-baffais",
+      "historique_extrait_utc": "2026-12-22T14:40:27.541682+00:00",
       "intervenants_pmu": {
         "driver_score": "RLAMY",
         "entraineur_score": "CLTHOMAIN"
@@ -1615,24 +1635,31 @@
       "driver_pmu_libelle": "R. LAMY",
       "score_direct_pmu": 6.98,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 0,
+        "courses_120j": 0,
         "podiums_30j": null,
         "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
         "score_forme": null,
         "forme_30j": null,
         "forme_ancien": null,
-        "jours_repos": null,
+        "jours_repos": 168,
         "distance_m": 2700.0,
         "discipline_montee": 0,
         "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.33333,
+        "taux_podium_distance": 0.46154,
         "nb_partants": 13.0,
+        "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 21,
+        "carriere_victoires": 4,
+        "carriere_podiums": 10,
+        "saison_sorties": 6,
+        "saison_taux_victoires": 0.0,
+        "saison_taux_podiums": 0.5,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.1794871794871795,
@@ -1650,7 +1677,14 @@
         "ferrure_pa": 1.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.8368,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 1.7297,
+        "ferrures_historiques_comparees": 6,
+        "forme_ferrure_moderee": 1.7432,
+        "forme_ferrure_actuelle": 1.7553,
+        "aptitude_hippodrome_normalisee": 0.3333333333333333,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1667,7 +1701,11 @@
         "piste_pmu_mixte": 0,
         "marge_plafond_gains_eur": 40.0,
         "effectif_partants_releve": 13,
-        "rang_gains_lot": 1
+        "rang_gains_lot": 1,
+        "avis_pmu_editorial_top3": 0,
+        "parcours_sorties": 1,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0
       }
     }
   ],
@@ -1687,19 +1725,19 @@
       "numero": 7,
       "nom": "L'AMOUR D'ETANG",
       "cheval_id": "2808832",
-      "score_non_calibre": 0.52945
+      "score_non_calibre": 0.70977
     },
     {
       "numero": 5,
       "nom": "LASCAUX",
       "cheval_id": "2810856",
-      "score_non_calibre": 0.4987
+      "score_non_calibre": 0.57436
     },
     {
-      "numero": 13,
-      "nom": "LUTIN DE BAFFAIS",
-      "cheval_id": "",
-      "score_non_calibre": 0.23707
+      "numero": 8,
+      "nom": "LOVE ACTUALLY",
+      "cheval_id": "2818162",
+      "score_non_calibre": 0.37804
     }
   ],
   "classement_complet": [
@@ -1707,25 +1745,19 @@
       "numero": 7,
       "nom": "L'AMOUR D'ETANG",
       "cheval_id": "2808832",
-      "score_non_calibre": 0.52945
+      "score_non_calibre": 0.70977
     },
     {
       "numero": 5,
       "nom": "LASCAUX",
       "cheval_id": "2810856",
-      "score_non_calibre": 0.4987
-    },
-    {
-      "numero": 13,
-      "nom": "LUTIN DE BAFFAIS",
-      "cheval_id": "",
-      "score_non_calibre": 0.23707
+      "score_non_calibre": 0.57436
     },
     {
       "numero": 8,
       "nom": "LOVE ACTUALLY",
       "cheval_id": "2818162",
-      "score_non_calibre": 0.23217
+      "score_non_calibre": 0.37804
     },
     {
       "numero": 11,
@@ -1756,6 +1788,12 @@
       "nom": "LEXINGTON DANICA",
       "cheval_id": "2802845",
       "score_non_calibre": 0.17415
+    },
+    {
+      "numero": 13,
+      "nom": "LUTIN DE BAFFAIS",
+      "cheval_id": "2811412",
+      "score_non_calibre": 0.12457
     },
     {
       "numero": 2,

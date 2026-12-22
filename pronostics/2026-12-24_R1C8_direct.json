@@ -3,8 +3,8 @@
   "course": "R1C8",
   "depart": "2026-12-24T16:25:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-22T14:16:45.028683+00:00",
-  "avis_observes_utc": "2026-12-22T14:16:45.292821+00:00",
+  "donnees_observees_utc": "2026-12-22T16:32:00.952095+00:00",
+  "avis_observes_utc": "2026-12-22T16:32:01.213642+00:00",
   "version_moteur": "direct-v34-secours-pmu",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -14,13 +14,17 @@
     {
       "numero": 5,
       "nom": "LASCAUX",
-      "score_direct": 3.6117,
+      "score_direct": 3.6617,
       "score_direct_sans_avis": 3.6117,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 5.0,
@@ -38,13 +42,17 @@
     {
       "numero": 7,
       "nom": "L'AMOUR D'ETANG",
-      "score_direct": 2.1629,
+      "score_direct": 2.2129,
       "score_direct_sans_avis": 2.1629,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.8,
@@ -88,7 +96,9 @@
       "score_direct": 2.1231,
       "score_direct_sans_avis": 2.1231,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -135,7 +145,9 @@
       "score_direct": 2.0658,
       "score_direct_sans_avis": 2.0658,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -205,26 +217,26 @@
     {
       "numero": 13,
       "nom": "LUTIN DE BAFFAIS",
-      "score_direct": 1.8368,
-      "score_direct_sans_avis": 1.8368,
+      "score_direct": 1.7797,
+      "score_direct_sans_avis": 1.7797,
       "avis_direct": {
         "sources": [],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
       },
-      "source_forme": "PMU_MUSIQUE_SEULE",
+      "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.8368,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
+      "forme_geny_direct": 1.7553,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
+      "historique_exploitable": 6,
+      "distance_proche": 6,
+      "comparabilite_moyenne": 0.483,
+      "ferrures_historiques_comparees": 6,
       "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
+      "identifiant_historique": "2811412"
     },
     {
       "numero": 11,
@@ -327,13 +339,24 @@
     {
       "numero": 8,
       "nom": "LOVE ACTUALLY",
-      "score_direct": 1.5927,
+      "score_direct": 1.4727,
       "score_direct_sans_avis": 1.5927,
       "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {
+          "faute": {
+            "favorable": [],
+            "defavorable": [
+              "PMU"
+            ]
+          }
+        },
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": -0.12
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.8659,
@@ -451,7 +474,9 @@
       "score_direct": 0.5584,
       "score_direct_sans_avis": 0.5584,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -499,13 +524,17 @@
     {
       "numero": 5,
       "nom": "LASCAUX",
-      "score_direct": 3.6117,
+      "score_direct": 3.6617,
       "score_direct_sans_avis": 3.6117,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 5.0,
@@ -523,13 +552,17 @@
     {
       "numero": 7,
       "nom": "L'AMOUR D'ETANG",
-      "score_direct": 2.1629,
+      "score_direct": 2.2129,
       "score_direct_sans_avis": 2.1629,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.8,
@@ -573,7 +606,9 @@
       "score_direct": 2.1231,
       "score_direct_sans_avis": 2.1231,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -630,7 +665,7 @@
       "gains_carriere_euros": 75665.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:45.028683+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:32:00.952095+00:00",
       "sorties_verifiees": 28,
       "sorties_observees": 28,
       "fenetre_crack_jours": 1095,
@@ -646,7 +681,7 @@
       "historique_extrait_utc": "2026-11-28T20:13:38.805494+00:00",
       "source_historique": "https://www.geny.com/cheval/2804266-ludo-paroyo",
       "identifiant_historique": "2804266",
-      "calcul_utc": "2026-12-22T14:16:46.401505+00:00"
+      "calcul_utc": "2026-12-22T16:32:02.638972+00:00"
     },
     "2": {
       "nom": "LEADER ATOUT",
@@ -660,7 +695,7 @@
       "gains_carriere_euros": 78225.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:45.028683+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:32:00.952095+00:00",
       "sorties_verifiees": 25,
       "sorties_observees": 25,
       "fenetre_crack_jours": 1095,
@@ -676,7 +711,7 @@
       "historique_extrait_utc": "2026-11-28T19:49:45.221807+00:00",
       "source_historique": "https://www.geny.com/cheval/2798557-leader-atout",
       "identifiant_historique": "2798557",
-      "calcul_utc": "2026-12-22T14:16:46.401505+00:00"
+      "calcul_utc": "2026-12-22T16:32:02.638972+00:00"
     },
     "3": {
       "nom": "LOBBY MESLOIS",
@@ -690,7 +725,7 @@
       "gains_carriere_euros": 79665.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:45.028683+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:32:00.952095+00:00",
       "sorties_verifiees": 19,
       "sorties_observees": 19,
       "fenetre_crack_jours": 1095,
@@ -706,7 +741,7 @@
       "historique_extrait_utc": "2026-12-08T06:30:43.448219+00:00",
       "source_historique": "https://www.geny.com/cheval/2783473-lobby-meslois",
       "identifiant_historique": "2783473",
-      "calcul_utc": "2026-12-22T14:16:46.401505+00:00"
+      "calcul_utc": "2026-12-22T16:32:02.638972+00:00"
     },
     "4": {
       "nom": "LOYAL FRIEND",
@@ -720,7 +755,7 @@
       "gains_carriere_euros": 79805.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:45.028683+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:32:00.952095+00:00",
       "sorties_verifiees": 29,
       "sorties_observees": 29,
       "fenetre_crack_jours": 1095,
@@ -736,7 +771,7 @@
       "historique_extrait_utc": "2026-12-16T06:23:53.796926+00:00",
       "source_historique": "https://www.geny.com/cheval/2801861-loyal-friend",
       "identifiant_historique": "2801861",
-      "calcul_utc": "2026-12-22T14:16:46.401505+00:00"
+      "calcul_utc": "2026-12-22T16:32:02.638972+00:00"
     },
     "5": {
       "nom": "LASCAUX",
@@ -750,7 +785,7 @@
       "gains_carriere_euros": 79875.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:45.028683+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:32:00.952095+00:00",
       "sorties_verifiees": 8,
       "sorties_observees": 8,
       "fenetre_crack_jours": 1095,
@@ -766,7 +801,7 @@
       "historique_extrait_utc": "2026-12-22T13:50:45.691058+00:00",
       "source_historique": "https://www.geny.com/cheval/2810856-lascaux",
       "identifiant_historique": "2810856",
-      "calcul_utc": "2026-12-22T14:16:46.401505+00:00"
+      "calcul_utc": "2026-12-22T16:32:02.638972+00:00"
     },
     "6": {
       "nom": "LOIC D'AVEL",
@@ -780,7 +815,7 @@
       "gains_carriere_euros": 80525.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:45.028683+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:32:00.952095+00:00",
       "sorties_verifiees": 23,
       "sorties_observees": 23,
       "fenetre_crack_jours": 1095,
@@ -796,7 +831,7 @@
       "historique_extrait_utc": "2026-12-04T04:03:39.276405+00:00",
       "source_historique": "https://www.geny.com/cheval/2808002-loic-d-avel",
       "identifiant_historique": "2808002",
-      "calcul_utc": "2026-12-22T14:16:46.401505+00:00"
+      "calcul_utc": "2026-12-22T16:32:02.638972+00:00"
     },
     "7": {
       "nom": "L'AMOUR D'ETANG",
@@ -810,7 +845,7 @@
       "gains_carriere_euros": 81175.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:45.028683+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:32:00.952095+00:00",
       "sorties_verifiees": 17,
       "sorties_observees": 17,
       "fenetre_crack_jours": 1095,
@@ -826,7 +861,7 @@
       "historique_extrait_utc": "2026-11-20T05:06:09.576086+00:00",
       "source_historique": "https://www.geny.com/cheval/2808832-l-amour-d-etang/course/1699159",
       "identifiant_historique": "2808832",
-      "calcul_utc": "2026-12-22T14:16:46.401505+00:00"
+      "calcul_utc": "2026-12-22T16:32:02.638972+00:00"
     },
     "8": {
       "nom": "LOVE ACTUALLY",
@@ -840,7 +875,7 @@
       "gains_carriere_euros": 82260.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:45.028683+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:32:00.952095+00:00",
       "sorties_verifiees": 28,
       "sorties_observees": 28,
       "fenetre_crack_jours": 1095,
@@ -856,7 +891,7 @@
       "historique_extrait_utc": "2026-11-20T05:07:42.156025+00:00",
       "source_historique": "https://www.geny.com/cheval/2818162-love-actually/course/1699159",
       "identifiant_historique": "2818162",
-      "calcul_utc": "2026-12-22T14:16:46.401505+00:00"
+      "calcul_utc": "2026-12-22T16:32:02.638972+00:00"
     },
     "9": {
       "nom": "LAKOS DE BERLES",
@@ -870,7 +905,7 @@
       "gains_carriere_euros": 83320.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:45.028683+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:32:00.952095+00:00",
       "sorties_verifiees": 29,
       "sorties_observees": 29,
       "fenetre_crack_jours": 1095,
@@ -886,7 +921,7 @@
       "historique_extrait_utc": "2026-11-28T20:12:18.650153+00:00",
       "source_historique": "https://www.geny.com/cheval/2806886-lakos-de-berles",
       "identifiant_historique": "2806886",
-      "calcul_utc": "2026-12-22T14:16:46.401505+00:00"
+      "calcul_utc": "2026-12-22T16:32:02.638972+00:00"
     },
     "10": {
       "nom": "LEXINGTON DANICA",
@@ -900,7 +935,7 @@
       "gains_carriere_euros": 83805.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:45.028683+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:32:00.952095+00:00",
       "sorties_verifiees": 27,
       "sorties_observees": 27,
       "fenetre_crack_jours": 1095,
@@ -916,7 +951,7 @@
       "historique_extrait_utc": "2026-12-08T06:31:39.877815+00:00",
       "source_historique": "https://www.geny.com/cheval/2802845-lexington-danica",
       "identifiant_historique": "2802845",
-      "calcul_utc": "2026-12-22T14:16:46.401505+00:00"
+      "calcul_utc": "2026-12-22T16:32:02.638972+00:00"
     },
     "11": {
       "nom": "L'AMOUR",
@@ -930,7 +965,7 @@
       "gains_carriere_euros": 84045.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:45.028683+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:32:00.952095+00:00",
       "sorties_verifiees": 14,
       "sorties_observees": 14,
       "fenetre_crack_jours": 1095,
@@ -946,7 +981,7 @@
       "historique_extrait_utc": "2026-12-16T06:24:51.176117+00:00",
       "source_historique": "https://www.geny.com/cheval/2813982-l-amour",
       "identifiant_historique": "2813982",
-      "calcul_utc": "2026-12-22T14:16:46.401505+00:00"
+      "calcul_utc": "2026-12-22T16:32:02.638972+00:00"
     },
     "12": {
       "nom": "LOOPING MIL",
@@ -960,7 +995,7 @@
       "gains_carriere_euros": 84150.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:45.028683+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:32:00.952095+00:00",
       "sorties_verifiees": 45,
       "sorties_observees": 45,
       "fenetre_crack_jours": 1095,
@@ -976,26 +1011,37 @@
       "historique_extrait_utc": "2026-11-28T19:54:04.900201+00:00",
       "source_historique": "https://www.geny.com/cheval/2794271-looping-mil",
       "identifiant_historique": "2794271",
-      "calcul_utc": "2026-12-22T14:16:46.401505+00:00"
+      "calcul_utc": "2026-12-22T16:32:02.638972+00:00"
     },
     "13": {
       "nom": "LUTIN DE BAFFAIS",
       "statut": "",
-      "est_crack": null,
-      "est_haut_potentiel": null,
+      "est_crack": false,
+      "est_haut_potentiel": false,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": "Historique pré-départ vérifié indisponible",
-      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
+      "motif_crack": null,
+      "motif_haut_potentiel": null,
       "gains_carriere_euros": 84960.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:45.028683+00:00",
-      "sorties_verifiees": 0,
-      "sorties_observees": 0,
+      "calcule_sur_releve_utc": "2026-12-22T16:32:00.952095+00:00",
+      "sorties_verifiees": 21,
+      "sorties_observees": 21,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-22T14:16:46.401505+00:00"
+      "jours_depuis_derniere_sortie": 168,
+      "rentree_apres_pause": true,
+      "performeur_regulier": false,
+      "specialiste_grands_rendez_vous": false,
+      "bilan_regularite": "2 victoires, 7 podiums / 15 sorties interprétables (730 j)",
+      "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
+      "bilan_disqualifications": "6/21 sorties documentées (1095 j)",
+      "profondeur_observee_jours": 928,
+      "historique_extrait_utc": "2026-12-22T14:40:27.541682+00:00",
+      "source_historique": "https://www.geny.com/cheval/2811412-lutin-de-baffais",
+      "identifiant_historique": "2811412",
+      "calcul_utc": "2026-12-22T16:32:02.638972+00:00"
     }
   },
   "candidat_geny": {
@@ -1029,16 +1075,16 @@
   },
   "couverture_sources": {
     "avis_direct": {
-      "PMU": 0,
+      "PMU": 6,
       "Geny": 0,
       "ZEturf": 0
     },
     "pmu_musique": 13,
-    "geny_historique": 12,
-    "pmu_seul": 1,
+    "geny_historique": 13,
+    "pmu_seul": 0,
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-22T14:16:46.401505+00:00",
+  "calcul_utc": "2026-12-22T16:32:02.638972+00:00",
   "premier_calcul_utc": "2026-12-22T12:02:36.272644+00:00"
 }

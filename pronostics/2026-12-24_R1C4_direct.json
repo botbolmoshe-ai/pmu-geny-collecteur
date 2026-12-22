@@ -3,8 +3,8 @@
   "course": "R1C4",
   "depart": "2026-12-24T13:58:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-22T14:16:27.788023+00:00",
-  "avis_observes_utc": "2026-12-22T14:16:28.014929+00:00",
+  "donnees_observees_utc": "2026-12-22T16:31:40.442659+00:00",
+  "avis_observes_utc": "2026-12-22T16:31:40.698189+00:00",
   "version_moteur": "direct-v34-secours-pmu",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -87,13 +87,17 @@
     {
       "numero": 7,
       "nom": "NIGHT SESSION",
-      "score_direct": 1.7613,
+      "score_direct": 1.8113,
       "score_direct_sans_avis": 1.7613,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.5579,
@@ -137,7 +141,9 @@
       "score_direct": 1.7005,
       "score_direct_sans_avis": 1.7005,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -183,13 +189,17 @@
     {
       "numero": 11,
       "nom": "NEW GRASS",
-      "score_direct": 1.6405,
+      "score_direct": 1.6905,
       "score_direct_sans_avis": 1.6405,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.4268,
@@ -210,7 +220,9 @@
       "score_direct": 1.572,
       "score_direct_sans_avis": 1.572,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -377,7 +389,9 @@
       "score_direct": 1.1562,
       "score_direct_sans_avis": 1.1562,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -403,46 +417,19 @@
       }
     },
     {
-      "numero": 3,
-      "nom": "NEFERTITI",
-      "score_direct": 1.0151,
-      "score_direct_sans_avis": 1.0151,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 0.4211,
-      "forme_geny_direct": 1.2697,
-      "poids_geny_direct": 0.7,
-      "qualite_score": "CONTEXTE_DOCUMENTE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 10,
-      "distance_proche": 8,
-      "comparabilite_moyenne": 0.4814,
-      "ferrures_historiques_comparees": 10,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2878238",
-      "record_parcours": {
-        "chrono_record_sec_km": 75.9,
-        "chrono_record_nb_sorties": 2,
-        "chrono_record_age_jours": 224,
-        "chrono_parcours_recent_sec_km": 76.1,
-        "chrono_parcours_recent_nb_sorties": 2
-      }
-    },
-    {
       "numero": 10,
       "nom": "NUSCH NOVA",
-      "score_direct": 0.9871,
+      "score_direct": 1.0371,
       "score_direct_sans_avis": 0.9871,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 0.5,
@@ -478,6 +465,37 @@
         "sorties_parcours": 0,
         "podiums_parcours": 0,
         "capture_historique_utc": "2026-12-16T06:13:25.194313+00:00"
+      }
+    },
+    {
+      "numero": 3,
+      "nom": "NEFERTITI",
+      "score_direct": 1.0151,
+      "score_direct_sans_avis": 1.0151,
+      "avis_direct": {
+        "sources": [],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 0.4211,
+      "forme_geny_direct": 1.2697,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 10,
+      "distance_proche": 8,
+      "comparabilite_moyenne": 0.4814,
+      "ferrures_historiques_comparees": 10,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2878238",
+      "record_parcours": {
+        "chrono_record_sec_km": 75.9,
+        "chrono_record_nb_sorties": 2,
+        "chrono_record_age_jours": 224,
+        "chrono_parcours_recent_sec_km": 76.1,
+        "chrono_parcours_recent_nb_sorties": 2
       }
     },
     {
@@ -582,13 +600,17 @@
     {
       "numero": 7,
       "nom": "NIGHT SESSION",
-      "score_direct": 1.7613,
+      "score_direct": 1.8113,
       "score_direct_sans_avis": 1.7613,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.5579,
@@ -642,7 +664,7 @@
       "gains_carriere_euros": 20205.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:27.788023+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:31:40.442659+00:00",
       "sorties_verifiees": 6,
       "sorties_observees": 6,
       "fenetre_crack_jours": 1095,
@@ -658,7 +680,7 @@
       "historique_extrait_utc": "2026-12-04T18:46:49.665684+00:00",
       "source_historique": "https://www.geny.com/cheval/2882557-nonne-d-erable",
       "identifiant_historique": "2882557",
-      "calcul_utc": "2026-12-22T14:16:29.071888+00:00"
+      "calcul_utc": "2026-12-22T16:31:42.183281+00:00"
     },
     "2": {
       "nom": "NOLLY WOOD",
@@ -672,7 +694,7 @@
       "gains_carriere_euros": 20990.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:27.788023+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:31:40.442659+00:00",
       "sorties_verifiees": 12,
       "sorties_observees": 12,
       "fenetre_crack_jours": 1095,
@@ -688,7 +710,7 @@
       "historique_extrait_utc": "2026-12-22T13:45:01.254677+00:00",
       "source_historique": "https://www.geny.com/cheval/2879119-nolly-wood",
       "identifiant_historique": "2879119",
-      "calcul_utc": "2026-12-22T14:16:29.071888+00:00"
+      "calcul_utc": "2026-12-22T16:31:42.183281+00:00"
     },
     "3": {
       "nom": "NEFERTITI",
@@ -702,7 +724,7 @@
       "gains_carriere_euros": 27495.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:27.788023+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:31:40.442659+00:00",
       "sorties_verifiees": 10,
       "sorties_observees": 10,
       "fenetre_crack_jours": 1095,
@@ -718,7 +740,7 @@
       "historique_extrait_utc": "2026-12-22T13:44:36.756491+00:00",
       "source_historique": "https://www.geny.com/cheval/2878238-nefertiti",
       "identifiant_historique": "2878238",
-      "calcul_utc": "2026-12-22T14:16:29.071888+00:00"
+      "calcul_utc": "2026-12-22T16:31:42.183281+00:00"
     },
     "4": {
       "nom": "NICE HEIDY SANTA",
@@ -732,7 +754,7 @@
       "gains_carriere_euros": 30235.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:27.788023+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:31:40.442659+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -748,7 +770,7 @@
       "historique_extrait_utc": "2026-12-04T07:08:55.050607+00:00",
       "source_historique": "https://www.geny.com/cheval/2884886-nice-heidy-santa",
       "identifiant_historique": "2884886",
-      "calcul_utc": "2026-12-22T14:16:29.071888+00:00"
+      "calcul_utc": "2026-12-22T16:31:42.183281+00:00"
     },
     "5": {
       "nom": "NAIADE DE LA NADE",
@@ -762,7 +784,7 @@
       "gains_carriere_euros": 30530.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:27.788023+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:31:40.442659+00:00",
       "sorties_verifiees": 12,
       "sorties_observees": 12,
       "fenetre_crack_jours": 1095,
@@ -778,7 +800,7 @@
       "historique_extrait_utc": "2026-12-16T06:19:09.292576+00:00",
       "source_historique": "https://www.geny.com/cheval/2874982-naiade-de-la-nade",
       "identifiant_historique": "2874982",
-      "calcul_utc": "2026-12-22T14:16:29.071888+00:00"
+      "calcul_utc": "2026-12-22T16:31:42.183281+00:00"
     },
     "6": {
       "nom": "NEWZIRA JOSSELYN",
@@ -792,7 +814,7 @@
       "gains_carriere_euros": 30700.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:27.788023+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:31:40.442659+00:00",
       "sorties_verifiees": 11,
       "sorties_observees": 11,
       "fenetre_crack_jours": 1095,
@@ -808,7 +830,7 @@
       "historique_extrait_utc": "2026-12-04T07:08:26.324878+00:00",
       "source_historique": "https://www.geny.com/cheval/2854289-newzira-josselyn",
       "identifiant_historique": "2854289",
-      "calcul_utc": "2026-12-22T14:16:29.071888+00:00"
+      "calcul_utc": "2026-12-22T16:31:42.183281+00:00"
     },
     "7": {
       "nom": "NIGHT SESSION",
@@ -822,7 +844,7 @@
       "gains_carriere_euros": 31740.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:27.788023+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:31:40.442659+00:00",
       "sorties_verifiees": 7,
       "sorties_observees": 7,
       "fenetre_crack_jours": 1095,
@@ -838,7 +860,7 @@
       "historique_extrait_utc": "2026-12-04T19:39:45.200492+00:00",
       "source_historique": "https://www.geny.com/cheval/2898109-night-session",
       "identifiant_historique": "2898109",
-      "calcul_utc": "2026-12-22T14:16:29.071888+00:00"
+      "calcul_utc": "2026-12-22T16:31:42.183281+00:00"
     },
     "8": {
       "nom": "NOORDZEE",
@@ -852,7 +874,7 @@
       "gains_carriere_euros": 33720.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:27.788023+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:31:40.442659+00:00",
       "sorties_verifiees": 11,
       "sorties_observees": 11,
       "fenetre_crack_jours": 1095,
@@ -868,7 +890,7 @@
       "historique_extrait_utc": "2026-12-04T19:39:16.755406+00:00",
       "source_historique": "https://www.geny.com/cheval/2890437-noordzee",
       "identifiant_historique": "2890437",
-      "calcul_utc": "2026-12-22T14:16:29.071888+00:00"
+      "calcul_utc": "2026-12-22T16:31:42.183281+00:00"
     },
     "9": {
       "nom": "NOBLESKA",
@@ -882,7 +904,7 @@
       "gains_carriere_euros": 34045.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:27.788023+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:31:40.442659+00:00",
       "sorties_verifiees": 8,
       "sorties_observees": 8,
       "fenetre_crack_jours": 1095,
@@ -898,7 +920,7 @@
       "historique_extrait_utc": "2026-12-03T05:27:23.645123+00:00",
       "source_historique": "https://www.geny.com/cheval/2882257-nobleska",
       "identifiant_historique": "2882257",
-      "calcul_utc": "2026-12-22T14:16:29.071888+00:00"
+      "calcul_utc": "2026-12-22T16:31:42.183281+00:00"
     },
     "10": {
       "nom": "NUSCH NOVA",
@@ -912,7 +934,7 @@
       "gains_carriere_euros": 36680.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:27.788023+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:31:40.442659+00:00",
       "sorties_verifiees": 16,
       "sorties_observees": 16,
       "fenetre_crack_jours": 1095,
@@ -928,7 +950,7 @@
       "historique_extrait_utc": "2026-12-16T06:13:25.194313+00:00",
       "source_historique": "https://www.geny.com/cheval/2862378-nusch-nova",
       "identifiant_historique": "2862378",
-      "calcul_utc": "2026-12-22T14:16:29.071888+00:00"
+      "calcul_utc": "2026-12-22T16:31:42.183281+00:00"
     },
     "11": {
       "nom": "NEW GRASS",
@@ -942,7 +964,7 @@
       "gains_carriere_euros": 37665.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:27.788023+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:31:40.442659+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -958,7 +980,7 @@
       "historique_extrait_utc": "2026-12-16T06:19:37.840361+00:00",
       "source_historique": "https://www.geny.com/cheval/2883979-new-grass",
       "identifiant_historique": "2883979",
-      "calcul_utc": "2026-12-22T14:16:29.071888+00:00"
+      "calcul_utc": "2026-12-22T16:31:42.183281+00:00"
     },
     "12": {
       "nom": "NINA DU COJEUL",
@@ -972,7 +994,7 @@
       "gains_carriere_euros": 37670.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:27.788023+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:31:40.442659+00:00",
       "sorties_verifiees": 14,
       "sorties_observees": 14,
       "fenetre_crack_jours": 1095,
@@ -988,7 +1010,7 @@
       "historique_extrait_utc": "2026-12-22T13:44:12.368793+00:00",
       "source_historique": "https://www.geny.com/cheval/2872302-nina-du-cojeul",
       "identifiant_historique": "2872302",
-      "calcul_utc": "2026-12-22T14:16:29.071888+00:00"
+      "calcul_utc": "2026-12-22T16:31:42.183281+00:00"
     },
     "13": {
       "nom": "NIKITA DES ARRIS",
@@ -1002,7 +1024,7 @@
       "gains_carriere_euros": 39890.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-22T14:16:27.788023+00:00",
+      "calcule_sur_releve_utc": "2026-12-22T16:31:40.442659+00:00",
       "sorties_verifiees": 10,
       "sorties_observees": 10,
       "fenetre_crack_jours": 1095,
@@ -1018,7 +1040,7 @@
       "historique_extrait_utc": "2026-11-30T03:45:52.095870+00:00",
       "source_historique": "https://www.geny.com/cheval/2864805-nikita-des-arris",
       "identifiant_historique": "2864805",
-      "calcul_utc": "2026-12-22T14:16:29.071888+00:00"
+      "calcul_utc": "2026-12-22T16:31:42.183281+00:00"
     }
   },
   "candidat_geny": {
@@ -1052,7 +1074,7 @@
   },
   "couverture_sources": {
     "avis_direct": {
-      "PMU": 0,
+      "PMU": 6,
       "Geny": 0,
       "ZEturf": 0
     },
@@ -1062,6 +1084,6 @@
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-22T14:16:29.071888+00:00",
+  "calcul_utc": "2026-12-22T16:31:42.183281+00:00",
   "premier_calcul_utc": "2026-12-22T12:02:09.744065+00:00"
 }
