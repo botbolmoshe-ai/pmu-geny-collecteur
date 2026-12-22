@@ -1,10 +1,10 @@
 {
   "date": "2026-12-24",
   "course": "R1C3",
-  "calcul_utc": "2026-12-22T12:02:07.454145+00:00",
+  "calcul_utc": "2026-12-22T14:16:27.255723+00:00",
   "depart": "2026-12-24T13:23:00+01:00",
-  "donnees_observees_utc": "2026-12-22T12:02:01.138862+00:00",
-  "avis_observes_utc": "2026-12-22T12:02:01.481433+00:00",
+  "donnees_observees_utc": "2026-12-22T14:16:23.283597+00:00",
+  "avis_observes_utc": "2026-12-22T14:16:23.568301+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -104,21 +104,21 @@
     "saison_taux_podiums"
   ],
   "couverture_variables": {
-    "courses_30j": 11,
-    "courses_60j": 11,
-    "courses_120j": 11,
+    "courses_30j": 13,
+    "courses_60j": 13,
+    "courses_120j": 13,
     "podiums_30j": 4,
-    "podiums_120j": 6,
-    "victoires_120j": 11,
-    "disqualifications_120j": 11,
-    "score_forme": 6,
+    "podiums_120j": 7,
+    "victoires_120j": 13,
+    "disqualifications_120j": 13,
+    "score_forme": 7,
     "forme_30j": 4,
-    "forme_ancien": 6,
-    "jours_repos": 9,
+    "forme_ancien": 7,
+    "jours_repos": 10,
     "distance_m": 13,
-    "distance_ecart_m": 9,
+    "distance_ecart_m": 10,
     "aptitude_hippodrome": 8,
-    "taux_podium_distance": 8,
+    "taux_podium_distance": 9,
     "nb_partants": 13,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -138,10 +138,10 @@
     "ferrure_pp": 13,
     "discipline_montee": 13,
     "forme_pmu_discipline": 10,
-    "forme_geny_comparable": 6,
-    "forme_ferrure_neutre": 9,
-    "forme_ferrure_moderee": 9,
-    "forme_ferrure_actuelle": 9,
+    "forme_geny_comparable": 7,
+    "forme_ferrure_neutre": 10,
+    "forme_ferrure_moderee": 10,
+    "forme_ferrure_actuelle": 10,
     "chrono_comparable_mediane_sec_km": 1,
     "chrono_comparable_nb_sorties": 1,
     "tandem_podium_lisse": 4,
@@ -157,8 +157,8 @@
     "recul_depart_m": 13,
     "est_crack": 0,
     "est_haut_potentiel": 0,
-    "sorties_geny_comparables_120j": 11,
-    "ferrures_historiques_comparees": 9,
+    "sorties_geny_comparables_120j": 13,
+    "ferrures_historiques_comparees": 10,
     "duo_sorties": 3,
     "duo_victoires_pct": 3,
     "duo_podiums_pct": 3,
@@ -186,12 +186,12 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 11,
-    "carriere_victoires": 11,
-    "carriere_podiums": 11,
-    "saison_sorties": 9,
-    "saison_taux_victoires": 9,
-    "saison_taux_podiums": 9
+    "carriere_sorties": 13,
+    "carriere_victoires": 13,
+    "carriere_podiums": 13,
+    "saison_sorties": 10,
+    "saison_taux_victoires": 10,
+    "saison_taux_podiums": 10
   },
   "couverture_signaux": {
     "PMU": {
@@ -226,7 +226,7 @@
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 11,
+      "partants_renseignes": 13,
       "observations_apprentissage": {
         "carriere_sorties": 258,
         "carriere_victoires": 258,
@@ -234,7 +234,7 @@
       }
     },
     "Forme depuis janvier": {
-      "partants_renseignes": 9,
+      "partants_renseignes": 10,
       "observations_apprentissage": {
         "saison_sorties": 246,
         "saison_taux_victoires": 246,
@@ -451,9 +451,12 @@
     },
     {
       "numero": 3,
-      "cheval_id": "",
+      "cheval_id": "2899324",
       "nom": "NEW WAY FOR CLARA",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "disqualifications_documentees": "INEXISTANT",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -466,11 +469,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2899324-new-way-for-clara",
+      "historique_extrait_utc": "2026-12-22T13:43:48.025435+00:00",
       "intervenants_pmu": {
         "driver_score": "JMAILLARD",
         "entraineur_score": "STEENTGREGORYTHOREL"
@@ -478,13 +481,13 @@
       "driver_pmu_libelle": "J. MAILLARD",
       "score_direct_pmu": 5.58,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 0,
+        "courses_120j": 0,
         "podiums_30j": null,
         "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
         "score_forme": null,
         "forme_30j": null,
         "forme_ancien": null,
@@ -496,6 +499,10 @@
         "aptitude_hippodrome": null,
         "taux_podium_distance": null,
         "nb_partants": 13.0,
+        "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 2,
+        "carriere_victoires": 0,
+        "carriere_podiums": 2,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.125,
@@ -940,9 +947,11 @@
     },
     {
       "numero": 8,
-      "cheval_id": "",
+      "cheval_id": "2890186",
       "nom": "NECTAR DU LEARD",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -955,11 +964,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2890186-nectar-du-leard",
+      "historique_extrait_utc": "2026-12-22T13:43:23.380640+00:00",
       "intervenants_pmu": {
         "driver_score": "MDURVILLE",
         "entraineur_score": "NATHANBOISRAME"
@@ -967,24 +976,31 @@
       "driver_pmu_libelle": "M. DURVILLE",
       "score_direct_pmu": 9.6,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 1,
+        "courses_120j": 1,
         "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
+        "podiums_120j": 1.0,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
+        "score_forme": 2.5,
         "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "forme_ancien": 2.5,
+        "jours_repos": 32,
         "distance_m": 2850.0,
         "discipline_montee": 1,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
+        "forme_geny_comparable": 2.5,
+        "distance_ecart_m": 0.0,
         "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "taux_podium_distance": 1.0,
         "nb_partants": 13.0,
+        "sorties_geny_comparables_120j": 1,
+        "carriere_sorties": 4,
+        "carriere_victoires": 0,
+        "carriere_podiums": 4,
+        "saison_sorties": 4,
+        "saison_taux_victoires": 0.0,
+        "saison_taux_podiums": 1.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.3684210526315789,
@@ -1003,6 +1019,11 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 2.9268,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 2.4953,
+        "ferrures_historiques_comparees": 4,
+        "forme_ferrure_moderee": 2.4952,
+        "forme_ferrure_actuelle": 2.4951,
+        "disqualifications_120j_documentees": 0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1554,16 +1575,16 @@
   },
   "top3": [
     {
-      "numero": 8,
-      "nom": "NECTAR DU LEARD",
-      "cheval_id": "",
-      "score_non_calibre": 0.4349
-    },
-    {
       "numero": 7,
       "nom": "NIRVANA DE VANDEL",
       "cheval_id": "2884779",
       "score_non_calibre": 0.35265
+    },
+    {
+      "numero": 8,
+      "nom": "NECTAR DU LEARD",
+      "cheval_id": "2890186",
+      "score_non_calibre": 0.3035
     },
     {
       "numero": 5,
@@ -1574,16 +1595,16 @@
   ],
   "classement_complet": [
     {
-      "numero": 8,
-      "nom": "NECTAR DU LEARD",
-      "cheval_id": "",
-      "score_non_calibre": 0.4349
-    },
-    {
       "numero": 7,
       "nom": "NIRVANA DE VANDEL",
       "cheval_id": "2884779",
       "score_non_calibre": 0.35265
+    },
+    {
+      "numero": 8,
+      "nom": "NECTAR DU LEARD",
+      "cheval_id": "2890186",
+      "score_non_calibre": 0.3035
     },
     {
       "numero": 5,
@@ -1624,7 +1645,7 @@
     {
       "numero": 3,
       "nom": "NEW WAY FOR CLARA",
-      "cheval_id": "",
+      "cheval_id": "2899324",
       "score_non_calibre": 0.18804
     },
     {

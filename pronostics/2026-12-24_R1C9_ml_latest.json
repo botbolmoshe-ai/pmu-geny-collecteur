@@ -1,10 +1,10 @@
 {
   "date": "2026-12-24",
   "course": "R1C9",
-  "calcul_utc": "2026-12-22T12:02:46.831227+00:00",
+  "calcul_utc": "2026-12-22T14:16:53.334815+00:00",
   "depart": "2026-12-24T17:02:00+01:00",
-  "donnees_observees_utc": "2026-12-22T12:02:40.584989+00:00",
-  "avis_observes_utc": "2026-12-22T12:02:40.777291+00:00",
+  "donnees_observees_utc": "2026-12-22T14:16:49.294153+00:00",
+  "avis_observes_utc": "2026-12-22T14:16:49.646986+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -104,19 +104,19 @@
     "saison_taux_podiums"
   ],
   "couverture_variables": {
-    "courses_30j": 11,
-    "courses_60j": 11,
-    "courses_120j": 11,
-    "podiums_30j": 10,
-    "podiums_120j": 11,
-    "victoires_120j": 11,
-    "disqualifications_120j": 11,
-    "score_forme": 11,
-    "forme_30j": 10,
-    "forme_ancien": 11,
-    "jours_repos": 11,
+    "courses_30j": 12,
+    "courses_60j": 12,
+    "courses_120j": 12,
+    "podiums_30j": 11,
+    "podiums_120j": 12,
+    "victoires_120j": 12,
+    "disqualifications_120j": 12,
+    "score_forme": 12,
+    "forme_30j": 11,
+    "forme_ancien": 12,
+    "jours_repos": 12,
     "distance_m": 13,
-    "distance_ecart_m": 11,
+    "distance_ecart_m": 12,
     "aptitude_hippodrome": 11,
     "taux_podium_distance": 11,
     "nb_partants": 13,
@@ -139,9 +139,9 @@
     "discipline_montee": 13,
     "forme_pmu_discipline": 13,
     "forme_geny_comparable": 11,
-    "forme_ferrure_neutre": 11,
-    "forme_ferrure_moderee": 11,
-    "forme_ferrure_actuelle": 11,
+    "forme_ferrure_neutre": 12,
+    "forme_ferrure_moderee": 12,
+    "forme_ferrure_actuelle": 12,
     "chrono_comparable_mediane_sec_km": 7,
     "chrono_comparable_nb_sorties": 7,
     "tandem_podium_lisse": 4,
@@ -155,10 +155,10 @@
     "forme_geny_meme_depart": 0,
     "sorties_geny_meme_depart": 0,
     "recul_depart_m": 13,
-    "est_crack": 10,
-    "est_haut_potentiel": 10,
-    "sorties_geny_comparables_120j": 11,
-    "ferrures_historiques_comparees": 11,
+    "est_crack": 11,
+    "est_haut_potentiel": 11,
+    "sorties_geny_comparables_120j": 12,
+    "ferrures_historiques_comparees": 12,
     "duo_sorties": 7,
     "duo_victoires_pct": 7,
     "duo_podiums_pct": 7,
@@ -186,12 +186,12 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 11,
-    "carriere_victoires": 11,
-    "carriere_podiums": 11,
-    "saison_sorties": 11,
-    "saison_taux_victoires": 11,
-    "saison_taux_podiums": 11
+    "carriere_sorties": 12,
+    "carriere_victoires": 12,
+    "carriere_podiums": 12,
+    "saison_sorties": 12,
+    "saison_taux_victoires": 12,
+    "saison_taux_podiums": 12
   },
   "couverture_signaux": {
     "PMU": {
@@ -226,7 +226,7 @@
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 11,
+      "partants_renseignes": 12,
       "observations_apprentissage": {
         "carriere_sorties": 258,
         "carriere_victoires": 258,
@@ -234,7 +234,7 @@
       }
     },
     "Forme depuis janvier": {
-      "partants_renseignes": 11,
+      "partants_renseignes": 12,
       "observations_apprentissage": {
         "saison_sorties": 246,
         "saison_taux_victoires": 246,
@@ -469,9 +469,11 @@
     },
     {
       "numero": 3,
-      "cheval_id": "",
+      "cheval_id": "2763854",
       "nom": "NIKKI LANE",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -482,11 +484,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2763854-nikki-lane",
+      "historique_extrait_utc": "2026-12-22T13:51:59.799254+00:00",
       "intervenants_pmu": {
         "driver_score": "FNIVARD",
         "entraineur_score": "JUNTERSTEINER"
@@ -494,24 +496,31 @@
       "driver_pmu_libelle": "F. NIVARD",
       "score_direct_pmu": 10.48,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
-        "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
-        "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "courses_30j": 1,
+        "courses_60j": 2,
+        "courses_120j": 6,
+        "podiums_30j": 1.0,
+        "podiums_120j": 0.66667,
+        "victoires_120j": 1,
+        "disqualifications_120j": 0,
+        "score_forme": 2.41667,
+        "forme_30j": 2.5,
+        "forme_ancien": 2.4,
+        "jours_repos": 19,
         "distance_m": 2700.0,
         "discipline_montee": 0,
         "forme_geny_comparable": null,
-        "distance_ecart_m": null,
+        "distance_ecart_m": 540.0,
         "aptitude_hippodrome": null,
         "taux_podium_distance": null,
         "nb_partants": 13.0,
+        "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 54,
+        "carriere_victoires": 12,
+        "carriere_podiums": 28,
+        "saison_sorties": 19,
+        "saison_taux_victoires": 0.2631578947368421,
+        "saison_taux_podiums": 0.5263157894736842,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.13157894736842105,
@@ -529,7 +538,14 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 2.7579,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 2.2117,
+        "ferrures_historiques_comparees": 19,
+        "forme_ferrure_moderee": 2.1906,
+        "forme_ferrure_actuelle": 2.1709,
+        "disqualifications_120j_documentees": 0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1688,16 +1704,16 @@
       "score_non_calibre": 0.43876
     },
     {
-      "numero": 3,
-      "nom": "NIKKI LANE",
-      "cheval_id": "",
-      "score_non_calibre": 0.33885
-    },
-    {
       "numero": 2,
       "nom": "ELEONORA GRIF",
       "cheval_id": "2743186",
       "score_non_calibre": 0.3373
+    },
+    {
+      "numero": 6,
+      "nom": "KALISKANA",
+      "cheval_id": "2781613",
+      "score_non_calibre": 0.28364
     }
   ],
   "classement_complet": [
@@ -1706,12 +1722,6 @@
       "nom": "KASSYA",
       "cheval_id": "2755700",
       "score_non_calibre": 0.43876
-    },
-    {
-      "numero": 3,
-      "nom": "NIKKI LANE",
-      "cheval_id": "",
-      "score_non_calibre": 0.33885
     },
     {
       "numero": 2,
@@ -1754,6 +1764,12 @@
       "nom": "IROISE DE MADKER",
       "cheval_id": "2711027",
       "score_non_calibre": 0.13037
+    },
+    {
+      "numero": 3,
+      "nom": "NIKKI LANE",
+      "cheval_id": "2763854",
+      "score_non_calibre": 0.12929
     },
     {
       "numero": 8,
