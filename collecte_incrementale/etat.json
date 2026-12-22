@@ -92453,7 +92453,7 @@
       "nombre_performances": 24,
       "nombre_annonce_geny": 24,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2807359",
         "nom": "LEGENDE DE NILREM",
@@ -92511,7 +92511,7 @@
       "couverture_derniere_sortie_pmu": "",
       "lecture_incidents_v2": true,
       "dernier_echec_collecte": {
-        "utc": "2026-12-22T12:42:10.838905+00:00",
+        "utc": "2026-12-22T13:53:14.242871+00:00",
         "statut": "ACCES_REFUSE_403",
         "motifs": [
           "ACCES_REFUSE_403"
@@ -92520,10 +92520,10 @@
         "identite_verifiee": false,
         "nombre_annonce_geny": null,
         "nombre_extrait": null,
-        "diagnostic": "resultats/incremental/2807359/1797943329721923463/resultat.json",
+        "diagnostic": "resultats/incremental/2807359/1797947592822323269/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1703306/partants-pronostics"
       },
-      "prochain_essai_utc": "2026-12-22T13:12:10.838905+00:00"
+      "prochain_essai_utc": "2026-12-22T14:23:14.242871+00:00"
     },
     "2807579": {
       "nom": "LADY DE MAI",
@@ -287768,7 +287768,7 @@
     }
   },
   "passage_utc": "2026-12-22T13:35:59.470669+00:00",
-  "maj_utc": "2026-12-22T13:53:09.128437+00:00",
+  "maj_utc": "2026-12-22T13:53:14.451052+00:00",
   "bilan": {
     "chevaux_suivis": 6968,
     "tentatives_collecte": 33,
@@ -288429,7 +288429,7 @@
   "sync_kpi_utc": "2026-12-22T13:11:53.177935+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-22T13:35:59.470669+00:00",
-    "controle_utc": "2026-12-22T13:53:09.128437+00:00",
+    "controle_utc": "2026-12-22T13:53:14.451052+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 23,
     "premiere_carriere_validee_secondes": 62.09,
@@ -288437,19 +288437,20 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 33,
+    "requetes_http_geny": 35,
     "requetes_geny_par_ressource": {
-      "document": 33
+      "document": 34,
+      "script": 1
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 630.03,
-    "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 23.06,
-    "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 80.42,
+    "intervalle_inter_chevaux_secondes": 60,
+    "duree_acces_geny_secondes": 24.48,
+    "refus_sans_validation": 1,
+    "carrieres_validees_par_heure_cycle": 80.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -288457,7 +288458,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 0,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-22T14:13:14.242741+00:00",
     "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -288858,5 +288859,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-22T14:13:14.242741+00:00"
 }
