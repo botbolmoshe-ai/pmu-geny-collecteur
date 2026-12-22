@@ -7151,7 +7151,7 @@
         "url_geny": "https://www.geny.com/cheval/2662933-heroic-des-bosc",
         "course": "1706313"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2662933",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-04T14:27:54.276508+00:00",
@@ -7159,7 +7159,7 @@
       "prochaine_verification_utc": "2026-12-05T14:27:54.276508+00:00",
       "nombre_performances": 51,
       "nombre_annonce_geny": 51,
-      "erreur": "PermissionError: ACCES_REFUSE_403",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-08",
       "sync_details": {
@@ -7186,20 +7186,21 @@
       "sync_utc": "2026-12-04T14:43:06.394868+00:00",
       "derniere_course_officielle_utc": "2026-12-04T20:51:00+00:00",
       "format_structure_geny": false,
-      "prochain_essai_utc": "2026-12-22T13:39:07.068980+00:00",
       "dernier_echec_collecte": {
-        "utc": "2026-12-22T13:09:07.068980+00:00",
-        "statut": "ACCES_REFUSE_403",
+        "utc": "2026-12-22T15:10:41.305184+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
         "motifs": [
-          "ACCES_REFUSE_403"
+          "NB_COURSES_DIFFERENT:51/52"
         ],
-        "erreur": "ACCES_REFUSE_403",
-        "identite_verifiee": false,
-        "nombre_annonce_geny": null,
-        "nombre_extrait": null,
-        "diagnostic": "resultats/incremental/2662933/1797944944799173206/resultat.json",
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 52,
+        "nombre_extrait": 51,
+        "diagnostic": "resultats/incremental/2662933/1797952239740795317/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
         "course_url_essayee": "https://www.geny.com/course/1702514/partants-pronostics"
-      }
+      },
+      "lecture_incidents_v2": true
     },
     "2662934": {
       "nom": "HOLD UP DES VENTES",
@@ -288407,13 +288408,13 @@
     }
   },
   "passage_utc": "2026-12-22T15:06:09.783773+00:00",
-  "maj_utc": "2026-12-22T15:10:36.047702+00:00",
+  "maj_utc": "2026-12-22T15:10:41.344998+00:00",
   "bilan": {
     "chevaux_suivis": 6969,
     "tentatives_collecte": 4,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 4,
+    "captures_incompletes_rejetees": 5,
     "collectes_rejetees": 4,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5371
@@ -288903,22 +288904,22 @@
   "sync_kpi_utc": "2026-12-22T14:44:28.459390+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-22T15:06:09.783773+00:00",
-    "controle_utc": "2026-12-22T15:10:36.047702+00:00",
+    "controle_utc": "2026-12-22T15:10:41.344998+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
-    "captures_incompletes_rejetees": 4,
+    "captures_incompletes_rejetees": 5,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 4,
+    "requetes_http_geny": 5,
     "requetes_geny_par_ressource": {
-      "document": 4
+      "document": 5
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 210.91,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 4.63,
+    "duree_acces_geny_secondes": 6.19,
     "refus_sans_validation": 1,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
