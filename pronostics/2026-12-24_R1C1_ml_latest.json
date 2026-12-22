@@ -1,17 +1,17 @@
 {
   "date": "2026-12-24",
   "course": "R1C1",
-  "calcul_utc": "2026-12-22T16:31:29.963767+00:00",
+  "calcul_utc": "2026-12-22T18:46:20.454720+00:00",
   "depart": "2026-12-24T12:11:00+01:00",
-  "donnees_observees_utc": "2026-12-22T16:31:24.016131+00:00",
-  "avis_observes_utc": "2026-12-22T16:31:24.292224+00:00",
-  "modele": "gradient_boosting",
+  "donnees_observees_utc": "2026-12-22T18:46:14.196607+00:00",
+  "avis_observes_utc": "2026-12-22T18:46:14.467736+00:00",
+  "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-20T17:42:14.609520+00:00",
-  "dernier_label_entrainement_utc": "2026-12-20T17:40:38.510705+00:00",
-  "empreinte_modele": "0f235af14b5c85511256c96c2675eb0e2f41244ad206faf0a30a7137369c7930",
+  "entrainement_utc": "2026-12-22T17:32:01.186613+00:00",
+  "dernier_label_entrainement_utc": "2026-12-22T17:30:36.523978+00:00",
+  "empreinte_modele": "50e1eef05e36c2e283f47f53b11405d616639d72629ba8f3aa61287c0728dacb",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -197,8 +197,8 @@
     "PMU": {
       "partants_renseignes": 16,
       "observations_apprentissage": {
-        "avis_pmu_editorial_top3": 259,
-        "avis_pmu_score_texte": 145,
+        "avis_pmu_editorial_top3": 363,
+        "avis_pmu_score_texte": 204,
         "avis_pmu_structure": 0
       }
     },
@@ -217,38 +217,38 @@
     "ZEturf": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "zeturf_commentaire_parcours": 0,
-        "zeturf_commentaire_faute": 0,
-        "zeturf_commentaire_engagement": 0,
-        "zeturf_ecurie_parcours": 0,
-        "zeturf_ecurie_faute": 0,
-        "zeturf_ecurie_engagement": 0
+        "zeturf_commentaire_parcours": 22,
+        "zeturf_commentaire_faute": 22,
+        "zeturf_commentaire_engagement": 22,
+        "zeturf_ecurie_parcours": 2,
+        "zeturf_ecurie_faute": 2,
+        "zeturf_ecurie_engagement": 2
       }
     },
     "Palmarès carrière": {
       "partants_renseignes": 15,
       "observations_apprentissage": {
-        "carriere_sorties": 258,
-        "carriere_victoires": 258,
-        "carriere_podiums": 258
+        "carriere_sorties": 361,
+        "carriere_victoires": 361,
+        "carriere_podiums": 361
       }
     },
     "Forme depuis janvier": {
       "partants_renseignes": 11,
       "observations_apprentissage": {
-        "saison_sorties": 246,
-        "saison_taux_victoires": 246,
-        "saison_taux_podiums": 246
+        "saison_sorties": 347,
+        "saison_taux_victoires": 347,
+        "saison_taux_podiums": 347
       }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 5,
       "observations_apprentissage": {
-        "tandem_courses": 284,
-        "tandem_podium_lisse": 284,
-        "duo_sorties": 193,
-        "duo_victoires_pct": 193,
-        "duo_podiums_pct": 193
+        "tandem_courses": 324,
+        "tandem_podium_lisse": 324,
+        "duo_sorties": 236,
+        "duo_victoires_pct": 236,
+        "duo_podiums_pct": 236
       }
     }
   },
@@ -1121,7 +1121,7 @@
         "saison_taux_podiums": 0.8571428571428571,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.2857142857142857,
+        "driver_score": 0.26666666666666666,
         "entraineur_score": null,
         "pmu_score_direct": 10.44,
         "age_ans": 7.0,
@@ -1220,7 +1220,7 @@
         "carriere_podiums": 32,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3,
+        "driver_score": 0.36363636363636365,
         "entraineur_score": null,
         "pmu_score_direct": 1.6,
         "age_ans": 10.0,
@@ -1897,120 +1897,120 @@
   },
   "top3": [
     {
-      "numero": 12,
-      "nom": "JUST A COUET",
-      "cheval_id": "2741771",
-      "score_non_calibre": 0.39426
-    },
-    {
-      "numero": 4,
-      "nom": "JESOLO",
-      "cheval_id": "2706333",
-      "score_non_calibre": 0.35275
-    },
-    {
-      "numero": 11,
-      "nom": "JOBALASKO BLEU",
-      "cheval_id": "2724802",
-      "score_non_calibre": 0.34581
-    }
-  ],
-  "classement_complet": [
-    {
-      "numero": 12,
-      "nom": "JUST A COUET",
-      "cheval_id": "2741771",
-      "score_non_calibre": 0.39426
-    },
-    {
-      "numero": 4,
-      "nom": "JESOLO",
-      "cheval_id": "2706333",
-      "score_non_calibre": 0.35275
-    },
-    {
-      "numero": 11,
-      "nom": "JOBALASKO BLEU",
-      "cheval_id": "2724802",
-      "score_non_calibre": 0.34581
+      "numero": 7,
+      "nom": "IMPERIALE MIVENCE",
+      "cheval_id": "",
+      "score_non_calibre": 0.68719
     },
     {
       "numero": 13,
       "nom": "JAGUAR DJOB",
       "cheval_id": "2727466",
-      "score_non_calibre": 0.34067
+      "score_non_calibre": 0.67447
     },
     {
-      "numero": 3,
-      "nom": "HEROIC DES BOSC",
-      "cheval_id": "2662933",
-      "score_non_calibre": 0.26908
-    },
-    {
-      "numero": 9,
-      "nom": "JILANZA DU MOULIN",
-      "cheval_id": "2747438",
-      "score_non_calibre": 0.26726
-    },
-    {
-      "numero": 8,
-      "nom": "HAVRE DE PAIX",
-      "cheval_id": "2659617",
-      "score_non_calibre": 0.22338
-    },
+      "numero": 12,
+      "nom": "JUST A COUET",
+      "cheval_id": "2741771",
+      "score_non_calibre": 0.64562
+    }
+  ],
+  "classement_complet": [
     {
       "numero": 7,
       "nom": "IMPERIALE MIVENCE",
       "cheval_id": "",
-      "score_non_calibre": 0.19704
+      "score_non_calibre": 0.68719
     },
     {
-      "numero": 5,
-      "nom": "IBIZA DE CONNEE",
-      "cheval_id": "2717024",
-      "score_non_calibre": 0.18174
+      "numero": 13,
+      "nom": "JAGUAR DJOB",
+      "cheval_id": "2727466",
+      "score_non_calibre": 0.67447
+    },
+    {
+      "numero": 12,
+      "nom": "JUST A COUET",
+      "cheval_id": "2741771",
+      "score_non_calibre": 0.64562
+    },
+    {
+      "numero": 4,
+      "nom": "JESOLO",
+      "cheval_id": "2706333",
+      "score_non_calibre": 0.61704
+    },
+    {
+      "numero": 11,
+      "nom": "JOBALASKO BLEU",
+      "cheval_id": "2724802",
+      "score_non_calibre": 0.59494
     },
     {
       "numero": 14,
       "nom": "HURLEVENT",
       "cheval_id": "2627010",
-      "score_non_calibre": 0.14593
-    },
-    {
-      "numero": 2,
-      "nom": "JOISO POKER PRO",
-      "cheval_id": "2710894",
-      "score_non_calibre": 0.14357
+      "score_non_calibre": 0.25136
     },
     {
       "numero": 16,
       "nom": "IGOR DU PARC",
       "cheval_id": "2707852",
-      "score_non_calibre": 0.12168
+      "score_non_calibre": 0.22791
     },
     {
-      "numero": 10,
-      "nom": "GENERAL DE CONNEE",
-      "cheval_id": "2565984",
-      "score_non_calibre": 0.1034
+      "numero": 3,
+      "nom": "HEROIC DES BOSC",
+      "cheval_id": "2662933",
+      "score_non_calibre": 0.22723
+    },
+    {
+      "numero": 9,
+      "nom": "JILANZA DU MOULIN",
+      "cheval_id": "2747438",
+      "score_non_calibre": 0.21857
+    },
+    {
+      "numero": 5,
+      "nom": "IBIZA DE CONNEE",
+      "cheval_id": "2717024",
+      "score_non_calibre": 0.19135
     },
     {
       "numero": 15,
       "nom": "IENISSE DE BARBRAY",
       "cheval_id": "2718746",
-      "score_non_calibre": 0.10143
+      "score_non_calibre": 0.17399
+    },
+    {
+      "numero": 10,
+      "nom": "GENERAL DE CONNEE",
+      "cheval_id": "2565984",
+      "score_non_calibre": 0.13996
     },
     {
       "numero": 6,
       "nom": "IAGO ROSE",
       "cheval_id": "2729915",
-      "score_non_calibre": 0.09931
+      "score_non_calibre": 0.13452
+    },
+    {
+      "numero": 8,
+      "nom": "HAVRE DE PAIX",
+      "cheval_id": "2659617",
+      "score_non_calibre": 0.1145
+    },
+    {
+      "numero": 2,
+      "nom": "JOISO POKER PRO",
+      "cheval_id": "2710894",
+      "score_non_calibre": 0.10533
     },
     {
       "numero": 1,
       "nom": "IDEAL DE DOMPIERRE",
       "cheval_id": "2707178",
-      "score_non_calibre": 0.04253
+      "score_non_calibre": 0.102
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
