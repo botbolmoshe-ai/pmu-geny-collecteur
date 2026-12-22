@@ -287,7 +287,14 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
                 if not eligible(c, capture):
                     continue
                 avis = avis_geny.extraire_course_structuree(
-                    page, course_id=course_id, jour=jour, hippodrome=c['hippodrome']) or {}
+                    page, course_id=course_id, jour=jour, hippodrome=c['hippodrome'])
+                if avis is None:
+                    print('AVIS_GENY_COURSE_STRUCTURE_NON_RECONNUE', engagement, flush=True)
+                elif not avis:
+                    print('AVIS_GENY_COURSE_SANS_PRONOSTIC_INTERPRETABLE', engagement, flush=True)
+                else:
+                    print('AVIS_GENY_COURSE_PARTANTS_INTERPRETES', engagement, len(avis), flush=True)
+                avis = avis or {}
                 n = 0
                 for _, _, _, cle, _, num, partant, lien, _, _ in groupe:
                     cheval, champs = avis.get(num, ({}, {}))
@@ -328,11 +335,20 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
         valeurs = avis_geny.extraire_fiche_structuree(
             html, identifiant=fiche['id'], course_id=fiche['course'], jour=jour,
             hippodrome=c['hippodrome'], numero=numero, nom=p['nom'])
+        structure = valeurs is not None
+        contexte = dict(jour=jour, code=c['code'], hippodrome=c['hippodrome'],
+                        numero=numero, nom=p['nom'])
+        if structure:
+            valeurs = avis_geny.completer_cartouche(html, valeurs, **contexte)
+        else:
+            # La route nominative a déjà été établie par le répertoire.
+            # Comme la collecte historique, autoriser le cartouche du même
+            # document uniquement si date, course, piste et cheval concordent.
+            cartouche = avis_geny.extraire(html, **contexte)
+            if cartouche:
+                valeurs = cartouche
         if valeurs is not None:
-            valeurs = avis_geny.completer_cartouche(
-                html, valeurs, jour=jour, code=c['code'], hippodrome=c['hippodrome'],
-                numero=numero, nom=p['nom'])
-            avis_geny.enregistrer(cache, engagement, numero, p, valeurs, url, fin, structure=True)
+            avis_geny.enregistrer(cache, engagement, numero, p, valeurs, url, fin, structure=structure)
         connus[key].update(champ for champ, texte in (valeurs or {}).items() if texte)
         essais[key] = dict(termine=all(champ in connus[key] for champ in avis_geny.COLONNES),
                            reprise=(fin + timedelta(hours=1)).isoformat())

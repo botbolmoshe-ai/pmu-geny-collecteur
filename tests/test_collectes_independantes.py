@@ -127,6 +127,23 @@ class Collectes(unittest.TestCase):
         avis.geny(self.cache, [self.course], lambda: self.now, fetch)
         fetch.assert_not_called()
 
+    def test_cartouche_avis_meme_document_sans_structure_ni_requete_supplementaire(self):
+        html = """<h1>1. Exemple</h1><div>
+            <div><div dir="auto">12/12/26</div><div dir="auto">R11C1</div>
+            <div dir="auto">Mauquenchy</div></div>
+            <div><div><div dir="auto">Outsider</div></div>
+            <div><div dir="auto" style="-webkit-line-clamp:3">Commentaire visible.</div></div></div>
+            </div>"""
+        for page, present in [(html.replace('R11C1', 'R11C2'), False), (html, True)]:
+            fetch = Mock(return_value=(page, {'statut': 'OK'}))
+            with patch.object(avis.avis_geny, 'extraire_fiche_structuree', return_value=None):
+                avis.geny(self.cache, [self.course], lambda: self.now, fetch)
+            fetch.assert_called_once_with('cheval/12345-exemple/course/45678')
+            capture = self.cache / avis.avis_geny.DOSSIER / (self.engagement + '_1.json')
+            self.assertEqual(bool(lire(capture).get(avis.avis_geny.COLONNES[1])), present)
+            self.assertNotIn('controle', lire(capture))
+            (self.cache / avis.ETAT).unlink()
+
     def test_avis_collectifs_en_une_requete_et_fiche_seulement_si_identite_non_concordante(self):
         second = dict(id=67890, nom='Second', discipline='TROT', slug='second')
         lien = dict(self.link, id='67890', nom='Second', url_geny='https://www.geny.com/cheval/67890-second')
