@@ -1901,5 +1901,100 @@
       "attente_job_secondes": 23.0,
       "lecture_sheets_utc": "2026-12-21T20:02:04.936162+00:00"
     }
-  }
+  },
+  "verification_vues": {
+    "run": "50976990527",
+    "lecture_utc": "2026-12-22T05:03:02.296164+00:00",
+    "sheets": false,
+    "streamlit": false,
+    "integrite": false
+  },
+  "audits": {
+    "50976990527.1": {
+      "source": "AUTOMATIQUE",
+      "controle_utc": "2026-12-22T05:03:24.839850+00:00"
+    }
+  },
+  "dernier_audit_utc": "2026-12-22T05:03:24.839850+00:00",
+  "preparation_j1": {
+    "date": "2026-12-22",
+    "premiere_publication_utc": "2026-12-21T17:01:49.771233+00:00",
+    "controle_21h": {
+      "date": "2026-12-22",
+      "creneau": "2026-12-21T21:00:00+01:00",
+      "controle_utc": "2026-12-21T20:02:28.198497+00:00",
+      "lecture_sheets_utc": "2026-12-21T20:02:04.936162+00:00",
+      "publication_complete": true,
+      "pret": false,
+      "motifs": {
+        "HISTORIQUE_ABSENT_OU_NON_DATE": 1,
+        "PUBLICATION_HISTORIQUE_EN_ATTENTE": 1,
+        "HISTORIQUE_GENY_NON_COMPLET": 1
+      },
+      "courses_attendues": 8,
+      "partants_attendus": 105,
+      "partants_pmu": 105,
+      "courses_pmu_a_reprendre": [],
+      "historiques": {
+        "partants": 105,
+        "historiques_complets": 104,
+        "sans_historique_complet": 1,
+        "historiques_a_actualiser": 6,
+        "historiques_couverts_par_sortie_pmu_relue": 13
+      },
+      "sheets": {
+        "date": "2026-12-22",
+        "courses_relues": 8,
+        "codes_relus": [
+          "R1C1",
+          "R1C2",
+          "R1C3",
+          "R1C4",
+          "R1C5",
+          "R1C6",
+          "R1C7",
+          "R1C8"
+        ],
+        "partants_relus": 105,
+        "partants_a_relire": [],
+        "partants_en_trop": [],
+        "doublons": [],
+        "historiques_visibles": 104
+      },
+      "streamlit": true,
+      "premiere_publication_utc": "2026-12-21T17:01:49.771233+00:00"
+    }
+  },
+  "date": "2026-12-21",
+  "cloture_utc": "2026-12-22T05:03:24.839850+00:00",
+  "jalons": {
+    "H4": "NON_PROUVE",
+    "H3": "NON_PROUVE",
+    "H2": "NON_PROUVE"
+  },
+  "rapprochements": {},
+  "globaux_certifies": 20,
+  "echecs_observes": {
+    "50872649040.1": {
+      "PUBLICATION_SHEETS_NON_PROUVEE": 1,
+      "ETAPE_PUBLICATION_EN_ECHEC": 1,
+      "ETAPE_CERTIFICATION_EN_ECHEC": 1
+    },
+    "50881994177.1": {
+      "PUBLICATION_SHEETS_NON_PROUVEE": 1,
+      "ETAPE_PUBLICATION_EN_ECHEC": 1,
+      "ETAPE_CERTIFICATION_EN_ECHEC": 1
+    }
+  },
+  "alertes": [
+    "H4_HORS_TOLERANCE_OU_NON_PROUVE",
+    "H3_HORS_TOLERANCE_OU_NON_PROUVE",
+    "H2_HORS_TOLERANCE_OU_NON_PROUVE",
+    "COUVERTURE_PRODUCTION_NON_PROUVEE",
+    "COHERENCE_SHEETS_STREAMLIT_OU_INTEGRITE_NON_PROUVEE"
+  ],
+  "statut": "ECARTS_OU_PREUVES_MANQUANTES",
+  "actions": [
+    "Examiner les étapes et relectures des exécutions signalées. Les absences de preuve restent ouvertes."
+  ]
 }
