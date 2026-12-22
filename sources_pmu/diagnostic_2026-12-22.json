@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "horodatage_utc": "2026-12-22T13:31:37.422136+00:00",
+  "horodatage_utc": "2026-12-22T14:06:02.889100+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/22122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 8,
@@ -484,9 +484,13 @@
       "date": "2026-12-22",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-22T14:30:00+01:00",
-      "statut_pmu": "DEPART_CONFIRME",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        7,
+        6,
+        2
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 35000,
@@ -513,7 +517,7 @@
       "date": "2026-12-22",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-22T15:05:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "DEPART_CONFIRME",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -752,16 +756,20 @@
       "date": "2026-12-22",
       "hippodrome": "HIPPODROME DE PAU",
       "depart": "2026-12-22T14:47:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        16,
+        11,
+        7
+      ]
     },
     {
       "code": "R3C7",
       "date": "2026-12-22",
       "hippodrome": "HIPPODROME DE PAU",
       "depart": "2026-12-22T15:22:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -891,13 +899,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE GRIMAULT",
       "depart": "2026-12-22T14:30:00+01:00",
-      "statut_pmu": "DEPART_CONFIRME",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 9,
       "num_reunion": 1,
       "num_course": 2,
       "distance_m": 2850,
       "discipline": "TROT_MONTE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        7,
+        6,
+        2
+      ],
       "parametres_pmu": {
         "distance": 2850,
         "discipline": "MONTE",
@@ -920,7 +932,7 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE LAGUIOLE",
       "depart": "2026-12-22T15:05:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "DEPART_CONFIRME",
       "nombre_declares": 11,
       "num_reunion": 1,
       "num_course": 3,
@@ -1085,5 +1097,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
