@@ -9,6 +9,33 @@ FIXTURE_403 = Path(__file__).resolve().parent / 'fixtures' / 'diagnostic_geny_40
 
 
 class TestAccesGeny(unittest.TestCase):
+    def test_lecteurs_http_sans_importer_playwright(self):
+        import subprocess
+        import sys
+        script = """
+import builtins
+from pathlib import Path
+from unittest.mock import Mock, patch
+imp = builtins.__import__
+def sans_navigateur(name, *args, **kwargs):
+    if name == 'playwright' or name.startswith('playwright.'):
+        raise AssertionError('Import navigateur inutile pour les avis HTTP')
+    return imp(name, *args, **kwargs)
+builtins.__import__ = sans_navigateur
+from pmu_geny import avis_futurs, geny_public
+from pmu_geny.collecte_geny_v4 import diagnostic_acces
+assert diagnostic_acces(200, 'Trop de requêtes - Geny', '', '') == 'ACCES_LIMITE_429'
+def reponse(args, **kwargs):
+    Path(args[args.index('--output') + 1]).write_text('<title>Fiche publique</title>')
+    return Mock(stdout=b'200', returncode=0)
+with patch.object(geny_public.subprocess, 'run', side_effect=reponse) as appel:
+    html, meta = geny_public.charger('cheval/12345-exemple')
+    assert html and meta['statut'] == 'OK'
+    appel.assert_called_once()
+"""
+        result = subprocess.run([sys.executable, '-c', script], text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_refus_403_et_limitation_429(self):
         raw = FIXTURE_403.read_text(encoding='utf-8')
         self.assertEqual(diagnostic_acces(200, 'Accès refusé - Geny', '403\nAccès refusé', raw), 'ACCES_REFUSE_403')

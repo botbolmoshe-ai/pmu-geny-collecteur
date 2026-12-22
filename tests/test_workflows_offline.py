@@ -113,6 +113,29 @@ class WorkflowSyntaxTests(unittest.TestCase):
                     text=True, env={**os.environ, 'HEURE': heure, 'PASSAGE_COURT': court, 'GITHUB_OUTPUT': '/dev/stdout'})
                 self.assertEqual('active=true' in result, active)
 
+    def test_w01_ne_reinstalle_pas_les_dependances_apres_publication_reussie(self):
+        root = Path(__file__).resolve().parents[1] / '.github/workflows'
+        steps = yaml.safe_load((root / 'pmu-v16.yml').read_text())['jobs']['traiter-course']['steps']
+        script = next(s['run'] for s in steps if s.get('name') == 'Actualiser la supervision pmu-data')
+        for statut in ('success', 'failure', 'skipped'):
+            result = subprocess.check_output(
+                ['bash', '-e', '-c', 'python() { echo "$*"; }\n' + script],
+                env={**os.environ, 'PUBLICATION_SHEETS': statut}, text=True)
+            self.assertEqual('pip install' in result, statut != 'success')
+            self.assertIn('pmu_geny.sync_google_sheets', result)
+
+    def test_horodatages_github_omis_seulement_pour_bilan(self):
+        root = Path(__file__).resolve().parents[1] / '.github/workflows'
+        steps = yaml.safe_load((root / 'pmu-v16.yml').read_text())['jobs']['traiter-course']['steps']
+        script = next(s['run'] for s in steps if s.get('name') == 'Enregistrer la rétrospective technique')
+        mock = 'timeout() { echo appels_github >&2; }\npython() { echo "$*"; }\n'
+        for mode in ('BILAN', 'GLOBAL', 'JALONS', 'RAPPROCHEMENT', 'PREPARATION_JOUR'):
+            result = subprocess.run(['bash', '-e', '-c', mock + script], text=True,
+                                    env={**os.environ, 'PMU_MODE_EFFECTIF': mode}, capture_output=True)
+            self.assertEqual(result.returncode, 0)
+            self.assertEqual(result.stderr.count('appels_github'), 0 if mode == 'BILAN' else 2)
+            self.assertIn('pmu_geny.retrospective_production', result.stdout)
+
     def test_avis_sur_minuteur_externe(self):
         root = Path(__file__).resolve().parents[1] / '.github/workflows'
         jobs = yaml.safe_load((root / 'pmu-v16.yml').read_text())['jobs']

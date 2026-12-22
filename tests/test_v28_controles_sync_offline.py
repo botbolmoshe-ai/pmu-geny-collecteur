@@ -40,6 +40,19 @@ class ControlesTests(unittest.TestCase):
         with self.assertRaisesRegex(BlocageSynchronisation,'REINSERTION'):
             self.control(old,{'x':old[0]},appends=[['1','TEST','']])
 
+    def test_collision_sportive_indique_les_deux_cles_sans_assouplir_le_blocage(self):
+        champs = dict(identifiant_cheval='12345', date_course_historique='2026-12-10',
+                       hippodrome='Vincennes', discipline='Attelé', distance_m='2700',
+                       classement='4', chrono='1:13.6')
+        old = [{'cle_performance': 'old', **champs},
+               {'cle_performance': 'new', **champs, 'classement': '5'}]
+        with self.assertRaisesRegex(BlocageSynchronisation, 'REINSERTION_MEME_PERFORMANCE'):
+            self.control(old, {'new': {'cle_performance': 'new', **champs}})
+        report = json.loads(self.log.read_text().splitlines()[-1])
+        self.assertEqual(report['ajouts_prevus'], 0)
+        self.assertEqual((report['cle_existante'], report['cle_source']), ('old', 'new'))
+        self.assertEqual(report['identifiant_cheval'], '12345')
+
     def test_lecture_tronquee_detectee_par_le_controle_independant(self):
         old=[{'cle_performance':'visible'}]
         with self.assertRaisesRegex(BlocageSynchronisation,'CONTROLE_INDEPENDANT'):

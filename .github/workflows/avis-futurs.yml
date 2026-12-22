@@ -36,6 +36,7 @@ jobs:
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python -m pip install -q -r requirements.txt
+          # Ces deux lecteurs HTTP ne démarrent aucun navigateur.
+          python -m pip install -q beautifulsoup4==4.14.3
           python -m pmu_geny.persistance_production --restaurer
           python -m pmu_geny.avis_futurs "$SOURCE"
