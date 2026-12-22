@@ -7152,7 +7152,7 @@
         "nationalite_geny": null,
         "nom_pmu": "HEROIC DES BOSC"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2662933",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-04T14:27:54.276508+00:00",
@@ -7160,7 +7160,7 @@
       "prochaine_verification_utc": "2026-12-05T14:27:54.276508+00:00",
       "nombre_performances": 51,
       "nombre_annonce_geny": 51,
-      "erreur": "",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-08",
       "sync_details": {
@@ -7186,7 +7186,21 @@
       },
       "sync_utc": "2026-12-04T14:43:06.394868+00:00",
       "derniere_course_officielle_utc": "2026-12-04T20:51:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "prochain_essai_utc": "2026-12-22T12:41:37.185731+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-22T12:11:37.185731+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "nombre_annonce_geny": null,
+        "nombre_extrait": null,
+        "diagnostic": "resultats/incremental/2662933/1797941495666788250/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702514/partants-pronostics"
+      }
     },
     "2662934": {
       "nom": "HOLD UP DES VENTES",
@@ -287525,7 +287539,7 @@
     }
   },
   "passage_utc": "2026-12-22T12:05:59.156400+00:00",
-  "maj_utc": "2026-12-22T12:11:31.813387+00:00",
+  "maj_utc": "2026-12-22T12:11:37.408352+00:00",
   "bilan": {
     "chevaux_suivis": 6931,
     "tentatives_collecte": 5,
@@ -288225,7 +288239,7 @@
   "sync_kpi_utc": "2026-12-22T11:43:37.748055+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-22T12:05:59.156400+00:00",
-    "controle_utc": "2026-12-22T12:11:31.813387+00:00",
+    "controle_utc": "2026-12-22T12:11:37.408352+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -288233,19 +288247,20 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 5,
+    "requetes_http_geny": 7,
     "requetes_geny_par_ressource": {
-      "document": 5
+      "document": 6,
+      "script": 1
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 261.55,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 5.68,
-    "refus_sans_validation": 5,
+    "duree_acces_geny_secondes": 7.19,
+    "refus_sans_validation": 6,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -288253,7 +288268,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 31,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-22T12:31:37.185568+00:00",
     "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -288654,5 +288669,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-22T12:31:37.185568+00:00"
 }
