@@ -1,0 +1,467 @@
+{
+  "date": "2026-12-24",
+  "course": "R1C4",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NONNE D'ERABLE",
+      "deferre": "PROTEGE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 2020500,
+        "gainsVictoires": 787500,
+        "gainsPlace": 1233000,
+        "gainsAnneeEnCours": 2020500,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NOLLY WOOD",
+      "deferre": "PROTEGE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 2099000,
+        "gainsVictoires": 0,
+        "gainsPlace": 2099000,
+        "gainsAnneeEnCours": 2099000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NEFERTITI",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 2749500,
+        "gainsVictoires": 787500,
+        "gainsPlace": 1962000,
+        "gainsAnneeEnCours": 2749500,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-22T12:02:07.682842+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NONNE D'ERABLE-GOUSSE D'ERABLE-GU D'HERIPRE",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "CL. THOMAIN",
+      "proprietaire": "Ecurie du HARAS D'ERABLE",
+      "ferrure": "PP",
+      "musique_pmu": "2a3a7aDa6a1a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 20205.0,
+      "nom": "NONNE D'ERABLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+        "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+          "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NOLLY WOOD-DOLLY DES CHARMES-HELGAFELL",
+      "driver_jockey": "G. D'HAENENS",
+      "entraineur": "TH. LAMARE",
+      "proprietaire": "P.B. VAN DE POEL BEHEER BV",
+      "ferrure": "P4",
+      "musique_pmu": "6a4a5a3a6a3aDaDa2a4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 20990.0,
+      "nom": "NOLLY WOOD",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+        "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+          "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NEFERTITI-DARMENSITA-READY CASH",
+      "driver_jockey": "M. PEAN",
+      "entraineur": "W. BIGEON",
+      "proprietaire": "Ecurie Jean-Pierre BARJON",
+      "musique_pmu": "0a0a8a3a7a2a6a4a1a4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 27495.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+          "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+        }
+      },
+      "nom": "NEFERTITI",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+        "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NICE HEIDY SANTA-DEESSE DU BOUILLON-PRODIGIOUS",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "A. MARION",
+      "proprietaire": "Ecurie SANTAMARIA",
+      "ferrure": "PA",
+      "musique_pmu": "7a4a2a1aDm6a1aDaDaDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 30235.0,
+      "nom": "NICE HEIDY SANTA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+        "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+          "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NAIADE DE LA NADE-GOELANDE-GOSPEL PAT",
+      "driver_jockey": "L. JUBLOT",
+      "entraineur": "M. DABOUIS",
+      "proprietaire": "X. BOUCHET",
+      "musique_pmu": "0mDa4a6a7m2mGm4a3a3a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 30530.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+          "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+        }
+      },
+      "nom": "NAIADE DE LA NADE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+        "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NEWZIRA JOSSELYN-CEZIA JOSSELYN-HELGAFELL",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "CH.A. MARY",
+      "proprietaire": "S. BAPTENDIER",
+      "musique_pmu": "DaDa7a1a(25)6aDaDa1aDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 30700.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+          "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+        }
+      },
+      "nom": "NEWZIRA JOSSELYN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+        "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NIGHT SESSION-HEVE DE LA NOE-CHARLY DU NOYER",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "W. BIGEON",
+      "proprietaire": "Ecurie William BIGEON",
+      "ferrure": "P4",
+      "musique_pmu": "Da0a1a3a5a3aDa1a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 31740.0,
+      "nom": "NIGHT SESSION",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+        "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+          "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NOORDZEE-DIFA GIRL-READY CASH",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "PH. ALLAIRE",
+      "proprietaire": "PH. ALLAIRE",
+      "ferrure": "PP",
+      "musique_pmu": "DaDa6aDa6a1aDaDa4a2a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 33720.0,
+      "nom": "NOORDZEE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+        "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+          "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NOBLESKA-ARIANE D'URZY-BOCCADOR DE SIMM",
+      "driver_jockey": "TH. LAMARE",
+      "entraineur": "TH. LAMARE",
+      "proprietaire": "P.B. VAN DE POEL BEHEER BV",
+      "ferrure": "PA",
+      "musique_pmu": "9a7a3a2a2a1a4aDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 34045.0,
+      "nom": "NOBLESKA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+        "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+          "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NUSCH NOVA-EPHYDIA-ASTOR DE ROZOY",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "Sté. Ent. Grégory THOREL",
+      "proprietaire": "Sté. Ent. Grégory THOREL",
+      "ferrure": "P4",
+      "musique_pmu": "0a8a3aDaDa8a2a6m4a2a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 36680.0,
+      "nom": "NUSCH NOVA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+        "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+          "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NEW GRASS-GREEN GRASS-CARAT WILLIAMS",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "S. GUARATO",
+      "proprietaire": "Ecurie Jean-Pierre MICHOLET",
+      "musique_pmu": "3mDa2aDa3a1aDaDaDa1a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 37665.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+          "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+        }
+      },
+      "nom": "NEW GRASS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+        "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NINA DU COJEUL-REBELLION-BOCCADOR DE SIMM",
+      "driver_jockey": "J.G. VAN EECKHAUTE",
+      "entraineur": "J.G. VAN EECKHAUTE",
+      "proprietaire": "Ecurie du COJEUL",
+      "ferrure": "PA",
+      "musique_pmu": "6aDaDa2a2a7a1aDa5a6a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 37670.0,
+      "nom": "NINA DU COJEUL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+        "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+          "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "NIKITA DES ARRIS-FAVORABLE-NIKY",
+      "driver_jockey": "A. REBECHE",
+      "entraineur": "V. LEBARQUE",
+      "proprietaire": "Ecurie Comte P. de MONTESSON",
+      "ferrure": "PA",
+      "musique_pmu": "9a5a0a2a3a2a6a1a4a(25)",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 39890.0,
+      "nom": "NIKITA DES ARRIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+        "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C4/participants",
+          "capture_utc": "2026-12-22T12:02:07.682842+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

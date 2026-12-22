@@ -1,0 +1,473 @@
+{
+  "date": "2026-12-24",
+  "course": "R1C3",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "handicapPoids",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NEPTUNE DE VAL",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 0,
+        "gainsVictoires": 0,
+        "gainsPlace": 0,
+        "gainsAnneeEnCours": 0,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NEVE LEMAN",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 274000,
+        "gainsVictoires": 0,
+        "gainsPlace": 274000,
+        "gainsAnneeEnCours": 274000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NEW WAY FOR CLARA",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 452500,
+        "gainsVictoires": 0,
+        "gainsPlace": 452500,
+        "gainsAnneeEnCours": 452500,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-22T12:02:01.138862+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NEPTUNE DE VAL-UNE DAME DE RETZ-VIKING DE VAL",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "P.Edouard MARY",
+      "proprietaire": "Ecurie JP AND CO",
+      "musique_pmu": "Dm8m",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 0.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+          "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+        }
+      },
+      "nom": "NEPTUNE DE VAL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+        "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NEVE LEMAN-URGANDE LEMAN-FIRELLO",
+      "driver_jockey": "F. POISSON",
+      "entraineur": "H. COMBOT",
+      "proprietaire": "H. COMBOT",
+      "ferrure": "PA",
+      "musique_pmu": "3aDm7aDa8a7aDaDmDmDm",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 2740.0,
+      "nom": "NEVE LEMAN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+        "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+          "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NEW WAY FOR CLARA-VISTA FOR CLARA-HARVEST DE BULIERE",
+      "driver_jockey": "J. MAILLARD",
+      "entraineur": "Sté. Ent. Grégory THOREL",
+      "proprietaire": "Sté. Ent. Grégory THOREL",
+      "musique_pmu": "3a2a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 4525.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+          "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+        }
+      },
+      "nom": "NEW WAY FOR CLARA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+        "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NEWTON CASTELETS-STREET GIRL-GU D'HERIPRE",
+      "driver_jockey": "J.Y. RICART",
+      "entraineur": "R. DESPRES",
+      "proprietaire": "Sébastien DUMAS",
+      "musique_pmu": "Da6a7a3a6a3a(25)3a4a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 10670.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+          "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+        }
+      },
+      "nom": "NEWTON CASTELETS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+        "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NUAGE D'ENFER-DANAIDES-BOLERO LOVE",
+      "driver_jockey": "A. VOISIN",
+      "entraineur": "L. BARASSIN",
+      "proprietaire": "L. BARASSIN",
+      "ferrure": "PA",
+      "musique_pmu": "3m7m4m6m2m9aDa4aDa7a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 11165.0,
+      "nom": "NUAGE D'ENFER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+        "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+          "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NOT SKY-BUSINESS STORY-PARIS HAUFOR",
+      "driver_jockey": "L. JUBLOT",
+      "entraineur": "LOIC GROUSSARD",
+      "proprietaire": "LOIC GROUSSARD",
+      "ferrure": "P4",
+      "musique_pmu": "7m1m7m4a3m7a7a3a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 13085.0,
+      "nom": "NOT SKY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+        "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+          "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NIRVANA DE VANDEL-VIGA DE VANDEL-BIRD PARKER",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "P. BELLOCHE",
+      "proprietaire": "Ecurie B",
+      "musique_pmu": "7a5m4m1m5mDm3m0m",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 14610.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+          "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+        }
+      },
+      "nom": "NIRVANA DE VANDEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+        "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NECTAR DU LEARD-UVEA DU LEARD-ECU PIERJI",
+      "driver_jockey": "M. DURVILLE",
+      "entraineur": "Nathan BOISRAME",
+      "proprietaire": "Nathan BOISRAME",
+      "musique_pmu": "3m3m2m2m",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 14960.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+          "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+        }
+      },
+      "nom": "NECTAR DU LEARD",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+        "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NASH DE VANDEL-MAELIA DE VANDEL-PRINCE GEDE",
+      "driver_jockey": "D. BONNE",
+      "entraineur": "CL. THOMAIN",
+      "proprietaire": "Ecurie du CLOSET",
+      "ferrure": "PA",
+      "musique_pmu": "Dm8aDm1mDa1a(25)Da",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 15525.0,
+      "nom": "NASH DE VANDEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+        "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+          "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NO NASDAK TODAY-BONNE FORTUNE-GOSPEL PAT",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "J.M. MARIE",
+      "proprietaire": "J.M. MARIE",
+      "ferrure": "P4",
+      "musique_pmu": "4m3m2m5mDmDmDmDmDm5m",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 18515.0,
+      "nom": "NO NASDAK TODAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+        "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+          "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NEW LOOK VRIE-CAPELLA DE VRIE-LOOK DE STAR",
+      "driver_jockey": "Mme C. LEVESQUE",
+      "entraineur": "TH. LEVESQUE",
+      "proprietaire": "Mme Sabine MOTTIER GRIMAULT",
+      "ferrure": "PA",
+      "musique_pmu": "2m5a4m1a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 19890.0,
+      "nom": "NEW LOOK VRIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+        "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+          "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NAVAH MERCURY-DAPHNE DES EPINES-ALADIN D'ECAJEUL",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "B. GOGLIN",
+      "proprietaire": "Ecurie MERCURE",
+      "musique_pmu": "Da6aDm4m7a2a8aDa2a2a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 20300.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+          "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+        }
+      },
+      "nom": "NAVAH MERCURY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+        "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "NEW LOOK SENOVILLE-GEISHA DU HOME-ALDO DES CHAMPS",
+      "driver_jockey": "O. PLACIER",
+      "entraineur": "M. ABRIVARD",
+      "proprietaire": "Mme Anne Laurence BERQUIER",
+      "ferrure": "PA",
+      "musique_pmu": "DaDa4aDa3a2a2aDa2a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 20595.0,
+      "nom": "NEW LOOK SENOVILLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+        "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026/R1/C3/participants",
+          "capture_utc": "2026-12-22T12:02:01.138862+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
