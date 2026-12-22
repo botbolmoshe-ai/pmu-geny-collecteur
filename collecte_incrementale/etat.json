@@ -287739,17 +287739,32 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-24T11:11:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-22T13:51:35.296299+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:90/93"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 93,
+        "nombre_extrait": 90,
+        "diagnostic": "resultats/incremental/2692098/1797947494236975197/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS"
+      }
     }
   },
   "passage_utc": "2026-12-22T13:35:59.470669+00:00",
-  "maj_utc": "2026-12-22T13:51:30.190326+00:00",
+  "maj_utc": "2026-12-22T13:51:35.339852+00:00",
   "bilan": {
     "chevaux_suivis": 6968,
     "tentatives_collecte": 29,
     "captures_validees": 22,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 7,
+    "captures_incompletes_rejetees": 8,
     "collectes_rejetees": 7,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5398
@@ -288404,24 +288419,24 @@
   "sync_kpi_utc": "2026-12-22T13:11:53.177935+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-22T13:35:59.470669+00:00",
-    "controle_utc": "2026-12-22T13:51:30.190326+00:00",
+    "controle_utc": "2026-12-22T13:51:35.339852+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 22,
     "premiere_carriere_validee_secondes": 62.09,
-    "captures_incompletes_rejetees": 7,
+    "captures_incompletes_rejetees": 8,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 29,
+    "requetes_http_geny": 30,
     "requetes_geny_par_ressource": {
-      "document": 29
+      "document": 30
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 578.04,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 19.76,
+    "duree_acces_geny_secondes": 20.82,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 85.1,
+    "carrieres_validees_par_heure_cycle": 84.63,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
