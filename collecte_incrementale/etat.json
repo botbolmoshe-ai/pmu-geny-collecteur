@@ -287745,7 +287745,7 @@
     },
     "2728682": {
       "nom": "JAG LUCAXELO",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "16",
       "engagement": "2026-12-24_R1C6",
       "vu_utc": "2026-12-22T14:35:50.159244+00:00",
@@ -287753,7 +287753,7 @@
       "id_pmu": "JAG LUCAXELO-ANDIA LUCAXELO-AL CAPONE JET",
       "verification_periodique": true,
       "id": "2728682",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2728682",
         "nom": "Jag Lucaxelo",
@@ -287764,28 +287764,26 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2019,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "premier_depart_reunion_utc": "2026-12-24T11:11:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-22T13:47:30.548472+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:70/72"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 72,
-        "nombre_extrait": 70,
-        "diagnostic": "resultats/incremental/2728682/1797947249692278774/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "fa91615e1b8146f5287cc6311fa010092a8d59177c5b0de2813e51cf20ba2cb0",
-          "capture_utc": "2026-12-22T13:47:30.421524+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-22T14:39:39.123194+00:00",
+      "derniere_verification_utc": "2026-12-22T14:39:39.123194+00:00",
+      "prochaine_verification_utc": "2026-12-23T14:39:39.123194+00:00",
+      "nombre_performances": 70,
+      "nombre_annonce_geny": 72,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-22T13:47:30.421524+00:00",
+        "empreinte": "fa91615e1b8146f5287cc6311fa010092a8d59177c5b0de2813e51cf20ba2cb0",
+        "ecart": 2,
+        "origine": "COLLECTE_INCREMENTALE_PRODUCTION",
+        "mode": "ECART_RESIDUEL"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-12-04",
+      "format_structure_geny": true
     },
     "2828230": {
       "nom": "MOVING QUICK",
@@ -288272,14 +288270,14 @@
     }
   },
   "passage_utc": "2026-12-22T14:35:50.159244+00:00",
-  "maj_utc": "2026-12-22T14:39:34.585123+00:00",
+  "maj_utc": "2026-12-22T14:39:39.246585+00:00",
   "bilan": {
     "chevaux_suivis": 6969,
     "tentatives_collecte": 4,
-    "captures_validees": 3,
+    "captures_validees": 4,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 1,
-    "collectes_rejetees": 1,
+    "collectes_rejetees": 0,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5376
   },
@@ -288808,24 +288806,24 @@
   "sync_kpi_utc": "2026-12-22T14:08:54.063962+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-22T14:35:50.159244+00:00",
-    "controle_utc": "2026-12-22T14:39:34.585123+00:00",
+    "controle_utc": "2026-12-22T14:39:39.246585+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 3,
+    "carrieres_completes_distinctes": 4,
     "premiere_carriere_validee_secondes": 75.63,
     "captures_incompletes_rejetees": 1,
-    "captures_avec_reserve": 3,
+    "captures_avec_reserve": 4,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 4,
+    "requetes_http_geny": 5,
     "requetes_geny_par_ressource": {
-      "document": 4
+      "document": 5
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 171.34,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 4.15,
+    "duree_acces_geny_secondes": 5.1,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 48.12,
+    "carrieres_validees_par_heure_cycle": 62.86,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -288837,7 +288835,7 @@
     },
     "chevaux_differes_sans_lien_geny": 0,
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AVEC_REJETS",
+    "statut_acquisition": "VALIDEE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
@@ -288854,7 +288852,7 @@
     "synchronisations_en_attente": 2,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-22T14:39:14.441006+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-22T14:39:39.123194+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
