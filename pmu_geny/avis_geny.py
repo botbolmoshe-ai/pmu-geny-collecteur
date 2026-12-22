@@ -111,11 +111,17 @@ def decoder_pronostic(pronostic, participation_id):
         cible = texte.get('idParticipation')
         if cible is not None and str(cible) != str(participation_id):
             return None
-        for bloc in texte['bloc']:
-            if isinstance(bloc, dict) and bloc.get('id') == 'crible_court':
-                commentaire = bloc.get('commentaire')
-                if isinstance(commentaire, str) and commentaire.strip():
-                    commentaires.add(commentaire.strip())
+        # Geny publie les Quintés sous crible_long, avec un crible_court
+        # parfois présent mais vide. Préférer le commentaire complet, sans
+        # mélanger des blocs de même type contradictoires.
+        for type_bloc in ('crible_long', 'crible_court'):
+            commentaires = {
+                bloc['commentaire'].strip() for bloc in texte['bloc']
+                if isinstance(bloc, dict) and bloc.get('id') == type_bloc
+                and isinstance(bloc.get('commentaire'), str) and bloc['commentaire'].strip()
+            }
+            if commentaires:
+                break
         if len(commentaires) != 1:
             return None
     avis = {COLONNES[0]: GROUPES[groupe]} if groupe else {}

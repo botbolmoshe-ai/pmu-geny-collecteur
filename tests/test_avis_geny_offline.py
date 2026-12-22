@@ -51,6 +51,44 @@ class AvisGenyTests(unittest.TestCase):
         self.assertEqual(decoder_pronostic(pronostic, 101), {COLONNES[1]: 'Apte à ce parcours.'})
         self.assertIsNone(decoder_pronostic(pronostic, 102))
 
+    def test_commentaire_long_quinte_et_court_vide(self):
+        # Format constaté sur les captures des Quintés 16 et 17 décembre :
+        # crible_long rempli et crible_court nul.
+        long = 'Le cheval a fourni une bonne fin de course.'
+        pronostic = {'idParticipationCourse': 101, 'typeSelection': 'SEL_GROUPE_1',
+                     'texte': {'idParticipation': 101, 'bloc': [
+                         {'id': 'crible_long', 'commentaire': long},
+                         {'id': 'crible_court', 'commentaire': None}]}}
+        self.assertEqual(decoder_pronostic(pronostic, 101),
+                         {COLONNES[0]: 'Favori', COLONNES[1]: long})
+        self.assertIsNone(decoder_pronostic(pronostic, 102))
+        blocs = pronostic['texte']['bloc']
+        blocs[1]['commentaire'] = 'Résumé plus court.'
+        self.assertEqual(decoder_pronostic(pronostic, 101)[COLONNES[1]], long)
+        blocs[0]['commentaire'] = None
+        self.assertEqual(decoder_pronostic(pronostic, 101)[COLONNES[1]], 'Résumé plus court.')
+        blocs[0]['commentaire'] = long
+        blocs.append({'id': 'crible_long', 'commentaire': 'Commentaire contradictoire.'})
+        self.assertIsNone(decoder_pronostic(pronostic, 101))
+
+    def test_commentaire_long_sur_page_collective(self):
+        from pmu_geny.avis_geny import extraire_course_structuree
+        part = dict(id=101, numero=8, etatParticipation='PARTANT',
+                    cheval={'id': 12345, 'nom': 'Cheval Exemple'},
+                    pronostic={'idParticipationCourse': 101, 'typeSelection': 'SEL_GROUPE_2',
+                               'texte': {'idParticipation': 101, 'bloc': [
+                                   {'id': 'crible_long', 'commentaire': 'En forme.'},
+                                   {'id': 'crible_court', 'commentaire': None}]}})
+        doc = {'queryKey': ['course', 45678, 'withPartants'],
+               'state': {'status': 'success', 'data': {'dateReunion': '2026-12-04',
+                   'hippodrome': {'nom': 'Vincennes'}, 'course': {'id': 45678, 'participants': [part]}}}}
+        html = '<script>self.__next_f.push(' + json.dumps([1, '1:' + json.dumps(doc) + '\n']) + ')</script>'
+        self.assertEqual(extraire_course_structuree(html, course_id='45678', jour='2026-12-04',
+                                                    hippodrome='Vincennes'),
+                         {'8': (part['cheval'], {COLONNES[0]: 'Opposant', COLONNES[1]: 'En forme.'})})
+        self.assertIsNone(extraire_course_structuree(html, course_id='45678', jour='2026-12-05',
+                                                      hippodrome='Vincennes'))
+
     def test_cartouche_de_la_course_et_du_cheval(self):
         self.assertEqual(extraire(HTML, **CONTEXTE), AVIS)
         for modification in ({'jour': '2026-12-05'}, {'code': 'R1C2'}, {'hippodrome': 'Cabourg'},
