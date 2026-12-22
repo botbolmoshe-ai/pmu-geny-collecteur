@@ -288124,7 +288124,7 @@
     },
     "2811412": {
       "nom": "LUTIN DE BAFFAIS",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "13",
       "engagement": "2026-12-24_R1C8",
       "vu_utc": "2026-12-22T14:35:50.159244+00:00",
@@ -288132,7 +288132,7 @@
       "id_pmu": "LUTIN DE BAFFAIS-OLYMPE DE BAFFE-FALCAO DE LAURMA",
       "verification_periodique": true,
       "id": "2811412",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2811412",
         "nom": "Lutin de Baffais",
@@ -288143,28 +288143,23 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2021,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "premier_depart_reunion_utc": "2026-12-24T11:11:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-22T13:51:10.101331+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:21/22"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 22,
-        "nombre_extrait": 21,
-        "diagnostic": "resultats/incremental/2811412/1797947469550377126/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "d3c8b382e646759576cdf70bfeb2be10a2ceb816b4f7e294c5cfe6e53c024dfd",
-          "capture_utc": "2026-12-22T13:51:10.025069+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-22T14:40:27.541682+00:00",
+      "derniere_verification_utc": "2026-12-22T14:40:27.541682+00:00",
+      "prochaine_verification_utc": "2026-12-23T14:40:27.541682+00:00",
+      "nombre_performances": 21,
+      "nombre_annonce_geny": 22,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-22T13:51:10.025069+00:00",
+        "empreinte": "d3c8b382e646759576cdf70bfeb2be10a2ceb816b4f7e294c5cfe6e53c024dfd"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-07-09",
+      "format_structure_geny": true
     },
     "2763854": {
       "nom": "NIKKI LANE",
@@ -288265,14 +288260,14 @@
     }
   },
   "passage_utc": "2026-12-22T14:35:50.159244+00:00",
-  "maj_utc": "2026-12-22T14:40:23.449199+00:00",
+  "maj_utc": "2026-12-22T14:40:27.625867+00:00",
   "bilan": {
     "chevaux_suivis": 6969,
     "tentatives_collecte": 6,
-    "captures_validees": 5,
+    "captures_validees": 6,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 1,
-    "collectes_rejetees": 1,
+    "collectes_rejetees": 0,
     "synchronisations_en_attente": 2,
     "actualisations_en_attente": 5376
   },
@@ -288801,24 +288796,24 @@
   "sync_kpi_utc": "2026-12-22T14:08:54.063962+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-22T14:35:50.159244+00:00",
-    "controle_utc": "2026-12-22T14:40:23.449199+00:00",
+    "controle_utc": "2026-12-22T14:40:27.625867+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 5,
+    "carrieres_completes_distinctes": 6,
     "premiere_carriere_validee_secondes": 75.63,
     "captures_incompletes_rejetees": 1,
-    "captures_avec_reserve": 5,
+    "captures_avec_reserve": 6,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 6,
+    "requetes_http_geny": 7,
     "requetes_geny_par_ressource": {
-      "document": 6
+      "document": 7
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 197.14,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 5.86,
+    "duree_acces_geny_secondes": 6.53,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 65.86,
+    "carrieres_validees_par_heure_cycle": 77.85,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -288830,7 +288825,7 @@
     },
     "chevaux_differes_sans_lien_geny": 0,
     "prochain_acces_geny_utc": null,
-    "statut_acquisition": "AVEC_REJETS",
+    "statut_acquisition": "VALIDEE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
   },
@@ -288847,7 +288842,7 @@
     "synchronisations_en_attente": 2,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-22T14:40:03.344412+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-22T14:40:27.541682+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
