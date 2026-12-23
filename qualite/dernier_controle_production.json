@@ -1,19 +1,15 @@
 {
-  "controle_utc": "2026-12-23T18:01:49.440203+00:00",
-  "publication_reussie": true,
+  "controle_utc": "2026-12-23T18:07:47.944543+00:00",
+  "publication_reussie": false,
   "plan": {
-    "plan_utc": "2026-12-23T18:01:06.956406+00:00",
+    "plan_utc": "2026-12-23T18:05:46.718940+00:00",
     "date": "2026-12-23",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "PREPARATION_J1",
+    "mode": "GLOBAL",
     "date_preparation": null,
-    "preparation_j1": {
-      "date": "2026-12-24",
-      "creneau": "2026-12-23T19:00:00+01:00",
-      "controle_21h": false
-    },
+    "preparation_j1": null,
     "date_bilan": null,
     "global_du": true,
     "secours_pmu": true,
@@ -26,9 +22,19 @@
     "prochain_besoin_utc": "2026-12-23T18:45:00+00:00"
   },
   "courses": [],
-  "erreurs": [],
+  "erreurs": [
+    {
+      "motif": "PUBLICATION_SHEETS_NON_PROUVEE"
+    }
+  ],
+  "global": {
+    "statut": "PUBLIE",
+    "programmes": {
+      "2026-12-23": "2026-12-23T18:05:58.201814+00:00",
+      "2026-12-24": "2026-12-23T18:05:59.299185+00:00"
+    }
+  },
   "rapprochements": [],
   "jalons_quotidiens": {},
-  "ipr_jalons_figes": {},
-  "ipr_controle": "INDISPONIBLE"
+  "ipr_jalons_figes": {}
 }
