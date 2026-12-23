@@ -1,10 +1,10 @@
 {
   "date": "2026-12-24",
   "course": "R1C1",
-  "calcul_utc": "2026-12-23T09:46:17.293908+00:00",
+  "calcul_utc": "2026-12-23T12:01:35.456521+00:00",
   "depart": "2026-12-24T12:11:00+01:00",
-  "donnees_observees_utc": "2026-12-23T09:46:09.087046+00:00",
-  "avis_observes_utc": "2026-12-23T09:46:09.206083+00:00",
+  "donnees_observees_utc": "2026-12-23T12:01:27.094393+00:00",
+  "avis_observes_utc": "2026-12-23T12:01:27.371875+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -173,10 +173,10 @@
     "confrontations_gagnees_pct": 0,
     "avis_pmu_editorial_top3": 16,
     "avis_pmu_score_texte": 7,
-    "avis_geny_favori": 1,
-    "avis_geny_opposant": 1,
-    "avis_geny_outsider": 1,
-    "avis_geny_delaisse": 1,
+    "avis_geny_favori": 3,
+    "avis_geny_opposant": 3,
+    "avis_geny_outsider": 3,
+    "avis_geny_delaisse": 3,
     "avis_geny_aptitude_parcours": 0,
     "avis_geny_risque_faute": 0,
     "avis_geny_preparation": 0,
@@ -203,7 +203,7 @@
       }
     },
     "Geny": {
-      "partants_renseignes": 1,
+      "partants_renseignes": 3,
       "observations_apprentissage": {
         "avis_geny_favori": 1027,
         "avis_geny_opposant": 1027,
@@ -549,7 +549,11 @@
         "marge_plafond_gains_eur": 60464.0,
         "effectif_partants_releve": 16,
         "rang_gains_lot": 14,
-        "avis_pmu_editorial_top3": 0
+        "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 1
       }
     },
     {
@@ -956,7 +960,11 @@
         "effectif_partants_releve": 16,
         "rang_gains_lot": 10,
         "avis_pmu_editorial_top3": 0,
-        "avis_pmu_score_texte": 0.0
+        "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0
       }
     },
     {
@@ -1901,12 +1909,6 @@
   },
   "top3": [
     {
-      "numero": 7,
-      "nom": "IMPERIALE MIVENCE",
-      "cheval_id": "",
-      "score_non_calibre": 0.68719
-    },
-    {
       "numero": 13,
       "nom": "JAGUAR DJOB",
       "cheval_id": "2727466",
@@ -1917,15 +1919,15 @@
       "nom": "JUST A COUET",
       "cheval_id": "2741771",
       "score_non_calibre": 0.64562
+    },
+    {
+      "numero": 4,
+      "nom": "JESOLO",
+      "cheval_id": "2706333",
+      "score_non_calibre": 0.61704
     }
   ],
   "classement_complet": [
-    {
-      "numero": 7,
-      "nom": "IMPERIALE MIVENCE",
-      "cheval_id": "",
-      "score_non_calibre": 0.68719
-    },
     {
       "numero": 13,
       "nom": "JAGUAR DJOB",
@@ -1951,6 +1953,12 @@
       "score_non_calibre": 0.59494
     },
     {
+      "numero": 7,
+      "nom": "IMPERIALE MIVENCE",
+      "cheval_id": "",
+      "score_non_calibre": 0.57213
+    },
+    {
       "numero": 14,
       "nom": "HURLEVENT",
       "cheval_id": "2627010",
@@ -1961,12 +1969,6 @@
       "nom": "IGOR DU PARC",
       "cheval_id": "2707852",
       "score_non_calibre": 0.22791
-    },
-    {
-      "numero": 3,
-      "nom": "HEROIC DES BOSC",
-      "cheval_id": "2662933",
-      "score_non_calibre": 0.22723
     },
     {
       "numero": 9,
@@ -2009,6 +2011,12 @@
       "nom": "JOISO POKER PRO",
       "cheval_id": "2710894",
       "score_non_calibre": 0.10533
+    },
+    {
+      "numero": 3,
+      "nom": "HEROIC DES BOSC",
+      "cheval_id": "2662933",
+      "score_non_calibre": 0.0451
     },
     {
       "numero": 1,

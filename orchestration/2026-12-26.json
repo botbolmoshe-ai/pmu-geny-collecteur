@@ -10,30 +10,63 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
+    "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-23T11:16:53.622215+00:00",
+  "dernier_controle_pmu": "2026-12-23T12:02:53.391162+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-26",
-    "horodatage_utc": "2026-12-23T11:16:53.622215+00:00",
+    "horodatage_utc": "2026-12-23T12:02:53.391162+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/26122026",
     "statut": "ZERO_COURSE_A_DIAGNOSTIQUER",
     "courses_retenues": 0,
-    "reunions_recues": 1,
+    "reunions_recues": 2,
     "reunions_francaises": 0,
     "reunions_pays_inconnu": 0,
-    "reunions_etrangeres": 1,
-    "courses_recues": 6,
+    "reunions_etrangeres": 2,
+    "courses_recues": 17,
     "exclusions": {
-      "pays_etranger": 1
+      "pays_etranger": 2
     },
     "pays_observes": {
-      "DEU": 1
+      "DEU": 1,
+      "USA": 1
     },
     "exemples_reunions": [
       {
         "pays": "DEU",
+        "champs_reunion": [
+          "audience",
+          "cached",
+          "cagnottes",
+          "courses",
+          "dateReunion",
+          "derniereReunion",
+          "disciplinesMere",
+          "hippodrome",
+          "meteo",
+          "nature",
+          "numExterne",
+          "numOfficiel",
+          "numOfficielReunionPrecedente",
+          "numOfficielReunionSuivante",
+          "offresInternet",
+          "parisEvenement",
+          "pays",
+          "prochaineCourse",
+          "specialites",
+          "statut",
+          "timezoneOffset"
+        ],
+        "champs_hippodrome": [
+          "code",
+          "libelleCourt",
+          "libelleLong"
+        ]
+      },
+      {
+        "pays": "USA",
         "champs_reunion": [
           "audience",
           "cached",
@@ -73,7 +106,7 @@
   },
   "incidents_preparation": {
     "2026-12-26_PROGRAMME|Programme PMU": {
-      "utc": "2026-12-23T11:16:53.855945+00:00",
+      "utc": "2026-12-23T12:02:54.043961+00:00",
       "course": "2026-12-26_PROGRAMME",
       "etape": "Programme PMU",
       "motif": "AUCUNE_COURSE_RETENUE",
