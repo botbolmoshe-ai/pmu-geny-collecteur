@@ -161181,7 +161181,7 @@
         "nom_pmu": "NATASHA DES BAUX"
       },
       "id": "2862368",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "rapprochement_geny": "NOM_EXACT_UNIQUE",
       "annee_naissance_pmu": 2023,
       "recherche_geny_par_nom": false,
@@ -161196,7 +161196,7 @@
       "prochaine_verification_utc": "2026-12-05T17:30:44.572634+00:00",
       "nombre_performances": 13,
       "nombre_annonce_geny": 13,
-      "erreur": "",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-25",
       "sync_details": {
@@ -161221,7 +161221,21 @@
         }
       },
       "sync_utc": "2026-12-04T17:40:46.186857+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "prochain_essai_utc": "2026-12-23T12:11:29.285147+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-23T11:41:29.285147+00:00",
+        "statut": "ACCES_REFUSE_403",
+        "motifs": [
+          "ACCES_REFUSE_403"
+        ],
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "nombre_annonce_geny": null,
+        "nombre_extrait": null,
+        "diagnostic": "resultats/incremental/2862368/1798026087462218842/resultat.json",
+        "course_url_essayee": "https://www.geny.com/course/1702513/partants-pronostics"
+      }
     },
     "2862370": {
       "nom": "MOJITO DU CHATAULT",
@@ -289899,7 +289913,7 @@
     }
   },
   "passage_utc": "2026-12-23T11:35:57.202146+00:00",
-  "maj_utc": "2026-12-23T11:41:23.494570+00:00",
+  "maj_utc": "2026-12-23T11:41:29.522117+00:00",
   "bilan": {
     "chevaux_suivis": 6969,
     "tentatives_collecte": 13,
@@ -290554,7 +290568,7 @@
   "sync_kpi_utc": "2026-12-23T11:10:36.994398+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-23T11:35:57.202146+00:00",
-    "controle_utc": "2026-12-23T11:41:23.494570+00:00",
+    "controle_utc": "2026-12-23T11:41:29.522117+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
     "premiere_carriere_validee_secondes": 61.62,
@@ -290562,19 +290576,20 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 13,
+    "requetes_http_geny": 15,
     "requetes_geny_par_ressource": {
-      "document": 13
+      "document": 14,
+      "script": 1
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 165.44,
-    "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 9.07,
-    "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 55.17,
+    "intervalle_inter_chevaux_secondes": 60,
+    "duree_acces_geny_secondes": 10.89,
+    "refus_sans_validation": 1,
+    "carrieres_validees_par_heure_cycle": 54.16,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -290582,7 +290597,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 39,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-23T12:01:29.285036+00:00",
     "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -290983,5 +290998,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-23T12:01:29.285036+00:00"
 }
