@@ -1,0 +1,470 @@
+{
+  "date": "2026-12-25",
+  "course": "R1C1",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NOBLESSE DELA COUR",
+      "deferre": "PROTEGE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 510000,
+        "gainsVictoires": 0,
+        "gainsPlace": 510000,
+        "gainsAnneeEnCours": 510000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NOMINEE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 669000,
+        "gainsVictoires": 0,
+        "gainsPlace": 669000,
+        "gainsAnneeEnCours": 669000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NIKITA DUAL",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 745500,
+        "gainsVictoires": 0,
+        "gainsPlace": 745500,
+        "gainsAnneeEnCours": 745500,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-23T11:16:17.576525+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NOBLESSE DELA COUR-CETTE NOBLESSE-UZO JOSSELYN",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "M. VARIN",
+      "proprietaire": "STAL MONJOI",
+      "ferrure": "P4",
+      "musique_pmu": "Da3a2a8mDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 5100.0,
+      "nom": "NOBLESSE DELA COUR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+        "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+          "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NOMINEE-COSETTE-VERY NICE MARCEAUX",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "L. SWITA",
+      "proprietaire": "L. SWITA",
+      "musique_pmu": "5aDa9a5a0a7a9a8aDa6a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 6690.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+          "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+        }
+      },
+      "nom": "NOMINEE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+        "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NIKITA DUAL-CHACHOO BOND-DAVIDSON DU PONT",
+      "driver_jockey": "Mlle CL. LELIEVRE",
+      "entraineur": "P. LELIEVRE",
+      "proprietaire": "A. DUTHEIL",
+      "ferrure": "PA",
+      "musique_pmu": "8aDaDa2aDa3a4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 7455.0,
+      "nom": "NIKITA DUAL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+        "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+          "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NEMADA MONTVASON-CALIFORNIA CHARM-HELGAFELL",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "Mario VAN DOOYEWEERD",
+      "proprietaire": "Mario VAN DOOYEWEERD",
+      "musique_pmu": "Da1a2a2a2aDaDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 8110.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+          "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+        }
+      },
+      "nom": "NEMADA MONTVASON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+        "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NUIT MAGIQUE-VALEUR ABSOLUE-NI HO PED D'OMBREE",
+      "driver_jockey": "JULIEN RAFFESTIN",
+      "entraineur": "Julien RAFFESTIN",
+      "proprietaire": "Ecurie WARRIORS",
+      "ferrure": "PP",
+      "musique_pmu": "6a4a8a4a2a2a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 10855.0,
+      "nom": "NUIT MAGIQUE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+        "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+          "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NATASHA DES BAUX-AMELIE DES BAUX-TAG WOOD",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "K. LEBLANC",
+      "proprietaire": "Th. BOURGAULT",
+      "ferrure": "PA",
+      "musique_pmu": "6a8aDa4aDaDm1aDm2m5m",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 13815.0,
+      "nom": "NATASHA DES BAUX",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+        "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+          "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NYX DES BERTHES-SECRET NIGHT-GOSPEL PAT",
+      "driver_jockey": "D. BROHIER",
+      "entraineur": "D. BROHIER",
+      "proprietaire": "A. UNTERREINER",
+      "musique_pmu": "3a4a2a1a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 14120.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+          "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+        }
+      },
+      "nom": "NYX DES BERTHES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+        "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NOISETTE MIKA-VALSE MIKA-CLIF DU POMMEREUX",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "S. ROGER",
+      "proprietaire": "Ecurie La PETTEVINIERE",
+      "ferrure": "P4",
+      "musique_pmu": "Dm4m8a5a4a8aDaDa6aDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 14525.0,
+      "nom": "NOISETTE MIKA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+        "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+          "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NUIT DE FOLIE-DIOLIDA DE CELLAND-ALDO DES CHAMPS",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "A. RIPOLL RIGO",
+      "proprietaire": "J. COTTEL",
+      "ferrure": "PA",
+      "musique_pmu": "2aDaDaDa7a1a3aDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 15460.0,
+      "nom": "NUIT DE FOLIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+        "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+          "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NIKITA DE BEAUM-QUINDA LOUISE-DAVIDSON DU PONT",
+      "driver_jockey": "P. MONTHULE",
+      "entraineur": "P. MONTHULE",
+      "proprietaire": "P. MONTHULE",
+      "musique_pmu": "5a6a4a4a5a4a2a6a2a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 15895.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+          "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+        }
+      },
+      "nom": "NIKITA DE BEAUM",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+        "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NOUCHKA WIND-USKA WEST-FALCAO DE LAURMA",
+      "driver_jockey": "J. KOUBICHE",
+      "entraineur": "J. KOUBICHE",
+      "proprietaire": "B. WYCKAERT",
+      "ferrure": "PA",
+      "musique_pmu": "6a7a1a3a5a3a4a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 16640.0,
+      "nom": "NOUCHKA WIND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+        "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+          "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NORALIE TENSAU-ETOILE MERITE-GOETMALS WOOD",
+      "driver_jockey": "ARNAUD DESMOTTES",
+      "entraineur": "ARNAUD DESMOTTES",
+      "proprietaire": "Mme Catherine EMELIN",
+      "ferrure": "P4",
+      "musique_pmu": "5a4a3a2a2a4aDaDa0a5a",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 16670.0,
+      "nom": "NORALIE TENSAU",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+        "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+          "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "NANA DE CURRAIZE-GOCELIA DU FOREZ-PACHA DU PONT",
+      "driver_jockey": "F. OUVRIE",
+      "entraineur": "R. BUFFAVAND",
+      "proprietaire": "R. BUFFAVAND",
+      "musique_pmu": "1a7a2a6aDaDa7aDa3aDa",
+      "sexe": "Femelle",
+      "age_ans": 3,
+      "gains_euros": 17080.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+          "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+        }
+      },
+      "nom": "NANA DE CURRAIZE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C1/participants",
+        "capture_utc": "2026-12-23T11:16:17.576525+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    }
+  }
+}

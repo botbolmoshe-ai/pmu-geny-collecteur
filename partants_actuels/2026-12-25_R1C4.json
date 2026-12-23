@@ -1,0 +1,464 @@
+{
+  "date": "2026-12-25",
+  "course": "R1C4",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "handicapPoids",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "MELO DU LOCHEUR",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 2258500,
+        "gainsVictoires": 630000,
+        "gainsPlace": 1628500,
+        "gainsAnneeEnCours": 2258500,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "MONZON DU CHATELET",
+      "deferre": "PROTEGE_ANTERIEURS_DEFERRRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 2425500,
+        "gainsVictoires": 0,
+        "gainsPlace": 2425500,
+        "gainsAnneeEnCours": 1368000,
+        "gainsAnneePrecedente": 1057500
+      }
+    },
+    {
+      "nom": "MAJIRO KALOUMA",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 2638000,
+        "gainsVictoires": 0,
+        "gainsPlace": 2638000,
+        "gainsAnneeEnCours": 402500,
+        "gainsAnneePrecedente": 2235500
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-23T11:16:32.206639+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "MELO DU LOCHEUR-ELLA DU LOCHEUR-CLIF DU POMMEREUX",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "D. BROHIER",
+      "proprietaire": "D. BROHIER",
+      "musique_pmu": "3m4m7a4mDaDa6a1a2aDa",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 22585.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+          "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+        }
+      },
+      "nom": "MELO DU LOCHEUR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+        "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "MONZON DU CHATELET-DELNA DU CHATELET-DISCOURS JOYEUX",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "D. BONNE",
+      "proprietaire": "Ecurie Adrien DELAROQUE",
+      "ferrure": "DP/PA",
+      "musique_pmu": "Da0aDa6a3aDa4a2aDmDm",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 24255.0,
+      "nom": "MONZON DU CHATELET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+        "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+          "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "MAJIRO KALOUMA-UVA DU RIB-ROYAL DREAM",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "G.A. POU POU",
+      "proprietaire": "Ecurie Ph. BOFF",
+      "musique_pmu": "0a9a0a8a2a0a8a7a(25)2a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 26380.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+          "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+        }
+      },
+      "nom": "MAJIRO KALOUMA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+        "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "MAGENO DE HOUELLE-BEAUTE DE VOUTRE-EXCELLENT",
+      "driver_jockey": "O. PLACIER",
+      "entraineur": "K. LEBLANC",
+      "proprietaire": "ELEVAGE ALWAYS WITH ME",
+      "ferrure": "DP/PA",
+      "musique_pmu": "Dm2m(25)3m3mDm7m2m1mDm",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 27650.0,
+      "nom": "MAGENO DE HOUELLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+        "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+          "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "MIDILLO-VENIDILLE-REX NORMANUS",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "D. LOCQUENEUX",
+      "proprietaire": "Ecurie LUCKY 8 RACING",
+      "musique_pmu": "2m2m1m1mDm(25)Da",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 28475.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+          "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+        }
+      },
+      "nom": "MIDILLO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+        "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "MIRAGE BOY-SENSAS GIRL-ETONNANT",
+      "driver_jockey": "L. CHEVROLLIER",
+      "entraineur": "Y. DREUX",
+      "proprietaire": "Y. DREUX",
+      "ferrure": "DP/PA",
+      "musique_pmu": "Dm3m6m1mDaDa2a1aDa(25)",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 29545.0,
+      "nom": "MIRAGE BOY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+        "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+          "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "MON DE CHEVALERIE-DIANE CHOUAN-ENINO DU POMMEREUX",
+      "driver_jockey": "Mme T. MATHIAS-MAISONNETTE",
+      "entraineur": "V. COLIGNY",
+      "proprietaire": "V. COLIGNY",
+      "ferrure": "DP/PA",
+      "musique_pmu": "DmDmDaDm1m3mDa5m1m5m",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 29635.0,
+      "nom": "MON DE CHEVALERIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+        "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+          "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "MAGNUM DU LEVANT-CALINE DU LEVANT-DISCOURS JOYEUX",
+      "driver_jockey": "M. DURVILLE",
+      "entraineur": "B. CARPENTIER",
+      "proprietaire": "B. CARPENTIER",
+      "ferrure": "DP/PA",
+      "musique_pmu": "2m4mDm1mDmDmDa1a5aDa",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 30000.0,
+      "nom": "MAGNUM DU LEVANT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+        "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+          "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "MILORD DE LA FONTE-VALNA DE LA FONTE-BEST OF JETS",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "K. LEBLANC",
+      "proprietaire": "ELEVAGE ALWAYS WITH ME",
+      "ferrure": "D4",
+      "musique_pmu": "Dm4m1mDmDm1m1mDm(25)4m",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 30185.0,
+      "nom": "MILORD DE LA FONTE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+        "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+          "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "MONTANA DU BOIS-AMERIQUE DU BOIS-TRESOR WIC",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "Mlle CL. BEILEARD",
+      "proprietaire": "Mlle CL. BEILEARD",
+      "ferrure": "D4",
+      "musique_pmu": "1m1m2m6a7a5a5a6a3a3a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 32435.0,
+      "nom": "MONTANA DU BOIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+        "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+          "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "MILLESIME GRIFF-DOLCE VITA GRIFF-FACE TIME BOURBON",
+      "driver_jockey": "D. BONNE",
+      "entraineur": "D. BONNE",
+      "proprietaire": "Ecurie Jean-Michel BOUVIER",
+      "ferrure": "D4",
+      "musique_pmu": "2m6m6mDaDm5mDm(25)Da6a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 32690.0,
+      "nom": "MILLESIME GRIFF",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+        "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+          "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "MAMBO DE LA VALLEE-BELLY DE LA VALLEE-FADO DU CHENE",
+      "driver_jockey": "CL. FRECELLE",
+      "entraineur": "CL. FRECELLE",
+      "proprietaire": "CL. FRECELLE",
+      "ferrure": "DP/PA",
+      "musique_pmu": "4mDm4mDm4mAaDmDmDmDa",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 33695.0,
+      "nom": "MAMBO DE LA VALLEE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+        "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+          "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "MOJITO PLANCHETTE-CHANCE UDE-OPIUM",
+      "driver_jockey": "W. DERSOIR-HABIB",
+      "entraineur": "F. BLANDIN",
+      "proprietaire": "Ecurie Franck BLANDIN",
+      "ferrure": "D4",
+      "musique_pmu": "6m5mDm4m5m1m2m1mDmDm",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 33755.0,
+      "nom": "MOJITO PLANCHETTE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+        "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026/R1/C4/participants",
+          "capture_utc": "2026-12-23T11:16:32.206639+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
