@@ -289913,16 +289913,16 @@
     }
   },
   "passage_utc": "2026-12-23T11:35:57.202146+00:00",
-  "maj_utc": "2026-12-23T11:41:33.203700+00:00",
+  "maj_utc": "2026-12-23T11:41:36.743555+00:00",
   "bilan": {
-    "chevaux_suivis": 6969,
+    "chevaux_suivis": 7009,
     "tentatives_collecte": 14,
     "captures_validees": 5,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 8,
     "collectes_rejetees": 9,
-    "synchronisations_en_attente": 4,
-    "actualisations_en_attente": 5323
+    "synchronisations_en_attente": 9,
+    "actualisations_en_attente": 5354
   },
   "statut": "PARTIEL_REPRENABLE",
   "sync_kpi": "A_REPRENDRE",
@@ -289938,7 +289938,7 @@
   },
   "priorite_collecte": "ENGAGEMENTS_JOUR",
   "preparation_prochaines_courses": {
-    "controle_utc": "2026-12-23T11:35:57.202146+00:00",
+    "controle_utc": "2026-12-23T11:41:36.607584+00:00",
     "pret": false,
     "partants_a_venir": 230,
     "couverture_par_jour": {
@@ -289951,9 +289951,9 @@
       },
       "2026-12-25": {
         "partants": 107,
-        "historiques_complets": 62,
-        "sans_historique_complet": 45,
-        "historiques_a_actualiser": 78,
+        "historiques_complets": 67,
+        "sans_historique_complet": 40,
+        "historiques_a_actualiser": 73,
         "historiques_couverts_par_sortie_pmu_relue": 2
       }
     },
@@ -290083,8 +290083,7 @@
       },
       {
         "course": "2026-12-25_R1C2",
-        "numero": "8",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-25_R1C2",
@@ -290093,13 +290092,11 @@
       },
       {
         "course": "2026-12-25_R1C2",
-        "numero": "10",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-25_R1C2",
-        "numero": "11",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-25_R1C2",
@@ -290118,8 +290115,7 @@
       },
       {
         "course": "2026-12-25_R1C3",
-        "numero": "1",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-25_R1C3",
@@ -290223,8 +290219,7 @@
       },
       {
         "course": "2026-12-25_R1C5",
-        "numero": "8",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-25_R1C5",
@@ -290568,7 +290563,7 @@
   "sync_kpi_utc": "2026-12-23T11:10:36.994398+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-23T11:35:57.202146+00:00",
-    "controle_utc": "2026-12-23T11:41:33.203700+00:00",
+    "controle_utc": "2026-12-23T11:41:36.743555+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
     "premiere_carriere_validee_secondes": 61.62,
@@ -290586,7 +290581,7 @@
     "intervalle_inter_chevaux_secondes": 60,
     "duree_acces_geny_secondes": 10.89,
     "refus_sans_validation": 1,
-    "carrieres_validees_par_heure_cycle": 53.57,
+    "carrieres_validees_par_heure_cycle": 53.01,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 1,
@@ -290999,5 +290994,6 @@
       "partants_lus": 0
     }
   },
-  "prochain_acces_geny_utc": "2026-12-23T12:01:29.285036+00:00"
+  "prochain_acces_geny_utc": "2026-12-23T12:01:29.285036+00:00",
+  "motif_fin_passage": "COOLDOWN"
 }
