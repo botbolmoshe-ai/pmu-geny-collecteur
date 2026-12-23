@@ -53971,14 +53971,14 @@
     },
     "2770245": {
       "nom": "KING OF RACE",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "8",
       "engagement": "2026-12-25_R1C8",
       "vu_utc": "2026-12-23T12:05:51.393815+00:00",
       "id_pmu": "KING OF RACE-CLASSIC COLOR-VALKO JENILAT",
       "verification_periodique": true,
       "id": "2770245",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2770245",
         "nom": "King of Race",
@@ -53989,32 +53989,30 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2020,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "depart_a_venir_utc": "2026-12-25T16:02:00+00:00",
       "premier_depart_reunion_utc": "2026-12-25T11:48:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-23T11:39:00.774700+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:81/83"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 83,
-        "nombre_extrait": 81,
-        "diagnostic": "resultats/incremental/2770245/1798025940005178607/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "f31a56748a28a836894bca7ee499658984d6fced5505eee632d9fa60243a057f",
-          "capture_utc": "2026-12-23T11:39:00.613888+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      },
+      "erreur": "",
       "derniere_course_officielle_utc": "2026-12-15T13:47:00+00:00",
       "derniere_course_officielle": "2026-12-15_R4C2",
-      "couverture_derniere_sortie_pmu": ""
+      "couverture_derniere_sortie_pmu": "",
+      "historique_complet_au_utc": "2026-12-23T12:26:04.684876+00:00",
+      "derniere_verification_utc": "2026-12-23T12:26:04.684876+00:00",
+      "prochaine_verification_utc": "2026-12-24T12:26:04.684876+00:00",
+      "nombre_performances": 81,
+      "nombre_annonce_geny": 83,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-23T11:39:00.613888+00:00",
+        "empreinte": "f31a56748a28a836894bca7ee499658984d6fced5505eee632d9fa60243a057f",
+        "ecart": 2,
+        "origine": "COLLECTE_INCREMENTALE_PRODUCTION",
+        "mode": "ECART_RESIDUEL"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-12-15",
+      "format_structure_geny": true
     },
     "2770250": {
       "nom": "KARAMEL DES BOSC",
@@ -290252,14 +290250,14 @@
     }
   },
   "passage_utc": "2026-12-23T12:05:51.393815+00:00",
-  "maj_utc": "2026-12-23T12:26:00.584583+00:00",
+  "maj_utc": "2026-12-23T12:26:04.813649+00:00",
   "bilan": {
     "chevaux_suivis": 7009,
     "tentatives_collecte": 36,
-    "captures_validees": 23,
+    "captures_validees": 24,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 8,
-    "collectes_rejetees": 13,
+    "collectes_rejetees": 12,
     "synchronisations_en_attente": 4,
     "actualisations_en_attente": 5354
   },
@@ -290882,24 +290880,24 @@
   "sync_kpi_utc": "2026-12-23T11:43:30.289568+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-23T12:05:51.393815+00:00",
-    "controle_utc": "2026-12-23T12:26:00.584583+00:00",
+    "controle_utc": "2026-12-23T12:26:04.813649+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 23,
+    "carrieres_completes_distinctes": 24,
     "premiere_carriere_validee_secondes": 191.16,
     "captures_incompletes_rejetees": 8,
-    "captures_avec_reserve": 0,
+    "captures_avec_reserve": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 36,
+    "requetes_http_geny": 37,
     "requetes_geny_par_ressource": {
-      "document": 36
+      "document": 37
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 814.66,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 25.51,
+    "duree_acces_geny_secondes": 26.32,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 68.48,
+    "carrieres_validees_par_heure_cycle": 71.2,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -290928,7 +290926,7 @@
     "synchronisations_en_attente": 4,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-23T12:24:51.995460+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-23T12:26:04.684876+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
