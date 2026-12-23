@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-26",
+  "courses": {},
+  "alertes": [
+    "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
+  ],
+  "source_programme": "PMU_API",
+  "dernier_controle_pmu": "2026-12-23T05:02:19.852781+00:00",
+  "diagnostic_pmu": {
+    "date": "2026-12-26",
+    "horodatage_utc": "2026-12-23T05:02:19.852781+00:00",
+    "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/26122026",
+    "statut": "ZERO_COURSE_A_DIAGNOSTIQUER",
+    "courses_retenues": 0,
+    "reunions_recues": 1,
+    "reunions_francaises": 0,
+    "reunions_pays_inconnu": 0,
+    "reunions_etrangeres": 1,
+    "courses_recues": 6,
+    "exclusions": {
+      "pays_etranger": 1
+    },
+    "pays_observes": {
+      "DEU": 1
+    },
+    "exemples_reunions": [
+      {
+        "pays": "DEU",
+        "champs_reunion": [
+          "audience",
+          "cached",
+          "cagnottes",
+          "courses",
+          "dateReunion",
+          "derniereReunion",
+          "disciplinesMere",
+          "hippodrome",
+          "meteo",
+          "nature",
+          "numExterne",
+          "numOfficiel",
+          "numOfficielReunionPrecedente",
+          "numOfficielReunionSuivante",
+          "offresInternet",
+          "parisEvenement",
+          "pays",
+          "prochaineCourse",
+          "specialites",
+          "statut",
+          "timezoneOffset"
+        ],
+        "champs_hippodrome": [
+          "code",
+          "libelleCourt",
+          "libelleLong"
+        ]
+      }
+    ],
+    "courses_p1": 0,
+    "courses_p2": 0,
+    "decisions_metier": [],
+    "hippodromes_a_verifier": [],
+    "inventaire_reunions": [],
+    "courses_jalons": []
+  },
+  "incidents_preparation": {
+    "2026-12-26_PROGRAMME|Programme PMU": {
+      "utc": "2026-12-23T05:02:20.220434+00:00",
+      "course": "2026-12-26_PROGRAMME",
+      "etape": "Programme PMU",
+      "motif": "AUCUNE_COURSE_RETENUE",
+      "etat": "À reprendre"
+    }
+  },
+  "fiches_geny_budget_consommees": 0
+}
