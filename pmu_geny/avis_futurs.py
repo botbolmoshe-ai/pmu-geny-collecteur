@@ -228,14 +228,26 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
     # L'index historique est facultatif. Une panne de W02 ne bloque pas les avis.
     index = lire(cache / geny_public.DOSSIER / f'{jour}.json')
     stamp = instant(index.get('capture'))
-    frais = stamp and timedelta(0) <= now - stamp < timedelta(hours=2)
+    # Le flux individuel utilise les mêmes preuves de lien que W02 :
+    # une correspondance datée de moins de 12 h, puis vérification exacte
+    # de l'identité, de la course et du partant avant tout enregistrement.
+    # Ne pas jeter un répertoire encore exploitable juste avant la reprise J1.
+    fraicheur = geny_public.FRAICHEUR_LIENS if individuel_only else timedelta(hours=2)
+    frais = stamp and timedelta(0) <= now - stamp < fraicheur
+    origine_index = 'ARCHIVE' if frais else 'LECTURE'
     if not frais:
         if not any(eligible(c, clock()) for c in courses):
             return
         html = lire_page('chevaux/' + jour)
         if not html:
             return
-        index = {'liens': geny_public.repertoire(html, jour)}
+        try:
+            index = {'liens': geny_public.repertoire(html, jour)}
+        except (KeyError, ValueError, TypeError, AttributeError):
+            index = {'liens': {}}
+        if not index['liens']:
+            print('AVIS_GENY_REPERTOIRE_SANS_LIENS', jour, flush=True)
+            return
         sleep(10)
     candidats = []
     for c in courses:
@@ -271,6 +283,10 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
             route = f'{base[1]}/course/{identifiant_course}'
             priorite = {'P1': 0, 'P2': 1}.get(c.get('priorite_metier'), 2)
             candidats.append((bool(precedent), priorite, depart, key, engagement, numero, p, fiche, c, route))
+    if individuel_only:
+        print('AVIS_GENY_REPERTOIRE', origine_index, jour,
+              'courses', len(courses), 'partants', sum(effectifs.values()),
+              'candidats', len(candidats), 'deja_couverts', sum(couverts.values()), flush=True)
     # Tenter une page de course à la place de plusieurs fiches, dans le même
     # budget et sans changer de client ni relancer après un refus.
     groupes = defaultdict(list)
