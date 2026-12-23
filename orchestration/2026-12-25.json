@@ -4,7 +4,7 @@
     "R1C1": {
       "identifiant_geny": null,
       "etat": "A_DECOUVRIR",
-      "tentative_anticipation_utc": "2026-12-23T11:16:17.431519+00:00",
+      "tentative_anticipation_utc": "2026-12-23T13:31:14.100620+00:00",
       "depart": "2026-12-25T12:48:00+01:00",
       "nom": "PRIX DE BIONCOURT",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
@@ -24,7 +24,7 @@
     "R1C2": {
       "identifiant_geny": null,
       "etat": "A_DECOUVRIR",
-      "tentative_anticipation_utc": "2026-12-23T11:16:23.423673+00:00",
+      "tentative_anticipation_utc": "2026-12-23T13:31:19.704625+00:00",
       "depart": "2026-12-25T13:23:00+01:00",
       "nom": "PRIX DE GRETZ",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
@@ -44,7 +44,7 @@
     "R1C3": {
       "identifiant_geny": null,
       "etat": "A_DECOUVRIR",
-      "tentative_anticipation_utc": "2026-12-23T11:16:27.736644+00:00",
+      "tentative_anticipation_utc": "2026-12-23T13:31:24.302964+00:00",
       "depart": "2026-12-25T13:58:00+01:00",
       "nom": "PRIX DE LOCHES",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
@@ -64,7 +64,7 @@
     "R1C4": {
       "identifiant_geny": null,
       "etat": "A_DECOUVRIR",
-      "tentative_anticipation_utc": "2026-12-23T11:16:32.057270+00:00",
+      "tentative_anticipation_utc": "2026-12-23T13:31:28.981540+00:00",
       "depart": "2026-12-25T14:33:00+01:00",
       "nom": "PRIX DE LANNILIS",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
@@ -84,7 +84,7 @@
     "R1C5": {
       "identifiant_geny": null,
       "etat": "A_DECOUVRIR",
-      "tentative_anticipation_utc": "2026-12-23T11:16:36.378668+00:00",
+      "tentative_anticipation_utc": "2026-12-23T13:31:33.914701+00:00",
       "depart": "2026-12-25T15:15:00+01:00",
       "nom": "PRIX DU GARD",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
@@ -104,7 +104,7 @@
     "R1C6": {
       "identifiant_geny": null,
       "etat": "A_DECOUVRIR",
-      "tentative_anticipation_utc": "2026-12-23T11:16:40.564878+00:00",
+      "tentative_anticipation_utc": "2026-12-23T13:31:39.131293+00:00",
       "depart": "2026-12-25T15:50:00+01:00",
       "nom": "PRIX DE LUYNES",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
@@ -124,7 +124,7 @@
     "R1C7": {
       "identifiant_geny": null,
       "etat": "A_DECOUVRIR",
-      "tentative_anticipation_utc": "2026-12-23T11:16:44.694579+00:00",
+      "tentative_anticipation_utc": "2026-12-23T13:31:43.977016+00:00",
       "depart": "2026-12-25T16:25:00+01:00",
       "nom": "PRIX D'EVREUX",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
@@ -144,7 +144,7 @@
     "R1C8": {
       "identifiant_geny": null,
       "etat": "A_DECOUVRIR",
-      "tentative_anticipation_utc": "2026-12-23T11:16:49.146309+00:00",
+      "tentative_anticipation_utc": "2026-12-23T13:31:48.898293+00:00",
       "depart": "2026-12-25T17:02:00+01:00",
       "nom": "PRIX DE CONCARNEAU",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
@@ -194,20 +194,23 @@
   ],
   "diagnostic_pmu": {
     "date": "2026-12-25",
-    "horodatage_utc": "2026-12-23T12:46:19.468499+00:00",
+    "horodatage_utc": "2026-12-23T13:31:13.604523+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 8,
-    "reunions_recues": 2,
+    "reunions_recues": 4,
     "reunions_francaises": 2,
     "reunions_pays_inconnu": 0,
-    "reunions_etrangeres": 0,
-    "courses_recues": 15,
+    "reunions_etrangeres": 2,
+    "courses_recues": 30,
     "exclusions": {
-      "metier_hors_trot": 7
+      "metier_hors_trot": 7,
+      "pays_etranger": 2
     },
     "pays_observes": {
-      "FRA": 2
+      "FRA": 2,
+      "NLD": 1,
+      "DEU": 1
     },
     "exemples_reunions": [
       {
@@ -263,6 +266,68 @@
           "pays",
           "prochaineCourse",
           "regionHippique",
+          "specialites",
+          "statut",
+          "timezoneOffset"
+        ],
+        "champs_hippodrome": [
+          "code",
+          "libelleCourt",
+          "libelleLong"
+        ]
+      },
+      {
+        "pays": "NLD",
+        "champs_reunion": [
+          "audience",
+          "cached",
+          "cagnottes",
+          "courses",
+          "dateReunion",
+          "derniereReunion",
+          "disciplinesMere",
+          "hippodrome",
+          "meteo",
+          "nature",
+          "numExterne",
+          "numOfficiel",
+          "numOfficielReunionPrecedente",
+          "numOfficielReunionSuivante",
+          "offresInternet",
+          "parisEvenement",
+          "pays",
+          "prochaineCourse",
+          "specialites",
+          "statut",
+          "timezoneOffset"
+        ],
+        "champs_hippodrome": [
+          "code",
+          "libelleCourt",
+          "libelleLong"
+        ]
+      },
+      {
+        "pays": "DEU",
+        "champs_reunion": [
+          "audience",
+          "cached",
+          "cagnottes",
+          "courses",
+          "dateReunion",
+          "derniereReunion",
+          "disciplinesMere",
+          "hippodrome",
+          "meteo",
+          "nature",
+          "numExterne",
+          "numOfficiel",
+          "numOfficielReunionPrecedente",
+          "numOfficielReunionSuivante",
+          "offresInternet",
+          "parisEvenement",
+          "pays",
+          "prochaineCourse",
           "specialites",
           "statut",
           "timezoneOffset"
@@ -985,5 +1050,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-23T12:46:19.468499+00:00"
+  "dernier_controle_pmu": "2026-12-23T13:31:13.604523+00:00"
 }
