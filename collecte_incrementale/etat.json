@@ -289138,7 +289138,21 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-25T11:48:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-23T12:15:59.135246+00:00",
+        "statut": "AUCUN_DEPART_GENY",
+        "motifs": [
+          "AUCUN_DEPART_GENY"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "nombre_annonce_geny": 0,
+        "nombre_extrait": 0,
+        "diagnostic": "resultats/incremental/2912238/1798028158641187460/resultat.json"
+      }
     },
     "2909349": {
       "nom": "OMACKER DE MALIGUE",
@@ -289941,7 +289955,7 @@
     }
   },
   "passage_utc": "2026-12-23T12:05:51.393815+00:00",
-  "maj_utc": "2026-12-23T12:15:55.361789+00:00",
+  "maj_utc": "2026-12-23T12:15:59.171254+00:00",
   "bilan": {
     "chevaux_suivis": 7009,
     "tentatives_collecte": 11,
@@ -290571,7 +290585,7 @@
   "sync_kpi_utc": "2026-12-23T11:43:30.289568+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-23T12:05:51.393815+00:00",
-    "controle_utc": "2026-12-23T12:15:55.361789+00:00",
+    "controle_utc": "2026-12-23T12:15:59.171254+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "premiere_carriere_validee_secondes": 191.16,
@@ -290579,16 +290593,16 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 11,
+    "requetes_http_geny": 12,
     "requetes_geny_par_ressource": {
-      "document": 11
+      "document": 12
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 480.13,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 7.52,
+    "duree_acces_geny_secondes": 8.01,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 41.72,
+    "carrieres_validees_par_heure_cycle": 41.46,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
