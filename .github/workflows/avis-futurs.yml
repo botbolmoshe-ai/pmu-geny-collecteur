@@ -3,6 +3,9 @@ env:
   TZ: Europe/Paris
 on:
   workflow_call:
+    secrets:
+      GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON:
+        required: false
     inputs:
       source:
         required: true
@@ -20,6 +23,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 7
+    outputs:
+      publication: ${{ steps.collecte.outputs.publication }}
     env:
       SOURCE: ${{ inputs.source }}
       ZETURF_PILOTE_ACTIF: ${{ vars.ZETURF_PILOTE_ACTIF || 'true' }}
@@ -33,10 +38,51 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - run: |
+      - id: collecte
+        run: |
+          set -o pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # Ces deux lecteurs HTTP ne démarrent aucun navigateur.
           python -m pip install -q beautifulsoup4==4.14.3
           python -m pmu_geny.persistance_production --restaurer
+          # Seule une nouvelle preuve durable déclenche le writer ciblé.
+          # Les reçus d'ordonnancement ne sont pas des avis.
+          case "$SOURCE" in
+            geny) dossier=cache_pmu/avis_geny ;;
+            zeturf) dossier=cache_pmu/avis_zeturf_predepart ;;
+          esac
+          empreinte() {
+            if [[ -d "$dossier" ]]; then
+              find "$dossier" -type f -name '*.json' -print0 | sort -z | xargs -0 -r sha256sum | sha256sum
+            fi
+          }
+          avant="$(empreinte)"
           python -m pmu_geny.avis_futurs "$SOURCE"
+          if [[ "$(empreinte)" != "$avant" ]]; then
+            echo publication=true >> "$GITHUB_OUTPUT"
+          fi
+  publication:
+    needs: avis
+    if: needs.avis.outputs.publication == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: pmu-donnees-production
+      cancel-in-progress: false
+      queue: max
+    env:
+      SOURCE: ${{ inputs.source }}
+      GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
+      GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
+      ZETURF_COLLECTE_AUTORISEE: ${{ vars.ZETURF_COLLECTE_AUTORISEE || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: |
+          python -m pip install -q beautifulsoup4==4.14.3 google-auth==2.43.0 requests
+          python -m pmu_geny.persistance_production --restaurer
+          python -m pmu_geny.publier_avis_cibles "$SOURCE"

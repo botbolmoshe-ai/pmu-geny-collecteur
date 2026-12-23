@@ -113,6 +113,8 @@ jobs:
     needs: controle-echeances
     if: always() && !cancelled() && needs.controle-echeances.outputs.source_avis != ''
     uses: ./.github/workflows/avis-futurs.yml
+    secrets:
+      GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
     with:
       source: ${{ needs.controle-echeances.outputs.source_avis }}
 
