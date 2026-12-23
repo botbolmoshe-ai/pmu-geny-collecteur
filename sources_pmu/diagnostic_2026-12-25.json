@@ -1,17 +1,19 @@
 {
   "date": "2026-12-25",
-  "horodatage_utc": "2026-12-23T12:02:52.622267+00:00",
+  "horodatage_utc": "2026-12-23T12:46:19.468499+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 8,
-  "reunions_recues": 1,
-  "reunions_francaises": 1,
+  "reunions_recues": 2,
+  "reunions_francaises": 2,
   "reunions_pays_inconnu": 0,
   "reunions_etrangeres": 0,
-  "courses_recues": 8,
-  "exclusions": {},
+  "courses_recues": 15,
+  "exclusions": {
+    "metier_hors_trot": 7
+  },
   "pays_observes": {
-    "FRA": 1
+    "FRA": 2
   },
   "exemples_reunions": [
     {
@@ -35,6 +37,38 @@
         "parisEvenement",
         "pays",
         "prochaineCourse",
+        "specialites",
+        "statut",
+        "timezoneOffset"
+      ],
+      "champs_hippodrome": [
+        "code",
+        "libelleCourt",
+        "libelleLong"
+      ]
+    },
+    {
+      "pays": "FRA",
+      "champs_reunion": [
+        "audience",
+        "cached",
+        "cagnottes",
+        "courses",
+        "dateReunion",
+        "derniereReunion",
+        "disciplinesMere",
+        "hippodrome",
+        "meteo",
+        "nature",
+        "numExterne",
+        "numOfficiel",
+        "numOfficielReunionPrecedente",
+        "numOfficielReunionSuivante",
+        "offresInternet",
+        "parisEvenement",
+        "pays",
+        "prochaineCourse",
+        "regionHippique",
         "specialites",
         "statut",
         "timezoneOffset"
@@ -136,6 +170,83 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "hippodrome_normalise": "vincennes",
       "nombre_partants": 16
+    },
+    {
+      "code": "R2C1",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 45000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 6
+    },
+    {
+      "code": "R2C2",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 32000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 7
+    },
+    {
+      "code": "R2C3",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 19000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 7
+    },
+    {
+      "code": "R2C4",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 60000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 9
+    },
+    {
+      "code": "R2C5",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 34000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 11
+    },
+    {
+      "code": "R2C6",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 19000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 10
+    },
+    {
+      "code": "R2C7",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 34000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 15
     }
   ],
   "hippodromes_a_verifier": [],
@@ -370,6 +481,69 @@
         "categorieParticularite": "AUTOSTART",
         "montantPrix": 36000
       }
+    },
+    {
+      "code": "R2C1",
+      "date": "2026-12-25",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-25T12:00:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R2C2",
+      "date": "2026-12-25",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-25T12:30:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R2C3",
+      "date": "2026-12-25",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-25T13:05:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R2C4",
+      "date": "2026-12-25",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-25T13:40:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R2C5",
+      "date": "2026-12-25",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-25T14:15:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R2C6",
+      "date": "2026-12-25",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-25T14:50:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R2C7",
+      "date": "2026-12-25",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-25T15:32:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
     }
   ],
   "courses_jalons": [
