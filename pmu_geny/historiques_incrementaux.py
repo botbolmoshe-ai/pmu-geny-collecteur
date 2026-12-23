@@ -770,7 +770,7 @@ def checkpoint_distant(cache, *, queue=QUEUE, root=None):
     paths = (queue, queue.parent / 'recensements', queue.parent / 'passages') if queue == QUEUE else (queue.parent,)
     return publier(cache, root, chemins=(*paths, 'historiques', 'historiques_partiels',
                                   'historiques_versions', 'manifestes', 'sources_geny/liens',
-                                  'sources_geny/identites', 'etat_persistant.json', PREUVES),
+                                  'sources_geny/identites', 'etat_persistant.json', 'avis_geny_reemploi', PREUVES),
                    message='PMU : checkpoint collecte incrementale')
 
 
@@ -1163,7 +1163,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                             from .geny_public import collecter
                             client_geny = 'http_direct'
                             horse['lecture_incidents_v2'] = True
-                            report = collecter(horse, out)
+                            report = collecter(horse, out, cache_avis=cache) if not reprise else collecter(horse, out)
                         else:
                             if profil is None:
                                 profil = tempfile.TemporaryDirectory(prefix='pmu-geny-session-')
@@ -1189,6 +1189,20 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 if refus:
                     raise PermissionError(report['statut'])
                 memoriser_resolution(horse,report,out,cache=cache)
+                if (not reprise and requete_reelle and executor_reel and client_geny == 'navigateur'
+                        and report.get('identite_verifiee') and report.get('dossier')):
+                    # Réemploi : analyser la fiche déjà présente avant éventuel rejet de carrière.
+                    diagnostic = Path(report['dossier']) / 'diagnostic_geny.html'
+                    if diagnostic.is_file():
+                        from .avis_reemploi import reutiliser
+                        try:
+                            capture = instant(report.get('fin_utc'))
+                            if capture:
+                                report['avis_reemploi'] = reutiliser(
+                                    cache, horse, diagnostic.read_text(encoding='utf-8'),
+                                    report.get('url_fiche') or '', capture, maintenant=datetime.now(UTC))
+                        except Exception as exc:
+                            report['avis_reemploi'] = f'ERREUR_AVIS: {type(exc).__name__}'
                 if reprise and horse.get('preuve_identite'):
                     reprise.propager_identite(state,horse)
                 if not report.get('complet'):
@@ -1454,7 +1468,7 @@ def run(cache, *, max_minutes=15, max_chevaux=None, publier=False,
                 sheets_engine.synchroniser_correspondances()
                 state['sync_kpi_details'] = sheets_engine.synchroniser_kpi()
             else:
-                options = {'avis_geny': True} if (cache / 'avis_geny').is_dir() else {}
+                options = {'avis_geny': True} if any((cache / dossier).is_dir() for dossier in ('avis_geny', 'avis_geny_reemploi')) else {}
                 controle = sheets_engine.synchroniser_correspondances(include_kpi=True, reprises=True, **options)
                 a_reprendre = controle.pop('publications_a_reprendre', [])
                 reinscrire_publications(cache, state, a_reprendre)
