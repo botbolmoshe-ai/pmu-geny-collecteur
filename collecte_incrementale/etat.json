@@ -290135,7 +290135,26 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-25T11:48:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-23T12:25:40.531275+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:42/43"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 43,
+        "nombre_extrait": 42,
+        "diagnostic": "resultats/incremental/2767338/1798028739439709862/resultat.json",
+        "preuve_ecart_unitaire": {
+          "empreinte": "0507a9c807d449c7fcb02f60a742c2147d18b7d980f24c564d8294c32bf4dcf8",
+          "capture_utc": "2026-12-23T12:25:40.484658+00:00"
+        },
+        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
+      }
     },
     "2773960": {
       "nom": "KOEUR DE VANILLE",
@@ -290233,13 +290252,13 @@
     }
   },
   "passage_utc": "2026-12-23T12:05:51.393815+00:00",
-  "maj_utc": "2026-12-23T12:25:36.316400+00:00",
+  "maj_utc": "2026-12-23T12:25:40.559562+00:00",
   "bilan": {
     "chevaux_suivis": 7009,
     "tentatives_collecte": 35,
     "captures_validees": 23,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 7,
+    "captures_incompletes_rejetees": 8,
     "collectes_rejetees": 12,
     "synchronisations_en_attente": 4,
     "actualisations_en_attente": 5354
@@ -290863,24 +290882,24 @@
   "sync_kpi_utc": "2026-12-23T11:43:30.289568+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-23T12:05:51.393815+00:00",
-    "controle_utc": "2026-12-23T12:25:36.316400+00:00",
+    "controle_utc": "2026-12-23T12:25:40.559562+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 23,
     "premiere_carriere_validee_secondes": 191.16,
-    "captures_incompletes_rejetees": 7,
+    "captures_incompletes_rejetees": 8,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 35,
+    "requetes_http_geny": 36,
     "requetes_geny_par_ressource": {
-      "document": 35
+      "document": 36
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 800.8,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 24.42,
+    "duree_acces_geny_secondes": 25.51,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 69.88,
+    "carrieres_validees_par_heure_cycle": 69.63,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
