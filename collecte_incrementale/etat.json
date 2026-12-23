@@ -128463,7 +128463,7 @@
       "motif_actualisation": "PUBLICATION_GENY_EN_ATTENTE",
       "depart_a_venir_utc": "2026-12-25T13:33:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2839915",
       "geny": {
         "id": "2839915",
@@ -128476,7 +128476,7 @@
       "derniere_verification_utc": "2026-11-17T12:21:52.025019+00:00",
       "prochaine_verification_utc": "2026-11-18T12:21:52.025019+00:00",
       "nombre_performances": 20,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-12",
       "sync_details": {
@@ -128514,7 +128514,22 @@
       "id_pmu": "MOJITO PLANCHETTE-CHANCE UDE-OPIUM",
       "format_structure_geny": false,
       "nombre_annonce_geny": 20,
-      "premier_depart_reunion_utc": "2026-12-25T11:48:00+00:00"
+      "premier_depart_reunion_utc": "2026-12-25T11:48:00+00:00",
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-23T12:34:41.595773+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:20/21"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 21,
+        "nombre_extrait": 20,
+        "diagnostic": "resultats/incremental/2839915/1798029280879830943/resultat.json",
+        "diagnostic_tolerance_ecart": "LIGNE_ISOLEE:DISTANCE_NON_VERIFIEE",
+        "course_url_essayee": "https://www.geny.com/course/1698833/partants-pronostics"
+      }
     },
     "2840139": {
       "nom": "MASH POOK",
@@ -290311,13 +290326,13 @@
     }
   },
   "passage_utc": "2026-12-23T12:05:51.393815+00:00",
-  "maj_utc": "2026-12-23T12:34:36.952611+00:00",
+  "maj_utc": "2026-12-23T12:34:41.630972+00:00",
   "bilan": {
     "chevaux_suivis": 7009,
     "tentatives_collecte": 57,
     "captures_validees": 39,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 13,
+    "captures_incompletes_rejetees": 14,
     "collectes_rejetees": 18,
     "synchronisations_en_attente": 4,
     "actualisations_en_attente": 5354
@@ -290941,24 +290956,24 @@
   "sync_kpi_utc": "2026-12-23T11:43:30.289568+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-23T12:05:51.393815+00:00",
-    "controle_utc": "2026-12-23T12:34:36.952611+00:00",
+    "controle_utc": "2026-12-23T12:34:41.630972+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 39,
     "premiere_carriere_validee_secondes": 191.16,
-    "captures_incompletes_rejetees": 13,
+    "captures_incompletes_rejetees": 14,
     "captures_avec_reserve": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 57,
+    "requetes_http_geny": 58,
     "requetes_geny_par_ressource": {
-      "document": 57
+      "document": 58
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 1084.35,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 41.55,
+    "duree_acces_geny_secondes": 42.26,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 81.36,
+    "carrieres_validees_par_heure_cycle": 81.14,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
