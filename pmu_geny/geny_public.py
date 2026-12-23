@@ -17,6 +17,7 @@ from .liaison_chevaux_v22 import nom_normalise
 from .repertoires_geny import cle_course, hippodrome_geny, liens_repertoire
 
 DOSSIER = 'sources_geny/repertoires'
+FRAICHEUR_LIENS = timedelta(hours=12)
 UTC = timezone.utc
 
 
@@ -94,7 +95,7 @@ def liens_course(cache, engagement, course, now):
         return {}
     doc = lire(cache / DOSSIER / f'{jour}.json')
     stamp = instant(doc.get('capture'))
-    if not stamp or not timedelta(0) <= now - stamp < timedelta(hours=12):
+    if not stamp or not timedelta(0) <= now - stamp < FRAICHEUR_LIENS:
         return {}
     return liens_repertoire(doc, course.get('hippodrome'), int(code.split('C')[1]), local.strftime('%H:%M:%S'))
 
