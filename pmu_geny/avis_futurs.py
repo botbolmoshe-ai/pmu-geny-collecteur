@@ -152,7 +152,26 @@ def route_collective(course, ident):
     return ''
 
 
-def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
+def ordre_individuel_equilibre(candidats, effectifs, couverts, connus):
+    """Répartir le budget entre courses sans appel, au prorata du besoin."""
+    from collections import deque
+    groupes = defaultdict(deque)
+    for x in sorted(candidats, key=lambda x: (avis_geny.COLONNES[1] in connus[x[3]], x)):
+        groupes[x[4]].append(x)
+    rangs = defaultdict(int)
+    while groupes:
+        def cle(engagement):
+            premier = groupes[engagement][0]
+            proportion = (couverts.get(engagement, 0) + rangs[engagement]) / max(1, effectifs.get(engagement, 1))
+            return (premier[1], avis_geny.COLONNES[1] in connus[premier[3]], proportion, premier[2], engagement)
+        engagement = min(groupes, key=cle)
+        yield groupes[engagement].popleft()
+        rangs[engagement] += 1
+        if not groupes[engagement]:
+            del groupes[engagement]
+
+
+def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, individuel_only=False):
     # Une seule lecture du répertoire, puis au plus huit fiches avant départ.
     path = cache / ETAT
     state = lire(path)
@@ -171,12 +190,13 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
         return
     jour = courses[0]['date']
     reprise_j1 = bool(courses[0].get('reprise_avis_j1'))
-    collectif_seul = courses[0].get('phase_avis') == 'H10'
+    collectif_seul = not individuel_only and courses[0].get('phase_avis') == 'H10'
     if state.get('jour') != jour:
         state = {'jour': jour, 'essais': {}}
     essais = state['essais']
     collectifs = state.setdefault('collectifs', {})
     connus = {}
+    effectifs, couverts = {}, defaultdict(int)
     routes_indisponibles = state.setdefault('routes_collectives_indisponibles', {})
 
     def lire_page(route, *, collective=False):
@@ -223,15 +243,22 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
         depart = instant(c['depart'])
         liens = geny_public.liens_repertoire(index, c['hippodrome'], int(c['code'].split('C')[1]),
                                              depart.astimezone(PARIS).strftime('%H:%M:%S'))
-        for numero, p in lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {}).items():
+        partants = lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {})
+        if individuel_only:
+            effectifs[engagement] = sum(p.get('statut_np') == 'PARTANT' for p in partants.values())
+        for numero, p in partants.items():
             fiche = liens.get(numero)
             if not fiche or p.get('statut_np') != 'PARTANT' or not nom_geny_concordant(p['nom'], fiche):
                 continue
             key = engagement + '_' + numero
             precedent = essais.get(key, {})
             if (not reprise_j1 and precedent.get('termine')) or (instant(precedent.get('reprise')) or now) > now:
+                if individuel_only and precedent.get('termine'):
+                    couverts[engagement] += 1
                 continue
             connus[key] = set(avis_geny.champs_sheet(cache, engagement, numero, p, depart, now))
+            if individuel_only and avis_geny.COLONNES[1] in connus[key]:
+                couverts[engagement] += 1
             if (avis_geny.COLONNES[1] in connus[key] if reprise_j1
                     else all(champ in connus[key] for champ in avis_geny.COLONNES)):
                 continue
@@ -266,7 +293,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
     # possibles pour les fiches si les pages collectives n'ont rien publié.
     collectives = sorted(ordre, key=lambda x: (
         bool(collectifs.get(x[4])), collectifs.get(x[4], ''), x[1], x[2]))
-    for _, _, _, _, engagement, _, _, fiche, c, _ in collectives:
+    for _, _, _, _, engagement, _, _, fiche, c, _ in ([] if individuel_only else collectives):
         if requetes >= (8 if collectif_seul else 4):
             break
         groupe = groupes[engagement]
@@ -317,8 +344,9 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep):
     if collectif_seul:
         return
     # Les partants sans commentaire d'abord ; ne pas relire un duo statut + commentaire complet.
-    for _, _, _, key, engagement, numero, p, fiche, c, route in sorted(
-            ordre, key=lambda x: avis_geny.COLONNES[1] in connus[x[3]]):
+    ordre_fiches = (ordre_individuel_equilibre(ordre, effectifs, couverts, connus) if individuel_only
+                     else sorted(ordre, key=lambda x: avis_geny.COLONNES[1] in connus[x[3]]))
+    for _, _, _, key, engagement, numero, p, fiche, c, route in ordre_fiches:
         if requetes >= 8:
             break
         if key in complets:
@@ -434,7 +462,8 @@ def main():
         print('AVIS_PHASE_JOUR', source, phase, len(courses), flush=True)
     try:
         if source == 'geny':
-            geny(cache, courses, clock)
+            # Pour les avis individuels, les pages collectives ne livrent pas les cribles.
+            geny(cache, courses, clock, individuel_only=True)
         else:
             zeturf(cache, courses, clock, actif)
     except Exception:

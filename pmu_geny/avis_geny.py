@@ -348,6 +348,10 @@ def capturer(cache, horse, rapport, *, html=None, retrospectif=False):
 
 
 def champs_sheet(cache, engagement, numero, partant, depart, maintenant):
+    # Réemploi : conserver strictement l'ancien chemin s'il n'existe aucun réemploi.
+    from .avis_reemploi import DOSSIER_REEMPLOI, champs_combines
+    if (cache / DOSSIER_REEMPLOI / f'{engagement}_{numero}.json').is_file():
+        return champs_combines(cache, engagement, numero, partant, depart, maintenant)
     doc = lire(cache / DOSSIER / f'{engagement}_{numero}.json')
     capture = instant(doc.get('capture_utc'))
     nom = nom_normalise(partant.get('nom'))

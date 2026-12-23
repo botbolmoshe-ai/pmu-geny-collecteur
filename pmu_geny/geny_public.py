@@ -327,7 +327,7 @@ def historique(html, cheval, stamp):
     return doc
 
 
-def collecter(horse, out):
+def collecter(horse, out, *, cache_avis=None):
     from .liens_geny_course import url_fiche_canonique
     cheval = dict(horse['geny'])
     url = cheval['url_geny'] = url_fiche_canonique(cheval['url_geny'])
@@ -337,6 +337,15 @@ def collecter(horse, out):
     rapport = dict(dossier=str(out), statut=meta['statut'], complet=False)
     if not html:
         return rapport
+    if cache_avis is not None:
+        from .avis_reemploi import reutiliser
+        stamp = datetime.now(UTC)
+        try:
+            rapport['avis_reemploi'] = reutiliser(
+                cache_avis, horse, html, url, stamp, maintenant=stamp)
+        except Exception as exc:
+            # Aucun incident avis ne bloque la carrière.
+            rapport['avis_reemploi'] = f'ERREUR_AVIS: {type(exc).__name__}'
     try:
         doc = historique(html, cheval, datetime.now(UTC))
     except (TypeError, KeyError, ValueError, AttributeError) as exc:
