@@ -28897,7 +28897,7 @@
         "url_geny": "https://www.geny.com/cheval/2729910-jean-balthazar",
         "course": "1706583"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2729910",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-02T22:49:05.413149+00:00",
@@ -28905,7 +28905,7 @@
       "prochaine_verification_utc": "2026-12-03T22:49:05.413149+00:00",
       "nombre_performances": 65,
       "nombre_annonce_geny": 65,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-18",
       "sync_details": {
@@ -28931,7 +28931,22 @@
       },
       "sync_utc": "2026-12-02T22:49:29.666264+00:00",
       "derniere_course_officielle_utc": "2026-12-03T17:00:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-23T16:35:20.786454+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:65/66"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 66,
+        "nombre_extrait": 65,
+        "diagnostic": "resultats/incremental/2729910/1798043720026515331/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1702108/partants-pronostics"
+      }
     },
     "2729911": {
       "nom": "JINGLE LOVER",
@@ -292918,13 +292933,13 @@
     }
   },
   "passage_utc": "2026-12-23T16:11:31.487106+00:00",
-  "maj_utc": "2026-12-23T16:35:15.387851+00:00",
+  "maj_utc": "2026-12-23T16:35:20.839439+00:00",
   "bilan": {
     "chevaux_suivis": 7041,
     "tentatives_collecte": 55,
     "captures_validees": 27,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 23,
+    "captures_incompletes_rejetees": 24,
     "collectes_rejetees": 28,
     "synchronisations_en_attente": 5,
     "actualisations_en_attente": 5295
@@ -293624,24 +293639,24 @@
   "sync_kpi_utc": "2026-12-23T16:10:07.844591+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-23T16:11:31.487106+00:00",
-    "controle_utc": "2026-12-23T16:35:15.387851+00:00",
+    "controle_utc": "2026-12-23T16:35:20.839439+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 27,
     "premiere_carriere_validee_secondes": 191.59,
-    "captures_incompletes_rejetees": 23,
+    "captures_incompletes_rejetees": 24,
     "captures_avec_reserve": 7,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 55,
+    "requetes_http_geny": 56,
     "requetes_geny_par_ressource": {
-      "document": 55
+      "document": 56
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 631.48,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 67.28,
+    "duree_acces_geny_secondes": 68.04,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 68.26,
+    "carrieres_validees_par_heure_cycle": 68.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
