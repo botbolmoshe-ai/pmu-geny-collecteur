@@ -291896,7 +291896,7 @@
     },
     "2779617": {
       "nom": "FEDE JET",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "1",
       "engagement": "2026-12-26_R1C3",
       "vu_utc": "2026-12-23T16:11:31.487106+00:00",
@@ -291904,7 +291904,7 @@
       "id_pmu": "FEDE JET-RUMBA JET-MAHARAJAH",
       "verification_periodique": true,
       "id": "2779617",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2779617",
         "nom": "Fede Jet",
@@ -291915,28 +291915,23 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2021,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "premier_depart_reunion_utc": "2026-12-26T12:23:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-23T15:49:21.789954+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:71/72"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 72,
-        "nombre_extrait": 71,
-        "diagnostic": "resultats/incremental/2779617/1798040960858901168/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "ba542a3916c8a1deb6a78e267a7e42df39c9d7c3388f100480eeec921f0b4a92",
-          "capture_utc": "2026-12-23T15:49:21.648995+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-23T16:14:42.909791+00:00",
+      "derniere_verification_utc": "2026-12-23T16:14:42.909791+00:00",
+      "prochaine_verification_utc": "2026-12-24T16:14:42.909791+00:00",
+      "nombre_performances": 71,
+      "nombre_annonce_geny": 72,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-23T15:49:21.648995+00:00",
+        "empreinte": "ba542a3916c8a1deb6a78e267a7e42df39c9d7c3388f100480eeec921f0b4a92"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-12-04",
+      "format_structure_geny": true
     },
     "2650848": {
       "nom": "HEUREUX DE FLEUR",
@@ -292888,14 +292883,14 @@
     }
   },
   "passage_utc": "2026-12-23T16:11:31.487106+00:00",
-  "maj_utc": "2026-12-23T16:14:37.147799+00:00",
+  "maj_utc": "2026-12-23T16:14:44.006997+00:00",
   "bilan": {
     "chevaux_suivis": 7041,
     "tentatives_collecte": 7,
-    "captures_validees": 0,
+    "captures_validees": 1,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 2,
-    "collectes_rejetees": 7,
+    "collectes_rejetees": 6,
     "synchronisations_en_attente": 5,
     "actualisations_en_attente": 5295
   },
@@ -293594,24 +293589,24 @@
   "sync_kpi_utc": "2026-12-23T16:10:07.844591+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-23T16:11:31.487106+00:00",
-    "controle_utc": "2026-12-23T16:14:37.147799+00:00",
+    "controle_utc": "2026-12-23T16:14:44.006997+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 0,
-    "premiere_carriere_validee_secondes": null,
+    "carrieres_completes_distinctes": 1,
+    "premiere_carriere_validee_secondes": 191.59,
     "captures_incompletes_rejetees": 2,
-    "captures_avec_reserve": 0,
+    "captures_avec_reserve": 1,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 7,
+    "requetes_http_geny": 8,
     "requetes_geny_par_ressource": {
-      "document": 7
+      "document": 8
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 79.32,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 7.6,
+    "duree_acces_geny_secondes": 9.05,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 0.0,
+    "carrieres_validees_par_heure_cycle": 18.7,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -293640,7 +293635,7 @@
     "synchronisations_en_attente": 5,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-23T16:06:07.599587+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-23T16:14:42.909791+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
