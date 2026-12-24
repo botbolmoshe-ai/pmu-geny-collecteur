@@ -1,3 +1,12 @@
+import sys
+from pathlib import Path
+
+# Streamlit Cloud peut lancer app.py depuis dashboard/ ; le calcul Performance
+# est partagé avec NiceGUI, situé à la racine du dépôt.
+_repository_root = str(Path(__file__).resolve().parents[1])
+if _repository_root not in sys.path:
+    sys.path.append(_repository_root)
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px

@@ -152,6 +152,22 @@ class AppTests(unittest.TestCase):
         self.mock_coverage.assert_not_called()
         self.assertTrue(any('Lecture seule' in x.value for x in self.app.caption))
 
+    def test_performance_demarrage_depuis_dossier_dashboard(self):
+        # Le runner de CI démarre à la racine, contrairement à certains hébergeurs.
+        import os
+        import subprocess
+        import sys
+
+        env = dict(os.environ)
+        env.pop('PYTHONPATH', None)
+        result = subprocess.run(
+            [sys.executable, '-m', 'unittest',
+             'test_app.AppTests.test_performance_couverture_journaliere_et_lecture_en_cache'],
+            cwd=Path(__file__).resolve().parent, env=env,
+            capture_output=True, text=True, timeout=60,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_performance_couverture_journaliere_et_lecture_en_cache(self):
         import json
         self.source()
