@@ -84,6 +84,28 @@ class AppTests(unittest.TestCase):
         self.api.spreadsheets().get().execute.return_value={'sheets':[{'properties':{'title':'Historique qualité'}}] if history else []}
         self.api.spreadsheets().values().batchGet().execute.return_value={'valueRanges':data}
 
+    def test_comparatif_et_referentiel_sont_visibles_sans_recalcul(self):
+        self.source(history=False)
+        self.app.session_state.authenticated = True
+        self.app.run()
+        reader = self.api.spreadsheets().values().get()
+        reader.execute.return_value = {'values': [
+            ['COMPARATIF ML'], [], ['Date','Course','Prix','Départ (Paris)',
+                                   'ML Gradient Boosting','ML LightGBM','Statut'],
+            [self.today.isoformat(),'R1C1','Prix','12:00','1 – 2 – 3','3 – 2 – 1','GB et LightGBM figés']]}
+        self.app.radio[0].set_value('Comparatif ML').run()
+        self.assertEqual(len(self.app.exception), 0)
+        frame = self.app.dataframe[0].value
+        self.assertEqual(list(frame['ML Gradient Boosting']), ['1 – 2 – 3'])
+        self.assertEqual(list(frame['ML LightGBM']), ['3 – 2 – 1'])
+        reader.execute.return_value = {'values': [
+            ['Nature du cheval'], ['Critères'], ['ID Geny','Cheval','Nature du cheval',
+                                                'Carrière · Taux de podiums'],
+            ['2780771','Ready Star','Candidat Crack','55,6%']]}
+        self.app.radio[0].set_value('Référentiels').run()
+        self.assertEqual(len(self.app.exception), 0)
+        self.assertEqual(self.app.dataframe[0].value.iloc[0]['Nature du cheval'], 'Candidat Crack')
+
     def test_refonte_affiche_les_axes_et_le_jalon_experimentation(self):
         from trot_analytics.quality_schema import AXES, HEADERS, SOURCE_HEADERS
         self.source(history=False)

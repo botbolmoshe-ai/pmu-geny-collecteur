@@ -21,6 +21,20 @@ from trot_analytics.profils import (
 )
 from trot_analytics.affichage_registre_v2 import HORS_PERIMETRE, cote_affichee, profils_ligne
 
+from trot_analytics.registry_views import (
+    REF, TANDEM, COMPARE, VIEWS, FIELDS, PROFILES, DETAIL, coverage_comments, parse_view, filter_view, profiles_in,
+)
+
+# Couleurs d'affichage uniquement. PALETTE est également utilisée par le
+# moteur Sheets pour ses règles de formatage : ne pas modifier ce contrat.
+PALETTE = {
+    **PALETTE,
+    'Candidat Crack': ('#123b72', '#75eee1', '◆'),
+    'Performeur Régulier': ('#14532d', '#dcfce7', '●'),
+    'Performeur régulier': ('#14532d', '#dcfce7', '●'),
+    'Possible Gagnant': ('#854d0e', '#fef3c7', '▲'),
+}
+
 st.set_page_config(page_title="TROT Analytics", page_icon="📊", layout="wide", initial_sidebar_state="collapsed")
 TABS=("Courses & Prévisions","Résultats & Analyse","Data Quality & KPI")
 HISTORY_TAB="Historique qualité"
@@ -67,6 +81,16 @@ def read_registry():
     if not data[0] or "Clé course (technique)" not in data[0][0]: raise ValueError("Schéma courses incompatible")
     extras = dict(zip((name for name, _ in optional), data[3:]))
     return (*data[:3], extras.get(HISTORY_TAB, []), extras.get(SUPERVISION_TAB, []), datetime.now(timezone.utc))
+
+@st.cache_data(ttl=120, show_spinner=False)
+def read_view(tab):
+    creds = Credentials.from_service_account_info(dict(st.secrets["google_service_account"]), scopes=SCOPES)
+    api = build("sheets", "v4", credentials=creds, cache_discovery=False)
+    response = api.spreadsheets().values().get(
+        spreadsheetId=st.secrets["spreadsheet_id"], range=f"'{tab}'!A:{VIEWS[tab][0]}",
+        valueRenderOption="FORMATTED_VALUE").execute(num_retries=2)
+    return parse_view(tab, response.get("values", []))
+
 
 @st.cache_data(ttl=300, show_spinner=False)
 def read_geny_history():
@@ -161,6 +185,7 @@ with st.sidebar:
 if actualiser:
     read_registry.clear()
     read_geny_history.clear()
+    read_view.clear()
     lire_couverture.clear()
 if deconnexion:
     st.session_state.authenticated=False
@@ -173,7 +198,7 @@ except Exception:
     st.stop()
 now=datetime.now(timezone.utc)
 st.sidebar.caption("Registre lu à " + afficher_instant(loaded) + " (Paris).")
-page=st.radio("Navigation",["Accueil","Courses","Résultats","Performance","Historique","Qualité"],horizontal=True, label_visibility="collapsed", key="navigation")
+page=st.radio("Navigation",["Accueil","Courses","Résultats","Performance","Historique","Référentiels","Comparatif ML","Qualité"],horizontal=True, label_visibility="collapsed", key="navigation")
 if page in ("Accueil","Courses","Résultats"):
     filtres_programme = st.popover("Date et hippodrome")
     day = filtres_programme.date_input("Date", value=now.astimezone(PARIS).date(),
@@ -336,17 +361,21 @@ elif page=="Courses":
                 st.caption(f"Données disponibles · Cotes {couverts}/{len(confirms)} · "
                            f"Historiques {historiques}/{len(confirms)} partants confirmés")
 
+            avis_coverage = coverage_comments(rows)
+            st.caption("Commentaires publiés · " + " · ".join(
+                f"{source} {n}/{total}" for source, (n, total) in avis_coverage.items())
+                + " · Statuts et bruits seuls non comptés.")
             st.markdown("#### Les partants")
             with st.popover("Filtres et colonnes"):
                 profil_filtre = st.multiselect(
                     "Filtrer les partants par profil",
-                    [*PALETTE, NON_EVALUABLE, AUCUN_PROFIL, HORS_PERIMETRE], key="profils_filtre")
+                    [*PROFILES, NON_EVALUABLE, AUCUN_PROFIL, HORS_PERIMETRE], key="profils_filtre")
                 geny_filtre = st.multiselect("Filtrer par correspondance PMU–Geny", list(STATUTS_GENY),
                                             format_func=lambda code: STATUTS_GENY[code][0])
                 details_partants = st.checkbox("Afficher les colonnes détaillées", key="details_partants")
                 st.caption("Un profil absent n’empêche pas un pronostic.")
             visibles = [
-                (not profil_filtre or bool(set(profil_filtre).intersection(profils_ligne(row))))
+                (not profil_filtre or bool(set(profil_filtre).intersection(profiles_in(SEPARATEUR_PROFILS.join(profils_ligne(row))))))
                 and (not geny_filtre or statut_ligne(row) in geny_filtre)
                 for row in rows
             ]
@@ -357,7 +386,10 @@ elif page=="Courses":
                        "Non-partant (NP)", "Historique · Nb performances récupérées",
                        "Données actuelles · Mise à jour UTC"]
             partants = pd.DataFrame(rows)
-            if "Statut Geny" in partants and partants["Statut Geny"].fillna("").ne("").any():
+            columns.extend(field for field in DETAIL if field not in columns and field in partants)
+
+            if "Statut Geny" in columns:
+                columns.remove("Statut Geny")
                 columns.insert(2, "Statut Geny")
             partants["Cote PMU"] = odds
             partants[COLONNE_GENY] = [STATUTS_GENY[statut_ligne(row)][0] for row in rows]
@@ -433,6 +465,19 @@ elif page=="Courses":
                 if avis := row.get("Avis synthétisé"):
                     st.markdown("#### Avis synthétisé")
                     st.text(avis)
+                for libelle, champ in (("Commentaire ZEturf", "ZEturf · Commentaire avant course"),
+                                       ("Bruit d’écurie ZEturf", "ZEturf · Bruit d’écurie")):
+                    if avis := row.get(champ):
+                        st.markdown(f"#### {libelle}")
+                        st.text(avis)
+                if source := row.get("ZEturf · Source et capture UTC"):
+                    st.caption(source)
+                if row.get("Driver / Jockey"):
+                    st.markdown("#### Tandem du jour")
+                    for champ in ("Driver / Jockey", "Cheval–driver · Courses attestées (365 j)",
+                                  "Cheval–driver · Podiums (%, 365 j)", "Cheval–driver · Source ou état"):
+                        if row.get(champ) not in ("", None):
+                            st.text(f"{champ} : {row[champ]}")
                 if avis := row.get("Avis expert PMU"):
                     st.markdown("#### Avis expert PMU")
                     st.text(avis)
@@ -515,6 +560,28 @@ elif page=="Performance":
         render_performance(comparison, period)
 elif page=="Historique":
     render_geny(page)
+elif page in ("Référentiels", "Comparatif ML"):
+    tab = COMPARE if page == "Comparatif ML" else st.radio("Onglet", [REF, TANDEM], horizontal=True)
+    st.subheader(tab)
+    if tab == COMPARE:
+        st.caption("Deux modèles figés en comparaison sur la même photo H−2, distincts du ML actif. Aucun nouveau calcul.")
+        day = st.date_input("Date des courses", value=now.astimezone(PARIS).date(),
+                            format="DD/MM/YYYY", key="date_comparatif").isoformat()
+        options = dict(day=day)
+    else:
+        st.caption("Registre courant, distinct du contexte archivé d'une prédiction.")
+        horse = st.text_input("Nom ou identifiant du cheval", key="ref_cheval")
+        options = dict(horse=horse)
+        if tab == REF:
+            options["profile"] = st.selectbox("Profil", ["Tous", *PROFILES], key="ref_profil")
+        else:
+            st.caption("Tandems distinctifs : les résultats rapportés aux sorties du duo sont comparés au reste de la carrière. Vide = pas d'écart retenu ou recul insuffisant.")
+    try:
+        shown = filter_view(tab, read_view(tab), **options)
+        st.caption(f"{len(shown)} lignes publiées.")
+        st.dataframe(pd.DataFrame(shown).reindex(columns=FIELDS[tab]), hide_index=True, use_container_width=True)
+    except Exception:
+        st.warning("Onglet indisponible ou schéma modifié. Les autres vues restent accessibles.")
 else:
     if supervision:
         with st.expander("Supervision de la production PMU"):
