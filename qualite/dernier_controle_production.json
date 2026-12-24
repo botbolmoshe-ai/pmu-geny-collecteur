@@ -1,99 +1,25 @@
 {
-  "controle_utc": "2026-12-24T07:13:19.605151+00:00",
-  "publication_reussie": true,
+  "controle_utc": "2026-12-24T07:34:15.188263+00:00",
+  "publication_reussie": false,
   "plan": {
-    "plan_utc": "2026-12-24T07:11:40.336677+00:00",
+    "plan_utc": "2026-12-24T07:31:27.255095+00:00",
     "date": "2026-12-24",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "JALONS",
+    "mode": "GLOBAL",
     "date_preparation": null,
     "preparation_j1": null,
     "date_bilan": null,
-    "global_du": false,
+    "global_du": true,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-24T11:11:00+00:00",
-    "selection": [
-      "R1C1",
-      "R1C2",
-      "R1C3",
-      "R1C4",
-      "R1C5",
-      "R1C6",
-      "R1C7",
-      "R1C8",
-      "R1C9"
-    ],
+    "selection": [],
     "prochain_jalon_utc": "2026-12-24T08:11:00+00:00",
-    "jalons_dus": [
-      {
-        "course": "2026-12-24_R1C1",
-        "phase": "H4",
-        "echeance": "2026-12-24T07:11:00+00:00",
-        "reference_utc": "2026-12-24T11:11:00+00:00",
-        "depart": "2026-12-24T12:11:00+01:00"
-      },
-      {
-        "course": "2026-12-24_R1C2",
-        "phase": "H4",
-        "echeance": "2026-12-24T07:11:00+00:00",
-        "reference_utc": "2026-12-24T11:11:00+00:00",
-        "depart": "2026-12-24T12:48:00+01:00"
-      },
-      {
-        "course": "2026-12-24_R1C3",
-        "phase": "H4",
-        "echeance": "2026-12-24T07:11:00+00:00",
-        "reference_utc": "2026-12-24T11:11:00+00:00",
-        "depart": "2026-12-24T13:23:00+01:00"
-      },
-      {
-        "course": "2026-12-24_R1C4",
-        "phase": "H4",
-        "echeance": "2026-12-24T07:11:00+00:00",
-        "reference_utc": "2026-12-24T11:11:00+00:00",
-        "depart": "2026-12-24T13:58:00+01:00"
-      },
-      {
-        "course": "2026-12-24_R1C5",
-        "phase": "H4",
-        "echeance": "2026-12-24T07:11:00+00:00",
-        "reference_utc": "2026-12-24T11:11:00+00:00",
-        "depart": "2026-12-24T14:33:00+01:00"
-      },
-      {
-        "course": "2026-12-24_R1C6",
-        "phase": "H4",
-        "echeance": "2026-12-24T07:11:00+00:00",
-        "reference_utc": "2026-12-24T11:11:00+00:00",
-        "depart": "2026-12-24T15:15:00+01:00"
-      },
-      {
-        "course": "2026-12-24_R1C7",
-        "phase": "H4",
-        "echeance": "2026-12-24T07:11:00+00:00",
-        "reference_utc": "2026-12-24T11:11:00+00:00",
-        "depart": "2026-12-24T15:50:00+01:00"
-      },
-      {
-        "course": "2026-12-24_R1C8",
-        "phase": "H4",
-        "echeance": "2026-12-24T07:11:00+00:00",
-        "reference_utc": "2026-12-24T11:11:00+00:00",
-        "depart": "2026-12-24T16:25:00+01:00"
-      },
-      {
-        "course": "2026-12-24_R1C9",
-        "phase": "H4",
-        "echeance": "2026-12-24T07:11:00+00:00",
-        "reference_utc": "2026-12-24T11:11:00+00:00",
-        "depart": "2026-12-24T17:02:00+01:00"
-      }
-    ],
+    "jalons_dus": [],
     "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2026-12-24T16:32:00+00:00",
-    "prochain_besoin_utc": "2026-12-24T07:30:00+00:00"
+    "prochain_besoin_utc": "2026-12-24T08:11:00+00:00"
   },
   "courses": [
     {
@@ -628,7 +554,18 @@
       }
     }
   ],
-  "erreurs": [],
+  "erreurs": [
+    {
+      "motif": "PUBLICATION_SHEETS_NON_PROUVEE"
+    }
+  ],
+  "global": {
+    "statut": "PUBLIE",
+    "programmes": {
+      "2026-12-24": "2026-12-24T07:31:37.272498+00:00",
+      "2026-12-25": "2026-12-24T07:31:52.886087+00:00"
+    }
+  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-24",
@@ -668,15 +605,5 @@
     },
     "reference_utc": "2026-12-24T11:11:00+00:00"
   },
-  "ipr_jalons_figes": {
-    "2026-12-24_R1C1": "H4",
-    "2026-12-24_R1C2": "H4",
-    "2026-12-24_R1C3": "H4",
-    "2026-12-24_R1C4": "H4",
-    "2026-12-24_R1C5": "H4",
-    "2026-12-24_R1C6": "H4",
-    "2026-12-24_R1C7": "H4",
-    "2026-12-24_R1C8": "H4",
-    "2026-12-24_R1C9": "H4"
-  }
+  "ipr_jalons_figes": {}
 }
