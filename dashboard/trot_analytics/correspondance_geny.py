@@ -25,7 +25,7 @@ def statut_ligne(row):
 
 def libelle_historique(value):
     if value == 'HISTO_OK_AVEC_RESERVE':
-        return 'Carrière publiée avec réserve : une ligne manquante'
+        return 'Carrière publiée avec réserve : jusqu’à deux lignes en écart'
     if str(value or '').startswith('HISTO_OK'):
         return 'Carrière validée et publiée'
     return {

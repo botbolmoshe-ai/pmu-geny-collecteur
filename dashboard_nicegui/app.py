@@ -15,11 +15,16 @@ from google.auth.transport.requests import AuthorizedSession
 from nicegui import app, ui
 from performance import METHODS, evaluate, metrics, common, winner_metrics
 from history_view import render_history
+from registry_views import (
+    REF, TANDEM, COMPARE, VIEWS, FIELDS, PROFILES, DETAIL, coverage_comments,
+    parse_view, filter_view, profiles_in,
+)
 
 PARIS = ZoneInfo('Europe/Paris')
 UTC = timezone.utc
 RESPONSIVE_CSS = Path(__file__).with_name('responsive.css').read_text(encoding='utf-8')
 CACHE = {}
+VIEWS_CACHE = {}
 LOCK = asyncio.Lock()
 TABS = ['Courses & Prévisions', 'Résultats & Analyse', 'Data Quality & KPI']
 PASSWORD = os.environ.get('APP_PASSWORD', '')
@@ -55,7 +60,7 @@ def credentials():
 def fetch_registry():
     with AuthorizedSession(credentials()) as session:
         response = session.get(f'https://sheets.googleapis.com/v4/spreadsheets/{SID}/values:batchGet',
-            params=[('ranges', "'" + tab + "'") for tab in TABS] + [('valueRenderOption', 'FORMATTED_VALUE')], timeout=30)
+            params=[('ranges', "'" + tab + "'") for tab in TABS] + [('valueRenderOption', 'UNFORMATTED_VALUE')], timeout=30)
         response.raise_for_status()
         ranges = response.json()['valueRanges']
     if len(ranges) != len(TABS):
@@ -63,7 +68,8 @@ def fetch_registry():
     out = {}
     for tab, value in zip(TABS, ranges):
         rows = value.get('values', [])
-        out[tab] = [dict(zip(rows[0], row)) for row in rows[1:] if row] if rows else []
+        out[tab] = [{field: registry_value(field, value) for field, value in zip(rows[0], row)}
+                    for row in rows[1:] if row] if rows else []
     return out
 
 async def registry(force=False):
@@ -72,6 +78,56 @@ async def registry(force=False):
             data = await asyncio.to_thread(fetch_registry)
             CACHE.update(data=data, time=time.monotonic(), loaded=datetime.now(PARIS))
         return CACHE['data'], CACHE['loaded']
+
+def registry_value(field, value):
+    # Counters must not display as dates because of old cell formats.
+    if type(value) not in (int, float):
+        return value
+    if field == 'Date' or field == 'Départ (Paris)' or field.endswith(' UTC'):
+        zone = PARIS if field == 'Départ (Paris)' else UTC
+        try:
+            dt = (datetime(1899, 12, 30) + timedelta(days=value)).replace(tzinfo=zone)
+            if field == 'Date':
+                return dt.date().isoformat()
+            if dt.utcoffset() == dt.replace(fold=1).utcoffset():
+                return dt.isoformat()
+        except (OverflowError, ValueError):
+            pass
+    return value
+
+
+def display_quality(row):
+    # Preserve the readable percentage display of the former formatted API.
+    view = dict(row)
+    percent = {'Complétude'}
+    if row.get('Unité') == '%':
+        percent |= {'Valeur (automatique)', 'Cible', 'Écart à la cible'}
+    for field in percent:
+        if type(view.get(field)) in (int, float):
+            view[field] = f'{100*view[field]:.1f}%'.replace('.', ',')
+    return view
+
+
+def fetch_view(tab):
+    with AuthorizedSession(credentials()) as session:
+        response = session.get(f'https://sheets.googleapis.com/v4/spreadsheets/{SID}/values:batchGet',
+            params=[('ranges', f"'{tab}'!A:{VIEWS[tab][0]}"),
+                    ('valueRenderOption', 'FORMATTED_VALUE')], timeout=30)
+        response.raise_for_status()
+        ranges = response.json()['valueRanges']
+    if len(ranges) != 1:
+        raise ValueError('Onglet indisponible')
+    return parse_view(tab, ranges[0].get('values', []))
+
+
+async def registry_view(tab, force=False):
+    async with LOCK:
+        cached = VIEWS_CACHE.get(tab)
+        if force or not cached or time.monotonic() - cached['time'] >= 120:
+            data = await asyncio.to_thread(fetch_view, tab)
+            cached = VIEWS_CACHE[tab] = dict(data=data, time=time.monotonic())
+        return cached['data']
+
 
 def day_of(value):
     text = str(value or '').strip()
@@ -143,7 +199,7 @@ async def index():
             ui.button('Connexion', on_click=login).classes('w-full')
             pwd.on('keydown.enter', login)
         return
-    state = {'page': 'Accueil', 'day': datetime.now(PARIS).date().isoformat(), 'hip': 'Tous', 'race': None, 'perf_days': '30', 'perf_hip': 'Tous', 'perf_jalon': 'Tous', 'perf_scope': 'Commun disponible', 'history_horse': ''}
+    state = {'page': 'Accueil', 'day': datetime.now(PARIS).date().isoformat(), 'hip': 'Tous', 'race': None, 'perf_days': '30', 'perf_hip': 'Tous', 'perf_jalon': 'Tous', 'perf_scope': 'Commun disponible', 'history_horse': '', 'ref_tab': REF, 'ref_horse': '', 'ref_profile': 'Tous', 'course_profile': 'Tous'}
     methods = ('Direct','ML','Cotes')
     with ui.header().classes('pmu-header items-center justify-between bg-slate-900 text-white'):
         ui.button(icon='menu', on_click=lambda: drawer.toggle()).props('flat color=white aria-label=Menu')
@@ -162,7 +218,7 @@ async def index():
         state.update(hip=e.value, race=None)
         await render()
     with ui.left_drawer(value=False).props('overlay').classes('bg-slate-50') as drawer:
-        for name in ('Accueil','Courses','Prévisions','Résultats','Performance','Historiques des chevaux','Cracks & potentiels','Data Quality'):
+        for name in ('Accueil','Courses','Prévisions','Résultats','Performance','Historiques des chevaux','Cracks & potentiels','Référentiels','Comparatif ML','Data Quality'):
             async def nav(n=name):
                 drawer.hide()
                 await set_page(n)
@@ -181,6 +237,43 @@ async def index():
             if state['page'] == 'Historiques des chevaux':
                 ui.label(state['page']).classes('text-2xl font-bold')
                 await render_history(credentials, SID, force, horse=state['history_horse'])
+                return
+            if state['page'] in ('Référentiels', 'Comparatif ML'):
+                comp = state['page'] == 'Comparatif ML'
+                tab = COMPARE if comp else state['ref_tab']
+                ui.label(tab).classes('text-2xl font-bold')
+                async def ref_change(field, e):
+                    state[field] = e.value
+                    await render()
+                if comp:
+                    ui.label('Modèles figés sur la même photo H−2, distincts du ML actif. Aucun nouveau calcul.').classes('text-sm')
+                    options = dict(day=state['day'])
+                else:
+                    ui.label("Référentiel courant · distinct du contexte archivé d'une prédiction.").classes('text-sm')
+                    with ui.element('div').classes('pmu-grid pmu-filters'):
+                        ui.select([REF, TANDEM], value=tab, label='Onglet',
+                                  on_change=lambda e: ref_change('ref_tab', e)).classes('pmu-select')
+                        search = ui.input('Nom ou ID du cheval', value=state['ref_horse']).classes('w-full')
+                        async def chercher():
+                            state['ref_horse'] = search.value or ''
+                            await render()
+                        ui.button('Rechercher', on_click=chercher).props('outline')
+                        search.on('keydown.enter', chercher)
+                        if tab == REF:
+                            ui.select(['Tous', *PROFILES], value=state['ref_profile'], label='Profil',
+                                      on_change=lambda e: ref_change('ref_profile', e)).classes('pmu-select')
+                    options = dict(horse=state['ref_horse'], profile=state['ref_profile'])
+                    if tab == TANDEM:
+                        ui.label("Tandems distinctifs : comparaison du duo au reste de la carrière. Vide = pas d'écart retenu ou recul insuffisant.").classes('text-sm')
+                try:
+                    shown = filter_view(tab, await registry_view(tab, force), **options)
+                except Exception:
+                    ui.label('Onglet indisponible ou schéma modifié. Les autres vues restent accessibles.').classes('text-orange-800')
+                    return
+                ui.label(f'{len(shown)} lignes publiées').classes('text-sm')
+                if len(shown) > 250:
+                    ui.label('250 premières lignes affichées. Affinez la recherche par nom, ID ou profil.').classes('text-sm')
+                table(shown[:250], FIELDS[tab])
                 return
             try:
                 data, loaded = await registry(force)
@@ -277,7 +370,21 @@ async def index():
 
                         bouton_historique = ui.button('Voir la carrière', on_click=ouvrir_historique).props('outline')
                         bouton_historique.bind_enabled_from(choix_cheval, 'value', backward=bool)
-                table(g,['N°','Cheval','Profil du cheval','Cotes · Valeur','Ferrure · Course du jour','Musique PMU','Statut Geny','Non-partant (NP)'])
+                coverage = coverage_comments(g)
+                ui.label('Commentaires publiés · ' + ' · '.join(
+                    f'{source} {n}/{total}' for source, (n, total) in coverage.items())
+                    + ' · Statuts et bruits seuls non comptés.').classes('text-sm font-bold')
+                async def change_profile(e):
+                    state['course_profile'] = e.value
+                    await render()
+                ui.select(['Tous', *PROFILES], value=state['course_profile'], label='Filtre profil',
+                          on_change=change_profile).classes('w-full pmu-select')
+                profile = state['course_profile']
+                visible = [r for r in g if profile == 'Tous' or profile in profiles_in(r.get('Profil du cheval'))]
+                # Current Sheets header is Ferrure; accept the former label as a fallback.
+                visible = [{**r, 'Ferrure': r.get('Ferrure') or r.get('Ferrure · Course du jour', '')} for r in visible]
+                table(visible,['N°','Cheval','Profil du cheval','Cotes · Valeur','Ferrure','Musique PMU',
+                               'Historique · État','Non-partant (NP)', 'Profil · Indices', *DETAIL])
             elif state['page'] == 'Résultats':
                 selected = [r for r in data[TABS[1]] if day_of(r.get('Date')) == state['day'] and (state['hip']=='Tous' or r.get('Hippodrome')==state['hip'])]
                 table(selected,['Course R/C','Hippodrome','Arrivée · N° officiels','TOP3 direct · Chevaux','TOP3 ML · Chevaux','Évaluation · Conclusion'])
@@ -339,9 +446,9 @@ async def index():
                 ui.label('Détail par course').classes('text-lg font-bold')
                 table([{**r, **{m:r.get(m,'N/D') for m in METHODS}} for r in reversed(sample)], ['date','hip','course','jalon','arrivee',*METHODS])
             elif state['page'] == 'Cracks & potentiels':
-                table([r for g in groups.values() for r in g if any(p in str(r.get('Profil du cheval','')) for p in ('Crack','Haut potentiel'))],['Course R/C','Hippodrome','N°','Cheval','Profil du cheval','Profil · Indices'])
+                table([r for g in groups.values() for r in g if any(p in PROFILES for p in profiles_in(r.get('Profil du cheval')))],['Course R/C','Hippodrome','N°','Cheval','Profil du cheval','Profil · Indices'])
             else:
-                quality = data[TABS[2]]
+                quality = [display_quality(r) for r in data[TABS[2]]]
                 table(quality, list(quality[0]) if quality else [])
     with body:
         ui.spinner(size='lg')
