@@ -1155,7 +1155,9 @@ def reconcilier_cles_historiques(existing_rows, incoming):
     """
     from .controle_sync_sheets import cle_sportive
     from .identites_chevaux import canoniser_ligne,cle_inter_sources
-    from .sorties_pmu import conditions, contexte_sortie
+    from .sorties_pmu import conditions, contexte_sortie, resultat_geny, COLONNES
+    from .liaison_chevaux_v22 import nom_normalise
+    from collections import defaultdict
     pmu = {row['cle_sortie_pmu']: row['cle_performance'] for row in existing_rows
            if row.get('cle_sortie_pmu')}
     legacy = {}
@@ -1185,7 +1187,12 @@ def reconcilier_cles_historiques(existing_rows, incoming):
         return cle_sportive(row)
     known={}
     occupied=set()
+    sorties_pmu_connues=defaultdict(list)
+    sorties_pmu_par_cle={}
     for row in existing_rows:
+        if row.get("cle_sortie_pmu"):
+            sorties_pmu_par_cle[row["cle_performance"]]=row
+        sorties_pmu_connues[(str(row.get("identifiant_cheval")), contexte_sortie(row))].append(row)
         identity=identity_for(row)
         key=str(row.get('cle_performance') or '').strip()
         occupied.add(key)
@@ -1216,9 +1223,28 @@ def reconcilier_cles_historiques(existing_rows, incoming):
             unmatched.append(candidate)
             continue
         if identity not in known:
-            unmatched.append(candidate)
-            continue
-        key=known[identity]
+            # TRACE_DIAGNOSTIC_HISTORIQUE : une sortie PMU peut avoir été publiée
+            # avant que Geny fournisse le chrono. Même cheval, contexte, résultat
+            # et conditions vérifiés : enrichir la clé existante, pas créer un doublon.
+            context=sorties_pmu_connues.get((str(candidate.get('identifiant_cheval')), contexte_sortie(candidate)), ())
+            same=[old for old in context if old.get("cle_sortie_pmu") and conditions(old)==conditions(candidate)
+                  and resultat_geny(old) and resultat_geny(old)==resultat_geny(candidate)
+                  and nom_normalise(old.get('cheval'))
+                  and nom_normalise(old.get('cheval'))==nom_normalise(candidate.get('cheval'))
+                  and (not old.get('chrono') or not candidate.get('chrono')
+                       or str(old['chrono']).strip()==str(candidate['chrono']).strip())]
+            # Un contexte pluriel peut contenir deux courses différentes le même jour.
+            if len(context)!=1 or len(same)!=1:
+                unmatched.append(candidate)
+                continue
+            old=same[0]
+            key=old['cle_performance']
+            print(f'RAPPROCHEMENT_SORTIE_PMU_EXISTANTE cle_conservee={key} cle_geny={candidate.get("cle_performance")}', flush=True)
+        else:
+            key=known[identity]
+        if old := sorties_pmu_par_cle.get(key):
+            candidate.update({field:old[field] for field in COLONNES
+                              if old.get(field) not in ('', None)})
         if key in output:
             raise ValueError('DOUBLON_CLE_APRES_RAPPROCHEMENT_HISTORIQUE: '+key)
         candidate['cle_performance']=key
