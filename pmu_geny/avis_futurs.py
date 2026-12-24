@@ -1,6 +1,6 @@
 """Deux passages autonomes bornés. Aucun accès aux files historiques ni à Sheets."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 import os
 import re
@@ -218,9 +218,13 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
     routes_indisponibles = state.setdefault('routes_collectives_indisponibles', {})
 
     def lire_page(route, *, collective=False):
+        # TRACE_DIAGNOSTIC_GENY : mesure locale, aucune requête supplémentaire.
+        debut = time.monotonic()
         html, meta = fetch(route)
         print('AVIS_GENY_HTTP', route, 'http', meta.get('http'),
-              'verdict', meta.get('statut'), flush=True)
+              'verdict', meta.get('statut'), 'octets', meta.get('octets'),
+              'ms', round((time.monotonic() - debut) * 1000),
+              'curl', meta.get('curl'), 'transport', meta.get('cause_transport'), flush=True)
         if (collective and not html and not meta.get('refus')
                 and not meta.get('reprise_au_plus_tot_utc')
                 and meta.get('statut') in {'HTTP_301', 'HTTP_302', 'HTTP_307', 'HTTP_308', 'HTTP_404'}):
@@ -279,6 +283,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
             sauver(path, state)
         sleep(10)
     candidats = []
+    ecarts = Counter()  # TRACE_DIAGNOSTIC_GENY : motifs des exclusions existantes
     for c in courses:
         engagement = jour + '_' + c['code']
         depart = instant(c['depart'])
@@ -290,10 +295,13 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
         for numero, p in partants.items():
             fiche = liens.get(numero)
             if not fiche or p.get('statut_np') != 'PARTANT' or not nom_geny_concordant(p['nom'], fiche):
+                ecarts['non_partant' if p.get('statut_np') != 'PARTANT' else
+                       'lien_absent' if not fiche else 'nom_divergent'] += 1
                 continue
             key = engagement + '_' + numero
             precedent = essais.get(key, {})
             if (not reprise_j1 and precedent.get('termine')) or (instant(precedent.get('reprise')) or now) > now:
+                ecarts['termine' if precedent.get('termine') else 'reprise_differee'] += 1
                 if individuel_only and precedent.get('termine'):
                     couverts[engagement] += 1
                 continue
@@ -301,12 +309,14 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
             if individuel_only and avis_geny.COLONNES[1] in connus[key]:
                 couverts[engagement] += 1
             if all(champ in connus[key] for champ in avis_geny.COLONNES):
+                ecarts['deja_complet'] += 1
                 continue
             # La fiche générique porte la carrière, pas nécessairement la participation du jour.
             # L'identifiant de course est attesté par le répertoire (même cheval, numéro et départ).
             identifiant_course = str(fiche.get('course') or '')
             base = re.fullmatch(r'https://www\.geny\.com/(cheval/\d+-[a-z0-9-]+)', fiche.get('url_geny') or '')
             if not base or not re.fullmatch(r'\d{4,15}', identifiant_course):
+                ecarts['route_invalide'] += 1
                 continue
             route = f'{base[1]}/course/{identifiant_course}'
             priorite = {'P1': 0, 'P2': 1}.get(c.get('priorite_metier'), 2)
@@ -314,7 +324,8 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
     if individuel_only:
         print('AVIS_GENY_REPERTOIRE', origine_index, jour,
               'courses', len(courses), 'partants', sum(effectifs.values()),
-              'candidats', len(candidats), 'deja_couverts', sum(couverts.values()), flush=True)
+              'candidats', len(candidats), 'deja_couverts', sum(couverts.values()),
+              'ecarts', dict(sorted(ecarts.items())), flush=True)
     # Tenter une page de course à la place de plusieurs fiches, dans le même
     # budget et sans changer de client ni relancer après un refus.
     groupes = defaultdict(list)
@@ -419,15 +430,20 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
             cartouche = avis_geny.extraire(html, **contexte)
             if cartouche:
                 valeurs = cartouche
+        ajoute = False
         if valeurs is not None:
-            avis_geny.enregistrer(cache, engagement, numero, p, valeurs, url, fin, structure=structure)
+            ajoute = avis_geny.enregistrer(cache, engagement, numero, p, valeurs, url, fin, structure=structure)
         connus[key].update(champ for champ, texte in (valeurs or {}).items() if texte)
         essais[key] = dict(termine=all(champ in connus[key] for champ in avis_geny.COLONNES),
                            reprise=(fin + timedelta(hours=1)).isoformat())
         sauver(path, state)
         verdict = ('ENGAGEMENT_NON_CONFIRMÉ' if valeurs is None else
                    'AVIS_LU' if valeurs else 'AUCUN_AVIS_DANS_LA_SOURCE')
-        print('AVIS_GENY', key, verdict, len(valeurs or {}))
+        print('AVIS_GENY', key, verdict, len(valeurs or {}),
+              'lecture', 'structure' if structure else 'cartouche',
+              'statut', bool((valeurs or {}).get(avis_geny.COLONNES[0])),
+              'commentaire', bool((valeurs or {}).get(avis_geny.COLONNES[1])),
+              'enregistrement_modifie', bool(ajoute), flush=True)
 
 
 def zeturf(cache, courses, clock, publier, sleep=time.sleep):
