@@ -55,7 +55,7 @@
       "identifiant_geny": null,
       "etat": "GENY_NON_ASSOCIE",
       "tentative_anticipation_utc": "2026-12-23T18:46:40.531099+00:00",
-      "depart": "2026-12-24T13:23:00+01:00",
+      "depart": "2026-12-24T13:27:00+01:00",
       "nom": "PRIX DE MACHILLY",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nombre_declares": 13,
@@ -260,7 +260,7 @@
   ],
   "diagnostic_pmu": {
     "date": "2026-12-24",
-    "horodatage_utc": "2026-12-24T11:16:08.249785+00:00",
+    "horodatage_utc": "2026-12-24T12:03:41.900796+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 9,
@@ -602,9 +602,13 @@
         "date": "2026-12-24",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-24T12:13:00+01:00",
-        "statut_pmu": "FAUX_DEPART",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          4,
+          16,
+          9
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 54000,
@@ -630,10 +634,14 @@
         "code": "R1C2",
         "date": "2026-12-24",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-        "depart": "2026-12-24T12:48:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-24T12:54:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          11,
+          13,
+          8
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 35000,
@@ -659,8 +667,8 @@
         "code": "R1C3",
         "date": "2026-12-24",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-        "depart": "2026-12-24T13:23:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-24T13:27:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -876,17 +884,21 @@
         "code": "R2C2",
         "date": "2026-12-24",
         "hippodrome": "HIPPODROME DE PAU",
-        "depart": "2026-12-24T12:29:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "depart": "2026-12-24T12:32:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          3,
+          8,
+          1
+        ]
       },
       {
         "code": "R2C3",
         "date": "2026-12-24",
         "hippodrome": "HIPPODROME DE PAU",
-        "depart": "2026-12-24T13:05:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-24T13:10:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -946,13 +958,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE MIREVAL",
         "depart": "2026-12-24T12:13:00+01:00",
-        "statut_pmu": "FAUX_DEPART",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 16,
         "num_reunion": 1,
         "num_course": 1,
         "distance_m": 2200,
         "discipline": "TROT_MONTE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          4,
+          16,
+          9
+        ],
         "parametres_pmu": {
           "distance": 2200,
           "discipline": "MONTE",
@@ -974,14 +990,18 @@
         "code": "R1C2",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE BLENEAU",
-        "depart": "2026-12-24T12:48:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-24T12:54:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE",
         "nombre_declares": 13,
         "num_reunion": 1,
         "num_course": 2,
         "distance_m": 2850,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          11,
+          13,
+          8
+        ],
         "parametres_pmu": {
           "distance": 2850,
           "discipline": "ATTELE",
@@ -1003,8 +1023,8 @@
         "code": "R1C3",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE MACHILLY",
-        "depart": "2026-12-24T13:23:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-24T13:27:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 13,
         "num_reunion": 1,
         "num_course": 3,
@@ -1212,5 +1232,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-24T11:16:08.249785+00:00"
+  "dernier_controle_pmu": "2026-12-24T12:03:41.900796+00:00"
 }
