@@ -294871,17 +294871,36 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-27T15:07:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-24T13:59:28.144925+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:81/82"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 82,
+        "nombre_extrait": 81,
+        "diagnostic": "resultats/incremental/2615607/1798120766749359076/resultat.json",
+        "preuve_ecart_unitaire": {
+          "empreinte": "59bbb10e9a903d7165b6933e4018de928e868e505d4ccb65747dbaf08f13a45c",
+          "capture_utc": "2026-12-24T13:59:27.952262+00:00"
+        },
+        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
+      }
     }
   },
   "passage_utc": "2026-12-24T13:36:01.881198+00:00",
-  "maj_utc": "2026-12-24T13:59:23.105713+00:00",
+  "maj_utc": "2026-12-24T13:59:28.192424+00:00",
   "bilan": {
     "chevaux_suivis": 7083,
     "tentatives_collecte": 40,
     "captures_validees": 28,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 7,
+    "captures_incompletes_rejetees": 8,
     "collectes_rejetees": 12,
     "synchronisations_en_attente": 10,
     "actualisations_en_attente": 5290
@@ -295859,24 +295878,24 @@
   "sync_kpi_utc": "2026-12-24T13:07:43.901194+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-24T13:36:01.881198+00:00",
-    "controle_utc": "2026-12-24T13:59:23.105713+00:00",
+    "controle_utc": "2026-12-24T13:59:28.192424+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 28,
     "premiere_carriere_validee_secondes": 513.51,
-    "captures_incompletes_rejetees": 7,
+    "captures_incompletes_rejetees": 8,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 40,
+    "requetes_http_geny": 41,
     "requetes_geny_par_ressource": {
-      "document": 40
+      "document": 41
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 918.11,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 24.82,
+    "duree_acces_geny_secondes": 26.22,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 71.94,
+    "carrieres_validees_par_heure_cycle": 71.68,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
