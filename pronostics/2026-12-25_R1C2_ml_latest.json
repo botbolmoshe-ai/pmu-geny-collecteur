@@ -1,10 +1,10 @@
 {
   "date": "2026-12-25",
   "course": "R1C2",
-  "calcul_utc": "2026-12-24T14:16:20.660597+00:00",
+  "calcul_utc": "2026-12-24T16:31:57.900939+00:00",
   "depart": "2026-12-25T13:23:00+01:00",
-  "donnees_observees_utc": "2026-12-24T14:16:15.634972+00:00",
-  "avis_observes_utc": "2026-12-24T14:16:15.833304+00:00",
+  "donnees_observees_utc": "2026-12-24T16:31:53.751691+00:00",
+  "avis_observes_utc": "2026-12-24T16:31:53.934930+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -177,9 +177,9 @@
     "avis_geny_opposant": 5,
     "avis_geny_outsider": 5,
     "avis_geny_delaisse": 5,
-    "avis_geny_aptitude_parcours": 0,
-    "avis_geny_risque_faute": 0,
-    "avis_geny_preparation": 0,
+    "avis_geny_aptitude_parcours": 5,
+    "avis_geny_risque_faute": 5,
+    "avis_geny_preparation": 5,
     "zeturf_commentaire_parcours": 0,
     "zeturf_commentaire_faute": 0,
     "zeturf_commentaire_engagement": 0,
@@ -339,7 +339,10 @@
         "avis_geny_favori": 0,
         "avis_geny_opposant": 0,
         "avis_geny_outsider": 1,
-        "avis_geny_delaisse": 0
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0
       }
     },
     {
@@ -429,7 +432,10 @@
         "avis_geny_favori": 0,
         "avis_geny_opposant": 1,
         "avis_geny_outsider": 0,
-        "avis_geny_delaisse": 0
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0
       }
     },
     {
@@ -519,7 +525,10 @@
         "avis_geny_favori": 1,
         "avis_geny_opposant": 0,
         "avis_geny_outsider": 0,
-        "avis_geny_delaisse": 0
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0
       }
     },
     {
@@ -608,7 +617,10 @@
         "avis_geny_favori": 0,
         "avis_geny_opposant": 1,
         "avis_geny_outsider": 0,
-        "avis_geny_delaisse": 0
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0
       }
     },
     {
@@ -697,7 +709,10 @@
         "avis_geny_favori": 0,
         "avis_geny_opposant": 0,
         "avis_geny_outsider": 1,
-        "avis_geny_delaisse": 0
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0
       }
     },
     {
@@ -1639,19 +1654,19 @@
       "numero": 3,
       "nom": "OR DE BAILLE",
       "cheval_id": "",
-      "score_non_calibre": 0.93975
-    },
-    {
-      "numero": 2,
-      "nom": "OMACKER DE MALIGUE",
-      "cheval_id": "",
-      "score_non_calibre": 0.91944
+      "score_non_calibre": 0.93313
     },
     {
       "numero": 12,
       "nom": "ORELSAN DU PONT",
       "cheval_id": "2908627",
       "score_non_calibre": 0.91274
+    },
+    {
+      "numero": 2,
+      "nom": "OMACKER DE MALIGUE",
+      "cheval_id": "",
+      "score_non_calibre": 0.91079
     }
   ],
   "classement_complet": [
@@ -1659,13 +1674,7 @@
       "numero": 3,
       "nom": "OR DE BAILLE",
       "cheval_id": "",
-      "score_non_calibre": 0.93975
-    },
-    {
-      "numero": 2,
-      "nom": "OMACKER DE MALIGUE",
-      "cheval_id": "",
-      "score_non_calibre": 0.91944
+      "score_non_calibre": 0.93313
     },
     {
       "numero": 12,
@@ -1674,10 +1683,16 @@
       "score_non_calibre": 0.91274
     },
     {
+      "numero": 2,
+      "nom": "OMACKER DE MALIGUE",
+      "cheval_id": "",
+      "score_non_calibre": 0.91079
+    },
+    {
       "numero": 4,
       "nom": "OSTINATO GEDE",
       "cheval_id": "",
-      "score_non_calibre": 0.54639
+      "score_non_calibre": 0.51865
     },
     {
       "numero": 11,
@@ -1710,16 +1725,16 @@
       "score_non_calibre": 0.37541
     },
     {
-      "numero": 5,
-      "nom": "OVER AND OVER",
-      "cheval_id": "",
-      "score_non_calibre": 0.32035
-    },
-    {
       "numero": 6,
       "nom": "OFFENBACH SONG",
       "cheval_id": "2908622",
       "score_non_calibre": 0.31836
+    },
+    {
+      "numero": 5,
+      "nom": "OVER AND OVER",
+      "cheval_id": "",
+      "score_non_calibre": 0.29659
     },
     {
       "numero": 8,
@@ -1731,7 +1746,7 @@
       "numero": 1,
       "nom": "O SOLE MIO GRIFF",
       "cheval_id": "",
-      "score_non_calibre": 0.26763
+      "score_non_calibre": 0.24636
     },
     {
       "numero": 7,
