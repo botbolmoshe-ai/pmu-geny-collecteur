@@ -24,6 +24,15 @@ class TestPublicationAvisCibles(unittest.TestCase):
                            {'range':"'Courses & Prévisions'!F3",'values':[['source']]}]
         assert skips==1
 
+    def test_zeturf_complete_le_commentaire_apres_un_bruit_sans_ecraser(self):
+        p,c=model(ZE,[('r1','1','Alfa','','Bruit','preuve ancienne'),
+                      ('r1','2','Beta','','Autre bruit','preuve ancienne')])
+        fields={ZE[0]:'Commentaire',ZE[1]:'Bruit',ZE[2]:'Commentaire : preuve nouvelle | Écurie : preuve ancienne'}
+        updates,skips=planifier(p,c,{('r1','1'):('Alfa',fields),('r1','2'):('Beta',fields)},'zeturf')
+        assert updates == [{'range':"'Courses & Prévisions'!D2",'values':[['Commentaire']]},
+                           {'range':"'Courses & Prévisions'!F2",'values':[[fields[ZE[2]]]]}]
+        assert skips==1
+
     def test_idempotence(self):
         p,c=model(GENY,[('r1','1','Alfa','Favori','Commentaire')])
         assert planifier(p,c,{('r1','1'):('Alfa',{GENY[0]:'Favori',GENY[1]:'Commentaire'})},'geny')==([],0)

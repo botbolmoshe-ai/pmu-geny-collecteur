@@ -164,6 +164,50 @@ class RepriseAvisJ1Tests(unittest.TestCase):
         self.assertFalse(self.reprise('zeturf', '18:25'))
         self.assertEqual([c['code'] for c in self.reprise('zeturf', '18:55')], ['R1C2'])
 
+    def test_zeturf_soir_apres_journee_avec_courses_et_publication(self):
+        from pmu_geny import avis_zeturf, collecte_zeturf
+        from pmu_geny.publier_avis_cibles import courses_admissibles
+        c = dict(self.courses[0], date='2026-12-21', depart='2026-12-21T18:10:00+01:00')
+        sauver(self.cache / 'sources_pmu/programme_2026-12-21.json',
+               {'date_controle_utc': '2026-12-21T06:00:00+01:00', 'programme': [c]})
+        self.assertFalse(self.reprise('zeturf', '18:05'))
+        key = f'{self.date}_R1C1'
+        sauver(self.cache / avis_zeturf.DOSSIER / key / '20261221T061500000000Z.json',
+               {'version': 1, 'engagement': key, 'capture_utc': '2026-12-21T07:15:00+01:00',
+                'url': f'https://www.zeturf.fr/fr/course-du-jour/{self.date}/R1C1-vincennes-prix-test',
+                'chevaux': {'1': {'nom': 'Éclair', 'commentaire': 'Texte vérifié'}}})
+        self.assertEqual([x['code'] for x in self.reprise('zeturf', '18:25')], ['R1C2'])
+        self.assertFalse(self.reprise('geny', '18:25'))
+        now = datetime.fromisoformat('2026-12-21T18:25:00+01:00')
+        self.assertEqual([x['date'] for x in courses_admissibles(self.cache, now, 'zeturf')],
+                         [self.date, self.date])
+        self.assertFalse(courses_admissibles(self.cache, now, 'geny'))
+        sauver(self.cache / collecte_zeturf.ETAT, {'pause_jusque': '2026-12-21T18:40:00+01:00'})
+        self.assertFalse(self.reprise('zeturf', '18:25'))
+        sauver(self.cache / avis_futurs.ANTICIPATION['zeturf'],
+               dict(self.recu, controle_utc='2026-12-21T18:45:00+01:00'))
+        self.assertFalse(self.reprise('zeturf', '19:25'))
+
+    def test_main_soiree_zeturf_utilise_recu_j1_sans_collecte_du_jour(self):
+        now = datetime.fromisoformat('2026-12-21T18:25:00+01:00')
+        c = dict(self.courses[0], date='2026-12-21', depart='2026-12-21T16:10:00+01:00')
+        sauver(self.cache / 'sources_pmu/programme_2026-12-21.json',
+               {'date_controle_utc': '2026-12-21T06:00:00+01:00', 'programme': [c]})
+        with patch.object(avis_futurs, 'Path', return_value=self.cache), \
+             patch.object(avis_futurs, 'datetime') as horloge, \
+             patch.object(avis_futurs, 'zeturf') as collecter, \
+             patch('pmu_geny.persistance_production.publier'), \
+             patch.dict('os.environ', {'ZETURF_COLLECTE_AUTORISEE': 'true'}), \
+             patch('sys.argv', ['avis_futurs','zeturf']):
+            horloge.now.return_value = now
+            avis_futurs.main()
+            avis_futurs.main()
+        collecter.assert_called_once()
+        self.assertEqual([x['date'] for x in collecter.call_args.args[1]], [self.date, self.date])
+        from pmu_geny.echeances_production import lire
+        self.assertEqual(lire(self.cache / avis_futurs.ANTICIPATION['zeturf'])['date_cible'], self.date)
+        self.assertFalse((self.cache / avis_futurs.PASSAGES_JOUR['zeturf']).exists())
+
     def test_pas_de_double_passage_si_le_premier_a_deja_eu_lieu_le_soir(self):
         sauver(self.cache / avis_futurs.ANTICIPATION['geny'],
                dict(self.recu, controle_utc='2026-12-21T18:15:00+01:00'))
