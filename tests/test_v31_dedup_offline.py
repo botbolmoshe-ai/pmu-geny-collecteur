@@ -104,6 +104,34 @@ class DedupHistoriqueTests(unittest.TestCase):
         self.assertEqual(second['controle']['statut'], 'VALIDE')
         self.assertEqual(len(session.tables['Historique chevaux']), 3)
 
+    def test_lexi_birdie_enrichit_sortie_pmu_sans_reinsertion(self):
+        pmu={'identifiant_cheval':'2779692','cheval':'LEXI BIRDIE','date_course_historique':'2026-12-04',
+             'hippodrome':'HIPPODROME DE MAUQUENCHY','discipline':'Attelé','distance_m':'2850',
+             'classement':'14','chrono':'','cle_performance':'PMU|2026-12-04_R5C4|LEXI BIRDIE-QUAMANA-ECU PIERJI',
+             'cle_sortie_pmu':'PMU|2026-12-04_R5C4|LEXI BIRDIE-QUAMANA-ECU PIERJI',
+             'id_cheval_pmu':'LEXI BIRDIE-QUAMANA-ECU PIERJI','statut_verification':'Confirmé par Geny',
+             'source_sortie_pmu':'preuve PMU'}
+        geny={**{k:v for k,v in pmu.items() if k not in ('cle_sortie_pmu','id_cheval_pmu','source_sortie_pmu')},
+              'cle_performance':'2779692|2026-12-04|ROUEN-MAUQUENCHY', 'cheval':'Lexi Birdie',
+              'hippodrome':'Rouen-Mauquenchy','chrono':"1'18''2",'driver_geny':'F. Jean',
+              'statut_verification':'EXTRACTION_GENY'}
+        from pmu_geny.sync_google_sheets import plan_sheet
+        key=pmu['cle_performance']
+        merged=reconcilier_cles_historiques([pmu], {geny['cle_performance']:geny})
+        self.assertEqual(list(merged),[key])
+        self.assertEqual(merged[key]['chrono'],"1'18''2")
+        self.assertEqual(merged[key]['driver_geny'],'F. Jean')
+        self.assertEqual(merged[key]['cle_sortie_pmu'],key)
+        self.assertEqual(merged[key]['statut_verification'],'Confirmé par Geny')
+        headers=list(dict.fromkeys([*pmu,*geny]))
+        _, updates, appends=plan_sheet(headers,[pmu],merged,'Historique chevaux')
+        self.assertTrue(updates)
+        self.assertEqual(appends,[])
+        with_other={**geny,'classement':'13'}
+        self.assertEqual(list(reconcilier_cles_historiques([pmu], {'autre':with_other})),[geny['cle_performance']])
+        another_pmu={**pmu,'cle_performance':'autre','cle_sortie_pmu':'autre'}
+        self.assertEqual(list(reconcilier_cles_historiques([pmu,another_pmu],{'g':geny})),[geny['cle_performance']])
+
     def test_cles_différentes_meme_performance_bloquees_avant_ecriture(self):
         before={'identifiant_cheval':'123','date_course_historique':'2026-11-12',
                 'hippodrome':'Vincennes','discipline':'Attelé','distance_m':'2700',
