@@ -1,17 +1,17 @@
 {
   "date": "2026-12-27",
   "course": "R4C5",
-  "calcul_utc": "2026-12-24T14:18:49.728146+00:00",
+  "calcul_utc": "2026-12-24T17:17:28.959358+00:00",
   "depart": "2026-12-27T18:27:00+01:00",
-  "donnees_observees_utc": "2026-12-24T14:18:44.465156+00:00",
-  "avis_observes_utc": "2026-12-24T14:18:44.713464+00:00",
-  "modele": "regression_logistique",
+  "donnees_observees_utc": "2026-12-24T17:17:22.778991+00:00",
+  "avis_observes_utc": "2026-12-24T17:17:22.936464+00:00",
+  "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-22T17:32:01.186613+00:00",
-  "dernier_label_entrainement_utc": "2026-12-22T17:30:36.523978+00:00",
-  "empreinte_modele": "50e1eef05e36c2e283f47f53b11405d616639d72629ba8f3aa61287c0728dacb",
+  "entrainement_utc": "2026-12-24T16:40:10.553898+00:00",
+  "dernier_label_entrainement_utc": "2026-12-24T16:38:40.780949+00:00",
+  "empreinte_modele": "fda2c02a649a3b19d0f019d966b69bd5a5ac213a5ae35dd1f5f828725bdae414",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -104,21 +104,21 @@
     "saison_taux_podiums"
   ],
   "couverture_variables": {
-    "courses_30j": 10,
-    "courses_60j": 10,
-    "courses_120j": 10,
-    "podiums_30j": 9,
-    "podiums_120j": 10,
-    "victoires_120j": 10,
-    "disqualifications_120j": 10,
-    "score_forme": 10,
-    "forme_30j": 9,
-    "forme_ancien": 9,
-    "jours_repos": 10,
+    "courses_30j": 12,
+    "courses_60j": 12,
+    "courses_120j": 12,
+    "podiums_30j": 10,
+    "podiums_120j": 12,
+    "victoires_120j": 12,
+    "disqualifications_120j": 12,
+    "score_forme": 12,
+    "forme_30j": 10,
+    "forme_ancien": 12,
+    "jours_repos": 12,
     "distance_m": 12,
-    "distance_ecart_m": 10,
+    "distance_ecart_m": 12,
     "aptitude_hippodrome": 3,
-    "taux_podium_distance": 9,
+    "taux_podium_distance": 12,
     "nb_partants": 12,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -138,10 +138,10 @@
     "ferrure_pp": 12,
     "discipline_montee": 12,
     "forme_pmu_discipline": 12,
-    "forme_geny_comparable": 8,
-    "forme_ferrure_neutre": 9,
-    "forme_ferrure_moderee": 9,
-    "forme_ferrure_actuelle": 9,
+    "forme_geny_comparable": 11,
+    "forme_ferrure_neutre": 12,
+    "forme_ferrure_moderee": 12,
+    "forme_ferrure_actuelle": 12,
     "chrono_comparable_mediane_sec_km": 0,
     "chrono_comparable_nb_sorties": 0,
     "tandem_podium_lisse": 1,
@@ -155,10 +155,10 @@
     "forme_geny_meme_depart": 0,
     "sorties_geny_meme_depart": 0,
     "recul_depart_m": 12,
-    "est_crack": 8,
-    "est_haut_potentiel": 8,
-    "sorties_geny_comparables_120j": 10,
-    "ferrures_historiques_comparees": 9,
+    "est_crack": 11,
+    "est_haut_potentiel": 11,
+    "sorties_geny_comparables_120j": 12,
+    "ferrures_historiques_comparees": 12,
     "duo_sorties": 0,
     "duo_victoires_pct": 0,
     "duo_podiums_pct": 0,
@@ -186,78 +186,80 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 9,
-    "carriere_victoires": 9,
-    "carriere_podiums": 9,
-    "saison_sorties": 9,
-    "saison_taux_victoires": 9,
-    "saison_taux_podiums": 9
+    "carriere_sorties": 12,
+    "carriere_victoires": 12,
+    "carriere_podiums": 12,
+    "saison_sorties": 12,
+    "saison_taux_victoires": 12,
+    "saison_taux_podiums": 12
   },
   "couverture_signaux": {
     "PMU": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "avis_pmu_editorial_top3": 363,
-        "avis_pmu_score_texte": 204,
+        "avis_pmu_editorial_top3": 468,
+        "avis_pmu_score_texte": 263,
         "avis_pmu_structure": 0
       }
     },
     "Geny": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "avis_geny_favori": 1027,
-        "avis_geny_opposant": 1027,
-        "avis_geny_outsider": 1027,
-        "avis_geny_delaisse": 1027,
-        "avis_geny_aptitude_parcours": 697,
-        "avis_geny_risque_faute": 697,
-        "avis_geny_preparation": 697
+        "avis_geny_favori": 1042,
+        "avis_geny_opposant": 1042,
+        "avis_geny_outsider": 1042,
+        "avis_geny_delaisse": 1042,
+        "avis_geny_aptitude_parcours": 711,
+        "avis_geny_risque_faute": 711,
+        "avis_geny_preparation": 711
       }
     },
     "ZEturf": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "zeturf_commentaire_parcours": 22,
-        "zeturf_commentaire_faute": 22,
-        "zeturf_commentaire_engagement": 22,
-        "zeturf_ecurie_parcours": 2,
-        "zeturf_ecurie_faute": 2,
-        "zeturf_ecurie_engagement": 2
+        "zeturf_commentaire_parcours": 39,
+        "zeturf_commentaire_faute": 39,
+        "zeturf_commentaire_engagement": 39,
+        "zeturf_ecurie_parcours": 5,
+        "zeturf_ecurie_faute": 5,
+        "zeturf_ecurie_engagement": 5
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 9,
+      "partants_renseignes": 12,
       "observations_apprentissage": {
-        "carriere_sorties": 361,
-        "carriere_victoires": 361,
-        "carriere_podiums": 361
+        "carriere_sorties": 464,
+        "carriere_victoires": 464,
+        "carriere_podiums": 464
       }
     },
     "Forme depuis janvier": {
-      "partants_renseignes": 9,
+      "partants_renseignes": 12,
       "observations_apprentissage": {
-        "saison_sorties": 347,
-        "saison_taux_victoires": 347,
-        "saison_taux_podiums": 347
+        "saison_sorties": 442,
+        "saison_taux_victoires": 442,
+        "saison_taux_podiums": 442
       }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 1,
       "observations_apprentissage": {
-        "tandem_courses": 324,
-        "tandem_podium_lisse": 324,
-        "duo_sorties": 236,
-        "duo_victoires_pct": 236,
-        "duo_podiums_pct": 236
+        "tandem_courses": 350,
+        "tandem_podium_lisse": 350,
+        "duo_sorties": 276,
+        "duo_victoires_pct": 276,
+        "duo_podiums_pct": 276
       }
     }
   },
   "entrees_modele": [
     {
       "numero": 1,
-      "cheval_id": "",
+      "cheval_id": "2672361",
       "nom": "ILLUSTRE FERM",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -268,11 +270,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2672361-illustre-ferm",
+      "historique_extrait_utc": "2026-12-24T14:47:50.583329+00:00",
       "intervenants_pmu": {
         "driver_score": "PREPICHET",
         "entraineur_score": "PREPICHET"
@@ -281,24 +283,30 @@
       "score_direct_pmu": 0.64,
       "features": {
         "courses_30j": 1,
-        "courses_60j": 1,
-        "courses_120j": 1,
+        "courses_60j": 3,
+        "courses_120j": 5,
         "podiums_30j": 0.0,
         "podiums_120j": 0.0,
         "victoires_120j": 0,
         "disqualifications_120j": 0,
-        "score_forme": 0.0,
+        "score_forme": 0.2,
         "forme_30j": 0.0,
-        "forme_ancien": null,
+        "forme_ancien": 0.25,
         "jours_repos": 15,
         "distance_m": 2925.0,
         "discipline_montee": 0,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": 325.0,
+        "forme_geny_comparable": 0.33333,
+        "distance_ecart_m": 0.0,
         "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "taux_podium_distance": 0.3913,
         "nb_partants": 12.0,
-        "sorties_geny_comparables_120j": 0,
+        "sorties_geny_comparables_120j": 3,
+        "carriere_sorties": 66,
+        "carriere_victoires": 10,
+        "carriere_podiums": 26,
+        "saison_sorties": 13,
+        "saison_taux_victoires": 0.07692307692307693,
+        "saison_taux_podiums": 0.15384615384615385,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.3333333333333333,
@@ -316,7 +324,14 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 0.1684,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 0.9311,
+        "ferrures_historiques_comparees": 13,
+        "forme_ferrure_moderee": 0.941,
+        "forme_ferrure_actuelle": 0.9501,
+        "disqualifications_120j_documentees": 0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 1,
@@ -630,9 +645,11 @@
     },
     {
       "numero": 5,
-      "cheval_id": "",
+      "cheval_id": "2663344",
       "nom": "HERODE DU CORTA",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -643,11 +660,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2663344-herode-du-corta",
+      "historique_extrait_utc": "2026-12-24T14:47:25.636351+00:00",
       "intervenants_pmu": {
         "driver_score": "YABRIAND",
         "entraineur_score": "THBONNARDEL"
@@ -655,24 +672,31 @@
       "driver_pmu_libelle": "Y.A. BRIAND",
       "score_direct_pmu": 4.98,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
-        "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
-        "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "courses_30j": 1,
+        "courses_60j": 2,
+        "courses_120j": 5,
+        "podiums_30j": 0.0,
+        "podiums_120j": 0.4,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
+        "score_forme": 1.2,
+        "forme_30j": 0.0,
+        "forme_ancien": 1.5,
+        "jours_repos": 28,
         "distance_m": 2925.0,
         "discipline_montee": 0,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
+        "forme_geny_comparable": 1.5,
+        "distance_ecart_m": 0.0,
         "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "taux_podium_distance": 0.42857,
         "nb_partants": 12.0,
+        "sorties_geny_comparables_120j": 4,
+        "carriere_sorties": 95,
+        "carriere_victoires": 16,
+        "carriere_podiums": 30,
+        "saison_sorties": 13,
+        "saison_taux_victoires": 0.23076923076923078,
+        "saison_taux_podiums": 0.5384615384615384,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.07692307692307693,
@@ -690,7 +714,14 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.3105,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 1.9192,
+        "ferrures_historiques_comparees": 13,
+        "forme_ferrure_moderee": 1.9756,
+        "forme_ferrure_actuelle": 2.0206,
+        "disqualifications_120j_documentees": 0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 1,
@@ -1191,9 +1222,11 @@
     },
     {
       "numero": 11,
-      "cheval_id": "",
+      "cheval_id": "2615607",
       "nom": "HUDO DU RUEL",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -1204,11 +1237,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2615607-hudo-du-ruel",
+      "historique_extrait_utc": "2026-12-24T14:47:00.738094+00:00",
       "intervenants_pmu": {
         "driver_score": "TLEBELLER",
         "entraineur_score": "NENSCH"
@@ -1216,24 +1249,31 @@
       "driver_pmu_libelle": "T. LE BELLER",
       "score_direct_pmu": 7.4,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 0,
+        "courses_120j": 2,
         "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
+        "podiums_120j": 0.5,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
+        "score_forme": 1.25,
         "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "forme_ancien": 1.25,
+        "jours_repos": 77,
         "distance_m": 2925.0,
         "discipline_montee": 0,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
+        "forme_geny_comparable": 1.25,
+        "distance_ecart_m": 0.0,
         "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "taux_podium_distance": 0.72222,
         "nb_partants": 12.0,
+        "sorties_geny_comparables_120j": 2,
+        "carriere_sorties": 81,
+        "carriere_victoires": 15,
+        "carriere_podiums": 46,
+        "saison_sorties": 9,
+        "saison_taux_victoires": 0.0,
+        "saison_taux_podiums": 0.7777777777777778,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.25,
@@ -1251,7 +1291,14 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.9474,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 25,
+        "forme_ferrure_neutre": 2.319,
+        "ferrures_historiques_comparees": 9,
+        "forme_ferrure_moderee": 2.319,
+        "forme_ferrure_actuelle": 2.319,
+        "disqualifications_120j_documentees": 0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 1,
@@ -1325,7 +1372,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2,
-        "entraineur_score": 0.2676056338028169,
+        "entraineur_score": 0.273972602739726,
         "pmu_score_direct": 4.28,
         "age_ans": 7.0,
         "gains_euros": 610230.0,
@@ -1377,96 +1424,96 @@
   },
   "top3": [
     {
-      "numero": 11,
-      "nom": "HUDO DU RUEL",
-      "cheval_id": "",
-      "score_non_calibre": 0.67392
-    },
-    {
-      "numero": 5,
-      "nom": "HERODE DU CORTA",
-      "cheval_id": "",
-      "score_non_calibre": 0.54942
-    },
-    {
-      "numero": 1,
-      "nom": "ILLUSTRE FERM",
-      "cheval_id": "",
-      "score_non_calibre": 0.40732
-    }
-  ],
-  "classement_complet": [
-    {
-      "numero": 11,
-      "nom": "HUDO DU RUEL",
-      "cheval_id": "",
-      "score_non_calibre": 0.67392
-    },
-    {
-      "numero": 5,
-      "nom": "HERODE DU CORTA",
-      "cheval_id": "",
-      "score_non_calibre": 0.54942
-    },
-    {
-      "numero": 1,
-      "nom": "ILLUSTRE FERM",
-      "cheval_id": "",
-      "score_non_calibre": 0.40732
-    },
-    {
-      "numero": 10,
-      "nom": "CHITCHAT",
-      "cheval_id": "2694882",
-      "score_non_calibre": 0.40227
-    },
-    {
-      "numero": 3,
-      "nom": "INSTINCT SAINT BAR",
-      "cheval_id": "2693715",
-      "score_non_calibre": 0.3605
-    },
-    {
-      "numero": 7,
-      "nom": "READLY LAVEC",
-      "cheval_id": "2655399",
-      "score_non_calibre": 0.33999
-    },
-    {
       "numero": 6,
       "nom": "HELIOS SI",
       "cheval_id": "2624995",
-      "score_non_calibre": 0.32245
+      "score_non_calibre": 0.26288
     },
     {
-      "numero": 12,
-      "nom": "JINGLE DU PONT",
-      "cheval_id": "2728644",
-      "score_non_calibre": 0.32086
+      "numero": 1,
+      "nom": "ILLUSTRE FERM",
+      "cheval_id": "2672361",
+      "score_non_calibre": 0.20199
     },
     {
       "numero": 4,
       "nom": "JASON",
       "cheval_id": "2724441",
-      "score_non_calibre": 0.22457
+      "score_non_calibre": 0.16321
+    }
+  ],
+  "classement_complet": [
+    {
+      "numero": 6,
+      "nom": "HELIOS SI",
+      "cheval_id": "2624995",
+      "score_non_calibre": 0.26288
+    },
+    {
+      "numero": 1,
+      "nom": "ILLUSTRE FERM",
+      "cheval_id": "2672361",
+      "score_non_calibre": 0.20199
+    },
+    {
+      "numero": 4,
+      "nom": "JASON",
+      "cheval_id": "2724441",
+      "score_non_calibre": 0.16321
+    },
+    {
+      "numero": 10,
+      "nom": "CHITCHAT",
+      "cheval_id": "2694882",
+      "score_non_calibre": 0.15151
     },
     {
       "numero": 9,
       "nom": "HABIT DE SOIREE",
       "cheval_id": "2617806",
-      "score_non_calibre": 0.18989
+      "score_non_calibre": 0.13093
+    },
+    {
+      "numero": 5,
+      "nom": "HERODE DU CORTA",
+      "cheval_id": "2663344",
+      "score_non_calibre": 0.13053
+    },
+    {
+      "numero": 12,
+      "nom": "JINGLE DU PONT",
+      "cheval_id": "2728644",
+      "score_non_calibre": 0.12146
+    },
+    {
+      "numero": 3,
+      "nom": "INSTINCT SAINT BAR",
+      "cheval_id": "2693715",
+      "score_non_calibre": 0.11162
+    },
+    {
+      "numero": 11,
+      "nom": "HUDO DU RUEL",
+      "cheval_id": "2615607",
+      "score_non_calibre": 0.09162
     },
     {
       "numero": 2,
       "nom": "HOOPER DES CHASSES",
       "cheval_id": "2657638",
-      "score_non_calibre": 0.18634
+      "score_non_calibre": 0.07799
+    },
+    {
+      "numero": 7,
+      "nom": "READLY LAVEC",
+      "cheval_id": "2655399",
+      "score_non_calibre": 0.07323
     },
     {
       "numero": 8,
       "nom": "GREAT OF MADRIK",
       "cheval_id": "2602468",
-      "score_non_calibre": 0.13669
+      "score_non_calibre": 0.07026
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."

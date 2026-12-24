@@ -3,8 +3,8 @@
   "course": "R1C8",
   "depart": "2026-12-26T17:35:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-24T14:17:43.367696+00:00",
-  "avis_observes_utc": "2026-12-24T14:17:43.620991+00:00",
+  "donnees_observees_utc": "2026-12-24T17:16:11.105621+00:00",
+  "avis_observes_utc": "2026-12-24T17:16:11.299417+00:00",
   "version_moteur": "direct-v34-secours-pmu",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -48,7 +48,9 @@
       "score_direct": 1.6477,
       "score_direct_sans_avis": 1.6477,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -69,13 +71,17 @@
     {
       "numero": 6,
       "nom": "MACANA MONNERIE",
-      "score_direct": 1.5318,
+      "score_direct": 1.5818,
       "score_direct_sans_avis": 1.5318,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.3211,
@@ -145,6 +151,60 @@
       "identifiant_historique": "2840399"
     },
     {
+      "numero": 5,
+      "nom": "MAIA JIEL",
+      "score_direct": 1.4992,
+      "score_direct_sans_avis": 1.4492,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {},
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 0.8632,
+      "forme_geny_direct": 1.7003,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_PARTIEL",
+      "musique_exploitable": 5,
+      "historique_exploitable": 6,
+      "distance_proche": 0,
+      "comparabilite_moyenne": 0.163,
+      "ferrures_historiques_comparees": 6,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2832734",
+      "tandem_carriere": {
+        "variables": {
+          "tandem_c_sorties": 1,
+          "tandem_c_victoires_pct": 0.0,
+          "tandem_c_podiums_pct": 0.0,
+          "tandem_c_leader_victoires": 0,
+          "tandem_c_leader_podiums": 0,
+          "tandem_c_forme_sorties_120j": 2,
+          "tandem_c_forme_podiums_120j": 0.5
+        },
+        "bonus_direct": 0.0,
+        "bonus_direct_age_forme": 0.0,
+        "age_dernier_podium_tandem": null,
+        "jours_depuis_derniere_sortie_documentee": 19,
+        "sorties": 1,
+        "victoires": 0,
+        "podiums": 0,
+        "sorties_parcours": 0,
+        "podiums_parcours": 0,
+        "capture_historique_utc": "2026-12-23T16:38:44.341511+00:00"
+      },
+      "record_parcours": {
+        "chrono_record_sec_km": 73.0,
+        "chrono_record_nb_sorties": 1,
+        "chrono_record_age_jours": 411
+      }
+    },
+    {
       "numero": 8,
       "nom": "METIDJA",
       "score_direct": 1.4853,
@@ -191,56 +251,6 @@
         "sorties_parcours": 1,
         "podiums_parcours": 0,
         "capture_historique_utc": "2026-12-23T16:38:19.358811+00:00"
-      }
-    },
-    {
-      "numero": 5,
-      "nom": "MAIA JIEL",
-      "score_direct": 1.4492,
-      "score_direct_sans_avis": 1.4492,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 0.8632,
-      "forme_geny_direct": 1.7003,
-      "poids_geny_direct": 0.7,
-      "qualite_score": "CONTEXTE_PARTIEL",
-      "musique_exploitable": 5,
-      "historique_exploitable": 6,
-      "distance_proche": 0,
-      "comparabilite_moyenne": 0.163,
-      "ferrures_historiques_comparees": 6,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2832734",
-      "tandem_carriere": {
-        "variables": {
-          "tandem_c_sorties": 1,
-          "tandem_c_victoires_pct": 0.0,
-          "tandem_c_podiums_pct": 0.0,
-          "tandem_c_leader_victoires": 0,
-          "tandem_c_leader_podiums": 0,
-          "tandem_c_forme_sorties_120j": 2,
-          "tandem_c_forme_podiums_120j": 0.5
-        },
-        "bonus_direct": 0.0,
-        "bonus_direct_age_forme": 0.0,
-        "age_dernier_podium_tandem": null,
-        "jours_depuis_derniere_sortie_documentee": 19,
-        "sorties": 1,
-        "victoires": 0,
-        "podiums": 0,
-        "sorties_parcours": 0,
-        "podiums_parcours": 0,
-        "capture_historique_utc": "2026-12-23T16:38:44.341511+00:00"
-      },
-      "record_parcours": {
-        "chrono_record_sec_km": 73.0,
-        "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 411
       }
     },
     {
@@ -315,13 +325,17 @@
     {
       "numero": 9,
       "nom": "MY QUALITA PIYA",
-      "score_direct": 1.043,
+      "score_direct": 1.093,
       "score_direct_sans_avis": 1.043,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 0.5421,
@@ -400,7 +414,9 @@
       "score_direct": 1.6477,
       "score_direct_sans_avis": 1.6477,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -421,13 +437,17 @@
     {
       "numero": 6,
       "nom": "MACANA MONNERIE",
-      "score_direct": 1.5318,
+      "score_direct": 1.5818,
       "score_direct_sans_avis": 1.5318,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.3211,
@@ -488,7 +508,7 @@
       "gains_carriere_euros": 67960.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-24T14:17:43.367696+00:00",
+      "calcule_sur_releve_utc": "2026-12-24T17:16:11.105621+00:00",
       "sorties_verifiees": 17,
       "sorties_observees": 17,
       "fenetre_crack_jours": 1095,
@@ -504,7 +524,7 @@
       "historique_extrait_utc": "2026-11-28T21:46:18.164043+00:00",
       "source_historique": "https://www.geny.com/cheval/2840399-misslady-du-viclau",
       "identifiant_historique": "2840399",
-      "calcul_utc": "2026-12-24T14:17:45.138348+00:00"
+      "calcul_utc": "2026-12-24T17:16:13.099691+00:00"
     },
     "2": {
       "nom": "MASAI MARA",
@@ -518,7 +538,7 @@
       "gains_carriere_euros": 81550.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-24T14:17:43.367696+00:00",
+      "calcule_sur_releve_utc": "2026-12-24T17:16:11.105621+00:00",
       "sorties_verifiees": 17,
       "sorties_observees": 17,
       "fenetre_crack_jours": 1095,
@@ -534,7 +554,7 @@
       "historique_extrait_utc": "2026-12-16T06:22:56.991650+00:00",
       "source_historique": "https://www.geny.com/cheval/2851273-masai-mara",
       "identifiant_historique": "2851273",
-      "calcul_utc": "2026-12-24T14:17:45.138348+00:00"
+      "calcul_utc": "2026-12-24T17:16:13.099691+00:00"
     },
     "3": {
       "nom": "MOSTRA DE CHANLECY",
@@ -548,7 +568,7 @@
       "gains_carriere_euros": 89600.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-24T14:17:43.367696+00:00",
+      "calcule_sur_releve_utc": "2026-12-24T17:16:11.105621+00:00",
       "sorties_verifiees": 25,
       "sorties_observees": 25,
       "fenetre_crack_jours": 1095,
@@ -564,7 +584,7 @@
       "historique_extrait_utc": "2026-12-12T23:34:17.295332+00:00",
       "source_historique": "https://www.geny.com/cheval/2827811-mostra-de-chanlecy",
       "identifiant_historique": "2827811",
-      "calcul_utc": "2026-12-24T14:17:45.138348+00:00"
+      "calcul_utc": "2026-12-24T17:16:13.099691+00:00"
     },
     "4": {
       "nom": "MY SAVE QUICK",
@@ -578,7 +598,7 @@
       "gains_carriere_euros": 89680.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-24T14:17:43.367696+00:00",
+      "calcule_sur_releve_utc": "2026-12-24T17:16:11.105621+00:00",
       "sorties_verifiees": 18,
       "sorties_observees": 18,
       "fenetre_crack_jours": 1095,
@@ -594,7 +614,7 @@
       "historique_extrait_utc": "2026-12-16T06:20:34.918612+00:00",
       "source_historique": "https://www.geny.com/cheval/2824576-my-save-quick",
       "identifiant_historique": "2824576",
-      "calcul_utc": "2026-12-24T14:17:45.138348+00:00"
+      "calcul_utc": "2026-12-24T17:16:13.099691+00:00"
     },
     "5": {
       "nom": "MAIA JIEL",
@@ -608,7 +628,7 @@
       "gains_carriere_euros": 96270.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-24T14:17:43.367696+00:00",
+      "calcule_sur_releve_utc": "2026-12-24T17:16:11.105621+00:00",
       "sorties_verifiees": 17,
       "sorties_observees": 17,
       "fenetre_crack_jours": 1095,
@@ -624,7 +644,7 @@
       "historique_extrait_utc": "2026-12-23T16:38:44.341511+00:00",
       "source_historique": "https://www.geny.com/cheval/2832734-maia-jiel",
       "identifiant_historique": "2832734",
-      "calcul_utc": "2026-12-24T14:17:45.138348+00:00"
+      "calcul_utc": "2026-12-24T17:16:13.099691+00:00"
     },
     "6": {
       "nom": "MACANA MONNERIE",
@@ -638,7 +658,7 @@
       "gains_carriere_euros": 102040.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-24T14:17:43.367696+00:00",
+      "calcule_sur_releve_utc": "2026-12-24T17:16:11.105621+00:00",
       "sorties_verifiees": 13,
       "sorties_observees": 13,
       "fenetre_crack_jours": 1095,
@@ -654,7 +674,7 @@
       "historique_extrait_utc": "2026-12-23T16:39:09.493212+00:00",
       "source_historique": "https://www.geny.com/cheval/2847492-macana-monnerie",
       "identifiant_historique": "2847492",
-      "calcul_utc": "2026-12-24T14:17:45.138348+00:00"
+      "calcul_utc": "2026-12-24T17:16:13.099691+00:00"
     },
     "7": {
       "nom": "MOOREA DE CHANLECY",
@@ -668,7 +688,7 @@
       "gains_carriere_euros": 104020.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-24T14:17:43.367696+00:00",
+      "calcule_sur_releve_utc": "2026-12-24T17:16:11.105621+00:00",
       "sorties_verifiees": 31,
       "sorties_observees": 31,
       "fenetre_crack_jours": 1095,
@@ -684,7 +704,7 @@
       "historique_extrait_utc": "2026-12-23T15:56:14.451473+00:00",
       "source_historique": "https://www.geny.com/cheval/2820601-moorea-de-chanlecy",
       "identifiant_historique": "2820601",
-      "calcul_utc": "2026-12-24T14:17:45.138348+00:00"
+      "calcul_utc": "2026-12-24T17:16:13.099691+00:00"
     },
     "8": {
       "nom": "METIDJA",
@@ -698,7 +718,7 @@
       "gains_carriere_euros": 108395.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-24T14:17:43.367696+00:00",
+      "calcule_sur_releve_utc": "2026-12-24T17:16:11.105621+00:00",
       "sorties_verifiees": 33,
       "sorties_observees": 33,
       "fenetre_crack_jours": 1095,
@@ -714,7 +734,7 @@
       "historique_extrait_utc": "2026-12-23T16:38:19.358811+00:00",
       "source_historique": "https://www.geny.com/cheval/2826116-metidja",
       "identifiant_historique": "2826116",
-      "calcul_utc": "2026-12-24T14:17:45.138348+00:00"
+      "calcul_utc": "2026-12-24T17:16:13.099691+00:00"
     },
     "9": {
       "nom": "MY QUALITA PIYA",
@@ -728,7 +748,7 @@
       "gains_carriere_euros": 112385.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-24T14:17:43.367696+00:00",
+      "calcule_sur_releve_utc": "2026-12-24T17:16:11.105621+00:00",
       "sorties_verifiees": 25,
       "sorties_observees": 25,
       "fenetre_crack_jours": 1095,
@@ -744,7 +764,7 @@
       "historique_extrait_utc": "2026-12-04T07:03:34.980147+00:00",
       "source_historique": "https://www.geny.com/cheval/2817932-my-qualita-piya",
       "identifiant_historique": "2817932",
-      "calcul_utc": "2026-12-24T14:17:45.138348+00:00"
+      "calcul_utc": "2026-12-24T17:16:13.099691+00:00"
     }
   },
   "candidat_geny": {
@@ -760,7 +780,7 @@
     "top3": [
       3,
       4,
-      8
+      6
     ],
     "partants_documentes": 5,
     "bonus_max": 0.15,
@@ -770,7 +790,7 @@
     "top3": [
       3,
       4,
-      8
+      6
     ],
     "partants_documentes": 5,
     "bonus_max": 0.15,
@@ -778,7 +798,7 @@
   },
   "couverture_sources": {
     "avis_direct": {
-      "PMU": 0,
+      "PMU": 4,
       "Geny": 0,
       "ZEturf": 0
     },
@@ -788,6 +808,6 @@
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-24T14:17:45.138348+00:00",
+  "calcul_utc": "2026-12-24T17:16:13.099691+00:00",
   "premier_calcul_utc": "2026-12-23T14:17:52.973595+00:00"
 }
