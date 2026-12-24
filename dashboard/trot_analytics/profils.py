@@ -9,10 +9,6 @@ SEPARATEUR_PROFILS = ' + '
 PALETTE = {
     CRACK_CONFIRME: ('#4b2574', '#ffdf75', '★'),
     HAUT_POTENTIEL: ('#123b72', '#75eee1', '◆'),
-    'Candidat Crack': ('#123b72', '#75eee1', '◆'),
-    'Performeur Régulier': ('#14532d', '#dcfce7', '●'),
-    'Performeur régulier': ('#14532d', '#dcfce7', '●'),
-    'Possible Gagnant': ('#854d0e', '#fef3c7', '▲'),
 }
 COLONNE_PROFIL = 'Profil du cheval'
 COLONNE_INDICES = 'Profil · Indices'

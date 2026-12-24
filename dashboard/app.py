@@ -25,6 +25,16 @@ from trot_analytics.registry_views import (
     REF, TANDEM, COMPARE, VIEWS, FIELDS, PROFILES, DETAIL, coverage_comments, parse_view, filter_view, profiles_in,
 )
 
+# Couleurs d'affichage uniquement. PALETTE est également utilisée par le
+# moteur Sheets pour ses règles de formatage : ne pas modifier ce contrat.
+PALETTE = {
+    **PALETTE,
+    'Candidat Crack': ('#123b72', '#75eee1', '◆'),
+    'Performeur Régulier': ('#14532d', '#dcfce7', '●'),
+    'Performeur régulier': ('#14532d', '#dcfce7', '●'),
+    'Possible Gagnant': ('#854d0e', '#fef3c7', '▲'),
+}
+
 st.set_page_config(page_title="TROT Analytics", page_icon="📊", layout="wide", initial_sidebar_state="collapsed")
 TABS=("Courses & Prévisions","Résultats & Analyse","Data Quality & KPI")
 HISTORY_TAB="Historique qualité"
