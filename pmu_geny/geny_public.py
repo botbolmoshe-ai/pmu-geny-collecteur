@@ -51,6 +51,16 @@ def charger(chemin):
     titre = re.search('<title[^>]*>(.*?)</title>', html, re.I | re.S)
     verdict = diagnostic_acces(code, titre[1] if titre else '', re.sub('<[^>]+>', ' ', html[:5000]), html)
     if verdict in ('ACCES_LIMITE_429', 'ACCES_REFUSE_403'):
+        # Distinguer une réponse HTTP de la détection dans le document 200.
+        # Ne journaliser que des catégories : aucune page ni texte personnel.
+        if code in (403, 429):
+            meta['preuve_refus'] = 'CODE_HTTP'
+        elif re.search(r"error_status\s*:\s*['\"]" + verdict[-3:] + r"['\"]", html):
+            meta['preuve_refus'] = 'MARQUEUR_ERROR_STATUS'
+        elif titre and re.search(r"trop de requ[eê]tes|acc[eè]s refus[eé]", titre[1], re.I):
+            meta['preuve_refus'] = 'TITRE_ERREUR'
+        else:
+            meta['preuve_refus'] = 'TEXTE_ERREUR'
         if code in (403, 429):
             meta['reponses_refusees'] = {str(code): 1}
         return '', dict(meta, refus=verdict[-3:], statut=verdict)

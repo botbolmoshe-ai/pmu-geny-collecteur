@@ -47,7 +47,8 @@ def journaliser_refus(now, code, *, flux, client, route='', mesure=None):
     event = {'utc': now.isoformat(), 'workflow': os.getenv('GITHUB_WORKFLOW', ''),
              'run_id': os.getenv('GITHUB_RUN_ID', ''), 'flux': flux, 'client': client,
              'route': '/' + route.lstrip('/') if route else None, 'verdict': code,
-             'http_document': http,
+             'http_document': http, 'preuve_refus': mesure.get('preuve_refus'),
+             'octets_document': mesure.get('octets'),
              'reponses_http_refusees': mesure.get('reponses_refusees', {}),
              'retry_after_utc': mesure.get('reprise_au_plus_tot_utc')}
     print('REFUS_GENY ' + json.dumps(event, sort_keys=True), flush=True)

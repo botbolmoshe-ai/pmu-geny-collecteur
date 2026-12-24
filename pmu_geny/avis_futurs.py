@@ -99,8 +99,8 @@ def commentaire_incomplet(cache, source, course, depart, now):
     if not partants or any(p.get('statut_np') not in ('PARTANT', 'NON_PARTANT') for p in profils.values()):
         return True
     if source == 'geny':
-        return any(avis_geny.COLONNES[1] not in avis_geny.champs_sheet(cache, engagement, n, p, depart, now)
-                   for n, p in partants)
+        return any(not set(avis_geny.COLONNES).issubset(
+            avis_geny.champs_sheet(cache, engagement, n, p, depart, now)) for n, p in partants)
     releves = avis_zeturf.observations(cache, engagement, depart, now)
     return any(avis_zeturf.COMMENTAIRE not in avis_zeturf.champs_partant(releves, n, p.get('nom') or '')
                for n, p in partants)
@@ -228,6 +228,13 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
     # L'index historique est facultatif. Une panne de W02 ne bloque pas les avis.
     index = lire(cache / geny_public.DOSSIER / f'{jour}.json')
     stamp = instant(index.get('capture'))
+    # Réutiliser également le dernier répertoire déjà lu par ce flux.
+    # Seuls les liens attestés sont conservés dans son reçu existant, pas le HTML.
+    # W02 reste l'unique propriétaire du fichier sources_geny/repertoires.
+    index_avis = state.get('repertoire') or {}
+    stamp_avis = instant(index_avis.get('capture'))
+    if individuel_only and stamp_avis and stamp_avis <= now and (not stamp or stamp_avis > stamp):
+        index, stamp = index_avis, stamp_avis
     # Le flux individuel utilise les mêmes preuves de lien que W02 :
     # une correspondance datée de moins de 12 h, puis vérification exacte
     # de l'identité, de la course et du partant avant tout enregistrement.
@@ -248,6 +255,10 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
         if not index['liens']:
             print('AVIS_GENY_REPERTOIRE_SANS_LIENS', jour, flush=True)
             return
+        if individuel_only:
+            index['capture'] = clock().isoformat()
+            state['repertoire'] = index
+            sauver(path, state)
         sleep(10)
     candidats = []
     for c in courses:
@@ -271,8 +282,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
             connus[key] = set(avis_geny.champs_sheet(cache, engagement, numero, p, depart, now))
             if individuel_only and avis_geny.COLONNES[1] in connus[key]:
                 couverts[engagement] += 1
-            if (avis_geny.COLONNES[1] in connus[key] if reprise_j1
-                    else all(champ in connus[key] for champ in avis_geny.COLONNES)):
+            if all(champ in connus[key] for champ in avis_geny.COLONNES):
                 continue
             # La fiche générique porte la carrière, pas nécessairement la participation du jour.
             # L'identifiant de course est attesté par le répertoire (même cheval, numéro et départ).
