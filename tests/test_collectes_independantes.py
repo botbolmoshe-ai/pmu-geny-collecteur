@@ -409,6 +409,23 @@ class Collectes(unittest.TestCase):
             self.assertIn('reprise_au_plus_tot_utc', meta)
             appel.assert_called_once()
 
+    def test_trace_http200_marqueur_et_fiche_coexistants_sans_changer_le_refus(self):
+        brut = b"<title>Fiche cheval</title><script>error_status: '429'; ficheCheval; crible_long</script>"
+        def reponse(args, **kwargs):
+            Path(args[args.index('--output') + 1]).write_bytes(brut)
+            return Mock(stdout=b'HTTP/2 200\r\n\r\n200', returncode=0)
+        with patch.object(gp.subprocess, 'run', side_effect=reponse) as appel:
+            html, meta = gp.charger('cheval/12345-exemple')
+            self.assertEqual((html, meta['http'], meta['refus']), ('', 200, '429'))
+            self.assertEqual(meta['preuve_refus'], 'MARQUEUR_ERROR_STATUS')
+            self.assertTrue(meta['indices_refus']['marqueur_429'])
+            self.assertTrue(meta['indices_refus']['indice_fiche'])
+            self.assertTrue(meta['indices_refus']['indice_crible'])
+            self.assertFalse(meta['indices_refus']['titre_limitation'])
+            self.assertEqual(len(meta['indices_refus']['sha256_document']), 64)
+            self.assertNotIn('document', meta)
+            appel.assert_called_once()
+
     def test_erreur_repertoire_sans_relance(self):
         with patch.object(gp.subprocess, 'run', return_value=Mock(stdout=b'502', returncode=0)) as appel:
             self.assertEqual(gp.charger('chevaux/' + self.jour)[1]['statut'], 'HTTP_502')

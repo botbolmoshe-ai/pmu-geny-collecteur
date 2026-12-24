@@ -1,5 +1,7 @@
 """Recette sans réseau : neuf courses, 123 partants, budget fixe et refus."""
 import json
+import io
+from contextlib import redirect_stdout
 import unittest
 from datetime import datetime
 from pathlib import Path
@@ -79,6 +81,19 @@ class BoucleIndividuelle(unittest.TestCase):
         self.assertEqual(len(nouveau[2]),9)
         self.assertEqual(len(set(nouveau[0])),40)
         self.assertTrue(all(x.startswith('cheval/') for x in nouveau[0]))
+
+    def test_traces_par_etape_sans_modifier_le_nombre_de_lectures(self):
+        sortie = io.StringIO()
+        with redirect_stdout(sortie):
+            appels, passages, couverture = self.simuler(True, True)
+        journal = sortie.getvalue()
+        self.assertIn('AVIS_GENY_REPERTOIRE', journal)
+        self.assertIn('ecarts', journal)
+        self.assertIn('octets', journal)
+        self.assertIn('lecture structure statut True commentaire True enregistrement_modifie True', journal)
+        self.assertIn('verdict ACCES_LIMITE_429', journal)
+        self.assertEqual(len(appels), 3)
+        self.assertEqual(sum(couverture.values()), 2)
 
     def test_refus_arrete_et_preserve_resultats(self):
         appels,passages,couverture=self.simuler(True,True)

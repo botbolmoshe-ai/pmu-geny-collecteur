@@ -1,6 +1,7 @@
 """Lecture bornée des données publiques Geny. Aucune navigation supplémentaire en cas de refus."""
 from collections import Counter
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 import re
 from email.parser import BytesParser
 from pathlib import Path
@@ -45,11 +46,12 @@ def charger(chemin):
                                 curl=proc.returncode)
             brut = page.read_bytes()[:8_000_001] if page.exists() else b''
             meta['octets'] = len(brut)
-    except (OSError, ValueError, subprocess.TimeoutExpired):
-        return '', dict(meta, statut='ERREUR_RESEAU')
+    except (OSError, ValueError, subprocess.TimeoutExpired) as erreur:
+        return '', dict(meta, statut='ERREUR_RESEAU', cause_transport=type(erreur).__name__)
     html = brut.decode('utf-8', 'replace')
     titre = re.search('<title[^>]*>(.*?)</title>', html, re.I | re.S)
-    verdict = diagnostic_acces(code, titre[1] if titre else '', re.sub('<[^>]+>', ' ', html[:5000]), html)
+    texte = re.sub('<[^>]+>', ' ', html[:5000])
+    verdict = diagnostic_acces(code, titre[1] if titre else '', texte, html)
     if verdict in ('ACCES_LIMITE_429', 'ACCES_REFUSE_403'):
         # Distinguer une réponse HTTP de la détection dans le document 200.
         # Ne journaliser que des catégories : aucune page ni texte personnel.
@@ -61,6 +63,23 @@ def charger(chemin):
             meta['preuve_refus'] = 'TITRE_ERREUR'
         else:
             meta['preuve_refus'] = 'TEXTE_ERREUR'
+        # TRACE_DIAGNOSTIC_GENY : les marqueurs peuvent coexister avec du contenu métier. Les tracer
+        # séparément, sans restituer le document ni modifier le verdict.
+        titre_normalise = (titre[1] if titre else '').casefold()
+        texte_normalise = texte.casefold()
+        meta['indices_refus'] = {
+            'titre_limitation': bool(re.search(r'trop de requ[eê]tes', titre_normalise)),
+            'texte_limitation': bool(re.search(r'\b429\b', texte_normalise[:1500])
+                and re.search(r'trop de requ[eê]tes', texte_normalise[:1500])),
+            'titre_refus': bool(re.search(r'acc[eè]s refus[eé]', titre_normalise)),
+            'texte_refus': bool(re.search(r'(?m)^\s*403\s*$', texte[:1200])
+                and re.search(r'acc[eè]s refus[eé]', texte[:1200], re.I)),
+            'marqueur_429': bool(re.search(r"error_status\s*:\s*['\"]429['\"]", html)),
+            'marqueur_403': bool(re.search(r"error_status\s*:\s*['\"]403['\"]", html)),
+            'indice_fiche': 'ficheCheval' in html,
+            'indice_crible': 'crible_long' in html or 'crible_court' in html,
+            'sha256_document': sha256(brut).hexdigest(),
+        }
         if code in (403, 429):
             meta['reponses_refusees'] = {str(code): 1}
         return '', dict(meta, refus=verdict[-3:], statut=verdict)
