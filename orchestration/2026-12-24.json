@@ -260,7 +260,7 @@
   ],
   "diagnostic_pmu": {
     "date": "2026-12-24",
-    "horodatage_utc": "2026-12-24T14:16:01.090254+00:00",
+    "horodatage_utc": "2026-12-24T15:01:29.023551+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/24122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 9,
@@ -767,9 +767,13 @@
         "date": "2026-12-24",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-24T15:15:00+01:00",
-        "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          7,
+          12,
+          4
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 56000,
@@ -796,8 +800,8 @@
         "code": "R1C7",
         "date": "2026-12-24",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-        "depart": "2026-12-24T15:50:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-24T15:53:00+01:00",
+        "statut_pmu": "ARRIVEE_PROVISOIRE_AVEC_PHOTO",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -826,7 +830,7 @@
         "date": "2026-12-24",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-24T16:25:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -962,16 +966,20 @@
         "date": "2026-12-24",
         "hippodrome": "HIPPODROME DE PAU",
         "depart": "2026-12-24T15:33:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          12,
+          4,
+          3
+        ]
       },
       {
         "code": "R2C8",
         "date": "2026-12-24",
         "hippodrome": "HIPPODROME DE PAU",
-        "depart": "2026-12-24T16:07:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-24T16:09:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       }
@@ -1152,13 +1160,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE PLESSE",
         "depart": "2026-12-24T15:15:00+01:00",
-        "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 16,
         "num_reunion": 1,
         "num_course": 6,
         "distance_m": 2100,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          7,
+          12,
+          4
+        ],
         "parametres_pmu": {
           "distance": 2100,
           "discipline": "ATTELE",
@@ -1180,8 +1192,8 @@
         "code": "R1C7",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE PONS",
-        "depart": "2026-12-24T15:50:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-24T15:53:00+01:00",
+        "statut_pmu": "ARRIVEE_PROVISOIRE_AVEC_PHOTO",
         "nombre_declares": 18,
         "num_reunion": 1,
         "num_course": 7,
@@ -1210,7 +1222,7 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE SAINT-AUBIN-LES-ELBEUF",
         "depart": "2026-12-24T16:25:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 13,
         "num_reunion": 1,
         "num_course": 8,
@@ -1272,5 +1284,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-24T14:16:01.090254+00:00"
+  "dernier_controle_pmu": "2026-12-24T15:01:29.023551+00:00"
 }
