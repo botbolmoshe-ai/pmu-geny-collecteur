@@ -374,6 +374,22 @@ class Collectes(unittest.TestCase):
                          ['R1C7', 'R1C8', 'R1C9', 'R1C5', 'R1C6', 'R1C1'])
         self.assertEqual(sommeils.call_count, 5)
 
+    def test_zeturf_rotation_courses_avec_bruit_ancien_et_avis_vides_recents(self):
+        # 24 décembre : C8/C9 n'avaient que des bruits de la veille.
+        # C1–5/C7 venaient d'être lues et C6 était déjà complète.
+        courses = [dict(self.course, code=f'R1C{n}') for n in (1, 2, 3, 4, 5, 7, 8, 9)]
+        sauver(self.cache / avis.collecte_zeturf.ETAT, {'courses': {
+            f'{self.jour}_R1C{n}': {
+                'tentative_utc': (self.now - timedelta(hours=12 if n in (8, 9) else 1)).isoformat(),
+                'statut': 'AVIS_RECUS' if n in (3, 4, 8, 9) else 'AUCUN_AVIS',
+            } for n in (1, 2, 3, 4, 5, 7, 8, 9)
+        }})
+        with patch.object(avis.collecte_zeturf, 'collecter', return_value='AUCUN_AVIS') as lire_page:
+            avis.zeturf(self.cache, courses, lambda: self.now, True, sleep=Mock())
+        ordre = [x.args[1]['code'] for x in lire_page.call_args_list]
+        self.assertEqual(ordre[:2], ['R1C8', 'R1C9'])
+        self.assertEqual(len(ordre), 6)
+
     def test_zeturf_priorite_ne_rouvre_pas_un_h2_et_respecte_le_refus(self):
         courses = [dict(self.course, code=f'R1C{n}') for n in (1, 2, 3)]
         with patch.object(avis, 'h2_certifie', side_effect=lambda cache, c, now: c['code'] == 'R1C1'), \

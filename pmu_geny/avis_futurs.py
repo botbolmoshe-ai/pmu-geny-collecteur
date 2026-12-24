@@ -408,12 +408,12 @@ def zeturf(cache, courses, clock, publier, sleep=time.sleep):
     def priorite(course):
         engagement = f"{course['date']}_{course['code']}"
         precedent = precedents.get(engagement, {})
-        # Ne pas épuiser le passage sur les mêmes courses : première lecture,
-        # puis les sources encore vides, puis les avis déjà relevés.
-        if not instant(precedent.get('tentative_utc')):
-            return 0
-        return 2 if (precedent.get('dernier_releve')
-                     or precedent.get('statut') == 'AVIS_RECUS') else 1
+        # Les courses reçues ne sont pas forcément complètes : un bruit
+        # d'écurie seul suffit à AVIS_RECUS. Tourner sur les plus anciennes
+        # tentatives, sans affamer les partants d'une autre course.
+        tentative = instant(precedent.get('tentative_utc'))
+        deja_recu = bool(precedent.get('dernier_releve') or precedent.get('statut') == 'AVIS_RECUS')
+        return (tentative is not None, tentative or datetime.min.replace(tzinfo=timezone.utc), deja_recu)
 
     total = 0
     for course in sorted(courses, key=priorite):
