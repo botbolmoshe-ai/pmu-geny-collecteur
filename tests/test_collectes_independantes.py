@@ -405,6 +405,7 @@ class Collectes(unittest.TestCase):
         with patch.object(gp.subprocess, 'run', side_effect=reponse) as appel:
             html, meta = gp.charger('cheval/12345-exemple')
             self.assertEqual((html, meta['http'], meta['refus']), ('', 200, '429'))
+            self.assertEqual(meta['preuve_refus'], 'TITRE_ERREUR')
             self.assertIn('reprise_au_plus_tot_utc', meta)
             appel.assert_called_once()
 

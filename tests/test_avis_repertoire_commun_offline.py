@@ -54,6 +54,25 @@ class RepertoireCommun(unittest.TestCase):
         self.index(timedelta(hours=12))
         self.assertEqual(self.run_passage(), (['chevaux/'+self.jour], 0))
 
+    def test_repertoire_lu_par_w01_reutilise_sans_questionner_geny(self):
+        calls = []
+        def fetch(route):
+            calls.append(route)
+            return '<html>document</html>', {'http': 200, 'statut': 'OK'}
+        with patch.object(geny_public, 'repertoire', return_value={
+                'vincennes|6|15:15:00': {'1': self.link}}), \
+             patch.object(avis_geny, 'extraire_fiche_structuree', return_value={
+                avis_geny.COLONNES[0]: 'Favori'}), \
+             patch.object(avis_geny, 'completer_cartouche', side_effect=lambda html, valeurs, **kw: valeurs):
+            avis_futurs.geny(self.cache, [self.course], lambda:self.now, fetch=fetch,
+                             sleep=lambda _:None, individuel_only=True)
+            self.now += timedelta(hours=2)
+            avis_futurs.geny(self.cache, [self.course], lambda:self.now, fetch=fetch,
+                             sleep=lambda _:None, individuel_only=True)
+        self.assertEqual(calls, ['chevaux/'+self.jour,
+                         'cheval/2729792-test-cheval/course/1706317',
+                         'cheval/2729792-test-cheval/course/1706317'])
+
     def test_refus_ou_pause_ne_sont_pas_contournes(self):
         self.index(timedelta(hours=13))
         self.assertEqual(self.run_passage(refusal=True), (['chevaux/'+self.jour],0))

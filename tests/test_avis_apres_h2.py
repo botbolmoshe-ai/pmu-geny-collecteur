@@ -121,6 +121,15 @@ class RepriseAvisJ1Tests(unittest.TestCase):
         now = datetime.fromisoformat('2026-12-21T' + heure + ':00+01:00')
         return avis_futurs.preparation_j1(self.cache, source, now)
 
+    def test_geny_commentaire_sans_statut_ne_solde_pas_course(self):
+        from pmu_geny import avis_geny
+        sauver(self.cache / avis_geny.DOSSIER / f'{self.date}_R1C1_1.json', {
+            'capture_utc': '2026-12-21T07:15:00+01:00', 'cheval': 'ECLAIR',
+            avis_geny.COLONNES[1]: 'Commentaire avéré'})
+        now = datetime.fromisoformat('2026-12-21T18:15:00+01:00')
+        self.assertTrue(avis_futurs.commentaire_incomplet(
+            self.cache, 'geny', self.courses[0], datetime.fromisoformat(self.courses[0]['depart']), now))
+
     def test_geny_statut_seul_ne_solde_pas_course_et_reprise_unique(self):
         receipt = self.cache / avis_futurs.ANTICIPATION['geny']
         self.assertEqual(len(self.reprise('geny', '07:15')), 2)
