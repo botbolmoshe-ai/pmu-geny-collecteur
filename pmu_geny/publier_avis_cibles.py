@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 from . import avis_geny, avis_zeturf
-from .avis_futurs import avis_ouvert, fenetre_avis, jour_confirme_sans_course
+from .avis_futurs import avis_ouvert, fenetre_avis, jour_confirme_sans_course, soiree_zeturf_apres_courses
 from .echeances_production import PARIS, instant, lire, selection_predictive, profil_preparation_disponible
 from .liaison_chevaux_v22 import nom_normalise
 from .publier_avis_geny import CLE, NUMERO, CHEVAL, STATUT, AVIS, ONGLET, lire_plages, valide
@@ -15,9 +15,9 @@ from .sync_google_sheets import colname, course_key
 ZE = tuple(avis_zeturf.LIBELLES.values())
 GENY = (STATUT, AVIS)
 
-def courses_admissibles(cache, now):
+def courses_admissibles(cache, now, source=None):
     courses = fenetre_avis(cache, now)[1]
-    if jour_confirme_sans_course(cache, now):
+    if jour_confirme_sans_course(cache, now) or (source == 'zeturf' and soiree_zeturf_apres_courses(cache, now)):
         jour = (now.astimezone(PARIS).date() + timedelta(days=1)).isoformat()
         doc = lire(cache / 'sources_pmu' / f'programme_{jour}.json')
         stamp = instant(doc.get('date_controle_utc'))
@@ -29,7 +29,7 @@ def courses_admissibles(cache, now):
 
 def candidats(cache, source, now):
     rows = {}
-    for c in courses_admissibles(cache, now):
+    for c in courses_admissibles(cache, now, source):
         engagement = c['date'] + '_' + c['code']
         depart = instant(c['depart'])
         releves = avis_zeturf.observations(cache, engagement, depart, now) if source == 'zeturf' else {}
@@ -61,18 +61,28 @@ def planifier(positions, cellules, rows, source):
         if i is None or nom_normalise(nom) != nom_normalise(lu(CHEVAL,i)):
             skipped += 1
             continue
+        complement_preuve = False
         if source == 'zeturf':
             # Ne jamais donner une nouvelle provenance à un texte différent.
             if any(lu(col,i) and lu(col,i) != fields.get(col) for col in ZE[:2]):
                 skipped += 1
                 continue
             # Provenance complète et texte doivent rester cohérents.
-            if lu(ZE[2],i) and lu(ZE[2],i) != fields.get(ZE[2]):
-                skipped += 1
-                continue
+            preuve = lu(ZE[2], i)
+            future = fields.get(ZE[2], '')
+            if preuve and preuve != future:
+                # Le nouveau relevé atteste exactement l'ancien texte
+                # (vérifié ci-dessus) ET le champ jusque-là vide. Publier
+                # les deux champs et leur preuve cohérente en même temps.
+                complement_preuve = bool(future and all(fields.get(col) for col in ZE[:2])
+                                         and bool(lu(ZE[0], i)) != bool(lu(ZE[1], i)))
+                if not complement_preuve:
+                    skipped += 1
+                    continue
         for col,val in fields.items():
             present = lu(col,i)
-            if (valide(col,present) if source == 'geny' else bool(present)):
+            if (valide(col,present) if source == 'geny' else bool(present)) and not (
+                    source == 'zeturf' and col == ZE[2] and complement_preuve):
                 continue
             if val != present:
                 changes.append({'range':f"'{ONGLET}'!{positions[col]}{i+2}",'values':[[val]]})
