@@ -1,10 +1,10 @@
 {
   "date": "2026-12-25",
   "course": "R1C3",
-  "calcul_utc": "2026-12-24T18:46:14.257865+00:00",
+  "calcul_utc": "2026-12-25T07:49:08.305144+00:00",
   "depart": "2026-12-25T13:58:00+01:00",
-  "donnees_observees_utc": "2026-12-24T18:46:10.400612+00:00",
-  "avis_observes_utc": "2026-12-24T18:46:10.629834+00:00",
+  "donnees_observees_utc": "2026-12-25T07:48:39.985598+00:00",
+  "avis_observes_utc": "2026-12-25T07:49:01.116741+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -173,13 +173,13 @@
     "confrontations_gagnees_pct": 0,
     "avis_pmu_editorial_top3": 10,
     "avis_pmu_score_texte": 6,
-    "avis_geny_favori": 0,
-    "avis_geny_opposant": 0,
-    "avis_geny_outsider": 0,
-    "avis_geny_delaisse": 0,
-    "avis_geny_aptitude_parcours": 0,
-    "avis_geny_risque_faute": 0,
-    "avis_geny_preparation": 0,
+    "avis_geny_favori": 1,
+    "avis_geny_opposant": 1,
+    "avis_geny_outsider": 1,
+    "avis_geny_delaisse": 1,
+    "avis_geny_aptitude_parcours": 1,
+    "avis_geny_risque_faute": 1,
+    "avis_geny_preparation": 1,
     "zeturf_commentaire_parcours": 0,
     "zeturf_commentaire_faute": 0,
     "zeturf_commentaire_engagement": 0,
@@ -203,7 +203,7 @@
       }
     },
     "Geny": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 1,
       "observations_apprentissage": {
         "avis_geny_favori": 1042,
         "avis_geny_opposant": 1042,
@@ -347,7 +347,14 @@
         "marge_plafond_gains_eur": 14375.0,
         "effectif_partants_releve": 10,
         "rang_gains_lot": 10,
-        "avis_pmu_editorial_top3": 0
+        "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0
       }
     },
     {
@@ -369,7 +376,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2909363-orenza",
       "historique_extrait_utc": "2026-12-23T12:18:22.450607+00:00",
       "intervenants_pmu": {
@@ -568,7 +575,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2899125-onalisa",
       "historique_extrait_utc": "2026-12-23T12:17:34.481724+00:00",
       "intervenants_pmu": {
@@ -874,7 +881,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2906102-oasis-sibey",
       "historique_extrait_utc": "2026-12-23T12:17:58.410649+00:00",
       "intervenants_pmu": {
@@ -1156,7 +1163,7 @@
         "parcours_podiums_pct": 1.0,
         "chrono_record_sec_km": 77.3,
         "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 21,
+        "chrono_record_age_jours": 22,
         "chrono_parcours_recent_sec_km": 77.3,
         "chrono_parcours_recent_nb_sorties": 1
       }
@@ -1279,7 +1286,7 @@
         "tandem_c_forme_podiums_120j": 1.0,
         "chrono_record_sec_km": 77.2,
         "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 21,
+        "chrono_record_age_jours": 22,
         "chrono_parcours_recent_sec_km": 77.2,
         "chrono_parcours_recent_nb_sorties": 1
       }
@@ -1363,7 +1370,7 @@
       "numero": 1,
       "nom": "OMBREE MADRIK",
       "cheval_id": "2909352",
-      "score_non_calibre": 0.14952
+      "score_non_calibre": 0.14006
     },
     {
       "numero": 4,
