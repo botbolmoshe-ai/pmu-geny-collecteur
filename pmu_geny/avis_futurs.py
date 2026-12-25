@@ -106,8 +106,8 @@ def commentaire_incomplet(cache, source, course, depart, now):
                for n, p in partants)
 
 
-def soiree_zeturf_apres_courses(cache, now):
-    # Le créneau ZEturf existant devient utile pour J+1 quand les courses
+def soiree_apres_courses(cache, now):
+    # Le créneau d'avis existant devient utile pour J+1 quand les courses
     # retenues du jour sont toutes parties. Aucun nouveau passage programmé.
     locale = now.astimezone(PARIS)
     if locale.hour < REPRISE_J1_HEURE_PARIS:
@@ -121,12 +121,16 @@ def soiree_zeturf_apres_courses(cache, now):
         for c in retenues.values()))
 
 
+# Compatibilité pour les consommateurs existants de la règle ZEturf.
+soiree_zeturf_apres_courses = soiree_apres_courses
+
+
 def preparation_j1(cache, source, now):
     """Passage ordonnancé initial, puis une reprise du soir si nécessaire."""
-    soir_zeturf = source == 'zeturf' and soiree_zeturf_apres_courses(cache, now)
-    if not jour_confirme_sans_course(cache, now) and not soir_zeturf:
+    soir = soiree_apres_courses(cache, now)
+    if not jour_confirme_sans_course(cache, now) and not soir:
         return []
-    if soir_zeturf and source_en_pause(cache, source, now):
+    if soir and source_en_pause(cache, source, now):
         return []
     locale = now.astimezone(PARIS)
     demain = locale.date() + timedelta(days=1)
@@ -153,7 +157,7 @@ def preparation_j1(cache, source, now):
                 and c.get('discipline') in ('TROT_MONTE', 'TROT_ATTELE')
                 and avant_depart(cache, c, now) and not h2_certifie(cache, c, now)
                 and profil_preparation_disponible(cache, date, c, now)
-                and (not (reprise or soir_zeturf) or commentaire_incomplet(cache, source, c, depart, now))):
+                and (not (reprise or soir) or commentaire_incomplet(cache, source, c, depart, now))):
             valides.append({**c, 'reprise_avis_j1': True} if reprise else c)
     return sorted(valides, key=lambda c: instant(c['depart']))
 
@@ -478,7 +482,7 @@ def main():
         courses = preparation_j1(cache, source, maintenant)
     else:
         phase, courses, passages = preparation_jour(cache, source, maintenant)
-        if source == 'zeturf' and not courses and soiree_zeturf_apres_courses(cache, maintenant):
+        if not courses and soiree_apres_courses(cache, maintenant):
             courses = preparation_j1(cache, source, maintenant)
             anticipation = bool(courses)  # même reçu J+1, jamais un créneau de plus
     print('AVIS_AVANT_DEPART', source, 'courses_eligibles', len(courses), flush=True)
