@@ -118,4 +118,42 @@ class Tests(unittest.TestCase):
   self.pr['texte']=None
   self.assertEqual(self.run_poc(self.html()+self.cartouche().replace('Opposant','Favori')),'AVIS_REUTILISE')
   self.assertEqual(re.champs_combines(self.cache,self.eng,'1',self.p,datetime.fromisoformat(self.c['depart']),self.cap),{avis_geny.COLONNES[0]:'Opposant'})
+ def repertoire_w01(self,jour=None,capture=None,link=None):
+  from pmu_geny.echeances_production import AVIS_GENY_ETAT
+  sauver(self.cache/AVIS_GENY_ETAT,{'jour':jour or self.day,'repertoire':{'capture':(capture or self.cap).isoformat(),'liens':{'vincennes|6|15:15:00':{'1':link or {'id':'2729792','nom':'Jiquel','course':'1706317'}}}}})
+  # Reproduit un répertoire W02 encore présent mais expiré.
+  from datetime import timedelta
+  sauver(self.cache/'sources_geny/repertoires'/f'{self.day}.json',{'capture':(self.cap-timedelta(hours=13)).isoformat(),'liens':{}})
+ def test_23_reemploi_du_repertoire_w01_sans_nouvelle_requete(self):
+  from pmu_geny import geny_public
+  self.repertoire_w01()
+  self.h['geny']['url_geny']=self.source
+  with patch.object(geny_public,'charger',return_value=(self.html(),{'http':200,'statut':'OK'})) as fetch, patch.object(geny_public,'historique',side_effect=ValueError('structure carrière non validée')), patch.object(geny_public,'datetime') as clock:
+   clock.now.return_value=self.cap
+   r=geny_public.collecter(self.h,self.cache/'out',cache_avis=self.cache)
+  self.assertEqual(fetch.call_count,1)
+  self.assertEqual(r['avis_reemploi'],'AVIS_REUTILISE')
+  self.assertFalse(r['complet'])
+  self.assertEqual(avis_geny.champs_sheet(self.cache,self.eng,'1',self.p,datetime.fromisoformat(self.c['depart']),self.cap)[avis_geny.COLONNES[1]],'Texte de test.')
+  self.assertEqual(geny_public.liens_course(self.cache,self.eng,self.c,self.cap),{})
+ def test_24_repertoire_w01_autre_date_ou_expire(self):
+  from datetime import timedelta
+  for jour,capture in (('2026-12-25',self.cap),(self.day,self.cap-timedelta(hours=12)),(self.day,self.cap+timedelta(seconds=1))):
+   self.repertoire_w01(jour,capture)
+   self.assertEqual(self.run_poc(),'LIAISON_NON_VERIFIEE')
+ def test_25_repertoire_w01_identite_divergente(self):
+  self.repertoire_w01(link={'id':'123456','nom':'Jiquel','course':'1706317'})
+  self.assertEqual(self.run_poc(),'LIAISON_NON_VERIFIEE')
+ def test_26_repertoire_w01_course_divergente(self):
+  self.repertoire_w01(link={'id':'2729792','nom':'Jiquel','course':'123456'})
+  self.assertEqual(self.run_poc(),'FICHE_NON_INTERPRETABLE')
+ def test_27_repertoire_w01_n_affecte_pas_une_liaison_w02_valide(self):
+  from pmu_geny.echeances_production import AVIS_GENY_ETAT
+  sauver(self.cache/AVIS_GENY_ETAT,{'jour':self.day,'repertoire':{'capture':self.cap.isoformat(),'liens':{'vincennes|6|15:15:00':{'1':{'id':'123456','nom':'Autre','course':'123456'}}}}})
+  self.assertEqual(self.run_poc(),'AVIS_REUTILISE')
+ def test_28_repertoire_w01_invalide_ignorable(self):
+  from pmu_geny.echeances_production import AVIS_GENY_ETAT
+  self.repertoire_w01()
+  (self.cache/AVIS_GENY_ETAT).write_text('{JSON invalide')
+  self.assertEqual(self.run_poc(),'LIAISON_NON_VERIFIEE')
 if __name__=='__main__':unittest.main()
