@@ -100,12 +100,14 @@ def palmares_documente(performances, limite, niveau):
     return total, n, podiums, podiums / total, victoires, victoires / total, ' · '.join(reserves)
 
 
-def sorties_pmu_post_capture(lignes, nom, capture, now):
-    """Complément officiel après la capture Geny ; jamais une confirmation Geny."""
-    from .sorties_pmu import ATTENTE, CONFIRME
+def sorties_pmu_complementaires(lignes, nom, performances, now):
+    """Sorties officielles absentes de la carrière, avant ou après sa capture Geny."""
+    from .sorties_pmu import STATUTS_PMU_CONFIRMES, CONFIRME
 
-    derniere_date = capture.astimezone(PARIS).date()
     jour = now.astimezone(PARIS).date()
+    lignes = list(lignes)
+    deja = {str(s.get('date') or '') for s in performances}
+    deja.update(str(s.get('date_course_historique') or '') for s in lignes if not s.get('cle_sortie_pmu'))
     resultats = []
     for ligne in lignes:
         stamp = instant(ligne.get('sortie_pmu_verifiee_utc'))
@@ -113,15 +115,17 @@ def sorties_pmu_post_capture(lignes, nom, capture, now):
             date_sortie = date.fromisoformat(ligne['date_course_historique'])
         except (KeyError, TypeError, ValueError):
             continue
-        if (not derniere_date < date_sortie <= jour or not stamp or not capture < stamp <= now
+        if (date_sortie > jour or date_sortie.isoformat() in deja or not stamp or stamp > now
                 or not ligne.get('cle_sortie_pmu')
-                or ligne.get('statut_verification') not in {ATTENTE, CONFIRME}
+                or ligne.get('statut_verification') not in (STATUTS_PMU_CONFIRMES | {CONFIRME})
                 or ligne.get('motif_verification_sortie')
                 or not str(ligne.get('source_sortie_pmu') or '').startswith('https://online.turfinfo.api.pmu.fr/')
                 or nom_normalise(ligne.get('cheval')) != nom_normalise(nom)):
             continue
         resultats.append({**ligne, 'date': date_sortie.isoformat()})
-    return resultats
+    # Une date déjà documentée ou plusieurs sorties officielles le même jour ne sont pas ajoutées deux fois.
+    multiplicites = Counter(s['date'] for s in resultats)
+    return [s for s in resultats if multiplicites[s['date']] == 1]
 
 
 def lignes(cache, now, *, profils_hiver=False):
@@ -217,7 +221,7 @@ def lignes(cache, now, *, profils_hiver=False):
         limite = capture.astimezone(PARIS).date()
         complement = []
         if profils_hiver:
-            complement = sorties_pmu_post_capture(sorties_classees[ident], nom, capture, now)
+            complement = sorties_pmu_complementaires(sorties_classees[ident], nom, performances, now)
             if complement:
                 limite = now.astimezone(PARIS).date()
                 count += palmares_documente(complement, limite, niveau)[0]
@@ -225,7 +229,7 @@ def lignes(cache, now, *, profils_hiver=False):
                 performances = [*performances, *complement]
         palmares_courant = palmares_documente(performances, limite, niveau)
         if complement:
-            note = f'{palmares_documente(complement, limite, niveau)[0]} sortie(s) officielle(s) PMU après capture Geny'
+            note = f'{palmares_documente(complement, limite, niveau)[0]} sortie(s) officielle(s) PMU complémentaire(s)'
             palmares_courant = (*palmares_courant[:-1], ' · '.join(filter(None, (palmares_courant[-1], note))))
         rows.append((
             ident, nom, nature, indices, date_paris(profil_stamp),

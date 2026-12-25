@@ -130,6 +130,27 @@ class SortiesPMU(unittest.TestCase):
             'cle_sortie_pmu': cle, 'verifie_utc': self.stamp.isoformat(), 'motif': 'Rang différent'}]})
         self.assertEqual(statut(), 'ECART')
 
+    def test_statut_pmu_confirme_et_compatibilite_ancien_libelle(self):
+        from pmu_geny.sorties_pmu import (ATTENTE_LEGACY, confirmer_lectures_sheets,
+                                          couverture_collecte, lire_sorties_pour_collecte)
+        self.w01()
+        cles = projeter(self.cache, charger(self.cache))
+        cle = f'PMU|{self.race}|PMU-1'
+        self.assertEqual(cles[cle]['statut_verification'], 'PMU confirmé')
+        arrivee = inc.instant(self.course['depart'])
+        maintenant = self.stamp + timedelta(minutes=5)
+        def statut():
+            rows = lire_sorties_pour_collecte(self.cache, self.race, maintenant, arrivee)
+            return couverture_collecte(self.cache, self.race, rows['1'],
+                                        {'nom': 'Test', 'id_pmu': 'PMU-1'}, '123456', maintenant)
+        self.assertEqual(statut(), 'A_PUBLIER_PMU')
+        confirmer_lectures_sheets(self.cache, cles.values(),
+                                  [{**cles[cle], 'statut_verification': ECART}])
+        self.assertEqual(statut(), 'A_PUBLIER_PMU')
+        confirmer_lectures_sheets(self.cache, cles.values(),
+                                  [{**cles[cle], 'statut_verification': ATTENTE_LEGACY}])
+        self.assertEqual(statut(), 'RELUE_SHEETS')
+
     def test_forme_ml_fusionne_pmu_et_geny_sans_fuite_ni_doublon(self):
         from pmu_geny.liaison_chevaux_v22 import etablir
         from pmu_geny.ml_v19 import features
