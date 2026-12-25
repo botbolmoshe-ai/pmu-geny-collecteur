@@ -1,81 +1,612 @@
 {
-  "controle_utc": "2026-12-25T07:35:32.165302+00:00",
-  "publication_reussie": false,
+  "controle_utc": "2026-12-25T07:50:55.661790+00:00",
+  "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-25T07:31:09.242865+00:00",
+    "plan_utc": "2026-12-25T07:48:26.608224+00:00",
     "date": "2026-12-25",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "GLOBAL",
+    "mode": "JALONS",
     "date_preparation": null,
     "preparation_j1": null,
     "date_bilan": null,
-    "global_du": true,
+    "global_du": false,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-25T11:48:00+00:00",
-    "selection": [],
-    "prochain_jalon_utc": "2026-12-25T07:48:00+00:00",
-    "jalons_dus": [],
+    "selection": [
+      "R1C1",
+      "R1C2",
+      "R1C3",
+      "R1C4",
+      "R1C5",
+      "R1C6",
+      "R1C7",
+      "R1C8"
+    ],
+    "prochain_jalon_utc": "2026-12-25T08:48:00+00:00",
+    "jalons_dus": [
+      {
+        "course": "2026-12-25_R1C1",
+        "phase": "H4",
+        "echeance": "2026-12-25T07:48:00+00:00",
+        "reference_utc": "2026-12-25T11:48:00+00:00",
+        "depart": "2026-12-25T12:48:00+01:00"
+      },
+      {
+        "course": "2026-12-25_R1C2",
+        "phase": "H4",
+        "echeance": "2026-12-25T07:48:00+00:00",
+        "reference_utc": "2026-12-25T11:48:00+00:00",
+        "depart": "2026-12-25T13:23:00+01:00"
+      },
+      {
+        "course": "2026-12-25_R1C3",
+        "phase": "H4",
+        "echeance": "2026-12-25T07:48:00+00:00",
+        "reference_utc": "2026-12-25T11:48:00+00:00",
+        "depart": "2026-12-25T13:58:00+01:00"
+      },
+      {
+        "course": "2026-12-25_R1C4",
+        "phase": "H4",
+        "echeance": "2026-12-25T07:48:00+00:00",
+        "reference_utc": "2026-12-25T11:48:00+00:00",
+        "depart": "2026-12-25T14:33:00+01:00"
+      },
+      {
+        "course": "2026-12-25_R1C5",
+        "phase": "H4",
+        "echeance": "2026-12-25T07:48:00+00:00",
+        "reference_utc": "2026-12-25T11:48:00+00:00",
+        "depart": "2026-12-25T15:15:00+01:00"
+      },
+      {
+        "course": "2026-12-25_R1C6",
+        "phase": "H4",
+        "echeance": "2026-12-25T07:48:00+00:00",
+        "reference_utc": "2026-12-25T11:48:00+00:00",
+        "depart": "2026-12-25T15:50:00+01:00"
+      },
+      {
+        "course": "2026-12-25_R1C7",
+        "phase": "H4",
+        "echeance": "2026-12-25T07:48:00+00:00",
+        "reference_utc": "2026-12-25T11:48:00+00:00",
+        "depart": "2026-12-25T16:25:00+01:00"
+      },
+      {
+        "course": "2026-12-25_R1C8",
+        "phase": "H4",
+        "echeance": "2026-12-25T07:48:00+00:00",
+        "reference_utc": "2026-12-25T11:48:00+00:00",
+        "depart": "2026-12-25T17:02:00+01:00"
+      }
+    ],
     "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2026-12-25T16:32:00+00:00",
-    "prochain_besoin_utc": "2026-12-25T07:48:00+00:00"
+    "prochain_besoin_utc": "2026-12-25T08:15:00+00:00"
   },
   "courses": [
     {
       "course": "2026-12-25_R1C1",
       "top3_direct_et_ml": true,
-      "jalons": {}
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-25T07:48:00+00:00",
+          "controle_utc": "2026-12-25T07:50:55.661790+00:00",
+          "reference_utc": "2026-12-25T11:48:00+00:00",
+          "demarrage_utc": "2026-12-25T07:48:26.608224+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-25T07:48:49.621556+00:00",
+          "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 175.460716,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-25T07:48:43.379894+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "eadae0deb13d0d88be2aab10f708e51cdbcb4a0136bb3c263214eb6d04e958be",
+              "fichier": "jalons/2026-12-25_R1C1/H4_direct_20261225T074843379894Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:39.664166+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C1",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE BIONCOURT",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2850
+                },
+                "depart": "2026-12-25T12:48:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-25T07:48:49.621556+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "c656a4a9e05b219340338394c9fac8b72585d28e96ba2737572ff15f57b52e5f",
+              "fichier": "jalons/2026-12-25_R1C1/H4_ml_20261225T074849621556Z.json",
+              "empreinte_modele": "fda2c02a649a3b19d0f019d966b69bd5a5ac213a5ae35dd1f5f828725bdae414",
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:39.664166+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C1",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE BIONCOURT",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2850
+                },
+                "depart": "2026-12-25T12:48:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-25_R1C2",
       "top3_direct_et_ml": true,
-      "jalons": {}
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-25T07:48:00+00:00",
+          "controle_utc": "2026-12-25T07:50:55.661790+00:00",
+          "reference_utc": "2026-12-25T11:48:00+00:00",
+          "demarrage_utc": "2026-12-25T07:48:26.608224+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-25T07:48:58.894329+00:00",
+          "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 175.460716,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-25T07:48:53.957802+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "4fd9a6e8caa918be317ff873e2ee264824ce129e5939067621839da754ecebfe",
+              "fichier": "jalons/2026-12-25_R1C2/H4_direct_20261225T074853957802Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:39.854794+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C2",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE GRETZ",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2200
+                },
+                "depart": "2026-12-25T13:23:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-25T07:48:58.894329+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "147aacac4de5303142cfe742e19690d18f5d90eedf26b0d6ec1d443abeae8103",
+              "fichier": "jalons/2026-12-25_R1C2/H4_ml_20261225T074858894329Z.json",
+              "empreinte_modele": "fda2c02a649a3b19d0f019d966b69bd5a5ac213a5ae35dd1f5f828725bdae414",
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:39.854794+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C2",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE GRETZ",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2200
+                },
+                "depart": "2026-12-25T13:23:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-25_R1C3",
       "top3_direct_et_ml": true,
-      "jalons": {}
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-25T07:48:00+00:00",
+          "controle_utc": "2026-12-25T07:50:55.661790+00:00",
+          "reference_utc": "2026-12-25T11:48:00+00:00",
+          "demarrage_utc": "2026-12-25T07:48:26.608224+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-25T07:49:08.305144+00:00",
+          "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 175.460716,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-25T07:49:03.277805+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "99b8ae4e09bed8c907717bee3cb6b3cd48d3cc35be05eb0ef87d6f509426b273",
+              "fichier": "jalons/2026-12-25_R1C3/H4_direct_20261225T074903277805Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:39.985598+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C3",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE LOCHES",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-25T13:58:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-25T07:49:08.305144+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "b775914cb7a0ca61a770894861fb91430afdeddba2ccc606bff82971a1ebf1bf",
+              "fichier": "jalons/2026-12-25_R1C3/H4_ml_20261225T074908305144Z.json",
+              "empreinte_modele": "fda2c02a649a3b19d0f019d966b69bd5a5ac213a5ae35dd1f5f828725bdae414",
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:39.985598+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C3",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE LOCHES",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-25T13:58:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-25_R1C4",
       "top3_direct_et_ml": true,
-      "jalons": {}
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-25T07:48:00+00:00",
+          "controle_utc": "2026-12-25T07:50:55.661790+00:00",
+          "reference_utc": "2026-12-25T11:48:00+00:00",
+          "demarrage_utc": "2026-12-25T07:48:26.608224+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-25T07:49:17.489200+00:00",
+          "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 175.460716,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-25T07:49:12.607444+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "814bc33774b24d02053660dadaac2d9584baf456a1b93f520ed2b92c53bbc5d9",
+              "fichier": "jalons/2026-12-25_R1C4/H4_direct_20261225T074912607444Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:40.211289+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C4",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE LANNILIS",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-25T14:33:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-25T07:49:17.489200+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "9feb9fb41c1e5adb4405dd9f8a9df5660e9e166b2aad23be2a839f32ccf9a9c9",
+              "fichier": "jalons/2026-12-25_R1C4/H4_ml_20261225T074917489200Z.json",
+              "empreinte_modele": "fda2c02a649a3b19d0f019d966b69bd5a5ac213a5ae35dd1f5f828725bdae414",
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:40.211289+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C4",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE LANNILIS",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-25T14:33:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-25_R1C5",
       "top3_direct_et_ml": true,
-      "jalons": {}
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-25T07:48:00+00:00",
+          "controle_utc": "2026-12-25T07:50:55.661790+00:00",
+          "reference_utc": "2026-12-25T11:48:00+00:00",
+          "demarrage_utc": "2026-12-25T07:48:26.608224+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-25T07:49:27.006042+00:00",
+          "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 175.460716,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-25T07:49:21.838677+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "009a531f186ab5559c250aeb84889deda93c28ffd8fccdb990d91beb3c9a2215",
+              "fichier": "jalons/2026-12-25_R1C5/H4_direct_20261225T074921838677Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:40.322632+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C5",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DU GARD",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2100
+                },
+                "depart": "2026-12-25T15:15:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-25T07:49:27.006042+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "c4077f9a7786b0db2b304cde2611e9bf2cd163c7f60dd0bc1f6c7161245c529d",
+              "fichier": "jalons/2026-12-25_R1C5/H4_ml_20261225T074927006042Z.json",
+              "empreinte_modele": "fda2c02a649a3b19d0f019d966b69bd5a5ac213a5ae35dd1f5f828725bdae414",
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:40.322632+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C5",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DU GARD",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2100
+                },
+                "depart": "2026-12-25T15:15:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-25_R1C6",
       "top3_direct_et_ml": true,
-      "jalons": {}
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-25T07:48:00+00:00",
+          "controle_utc": "2026-12-25T07:50:55.661790+00:00",
+          "reference_utc": "2026-12-25T11:48:00+00:00",
+          "demarrage_utc": "2026-12-25T07:48:26.608224+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-25T07:49:36.314882+00:00",
+          "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 175.460716,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-25T07:49:31.310889+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "e2866608a048c73e775f30aee54f7c1aa484731e2662d6584ef731155e9f90fd",
+              "fichier": "jalons/2026-12-25_R1C6/H4_direct_20261225T074931310889Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:40.549680+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C6",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE LUYNES",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2175
+                },
+                "depart": "2026-12-25T15:50:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-25T07:49:36.314882+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "b40b3f45723d626cb4e24a893bfebbac32bfc898b9a2b10e3794e2fc9a5e5eaa",
+              "fichier": "jalons/2026-12-25_R1C6/H4_ml_20261225T074936314882Z.json",
+              "empreinte_modele": "fda2c02a649a3b19d0f019d966b69bd5a5ac213a5ae35dd1f5f828725bdae414",
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:40.549680+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C6",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE LUYNES",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2175
+                },
+                "depart": "2026-12-25T15:50:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-25_R1C7",
       "top3_direct_et_ml": true,
-      "jalons": {}
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-25T07:48:00+00:00",
+          "controle_utc": "2026-12-25T07:50:55.661790+00:00",
+          "reference_utc": "2026-12-25T11:48:00+00:00",
+          "demarrage_utc": "2026-12-25T07:48:26.608224+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-25T07:49:45.644264+00:00",
+          "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 175.460716,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-25T07:49:40.678334+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "4b38329400ad092284a786a860a8b781f65a9fd3720d0a8b8e9ff65065004de0",
+              "fichier": "jalons/2026-12-25_R1C7/H4_direct_20261225T074940678334Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:40.770116+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C7",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX D'EVREUX",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-25T16:25:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-25T07:49:45.644264+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "d1320ef1f60f18df6f2f54eb1a2a1f8897d2c962d9371010425966f4dc35ddf1",
+              "fichier": "jalons/2026-12-25_R1C7/H4_ml_20261225T074945644264Z.json",
+              "empreinte_modele": "fda2c02a649a3b19d0f019d966b69bd5a5ac213a5ae35dd1f5f828725bdae414",
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:40.770116+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C7",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX D'EVREUX",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2026-12-25T16:25:00+01:00"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "course": "2026-12-25_R1C8",
       "top3_direct_et_ml": true,
-      "jalons": {}
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-25T07:48:00+00:00",
+          "controle_utc": "2026-12-25T07:50:55.661790+00:00",
+          "reference_utc": "2026-12-25T11:48:00+00:00",
+          "demarrage_utc": "2026-12-25T07:48:26.608224+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-25T07:49:55.128380+00:00",
+          "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 175.460716,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-25T07:49:50.043443+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "91c9f556c59a31b871e05a861a32163316db81b5d69d2b495d711291feff3575",
+              "fichier": "jalons/2026-12-25_R1C8/H4_direct_20261225T074950043443Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:40.880021+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C8",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE CONCARNEAU",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2100
+                },
+                "depart": "2026-12-25T17:02:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-25T07:49:55.128380+00:00",
+              "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+              "sha256": "16f016c38391d3b5d6dc8b4724e57d42dfe3a223d93930c074208fe21e6071e3",
+              "fichier": "jalons/2026-12-25_R1C8/H4_ml_20261225T074955128380Z.json",
+              "empreinte_modele": "fda2c02a649a3b19d0f019d966b69bd5a5ac213a5ae35dd1f5f828725bdae414",
+              "lecture_sheets_utc": "2026-12-25T07:50:55.460716+00:00",
+              "capture_partants_utc": "2026-12-25T07:48:40.880021+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-25",
+                  "code": "R1C8",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE CONCARNEAU",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2100
+                },
+                "depart": "2026-12-25T17:02:00+01:00"
+              }
+            }
+          }
+        }
+      }
     }
   ],
-  "erreurs": [
-    {
-      "motif": "PUBLICATION_SHEETS_NON_PROUVEE"
-    }
-  ],
-  "global": {
-    "statut": "PUBLIE",
-    "programmes": {
-      "2026-12-25": "2026-12-25T07:31:21.100168+00:00",
-      "2026-12-26": "2026-12-25T07:31:40.978043+00:00"
-    }
-  },
+  "erreurs": [],
   "rapprochements": [],
-  "jalons_quotidiens": {},
-  "ipr_jalons_figes": {}
+  "jalons_quotidiens": {
+    "date": "2026-12-25",
+    "version_jalons": "H3_H2_QUOTIDIENS",
+    "jalons": {
+      "H4": {
+        "statut": "PUBLIE_A_TEMPS",
+        "echeance": "2026-12-25T07:48:00+00:00",
+        "courses_attendues": [
+          "R1C1",
+          "R1C2",
+          "R1C3",
+          "R1C4",
+          "R1C5",
+          "R1C6",
+          "R1C7",
+          "R1C8"
+        ],
+        "courses_certifiees": [
+          "R1C1",
+          "R1C2",
+          "R1C3",
+          "R1C4",
+          "R1C5",
+          "R1C6",
+          "R1C7",
+          "R1C8"
+        ],
+        "courses_eligibles_apres_echeance": {},
+        "courses_a_reprendre": [],
+        "courses_sans_preuve": [],
+        "publication_utc": "2026-12-25T07:50:55.460716+00:00",
+        "retard_secondes": 175.460716
+      }
+    },
+    "reference_utc": "2026-12-25T11:48:00+00:00"
+  },
+  "ipr_jalons_figes": {
+    "2026-12-25_R1C1": "H4",
+    "2026-12-25_R1C2": "H4",
+    "2026-12-25_R1C3": "H4",
+    "2026-12-25_R1C4": "H4",
+    "2026-12-25_R1C5": "H4",
+    "2026-12-25_R1C6": "H4",
+    "2026-12-25_R1C7": "H4",
+    "2026-12-25_R1C8": "H4"
+  }
 }
