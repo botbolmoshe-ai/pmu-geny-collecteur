@@ -1,17 +1,17 @@
 {
   "date": "2026-12-26",
   "course": "R1C3",
-  "calcul_utc": "2026-12-25T14:17:25.778199+00:00",
+  "calcul_utc": "2026-12-25T16:36:47.934382+00:00",
   "depart": "2026-12-26T14:33:00+01:00",
-  "donnees_observees_utc": "2026-12-25T14:17:21.396702+00:00",
-  "avis_observes_utc": "2026-12-25T14:17:21.650204+00:00",
-  "modele": "gradient_boosting",
+  "donnees_observees_utc": "2026-12-25T16:36:42.484678+00:00",
+  "avis_observes_utc": "2026-12-25T16:36:42.670886+00:00",
+  "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-24T16:40:10.553898+00:00",
-  "dernier_label_entrainement_utc": "2026-12-24T16:38:40.780949+00:00",
-  "empreinte_modele": "fda2c02a649a3b19d0f019d966b69bd5a5ac213a5ae35dd1f5f828725bdae414",
+  "entrainement_utc": "2026-12-25T16:34:06.815821+00:00",
+  "dernier_label_entrainement_utc": "2026-12-25T16:32:32.878439+00:00",
+  "empreinte_modele": "165b9e08905eb342c443cb2260242aaf938dc14d4a18ecaf645a2420f0493e1f",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -197,58 +197,58 @@
     "PMU": {
       "partants_renseignes": 9,
       "observations_apprentissage": {
-        "avis_pmu_editorial_top3": 468,
-        "avis_pmu_score_texte": 263,
+        "avis_pmu_editorial_top3": 574,
+        "avis_pmu_score_texte": 324,
         "avis_pmu_structure": 0
       }
     },
     "Geny": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "avis_geny_favori": 1042,
-        "avis_geny_opposant": 1042,
-        "avis_geny_outsider": 1042,
-        "avis_geny_delaisse": 1042,
-        "avis_geny_aptitude_parcours": 711,
-        "avis_geny_risque_faute": 711,
-        "avis_geny_preparation": 711
+        "avis_geny_favori": 1082,
+        "avis_geny_opposant": 1082,
+        "avis_geny_outsider": 1082,
+        "avis_geny_delaisse": 1082,
+        "avis_geny_aptitude_parcours": 737,
+        "avis_geny_risque_faute": 737,
+        "avis_geny_preparation": 737
       }
     },
     "ZEturf": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "zeturf_commentaire_parcours": 39,
-        "zeturf_commentaire_faute": 39,
-        "zeturf_commentaire_engagement": 39,
-        "zeturf_ecurie_parcours": 5,
-        "zeturf_ecurie_faute": 5,
-        "zeturf_ecurie_engagement": 5
+        "zeturf_commentaire_parcours": 59,
+        "zeturf_commentaire_faute": 59,
+        "zeturf_commentaire_engagement": 59,
+        "zeturf_ecurie_parcours": 8,
+        "zeturf_ecurie_faute": 8,
+        "zeturf_ecurie_engagement": 8
       }
     },
     "Palmarès carrière": {
       "partants_renseignes": 9,
       "observations_apprentissage": {
-        "carriere_sorties": 464,
-        "carriere_victoires": 464,
-        "carriere_podiums": 464
+        "carriere_sorties": 565,
+        "carriere_victoires": 565,
+        "carriere_podiums": 565
       }
     },
     "Forme depuis janvier": {
       "partants_renseignes": 5,
       "observations_apprentissage": {
-        "saison_sorties": 442,
-        "saison_taux_victoires": 442,
-        "saison_taux_podiums": 442
+        "saison_sorties": 539,
+        "saison_taux_victoires": 539,
+        "saison_taux_podiums": 539
       }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 3,
       "observations_apprentissage": {
-        "tandem_courses": 350,
-        "tandem_podium_lisse": 350,
-        "duo_sorties": 276,
-        "duo_victoires_pct": 276,
-        "duo_podiums_pct": 276
+        "tandem_courses": 374,
+        "tandem_podium_lisse": 374,
+        "duo_sorties": 305,
+        "duo_victoires_pct": 305,
+        "duo_podiums_pct": 305
       }
     }
   },
@@ -309,7 +309,7 @@
         "carriere_podiums": 21,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.375,
+        "driver_score": 0.38235294117647056,
         "entraineur_score": 0.5,
         "pmu_score_direct": 1.84,
         "age_ans": 5.0,
@@ -519,7 +519,7 @@
         "saison_taux_podiums": 0.45454545454545453,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.23728813559322035,
+        "driver_score": 0.22950819672131148,
         "entraineur_score": null,
         "pmu_score_direct": 2.44,
         "age_ans": 5.0,
@@ -719,7 +719,7 @@
         "carriere_podiums": 8,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.25,
+        "driver_score": 0.24,
         "entraineur_score": 0.46153846153846156,
         "pmu_score_direct": 1.14,
         "age_ans": 5.0,
@@ -919,7 +919,7 @@
         "carriere_podiums": 8,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.4067796610169492,
+        "driver_score": 0.4098360655737705,
         "entraineur_score": 0.32,
         "pmu_score_direct": 2.6,
         "age_ans": 5.0,
@@ -1020,8 +1020,8 @@
         "saison_taux_podiums": 0.3333333333333333,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.36363636363636365,
-        "entraineur_score": 0.46153846153846156,
+        "driver_score": 0.37142857142857144,
+        "entraineur_score": 0.42857142857142855,
         "pmu_score_direct": 5.0,
         "age_ans": 5.0,
         "gains_euros": 97580.0,
@@ -1039,7 +1039,7 @@
         "geny_forme_parcours": 0.0,
         "geny_forme_tandem": 0.0,
         "geny_forme_niveau": 0.0,
-        "tandem_podium_lisse": 0.4696969696969697,
+        "tandem_podium_lisse": 0.4761904761904762,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.4167,
         "ferrures_historiques_comparees": 3,
@@ -1207,19 +1207,19 @@
       "numero": 8,
       "nom": "LAVALLOISE GIRL",
       "cheval_id": "2794701",
-      "score_non_calibre": 0.70332
+      "score_non_calibre": 0.85438
+    },
+    {
+      "numero": 7,
+      "nom": "LIBERTY PAT",
+      "cheval_id": "2810968",
+      "score_non_calibre": 0.83121
     },
     {
       "numero": 4,
       "nom": "HAVANA HEAVEN",
       "cheval_id": "2800229",
-      "score_non_calibre": 0.3042
-    },
-    {
-      "numero": 1,
-      "nom": "FEDE JET",
-      "cheval_id": "2779617",
-      "score_non_calibre": 0.30142
+      "score_non_calibre": 0.82281
     }
   ],
   "classement_complet": [
@@ -1227,55 +1227,55 @@
       "numero": 8,
       "nom": "LAVALLOISE GIRL",
       "cheval_id": "2794701",
-      "score_non_calibre": 0.70332
-    },
-    {
-      "numero": 4,
-      "nom": "HAVANA HEAVEN",
-      "cheval_id": "2800229",
-      "score_non_calibre": 0.3042
-    },
-    {
-      "numero": 1,
-      "nom": "FEDE JET",
-      "cheval_id": "2779617",
-      "score_non_calibre": 0.30142
+      "score_non_calibre": 0.85438
     },
     {
       "numero": 7,
       "nom": "LIBERTY PAT",
       "cheval_id": "2810968",
-      "score_non_calibre": 0.2965
+      "score_non_calibre": 0.83121
     },
     {
-      "numero": 2,
-      "nom": "LISA MI FOR CLARA",
-      "cheval_id": "2837750",
-      "score_non_calibre": 0.28536
-    },
-    {
-      "numero": 9,
-      "nom": "LILI",
-      "cheval_id": "2805269",
-      "score_non_calibre": 0.21973
-    },
-    {
-      "numero": 6,
-      "nom": "LACIENDA FLASH",
-      "cheval_id": "2805504",
-      "score_non_calibre": 0.15166
-    },
-    {
-      "numero": 5,
-      "nom": "LYLOU DES THUYAS",
-      "cheval_id": "2785997",
-      "score_non_calibre": 0.15121
+      "numero": 4,
+      "nom": "HAVANA HEAVEN",
+      "cheval_id": "2800229",
+      "score_non_calibre": 0.82281
     },
     {
       "numero": 3,
       "nom": "LIOUBA JAMES",
       "cheval_id": "2815083",
-      "score_non_calibre": 0.10938
+      "score_non_calibre": 0.57431
+    },
+    {
+      "numero": 1,
+      "nom": "FEDE JET",
+      "cheval_id": "2779617",
+      "score_non_calibre": 0.36621
+    },
+    {
+      "numero": 2,
+      "nom": "LISA MI FOR CLARA",
+      "cheval_id": "2837750",
+      "score_non_calibre": 0.33263
+    },
+    {
+      "numero": 9,
+      "nom": "LILI",
+      "cheval_id": "2805269",
+      "score_non_calibre": 0.2792
+    },
+    {
+      "numero": 5,
+      "nom": "LYLOU DES THUYAS",
+      "cheval_id": "2785997",
+      "score_non_calibre": 0.2773
+    },
+    {
+      "numero": 6,
+      "nom": "LACIENDA FLASH",
+      "cheval_id": "2805504",
+      "score_non_calibre": 0.23141
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
