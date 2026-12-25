@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 from . import avis_geny, avis_zeturf
-from .avis_futurs import avis_ouvert, fenetre_avis, jour_confirme_sans_course, soiree_zeturf_apres_courses
+from .avis_futurs import avis_ouvert, fenetre_avis, jour_confirme_sans_course, soiree_apres_courses
 from .echeances_production import PARIS, instant, lire, selection_predictive, profil_preparation_disponible
 from .liaison_chevaux_v22 import nom_normalise
 from .publier_avis_geny import CLE, NUMERO, CHEVAL, STATUT, AVIS, ONGLET, lire_plages, valide
@@ -17,7 +17,7 @@ GENY = (STATUT, AVIS)
 
 def courses_admissibles(cache, now, source=None):
     courses = fenetre_avis(cache, now)[1]
-    if jour_confirme_sans_course(cache, now) or (source == 'zeturf' and soiree_zeturf_apres_courses(cache, now)):
+    if jour_confirme_sans_course(cache, now) or (source in ('geny', 'zeturf') and soiree_apres_courses(cache, now)):
         jour = (now.astimezone(PARIS).date() + timedelta(days=1)).isoformat()
         doc = lire(cache / 'sources_pmu' / f'programme_{jour}.json')
         stamp = instant(doc.get('date_controle_utc'))
