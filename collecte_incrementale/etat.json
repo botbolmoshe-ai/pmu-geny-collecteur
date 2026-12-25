@@ -79292,7 +79292,7 @@
       "motif_actualisation": "PUBLICATION_GENY_EN_ATTENTE",
       "depart_a_venir_utc": "2026-12-27T12:23:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2798750",
       "geny": {
         "id": "2798750",
@@ -79305,7 +79305,7 @@
       "derniere_verification_utc": "2026-11-17T15:36:41.969133+00:00",
       "prochaine_verification_utc": "2026-11-18T15:36:41.969133+00:00",
       "nombre_performances": 22,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-09-30",
       "sync_details": {
@@ -79343,7 +79343,22 @@
       "id_pmu": "LOOPING DU PERRE-TATIA D'ARNON-VRAMDAO",
       "format_structure_geny": false,
       "nombre_annonce_geny": 22,
-      "premier_depart_reunion_utc": "2026-12-27T12:23:00+00:00"
+      "premier_depart_reunion_utc": "2026-12-27T12:23:00+00:00",
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-25T19:42:12.480950+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:23/24"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 24,
+        "nombre_extrait": 23,
+        "diagnostic": "resultats/incremental/2798750/1798227731820009353/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1698830/partants-pronostics"
+      }
     },
     "2799216": {
       "nom": "LEXINGTON DU BOURG",
@@ -296448,13 +296463,13 @@
     }
   },
   "passage_utc": "2026-12-25T19:35:58.155971+00:00",
-  "maj_utc": "2026-12-25T19:42:08.166181+00:00",
+  "maj_utc": "2026-12-25T19:42:12.517085+00:00",
   "bilan": {
     "chevaux_suivis": 7089,
     "tentatives_collecte": 7,
     "captures_validees": 5,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 2,
+    "captures_incompletes_rejetees": 3,
     "collectes_rejetees": 2,
     "synchronisations_en_attente": 9,
     "actualisations_en_attente": 5345
@@ -296994,17 +297009,17 @@
   "sync_kpi_utc": "2026-12-25T19:08:53.311237+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-25T19:35:58.155971+00:00",
-    "controle_utc": "2026-12-25T19:42:08.166181+00:00",
+    "controle_utc": "2026-12-25T19:42:12.517085+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 5,
     "premiere_carriere_validee_secondes": 132.49,
-    "captures_incompletes_rejetees": 2,
+    "captures_incompletes_rejetees": 3,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 83,
+    "requetes_http_geny": 84,
     "requetes_geny_par_ressource": {
-      "document": 7,
+      "document": 8,
       "stylesheet": 2,
       "script": 54,
       "font": 3,
@@ -297014,9 +297029,9 @@
     "ressources_geny_servies_du_cache_http": 178,
     "attente_inter_chevaux_secondes": 262.44,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 26.89,
+    "duree_acces_geny_secondes": 27.55,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 48.65,
+    "carrieres_validees_par_heure_cycle": 48.08,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
