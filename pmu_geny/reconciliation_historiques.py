@@ -8,7 +8,8 @@ from dashboard.trot_analytics.correspondance_geny import AMBIGUE, CHAMP, CONFIRM
 from dashboard.trot_analytics.dates import PARIS, afficher_instant, meme_date_sheets
 from .controle_historique import classifier
 from .controle_sync_sheets import cle_sportive
-from .sorties_pmu import CONFIRME, PREUVES
+from .sorties_pmu import (ATTENTE, CONFIRME, PREUVES, SORTIES, conditions, contexte_sortie,
+                          lire_sorties_pour_collecte, resultat_geny)
 from .historiques_incrementaux import QUEUE, course_geny_connue, instant, lire
 from .controle_transmission_geny import lire_snapshot
 from .identites_chevaux import (IndexGeny, TentativesGeny, canoniser_ligne,
@@ -45,8 +46,13 @@ class ReconciliationHistoriques:
         self.journal = lire(cache/'etat_persistant.json').get('chevaux', {})
         self.publications = defaultdict(set)
         self.sorties_pmu_confirmees = defaultdict(list)
+        self.sorties_pmu_officielles = defaultdict(set)
+        self._archives_pmu = {}
         for original in historique_publie:
             if original.get('cle_sortie_pmu') and original.get('statut_verification') != CONFIRME:
+                if original.get('statut_verification') == ATTENTE and self.sortie_pmu_attestee(original):
+                    ident = str(original['identifiant_cheval'])
+                    self.sorties_pmu_officielles[ident].add(cle_sportive(original))
                 continue
             row = canoniser_ligne(original)
             ident = str(row.get('identifiant_cheval') or '')
@@ -64,6 +70,29 @@ class ReconciliationHistoriques:
                 id_pmu = original.get('id_cheval_pmu')
                 if cle_pmu and id_pmu and original.get('statut_verification') == CONFIRME:
                     self.sorties_pmu_confirmees[key[:4]].append((nom_canonique, key, cle_pmu, id_pmu))
+
+    def sortie_pmu_attestee(self, row):
+        """Une sortie PMU relue dans Sheets peut compter sans confirmation Geny."""
+        cle = row.get('cle_sortie_pmu')
+        match = re.fullmatch(r'PMU\|(\d{4}-\d{2}-\d{2}_R\d+C\d+)\|([^|]+)', str(cle))
+        if (not match or not row.get('cle_performance') or not cle_sportive(row)
+                or row.get('motif_verification_sortie') or str(row.get('id_cheval_pmu')) != match[2]):
+            return False
+        code = match[1]
+        if code not in self._archives_pmu:
+            doc = lire(self.cache / SORTIES / f'{code}.json')
+            depart = instant(doc.get('depart'))
+            resultats = lire_sorties_pour_collecte(self.cache, code, self.now, depart, document=doc) if depart else {}
+            self._archives_pmu[code] = (doc, {r['cle']: r for r in resultats.values()})
+        doc, index = self._archives_pmu[code]
+        sortie = index.get(cle)
+        return bool(sortie and sortie.get('id_geny') and
+                    str(sortie['id_geny']) == str(row.get('identifiant_cheval')) and
+                    nom_normalise(sortie['nom']) == nom_normalise(row.get('cheval')) and
+                    row.get('source_sortie_pmu') == sortie['source'] and
+                    contexte_sortie(doc) == contexte_sortie(row) and
+                    conditions({**doc, **sortie}) == conditions(row) and
+                    resultat_geny(row) == sortie['classement'])
 
     def correspondances_distance_pmu(self, ident, attendues, publiees):
         """Reconnaître une sortie déjà publiée avec son handicap PMU attesté."""
@@ -134,12 +163,23 @@ class ReconciliationHistoriques:
             relues = (attendues & keys) | self.correspondances_distance_pmu(ident, attendues, keys)
             manquantes = attendues - relues
             if not manquantes:
+                # Ne pas confondre une sortie PMU officielle postérieure et une confirmation Geny.
+                def contexte(key):
+                    row = dict(zip(('identifiant_cheval', 'date_course_historique', 'hippodrome',
+                                    'discipline', 'distance_m'), key[:5]))
+                    return contexte_sortie(row), conditions(row)
+                deja = {contexte(k) for k in keys}
+                additions = {contexte(key) for key in self.sorties_pmu_officielles.get(ident, ())
+                             if key[1] > stamp.astimezone(PARIS).date().isoformat()
+                             and contexte(key) not in deja}
+                total_documente = len(keys) + len(additions)
+                suffixe = f' {len(additions)} sortie(s) officielle(s) PMU complémentaire(s).' if additions else ''
                 if reserve:
-                    return ('HISTO_OK_AVEC_RESERVE', len(keys), stamp.isoformat(),
+                    return ('HISTO_OK_AVEC_RESERVE', total_documente, stamp.isoformat(),
                             f'{total_capture}/{total} performances Geny relues dans Sheets. '
-                            'Écart stable d’une ligne sur deux collectes ; aucune ligne inventée.')
-                return ('HISTO_OK_NOM_ID', len(keys), stamp.isoformat(),
-                        f'Capture Geny validée et relue dans Sheets ({total}/{total}).')
+                            'Écart stable d’une ligne sur deux collectes ; aucune ligne inventée.' + suffixe)
+                return ('HISTO_OK_NOM_ID', total_documente, stamp.isoformat(),
+                        f'Capture Geny validée et relue dans Sheets ({total}/{total}).' + suffixe)
             return ('HISTO_PUBLICATION_EN_ATTENTE', len(keys), stamp.isoformat(),
                     f'Capture Geny validée le {afficher_instant(stamp)} (Paris). '
                     f'{len(relues)}/{total_capture} performances de la capture relues dans Sheets. Reprendre la publication.')
