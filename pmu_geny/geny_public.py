@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from .avis_geny import requetes
 from .cadence_geny import reprise_serveur
 from .controle_historique import DISQUALIFICATIONS_GENY, classifier
-from .echeances_production import PARIS, instant, lire, sauver
+from .echeances_production import AVIS_GENY_ETAT, PARIS, instant, lire, sauver
 from .ferrures_geny import CODES
 from .departs_trot import depart_historique_geny
 from .liaison_chevaux_v22 import nom_normalise
@@ -114,7 +114,7 @@ def repertoire(html, jour):
     return liens
 
 
-def liens_course(cache, engagement, course, now):
+def liens_course(cache, engagement, course, now, *, repertoire_avis=False):
     depart = instant(course.get('depart'))
     if not depart or depart <= now:
         return {}
@@ -125,7 +125,26 @@ def liens_course(cache, engagement, course, now):
     doc = lire(cache / DOSSIER / f'{jour}.json')
     stamp = instant(doc.get('capture'))
     if not stamp or not timedelta(0) <= now - stamp < FRAICHEUR_LIENS:
-        return {}
+        if not repertoire_avis:
+            return {}
+        # W01 a pu lire le même répertoire public alors que W02 n'en a plus
+        # besoin. Réutiliser cette preuve locale pour les avis, sans HTTP et
+        # sans modifier le répertoire propriétaire des carrières.
+        try:
+            etat = lire(cache / AVIS_GENY_ETAT)
+            doc = etat.get('repertoire') or {}
+            stamp = instant(doc.get('capture'))
+        except (OSError, ValueError, TypeError, AttributeError):
+            return {}
+        if etat.get('jour') != jour or not stamp or not timedelta(0) <= now - stamp < FRAICHEUR_LIENS:
+            return {}
+        if not isinstance(doc.get('liens'), dict):
+            return {}
+        liens = liens_repertoire(doc, course.get('hippodrome'), int(code.split('C')[1]), local.strftime('%H:%M:%S'))
+        if liens:
+            # TRACE_DIAGNOSTIC_GENY : preuve de liaison réemployée, pas de requête.
+            print('AVIS_REEMPLOI_LIAISON_W01', engagement, len(liens), flush=True)
+        return liens
     return liens_repertoire(doc, course.get('hippodrome'), int(code.split('C')[1]), local.strftime('%H:%M:%S'))
 
 

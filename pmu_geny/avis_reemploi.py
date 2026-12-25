@@ -43,7 +43,7 @@ def reutiliser(cache, horse, html, source, capture, *, maintenant):
     if p.get("id_pmu") and horse.get("id_pmu")!=p["id_pmu"]:
         return "IDENTITE_PMU_INCOHERENTE"
     # Réutiliser une preuve déjà établie; jamais de nouvelle recherche ni de rapprochement à partir du seul nom.
-    lien=liens_course(cache,engagement,c,capture).get(numero,{})
+    lien=liens_course(cache,engagement,c,capture,repertoire_avis=True).get(numero,{})
     cid=str(lien.get("course") or "")
     if not (str(lien.get("id"))==gid and cid.isdigit()
             and nom_geny_concordant(p["nom"],lien) and nom_geny_concordant(p["nom"],geny)):
