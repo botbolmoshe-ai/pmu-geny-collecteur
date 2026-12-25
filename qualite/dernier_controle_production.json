@@ -1,88 +1,22 @@
 {
-  "controle_utc": "2026-12-25T09:49:43.847572+00:00",
-  "publication_reussie": true,
+  "controle_utc": "2026-12-25T09:54:38.173150+00:00",
+  "publication_reussie": false,
   "plan": {
-    "plan_utc": "2026-12-25T09:48:23.508395+00:00",
+    "plan_utc": "2026-12-25T09:51:44.404687+00:00",
     "date": "2026-12-25",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "JALONS",
+    "mode": "GLOBAL",
     "date_preparation": null,
     "preparation_j1": null,
     "date_bilan": null,
     "global_du": true,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-25T11:48:00+00:00",
-    "selection": [
-      "R1C1",
-      "R1C2",
-      "R1C3",
-      "R1C4",
-      "R1C5",
-      "R1C6",
-      "R1C7",
-      "R1C8"
-    ],
+    "selection": [],
     "prochain_jalon_utc": null,
-    "jalons_dus": [
-      {
-        "course": "2026-12-25_R1C1",
-        "phase": "H2",
-        "echeance": "2026-12-25T09:48:00+00:00",
-        "reference_utc": "2026-12-25T11:48:00+00:00",
-        "depart": "2026-12-25T12:48:00+01:00"
-      },
-      {
-        "course": "2026-12-25_R1C2",
-        "phase": "H2",
-        "echeance": "2026-12-25T09:48:00+00:00",
-        "reference_utc": "2026-12-25T11:48:00+00:00",
-        "depart": "2026-12-25T13:23:00+01:00"
-      },
-      {
-        "course": "2026-12-25_R1C3",
-        "phase": "H2",
-        "echeance": "2026-12-25T09:48:00+00:00",
-        "reference_utc": "2026-12-25T11:48:00+00:00",
-        "depart": "2026-12-25T13:58:00+01:00"
-      },
-      {
-        "course": "2026-12-25_R1C4",
-        "phase": "H2",
-        "echeance": "2026-12-25T09:48:00+00:00",
-        "reference_utc": "2026-12-25T11:48:00+00:00",
-        "depart": "2026-12-25T14:33:00+01:00"
-      },
-      {
-        "course": "2026-12-25_R1C5",
-        "phase": "H2",
-        "echeance": "2026-12-25T09:48:00+00:00",
-        "reference_utc": "2026-12-25T11:48:00+00:00",
-        "depart": "2026-12-25T15:15:00+01:00"
-      },
-      {
-        "course": "2026-12-25_R1C6",
-        "phase": "H2",
-        "echeance": "2026-12-25T09:48:00+00:00",
-        "reference_utc": "2026-12-25T11:48:00+00:00",
-        "depart": "2026-12-25T15:50:00+01:00"
-      },
-      {
-        "course": "2026-12-25_R1C7",
-        "phase": "H2",
-        "echeance": "2026-12-25T09:48:00+00:00",
-        "reference_utc": "2026-12-25T11:48:00+00:00",
-        "depart": "2026-12-25T16:25:00+01:00"
-      },
-      {
-        "course": "2026-12-25_R1C8",
-        "phase": "H2",
-        "echeance": "2026-12-25T09:48:00+00:00",
-        "reference_utc": "2026-12-25T11:48:00+00:00",
-        "depart": "2026-12-25T17:02:00+01:00"
-      }
-    ],
+    "jalons_dus": [],
     "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2026-12-25T16:32:00+00:00",
     "prochain_besoin_utc": "2026-12-25T10:30:00+00:00"
@@ -1409,7 +1343,18 @@
       }
     }
   ],
-  "erreurs": [],
+  "erreurs": [
+    {
+      "motif": "PUBLICATION_SHEETS_NON_PROUVEE"
+    }
+  ],
+  "global": {
+    "statut": "PUBLIE",
+    "programmes": {
+      "2026-12-25": "2026-12-25T09:51:54.326422+00:00",
+      "2026-12-26": "2026-12-25T09:52:07.362021+00:00"
+    }
+  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-25",
@@ -1505,14 +1450,5 @@
     },
     "reference_utc": "2026-12-25T11:48:00+00:00"
   },
-  "ipr_jalons_figes": {
-    "2026-12-25_R1C1": "H2",
-    "2026-12-25_R1C2": "H2",
-    "2026-12-25_R1C3": "H2",
-    "2026-12-25_R1C4": "H2",
-    "2026-12-25_R1C5": "H2",
-    "2026-12-25_R1C6": "H2",
-    "2026-12-25_R1C7": "H2",
-    "2026-12-25_R1C8": "H2"
-  }
+  "ipr_jalons_figes": {}
 }
