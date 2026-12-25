@@ -282220,7 +282220,7 @@
       "id_pmu": "READLY LAVEC-CADDIE JASMINA-BIRD PARKER",
       "verification_periodique": true,
       "id": "2655399",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2655399",
         "nom": "Readly Lavec",
@@ -282235,7 +282235,7 @@
       "premier_depart_reunion_utc": "2026-12-27T15:07:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "historique_complet_au_utc": "2026-12-17T13:43:34.149071+00:00",
       "derniere_verification_utc": "2026-12-17T13:43:34.149071+00:00",
       "prochaine_verification_utc": "2026-12-18T13:43:34.149071+00:00",
@@ -282274,7 +282274,20 @@
       "sync_utc": "2026-12-17T14:11:22.384540+00:00",
       "derniere_course_officielle_utc": "2026-12-19T15:25:00+00:00",
       "derniere_course_officielle": "2026-12-19_R1C6",
-      "couverture_derniere_sortie_pmu": ""
+      "couverture_derniere_sortie_pmu": "",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-25T19:55:44.814958+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:56/58"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 58,
+        "nombre_extrait": 56,
+        "diagnostic": "resultats/incremental/2655399/1798228544030502844/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS"
+      }
     },
     "2713089": {
       "nom": "JACOMO BELLO",
@@ -296543,13 +296556,13 @@
     }
   },
   "passage_utc": "2026-12-25T19:35:58.155971+00:00",
-  "maj_utc": "2026-12-25T19:55:40.381518+00:00",
+  "maj_utc": "2026-12-25T19:55:44.858352+00:00",
   "bilan": {
     "chevaux_suivis": 7089,
     "tentatives_collecte": 40,
     "captures_validees": 32,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 8,
+    "captures_incompletes_rejetees": 9,
     "collectes_rejetees": 8,
     "synchronisations_en_attente": 9,
     "actualisations_en_attente": 5345
@@ -297089,17 +297102,17 @@
   "sync_kpi_utc": "2026-12-25T19:08:53.311237+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-25T19:35:58.155971+00:00",
-    "controle_utc": "2026-12-25T19:55:40.381518+00:00",
+    "controle_utc": "2026-12-25T19:55:44.858352+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 32,
     "premiere_carriere_validee_secondes": 132.49,
-    "captures_incompletes_rejetees": 8,
+    "captures_incompletes_rejetees": 9,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 116,
+    "requetes_http_geny": 117,
     "requetes_geny_par_ressource": {
-      "document": 40,
+      "document": 41,
       "stylesheet": 2,
       "script": 54,
       "font": 3,
@@ -297109,9 +297122,9 @@
     "ressources_geny_servies_du_cache_http": 178,
     "attente_inter_chevaux_secondes": 693.46,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 54.73,
+    "duree_acces_geny_secondes": 55.52,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 97.44,
+    "carrieres_validees_par_heure_cycle": 97.08,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
