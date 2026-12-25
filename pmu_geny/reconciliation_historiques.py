@@ -8,7 +8,7 @@ from dashboard.trot_analytics.correspondance_geny import AMBIGUE, CHAMP, CONFIRM
 from dashboard.trot_analytics.dates import PARIS, afficher_instant, meme_date_sheets
 from .controle_historique import classifier
 from .controle_sync_sheets import cle_sportive
-from .sorties_pmu import (ATTENTE, CONFIRME, PREUVES, SORTIES, conditions, contexte_sortie,
+from .sorties_pmu import (STATUTS_PMU_CONFIRMES, CONFIRME, PREUVES, SORTIES, conditions, contexte_sortie,
                           lire_sorties_pour_collecte, resultat_geny)
 from .historiques_incrementaux import QUEUE, course_geny_connue, instant, lire
 from .controle_transmission_geny import lire_snapshot
@@ -50,7 +50,7 @@ class ReconciliationHistoriques:
         self._archives_pmu = {}
         for original in historique_publie:
             if original.get('cle_sortie_pmu') and original.get('statut_verification') != CONFIRME:
-                if original.get('statut_verification') == ATTENTE and self.sortie_pmu_attestee(original):
+                if original.get('statut_verification') in STATUTS_PMU_CONFIRMES and self.sortie_pmu_attestee(original):
                     ident = str(original['identifiant_cheval'])
                     self.sorties_pmu_officielles[ident].add(cle_sportive(original))
                 continue
@@ -161,19 +161,32 @@ class ReconciliationHistoriques:
                         f'{len(attendues)}/{total} signatures sportives distinctes dans la capture Geny. '
                         'Vérifier les variantes source avant toute nouvelle publication.')
             relues = (attendues & keys) | self.correspondances_distance_pmu(ident, attendues, keys)
+            pmu = self.sorties_pmu_officielles.get(ident, ())
+            # Comparer la date et les conditions sportives, sans exiger la même provenance.
+            def contexte(key):
+                row = dict(zip(('identifiant_cheval', 'date_course_historique', 'hippodrome',
+                                'discipline', 'distance_m', 'classement'), key[:6]))
+                return contexte_sortie(row), conditions(row), resultat_geny(row)
+            dates_geny = {k[1] for k in keys}
+            pmu_par_date = defaultdict(set)
+            for key in pmu:
+                pmu_par_date[key[1]].add(contexte(key))
+            dates_attendues = Counter(k[1] for k in attendues)
+            rapprochees = {key for key in attendues - relues
+                           if key[1] not in dates_geny and dates_attendues[key[1]] == 1
+                           and pmu_par_date[key[1]] == {contexte(key)}}
+            relues |= rapprochees
             manquantes = attendues - relues
             if not manquantes:
-                # Ne pas confondre une sortie PMU officielle postérieure et une confirmation Geny.
-                def contexte(key):
-                    row = dict(zip(('identifiant_cheval', 'date_course_historique', 'hippodrome',
-                                    'discipline', 'distance_m'), key[:5]))
-                    return contexte_sortie(row), conditions(row)
-                deja = {contexte(k) for k in keys}
-                additions = {contexte(key) for key in self.sorties_pmu_officielles.get(ident, ())
-                             if key[1] > stamp.astimezone(PARIS).date().isoformat()
-                             and contexte(key) not in deja}
-                total_documente = len(keys) + len(additions)
-                suffixe = f' {len(additions)} sortie(s) officielle(s) PMU complémentaire(s).' if additions else ''
+                dates_documentees = dates_geny | set(dates_attendues)
+                additions = {jour for jour, contextes in pmu_par_date.items()
+                             if jour not in dates_documentees and len(contextes) == 1}
+                total_documente = len(keys) + len(rapprochees) + len(additions)
+                suffixe = ''
+                if rapprochees:
+                    suffixe += f' {len(rapprochees)} sortie(s) rapprochée(s) via PMU.'
+                if additions:
+                    suffixe += f' {len(additions)} sortie(s) officielle(s) PMU complémentaire(s).'
                 if reserve:
                     return ('HISTO_OK_AVEC_RESERVE', total_documente, stamp.isoformat(),
                             f'{total_capture}/{total} performances Geny relues dans Sheets. '

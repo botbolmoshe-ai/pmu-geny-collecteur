@@ -14,7 +14,9 @@ from .structure_geny import FIELDS, structurer
 SORTIES = 'sorties_pmu'
 PREUVES = 'sorties_pmu_geny'
 REPRISE_ARCHIVES = 'sorties_pmu_archivees_a_publier.json'
-ATTENTE = 'PMU confirmé · En attente de Geny'
+ATTENTE = 'PMU confirmé'
+ATTENTE_LEGACY = 'PMU confirmé · En attente de Geny'
+STATUTS_PMU_CONFIRMES = frozenset({ATTENTE, ATTENTE_LEGACY})
 CONFIRME = 'Confirmé par Geny'
 ECART = 'PMU confirmé · À vérifier'
 COLONNES = ('statut_verification', 'cle_sortie_pmu', 'id_cheval_pmu', 'nombre_partants_effectifs',
@@ -241,9 +243,13 @@ def confirmer_lectures_sheets(cache, attendues, observees):
         attendu = cibles.get(cle)
         if not attendu or not resultat_geny(attendu):
             continue
-        champs = ('id_cheval_pmu', 'source_sortie_pmu', 'motif_verification_sortie', 'statut_verification')
+        champs = ('id_cheval_pmu', 'source_sortie_pmu', 'motif_verification_sortie')
+        statut, attendu_statut = row.get('statut_verification'), attendu.get('statut_verification')
+        statut_ok = (statut == attendu_statut or
+                     (statut in STATUTS_PMU_CONFIRMES and attendu_statut in STATUTS_PMU_CONFIRMES))
         if (multiplicites[cle] != 1 or not row.get('cle_performance')
                 or str(row.get('id_cheval_pmu')) != cle.rsplit('|', 1)[-1]
+                or not statut_ok
                 or any(str(row.get(k) or '') != str(attendu.get(k) or '') for k in champs)
                 or resultat_geny(row) != resultat_geny(attendu)
                 or nom_normalise(row.get('cheval')) != nom_normalise(attendu.get('cheval'))):
