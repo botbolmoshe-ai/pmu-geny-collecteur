@@ -1,13 +1,13 @@
 {
-  "controle_utc": "2026-12-25T16:33:56.399300+00:00",
-  "publication_reussie": true,
+  "controle_utc": "2026-12-25T16:39:41.967513+00:00",
+  "publication_reussie": false,
   "plan": {
-    "plan_utc": "2026-12-25T16:32:23.418676+00:00",
+    "plan_utc": "2026-12-25T16:36:12.728614+00:00",
     "date": "2026-12-25",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "RAPPROCHEMENT",
+    "mode": "GLOBAL",
     "date_preparation": null,
     "preparation_j1": null,
     "date_bilan": null,
@@ -17,36 +17,24 @@
     "selection": [],
     "prochain_jalon_utc": null,
     "jalons_dus": [],
-    "rapprochements_dus": [
-      {
-        "reunion": "2026-12-25_R1",
-        "date": "2026-12-25",
-        "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-        "echeance": "2026-12-25T16:32:00+00:00"
-      }
-    ],
+    "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2026-12-26T17:40:00+00:00",
     "prochain_besoin_utc": "2026-12-25T17:15:00+00:00"
   },
   "courses": [],
-  "erreurs": [],
-  "rapprochements": [
+  "erreurs": [
     {
-      "lecture_confirmee": true,
-      "reunion": "2026-12-25_R1",
-      "echeance": "2026-12-25T16:32:00+00:00",
-      "declenchement_utc": "2026-12-25T16:32:25.103987+00:00",
-      "statut": "COMPLET",
-      "arrivees_a_reprendre": [],
-      "publication_sheets_utc": "2026-12-25T16:33:56.283403+00:00",
-      "premiere_lecture_sheets_utc": "2026-12-25T16:33:56.283403+00:00",
-      "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-      "fin_utc": "2026-12-25T16:32:33.389097+00:00",
-      "dernier_demarrage_utc": "2026-12-25T16:32:25.103987+00:00",
-      "retard_declenchement_secondes": 25.103987,
-      "prochaine_reprise_utc": null
+      "motif": "PUBLICATION_SHEETS_NON_PROUVEE"
     }
   ],
+  "global": {
+    "statut": "PUBLIE",
+    "programmes": {
+      "2026-12-25": "2026-12-25T16:36:23.906702+00:00",
+      "2026-12-26": "2026-12-25T16:36:24.843813+00:00"
+    }
+  },
+  "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-25",
     "version_jalons": "H3_H2_QUOTIDIENS",
@@ -141,5 +129,5 @@
     },
     "reference_utc": "2026-12-25T11:48:00+00:00"
   },
-  "ipr_controle": "INDISPONIBLE"
+  "ipr_jalons_figes": {}
 }
