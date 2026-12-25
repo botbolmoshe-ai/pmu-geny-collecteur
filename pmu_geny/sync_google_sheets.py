@@ -79,6 +79,7 @@ REPORT_COLUMNS = ('course_key','date_course','hippodrome','rncn','heure_depart_p
                   'statut_evaluation','conclusion','matching_direct_pct','matching_ml_pct',
                   'motif_ml_non_evaluable','top3_ml_calcule_utc') + WINNER_REPORT_COLUMNS + RAPPROCHEMENT_COLUMNS + ('analyse_ecarts_podium',)
 REPORT_PUBLICATION_COLUMNS = tuple(field for field in REPORT_COLUMNS if field not in DETAILS_JALONS)
+PREVISIONS_EN_ATTENTE = 'PREVISIONS_EN_ATTENTE_ARRIVEE'
 NUMERIC_SCORES = frozenset({'score_direct','score_cotes','score_ml','score_sur_3',
                             'score_baseline','score_baseline_final', *SCORE_JALON_COLUMNS})
 MATCHING_COLUMNS = frozenset({'matching_direct_pct','matching_ml_pct'})
@@ -732,6 +733,33 @@ def source_rows(cache, *, now=None):
                                            link.get('cheval_id'), link_method))
             courses[krow]={**existing,**{key:value for key,value in current.items()
                                          if value is not None and (value!='' or key in authoritative)}}
+        # La synthèse reprend les pronostics déjà calculés, sans attendre la réunion
+        # ni attribuer un score ou une arrivée. L'arrivée et le rapprochement ci-dessous
+        # restent prioritaires et utilisent exactement la même clé de course.
+        if depart and now < depart:
+            preview = {}
+            for mode, document in (('direct', direct), ('ml', ml)):
+                if not document or (document.get('date', date), document.get('course', code)) != (date, code):
+                    continue
+                if document.get('depart') and instant(document['depart']) != depart:
+                    continue
+                selection = selection_predepart(document, info.get('depart', ''), now)
+                if not selection:
+                    continue
+                names = [str(courses.get(f'{k}|{n}', {}).get('cheval') or '').strip()
+                         for n in selection]
+                if not all(names):
+                    continue
+                preview.update({f'top3_{mode}_numeros': ','.join(map(str, selection)),
+                                f'top3_{mode}_noms': ' · '.join(names),
+                                f'top3_{mode}_calcule_utc': document['calcul_utc'],
+                                f'gagnant_{mode}_numero': selection[0],
+                                f'gagnant_{mode}_nom': names[0]})
+            if preview and k not in reports:
+                reports[k] = {'course_key': k, 'date_course': date, 'hippodrome': hip,
+                              'rncn': code, 'heure_depart_paris': info.get('depart', ''),
+                              'etat_ml': statut_ml(ml, info.get('depart', '')),
+                              'statut_evaluation': PREVISIONS_EN_ATTENTE, **preview}
     from .resultats_v18 import classement_podium
 
     # Les arrivees PMU officielles peuvent exister sans manifeste Geny.
@@ -917,9 +945,12 @@ def source_rows(cache, *, now=None):
                                   top3_ml_calcule_utc=pair[1]['calcul_utc'], motif_ml_non_evaluable='',
                                   statut_evaluation='EVALUE', conclusion=conclusion_methodes(scores))
     from .echeances_production import PHASES
-    for report_row in reports.values():
+    for report_key, report_row in list(reports.items()):
         key = f"{report_row['date_course']}_{report_row['rncn']}"
         if not admissible(key):
+            if report_row.get('statut_evaluation') == PREVISIONS_EN_ATTENTE:
+                del reports[report_key]
+                continue
             report_row.update(dict.fromkeys(NUMERIC_SCORES | MATCHING_COLUMNS, ''))
             report_row.update(statut_evaluation='HORS_PERIMETRE_P1_P2', conclusion='', jalon_compare='', analyse_ecarts_podium='')
             continue
@@ -1100,6 +1131,24 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
             if k in ambiguous and tab=='Historique chevaux':continue
             row_number = present[k]
             old = existing_rows[row_number - 2]
+            if tab == SHEET_TABS[2] and item.get('statut_evaluation') == PREVISIONS_EN_ATTENTE:
+                # Ne jamais rouvrir un résultat déjà traité si une archive manque.
+                if (old.get('arrivee_officielle_numeros') or old.get('rapprochement_statut')
+                        or old.get('statut_evaluation') not in ('', None, PREVISIONS_EN_ATTENTE)):
+                    continue
+                # Une reprise tardive ne doit pas écraser un TOP3 plus récent.
+                champs_anciens = set()
+                for mode in ('direct', 'ml'):
+                    champ = f'top3_{mode}_calcule_utc'
+                    ancien, nouveau = instant_iso(old.get(champ)), instant_iso(item.get(champ))
+                    if ancien and nouveau and ancien > nouveau:
+                        champs_anciens.update(field for field in item if
+                            field.startswith((f'top3_{mode}_', f'gagnant_{mode}_')))
+                        if mode == 'ml':
+                            champs_anciens.add('etat_ml')
+                if not item.get('top3_ml_numeros') and old.get('top3_ml_numeros'):
+                    champs_anciens.add('etat_ml')
+                item = {field: value for field, value in item.items() if field not in champs_anciens}
             # writes only values actually present/nonempty; leaves other cells untouched.
             for name,val in item.items():
                 if k in ambiguous and (name in IPR.libelles or name in AVIS_GENY_COLUMNS or name in avis_zeturf.LIBELLES or name in STATS_DRIVER):
@@ -1387,8 +1436,15 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
         return set()
     if mode == 'GLOBAL':
         tables[resultats] = source[resultats]
-    elif scope:
-        tables[resultats] = scope
+    else:
+        previsions = {}
+        if publie_partants:
+            keys = {row.get('course_key') for row in tables[courses].values()}
+            previsions = {key: row for key, row in source.get(resultats, {}).items()
+                          if row.get('course_key') in keys
+                          and row.get('statut_evaluation') == PREVISIONS_EN_ATTENTE}
+        if previsions or scope:
+            tables[resultats] = {**previsions, **scope}
     lignes_historiques = source.get(historique, {})
     reprises_archivees = set()
     if mode == 'GLOBAL' and any(row.get('cle_sortie_pmu') for row in lignes_historiques.values()):
@@ -1420,6 +1476,10 @@ def publier_plan(engine, plan, *, publications=None, erreurs_rapprochements=None
                         or field in {'statut_prevision', 'mode_calcul_top3'})}
 
                 rows = {key: champs_actifs(row) for key, row in rows.items()}
+        if tab == resultats and instant_publication is not None:
+            rows = {key: row for key, row in rows.items()
+                    if row.get('statut_evaluation') != PREVISIONS_EN_ATTENTE
+                    or (instant_iso(row.get('heure_depart_paris')) or instant_publication) > instant_publication}
         engine.synchroniser_tables({tab: rows}, scope='CYCLE_PMU' if mode == 'GLOBAL' else mode,
                                    full_source=mode == 'GLOBAL' and tab != historique,
                                    allow_structure=tab != historique, **({'lot': True} if tab == historique else {}))
