@@ -70717,7 +70717,7 @@
       "historique_complet_au_utc": "2026-11-22T23:36:48.804558+00:00",
       "derniere_performance_date": "2026-11-22",
       "nombre_performances": 37,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2788633",
         "nom": "Lombok Jiel",
@@ -70736,7 +70736,7 @@
       "preparation_pmu_ok": true,
       "derniere_verification_utc": "2026-11-22T23:36:48.804558+00:00",
       "prochaine_verification_utc": "2026-11-23T23:36:48.804558+00:00",
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "sync_details": {
         "Historique chevaux": {
           "controle": {
@@ -70764,9 +70764,22 @@
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
       "format_structure_geny": false,
       "lecture_incidents_v2": true,
-      "prochain_essai_utc": "2026-12-13T15:56:31.394100+00:00",
       "derniere_course_officielle": "2026-12-13_R1C4",
-      "couverture_derniere_sortie_pmu": ""
+      "couverture_derniere_sortie_pmu": "",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-25T19:47:56.317984+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:37/38"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 38,
+        "nombre_extrait": 37,
+        "diagnostic": "resultats/incremental/2788633/1798228075750430268/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1699522/partants-pronostics"
+      }
     },
     "2788947": {
       "nom": "FAR WEST BI",
@@ -296489,13 +296502,13 @@
     }
   },
   "passage_utc": "2026-12-25T19:35:58.155971+00:00",
-  "maj_utc": "2026-12-25T19:47:52.010263+00:00",
+  "maj_utc": "2026-12-25T19:47:56.359949+00:00",
   "bilan": {
     "chevaux_suivis": 7089,
     "tentatives_collecte": 21,
     "captures_validees": 17,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 4,
+    "captures_incompletes_rejetees": 5,
     "collectes_rejetees": 4,
     "synchronisations_en_attente": 9,
     "actualisations_en_attente": 5345
@@ -297035,17 +297048,17 @@
   "sync_kpi_utc": "2026-12-25T19:08:53.311237+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-25T19:35:58.155971+00:00",
-    "controle_utc": "2026-12-25T19:47:52.010263+00:00",
+    "controle_utc": "2026-12-25T19:47:56.359949+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 17,
     "premiere_carriere_validee_secondes": 132.49,
-    "captures_incompletes_rejetees": 4,
+    "captures_incompletes_rejetees": 5,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 97,
+    "requetes_http_geny": 98,
     "requetes_geny_par_ressource": {
-      "document": 21,
+      "document": 22,
       "stylesheet": 2,
       "script": 54,
       "font": 3,
@@ -297055,9 +297068,9 @@
     "ressources_geny_servies_du_cache_http": 178,
     "attente_inter_chevaux_secondes": 444.7,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 37.6,
+    "duree_acces_geny_secondes": 38.16,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 85.73,
+    "carrieres_validees_par_heure_cycle": 85.21,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
