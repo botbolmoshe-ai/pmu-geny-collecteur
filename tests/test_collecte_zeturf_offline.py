@@ -94,6 +94,21 @@ class CollecteZeturfTests(unittest.TestCase):
         self.assertIn('parcours favori', r['1', 'ASTRE'][avis.COMMENTAIRE])
         self.assertNotIn('doit rester sage', r['1', 'ASTRE'][avis.COMMENTAIRE])
 
+    def test_diagnostic_distingue_tableau_absent_avis_vides_et_generiques(self):
+        from pmu_geny.collecte_zeturf import extraire
+        url = url_course(COURSE)
+        entete = '<h1 class="nom-course">VINCENNES 09/12/2026</h1><h2 class="nom-course">Prix Exemple</h2>'
+        diagnostic = {}
+        self.assertEqual(extraire(entete, COURSE, url, NOW, diagnostic=diagnostic), ('AUCUN_AVIS', {}))
+        self.assertEqual(diagnostic['lignes_tableau'], 0)
+        path = url.split('www.zeturf.fr', 1)[1]
+        def ligne(n, texte):
+            return f'<tr><td class="numero">{n}</td><td class="cheval"><a class="horse-name" data-popup-name="Fiche Partant : ASTRE{n}" href="{path}/{n}/infos">ASTRE{n}</a></td><td class="info">{texte}</td></tr>'
+        table = '<table class="table-runners"><tbody>' + ligne(1, '') + ligne(2, '<span class="score-ia-hidden"></span>') + ligne(3, '<span class="score-ia-hidden">Tous les paramètres sont réunis pour envisager la victoire</span>') + '</tbody></table>'
+        diagnostic = {}
+        self.assertEqual(extraire(entete + table, COURSE, url, NOW, diagnostic=diagnostic), ('AUCUN_AVIS', {}))
+        self.assertEqual((diagnostic['lignes_tableau'], diagnostic['cellules_avis'], diagnostic['avis_vides'], diagnostic['avis_generiques']), (3, 2, 1, 1))
+
     def test_pas_de_capture_si_course_partie_ou_erreur_de_correspondance(self):
         for html, statut in (('<h3>Arrivée officielle</h3>' + HTML, 'COURSE_PARTIE'),
                              (HTML.replace('Prix Exemple', 'Autre Prix'), 'COURSE_NON_CONCORDE')):

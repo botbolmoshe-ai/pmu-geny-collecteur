@@ -151,6 +151,21 @@ def extraire_fiche_structuree(html, *, identifiant, course_id, jour, hippodrome,
     return None
 
 
+def extraire_engagement(html, *, identifiant, course_id, jour, code, hippodrome, numero, nom):
+    """Même lecture pour les fiches d'avis et les carrières déjà ouvertes.
+
+    L'appelant a préalablement attesté le lien cheval-course. Le cartouche
+    doit toujours confirmer le nom, le numéro, la date, la course et la piste.
+    None signifie non interprétable, {} signifie absence structurée d'avis.
+    """
+    contexte = dict(jour=jour, code=code, hippodrome=hippodrome, numero=numero, nom=nom)
+    avis = extraire_fiche_structuree(html, identifiant=identifiant, course_id=course_id,
+                                     jour=jour, hippodrome=hippodrome, numero=numero, nom=nom)
+    if avis is not None:
+        return completer_cartouche(html, avis, **contexte), True
+    return extraire(html, **contexte) or None, False
+
+
 def extraire_course_structuree(html, *, course_id, jour, hippodrome):
     """N'exploiter que les avis explicitement rattachés aux partants de la course."""
     candidats = []

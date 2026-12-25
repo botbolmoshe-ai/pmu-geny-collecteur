@@ -97,4 +97,25 @@ class Tests(unittest.TestCase):
   c6=(False,0,self.cap,'cle6',self.eng,'1',{}, {},{},'r6')
   connus={'cle1':{avis_geny.COLONNES[1]},'cle6':set()}
   self.assertEqual(next(ordre_individuel_equilibre([c1,c6],{}, {},connus))[3],'cle6')
+ def cartouche(self):
+  return """<h1>1. Jiquel</h1><div>
+  <div><div dir="auto">24/12/26</div><div dir="auto">R1C6</div><div dir="auto">Vincennes</div></div>
+  <div><div><div dir="auto">Opposant</div></div>
+  <div><div dir="auto" style="-webkit-line-clamp:3">Avis cartouche de test.</div></div></div></div>"""
+ def test_19_cartouche_seul_reutilise(self):
+  self.assertEqual(self.run_poc(self.cartouche()),'AVIS_REUTILISE')
+  self.assertEqual(re.champs_combines(self.cache,self.eng,'1',self.p,datetime.fromisoformat(self.c['depart']),self.cap),{avis_geny.COLONNES[0]:'Opposant',avis_geny.COLONNES[1]:'Avis cartouche de test.'})
+ def test_20_structure_statut_seul_complete(self):
+  self.pr['texte']=None
+  self.assertEqual(self.run_poc(self.html()+self.cartouche()),'AVIS_REUTILISE')
+  self.assertEqual(re.champs_combines(self.cache,self.eng,'1',self.p,datetime.fromisoformat(self.c['depart']),self.cap)[avis_geny.COLONNES[1]],'Avis cartouche de test.')
+ def test_21_cartouche_incoherent_refuse(self):
+  for mauvais in ('R1C7', 'Cabourg', '23/12/26', '2. Jiquel', '1. Autre'):
+   html=self.cartouche().replace({'R1C7':'R1C6','Cabourg':'Vincennes','23/12/26':'24/12/26','2. Jiquel':'1. Jiquel','1. Autre':'1. Jiquel'}[mauvais],mauvais)
+   self.assertEqual(self.run_poc(html),'FICHE_NON_INTERPRETABLE')
+  self.assertFalse((self.cache/re.DOSSIER_REEMPLOI).exists())
+ def test_22_cartouche_contradictoire_ne_complete_pas(self):
+  self.pr['texte']=None
+  self.assertEqual(self.run_poc(self.html()+self.cartouche().replace('Opposant','Favori')),'AVIS_REUTILISE')
+  self.assertEqual(re.champs_combines(self.cache,self.eng,'1',self.p,datetime.fromisoformat(self.c['depart']),self.cap),{avis_geny.COLONNES[0]:'Opposant'})
 if __name__=='__main__':unittest.main()

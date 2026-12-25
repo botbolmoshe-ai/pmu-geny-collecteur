@@ -4,7 +4,7 @@ Sans HTTP, sans HTML conservé, et sans rendre l'historique dépendant du crible
 import re
 from datetime import timedelta
 from pathlib import Path
-from .avis_geny import COLONNES, STATUTS, DOSSIER, extraire_fiche_structuree, enregistrer
+from .avis_geny import COLONNES, STATUTS, DOSSIER, extraire_engagement, enregistrer
 from .echeances_production import lire, instant, selection_predictive, echeances_en_fenetre
 from .garde_avis import avant_depart, h2_certifie
 from .liaison_chevaux_v22 import nom_normalise, nom_geny_concordant
@@ -50,8 +50,14 @@ def reutiliser(cache, horse, html, source, capture, *, maintenant):
         return "LIAISON_NON_VERIFIEE"
     if all(x in champs_combines(cache,engagement,numero,p,depart,maintenant) for x in COLONNES):
         return "DEJA_COMPLET"
-    avis=extraire_fiche_structuree(html,identifiant=gid,course_id=cid,
-                                   jour=jour,hippodrome=c["hippodrome"],numero=numero,nom=geny["nom"])
+    avis, structure = extraire_engagement(html, identifiant=gid, course_id=cid,
+                                         jour=jour, code=code, hippodrome=c["hippodrome"],
+                                         numero=numero, nom=geny["nom"])
+    # TRACE_DIAGNOSTIC_GENY : résultat du même lecteur que W01, sans nouvel appel.
+    print('AVIS_REEMPLOI_LECTURE', engagement, numero,
+          'structure' if structure else 'cartouche',
+          'statut', bool((avis or {}).get(COLONNES[0])),
+          'commentaire', bool((avis or {}).get(COLONNES[1])), flush=True)
     if avis is None:return "FICHE_NON_INTERPRETABLE"
     if not avis:return "PAS_D_AVIS_PRESENT"
     # Séparer les écritures des deux producteurs ; ne pas écraser un avis W01 par une valeur vide.
