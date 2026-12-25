@@ -55089,14 +55089,14 @@
         "url_geny": "https://www.geny.com/cheval/2771220-kelly-jane",
         "course": "1706792"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2771220",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-28T20:38:34.099482+00:00",
       "derniere_verification_utc": "2026-11-28T20:38:34.099482+00:00",
       "prochaine_verification_utc": "2026-11-29T20:38:34.099482+00:00",
       "nombre_performances": 39,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-13",
       "sync_details": {
@@ -55145,7 +55145,22 @@
       "sync_utc": "2026-11-28T20:39:03.692514+00:00",
       "derniere_course_officielle_utc": "2026-11-27T19:15:00+00:00",
       "nombre_annonce_geny": 39,
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-25T19:50:00.990600+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:37/39"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 39,
+        "nombre_extrait": 37,
+        "diagnostic": "resultats/incremental/2771220/1798228200116946709/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS",
+        "course_url_essayee": "https://www.geny.com/course/1700515/partants-pronostics"
+      }
     },
     "2771250": {
       "nom": "KADOR DES TITHAIS",
@@ -296504,13 +296519,13 @@
     }
   },
   "passage_utc": "2026-12-25T19:35:58.155971+00:00",
-  "maj_utc": "2026-12-25T19:49:56.422874+00:00",
+  "maj_utc": "2026-12-25T19:50:01.027798+00:00",
   "bilan": {
     "chevaux_suivis": 7089,
     "tentatives_collecte": 26,
     "captures_validees": 20,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 6,
+    "captures_incompletes_rejetees": 7,
     "collectes_rejetees": 6,
     "synchronisations_en_attente": 9,
     "actualisations_en_attente": 5345
@@ -297050,17 +297065,17 @@
   "sync_kpi_utc": "2026-12-25T19:08:53.311237+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-25T19:35:58.155971+00:00",
-    "controle_utc": "2026-12-25T19:49:56.422874+00:00",
+    "controle_utc": "2026-12-25T19:50:01.027798+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 20,
     "premiere_carriere_validee_secondes": 132.49,
-    "captures_incompletes_rejetees": 6,
+    "captures_incompletes_rejetees": 7,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 102,
+    "requetes_http_geny": 103,
     "requetes_geny_par_ressource": {
-      "document": 26,
+      "document": 27,
       "stylesheet": 2,
       "script": 54,
       "font": 3,
@@ -297070,9 +297085,9 @@
     "ressources_geny_servies_du_cache_http": 178,
     "attente_inter_chevaux_secondes": 509.93,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 43.12,
+    "duree_acces_geny_secondes": 44.0,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 85.89,
+    "carrieres_validees_par_heure_cycle": 85.42,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
