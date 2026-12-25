@@ -234,7 +234,7 @@
   ],
   "diagnostic_pmu": {
     "date": "2026-12-25",
-    "horodatage_utc": "2026-12-25T11:16:31.422924+00:00",
+    "horodatage_utc": "2026-12-25T12:01:19.399183+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 8,
@@ -555,9 +555,13 @@
         "date": "2026-12-25",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-25T12:48:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          12,
+          7,
+          11
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 35000,
@@ -584,7 +588,7 @@
         "date": "2026-12-25",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-25T13:23:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -801,16 +805,20 @@
         "date": "2026-12-25",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-25T12:30:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          7,
+          1,
+          2
+        ]
       },
       {
         "code": "R2C3",
         "date": "2026-12-25",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-25T13:05:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "JOKEYS_MONTENT_A_CHEVAL",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -861,13 +869,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE BIONCOURT",
         "depart": "2026-12-25T12:48:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 13,
         "num_reunion": 1,
         "num_course": 1,
         "distance_m": 2850,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          12,
+          7,
+          11
+        ],
         "parametres_pmu": {
           "distance": 2850,
           "discipline": "ATTELE",
@@ -890,7 +902,7 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE GRETZ",
         "depart": "2026-12-25T13:23:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 14,
         "num_reunion": 1,
         "num_course": 2,
@@ -1098,5 +1110,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-25T11:16:31.422924+00:00"
+  "dernier_controle_pmu": "2026-12-25T12:01:19.399183+00:00"
 }
