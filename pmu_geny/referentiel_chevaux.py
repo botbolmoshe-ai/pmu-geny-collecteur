@@ -100,6 +100,30 @@ def palmares_documente(performances, limite, niveau):
     return total, n, podiums, podiums / total, victoires, victoires / total, ' · '.join(reserves)
 
 
+def sorties_pmu_post_capture(lignes, nom, capture, now):
+    """Complément officiel après la capture Geny ; jamais une confirmation Geny."""
+    from .sorties_pmu import ATTENTE, CONFIRME
+
+    derniere_date = capture.astimezone(PARIS).date()
+    jour = now.astimezone(PARIS).date()
+    resultats = []
+    for ligne in lignes:
+        stamp = instant(ligne.get('sortie_pmu_verifiee_utc'))
+        try:
+            date_sortie = date.fromisoformat(ligne['date_course_historique'])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if (not derniere_date < date_sortie <= jour or not stamp or not capture < stamp <= now
+                or not ligne.get('cle_sortie_pmu')
+                or ligne.get('statut_verification') not in {ATTENTE, CONFIRME}
+                or ligne.get('motif_verification_sortie')
+                or not str(ligne.get('source_sortie_pmu') or '').startswith('https://online.turfinfo.api.pmu.fr/')
+                or nom_normalise(ligne.get('cheval')) != nom_normalise(nom)):
+            continue
+        resultats.append({**ligne, 'date': date_sortie.isoformat()})
+    return resultats
+
+
 def lignes(cache, now, *, profils_hiver=False):
     index = IndexGeny(cache, observation=now)
     journal = lire(cache / 'etat_persistant.json').get('chevaux', {})
@@ -189,6 +213,20 @@ def lignes(cache, now, *, profils_hiver=False):
             nature, indices = classer(ident, sorties_classees[ident], preuves_cheval, now)
         else:
             nature, indices = afficher_profils(signal, preuves)
+        performances = document.get('performances', [])
+        limite = capture.astimezone(PARIS).date()
+        complement = []
+        if profils_hiver:
+            complement = sorties_pmu_post_capture(sorties_classees[ident], nom, capture, now)
+            if complement:
+                limite = now.astimezone(PARIS).date()
+                count += palmares_documente(complement, limite, niveau)[0]
+                derniere_sortie = max(derniere_sortie, *(date.fromisoformat(s['date']) for s in complement))
+                performances = [*performances, *complement]
+        palmares_courant = palmares_documente(performances, limite, niveau)
+        if complement:
+            note = f'{palmares_documente(complement, limite, niveau)[0]} sortie(s) officielle(s) PMU après capture Geny'
+            palmares_courant = (*palmares_courant[:-1], ' · '.join(filter(None, (palmares_courant[-1], note))))
         rows.append((
             ident, nom, nature, indices, date_paris(profil_stamp),
             horse.get('id_pmu'), horse.get('sexe'), naissance, horse.get('age_ans'),
@@ -196,7 +234,7 @@ def lignes(cache, now, *, profils_hiver=False):
             horse.get('driver_jockey'), horse.get('ferrure'), date_paris(stamp), course,
             {2: 'Complet', 1: 'Complet avec réserve', 0: 'Partiel'}[niveau], count, derniere_sortie.strftime('%d/%m/%Y'),
             date_paris(capture), url,
-            *palmares_documente(document.get('performances', []), capture.astimezone(PARIS).date(), niveau),
+            *palmares_courant,
         ))
     return rows
 

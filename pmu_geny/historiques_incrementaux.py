@@ -212,6 +212,7 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
         raise ValueError('FILE_INCREMENTALE_INCOMPATIBLE')
     for horse in state['chevaux'].values():
         retirer_anciens_reports_fixes(horse)
+        horse.pop('publication_pmu_archivee', None)
     from collections import Counter
     from functools import lru_cache
     from .echeances_production import inventaire_pmu
@@ -358,7 +359,14 @@ def alimenter(cache, now, *, sauvegarder=True, engagements=None, associations=No
         if horse.get('vu_utc') != now.isoformat():
             continue
         preuve = preuve_archive_pour_partant(cache, horse, now, index_archives_pmu)
-        if not preuve or preuve[2] not in {'RELUE_SHEETS', 'ECART'}:
+        if not preuve:
+            continue
+        if preuve[2] == 'A_PUBLIER_PMU':
+            # Une sortie officielle prouvée doit être publiée par W01, pas relue chez Geny.
+            # Conserver le motif actuel pour que proposer_reprise_partants alimente la file.
+            horse['publication_pmu_archivee'] = preuve[1]
+            continue
+        if preuve[2] not in {'RELUE_SHEETS', 'ECART'}:
             continue
         horse['derniere_course_officielle'], _, horse['couverture_derniere_sortie_pmu'] = preuve
         horse['motif_actualisation'] = actualisation_requise(horse, now)
@@ -463,6 +471,9 @@ def prochaine_tache(state, now, attempts, *, phase=None, manquants_seulement=Fal
     urgent_sans_lien = False
     for key, h in state['chevaux'].items():
         if not h.get('motif_actualisation') or h.get('sync') == 'A_FAIRE':
+            continue
+        if (h.get('motif_actualisation') == 'PUBLICATION_GENY_EN_ATTENTE'
+                and h.get('publication_pmu_archivee')):
             continue
         missing = h['motif_actualisation'] == 'HISTORIQUE_ABSENT_OU_NON_DATE'
         depart = instant(h.get('depart_a_venir_utc'))

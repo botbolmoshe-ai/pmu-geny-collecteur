@@ -617,7 +617,8 @@ class SynchroniseurSheets:
                 reconciliation['historique'] = [
                     {name: depuis_nombre(name, value) for name, value in row.items()} for row in after_rows
                 ]
-        if tab == HISTORY and lot and control:
+        if tab == HISTORY and control:
+            # Réutiliser la relecture déjà faite, y compris les publications hors lot.
             from .sorties_pmu import confirmer_lectures_sheets
             confirmer_lectures_sheets(self.cache, incoming.values(), after_rows)
         print(f'SYNC_GOOGLE_SHEETS onglet={tab} lignes_source={len(incoming)} '
