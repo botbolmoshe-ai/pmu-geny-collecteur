@@ -1158,6 +1158,10 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
                     continue
                 value=sheet_value(name,val)
                 before=old.get(name,'')
+                if (tab == SHEET_TABS[1] and item.get('cle_sortie_pmu')
+                        and item.get('statut_verification') == 'PMU confirmé'
+                        and name in ('chrono', 'ferrure') and before not in ('', None)):
+                    continue  # Un complément PMU ne remplace jamais une valeur historique renseignée.
                 if tab == SHEET_TABS[1] and (
                         (name in FIELDS + PROVENANCE and before not in ('', None))
                         or (name == 'source_url' and est_url(before))):

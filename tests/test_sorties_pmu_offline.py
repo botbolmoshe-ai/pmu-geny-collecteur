@@ -72,6 +72,60 @@ class SortiesPMU(unittest.TestCase):
         self.assertEqual({r['discipline'] for r in projection.values()}, {'Monté'})
         self.assertEqual(projection[f'PMU|{self.race}|PMU-2']['identifiant_cheval'], 'PMU:PMU-2')
 
+    def test_pmu_enrichit_sortie_et_rejeu_sur_meme_cle(self):
+        item = self.raw['participants'][0]
+        self.course.update(allocation_eur=54000, parametres_pmu={
+            'typeDepart': 'AUTOSTART', 'parcours': 'GRANDE PISTE',
+            'corde': 'CORDE_GAUCHE', 'conditions': 'Course D'})
+        self.w01()
+        item.update(driver='M. Dupont', deferre='DEFERRE_ANTERIEURS_POSTERIEURS',
+                    reductionKilometrique=72100, handicapDistance=2175)
+        self.w01(self.stamp.replace(hour=18))
+        key = f'PMU|{self.race}|PMU-1'
+        rows = projeter(self.cache, charger(self.cache))
+        row = rows[key]
+        self.assertEqual(len(rows), 5)
+        self.assertEqual(row['chrono'], "1'12''1")
+        self.assertEqual(row['chrono_geny_sec_km'], 72.1)
+        self.assertEqual(row['driver_geny'], 'M. Dupont')
+        self.assertEqual(row['ferrure'], 'D4')
+        self.assertEqual(row['depart_geny'], 'Auto')
+        self.assertEqual(row['piste_geny'], 'GP')
+        self.assertEqual(row['corde_geny'], 'G')
+        self.assertEqual(row['allocation_geny_eur'], 54000)
+        self.assertEqual(row['categorie_geny'], 'D')
+        self.assertNotIn('chrono', rows[f'PMU|{self.race}|PMU-6'])
+        self.assertEqual(row['statut_verification'], ATTENTE)
+        headers = list(row)
+        old = {**row, 'chrono': "1'12''2", 'driver_geny': 'Autre', 'ferrure': 'F'}
+        _, changes, adds = plan_sheet(headers, [old], {key: row}, SHEET_TABS[1])
+        self.assertEqual(adds, [])
+        self.assertFalse(any(headers[c-1] in ('chrono', 'ferrure', 'driver_geny') for _, c, _ in changes))
+
+    def test_complement_archive_identite_capture_et_prudence_chrono(self):
+        self.w01()
+        inc.ecrire(self.cache / 'sources_pmu' / f'programme_{self.day}.json', {
+            'programme': [{**self.course, 'allocation_eur': 60000,
+                           'parametres_pmu': {'typeDepart': 'VOLTE'}}]})
+        profile = {'date': self.day, 'course': self.course['code'],
+                   'source': 'PMU_API_PARTICIPANTS', 'capture_utc': self.course['depart'],
+                   'chevaux': {'1': {'id_pmu': 'PMU-1', 'nom': 'Test', 'statut_np': 'PARTANT',
+                                    'driver_jockey': 'M. Dupont', 'ferrure': 'DP'},
+                               '2': {'id_pmu': 'ERREUR', 'nom': 'Cheval 2',
+                                     'statut_np': 'PARTANT', 'driver_jockey': 'Autre'}}}
+        path = self.cache / 'partants_actuels' / f'{self.race}.json'
+        inc.ecrire(path, profile)
+        rows = projeter(self.cache, charger(self.cache))
+        row = rows[f'PMU|{self.race}|PMU-1']
+        self.assertEqual(row['driver_geny'], 'M. Dupont')
+        self.assertEqual(row['ferrure'], 'DP')
+        self.assertEqual(row['depart_geny'], 'Volté')
+        self.assertEqual(row['allocation_geny_eur'], 60000)
+        self.assertNotIn('chrono', row)
+        self.assertNotIn('driver_geny', rows[f'PMU|{self.race}|PMU-2'])
+        inc.ecrire(path, {**profile, 'capture_utc': self.stamp.replace(hour=19).isoformat()})
+        self.assertNotIn('driver_geny', projeter(self.cache, charger(self.cache))[f'PMU|{self.race}|PMU-1'])
+
     def test_publication_historique_avec_rapprochement_pendant_jalons(self):
         self.w01()
         courses, historique, resultats = SHEET_TABS

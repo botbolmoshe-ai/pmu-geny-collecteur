@@ -32,6 +32,82 @@ def identifiant_pmu(item):
     return str(ident).strip() if type(ident) in (str, int) else ''
 
 
+def champs_performance_pmu(course, profil, *, participant=None):
+    """Champs sportifs explicites du programme et du participant PMU.
+
+    Les noms de colonnes historiques *_geny sont conservés pour compatibilité ;
+    source_sortie_pmu reste la provenance lorsque Geny n'a pas confirmé.
+    """
+    from .departs_trot import mode_pmu
+    from .partants_actuels_v21 import ferrure_normalisee, profil_pmu_exclusif
+    from .selection_metier_v20_4 import normaliser
+    profil = profil_pmu_exclusif(profil)
+    params = course.get('parametres_pmu') or {}
+    fields = {}
+    if profil.get('driver_jockey'):
+        fields['driver_geny'] = profil['driver_jockey']
+    if ferrure := ferrure_normalisee(profil.get('ferrure')):
+        fields['ferrure'] = ferrure
+    mode, _ = mode_pmu(course)
+    if mode:
+        fields['depart_geny'] = 'Auto' if mode == 'Autostart' else 'Volté'
+    piste = normaliser(params.get('parcours'))
+    if piste in ('grande piste', 'petite piste', 'grande et petite piste'):
+        fields['piste_geny'] = {'grande piste': 'GP', 'petite piste': 'PP',
+                                'grande et petite piste': 'GPP'}[piste]
+    corde = normaliser(params.get('corde'))
+    if corde in ('gauche', 'droite', 'corde a gauche', 'corde a droite', 'corde gauche', 'corde droite'):
+        fields['corde_geny'] = 'G' if corde.endswith('gauche') else 'D'
+    allocation = course.get('allocation_eur')
+    if type(allocation) in (int, float) and allocation > 0:
+        fields['allocation_geny_eur'] = allocation
+    conditions_pmu = params.get('conditions')
+    if isinstance(conditions_pmu, str):
+        if groupe := re.search(r'\bGroupe (III|II|I)\b', conditions_pmu, re.I):
+            fields['groupe_geny'] = groupe.group(1).upper()
+        if categorie := re.search(r'\bCourse ([A-HR])\b', conditions_pmu, re.I):
+            fields['categorie_geny'] = categorie.group(1).upper()
+    # La réduction kilométrique PMU, lorsqu'elle est fournie en ms.
+    # Ne jamais confondre temps total de la course, record ou chrono du gagnant.
+    participant = participant or {}
+    raw = participant.get('reductionKilometrique')
+    # Si seule la durée totale est publiée, l'utiliser exclusivement avec la
+    # distance individuelle attestée (handicap inclus), jamais distance de base.
+    if raw is None:
+        temps = participant.get('tempsObtenu')
+        metres = participant.get('handicapDistance')
+        if type(temps) in (int, float) and type(metres) is int and 1000 <= metres <= 5000:
+            raw = temps * 1000 / metres
+    if type(raw) in (int, float) and 60000 <= raw <= 110000:
+        dixiemes = round(raw / 100)
+        fields['chrono_geny_sec_km'] = dixiemes / 10
+        fields['chrono'] = f"{dixiemes // 600}'{(dixiemes // 10) % 60:02d}''{dixiemes % 10}"
+    return fields
+
+
+def champs_archives_pmu(document, course, row, profil):
+    """Enrichissement sans réseau, strictement lié à la même course et au cheval."""
+    stamp = instant(row.get('verifie_utc') or document.get('verifie_utc'))
+    capture = instant(profil.get('capture_utc'))
+    course_ok = (course.get('date') == document.get('date')
+                 and course.get('code') == str(document.get('course', '')).split('_')[-1]
+                 and instant(course.get('depart')) == instant(document.get('depart'))
+                 and contexte_sortie(course) == contexte_sortie(document)
+                 and course.get('discipline') == document.get('discipline'))
+    cheval = profil.get('chevaux', {}).get(str(row.get('numero')), {})
+    if not (profil.get('course') == (course.get('code') if course_ok else str(document.get('course', '')).split('_')[-1])
+            and profil.get('date') == document.get('date')
+            and profil.get('source') == 'PMU_API_PARTICIPANTS'
+            and capture and stamp and capture <= stamp
+            and cheval.get('statut_np') == 'PARTANT'
+            and cheval.get('id_pmu') == row.get('id_pmu')
+            and nom_normalise(cheval.get('nom')) == nom_normalise(row.get('nom'))):
+        cheval = {}
+    # Les compléments tiers ne doivent pas être attribués à PMU.
+    return champs_performance_pmu(course if course_ok else {}, cheval)
+
+
+
 def enregistrer(cache, course, raw, rows, statuts, source, observe, *, liste_complete):
     from .auto_v18 import _num
     from .historiques_incrementaux import course_geny_connue
@@ -48,7 +124,9 @@ def enregistrer(cache, course, raw, rows, statuts, source, observe, *, liste_com
     index = IndexGeny(cache, lire_carrieres=False)
     contexte = course_geny_connue(cache, race, observation=observe)
     sorties = {row['cle']: row for row in previous.get('sorties', [])}
-    anciens = len(sorties)
+    modifies = 0
+    from .partants_actuels_v21 import extraire_partants
+    profils = extraire_partants({'participants': raw}, course=course)
     noms = Counter(nom_normalise(item.get('nom')) for item in raw
                    if statuts.get(str(_num(item, 'numPmu', 'num', 'numero', 'numeroPmu'))) != 'NON_PARTANT'
                    and item.get('incident') != 'NON_PARTANT')
@@ -67,7 +145,19 @@ def enregistrer(cache, course, raw, rows, statuts, source, observe, *, liste_com
             continue
         nom = item.get('nom') or ''
         cle = f'PMU|{race}|{pmu_id}'
-        if not nom_normalise(nom) or cle in sorties:
+        if not nom_normalise(nom):
+            continue
+        details = champs_performance_pmu(course, profils.get(numero, {}), participant=item)
+        if cle in sorties:
+            ancien = sorties[cle]
+            if nom_normalise(ancien.get('nom')) == nom_normalise(nom) and ancien.get('rang') == rang and ancien.get('statut') == (statut if rang is None else None):
+                avant = ancien.get('details_pmu') or {}
+                nouveau = {**details, **avant}
+                if nouveau != avant:
+                    ancien['details_pmu'] = nouveau
+                    # Horodatage séparé : les champs nouveaux n'existaient pas nécessairement à la première lecture.
+                    ancien['details_pmu_verifies_utc'] = observe.astimezone(timezone.utc).isoformat()
+                    modifies += 1
             continue
         age = _num(item, 'age', 'ageCheval', 'ageParticipant')
         annee = int(course['date'][:4]) - age if age and 2 <= age <= 30 else None
@@ -77,10 +167,17 @@ def enregistrer(cache, course, raw, rows, statuts, source, observe, *, liste_com
                         'nom': nom, 'methode_identite': methode, 'numero': numero,
                         'rang': rang, 'statut': statut if rang is None else None, 'incident_pmu': incident,
                         'distance_m': _num(item, 'handicapDistance') or course['distance_m'],
-                        'verifie_utc': observe.astimezone(timezone.utc).isoformat()}
-    if len(sorties) > anciens:
+                        'verifie_utc': observe.astimezone(timezone.utc).isoformat(),
+                        **({'details_pmu': details, 'details_pmu_verifies_utc': observe.astimezone(timezone.utc).isoformat()} if details else {})}
+        modifies += 1
+    if modifies:
         nombre_partants = (sum(s == 'PARTANT' for s in statuts.values()) if liste_complete
                            else previous.get('nombre_partants_effectifs'))
+        # TRACE_DIAGNOSTIC_PMU : distinguer champs absents de la réponse et conversion.
+        print(f'SORTIES_PMU_ENRICHIES course={race} lignes={modifies} '
+              f'chrono={sum(bool(r.get("details_pmu", {}).get("chrono")) for r in sorties.values())} '
+              f'reduction_brute={sum(item.get("reductionKilometrique") is not None for item in raw)} '
+              f'temps_brut={sum(item.get("tempsObtenu") is not None for item in raw)}', flush=True)
         ecrire(path, {'course': race, 'date': course['date'], 'hippodrome': course['hippodrome'],
                       'discipline': course['discipline'], 'depart': course['depart'],
                       'source': source, 'verifie_utc': previous.get('verifie_utc') or observe.astimezone(timezone.utc).isoformat(),
@@ -208,10 +305,22 @@ def confirmer_reprise_archivee(cache, cles):
 def charger(cache, courses=None):
     paths = (sorted((cache / SORTIES).glob('*.json')) if courses is None
              else (cache / SORTIES / f'{race}.json' for race in sorted(courses)))
+    from .echeances_production import inventaire_pmu
     index = None
+    programmes = {}
     for path in paths:
         doc = lire(path)
         sorties = doc.pop('sorties', [])
+        if not sorties:
+            continue
+        date, code = path.stem.split('_')
+        if date not in programmes:
+            programme = lire(cache / 'sources_pmu' / f'programme_{date}.json')
+            programmes[date] = {c['code']: c for c in
+                                [*programme.get('programme', []), *inventaire_pmu(programme)]
+                                if c.get('code')}
+        course = programmes[date].get(code, {})
+        profil = lire(cache / 'partants_actuels' / path.name)
         for sortie in sorties:
             if not sortie['id_geny']:
                 if index is None:
@@ -223,7 +332,9 @@ def charger(cache, courses=None):
                 geny, methode = index.resoudre(sortie['nom'], id_pmu=sortie['id_pmu'], nom_repris=True)
                 if methode == 'ID_PMU_VERIFIE':
                     sortie = {**sortie, 'id_geny': geny['id'], 'methode_identite': methode}
-            yield {**doc, **sortie}
+            details = champs_archives_pmu(doc, course, sortie, profil)
+            details.update(sortie.get('details_pmu') or {})
+            yield {**doc, **sortie, 'details_pmu': details}
 
 
 # Certificat produit uniquement après relecture de l'onglet Historique chevaux.
@@ -565,12 +676,12 @@ def projeter(cache, sorties, geny=None):
         elif len(proches) == 1 and motif:
             historique.pop(next(iter(proches)), None)
         confirme = preuve and not motif
-        row = {}
+        row = dict(sortie.get('details_pmu') or {})
         if confirme:
             perf = preuve['performances'][0]
-            row = {field: perf[field] for field in
+            row.update({field: perf[field] for field in
                    ('chrono', 'ferrure', 'texte_source', 'hippodrome', 'discipline', 'distance_m', 'classement', *FIELDS)
-                   if field in perf}
+                   if perf.get(field) not in ('', None)})
             if preuve.get('distance_base_pmu'):
                 row.pop('distance_m', None)
             row.update(structurer(row.get('texte_source')))
