@@ -23,7 +23,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C2": {
@@ -48,7 +48,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C3": {
@@ -73,7 +73,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C4": {
@@ -98,7 +98,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C5": {
@@ -123,7 +123,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C6": {
@@ -148,7 +148,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C7": {
@@ -173,7 +173,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C8": {
@@ -198,7 +198,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     }
   },
@@ -234,7 +234,7 @@
   ],
   "diagnostic_pmu": {
     "date": "2026-12-25",
-    "horodatage_utc": "2026-12-25T08:48:35.915928+00:00",
+    "horodatage_utc": "2026-12-25T09:01:25.684109+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/25122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 8,
@@ -692,7 +692,8 @@
           "conditions": "PRIX DU GARD Course 2 Course D Départ à l'Autostart 59.000. - Attelé. - 2.100 mètres (G. P.) 26.550, 14.750, 8.260, 4.720, 2.950, 1.180, 590. Pour 8, 9 et 10 ans, n'ayant pas gagné 201.000.",
           "conditionSexe": "TOUS_CHEVAUX",
           "categorieParticularite": "AUTOSTART",
-          "montantPrix": 59000
+          "montantPrix": 59000,
+          "corde": "CORDE_GAUCHE"
         }
       },
       {
@@ -778,7 +779,8 @@
           "conditions": "PRIX DE CONCARNEAU Course 3 Course F Départ à l'Autostart 36.000. - Attelé, mâles. - 2.100 mètres (G. P.) 16.200, 9.000, 5.040, 2.880, 1.800, 720, 360. Pour chevaux entiers et hongres de 6 ans, n'ayant pas gagné 89.000.",
           "conditionSexe": "MALES_ET_HONGRES",
           "categorieParticularite": "AUTOSTART",
-          "montantPrix": 36000
+          "montantPrix": 36000,
+          "corde": "CORDE_GAUCHE"
         }
       },
       {
@@ -987,7 +989,8 @@
           "conditions": "PRIX DU GARD Course 2 Course D Départ à l'Autostart 59.000. - Attelé. - 2.100 mètres (G. P.) 26.550, 14.750, 8.260, 4.720, 2.950, 1.180, 590. Pour 8, 9 et 10 ans, n'ayant pas gagné 201.000.",
           "conditionSexe": "TOUS_CHEVAUX",
           "categorieParticularite": "AUTOSTART",
-          "montantPrix": 59000
+          "montantPrix": 59000,
+          "corde": "CORDE_GAUCHE"
         },
         "top3_attendu": true
       },
@@ -1073,7 +1076,8 @@
           "conditions": "PRIX DE CONCARNEAU Course 3 Course F Départ à l'Autostart 36.000. - Attelé, mâles. - 2.100 mètres (G. P.) 16.200, 9.000, 5.040, 2.880, 1.800, 720, 360. Pour chevaux entiers et hongres de 6 ans, n'ayant pas gagné 89.000.",
           "conditionSexe": "MALES_ET_HONGRES",
           "categorieParticularite": "AUTOSTART",
-          "montantPrix": 36000
+          "montantPrix": 36000,
+          "corde": "CORDE_GAUCHE"
         },
         "top3_attendu": true
       }
@@ -1090,5 +1094,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-25T08:48:35.915928+00:00"
+  "dernier_controle_pmu": "2026-12-25T09:01:25.684109+00:00"
 }
