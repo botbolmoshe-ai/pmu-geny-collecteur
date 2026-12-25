@@ -415,21 +415,9 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
             return
         if not eligible(c, fin):
             continue
-        valeurs = avis_geny.extraire_fiche_structuree(
+        valeurs, structure = avis_geny.extraire_engagement(
             html, identifiant=fiche['id'], course_id=fiche['course'], jour=jour,
-            hippodrome=c['hippodrome'], numero=numero, nom=p['nom'])
-        structure = valeurs is not None
-        contexte = dict(jour=jour, code=c['code'], hippodrome=c['hippodrome'],
-                        numero=numero, nom=p['nom'])
-        if structure:
-            valeurs = avis_geny.completer_cartouche(html, valeurs, **contexte)
-        else:
-            # La route nominative a déjà été établie par le répertoire.
-            # Comme la collecte historique, autoriser le cartouche du même
-            # document uniquement si date, course, piste et cheval concordent.
-            cartouche = avis_geny.extraire(html, **contexte)
-            if cartouche:
-                valeurs = cartouche
+            code=c['code'], hippodrome=c['hippodrome'], numero=numero, nom=p['nom'])
         ajoute = False
         if valeurs is not None:
             ajoute = avis_geny.enregistrer(cache, engagement, numero, p, valeurs, url, fin, structure=structure)

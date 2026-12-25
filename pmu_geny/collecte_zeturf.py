@@ -100,19 +100,31 @@ def extraire(html, course, url, observation, *, diagnostic=None):
     # distincts des actualités horodatées et du commentaire générique de chance.
     tableau = {}
     contradictoires = set()
-    for ligne in soup.select('table.table-runners tbody tr'):
+    lignes = soup.select('table.table-runners tbody tr')
+    # TRACE_DIAGNOSTIC_ZETURF : compteurs de la lecture existante, aucun HTML stocké.
+    compteurs = dict(liens_partants=len(noms), lignes_tableau=len(lignes),
+                     cellules_avis=0, identite_non_concordante=0, avis_vides=0,
+                     avis_generiques=0, avis_contradictoires=0)
+    for ligne in lignes:
         numero_tag = ligne.select_one('td.numero')
         lien = ligne.select_one('td.cheval a.horse-name[data-popup-name][href]')
         avis = ligne.select_one('td.info > span.score-ia-hidden')
+        if avis:
+            compteurs['cellules_avis'] += 1
         if not (numero_tag and lien and avis):
             continue
         numero = numero_tag.get_text(strip=True)
         nom = noms.get(numero)
         if (not nom or lien['href'] != f'{chemin}/{numero}/infos'
                 or nom_normalise(lien['data-popup-name'].removeprefix('Fiche Partant : ')) != nom_normalise(nom)):
+            compteurs['identite_non_concordante'] += 1
             continue
         texte = avis.get_text(' ', strip=True)
-        if not norm(texte) or GENERIQUE.fullmatch(norm(texte)):
+        if not norm(texte):
+            compteurs['avis_vides'] += 1
+            continue
+        if GENERIQUE.fullmatch(norm(texte)):
+            compteurs['avis_generiques'] += 1
             continue
         if numero in tableau and norm(tableau[numero]) != norm(texte):
             contradictoires.add(numero)
@@ -164,6 +176,12 @@ def extraire(html, course, url, observation, *, diagnostic=None):
         if (nom and lien['href'] == f'{chemin}/{numero}/infos' and norm(texte)
                 and not GENERIQUE.fullmatch(norm(texte))):
             chevaux.setdefault(numero, {'nom': nom})['bruit_ecurie'] = texte
+    if diagnostic is not None:
+        compteurs.update(avis_contradictoires=len(contradictoires),
+                         commentaires_tableau=len(tableau.keys() - contradictoires),
+                         commentaires=sum('commentaire' in c for c in chevaux.values()),
+                         bruits_ecurie=sum('bruit_ecurie' in c for c in chevaux.values()))
+        diagnostic.update(compteurs)
     return ('AVIS_RECUS' if chevaux else 'AUCUN_AVIS'), chevaux
 
 
@@ -214,7 +232,11 @@ def collecter(cache, course, clock, *, publier, lire_page=telecharger):
 
     courses[engagement] = {'tentative_utc': now.isoformat(), 'statut': statut}
     if diagnostic:
-        courses[engagement]['diagnostic_concordance'] = diagnostic
+        if 'champs_en_ecart' in diagnostic:
+            courses[engagement]['diagnostic_concordance'] = diagnostic
+        else:
+            courses[engagement]['diagnostic_lecture'] = diagnostic
+        print('ZETURF_LECTURE', engagement, statut, diagnostic, flush=True)
     if not publier:
         comptes = {champ: sum(champ in cheval for cheval in chevaux.values())
                    for champ in ('commentaire', 'bruit_ecurie')}
