@@ -24,6 +24,8 @@ ANTICIPATION = {s: Path(f'orchestration/avis_j1_{s}.json') for s in ('geny', 'ze
 REPRISE_J1_HEURE_PARIS = 18
 FENETRES_AVIS = (('H3', PHASES['H3']), ('H4', PHASES['H4']), ('H10', timedelta(hours=10)))
 PASSAGES_JOUR = {s: Path(f'orchestration/avis_jour_{s}.json') for s in ANTICIPATION}
+QUOTA_GENY = 10
+QUOTA_ZETURF = 10
 
 
 def fenetre_avis(cache, now):
@@ -68,16 +70,35 @@ def source_en_pause(cache, source, now):
     return pause > now
 
 
+def zeturf_non_visitees(cache, courses, debut):
+    """Reprendre uniquement une rotation ZEturf partielle attestée."""
+    debut = instant(debut)
+    if debut is None:
+        return []
+    etat = lire(cache / collecte_zeturf.ETAT).get('courses', {})
+    def visitee(c):
+        tentative = instant(etat.get(f"{c['date']}_{c['code']}", {}).get('tentative_utc'))
+        return tentative is not None and tentative >= debut
+    # Sans preuve de passage réel, ne pas multiplier les déclenchements.
+    return [c for c in courses if not visitee(c)] if any(map(visitee, courses)) else []
+
+
 def preparation_jour(cache, source, now):
-    """Un passage ordinaire maximum par phase et source, jamais en pause."""
+    """Un passage par phase, sauf reprise des courses ZEturf non visitées."""
     phase, courses = fenetre_avis(cache, now)
     if not courses:
         return None, [], {}
     jour = courses[0]['date']
     recu = lire(cache / PASSAGES_JOUR[source])
     passages = dict(recu.get('passages', {})) if recu.get('date_cible') == jour else {}
-    if phase in passages or source_en_pause(cache, source, now):
+    if source_en_pause(cache, source, now):
         return None, [], {}
+    if phase in passages:
+        if source != 'zeturf':
+            return None, [], {}
+        courses = zeturf_non_visitees(cache, courses, passages[phase])
+        if not courses:
+            return None, [], {}
     manquants = [c for c in courses if profil_preparation_disponible(cache, jour, c, now)
                  and commentaire_incomplet(cache, source, c, instant(c['depart']), now)]
     return phase, manquants, passages
@@ -130,21 +151,22 @@ def preparation_j1(cache, source, now):
     soir = soiree_apres_courses(cache, now)
     if not jour_confirme_sans_course(cache, now) and not soir:
         return []
-    if soir and source_en_pause(cache, source, now):
+    if source_en_pause(cache, source, now):
         return []
     locale = now.astimezone(PARIS)
     demain = locale.date() + timedelta(days=1)
     date = demain.isoformat()
     recu = lire(cache / ANTICIPATION[source])
     reprise = recu.get('date_cible') == date
+    continuation_zeturf = False
     if reprise:
         premier = instant(recu.get('controle_utc'))
         if (recu.get('reprise_soir_utc') or locale.hour < REPRISE_J1_HEURE_PARIS
                 or not premier or premier >= now or premier.astimezone(PARIS).date() != locale.date()
                 or premier.astimezone(PARIS).hour >= REPRISE_J1_HEURE_PARIS):
-            return []
-        if source_en_pause(cache, source, now):
-            return []
+            if source != 'zeturf' or not premier or premier >= now:
+                return []
+            continuation_zeturf = True
     doc = lire(cache / 'sources_pmu' / f'programme_{date}.json')
     stamp = instant(doc.get('date_controle_utc'))
     if not stamp or stamp > now:
@@ -159,6 +181,15 @@ def preparation_j1(cache, source, now):
                 and profil_preparation_disponible(cache, date, c, now)
                 and (not (reprise or soir) or commentaire_incomplet(cache, source, c, depart, now))):
             valides.append({**c, 'reprise_avis_j1': True} if reprise else c)
+    if continuation_zeturf:
+        # Le reçu reste celui de la rotation en cours, non celui du prochain lot.
+        debut = recu.get('reprise_soir_utc') or recu.get('controle_utc')
+        # La preuve de visite doit aussi inclure les courses devenues complètes.
+        rotation = [c for c in selection_predictive(doc).values()
+                    if c.get('date') == date and c.get('code') in
+                    (recu.get('courses_reprise_soir') or recu.get('courses_a_verifier') or [])]
+        a_visiter = {c['code'] for c in zeturf_non_visitees(cache, rotation, debut)}
+        valides = [{**c, 'continuation_avis_j1': True} for c in valides if c['code'] in a_visiter]
     return sorted(valides, key=lambda c: instant(c['depart']))
 
 
@@ -194,7 +225,7 @@ def ordre_individuel_equilibre(candidats, effectifs, lus, connus):
 
 
 def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, individuel_only=False):
-    # Une seule lecture du répertoire, puis au plus huit fiches avant départ.
+    # Une seule lecture du répertoire, puis au plus QUOTA_GENY fiches avant départ.
     path = cache / ETAT
     state = lire(path)
     def eligible(course, at):
@@ -359,7 +390,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
     collectives = sorted(ordre, key=lambda x: (
         bool(collectifs.get(x[4])), collectifs.get(x[4], ''), x[1], x[2]))
     for _, _, _, _, engagement, _, _, fiche, c, _ in ([] if individuel_only else collectives):
-        if requetes >= (8 if collectif_seul else 4):
+        if requetes >= (QUOTA_GENY if collectif_seul else 4):
             break
         groupe = groupes[engagement]
         course_id = str(fiche['course'])
@@ -412,7 +443,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
     ordre_fiches = (ordre_individuel_equilibre(ordre, effectifs, lus, connus) if individuel_only
                      else sorted(ordre, key=lambda x: avis_geny.COLONNES[1] in connus[x[3]]))
     for _, _, _, key, engagement, numero, p, fiche, c, route in ordre_fiches:
-        if requetes >= 8:
+        if requetes >= QUOTA_GENY:
             break
         if key in complets:
             continue
@@ -459,7 +490,7 @@ def zeturf(cache, courses, clock, publier, sleep=time.sleep):
 
     total = 0
     for course in sorted(courses, key=priorite):
-        if total >= 6:
+        if total >= QUOTA_ZETURF:
             break
         if total:
             sleep(5)
@@ -504,7 +535,10 @@ def main():
     if anticipation:
         receipt = ANTICIPATION[source]
         codes = [c['code'] for c in courses]
-        if courses[0].get('reprise_avis_j1'):
+        if courses[0].get('continuation_avis_j1'):
+            recu = lire(cache / receipt)
+            etiquette = 'AVIS_ANTICIPES_J1_CONTINUATION'
+        elif courses[0].get('reprise_avis_j1'):
             recu = lire(cache / receipt)
             recu.update(reprise_soir_utc=maintenant.isoformat(), courses_reprise_soir=codes)
             etiquette = 'AVIS_ANTICIPES_J1_REPRISE_SOIR'
@@ -517,7 +551,7 @@ def main():
         print(etiquette, source, courses[0]['date'], len(courses), flush=True)
     else:
         receipt = PASSAGES_JOUR[source]
-        passages[phase] = maintenant.isoformat()
+        passages.setdefault(phase, maintenant.isoformat())
         sauver(cache / receipt, {'date_cible': courses[0]['date'], 'passages': passages})
         chemins = (*chemins, receipt)
         print('AVIS_PHASE_JOUR', source, phase, len(courses), flush=True)

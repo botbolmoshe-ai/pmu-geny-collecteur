@@ -76,12 +76,12 @@ class BoucleIndividuelle(unittest.TestCase):
     def test_budget_et_neuf_courses(self):
         ancien=self.simuler(False)
         nouveau=self.simuler(True)
-        self.assertEqual(ancien[1],[8]*5)
-        self.assertEqual(nouveau[1],[8]*5)
-        self.assertEqual(sum(ancien[2].values()),16)
-        self.assertEqual(sum(nouveau[2].values()),40)
+        self.assertEqual(ancien[1],[10,10,9,10,10])
+        self.assertEqual(nouveau[1],[10]*5)
+        self.assertEqual(sum(ancien[2].values()),24)
+        self.assertEqual(sum(nouveau[2].values()),50)
         self.assertEqual(len(nouveau[2]),9)
-        self.assertEqual(len(set(nouveau[0])),40)
+        self.assertEqual(len(set(nouveau[0])),50)
         self.assertTrue(all(x.startswith('cheval/') for x in nouveau[0]))
 
     def test_traces_par_etape_sans_modifier_le_nombre_de_lectures(self):
