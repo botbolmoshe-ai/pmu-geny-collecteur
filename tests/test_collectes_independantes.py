@@ -195,7 +195,7 @@ class Collectes(unittest.TestCase):
              patch.object(avis.avis_geny, 'extraire_fiche_structuree', return_value={}):
             avis.geny(self.cache, courses, lambda: self.now, client, sleep=Mock())
         routes = [call.args[0] for call in client.call_args_list]
-        self.assertEqual(len(routes), 8)
+        self.assertEqual(len(routes), 10)
         self.assertTrue(all(route.startswith('course/') for route in routes[:4]))
         self.assertTrue(all(route.startswith('cheval/') for route in routes[4:]))
         self.assertNotIn('cheval/12345-exemple/course/45678', routes)
@@ -353,8 +353,8 @@ class Collectes(unittest.TestCase):
 
     def test_zeturf_borne_sans_reprise_geny(self):
         with patch.object(avis.collecte_zeturf, 'collecter', return_value='OK') as lire_page:
-            avis.zeturf(self.cache, [self.course]*9, lambda: self.now, False, sleep=Mock())
-            self.assertEqual(lire_page.call_count, 6)
+            avis.zeturf(self.cache, [self.course]*12, lambda: self.now, False, sleep=Mock())
+            self.assertEqual(lire_page.call_count, 10)
         self.assertFalse((self.cache/avis.ETAT).exists())
 
     def test_zeturf_rejeu_neuf_courses_six_deja_lues(self):
@@ -371,8 +371,8 @@ class Collectes(unittest.TestCase):
             sommeils = Mock()
             avis.zeturf(self.cache, courses, lambda: self.now, True, sleep=sommeils)
         self.assertEqual([x.args[1]['code'] for x in lire_page.call_args_list],
-                         ['R1C7', 'R1C8', 'R1C9', 'R1C5', 'R1C6', 'R1C1'])
-        self.assertEqual(sommeils.call_count, 5)
+                         ['R1C7', 'R1C8', 'R1C9', 'R1C5', 'R1C6', 'R1C1', 'R1C2', 'R1C3', 'R1C4'])
+        self.assertEqual(sommeils.call_count, 8)
 
     def test_zeturf_rotation_courses_avec_bruit_ancien_et_avis_vides_recents(self):
         # 24 décembre : C8/C9 n'avaient que des bruits de la veille.
@@ -388,7 +388,7 @@ class Collectes(unittest.TestCase):
             avis.zeturf(self.cache, courses, lambda: self.now, True, sleep=Mock())
         ordre = [x.args[1]['code'] for x in lire_page.call_args_list]
         self.assertEqual(ordre[:2], ['R1C8', 'R1C9'])
-        self.assertEqual(len(ordre), 6)
+        self.assertEqual(len(ordre), 8)
 
     def test_zeturf_priorite_ne_rouvre_pas_un_h2_et_respecte_le_refus(self):
         courses = [dict(self.course, code=f'R1C{n}') for n in (1, 2, 3)]
