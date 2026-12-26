@@ -174,8 +174,8 @@ def route_collective(course, ident):
     return ''
 
 
-def ordre_individuel_equilibre(candidats, effectifs, couverts, connus):
-    """Répartir le budget entre courses sans appel, au prorata du besoin."""
+def ordre_individuel_equilibre(candidats, effectifs, lus, connus):
+    """Répartir les lectures entre courses, même si les précédentes étaient sans texte."""
     from collections import deque
     groupes = defaultdict(deque)
     for x in sorted(candidats, key=lambda x: (avis_geny.COLONNES[1] in connus[x[3]], x)):
@@ -184,7 +184,7 @@ def ordre_individuel_equilibre(candidats, effectifs, couverts, connus):
     while groupes:
         def cle(engagement):
             premier = groupes[engagement][0]
-            proportion = (couverts.get(engagement, 0) + rangs[engagement]) / max(1, effectifs.get(engagement, 1))
+            proportion = (lus.get(engagement, 0) + rangs[engagement]) / max(1, effectifs.get(engagement, 1))
             return (premier[1], avis_geny.COLONNES[1] in connus[premier[3]], proportion, premier[2], engagement)
         engagement = min(groupes, key=cle)
         yield groupes[engagement].popleft()
@@ -218,7 +218,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
     essais = state['essais']
     collectifs = state.setdefault('collectifs', {})
     connus = {}
-    effectifs, couverts = {}, defaultdict(int)
+    effectifs, couverts, lus = {}, defaultdict(int), defaultdict(int)
     routes_indisponibles = state.setdefault('routes_collectives_indisponibles', {})
 
     def lire_page(route, *, collective=False):
@@ -304,6 +304,10 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
                 continue
             key = engagement + '_' + numero
             precedent = essais.get(key, {})
+            # Les réponses sans commentaire consomment aussi une lecture.
+            # Sans les compter, les premières courses monopolisent chaque reprise.
+            if individuel_only and precedent:
+                lus[engagement] += 1
             if (not reprise_j1 and precedent.get('termine')) or (instant(precedent.get('reprise')) or now) > now:
                 ecarts['termine' if precedent.get('termine') else 'reprise_differee'] += 1
                 if individuel_only and precedent.get('termine'):
@@ -312,6 +316,8 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
             connus[key] = set(avis_geny.champs_sheet(cache, engagement, numero, p, depart, now))
             if individuel_only and avis_geny.COLONNES[1] in connus[key]:
                 couverts[engagement] += 1
+                if not precedent:
+                    lus[engagement] += 1
             if all(champ in connus[key] for champ in avis_geny.COLONNES):
                 ecarts['deja_complet'] += 1
                 continue
@@ -329,7 +335,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
         print('AVIS_GENY_REPERTOIRE', origine_index, jour,
               'courses', len(courses), 'partants', sum(effectifs.values()),
               'candidats', len(candidats), 'deja_couverts', sum(couverts.values()),
-              'ecarts', dict(sorted(ecarts.items())), flush=True)
+              'ecarts', dict(sorted(ecarts.items())), 'lectures_anterieures', dict(sorted(lus.items())), flush=True)
     # Tenter une page de course à la place de plusieurs fiches, dans le même
     # budget et sans changer de client ni relancer après un refus.
     groupes = defaultdict(list)
@@ -403,7 +409,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
     if collectif_seul:
         return
     # Les partants sans commentaire d'abord ; ne pas relire un duo statut + commentaire complet.
-    ordre_fiches = (ordre_individuel_equilibre(ordre, effectifs, couverts, connus) if individuel_only
+    ordre_fiches = (ordre_individuel_equilibre(ordre, effectifs, lus, connus) if individuel_only
                      else sorted(ordre, key=lambda x: avis_geny.COLONNES[1] in connus[x[3]]))
     for _, _, _, key, engagement, numero, p, fiche, c, route in ordre_fiches:
         if requetes >= 8:
