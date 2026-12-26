@@ -1,10 +1,10 @@
 {
   "date": "2026-12-27",
   "course": "R1C9",
-  "calcul_utc": "2026-12-25T18:48:18.683458+00:00",
+  "calcul_utc": "2026-12-26T05:02:45.596051+00:00",
   "depart": "2026-12-27T18:10:00+01:00",
-  "donnees_observees_utc": "2026-12-25T18:48:13.145912+00:00",
-  "avis_observes_utc": "2026-12-25T18:48:13.527278+00:00",
+  "donnees_observees_utc": "2026-12-26T05:02:41.290447+00:00",
+  "avis_observes_utc": "2026-12-26T05:02:41.402556+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -142,8 +142,8 @@
     "forme_ferrure_neutre": 8,
     "forme_ferrure_moderee": 8,
     "forme_ferrure_actuelle": 8,
-    "chrono_comparable_mediane_sec_km": 4,
-    "chrono_comparable_nb_sorties": 4,
+    "chrono_comparable_mediane_sec_km": 5,
+    "chrono_comparable_nb_sorties": 5,
     "tandem_podium_lisse": 2,
     "tandem_courses": 2,
     "avis_pmu_structure": 0,
@@ -173,10 +173,10 @@
     "confrontations_gagnees_pct": 0,
     "avis_pmu_editorial_top3": 10,
     "avis_pmu_score_texte": 6,
-    "avis_geny_favori": 0,
-    "avis_geny_opposant": 0,
-    "avis_geny_outsider": 0,
-    "avis_geny_delaisse": 0,
+    "avis_geny_favori": 3,
+    "avis_geny_opposant": 3,
+    "avis_geny_outsider": 3,
+    "avis_geny_delaisse": 3,
     "avis_geny_aptitude_parcours": 0,
     "avis_geny_risque_faute": 0,
     "avis_geny_preparation": 0,
@@ -203,7 +203,7 @@
       }
     },
     "Geny": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 3,
       "observations_apprentissage": {
         "avis_geny_favori": 1082,
         "avis_geny_opposant": 1082,
@@ -476,9 +476,11 @@
         "parcours_podiums_pct": 0.0,
         "chrono_record_sec_km": 74.1,
         "chrono_record_nb_sorties": 6,
-        "chrono_record_age_jours": 32,
+        "chrono_record_age_jours": 33,
         "chrono_parcours_recent_sec_km": 74.1,
-        "chrono_parcours_recent_nb_sorties": 1
+        "chrono_parcours_recent_nb_sorties": 1,
+        "chrono_ecart_mediane_lot_sec_km": 0.1,
+        "chrono_record_couverture_lot": 0.6
       }
     },
     {
@@ -688,7 +690,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2842275-marianne",
-      "historique_extrait_utc": "2026-12-04T14:16:46.816320+00:00",
+      "historique_extrait_utc": "2026-12-25T19:54:06.848342+00:00",
       "intervenants_pmu": {
         "driver_score": "MMECLVERVA",
         "entraineur_score": "PYVERVA"
@@ -740,9 +742,9 @@
         "forme_pmu_discipline": 3.6702,
         "recul_depart_m": 0,
         "forme_ferrure_neutre": 2.5165,
-        "ferrures_historiques_comparees": 2,
-        "forme_ferrure_moderee": 2.5286,
-        "forme_ferrure_actuelle": 2.5382,
+        "ferrures_historiques_comparees": 3,
+        "forme_ferrure_moderee": 2.5277,
+        "forme_ferrure_actuelle": 2.5363,
         "disqualifications_120j_documentees": 0,
         "aptitude_hippodrome_normalisee": 1.0,
         "groupe_pmu_1": 0,
@@ -764,9 +766,20 @@
         "rang_gains_lot": 6,
         "avis_pmu_editorial_top3": 0,
         "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
-        "parcours_podiums_pct": 1.0
+        "parcours_podiums_pct": 1.0,
+        "chrono_record_sec_km": 74.1,
+        "chrono_record_nb_sorties": 1,
+        "chrono_record_age_jours": 22,
+        "chrono_parcours_recent_sec_km": 74.1,
+        "chrono_parcours_recent_nb_sorties": 1,
+        "chrono_ecart_mediane_lot_sec_km": 0.1,
+        "chrono_record_couverture_lot": 0.6
       }
     },
     {
@@ -791,7 +804,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2846706-melody-ludoise",
-      "historique_extrait_utc": "2026-12-04T14:13:18.450676+00:00",
+      "historique_extrait_utc": "2026-12-25T19:54:31.342031+00:00",
       "intervenants_pmu": {
         "driver_score": "BROCHARD",
         "entraineur_score": "SBOURLIER"
@@ -842,15 +855,15 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 2.1707,
         "recul_depart_m": 0,
-        "chrono_comparable_mediane_sec_km": 75.4,
-        "chrono_comparable_nb_sorties": 2,
+        "chrono_comparable_mediane_sec_km": 75.2,
+        "chrono_comparable_nb_sorties": 3,
         "geny_forme_parcours": 2.0,
         "geny_chrono_parcours": 75.4,
         "geny_forme_niveau": 1.5,
-        "forme_ferrure_neutre": 2.5097,
-        "ferrures_historiques_comparees": 7,
-        "forme_ferrure_moderee": 2.4897,
-        "forme_ferrure_actuelle": 2.4793,
+        "forme_ferrure_neutre": 2.5259,
+        "ferrures_historiques_comparees": 8,
+        "forme_ferrure_moderee": 2.5259,
+        "forme_ferrure_actuelle": 2.5259,
         "disqualifications_120j_documentees": 0,
         "aptitude_hippodrome_normalisee": 0.6666666666666666,
         "groupe_pmu_1": 0,
@@ -872,9 +885,20 @@
         "rang_gains_lot": 5,
         "avis_pmu_editorial_top3": 1,
         "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
         "parcours_sorties": 3,
         "parcours_victoires_pct": 0.0,
-        "parcours_podiums_pct": 0.6666666666666666
+        "parcours_podiums_pct": 0.6666666666666666,
+        "chrono_record_sec_km": 73.8,
+        "chrono_record_nb_sorties": 3,
+        "chrono_record_age_jours": 22,
+        "chrono_parcours_recent_sec_km": 75.2,
+        "chrono_parcours_recent_nb_sorties": 3,
+        "chrono_ecart_mediane_lot_sec_km": -0.2,
+        "chrono_record_couverture_lot": 0.6
       }
     },
     {
@@ -979,9 +1003,11 @@
         "parcours_podiums_pct": 0.25,
         "chrono_record_sec_km": 75.9,
         "chrono_record_nb_sorties": 2,
-        "chrono_record_age_jours": 348,
-        "chrono_parcours_recent_sec_km": 76.1,
-        "chrono_parcours_recent_nb_sorties": 2
+        "chrono_record_age_jours": 349,
+        "chrono_parcours_recent_sec_km": 75.9,
+        "chrono_parcours_recent_nb_sorties": 1,
+        "chrono_ecart_mediane_lot_sec_km": 1.9,
+        "chrono_record_couverture_lot": 0.6
       }
     },
     {
@@ -1006,7 +1032,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2858551-miss-de-baille",
-      "historique_extrait_utc": "2026-12-04T14:12:09.451864+00:00",
+      "historique_extrait_utc": "2026-12-25T19:54:55.457123+00:00",
       "intervenants_pmu": {
         "driver_score": "MMOTTIER",
         "entraineur_score": "MMOTTIER"
@@ -1057,13 +1083,15 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 2.4737,
         "recul_depart_m": 0,
+        "chrono_comparable_mediane_sec_km": 74.1,
+        "chrono_comparable_nb_sorties": 2,
         "geny_forme_parcours": 0.0,
         "geny_forme_tandem": 0.0,
         "geny_forme_niveau": 0.0,
         "forme_ferrure_neutre": 2.2197,
-        "ferrures_historiques_comparees": 9,
-        "forme_ferrure_moderee": 2.2373,
-        "forme_ferrure_actuelle": 2.264,
+        "ferrures_historiques_comparees": 10,
+        "forme_ferrure_moderee": 2.2849,
+        "forme_ferrure_actuelle": 2.3363,
         "disqualifications_120j_documentees": 2,
         "aptitude_hippodrome_normalisee": 0.3333333333333333,
         "groupe_pmu_1": 0,
@@ -1085,6 +1113,10 @@
         "rang_gains_lot": 3,
         "avis_pmu_editorial_top3": 1,
         "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 1,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
         "duo_sorties": 9,
         "duo_victoires_pct": 0.2222222222222222,
         "duo_podiums_pct": 0.2222222222222222,
@@ -1100,8 +1132,15 @@
         "tandem_c_parcours_podiums_pct": 0.25,
         "tandem_c_ecart_age_dernier_podium": 0,
         "tandem_c_podiums_age_proche_pct": 0.3076923076923077,
-        "tandem_c_forme_sorties_120j": 3,
-        "tandem_c_forme_podiums_120j": 0.3333333333333333
+        "tandem_c_forme_sorties_120j": 4,
+        "tandem_c_forme_podiums_120j": 0.5,
+        "chrono_record_sec_km": 73.7,
+        "chrono_record_nb_sorties": 2,
+        "chrono_record_age_jours": 22,
+        "chrono_parcours_recent_sec_km": 74.1,
+        "chrono_parcours_recent_nb_sorties": 2,
+        "chrono_ecart_mediane_lot_sec_km": -0.3,
+        "chrono_record_couverture_lot": 0.6
       }
     },
     {
@@ -1211,9 +1250,11 @@
         "parcours_podiums_pct": 0.3333333333333333,
         "chrono_record_sec_km": 73.9,
         "chrono_record_nb_sorties": 3,
-        "chrono_record_age_jours": 32,
+        "chrono_record_age_jours": 33,
         "chrono_parcours_recent_sec_km": 74.05,
-        "chrono_parcours_recent_nb_sorties": 2
+        "chrono_parcours_recent_nb_sorties": 2,
+        "chrono_ecart_mediane_lot_sec_km": -0.1,
+        "chrono_record_couverture_lot": 0.6
       }
     },
     {
@@ -1330,10 +1371,10 @@
   "schema_entrees_apprentissage": "pmu-podium-v35",
   "record_parcours_ml_service": {
     "version": "record-parcours-departage-v1",
-    "comparaison_disponible": false,
+    "comparaison_disponible": true,
     "effectif": 10,
-    "partants_documentes": 3,
-    "scores_modifies": 0,
+    "partants_documentes": 6,
+    "scores_modifies": 3,
     "bonus_max": 0.015
   },
   "top3": [
@@ -1341,19 +1382,23 @@
       "numero": 6,
       "nom": "MELODY LUDOISE",
       "cheval_id": "2846706",
-      "score_non_calibre": 0.91963
+      "score_non_calibre": 0.94892,
+      "score_ml_brut_non_calibre": 0.94692,
+      "ajustement_record_parcours": 0.002
+    },
+    {
+      "numero": 8,
+      "nom": "MISS DE BAILLE",
+      "cheval_id": "2858551",
+      "score_non_calibre": 0.93099,
+      "score_ml_brut_non_calibre": 0.92799,
+      "ajustement_record_parcours": 0.003
     },
     {
       "numero": 10,
       "nom": "MAMMA MIA DE LOU",
       "cheval_id": "2849313",
       "score_non_calibre": 0.89385
-    },
-    {
-      "numero": 8,
-      "nom": "MISS DE BAILLE",
-      "cheval_id": "2858551",
-      "score_non_calibre": 0.8722
     }
   ],
   "classement_complet": [
@@ -1361,7 +1406,17 @@
       "numero": 6,
       "nom": "MELODY LUDOISE",
       "cheval_id": "2846706",
-      "score_non_calibre": 0.91963
+      "score_non_calibre": 0.94892,
+      "score_ml_brut_non_calibre": 0.94692,
+      "ajustement_record_parcours": 0.002
+    },
+    {
+      "numero": 8,
+      "nom": "MISS DE BAILLE",
+      "cheval_id": "2858551",
+      "score_non_calibre": 0.93099,
+      "score_ml_brut_non_calibre": 0.92799,
+      "ajustement_record_parcours": 0.003
     },
     {
       "numero": 10,
@@ -1370,22 +1425,18 @@
       "score_non_calibre": 0.89385
     },
     {
-      "numero": 8,
-      "nom": "MISS DE BAILLE",
-      "cheval_id": "2858551",
-      "score_non_calibre": 0.8722
+      "numero": 9,
+      "nom": "MYGIRL DES FORGES",
+      "cheval_id": "2821496",
+      "score_non_calibre": 0.75589,
+      "score_ml_brut_non_calibre": 0.75489,
+      "ajustement_record_parcours": 0.001
     },
     {
       "numero": 5,
       "nom": "MARIANNE",
       "cheval_id": "2842275",
-      "score_non_calibre": 0.8355
-    },
-    {
-      "numero": 9,
-      "nom": "MYGIRL DES FORGES",
-      "cheval_id": "2821496",
-      "score_non_calibre": 0.75489
+      "score_non_calibre": 0.75069
     },
     {
       "numero": 4,
