@@ -23,6 +23,30 @@ CHAMPS_HISTORIQUE = frozenset({
 COURSE_KEY = re.compile(r'(\d{4}-\d{2}-\d{2})\|[^|]+\|(R\d+C\d+)')
 
 
+def correspondances_dai_enrichies(attendues, publiees):
+    """Relire une disqualification déjà publiée, malgré un champ source désormais vide."""
+    par_contexte = defaultdict(list)
+    for key in publiees:
+        par_contexte[key[:4]].append(key)
+    contextes_attendus = Counter(key[:4] for key in attendues)
+    reconnues = set()
+    for key in attendues - publiees:
+        contexte = key[:4]
+        candidates = par_contexte[contexte]
+        if (key[5] != 'DAI' or contextes_attendus[contexte] != 1
+                or len(candidates) != 1 or not key[3]):
+            continue
+        canonique = candidates[0]
+        if canonique[5] != key[5]:
+            continue
+        # Seules une distance ou un chrono absents dans la nouvelle capture
+        # peuvent être complétés par la ligne déjà relue, jamais une divergence.
+        if (all(not key[i] or key[i] == canonique[i] for i in (4, 6))
+                and any(not key[i] and canonique[i] for i in (4, 6))):
+            reconnues.add(key)
+    return reconnues
+
+
 class ReconciliationHistoriques:
     def __init__(self, cache, historique_publie, *, now=None):
         self.cache = cache
@@ -160,7 +184,9 @@ class ReconciliationHistoriques:
                 return ('HISTO_PARTIEL_GENY', len(keys), stamp.isoformat(),
                         f'{len(attendues)}/{total} signatures sportives distinctes dans la capture Geny. '
                         'Vérifier les variantes source avant toute nouvelle publication.')
-            relues = (attendues & keys) | self.correspondances_distance_pmu(ident, attendues, keys)
+            enrichies = correspondances_dai_enrichies(attendues, keys)
+            relues = ((attendues & keys) | enrichies
+                      | self.correspondances_distance_pmu(ident, attendues, keys))
             pmu = self.sorties_pmu_officielles.get(ident, ())
             # Comparer la date et les conditions sportives, sans exiger la même provenance.
             def contexte(key):
@@ -183,6 +209,8 @@ class ReconciliationHistoriques:
                              if jour not in dates_documentees and len(contextes) == 1}
                 total_documente = len(keys) + len(rapprochees) + len(additions)
                 suffixe = ''
+                if enrichies:
+                    suffixe += f' {len(enrichies)} disqualification(s) déjà publiée(s) avec champs enrichis.'
                 if rapprochees:
                     suffixe += f' {len(rapprochees)} sortie(s) rapprochée(s) via PMU.'
                 if additions:
