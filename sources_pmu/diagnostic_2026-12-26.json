@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "horodatage_utc": "2026-12-26T12:01:24.545693+00:00",
+  "horodatage_utc": "2026-12-26T12:36:07.021620+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/26122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 9,
@@ -463,9 +463,13 @@
       "date": "2026-12-26",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-26T13:23:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        4,
+        1,
+        3
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 36000,
@@ -492,7 +496,7 @@
       "date": "2026-12-26",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-26T13:58:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -751,16 +755,20 @@
       "date": "2026-12-26",
       "hippodrome": "HIPPODROME DE CHANTILLY",
       "depart": "2026-12-26T13:03:00+01:00",
-      "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        4,
+        7,
+        9
+      ]
     },
     {
       "code": "R3C4",
       "date": "2026-12-26",
       "hippodrome": "HIPPODROME DE CHANTILLY",
       "depart": "2026-12-26T13:40:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "JOKEYS_MONTENT_A_CHEVAL",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -1043,13 +1051,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE SAUTRON",
       "depart": "2026-12-26T13:23:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE",
       "nombre_declares": 12,
       "num_reunion": 1,
       "num_course": 1,
       "distance_m": 2175,
       "discipline": "TROT_MONTE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        4,
+        1,
+        3
+      ],
       "parametres_pmu": {
         "distance": 2175,
         "discipline": "MONTE",
@@ -1072,7 +1084,7 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DU MERLERAULT",
       "depart": "2026-12-26T13:58:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 12,
       "num_reunion": 1,
       "num_course": 2,
@@ -1296,5 +1308,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
