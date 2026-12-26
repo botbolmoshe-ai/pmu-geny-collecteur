@@ -22,7 +22,7 @@ DOSSIER = 'avis_geny'
 DOSSIER_RETROSPECTIF = 'rattrapage_avis_geny/observations'
 
 
-def extraire(html, *, jour, code, hippodrome, numero, nom):
+def extraire(html, *, jour, code, hippodrome, numero, nom, diagnostic=None):
     """Lire le cartouche de course et ignorer les avis hors contexte."""
     page = BeautifulSoup(html, 'html.parser')
     for titre in page.select('h1'):
@@ -30,16 +30,24 @@ def extraire(html, *, jour, code, hippodrome, numero, nom):
         if (entete and entete[1] == numero and nom_normalise(entete[2]) == nom_normalise(nom)):
             break
     else:
+        if diagnostic is not None:
+            diagnostic["entete_concordante"] = False
         return {}
 
+    if diagnostic is not None:
+        diagnostic["entete_concordante"] = True
     dates = {date.fromisoformat(jour).strftime(format_date) for format_date in ('%d/%m/%y', '%d/%m/%Y')}
     hip = hippodrome_geny(hippodrome)
     if not hip:
         return {}
     avis = set()
-    for texte in page.select('div[style*="-webkit-line-clamp"]'):
+    blocs = page.select('div[style*="-webkit-line-clamp"]')
+    if diagnostic is not None:
+        diagnostic.update(blocs_visibles=len(blocs), longueurs_concordantes=[])
+    for texte in blocs:
         texte_avis = texte.get_text(' ', strip=True)
-        if len(texte_avis) > 400:
+        trop_long = len(texte_avis) > 400
+        if trop_long and diagnostic is None:
             continue
         parents = texte.find_parents('div', limit=3)
         if len(parents) != 3:
@@ -55,7 +63,10 @@ def extraire(html, *, jour, code, hippodrome, numero, nom):
                        for enfant in element.parent.find_all('div', recursive=False)]
             if (any(re.sub(r'\s+', '', partie).upper() == code for partie in parties)
                     and any(hip == hippodrome_geny(partie) for partie in parties)):
-                avis.add((next(iter(etiquette)), texte_avis))
+                if diagnostic is not None:
+                    diagnostic['longueurs_concordantes'].append(len(texte_avis))
+                if not trop_long:
+                    avis.add((next(iter(etiquette)), texte_avis))
                 break
     statuts = {statut for statut, _ in avis}
     textes = {texte for _, texte in avis if texte}
@@ -71,10 +82,16 @@ def completer_cartouche(html, avis, **contexte):
     """Compléter un avis reconnu depuis le même document, sans autre appel."""
     if len(avis) >= len(COLONNES):
         return avis
-    cartouche = extraire(html, **contexte)
-    if any(champ in avis and avis[champ] != texte for champ, texte in cartouche.items()):
-        return avis
-    return {**cartouche, **avis}
+    # Trace temporaire AVIS_GENY_DIAGNOSTIC : uniquement les lectures partielles,
+    # sur le DOM déjà chargé. Aucun texte, archive ou appel réseau supplémentaire.
+    diagnostic = {} if COLONNES[1] not in avis else None
+    cartouche = extraire(html, diagnostic=diagnostic, **contexte)
+    conflit = any(champ in avis and avis[champ] != texte for champ, texte in cartouche.items())
+    resultat = avis if conflit else {**cartouche, **avis}
+    if diagnostic is not None and COLONNES[1] not in resultat:
+        print('AVIS_GENY_DIAGNOSTIC', contexte['jour'], contexte['code'], contexte['numero'],
+              'structure_sans_texte', diagnostic, 'conflit_cartouche', conflit, flush=True)
+    return resultat
 
 
 def requetes(html, type_requete, identifiant, *, type_donnees=dict):
