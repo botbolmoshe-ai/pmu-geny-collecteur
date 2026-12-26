@@ -30,7 +30,7 @@
       "identifiant_geny": null,
       "etat": "GENY_NON_ASSOCIE",
       "tentative_anticipation_utc": "2026-12-25T18:46:25.842957+00:00",
-      "depart": "2026-12-26T13:58:00+01:00",
+      "depart": "2026-12-26T14:00:00+01:00",
       "nom": "PRIX DU MERLERAULT",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nombre_declares": 12,
@@ -48,7 +48,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C3": {
@@ -73,7 +73,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C4": {
@@ -98,7 +98,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C5": {
@@ -123,7 +123,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C6": {
@@ -145,11 +145,12 @@
       },
       "statut_ml": "ML_EXPERIMENTAL_CALCULE",
       "statut_ipr": "CALCULE",
-      "statut_cotes": "COTES_RELEVEES",
+      "statut_cotes": "COTES_CONSERVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
-      "statut_snapshot_ml": "DEJA_CAPTURE"
+      "motif_attente_geny": "COOLDOWN_GENY",
+      "statut_snapshot_ml": "DEJA_CAPTURE",
+      "erreur_pmu_participants": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
     },
     "R1C7": {
       "identifiant_geny": null,
@@ -173,7 +174,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C8": {
@@ -195,11 +196,12 @@
       },
       "statut_ml": "ML_EXPERIMENTAL_CALCULE",
       "statut_ipr": "CALCULE",
-      "statut_cotes": "COTES_RELEVEES",
+      "statut_cotes": "COTES_CONSERVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
-      "statut_snapshot_ml": "DEJA_CAPTURE"
+      "motif_attente_geny": "COOLDOWN_GENY",
+      "statut_snapshot_ml": "DEJA_CAPTURE",
+      "erreur_pmu_participants": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
     },
     "R1C9": {
       "identifiant_geny": null,
@@ -223,7 +225,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     }
   },
@@ -242,10 +244,10 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-26T12:01:24.545693+00:00",
+  "dernier_controle_pmu": "2026-12-26T12:46:02.152120+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-26",
-    "horodatage_utc": "2026-12-26T12:01:24.545693+00:00",
+    "horodatage_utc": "2026-12-26T12:46:02.152120+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/26122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 9,
@@ -708,9 +710,13 @@
         "date": "2026-12-26",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-26T13:23:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          4,
+          1,
+          3
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 36000,
@@ -736,8 +742,8 @@
         "code": "R1C2",
         "date": "2026-12-26",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-        "depart": "2026-12-26T13:58:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-26T14:00:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -996,16 +1002,20 @@
         "date": "2026-12-26",
         "hippodrome": "HIPPODROME DE CHANTILLY",
         "depart": "2026-12-26T13:03:00+01:00",
-        "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          4,
+          7,
+          9
+        ]
       },
       {
         "code": "R3C4",
         "date": "2026-12-26",
         "hippodrome": "HIPPODROME DE CHANTILLY",
         "depart": "2026-12-26T13:40:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "DEPART_CONFIRME",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -1288,13 +1298,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE SAUTRON",
         "depart": "2026-12-26T13:23:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 12,
         "num_reunion": 1,
         "num_course": 1,
         "distance_m": 2175,
         "discipline": "TROT_MONTE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          4,
+          1,
+          3
+        ],
         "parametres_pmu": {
           "distance": 2175,
           "discipline": "MONTE",
@@ -1316,8 +1330,8 @@
         "code": "R1C2",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DU MERLERAULT",
-        "depart": "2026-12-26T13:58:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-26T14:00:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 12,
         "num_reunion": 1,
         "num_course": 2,
@@ -1550,6 +1564,20 @@
       "etape": "Programme PMU",
       "motif": "AUCUNE_COURSE_RETENUE",
       "etat": "Résolu"
+    },
+    "2026-12-26_R1C6|Partants PMU": {
+      "utc": "2026-12-26T12:46:15.597463+00:00",
+      "course": "2026-12-26_R1C6",
+      "etape": "Partants PMU",
+      "motif": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+      "etat": "À reprendre"
+    },
+    "2026-12-26_R1C8|Partants PMU": {
+      "utc": "2026-12-26T12:46:17.038390+00:00",
+      "course": "2026-12-26_R1C8",
+      "etape": "Partants PMU",
+      "motif": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+      "etat": "À reprendre"
     }
   },
   "fiches_geny_budget_consommees": 0
