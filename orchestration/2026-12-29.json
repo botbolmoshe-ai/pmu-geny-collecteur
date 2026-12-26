@@ -7,27 +7,29 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
+    "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu",
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-26T09:01:46.267617+00:00",
+  "dernier_controle_pmu": "2026-12-26T09:47:42.320120+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-29",
-    "horodatage_utc": "2026-12-26T09:01:46.267617+00:00",
+    "horodatage_utc": "2026-12-26T09:47:42.320120+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026",
     "statut": "ZERO_COURSE_A_DIAGNOSTIQUER",
     "courses_retenues": 0,
-    "reunions_recues": 2,
+    "reunions_recues": 3,
     "reunions_francaises": 0,
     "reunions_pays_inconnu": 0,
-    "reunions_etrangeres": 2,
-    "courses_recues": 13,
+    "reunions_etrangeres": 3,
+    "courses_recues": 19,
     "exclusions": {
-      "pays_etranger": 2
+      "pays_etranger": 3
     },
     "pays_observes": {
       "ESP": 1,
-      "BEL": 1
+      "BEL": 1,
+      "CHL": 1
     },
     "exemples_reunions": [
       {
@@ -91,6 +93,37 @@
           "libelleCourt",
           "libelleLong"
         ]
+      },
+      {
+        "pays": "CHL",
+        "champs_reunion": [
+          "audience",
+          "cached",
+          "cagnottes",
+          "courses",
+          "dateReunion",
+          "derniereReunion",
+          "disciplinesMere",
+          "hippodrome",
+          "meteo",
+          "nature",
+          "numExterne",
+          "numOfficiel",
+          "numOfficielReunionPrecedente",
+          "numOfficielReunionSuivante",
+          "offresInternet",
+          "parisEvenement",
+          "pays",
+          "prochaineCourse",
+          "specialites",
+          "statut",
+          "timezoneOffset"
+        ],
+        "champs_hippodrome": [
+          "code",
+          "libelleCourt",
+          "libelleLong"
+        ]
       }
     ],
     "courses_p1": 0,
@@ -102,7 +135,7 @@
   },
   "incidents_preparation": {
     "2026-12-29_PROGRAMME|Programme PMU": {
-      "utc": "2026-12-26T09:01:46.598863+00:00",
+      "utc": "2026-12-26T09:47:43.255455+00:00",
       "course": "2026-12-29_PROGRAMME",
       "etape": "Programme PMU",
       "motif": "AUCUNE_COURSE_RETENUE",
