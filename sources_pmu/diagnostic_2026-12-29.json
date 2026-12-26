@@ -1,19 +1,20 @@
 {
   "date": "2026-12-29",
-  "horodatage_utc": "2026-12-26T12:46:19.890409+00:00",
+  "horodatage_utc": "2026-12-26T13:31:32.975905+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 8,
-  "reunions_recues": 4,
-  "reunions_francaises": 1,
+  "reunions_recues": 6,
+  "reunions_francaises": 3,
   "reunions_pays_inconnu": 0,
   "reunions_etrangeres": 3,
-  "courses_recues": 27,
+  "courses_recues": 42,
   "exclusions": {
-    "pays_etranger": 3
+    "pays_etranger": 3,
+    "metier_hors_trot": 15
   },
   "pays_observes": {
-    "FRA": 1,
+    "FRA": 3,
     "ESP": 1,
     "BEL": 1,
     "CHL": 1
@@ -82,7 +83,39 @@
       ]
     },
     {
-      "pays": "BEL",
+      "pays": "FRA",
+      "champs_reunion": [
+        "audience",
+        "cached",
+        "cagnottes",
+        "courses",
+        "dateReunion",
+        "derniereReunion",
+        "disciplinesMere",
+        "hippodrome",
+        "meteo",
+        "nature",
+        "numExterne",
+        "numOfficiel",
+        "numOfficielReunionPrecedente",
+        "numOfficielReunionSuivante",
+        "offresInternet",
+        "parisEvenement",
+        "pays",
+        "prochaineCourse",
+        "regionHippique",
+        "specialites",
+        "statut",
+        "timezoneOffset"
+      ],
+      "champs_hippodrome": [
+        "code",
+        "libelleCourt",
+        "libelleLong"
+      ]
+    },
+    {
+      "pays": "FRA",
       "champs_reunion": [
         "audience",
         "cached",
@@ -113,7 +146,7 @@
       ]
     },
     {
-      "pays": "CHL",
+      "pays": "BEL",
       "champs_reunion": [
         "audience",
         "cached",
@@ -234,6 +267,171 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "hippodrome_normalise": "vincennes",
       "nombre_partants": 12
+    },
+    {
+      "code": "R3C1",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 34000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 8
+    },
+    {
+      "code": "R3C2",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 34000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 8
+    },
+    {
+      "code": "R3C3",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 45000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 10
+    },
+    {
+      "code": "R3C4",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 45000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 10
+    },
+    {
+      "code": "R3C5",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 32000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 14
+    },
+    {
+      "code": "R3C6",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 53000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 10
+    },
+    {
+      "code": "R3C7",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 83000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 10
+    },
+    {
+      "code": "R4C1",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 27400,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "hippodrome_normalise": "deauville",
+      "nombre_partants": 14
+    },
+    {
+      "code": "R4C2",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 27400,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "hippodrome_normalise": "deauville",
+      "nombre_partants": 15
+    },
+    {
+      "code": "R4C3",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 19200,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "hippodrome_normalise": "deauville",
+      "nombre_partants": 12
+    },
+    {
+      "code": "R4C4",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 14400,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "hippodrome_normalise": "deauville",
+      "nombre_partants": 12
+    },
+    {
+      "code": "R4C5",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 21100,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "hippodrome_normalise": "deauville",
+      "nombre_partants": 13
+    },
+    {
+      "code": "R4C6",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 13000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "hippodrome_normalise": "deauville",
+      "nombre_partants": 12
+    },
+    {
+      "code": "R4C7",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 17300,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "hippodrome_normalise": "deauville",
+      "nombre_partants": 13
+    },
+    {
+      "code": "R4C8",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 24000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "hippodrome_normalise": "deauville",
+      "nombre_partants": 7
     }
   ],
   "hippodromes_a_verifier": [],
@@ -467,6 +665,141 @@
         "categorieParticularite": "AUTOSTART",
         "montantPrix": 35000
       }
+    },
+    {
+      "code": "R3C1",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-29T11:51:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R3C2",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-29T12:23:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R3C3",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-29T12:55:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R3C4",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-29T13:27:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R3C5",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-29T14:12:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R3C6",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-29T14:47:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R3C7",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2026-12-29T15:22:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R4C1",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "depart": "2026-12-29T15:57:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R4C2",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "depart": "2026-12-29T16:32:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R4C3",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "depart": "2026-12-29T17:07:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R4C4",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "depart": "2026-12-29T17:42:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R4C5",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "depart": "2026-12-29T18:20:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R4C6",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "depart": "2026-12-29T18:55:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R4C7",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "depart": "2026-12-29T19:27:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R4C8",
+      "date": "2026-12-29",
+      "hippodrome": "HIPPODROME DE DEAUVILLE",
+      "depart": "2026-12-29T19:59:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
     }
   ],
   "courses_jalons": [
