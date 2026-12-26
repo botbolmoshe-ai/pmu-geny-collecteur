@@ -1,10 +1,10 @@
 {
   "date": "2026-12-26",
   "course": "R1C9",
-  "calcul_utc": "2026-12-26T09:24:28.084712+00:00",
+  "calcul_utc": "2026-12-26T10:24:24.508950+00:00",
   "depart": "2026-12-26T18:10:00+01:00",
-  "donnees_observees_utc": "2026-12-26T09:23:38.481957+00:00",
-  "avis_observes_utc": "2026-12-26T09:24:23.516168+00:00",
+  "donnees_observees_utc": "2026-12-26T10:23:35.929417+00:00",
+  "avis_observes_utc": "2026-12-26T10:24:20.153080+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -173,10 +173,10 @@
     "confrontations_gagnees_pct": 0,
     "avis_pmu_editorial_top3": 15,
     "avis_pmu_score_texte": 7,
-    "avis_geny_favori": 0,
-    "avis_geny_opposant": 0,
-    "avis_geny_outsider": 0,
-    "avis_geny_delaisse": 0,
+    "avis_geny_favori": 1,
+    "avis_geny_opposant": 1,
+    "avis_geny_outsider": 1,
+    "avis_geny_delaisse": 1,
     "avis_geny_aptitude_parcours": 0,
     "avis_geny_risque_faute": 0,
     "avis_geny_preparation": 0,
@@ -203,7 +203,7 @@
       }
     },
     "Geny": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 1,
       "observations_apprentissage": {
         "avis_geny_favori": 1082,
         "avis_geny_opposant": 1082,
@@ -334,7 +334,11 @@
         "marge_plafond_gains_eur": 18435.0,
         "effectif_partants_releve": 15,
         "rang_gains_lot": 15,
-        "avis_pmu_editorial_top3": 0
+        "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 1
       }
     },
     {
@@ -2031,12 +2035,6 @@
       "score_non_calibre": 0.1738
     },
     {
-      "numero": 1,
-      "nom": "LOUNA D'OR",
-      "cheval_id": "2794290",
-      "score_non_calibre": 0.13357
-    },
-    {
       "numero": 3,
       "nom": "LAURA DE TOUCHYVON",
       "cheval_id": "2822720",
@@ -2061,6 +2059,12 @@
       "nom": "LINKIA DES APRES",
       "cheval_id": "2794326",
       "score_non_calibre": 0.06672
+    },
+    {
+      "numero": 1,
+      "nom": "LOUNA D'OR",
+      "cheval_id": "2794290",
+      "score_non_calibre": 0.02394
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
