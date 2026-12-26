@@ -1,0 +1,399 @@
+{
+  "date": "2026-12-28",
+  "course": "R2C8",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "KAVALEUR D'ENFER",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 20233000,
+        "gainsVictoires": 12892500,
+        "gainsPlace": 7340500,
+        "gainsAnneeEnCours": 10299000,
+        "gainsAnneePrecedente": 5021500
+      }
+    },
+    {
+      "nom": "HELIOS D'ELA",
+      "deferre": "PROTEGE_ANTERIEURS_DEFERRRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 25811000,
+        "gainsVictoires": 11250000,
+        "gainsPlace": 14561000,
+        "gainsAnneeEnCours": 1494000,
+        "gainsAnneePrecedente": 1632000
+      }
+    },
+    {
+      "nom": "HAMIGO",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 26597500,
+        "gainsVictoires": 15345000,
+        "gainsPlace": 11252500,
+        "gainsAnneeEnCours": 3575000,
+        "gainsAnneePrecedente": 6734000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-26T12:03:23.031058+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "KAVALEUR D'ENFER-BATAILLE D'ENFER-SOLEIL D'ENFER",
+      "driver_jockey": "M. CRIADO",
+      "entraineur": "M. CRIADO",
+      "proprietaire": "A. GAUTIER",
+      "musique_pmu": "1a2a7a3a1a2a1a1a1a3a",
+      "sexe": "Hongre",
+      "age_ans": 6,
+      "gains_euros": 202330.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+          "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+        }
+      },
+      "nom": "KAVALEUR D'ENFER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+        "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "HELIOS D'ELA-ASYLIE D'ELA-RIEUSSEC",
+      "driver_jockey": "C. GAZENGEL",
+      "entraineur": "C. GAZENGEL",
+      "proprietaire": "Ecurie CHAMPIE",
+      "ferrure": "DP/PA",
+      "musique_pmu": "0a2aDaDaDa4a(25)0a7aDa",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 258110.0,
+      "nom": "HELIOS D'ELA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+        "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+          "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "HAMIGO-NALARA-CHARLY DU NOYER",
+      "driver_jockey": "TH. DUCOS",
+      "entraineur": "F. TERRY",
+      "proprietaire": "M. MAIGE",
+      "ferrure": "D4",
+      "musique_pmu": "4a0a0a9a8aDa5aDaDa2a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 265975.0,
+      "nom": "HAMIGO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+        "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+          "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "GALANT DE CAREL-REKKA KERYVON-BOLD EAGLE",
+      "driver_jockey": "M. TIJOU",
+      "entraineur": "C. GAZENGEL",
+      "proprietaire": "Ecurie CHAMPIE",
+      "ferrure": "D4",
+      "musique_pmu": "0a0a0aDa6a6a6a6a8a8a",
+      "sexe": "Hongre",
+      "age_ans": 10,
+      "gains_euros": 331360.0,
+      "nom": "GALANT DE CAREL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+        "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+          "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "IDOLE OF LOVE-SOURCE OF LOVE-REAL DE LOU",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "E. VARIN",
+      "proprietaire": "Ecurie E. VARIN",
+      "ferrure": "DA",
+      "musique_pmu": "8a9a0a7m0a7a2a9a4a4a",
+      "sexe": "Femelle",
+      "age_ans": 8,
+      "gains_euros": 331670.0,
+      "nom": "IDOLE OF LOVE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+        "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+          "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "ICARE DU BERYL-ABEILLE DE CLAIRE-AL CAPONE JET",
+      "driver_jockey": "Y. LACOMBE",
+      "entraineur": "Y. LACOMBE",
+      "proprietaire": "Mlle G. LACOMBE",
+      "ferrure": "D4",
+      "musique_pmu": "5a4a1a5a2a3a3a3a3a5a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 371625.0,
+      "nom": "ICARE DU BERYL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+        "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+          "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "KINGSLAYER PELLINI-CADDIE DREAM-UP AND QUICK",
+      "driver_jockey": "CH. MARTENS",
+      "entraineur": "V. MARTENS",
+      "proprietaire": "Ecurie CMV DARBY STABLE",
+      "ferrure": "D4",
+      "musique_pmu": "Da2a1a1a8a1a1a1a1aDa",
+      "sexe": "Hongre",
+      "age_ans": 7,
+      "gains_euros": 372617.0,
+      "nom": "KINGSLAYER PELLINI",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+        "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+          "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "HARRY CARISAIE-NOTRE CARISAIE-VIKING DE VAL",
+      "driver_jockey": "F. MARTY",
+      "entraineur": "F. MARTY",
+      "proprietaire": "David DESSEAUX",
+      "ferrure": "D4",
+      "musique_pmu": "9a5a5a6a8a8a4a7m7a0a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 402030.0,
+      "nom": "HARRY CARISAIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+        "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+          "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "GRAND TRIO LUDOIS-RACEE DES JACQUETS-BOOSTER WINNER",
+      "driver_jockey": "S. LALOUM",
+      "entraineur": "S. LALOUM",
+      "proprietaire": "A. LALOUM",
+      "ferrure": "D4",
+      "musique_pmu": "8aDa9aAa4a0a7a0a7a5a",
+      "sexe": "Hongre",
+      "age_ans": 10,
+      "gains_euros": 420505.0,
+      "nom": "GRAND TRIO LUDOIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+        "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+          "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "JEANNETTE PRIORY-MALICE-TAG WOOD",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "T. LE BELLER",
+      "proprietaire": "F. GIBERT",
+      "ferrure": "D4",
+      "musique_pmu": "3a0a3a4a1aDa2m1a2aDa",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 520090.0,
+      "nom": "JEANNETTE PRIORY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+        "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+          "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "KANTO AVIS-TER AVIS-READY CASH",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "M. SASSIER",
+      "proprietaire": "Ecurie DUB'S",
+      "ferrure": "DP/PA",
+      "musique_pmu": "0a6a1a1a5a4a1a1a3a0a",
+      "sexe": "Mâle",
+      "age_ans": 6,
+      "gains_euros": 589160.0,
+      "nom": "KANTO AVIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+        "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026/R2/C8/participants",
+          "capture_utc": "2026-12-26T12:03:23.031058+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "date": "2026-12-29",
+  "course": "R1C3",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "MASSILIO BLOND",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 3339000,
+        "gainsVictoires": 450000,
+        "gainsPlace": 2889000,
+        "gainsAnneeEnCours": 1532000,
+        "gainsAnneePrecedente": 1807000
+      }
+    },
+    {
+      "nom": "MEMPHIS D'ECHAL",
+      "deferre": "DEFERRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 3519000,
+        "gainsVictoires": 2025000,
+        "gainsPlace": 1494000,
+        "gainsAnneeEnCours": 3144000,
+        "gainsAnneePrecedente": 375000
+      }
+    },
+    {
+      "nom": "MAX DE LA NOE",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 3497500,
+        "gainsVictoires": 1552500,
+        "gainsPlace": 1945000,
+        "gainsAnneeEnCours": 2771000,
+        "gainsAnneePrecedente": 726500
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-26T12:03:46.423811+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "MASSILIO BLOND-TOSCANE DU BOCAGE-ETONNANT",
+      "driver_jockey": "X.J. MARIMON CIVICO",
+      "entraineur": "Guillermo HORRACH VIDAL",
+      "proprietaire": "Guillermo HORRACH VIDAL",
+      "musique_pmu": "0aDa3a5a3a8a7a2aDa3a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 33390.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "nom": "MASSILIO BLOND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "MEMPHIS D'ECHAL-CALDA DU VIVIER-READY CASH",
+      "driver_jockey": "G. D'HAENENS",
+      "entraineur": "E.M. FOURNIER",
+      "proprietaire": "Ecurie MINIER",
+      "ferrure": "DP",
+      "musique_pmu": "1a1a4a4a6a2a2a1a(25)9a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 35190.0,
+      "nom": "MEMPHIS D'ECHAL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "MAX DE LA NOE-GAIA STORY-DISCOURS JOYEUX",
+      "driver_jockey": "L. CHUPIN",
+      "entraineur": "D. DAVOUST",
+      "proprietaire": "Ecurie Hervé GUERIN",
+      "ferrure": "D4",
+      "musique_pmu": "3a0a7a1a1a2a5a6a3a(25)",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 34975.0,
+      "nom": "MAX DE LA NOE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "MALDINI ELLIS-VOLVORETA DE LOU-FABULOUS WOOD",
+      "driver_jockey": "J. MAILLARD",
+      "entraineur": "J.R. DELLIAUX",
+      "proprietaire": "Ecurie du DAMIER",
+      "ferrure": "D4",
+      "musique_pmu": "6a8aDa9a2a1aDa7a(25)2a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 33135.0,
+      "nom": "MALDINI ELLIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "MANGO KALOUMA-ELLA KALOUMA-DJANGO RIFF",
+      "driver_jockey": "N. COMMOY",
+      "entraineur": "Mlle I. KLAPPE",
+      "proprietaire": "Christoffer ERIKSSON AB",
+      "ferrure": "D4",
+      "musique_pmu": "2a5a3a3a3a9a6a0a7a2a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 32795.0,
+      "nom": "MANGO KALOUMA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "METEORE ETOILE-EMERAUDE ETOILEE-ENINO DU POMMEREUX",
+      "driver_jockey": "G. DESPREZ",
+      "entraineur": "G. VERVA",
+      "proprietaire": "Mme Valérie BECQUET",
+      "ferrure": "DP",
+      "musique_pmu": "5a2aDa4a3aDaDa7a6a9a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 34535.0,
+      "nom": "METEORE ETOILE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "MAX MESLOIS-EUROPE MESLOISE-ERIDAN",
+      "driver_jockey": "E. CIVE",
+      "entraineur": "P. BELLOCHE",
+      "proprietaire": "Ecurie B",
+      "ferrure": "D4",
+      "musique_pmu": "0a1a2a4a5a3a3aDm4a2a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 34167.0,
+      "nom": "MAX MESLOIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "MAGE DES MONTS-QUIRANE DU LOUVAIN-CRISTAL MONEY",
+      "driver_jockey": "L. PITON",
+      "entraineur": "F. LERCIER",
+      "proprietaire": "J.M. SOUICI",
+      "ferrure": "D4",
+      "musique_pmu": "5a0a7a5a0a3a4a6a0a7a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 35220.0,
+      "nom": "MAGE DES MONTS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "MALANDRINO-FAST LANE-HOHNECK",
+      "driver_jockey": "G. FAVRIS",
+      "entraineur": "Sté. Ent. Etienne DUBOIS",
+      "proprietaire": "J. DUBOIS",
+      "ferrure": "DP",
+      "musique_pmu": "2a5a6a7aDa0aDa1aDaDa",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 35395.0,
+      "nom": "MALANDRINO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "MIRACLE OF LOVE-COMETE DE GLATIGNE-EQUINOXE",
+      "driver_jockey": "Mlle CL. MENARD",
+      "entraineur": "M. BEZIER",
+      "proprietaire": "Ecurie M. BEZIER",
+      "ferrure": "D4",
+      "musique_pmu": "0a6a4aDa1a3a3a3a1aDa",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 32000.0,
+      "nom": "MIRACLE OF LOVE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "MANGANOU DU DOME-ADDAIA DU DOME-ESPOIR WIC",
+      "driver_jockey": "W. DEVENNE",
+      "entraineur": "PH. DAUGEARD",
+      "proprietaire": "J.P. CERONETTI",
+      "ferrure": "DP",
+      "musique_pmu": "Da0a1a4a1a3aDa1a7aDa",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 32290.0,
+      "nom": "MANGANOU DU DOME",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "MEMPHIS ROCK-FORLANE DU POMMEAU-HELGAFELL",
+      "driver_jockey": "Mme A. BOURGOIN",
+      "entraineur": "B. BOURGOIN",
+      "proprietaire": "Ecurie L.B. BOURGOIN",
+      "ferrure": "PA",
+      "musique_pmu": "DaDa9aDaDa0a3m4aDa(25)",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 19310.0,
+      "nom": "MEMPHIS ROCK",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "MIRADOR PLANCHETTE-FEE DE PLANCHETTE-VERY WELL JET",
+      "driver_jockey": "Y. JULIEN",
+      "entraineur": "A. DE JESUS",
+      "proprietaire": "Ecurie Alexandre DE JESUS",
+      "ferrure": "D4",
+      "musique_pmu": "7a9a5aDmDaDa1a9a(25)9a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 32110.0,
+      "nom": "MIRADOR PLANCHETTE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "MIDNIGHT SUN-FATALE DE KACY-HELGAFELL",
+      "driver_jockey": "R. ROIG-BALAGUER",
+      "entraineur": "J. WESTHOLM",
+      "proprietaire": "Team WESTHOLM AB",
+      "ferrure": "D4",
+      "musique_pmu": "5a6a5a7a(25)5a1aDa1a1a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 32738.0,
+      "nom": "MIDNIGHT SUN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 14,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "MILLENIUM JOSSELYN-FAENA LOVE-ERIDAN",
+      "driver_jockey": "A. BESCHER",
+      "entraineur": "M. SASSIER",
+      "proprietaire": "Ecurie JYR",
+      "ferrure": "D4",
+      "musique_pmu": "2a6a2aDa4a1a3a(25)9a1a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 28850.0,
+      "nom": "MILLENIUM JOSSELYN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 15,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "16": {
+      "id_pmu": "MIMI D'AMBRI-FONTAINE ABBEY-NI HO PED D'OMBREE",
+      "driver_jockey": "M. CINIER",
+      "entraineur": "Cédric PARYS",
+      "proprietaire": "M. SOULAS",
+      "ferrure": "D4",
+      "musique_pmu": "Da5a1a4a1a1a4a7a3aDa",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 32215.0,
+      "nom": "MIMI D'AMBRI",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 16,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+        "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026/R1/C3/participants",
+          "capture_utc": "2026-12-26T12:03:46.423811+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
