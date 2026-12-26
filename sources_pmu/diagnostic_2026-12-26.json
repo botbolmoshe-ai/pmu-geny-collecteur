@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "horodatage_utc": "2026-12-26T17:16:01.714948+00:00",
+  "horodatage_utc": "2026-12-26T17:51:21.497672+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/26122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 9,
@@ -726,9 +726,13 @@
       "date": "2026-12-26",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-26T18:10:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        2,
+        9,
+        15
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 36000,
@@ -958,9 +962,13 @@
       "date": "2026-12-26",
       "hippodrome": "HIPPODROME DE GRAIGNES",
       "depart": "2026-12-26T18:27:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        10,
+        7,
+        2
+      ],
       "priorite_metier": null,
       "motif_selection": "HIPPODROME_EXCLU",
       "allocation_eur": 28000,
@@ -987,7 +995,7 @@
       "date": "2026-12-26",
       "hippodrome": "HIPPODROME DE GRAIGNES",
       "depart": "2026-12-26T19:02:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": [],
       "priorite_metier": null,
@@ -1374,13 +1382,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE CHATEL-CENSOIR",
       "depart": "2026-12-26T18:10:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 15,
       "num_reunion": 1,
       "num_course": 9,
       "distance_m": 2700,
       "discipline": "TROT_ATTELE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        2,
+        9,
+        15
+      ],
       "parametres_pmu": {
         "distance": 2700,
         "discipline": "ATTELE",
@@ -1394,5 +1406,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
