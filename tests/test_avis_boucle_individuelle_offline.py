@@ -18,7 +18,7 @@ PHASES=(('J1','2026-12-23T07:15:00+01:00'),('J1 soir','2026-12-23T18:15:00+01:00
         ('H3','2026-12-24T09:15:00+01:00'))
 
 class BoucleIndividuelle(unittest.TestCase):
-    def simuler(self, individuel, refus=False):
+    def simuler(self, individuel, refus=False, *, statut_seul=False, limite_passage=None):
         with TemporaryDirectory() as dossier:
             cache=Path(dossier); courses=[]; index={}; fiches={}
             for i,(effectif,heure) in enumerate(zip(EFFECTIFS,HEURES),1):
@@ -36,7 +36,7 @@ class BoucleIndividuelle(unittest.TestCase):
                     part=dict(id=pid,numero=n,etatParticipation='PARTANT',cheval={'id':gid,'nom':nom},
                               course={'id':cid},reunion={'dateReunion':JOUR,'hippodrome':{'nom':'Vincennes'}})
                     avis=dict(typeSelection='SEL_GROUPE_3',idParticipationCourse=pid,
-                              texte={'idParticipation':pid,'bloc':[{'id':'crible_long','commentaire':'Texte simulé'}]})
+                              texte=None if statut_seul else {'idParticipation':pid,'bloc':[{'id':'crible_long','commentaire':'Texte simulé'}]})
                     doc={'queryKey':['ficheCheval',gid],'state':{'status':'success','data':{'participation':part,'pronostic':avis}}}
                     fiches[route]='<script>self.__next_f.push('+json.dumps([1,'1:'+json.dumps(doc)+'\n'])+')</script>'
                 index[f'vincennes|{i}|{heure}:00']=rep
@@ -51,6 +51,8 @@ class BoucleIndividuelle(unittest.TestCase):
                     if refus and len(appels)==3:
                         return '',{'http':429,'statut':'ACCES_LIMITE_429','refus':'429',
                                    'reprise_au_plus_tot_utc':'2026-12-24T12:00:00+01:00'}
+                    if limite_passage is not None and len(appels)-n > limite_passage:
+                        return '', {'http':429,'statut':'ACCES_LIMITE_429','refus':'429'}
                     if route.startswith('course/'):
                         return '<html>Collectif sans crible</html>',{'http':200,'statut':'OK'}
                     return fiches[route],{'http':200,'statut':'OK'}
@@ -94,6 +96,22 @@ class BoucleIndividuelle(unittest.TestCase):
         self.assertIn('verdict ACCES_LIMITE_429', journal)
         self.assertEqual(len(appels), 3)
         self.assertEqual(sum(couverture.values()), 2)
+
+    def test_rotation_memorise_lectures_sans_commentaire(self):
+        # Comme le 26/12 : les fiches accessibles ne livrent qu'un statut,
+        # et le passage suivant est borné par un refus. Les courses non lues
+        # doivent avoir leur chance lors des créneaux ordinaires suivants.
+        appels, passages, couverture = self.simuler(True, statut_seul=True, limite_passage=5)
+        self.assertEqual(passages, [6]*5)
+        self.assertEqual(couverture, {})
+        offset = 0
+        courses_lues = set()
+        for i, n in enumerate(passages):
+            courses_lues.update(route.rsplit('/',1)[1] for route in appels[offset:offset+n-1])
+            offset += n
+            if i == 1:
+                self.assertEqual(len(courses_lues), 9)
+        self.assertEqual(len(courses_lues), 9)
 
     def test_refus_arrete_et_preserve_resultats(self):
         appels,passages,couverture=self.simuler(True,True)
