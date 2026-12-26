@@ -238,6 +238,38 @@ class RepriseAvisJ1Tests(unittest.TestCase):
         self.assertTrue(collecter.call_args.kwargs['individuel_only'])
         self.assertFalse((self.cache / avis_futurs.PASSAGES_JOUR['geny']).exists())
 
+    def test_zeturf_reprend_uniquement_courses_non_visitees_du_soir(self):
+        from pmu_geny import collecte_zeturf
+        stamp = '2026-12-21T18:25:00+01:00'
+        sauver(self.cache / avis_futurs.ANTICIPATION['zeturf'],
+               dict(self.recu, controle_utc=stamp, courses_a_verifier=['R1C1', 'R1C2']))
+        sauver(self.cache / collecte_zeturf.ETAT, {'courses': {
+            f'{self.date}_R1C1': {'tentative_utc': stamp, 'statut': 'AUCUN_AVIS'}}})
+        reprise = self.reprise('zeturf', '19:25')
+        self.assertEqual([x['code'] for x in reprise], ['R1C2'])
+        self.assertTrue(reprise[0]['continuation_avis_j1'])
+        sauver(self.cache / collecte_zeturf.ETAT, {'courses': {
+            f'{self.date}_R1C1': {'tentative_utc': stamp},
+            f'{self.date}_R1C2': {'tentative_utc': '2026-12-21T19:25:00+01:00'}}})
+        self.assertFalse(self.reprise('zeturf', '19:55'))
+
+    def test_quota_zeturf_dix_courses_et_arret_refus(self):
+        now = datetime.fromisoformat('2026-12-21T07:25:00+01:00')
+        courses = [dict(self.courses[0], code=f'R1C{i}') for i in range(1, 13)]
+        with patch.object(avis_futurs, 'avis_ouvert', return_value=True), \
+             patch.object(avis_futurs.collecte_zeturf, 'collecter', return_value='AUCUN_AVIS') as collecter:
+            avis_futurs.zeturf(self.cache, courses, lambda: now, True, sleep=lambda _: None)
+            self.assertEqual(collecter.call_count, 10)
+            collecter.reset_mock()
+            collecter.side_effect = ['AUCUN_AVIS', 'HTTP_429']
+            avis_futurs.zeturf(self.cache, courses, lambda: now, True, sleep=lambda _: None)
+            self.assertEqual(collecter.call_count, 2)
+
+    def test_premier_passage_geny_ne_consomme_pas_recu_en_pause(self):
+        sauver(self.cache / avis_futurs.ETAT, {'pause': '2026-12-21T08:35:00+01:00'})
+        self.assertFalse(self.reprise('geny', '07:15'))
+        self.assertTrue(self.reprise('geny', '08:45'))
+
     def test_pas_de_double_passage_si_le_premier_a_deja_eu_lieu_le_soir(self):
         sauver(self.cache / avis_futurs.ANTICIPATION['geny'],
                dict(self.recu, controle_utc='2026-12-21T18:15:00+01:00'))
