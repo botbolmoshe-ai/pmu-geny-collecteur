@@ -97,6 +97,24 @@ class AvisGenyTests(unittest.TestCase):
                 self.assertEqual(extraire(HTML, **(CONTEXTE | modification)), {})
         self.assertEqual(extraire(HTML.replace('Favori', 'Libellé inconnu'), **CONTEXTE), {})
 
+    def test_trace_cartouche_long_sans_modifier_extraction(self):
+        from pmu_geny.avis_geny import completer_cartouche
+        from io import StringIO
+        from contextlib import redirect_stdout
+        statut = {COLONNES[0]: 'Favori'}
+        long = 'a' * 401
+        html = HTML.replace('Apte à ce parcours.', long)
+        journal = StringIO()
+        with redirect_stdout(journal):
+            self.assertEqual(completer_cartouche(html, statut, **CONTEXTE), statut)
+        self.assertIn('AVIS_GENY_DIAGNOSTIC', journal.getvalue())
+        self.assertIn("'longueurs_concordantes': [401]", journal.getvalue())
+        self.assertNotIn(long, journal.getvalue())
+        journal = StringIO()
+        with redirect_stdout(journal):
+            self.assertEqual(completer_cartouche(HTML, statut, **CONTEXTE), AVIS)
+        self.assertEqual(journal.getvalue(), '')
+
     def test_statut_seul_et_alias_hippodrome(self):
         html = HTML.replace('Vincennes', 'Rouen-Mauquenchy').replace('Apte à ce parcours.', '')
         self.assertEqual(extraire(html, **(CONTEXTE | {'hippodrome': 'HIPPODROME DE MAUQUENCHY'})),
