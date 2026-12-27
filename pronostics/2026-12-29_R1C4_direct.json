@@ -3,8 +3,8 @@
   "course": "R1C4",
   "depart": "2026-12-29T15:40:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-27T14:16:28.436705+00:00",
-  "avis_observes_utc": "2026-12-27T14:16:28.592738+00:00",
+  "donnees_observees_utc": "2026-12-27T16:31:56.724285+00:00",
+  "avis_observes_utc": "2026-12-27T16:31:57.006046+00:00",
   "version_moteur": "direct-v34-secours-pmu",
   "non_partants_confirmes": [],
   "statut": "PARTIEL",
@@ -14,13 +14,17 @@
     {
       "numero": 6,
       "nom": "MODJO CHEF",
-      "score_direct": 3.0641,
+      "score_direct": 3.1141,
       "score_direct_sans_avis": 3.0641,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 3.3211,
@@ -63,37 +67,46 @@
     {
       "numero": 4,
       "nom": "MALO RENKA",
-      "score_direct": 2.4575,
-      "score_direct_sans_avis": 2.4575,
+      "score_direct": 2.7585,
+      "score_direct_sans_avis": 2.7085,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "Geny"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 3.1277,
-      "forme_geny_direct": 1.6383,
+      "forme_geny_direct": 2.1961,
       "poids_geny_direct": 0.45,
       "qualite_score": "CONTEXTE_PARTIEL",
       "musique_exploitable": 2,
-      "historique_exploitable": 1,
+      "historique_exploitable": 2,
       "distance_proche": 1,
-      "comparabilite_moyenne": 1.0,
-      "ferrures_historiques_comparees": 1,
+      "comparabilite_moyenne": 0.775,
+      "ferrures_historiques_comparees": 2,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2824258"
     },
     {
       "numero": 2,
       "nom": "MICHIGAN BLUE",
-      "score_direct": 2.3592,
+      "score_direct": 2.4092,
       "score_direct_sans_avis": 2.3592,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.3864,
@@ -181,8 +194,8 @@
     {
       "numero": 8,
       "nom": "MAITRE PAJELO",
-      "score_direct": 2.282,
-      "score_direct_sans_avis": 2.282,
+      "score_direct": 2.2482,
+      "score_direct_sans_avis": 2.2482,
       "avis_direct": {
         "sources": [],
         "signaux": {},
@@ -191,22 +204,22 @@
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.3105,
-      "forme_geny_direct": 2.2698,
+      "forme_geny_direct": 2.2215,
       "poids_geny_direct": 0.7,
       "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 5,
       "historique_exploitable": 5,
       "distance_proche": 3,
-      "comparabilite_moyenne": 0.616,
-      "ferrures_historiques_comparees": 4,
+      "comparabilite_moyenne": 0.646,
+      "ferrures_historiques_comparees": 5,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2844545"
     },
     {
       "numero": 9,
       "nom": "MUST D'HERMES",
-      "score_direct": 1.3758,
-      "score_direct_sans_avis": 1.3758,
+      "score_direct": 1.3417,
+      "score_direct_sans_avis": 1.3417,
       "avis_direct": {
         "sources": [],
         "signaux": {},
@@ -215,22 +228,22 @@
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.3105,
-      "forme_geny_direct": 1.4038,
+      "forme_geny_direct": 1.355,
       "poids_geny_direct": 0.7,
       "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 5,
       "historique_exploitable": 8,
       "distance_proche": 5,
-      "comparabilite_moyenne": 0.4677,
-      "ferrures_historiques_comparees": 7,
+      "comparabilite_moyenne": 0.4865,
+      "ferrures_historiques_comparees": 8,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2837723"
     },
     {
       "numero": 1,
       "nom": "MAXOU DIGEO",
-      "score_direct": 1.1821,
-      "score_direct_sans_avis": 1.1821,
+      "score_direct": 1.2024,
+      "score_direct_sans_avis": 1.2024,
       "avis_direct": {
         "sources": [],
         "signaux": {},
@@ -239,14 +252,14 @@
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.2879,
-      "forme_geny_direct": 1.1367,
+      "forme_geny_direct": 1.1658,
       "poids_geny_direct": 0.7,
       "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 3,
-      "historique_exploitable": 7,
+      "historique_exploitable": 8,
       "distance_proche": 5,
-      "comparabilite_moyenne": 0.5691,
-      "ferrures_historiques_comparees": 7,
+      "comparabilite_moyenne": 0.5428,
+      "ferrures_historiques_comparees": 8,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2842135"
     },
@@ -279,13 +292,17 @@
     {
       "numero": 6,
       "nom": "MODJO CHEF",
-      "score_direct": 3.0641,
+      "score_direct": 3.1141,
       "score_direct_sans_avis": 3.0641,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 3.3211,
@@ -328,37 +345,46 @@
     {
       "numero": 4,
       "nom": "MALO RENKA",
-      "score_direct": 2.4575,
-      "score_direct_sans_avis": 2.4575,
+      "score_direct": 2.7585,
+      "score_direct_sans_avis": 2.7085,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "Geny"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 3.1277,
-      "forme_geny_direct": 1.6383,
+      "forme_geny_direct": 2.1961,
       "poids_geny_direct": 0.45,
       "qualite_score": "CONTEXTE_PARTIEL",
       "musique_exploitable": 2,
-      "historique_exploitable": 1,
+      "historique_exploitable": 2,
       "distance_proche": 1,
-      "comparabilite_moyenne": 1.0,
-      "ferrures_historiques_comparees": 1,
+      "comparabilite_moyenne": 0.775,
+      "ferrures_historiques_comparees": 2,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2824258"
     },
     {
       "numero": 2,
       "nom": "MICHIGAN BLUE",
-      "score_direct": 2.3592,
+      "score_direct": 2.4092,
       "score_direct_sans_avis": 2.3592,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.3864,
@@ -413,12 +439,12 @@
       "gains_carriere_euros": 42555.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:28.436705+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:56.724285+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:29.747741+00:00"
+      "calcul_utc": "2026-12-27T16:31:58.536423+00:00"
     },
     "2": {
       "nom": "MICHIGAN BLUE",
@@ -432,12 +458,12 @@
       "gains_carriere_euros": 53930.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:28.436705+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:56.724285+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:29.747741+00:00"
+      "calcul_utc": "2026-12-27T16:31:58.536423+00:00"
     },
     "3": {
       "nom": "MAKE FOR JUMP",
@@ -451,12 +477,12 @@
       "gains_carriere_euros": 55010.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:28.436705+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:56.724285+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:29.747741+00:00"
+      "calcul_utc": "2026-12-27T16:31:58.536423+00:00"
     },
     "4": {
       "nom": "MALO RENKA",
@@ -470,12 +496,12 @@
       "gains_carriere_euros": 56620.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:28.436705+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:56.724285+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:29.747741+00:00"
+      "calcul_utc": "2026-12-27T16:31:58.536423+00:00"
     },
     "5": {
       "nom": "MOJI DE VANDEL",
@@ -489,12 +515,12 @@
       "gains_carriere_euros": 57415.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:28.436705+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:56.724285+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:29.747741+00:00"
+      "calcul_utc": "2026-12-27T16:31:58.536423+00:00"
     },
     "6": {
       "nom": "MODJO CHEF",
@@ -508,12 +534,12 @@
       "gains_carriere_euros": 59565.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:28.436705+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:56.724285+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:29.747741+00:00"
+      "calcul_utc": "2026-12-27T16:31:58.536423+00:00"
     },
     "7": {
       "nom": "MONSTER SPEED",
@@ -527,12 +553,12 @@
       "gains_carriere_euros": 60995.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:28.436705+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:56.724285+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:29.747741+00:00"
+      "calcul_utc": "2026-12-27T16:31:58.536423+00:00"
     },
     "8": {
       "nom": "MAITRE PAJELO",
@@ -546,12 +572,12 @@
       "gains_carriere_euros": 63010.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:28.436705+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:56.724285+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:29.747741+00:00"
+      "calcul_utc": "2026-12-27T16:31:58.536423+00:00"
     },
     "9": {
       "nom": "MUST D'HERMES",
@@ -565,18 +591,18 @@
       "gains_carriere_euros": 66500.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:28.436705+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:56.724285+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:29.747741+00:00"
+      "calcul_utc": "2026-12-27T16:31:58.536423+00:00"
     }
   },
   "couverture_sources": {
     "avis_direct": {
-      "PMU": 0,
-      "Geny": 0,
+      "PMU": 3,
+      "Geny": 1,
       "ZEturf": 0
     },
     "pmu_musique": 8,
@@ -585,6 +611,6 @@
     "sans_score": 1,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-27T14:16:29.747741+00:00",
+  "calcul_utc": "2026-12-27T16:31:58.536423+00:00",
   "premier_calcul_utc": "2026-12-26T12:03:56.011617+00:00"
 }

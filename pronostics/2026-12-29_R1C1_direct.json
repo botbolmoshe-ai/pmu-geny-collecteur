@@ -3,8 +3,8 @@
   "course": "R1C1",
   "depart": "2026-12-29T13:55:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-27T14:16:13.908394+00:00",
-  "avis_observes_utc": "2026-12-27T14:16:14.076237+00:00",
+  "donnees_observees_utc": "2026-12-27T16:31:37.471626+00:00",
+  "avis_observes_utc": "2026-12-27T16:31:37.792434+00:00",
   "version_moteur": "direct-v34-secours-pmu",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -14,24 +14,30 @@
     {
       "numero": 5,
       "nom": "FASHION MONGER",
-      "score_direct": 3.7777,
-      "score_direct_sans_avis": 3.7777,
+      "score_direct": 3.8665,
+      "score_direct_sans_avis": 3.8165,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU",
+          "Geny"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 4.7947,
-      "forme_geny_direct": 3.3418,
+      "forme_geny_direct": 3.3972,
       "poids_geny_direct": 0.7,
       "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 5,
       "historique_exploitable": 6,
       "distance_proche": 5,
-      "comparabilite_moyenne": 0.624,
-      "ferrures_historiques_comparees": 5,
+      "comparabilite_moyenne": 0.6453,
+      "ferrures_historiques_comparees": 6,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2768689",
       "tandem_carriere": {
@@ -40,46 +46,23 @@
           "tandem_c_victoires_pct": 0.6,
           "tandem_c_podiums_pct": 0.8,
           "tandem_c_leader_victoires": 1,
-          "tandem_c_leader_podiums": 0,
+          "tandem_c_leader_podiums": 1,
           "tandem_c_ecart_age_dernier_podium": 0,
           "tandem_c_podiums_age_proche_pct": 0.8,
-          "tandem_c_forme_sorties_120j": 1
+          "tandem_c_forme_sorties_120j": 2,
+          "tandem_c_forme_podiums_120j": 1.0
         },
-        "bonus_direct": 0.0279,
-        "bonus_direct_age_forme": 0.0279,
+        "bonus_direct": 0.0583,
+        "bonus_direct_age_forme": 0.0583,
         "age_dernier_podium_tandem": 6,
-        "jours_depuis_derniere_sortie_documentee": 113,
+        "jours_depuis_derniere_sortie_documentee": 21,
         "sorties": 5,
         "victoires": 3,
         "podiums": 4,
         "sorties_parcours": 0,
         "podiums_parcours": 0,
-        "capture_historique_utc": "2026-12-05T13:05:23.836983+00:00"
+        "capture_historique_utc": "2026-12-27T16:25:51.600861+00:00"
       }
-    },
-    {
-      "numero": 2,
-      "nom": "EL DORADO BAR",
-      "score_direct": 3.0789,
-      "score_direct_sans_avis": 3.0789,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU_MUSIQUE_SEULE",
-      "forme_pmu_direct": 3.0789,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
     },
     {
       "numero": 1,
@@ -87,7 +70,9 @@
       "score_direct": 2.8336,
       "score_direct_sans_avis": 2.8336,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -106,15 +91,55 @@
       "identifiant_historique": "2775637"
     },
     {
+      "numero": 2,
+      "nom": "EL DORADO BAR",
+      "score_direct": 2.5395,
+      "score_direct_sans_avis": 2.4895,
+      "avis_direct": {
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
+        "signaux": {},
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 3.0789,
+      "forme_geny_direct": 2.2369,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 12,
+      "distance_proche": 9,
+      "comparabilite_moyenne": 0.5078,
+      "ferrures_historiques_comparees": 12,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2744625",
+      "record_parcours": {
+        "chrono_record_sec_km": 72.0,
+        "chrono_record_nb_sorties": 4,
+        "chrono_record_age_jours": 308,
+        "chrono_parcours_recent_sec_km": 72.0,
+        "chrono_parcours_recent_nb_sorties": 1
+      }
+    },
+    {
       "numero": 4,
       "nom": "KISS ME AGAIN",
-      "score_direct": 2.4427,
+      "score_direct": 2.4927,
       "score_direct_sans_avis": 2.4427,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.5789,
@@ -157,24 +182,29 @@
     {
       "numero": 11,
       "nom": "COMPETIVO",
-      "score_direct": 2.1132,
-      "score_direct_sans_avis": 2.1132,
+      "score_direct": 2.1714,
+      "score_direct_sans_avis": 2.1214,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "Geny"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 2.0305,
-      "forme_geny_direct": 2.1486,
+      "forme_geny_direct": 2.1603,
       "poids_geny_direct": 0.7,
       "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 4,
       "historique_exploitable": 9,
       "distance_proche": 6,
-      "comparabilite_moyenne": 0.614,
-      "ferrures_historiques_comparees": 8,
+      "comparabilite_moyenne": 0.6182,
+      "ferrures_historiques_comparees": 9,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2783742",
       "record_parcours": {
@@ -191,7 +221,10 @@
       "score_direct": 1.8684,
       "score_direct_sans_avis": 1.8684,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -215,7 +248,9 @@
       "score_direct": 1.85,
       "score_direct_sans_avis": 1.85,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -239,7 +274,9 @@
       "score_direct": 1.8222,
       "score_direct_sans_avis": 1.8222,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -285,26 +322,34 @@
     {
       "numero": 13,
       "nom": "HELIOS SOMOLLI",
-      "score_direct": 1.3474,
-      "score_direct_sans_avis": 1.3474,
+      "score_direct": 1.3486,
+      "score_direct_sans_avis": 1.3486,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
       },
-      "source_forme": "PMU_MUSIQUE_SEULE",
+      "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.3474,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
+      "forme_geny_direct": 1.3491,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
+      "historique_exploitable": 8,
+      "distance_proche": 8,
+      "comparabilite_moyenne": 0.6271,
+      "ferrures_historiques_comparees": 8,
       "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
+      "identifiant_historique": "2662919",
+      "record_parcours": {
+        "chrono_record_sec_km": 73.2,
+        "chrono_record_nb_sorties": 5,
+        "chrono_record_age_jours": 1374
+      }
     },
     {
       "numero": 12,
@@ -312,7 +357,9 @@
       "score_direct": 1.291,
       "score_direct_sans_avis": 1.291,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -361,12 +408,48 @@
       }
     },
     {
+      "numero": 8,
+      "nom": "CAVIAR FROM MINE",
+      "score_direct": 1.0322,
+      "score_direct_sans_avis": 1.0322,
+      "avis_direct": {
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 0.3474,
+      "forme_geny_direct": 1.3257,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 8,
+      "distance_proche": 6,
+      "comparabilite_moyenne": 0.623,
+      "ferrures_historiques_comparees": 8,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2766654",
+      "record_parcours": {
+        "chrono_record_sec_km": 72.0,
+        "chrono_record_nb_sorties": 3,
+        "chrono_record_age_jours": 386,
+        "chrono_parcours_recent_sec_km": 74.5,
+        "chrono_parcours_recent_nb_sorties": 1
+      }
+    },
+    {
       "numero": 7,
       "nom": "MATEO DI QUATTRO",
       "score_direct": 0.7716,
       "score_direct_sans_avis": 0.7716,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -404,36 +487,15 @@
       }
     },
     {
-      "numero": 8,
-      "nom": "CAVIAR FROM MINE",
-      "score_direct": 0.3474,
-      "score_direct_sans_avis": 0.3474,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU_MUSIQUE_SEULE",
-      "forme_pmu_direct": 0.3474,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
-    },
-    {
       "numero": 3,
       "nom": "HERAKLION DESBOIS",
       "score_direct": 0.0,
       "score_direct_sans_avis": 0.0,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -456,24 +518,30 @@
     {
       "numero": 5,
       "nom": "FASHION MONGER",
-      "score_direct": 3.7777,
-      "score_direct_sans_avis": 3.7777,
+      "score_direct": 3.8665,
+      "score_direct_sans_avis": 3.8165,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU",
+          "Geny"
+        ],
+        "ajustement": 0.05
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 4.7947,
-      "forme_geny_direct": 3.3418,
+      "forme_geny_direct": 3.3972,
       "poids_geny_direct": 0.7,
       "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 5,
       "historique_exploitable": 6,
       "distance_proche": 5,
-      "comparabilite_moyenne": 0.624,
-      "ferrures_historiques_comparees": 5,
+      "comparabilite_moyenne": 0.6453,
+      "ferrures_historiques_comparees": 6,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2768689",
       "tandem_carriere": {
@@ -482,46 +550,23 @@
           "tandem_c_victoires_pct": 0.6,
           "tandem_c_podiums_pct": 0.8,
           "tandem_c_leader_victoires": 1,
-          "tandem_c_leader_podiums": 0,
+          "tandem_c_leader_podiums": 1,
           "tandem_c_ecart_age_dernier_podium": 0,
           "tandem_c_podiums_age_proche_pct": 0.8,
-          "tandem_c_forme_sorties_120j": 1
+          "tandem_c_forme_sorties_120j": 2,
+          "tandem_c_forme_podiums_120j": 1.0
         },
-        "bonus_direct": 0.0279,
-        "bonus_direct_age_forme": 0.0279,
+        "bonus_direct": 0.0583,
+        "bonus_direct_age_forme": 0.0583,
         "age_dernier_podium_tandem": 6,
-        "jours_depuis_derniere_sortie_documentee": 113,
+        "jours_depuis_derniere_sortie_documentee": 21,
         "sorties": 5,
         "victoires": 3,
         "podiums": 4,
         "sorties_parcours": 0,
         "podiums_parcours": 0,
-        "capture_historique_utc": "2026-12-05T13:05:23.836983+00:00"
+        "capture_historique_utc": "2026-12-27T16:25:51.600861+00:00"
       }
-    },
-    {
-      "numero": 2,
-      "nom": "EL DORADO BAR",
-      "score_direct": 3.0789,
-      "score_direct_sans_avis": 3.0789,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU_MUSIQUE_SEULE",
-      "forme_pmu_direct": 3.0789,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
     },
     {
       "numero": 1,
@@ -529,7 +574,9 @@
       "score_direct": 2.8336,
       "score_direct_sans_avis": 2.8336,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -546,6 +593,42 @@
       "ferrures_historiques_comparees": 5,
       "source_ferrure_courante": "PMU",
       "identifiant_historique": "2775637"
+    },
+    {
+      "numero": 2,
+      "nom": "EL DORADO BAR",
+      "score_direct": 2.5395,
+      "score_direct_sans_avis": 2.4895,
+      "avis_direct": {
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
+        "signaux": {},
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 3.0789,
+      "forme_geny_direct": 2.2369,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 12,
+      "distance_proche": 9,
+      "comparabilite_moyenne": 0.5078,
+      "ferrures_historiques_comparees": 12,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2744625",
+      "record_parcours": {
+        "chrono_record_sec_km": 72.0,
+        "chrono_record_nb_sorties": 4,
+        "chrono_record_age_jours": 308,
+        "chrono_parcours_recent_sec_km": 72.0,
+        "chrono_parcours_recent_nb_sorties": 1
+      }
     }
   ],
   "note": "Direct heuristique: musique PMU et historiques Geny anterieurs ponderes par discipline, distance, hippodrome, ferrure documentee et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Scores non calibres; facteurs manquants explicites.",
@@ -563,7 +646,7 @@
       "gains_carriere_euros": 176953.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:13.908394+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
       "sorties_verifiees": 27,
       "sorties_observees": 27,
       "fenetre_crack_jours": 1095,
@@ -579,26 +662,37 @@
       "historique_extrait_utc": "2026-12-04T22:48:51.894866+00:00",
       "source_historique": "https://www.geny.com/cheval/2775637-patton",
       "identifiant_historique": "2775637",
-      "calcul_utc": "2026-12-27T14:16:15.158742+00:00"
+      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
     },
     "2": {
       "nom": "EL DORADO BAR",
       "statut": "",
-      "est_crack": null,
-      "est_haut_potentiel": null,
+      "est_crack": false,
+      "est_haut_potentiel": false,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": "Historique pré-départ vérifié indisponible",
-      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
+      "motif_crack": null,
+      "motif_haut_potentiel": null,
       "gains_carriere_euros": 180522.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:13.908394+00:00",
-      "sorties_verifiees": 0,
-      "sorties_observees": 0,
+      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "sorties_verifiees": 32,
+      "sorties_observees": 32,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:15.158742+00:00"
+      "jours_depuis_derniere_sortie": 33,
+      "rentree_apres_pause": false,
+      "performeur_regulier": true,
+      "specialiste_grands_rendez_vous": false,
+      "bilan_regularite": "6 victoires, 10 podiums / 18 sorties interprétables (730 j)",
+      "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
+      "bilan_disqualifications": "4/32 sorties documentées (1095 j)",
+      "profondeur_observee_jours": 1080,
+      "historique_extrait_utc": "2026-12-27T16:10:24.569894+00:00",
+      "source_historique": "https://www.geny.com/cheval/2744625-el-dorado-bar",
+      "identifiant_historique": "2744625",
+      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
     },
     "3": {
       "nom": "HERAKLION DESBOIS",
@@ -612,12 +706,12 @@
       "gains_carriere_euros": 204085.0,
       "age_ans": 9,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:13.908394+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:15.158742+00:00"
+      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
     },
     "4": {
       "nom": "KISS ME AGAIN",
@@ -631,7 +725,7 @@
       "gains_carriere_euros": 212685.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:13.908394+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
       "sorties_verifiees": 27,
       "sorties_observees": 27,
       "fenetre_crack_jours": 1095,
@@ -647,7 +741,7 @@
       "historique_extrait_utc": "2026-12-04T01:08:18.262256+00:00",
       "source_historique": "https://www.geny.com/cheval/2769209-kiss-me-again",
       "identifiant_historique": "2769209",
-      "calcul_utc": "2026-12-27T14:16:15.158742+00:00"
+      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
     },
     "5": {
       "nom": "FASHION MONGER",
@@ -661,23 +755,23 @@
       "gains_carriere_euros": 222516.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:13.908394+00:00",
-      "sorties_verifiees": 20,
-      "sorties_observees": 20,
+      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "sorties_verifiees": 21,
+      "sorties_observees": 21,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "jours_depuis_derniere_sortie": 115,
+      "jours_depuis_derniere_sortie": 23,
       "rentree_apres_pause": false,
       "performeur_regulier": true,
       "specialiste_grands_rendez_vous": false,
-      "bilan_regularite": "7 victoires, 13 podiums / 15 sorties interprétables (730 j)",
+      "bilan_regularite": "8 victoires, 14 podiums / 16 sorties interprétables (730 j)",
       "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
-      "bilan_disqualifications": "3/20 sorties documentées (1095 j)",
+      "bilan_disqualifications": "3/21 sorties documentées (1095 j)",
       "profondeur_observee_jours": 884,
-      "historique_extrait_utc": "2026-12-05T13:05:23.836983+00:00",
+      "historique_extrait_utc": "2026-12-27T16:25:51.600861+00:00",
       "source_historique": "https://www.geny.com/cheval/2768689-fashion-monger",
       "identifiant_historique": "2768689",
-      "calcul_utc": "2026-12-27T14:16:15.158742+00:00"
+      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
     },
     "6": {
       "nom": "EVERY TIME WINNER",
@@ -691,12 +785,12 @@
       "gains_carriere_euros": 226538.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:13.908394+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:15.158742+00:00"
+      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
     },
     "7": {
       "nom": "MATEO DI QUATTRO",
@@ -710,7 +804,7 @@
       "gains_carriere_euros": 228810.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:13.908394+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
       "sorties_verifiees": 37,
       "sorties_observees": 37,
       "fenetre_crack_jours": 1095,
@@ -726,26 +820,37 @@
       "historique_extrait_utc": "2026-11-25T20:58:13.747076+00:00",
       "source_historique": "https://www.geny.com/cheval/2741652-mateo-di-quattro/course/1700113",
       "identifiant_historique": "2741652",
-      "calcul_utc": "2026-12-27T14:16:15.158742+00:00"
+      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
     },
     "8": {
       "nom": "CAVIAR FROM MINE",
       "statut": "",
-      "est_crack": null,
-      "est_haut_potentiel": null,
+      "est_crack": false,
+      "est_haut_potentiel": false,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": "Historique pré-départ vérifié indisponible",
-      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
+      "motif_crack": null,
+      "motif_haut_potentiel": null,
       "gains_carriere_euros": 229207.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:13.908394+00:00",
-      "sorties_verifiees": 0,
-      "sorties_observees": 0,
+      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "sorties_verifiees": 26,
+      "sorties_observees": 26,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:15.158742+00:00"
+      "jours_depuis_derniere_sortie": 31,
+      "rentree_apres_pause": false,
+      "performeur_regulier": false,
+      "specialiste_grands_rendez_vous": false,
+      "bilan_regularite": "5 victoires, 5 podiums / 18 sorties interprétables (730 j)",
+      "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
+      "bilan_disqualifications": "4/26 sorties documentées (1095 j)",
+      "profondeur_observee_jours": 1011,
+      "historique_extrait_utc": "2026-12-27T16:11:30.240813+00:00",
+      "source_historique": "https://www.geny.com/cheval/2766654-caviar-from-mine",
+      "identifiant_historique": "2766654",
+      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
     },
     "9": {
       "nom": "PANTOCRATOR",
@@ -759,7 +864,7 @@
       "gains_carriere_euros": 230089.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:13.908394+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
       "sorties_verifiees": 35,
       "sorties_observees": 35,
       "fenetre_crack_jours": 1095,
@@ -775,7 +880,7 @@
       "historique_extrait_utc": "2026-11-22T23:54:05.199244+00:00",
       "source_historique": "https://www.geny.com/cheval/2761505-pantocrator/course/1699526",
       "identifiant_historique": "2761505",
-      "calcul_utc": "2026-12-27T14:16:15.158742+00:00"
+      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
     },
     "10": {
       "nom": "KOMPANY VINCENT",
@@ -789,7 +894,7 @@
       "gains_carriere_euros": 230960.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:13.908394+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
       "sorties_verifiees": 28,
       "sorties_observees": 28,
       "fenetre_crack_jours": 1095,
@@ -805,7 +910,7 @@
       "historique_extrait_utc": "2026-12-05T01:09:55.226967+00:00",
       "source_historique": "https://www.geny.com/cheval/2761944-kompany-vincent",
       "identifiant_historique": "2761944",
-      "calcul_utc": "2026-12-27T14:16:15.158742+00:00"
+      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
     },
     "11": {
       "nom": "COMPETIVO",
@@ -819,23 +924,23 @@
       "gains_carriere_euros": 245043.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:13.908394+00:00",
-      "sorties_verifiees": 36,
-      "sorties_observees": 36,
+      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "sorties_verifiees": 37,
+      "sorties_observees": 37,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "jours_depuis_derniere_sortie": 54,
+      "jours_depuis_derniere_sortie": 10,
       "rentree_apres_pause": false,
       "performeur_regulier": true,
       "specialiste_grands_rendez_vous": false,
-      "bilan_regularite": "4 victoires, 11 podiums / 19 sorties interprétables (730 j)",
+      "bilan_regularite": "4 victoires, 12 podiums / 20 sorties interprétables (730 j)",
       "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
-      "bilan_disqualifications": "0/36 sorties documentées (1095 j)",
+      "bilan_disqualifications": "0/37 sorties documentées (1095 j)",
       "profondeur_observee_jours": 1035,
-      "historique_extrait_utc": "2026-12-17T12:07:48.371979+00:00",
+      "historique_extrait_utc": "2026-12-27T16:26:17.306613+00:00",
       "source_historique": "https://www.geny.com/cheval/2783742-competivo",
       "identifiant_historique": "2783742",
-      "calcul_utc": "2026-12-27T14:16:15.158742+00:00"
+      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
     },
     "12": {
       "nom": "JIBI DU FRUITIER",
@@ -849,7 +954,7 @@
       "gains_carriere_euros": 253865.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:13.908394+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
       "sorties_verifiees": 48,
       "sorties_observees": 48,
       "fenetre_crack_jours": 1095,
@@ -865,42 +970,53 @@
       "historique_extrait_utc": "2026-12-21T19:08:15.396522+00:00",
       "source_historique": "https://www.geny.com/cheval/2728036-jibi-du-fruitier",
       "identifiant_historique": "2728036",
-      "calcul_utc": "2026-12-27T14:16:15.158742+00:00"
+      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
     },
     "13": {
       "nom": "HELIOS SOMOLLI",
       "statut": "",
-      "est_crack": null,
-      "est_haut_potentiel": null,
+      "est_crack": false,
+      "est_haut_potentiel": false,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": "Historique pré-départ vérifié indisponible",
-      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
+      "motif_crack": null,
+      "motif_haut_potentiel": null,
       "gains_carriere_euros": 254120.0,
       "age_ans": 9,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T14:16:13.908394+00:00",
-      "sorties_verifiees": 0,
-      "sorties_observees": 0,
+      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "sorties_verifiees": 20,
+      "sorties_observees": 20,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T14:16:15.158742+00:00"
+      "jours_depuis_derniere_sortie": 16,
+      "rentree_apres_pause": false,
+      "performeur_regulier": false,
+      "specialiste_grands_rendez_vous": false,
+      "bilan_regularite": "1 victoires, 1 podiums / 11 sorties interprétables (730 j)",
+      "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
+      "bilan_disqualifications": "2/20 sorties documentées (1095 j)",
+      "profondeur_observee_jours": 929,
+      "historique_extrait_utc": "2026-12-27T16:08:12.569465+00:00",
+      "source_historique": "https://www.geny.com/cheval/2662919-helios-somolli",
+      "identifiant_historique": "2662919",
+      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
     }
   },
   "candidat_geny": {
     "version": "geny-contexte-v2",
     "top3": [
       5,
-      2,
-      1
+      1,
+      4
     ],
     "partants_avec_signaux": 7
   },
   "candidat_tandem_carriere": {
     "top3": [
       5,
-      2,
-      1
+      1,
+      2
     ],
     "partants_documentes": 5,
     "bonus_max": 0.15,
@@ -909,8 +1025,8 @@
   "candidat_tandem_age_forme": {
     "top3": [
       5,
-      2,
-      1
+      1,
+      2
     ],
     "partants_documentes": 5,
     "bonus_max": 0.15,
@@ -918,16 +1034,16 @@
   },
   "couverture_sources": {
     "avis_direct": {
-      "PMU": 0,
-      "Geny": 0,
+      "PMU": 13,
+      "Geny": 7,
       "ZEturf": 0
     },
     "pmu_musique": 13,
-    "geny_historique": 8,
-    "pmu_seul": 5,
+    "geny_historique": 11,
+    "pmu_seul": 2,
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-27T14:16:15.158742+00:00",
+  "calcul_utc": "2026-12-27T16:31:39.339972+00:00",
   "premier_calcul_utc": "2026-12-26T12:03:33.593074+00:00"
 }

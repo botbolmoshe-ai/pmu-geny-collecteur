@@ -1,10 +1,10 @@
 {
   "date": "2026-12-29",
   "course": "R1C2",
-  "calcul_utc": "2026-12-27T14:16:23.259889+00:00",
+  "calcul_utc": "2026-12-27T16:31:49.813972+00:00",
   "depart": "2026-12-29T14:30:00+01:00",
-  "donnees_observees_utc": "2026-12-27T14:16:18.546057+00:00",
-  "avis_observes_utc": "2026-12-27T14:16:18.837656+00:00",
+  "donnees_observees_utc": "2026-12-27T16:31:43.849170+00:00",
+  "avis_observes_utc": "2026-12-27T16:31:44.165649+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -104,21 +104,21 @@
     "saison_taux_podiums"
   ],
   "couverture_variables": {
-    "courses_30j": 11,
-    "courses_60j": 11,
-    "courses_120j": 11,
+    "courses_30j": 14,
+    "courses_60j": 14,
+    "courses_120j": 14,
     "podiums_30j": 9,
-    "podiums_120j": 9,
-    "victoires_120j": 11,
-    "disqualifications_120j": 11,
-    "score_forme": 9,
+    "podiums_120j": 11,
+    "victoires_120j": 14,
+    "disqualifications_120j": 14,
+    "score_forme": 11,
     "forme_30j": 9,
-    "forme_ancien": 0,
-    "jours_repos": 9,
+    "forme_ancien": 2,
+    "jours_repos": 11,
     "distance_m": 16,
-    "distance_ecart_m": 9,
+    "distance_ecart_m": 11,
     "aptitude_hippodrome": 6,
-    "taux_podium_distance": 9,
+    "taux_podium_distance": 11,
     "nb_partants": 16,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -138,10 +138,10 @@
     "ferrure_pp": 16,
     "discipline_montee": 16,
     "forme_pmu_discipline": 11,
-    "forme_geny_comparable": 9,
-    "forme_ferrure_neutre": 4,
-    "forme_ferrure_moderee": 4,
-    "forme_ferrure_actuelle": 4,
+    "forme_geny_comparable": 11,
+    "forme_ferrure_neutre": 6,
+    "forme_ferrure_moderee": 6,
+    "forme_ferrure_actuelle": 6,
     "chrono_comparable_mediane_sec_km": 0,
     "chrono_comparable_nb_sorties": 0,
     "tandem_podium_lisse": 2,
@@ -157,8 +157,8 @@
     "recul_depart_m": 16,
     "est_crack": 0,
     "est_haut_potentiel": 0,
-    "sorties_geny_comparables_120j": 11,
-    "ferrures_historiques_comparees": 4,
+    "sorties_geny_comparables_120j": 14,
+    "ferrures_historiques_comparees": 6,
     "duo_sorties": 0,
     "duo_victoires_pct": 0,
     "duo_podiums_pct": 0,
@@ -171,12 +171,12 @@
     "confrontations_classees": 0,
     "adversaires_devances": 0,
     "confrontations_gagnees_pct": 0,
-    "avis_pmu_editorial_top3": 0,
-    "avis_pmu_score_texte": 0,
-    "avis_geny_favori": 0,
-    "avis_geny_opposant": 0,
-    "avis_geny_outsider": 0,
-    "avis_geny_delaisse": 0,
+    "avis_pmu_editorial_top3": 16,
+    "avis_pmu_score_texte": 7,
+    "avis_geny_favori": 6,
+    "avis_geny_opposant": 6,
+    "avis_geny_outsider": 6,
+    "avis_geny_delaisse": 6,
     "avis_geny_aptitude_parcours": 0,
     "avis_geny_risque_faute": 0,
     "avis_geny_preparation": 0,
@@ -186,16 +186,16 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 11,
-    "carriere_victoires": 11,
-    "carriere_podiums": 11,
-    "saison_sorties": 9,
-    "saison_taux_victoires": 9,
-    "saison_taux_podiums": 9
+    "carriere_sorties": 14,
+    "carriere_victoires": 14,
+    "carriere_podiums": 14,
+    "saison_sorties": 11,
+    "saison_taux_victoires": 11,
+    "saison_taux_podiums": 11
   },
   "couverture_signaux": {
     "PMU": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 16,
       "observations_apprentissage": {
         "avis_pmu_editorial_top3": 686,
         "avis_pmu_score_texte": 386,
@@ -203,7 +203,7 @@
       }
     },
     "Geny": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 6,
       "observations_apprentissage": {
         "avis_geny_favori": 1110,
         "avis_geny_opposant": 1110,
@@ -226,7 +226,7 @@
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 11,
+      "partants_renseignes": 14,
       "observations_apprentissage": {
         "carriere_sorties": 676,
         "carriere_victoires": 676,
@@ -234,7 +234,7 @@
       }
     },
     "Forme depuis janvier": {
-      "partants_renseignes": 9,
+      "partants_renseignes": 11,
       "observations_apprentissage": {
         "saison_sorties": 641,
         "saison_taux_victoires": 641,
@@ -334,7 +334,13 @@
         "piste_pmu_mixte": 1,
         "marge_plafond_gains_eur": 9000.0,
         "effectif_partants_releve": 16,
-        "rang_gains_lot": 14
+        "rang_gains_lot": 14,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0
       }
     },
     {
@@ -418,14 +424,21 @@
         "piste_pmu_mixte": 1,
         "marge_plafond_gains_eur": 9000.0,
         "effectif_partants_releve": 16,
-        "rang_gains_lot": 14
+        "rang_gains_lot": 14,
+        "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0
       }
     },
     {
       "numero": 3,
-      "cheval_id": "",
+      "cheval_id": "2908624",
       "nom": "OLIVERIE D'AGADIR",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -438,11 +451,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2908624-oliverie-d-agadir",
+      "historique_extrait_utc": "2026-12-27T16:13:26.251115+00:00",
       "intervenants_pmu": {
         "driver_score": "ALAMY",
         "entraineur_score": "THLEVESQUE"
@@ -450,24 +463,31 @@
       "driver_pmu_libelle": "A. LAMY",
       "score_direct_pmu": 0.0,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 1,
+        "courses_120j": 1,
         "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
+        "podiums_120j": 0.0,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
+        "score_forme": 0.0,
         "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "forme_ancien": 0.0,
+        "jours_repos": 38,
         "distance_m": 2200.0,
         "discipline_montee": 1,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
+        "forme_geny_comparable": 0.0,
+        "distance_ecart_m": 225.0,
         "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "taux_podium_distance": 0.0,
         "nb_partants": 16.0,
+        "sorties_geny_comparables_120j": 1,
+        "carriere_sorties": 1,
+        "carriere_victoires": 0,
+        "carriere_podiums": 0,
+        "saison_sorties": 1,
+        "saison_taux_victoires": 0.0,
+        "saison_taux_podiums": 0.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.30952380952380953,
@@ -486,6 +506,11 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 0.0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 1.4957,
+        "ferrures_historiques_comparees": 1,
+        "forme_ferrure_moderee": 1.4957,
+        "forme_ferrure_actuelle": 1.4957,
+        "disqualifications_120j_documentees": 0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -502,7 +527,12 @@
         "piste_pmu_mixte": 1,
         "marge_plafond_gains_eur": 9000.0,
         "effectif_partants_releve": 16,
-        "rang_gains_lot": 14
+        "rang_gains_lot": 14,
+        "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0
       }
     },
     {
@@ -600,7 +630,8 @@
         "piste_pmu_mixte": 1,
         "marge_plafond_gains_eur": 8760.0,
         "effectif_partants_releve": 16,
-        "rang_gains_lot": 13
+        "rang_gains_lot": 13,
+        "avis_pmu_editorial_top3": 0
       }
     },
     {
@@ -699,6 +730,7 @@
         "marge_plafond_gains_eur": 8670.0,
         "effectif_partants_releve": 16,
         "rang_gains_lot": 11,
+        "avis_pmu_editorial_top3": 0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.0,
@@ -801,6 +833,7 @@
         "marge_plafond_gains_eur": 8670.0,
         "effectif_partants_releve": 16,
         "rang_gains_lot": 11,
+        "avis_pmu_editorial_top3": 0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.0
@@ -808,9 +841,12 @@
     },
     {
       "numero": 7,
-      "cheval_id": "",
+      "cheval_id": "2898895",
       "nom": "OASIENNE",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "disqualifications_documentees": "INEXISTANT",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -823,11 +859,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2898895-oasienne",
+      "historique_extrait_utc": "2026-12-27T16:12:35.800391+00:00",
       "intervenants_pmu": {
         "driver_score": "MMOTTIER",
         "entraineur_score": "JFSENET"
@@ -835,13 +871,13 @@
       "driver_pmu_libelle": "M. MOTTIER",
       "score_direct_pmu": 0.0,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 0,
+        "courses_120j": 0,
         "podiums_30j": null,
         "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
         "score_forme": null,
         "forme_30j": null,
         "forme_ancien": null,
@@ -853,6 +889,10 @@
         "aptitude_hippodrome": null,
         "taux_podium_distance": null,
         "nb_partants": 16.0,
+        "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 7,
+        "carriere_victoires": 0,
+        "carriere_podiums": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.40625,
@@ -887,7 +927,13 @@
         "piste_pmu_mixte": 1,
         "marge_plafond_gains_eur": 8620.0,
         "effectif_partants_releve": 16,
-        "rang_gains_lot": 10
+        "rang_gains_lot": 10,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0
       }
     },
     {
@@ -914,7 +960,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2904245-ocarina-lebel",
-      "historique_extrait_utc": "2026-12-02T22:14:50.295852+00:00",
+      "historique_extrait_utc": "2026-12-27T16:26:42.610810+00:00",
       "intervenants_pmu": {
         "driver_score": "ABARRIER",
         "entraineur_score": "ABUISSON"
@@ -941,7 +987,7 @@
         "taux_podium_distance": null,
         "nb_partants": 16.0,
         "sorties_geny_comparables_120j": 0,
-        "carriere_sorties": 3,
+        "carriere_sorties": 4,
         "carriere_victoires": 0,
         "carriere_podiums": 0,
         "avis_experts_score": null,
@@ -978,7 +1024,13 @@
         "piste_pmu_mixte": 1,
         "marge_plafond_gains_eur": 8450.0,
         "effectif_partants_releve": 16,
-        "rang_gains_lot": 9
+        "rang_gains_lot": 9,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0
       }
     },
     {
@@ -1076,7 +1128,8 @@
         "piste_pmu_mixte": 1,
         "marge_plafond_gains_eur": 8400.0,
         "effectif_partants_releve": 16,
-        "rang_gains_lot": 7
+        "rang_gains_lot": 7,
+        "avis_pmu_editorial_top3": 0
       }
     },
     {
@@ -1170,7 +1223,9 @@
         "piste_pmu_mixte": 1,
         "marge_plafond_gains_eur": 8400.0,
         "effectif_partants_releve": 16,
-        "rang_gains_lot": 7
+        "rang_gains_lot": 7,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0
       }
     },
     {
@@ -1265,6 +1320,7 @@
         "marge_plafond_gains_eur": 8340.0,
         "effectif_partants_releve": 16,
         "rang_gains_lot": 6,
+        "avis_pmu_editorial_top3": 0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.0
@@ -1358,7 +1414,9 @@
         "piste_pmu_mixte": 1,
         "marge_plafond_gains_eur": 8275.0,
         "effectif_partants_releve": 16,
-        "rang_gains_lot": 5
+        "rang_gains_lot": 5,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0
       }
     },
     {
@@ -1453,6 +1511,7 @@
         "marge_plafond_gains_eur": 7840.0,
         "effectif_partants_releve": 16,
         "rang_gains_lot": 4,
+        "avis_pmu_editorial_top3": 0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.0
@@ -1556,6 +1615,8 @@
         "marge_plafond_gains_eur": 7350.0,
         "effectif_partants_releve": 16,
         "rang_gains_lot": 3,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.0,
@@ -1568,9 +1629,11 @@
     },
     {
       "numero": 15,
-      "cheval_id": "",
+      "cheval_id": "2904175",
       "nom": "OLYANNA",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -1583,11 +1646,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2904175-olyanna",
+      "historique_extrait_utc": "2026-12-27T16:13:01.217330+00:00",
       "intervenants_pmu": {
         "driver_score": "MMECLEVESQUE",
         "entraineur_score": "THLEVESQUE"
@@ -1595,24 +1658,31 @@
       "driver_pmu_libelle": "Mme C. LEVESQUE",
       "score_direct_pmu": 2.2,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 1,
+        "courses_120j": 1,
         "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
+        "podiums_120j": 0.0,
+        "victoires_120j": 0,
+        "disqualifications_120j": 1,
+        "score_forme": 0.0,
         "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "forme_ancien": 0.0,
+        "jours_repos": 38,
         "distance_m": 2200.0,
         "discipline_montee": 1,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
+        "forme_geny_comparable": 0.0,
+        "distance_ecart_m": 225.0,
         "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "taux_podium_distance": 0.0,
         "nb_partants": 16.0,
+        "sorties_geny_comparables_120j": 1,
+        "carriere_sorties": 3,
+        "carriere_victoires": 0,
+        "carriere_podiums": 1,
+        "saison_sorties": 1,
+        "saison_taux_victoires": 0.0,
+        "saison_taux_podiums": 0.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.25,
@@ -1631,6 +1701,11 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 0.0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 1.4957,
+        "ferrures_historiques_comparees": 1,
+        "forme_ferrure_moderee": 1.4957,
+        "forme_ferrure_actuelle": 1.4957,
+        "disqualifications_120j_documentees": 1,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1647,7 +1722,12 @@
         "piste_pmu_mixte": 1,
         "marge_plafond_gains_eur": 6480.0,
         "effectif_partants_releve": 16,
-        "rang_gains_lot": 2
+        "rang_gains_lot": 2,
+        "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0
       }
     },
     {
@@ -1744,6 +1824,8 @@
         "marge_plafond_gains_eur": 2765.0,
         "effectif_partants_releve": 16,
         "rang_gains_lot": 1,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.0
@@ -1763,120 +1845,120 @@
   },
   "top3": [
     {
-      "numero": 16,
-      "nom": "ORNIKA DE MORGANE",
-      "cheval_id": "2900158",
-      "score_non_calibre": 0.56869
-    },
-    {
       "numero": 14,
       "nom": "OFFENSIVE LINE",
       "cheval_id": "2910616",
-      "score_non_calibre": 0.51163
+      "score_non_calibre": 0.72114
     },
     {
-      "numero": 1,
-      "nom": "OBILABAMA",
-      "cheval_id": "",
-      "score_non_calibre": 0.43897
-    }
-  ],
-  "classement_complet": [
-    {
-      "numero": 16,
-      "nom": "ORNIKA DE MORGANE",
-      "cheval_id": "2900158",
-      "score_non_calibre": 0.56869
-    },
-    {
-      "numero": 14,
-      "nom": "OFFENSIVE LINE",
-      "cheval_id": "2910616",
-      "score_non_calibre": 0.51163
-    },
-    {
-      "numero": 1,
-      "nom": "OBILABAMA",
-      "cheval_id": "",
-      "score_non_calibre": 0.43897
-    },
-    {
-      "numero": 2,
-      "nom": "OLYMPE DU GUELIER",
-      "cheval_id": "",
-      "score_non_calibre": 0.39949
-    },
-    {
-      "numero": 11,
-      "nom": "OSLO DE BEYLEV",
-      "cheval_id": "2898903",
-      "score_non_calibre": 0.39087
-    },
-    {
-      "numero": 9,
-      "nom": "ONLY PERRINE",
-      "cheval_id": "2910389",
-      "score_non_calibre": 0.3829
-    },
-    {
-      "numero": 6,
-      "nom": "OPALE DE L'AVRE",
-      "cheval_id": "2908813",
-      "score_non_calibre": 0.37532
-    },
-    {
-      "numero": 4,
-      "nom": "OLGA PASS",
-      "cheval_id": "2910384",
-      "score_non_calibre": 0.36349
+      "numero": 7,
+      "nom": "OASIENNE",
+      "cheval_id": "2898895",
+      "score_non_calibre": 0.64403
     },
     {
       "numero": 12,
       "nom": "OCALA",
       "cheval_id": "2908809",
-      "score_non_calibre": 0.35931
+      "score_non_calibre": 0.5806
+    }
+  ],
+  "classement_complet": [
+    {
+      "numero": 14,
+      "nom": "OFFENSIVE LINE",
+      "cheval_id": "2910616",
+      "score_non_calibre": 0.72114
     },
     {
-      "numero": 5,
-      "nom": "OMAHA DE SAFRAN",
-      "cheval_id": "2910617",
-      "score_non_calibre": 0.35553
+      "numero": 7,
+      "nom": "OASIENNE",
+      "cheval_id": "2898895",
+      "score_non_calibre": 0.64403
     },
     {
-      "numero": 13,
-      "nom": "OPPIDA",
-      "cheval_id": "2908814",
-      "score_non_calibre": 0.35418
+      "numero": 12,
+      "nom": "OCALA",
+      "cheval_id": "2908809",
+      "score_non_calibre": 0.5806
+    },
+    {
+      "numero": 1,
+      "nom": "OBILABAMA",
+      "cheval_id": "",
+      "score_non_calibre": 0.54402
+    },
+    {
+      "numero": 16,
+      "nom": "ORNIKA DE MORGANE",
+      "cheval_id": "2900158",
+      "score_non_calibre": 0.537
     },
     {
       "numero": 15,
       "nom": "OLYANNA",
-      "cheval_id": "",
-      "score_non_calibre": 0.32042
+      "cheval_id": "2904175",
+      "score_non_calibre": 0.31477
     },
     {
       "numero": 10,
       "nom": "OPHELISSIMA",
       "cheval_id": "2899350",
-      "score_non_calibre": 0.31678
+      "score_non_calibre": 0.2897
     },
     {
-      "numero": 3,
-      "nom": "OLIVERIE D'AGADIR",
-      "cheval_id": "",
-      "score_non_calibre": 0.30617
+      "numero": 11,
+      "nom": "OSLO DE BEYLEV",
+      "cheval_id": "2898903",
+      "score_non_calibre": 0.19129
     },
     {
-      "numero": 7,
-      "nom": "OASIENNE",
-      "cheval_id": "",
-      "score_non_calibre": 0.30029
+      "numero": 9,
+      "nom": "ONLY PERRINE",
+      "cheval_id": "2910389",
+      "score_non_calibre": 0.18614
     },
     {
       "numero": 8,
       "nom": "OCARINA LEBEL",
       "cheval_id": "2904245",
-      "score_non_calibre": 0.29374
+      "score_non_calibre": 0.18445
+    },
+    {
+      "numero": 6,
+      "nom": "OPALE DE L'AVRE",
+      "cheval_id": "2908813",
+      "score_non_calibre": 0.18131
+    },
+    {
+      "numero": 4,
+      "nom": "OLGA PASS",
+      "cheval_id": "2910384",
+      "score_non_calibre": 0.17389
+    },
+    {
+      "numero": 5,
+      "nom": "OMAHA DE SAFRAN",
+      "cheval_id": "2910617",
+      "score_non_calibre": 0.16898
+    },
+    {
+      "numero": 13,
+      "nom": "OPPIDA",
+      "cheval_id": "2908814",
+      "score_non_calibre": 0.16816
+    },
+    {
+      "numero": 3,
+      "nom": "OLIVERIE D'AGADIR",
+      "cheval_id": "2908624",
+      "score_non_calibre": 0.14028
+    },
+    {
+      "numero": 2,
+      "nom": "OLYMPE DU GUELIER",
+      "cheval_id": "",
+      "score_non_calibre": 0.13273
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
