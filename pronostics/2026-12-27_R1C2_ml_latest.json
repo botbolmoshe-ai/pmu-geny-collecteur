@@ -1,10 +1,10 @@
 {
   "date": "2026-12-27",
   "course": "R1C2",
-  "calcul_utc": "2026-12-27T09:24:03.750824+00:00",
+  "calcul_utc": "2026-12-27T10:23:54.479412+00:00",
   "depart": "2026-12-27T13:58:00+01:00",
-  "donnees_observees_utc": "2026-12-27T09:23:42.788521+00:00",
-  "avis_observes_utc": "2026-12-27T09:23:56.551315+00:00",
+  "donnees_observees_utc": "2026-12-27T10:23:38.305047+00:00",
+  "avis_observes_utc": "2026-12-27T10:23:48.493136+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -173,13 +173,13 @@
     "confrontations_gagnees_pct": 0,
     "avis_pmu_editorial_top3": 13,
     "avis_pmu_score_texte": 7,
-    "avis_geny_favori": 4,
-    "avis_geny_opposant": 4,
-    "avis_geny_outsider": 4,
-    "avis_geny_delaisse": 4,
-    "avis_geny_aptitude_parcours": 0,
-    "avis_geny_risque_faute": 0,
-    "avis_geny_preparation": 0,
+    "avis_geny_favori": 5,
+    "avis_geny_opposant": 5,
+    "avis_geny_outsider": 5,
+    "avis_geny_delaisse": 5,
+    "avis_geny_aptitude_parcours": 2,
+    "avis_geny_risque_faute": 2,
+    "avis_geny_preparation": 2,
     "zeturf_commentaire_parcours": 1,
     "zeturf_commentaire_faute": 1,
     "zeturf_commentaire_engagement": 1,
@@ -203,7 +203,7 @@
       }
     },
     "Geny": {
-      "partants_renseignes": 4,
+      "partants_renseignes": 5,
       "observations_apprentissage": {
         "avis_geny_favori": 1110,
         "avis_geny_opposant": 1110,
@@ -1235,7 +1235,14 @@
         "marge_plafond_gains_eur": 5310.0,
         "effectif_partants_releve": 13,
         "rang_gains_lot": 5,
-        "avis_pmu_editorial_top3": 0
+        "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 1,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 1
       }
     },
     {
@@ -1345,6 +1352,9 @@
         "avis_geny_opposant": 1,
         "avis_geny_outsider": 0,
         "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "parcours_sorties": 3,
         "parcours_victoires_pct": 0.3333333333333333,
         "parcours_podiums_pct": 0.3333333333333333,
@@ -1791,7 +1801,7 @@
       "numero": 11,
       "nom": "NONEKA",
       "cheval_id": "2865761",
-      "score_non_calibre": 0.59433
+      "score_non_calibre": 0.55455
     },
     {
       "numero": 12,
@@ -1818,12 +1828,6 @@
       "score_non_calibre": 0.22366
     },
     {
-      "numero": 10,
-      "nom": "NEUILLY DE PLAY",
-      "cheval_id": "2872300",
-      "score_non_calibre": 0.19479
-    },
-    {
       "numero": 5,
       "nom": "NO ONE",
       "cheval_id": "2862347",
@@ -1834,6 +1838,12 @@
       "nom": "NEVALE VET",
       "cheval_id": "2882558",
       "score_non_calibre": 0.13596
+    },
+    {
+      "numero": 10,
+      "nom": "NEUILLY DE PLAY",
+      "cheval_id": "2872300",
+      "score_non_calibre": 0.05799
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
