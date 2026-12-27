@@ -211,6 +211,11 @@ def intention_course(cache, cle, course, numero, nom, avis_zeturf, observation):
                                    {'depart': course['depart'], 'numero': numero, 'nom': nom}),
               *(avis_zeturf[champ] for champ in (COMMENTAIRE, BRUIT) if champ in avis_zeturf))
     etat, source = intention(textes)
+    if source == 'MENTION_EDITORIALE':
+        # Les mentions ne sont pas des déclarations vérifiées de l'entraîneur.
+        # Conserver séparément pour mesure prospective, sans modifier le modèle actif.
+        return {'objectif_course_mention_editoriale': int(etat == 'OBJECTIF_COURSE'),
+                'transition_course_mention_editoriale': int(etat == 'TRANSITION')}
     if source != 'ENTOURAGE_ATTRIBUE':
         return {}
     from .rapprochement_v20_6 import norm

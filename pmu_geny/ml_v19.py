@@ -76,6 +76,18 @@ def numeric(v):
         return x if math.isfinite(x) else None
     except (ValueError,TypeError): return None
 
+def age_relatif_lot(rows):
+    """Ecart à l'âge médian du lot pré-départ, seulement si tous les âges sont connus."""
+    from statistics import median
+
+    ages = [numeric(r['features'].get('age_ans')) for r in rows]
+    if len(ages) < 3 or any(a is None or a <= 0 or a != int(a) for a in ages):
+        return
+    centre = median(ages)
+    for row, age in zip(rows, ages):
+        row['features']['age_relatif_lot'] = age - centre
+
+
 def features(horse, history, course, context=None, *, legacy=False):
     """Strictement les informations antérieures à la course; champs absents = None."""
     from .formes_contextuelles_v32 import _classement, _discipline
@@ -288,7 +300,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None,obser
     observations_zeturf = avis_zeturf.observations(cache, engagement, depart, avis_at) if not legacy else {}
     avis_pmu = observations_pmu(cache, course, depart, avis_at) if depart and not legacy else {}
     has_connections = any(p.get('driver_jockey') or p.get('entraineur') for p in profils.values())
-    connection_scores = scores_intervenants(cache, now, discipline) if (
+    connection_scores = scores_intervenants(cache, now, discipline, with_support=True) if (
         not legacy and discipline and has_connections) else {}
     from .avis_experts_v22 import POSITIVE
     preuve_programme = programme_qualifie(course) if not legacy else None
@@ -343,6 +355,9 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None,obser
                 c[indicator]=1 if ferrure_code in code.split('/') else 0
         research = {}
         if not legacy:
+            coach = intervenants.get('entraineur_score')
+            if coach and (support := connection_scores.get(('entraineur_support', coach))):
+                research.update(support)
             profils_course = evaluer_profils(course, {**link, 'historique': histo}, profil, now)
             research.update({key: int(profils_course[key]) for key in SIGNAUX_PROFILS
                              if profils_course[key] is not None})
@@ -427,6 +442,15 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None,obser
     if len(rows)<3:return 'PARTANTS_INSUFFISANTS',[],{}
     if course.get('nombre_declares') and len(seen)!=int(course['nombre_declares']):
         return 'LISTE_PARTANTS_INCOMPLETE',[],{}
+    if not legacy and not unknown_np:
+        age_relatif_lot(rows)
+        if valoriser:
+            # Trace compacte, sans texte d'avis ni seconde requête.
+            champs = ('age_relatif_lot', 'objectif_course_annonce', 'objectif_course_mention_editoriale',
+                      'entraineur_sorties_observees_90j', 'tandem_c_sorties')
+            print(f"CONTEXTE_COURSE {course.get('date')} {course.get('code')} partants={len(rows)} "
+                  + " ".join(f"{champ}={sum(champ in row['features'] for row in rows)}" for champ in champs),
+                  flush=True)
     return 'OK',rows,{'historiques_complets_reutilises':with_history,
                       'historiques_partiels_reutilises':with_partial,'np_non_verifies':unknown_np,
                       'avis_observes_utc':avis_at.isoformat()}
@@ -533,7 +557,7 @@ def dataset(cache, now=None):
     return examples,course_count
 
 
-def scores_intervenants(cache, now, discipline):
+def scores_intervenants(cache, now, discipline, *, with_support=False):
     """Taux de podium lissé sur les captures PMU vérifiées des 90 derniers jours."""
     window = now - timedelta(days=90)
     records, _ = dataset(cache, now)
@@ -561,6 +585,19 @@ def scores_intervenants(cache, now, discipline):
     scores = {key: (sum(row['y'] for row in rows) + 1) / (len(rows) + 5)
               for key, rows in groups.items()
               if len(rows) >= 5 and len({row['course'] for row in rows}) >= 2}
+    if with_support:
+        for (role, name), rows in groups.items():
+            if role != 'entraineur_score':
+                continue
+            recent = [row for row in rows
+                      if datetime.fromisoformat(row['depart']) >= now - timedelta(days=30)]
+            support = {'entraineur_sorties_observees_90j': len(rows),
+                       'entraineur_courses_observees_90j': len({row['course'] for row in rows}),
+                       'entraineur_podiums_observes_90j': sum(row['y'] for row in rows)}
+            if len(recent) >= 5 and len({row['course'] for row in recent}) >= 2:
+                support.update(entraineur_sorties_observees_30j=len(recent),
+                               entraineur_podium_lisse_30j=(sum(row['y'] for row in recent) + 1) / (len(recent) + 5))
+            scores['entraineur_support', name] = support
     for key, results in tandems.items():
         prior = scores.get(('driver_score', key[-1]), .2)
         scores[key] = ((sum(results.values()) + 5 * prior) / (len(results) + 5), len(results))
