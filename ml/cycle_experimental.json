@@ -1,25 +1,25 @@
 {
   "version_cycle": 1,
-  "empreinte_donnees": "b5aa6cecec01a1e99bfd49e79bff82c74b29d78bfaa498cbbc17e5ebff46cff6",
-  "execute_utc": "2026-12-27T17:44:59.984796+00:00",
+  "empreinte_donnees": "bb8006679a60e18d916314572ecded7938648562d711367e1a35ac8e8b0d5588",
+  "execute_utc": "2026-12-27T19:38:41.889543+00:00",
   "statut": "EXPERIMENTAL_NON_CALIBRE_NON_DEPLOYE",
-  "courses_admissibles": 536,
-  "lignes_admissibles": 7253,
+  "courses_admissibles": 537,
+  "lignes_admissibles": 7265,
   "promotion_production": false,
-  "rapport": "ml/experiences/automatique-b5aa6cecec01a1e99bfd/rapport.json",
+  "rapport": "ml/experiences/automatique-bb8006679a60e18d9163/rapport.json",
   "validation_day": "2026-12-26",
   "test_day": "2026-12-27",
   "modele": "regression_logistique",
   "test_ml": {
-    "courses": 9,
-    "chevaux_retrouves": 10,
-    "moyenne": 1.1111111111111112,
-    "au_moins_2_sur_3": 2,
+    "courses": 10,
+    "chevaux_retrouves": 12,
+    "moyenne": 1.2,
+    "au_moins_2_sur_3": 3,
     "exact_3_sur_3": 0,
     "distribution": {
       "0": 1,
       "1": 6,
-      "2": 2
+      "2": 3
     },
     "hits_par_course": {
       "2026-12-27_R1C1": 1,
@@ -30,7 +30,8 @@
       "2026-12-27_R1C6": 1,
       "2026-12-27_R1C7": 0,
       "2026-12-27_R1C8": 1,
-      "2026-12-27_R1C9": 2
+      "2026-12-27_R1C9": 2,
+      "2026-12-27_R4C5": 2
     },
     "selections": {
       "2026-12-27_R1C1": [
@@ -77,15 +78,20 @@
         5,
         6,
         8
+      ],
+      "2026-12-27_R4C5": [
+        10,
+        7,
+        3
       ]
     }
   },
   "comparaison": {
-    "courses": 9,
-    "ecart_moyen": 0.0,
+    "courses": 10,
+    "ecart_moyen": 0.1,
     "ic95_bootstrap_par_course": [
-      -0.3333333333333333,
-      0.3333333333333333
+      -0.2,
+      0.4
     ]
   },
   "decoupage": {
@@ -102,10 +108,10 @@
       "dernier_depart": "2026-12-26T18:10:00+01:00"
     },
     "test": {
-      "courses": 9,
-      "lignes": 118,
+      "courses": 10,
+      "lignes": 130,
       "premier_depart": "2026-12-27T13:23:00+01:00",
-      "dernier_depart": "2026-12-27T18:10:00+01:00"
+      "dernier_depart": "2026-12-27T18:27:00+01:00"
     }
   }
 }
