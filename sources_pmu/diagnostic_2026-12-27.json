@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "horodatage_utc": "2026-12-27T12:01:21.027455+00:00",
+  "horodatage_utc": "2026-12-27T12:35:54.560898+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/27122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 10,
@@ -73,7 +73,6 @@
         "offresInternet",
         "parisEvenement",
         "pays",
-        "prochaineCourse",
         "specialites",
         "statut",
         "timezoneOffset"
@@ -464,8 +463,8 @@
       "code": "R1C1",
       "date": "2026-12-27",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-      "depart": "2026-12-27T13:23:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "depart": "2026-12-27T13:26:00+01:00",
+      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -494,7 +493,7 @@
       "date": "2026-12-27",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-27T13:58:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -766,16 +765,20 @@
       "date": "2026-12-27",
       "hippodrome": "HIPPODROME DE PAU",
       "depart": "2026-12-27T13:07:00+01:00",
-      "statut_pmu": "CHEVAUX_ENTRENT_EN_PISTE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        3,
+        12,
+        7
+      ]
     },
     {
       "code": "R3C5",
       "date": "2026-12-27",
       "hippodrome": "HIPPODROME DE PAU",
-      "depart": "2026-12-27T13:40:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-27T13:42:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -1048,8 +1051,8 @@
       "code": "R1C1",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE LENS",
-      "depart": "2026-12-27T13:23:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "depart": "2026-12-27T13:26:00+01:00",
+      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
       "nombre_declares": 11,
       "num_reunion": 1,
       "num_course": 1,
@@ -1078,7 +1081,7 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE FUSTIGNAC",
       "depart": "2026-12-27T13:58:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 14,
       "num_reunion": 1,
       "num_course": 2,
@@ -1331,5 +1334,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
