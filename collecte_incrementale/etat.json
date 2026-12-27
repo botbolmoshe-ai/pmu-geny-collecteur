@@ -2453,7 +2453,7 @@
         "url_geny": "https://www.geny.com/cheval/2622594-galant-de-carel",
         "course": "1707085"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2622594",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-29T13:01:19.553670+00:00",
@@ -2461,7 +2461,7 @@
       "prochaine_verification_utc": "2026-11-30T13:01:19.553670+00:00",
       "nombre_performances": 116,
       "nombre_annonce_geny": 116,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-09",
       "sync_details": {
@@ -2487,7 +2487,22 @@
       },
       "sync_utc": "2026-11-29T13:37:21.810699+00:00",
       "derniere_course_officielle_utc": "2026-11-29T13:15:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-27T16:23:15.353514+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:116/117"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 117,
+        "nombre_extrait": 116,
+        "diagnostic": "resultats/incremental/2622594/1798388593171452751/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1701257/partants-pronostics"
+      }
     },
     "2622907": {
       "nom": "HANNAH",
@@ -298321,13 +298336,13 @@
     }
   },
   "passage_utc": "2026-12-27T16:06:05.053080+00:00",
-  "maj_utc": "2026-12-27T16:23:09.057096+00:00",
+  "maj_utc": "2026-12-27T16:23:15.403048+00:00",
   "bilan": {
     "chevaux_suivis": 7127,
     "tentatives_collecte": 30,
     "captures_validees": 18,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 10,
+    "captures_incompletes_rejetees": 11,
     "collectes_rejetees": 12,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 5384
@@ -298895,24 +298910,24 @@
   "sync_kpi_utc": "2026-12-27T14:38:02.099022+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-27T16:06:05.053080+00:00",
-    "controle_utc": "2026-12-27T16:23:09.057096+00:00",
+    "controle_utc": "2026-12-27T16:23:15.403048+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 18,
     "premiere_carriere_validee_secondes": 127.65,
-    "captures_incompletes_rejetees": 10,
+    "captures_incompletes_rejetees": 11,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 30,
+    "requetes_http_geny": 31,
     "requetes_geny_par_ressource": {
-      "document": 30
+      "document": 31
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 599.59,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 33.55,
+    "duree_acces_geny_secondes": 35.73,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 63.28,
+    "carrieres_validees_par_heure_cycle": 62.89,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
