@@ -83262,7 +83262,7 @@
         "course": "1707075"
       },
       "id": "2802335",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2021,
       "recherche_geny_par_nom": false,
@@ -83275,7 +83275,7 @@
       "prochaine_verification_utc": "2026-12-01T03:42:45.427188+00:00",
       "nombre_performances": 23,
       "nombre_annonce_geny": 23,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-18",
       "sync_details": {
@@ -83301,7 +83301,22 @@
       },
       "sync_utc": "2026-11-30T03:43:07.014924+00:00",
       "derniere_course_officielle_utc": "2026-11-30T14:43:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-27T16:34:47.970459+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:23/24"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 24,
+        "nombre_extrait": 23,
+        "diagnostic": "resultats/incremental/2802335/1798389287121813806/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1701293/partants-pronostics"
+      }
     },
     "2802338": {
       "nom": "LADY DE BEYLEV",
@@ -298414,13 +298429,13 @@
     }
   },
   "passage_utc": "2026-12-27T16:06:05.053080+00:00",
-  "maj_utc": "2026-12-27T16:34:42.578664+00:00",
+  "maj_utc": "2026-12-27T16:34:48.026194+00:00",
   "bilan": {
     "chevaux_suivis": 7127,
     "tentatives_collecte": 57,
     "captures_validees": 39,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 16,
+    "captures_incompletes_rejetees": 17,
     "collectes_rejetees": 18,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 5384
@@ -298988,24 +299003,24 @@
   "sync_kpi_utc": "2026-12-27T14:38:02.099022+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-27T16:06:05.053080+00:00",
-    "controle_utc": "2026-12-27T16:34:42.578664+00:00",
+    "controle_utc": "2026-12-27T16:34:48.026194+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 39,
     "premiere_carriere_validee_secondes": 127.65,
-    "captures_incompletes_rejetees": 16,
+    "captures_incompletes_rejetees": 17,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 57,
+    "requetes_http_geny": 58,
     "requetes_geny_par_ressource": {
-      "document": 57
+      "document": 58
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 916.81,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 66.12,
+    "duree_acces_geny_secondes": 66.96,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 81.75,
+    "carrieres_validees_par_heure_cycle": 81.49,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
