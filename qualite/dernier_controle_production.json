@@ -1,32 +1,201 @@
 {
-  "controle_utc": "2026-12-27T17:01:59.317444+00:00",
+  "controle_utc": "2026-12-27T17:17:10.042566+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-27T17:01:11.621975+00:00",
+    "plan_utc": "2026-12-27T17:16:02.957227+00:00",
     "date": "2026-12-27",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "PREPARATION_J1",
+    "mode": "GLOBAL",
     "date_preparation": null,
-    "preparation_j1": {
-      "date": "2026-12-28",
-      "creneau": "2026-12-27T18:00:00+01:00",
-      "controle_21h": false
-    },
+    "preparation_j1": null,
     "date_bilan": null,
-    "global_du": false,
+    "global_du": true,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-27T12:23:00+00:00",
     "selection": [],
     "prochain_jalon_utc": null,
     "jalons_dus": [],
     "rapprochements_dus": [],
-    "prochain_rapprochement_utc": "2026-12-27T17:40:00+00:00",
-    "prochain_besoin_utc": "2026-12-27T17:15:00+00:00"
+    "prochain_rapprochement_utc": "2026-12-27T17:43:00+00:00",
+    "prochain_besoin_utc": "2026-12-27T17:43:00+00:00"
   },
-  "courses": [],
+  "courses": [
+    {
+      "course": "2026-12-27_R4C5",
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2026-12-27T08:23:00+00:00",
+          "controle_utc": "2026-12-27T08:25:34.813761+00:00",
+          "reference_utc": "2026-12-27T12:23:00+00:00",
+          "demarrage_utc": "2026-12-27T08:23:27.595706+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-27T08:24:51.531852+00:00",
+          "publication_utc": "2026-12-27T08:25:34.649834+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 154.649834,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-27T08:24:47.700827+00:00",
+              "publication_utc": "2026-12-27T08:25:34.649834+00:00",
+              "sha256": "51f82908682dcc14fc6be753429e0fa56730aaecfd892696fcefb5a02342b6ab",
+              "fichier": "jalons/2026-12-27_R4C5/H4_direct_20261227T082447700827Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-27T08:25:34.649834+00:00",
+              "capture_partants_utc": "2026-12-27T08:23:42.824440+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-27",
+                  "code": "R4C5",
+                  "hippodrome": "HIPPODROME DE CAGNES/MER",
+                  "nom": "GRAND PRIX DE NOEL",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2925
+                },
+                "depart": "2026-12-27T18:27:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-27T08:24:51.531852+00:00",
+              "publication_utc": "2026-12-27T08:25:34.649834+00:00",
+              "sha256": "0c6de82a9c9d8b57d33a4d5f77f0bc0388acb34933827f47026f62cb4d302ea1",
+              "fichier": "jalons/2026-12-27_R4C5/H4_ml_20261227T082451531852Z.json",
+              "empreinte_modele": "c08c8e3e6eda6b4721e35d5bc6f477016732552b6cb367ca4f4f580a327bf73e",
+              "lecture_sheets_utc": "2026-12-27T08:25:34.649834+00:00",
+              "capture_partants_utc": "2026-12-27T08:23:42.824440+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-27",
+                  "code": "R4C5",
+                  "hippodrome": "HIPPODROME DE CAGNES/MER",
+                  "nom": "GRAND PRIX DE NOEL",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2925
+                },
+                "depart": "2026-12-27T18:27:00+01:00"
+              }
+            }
+          }
+        },
+        "H3": {
+          "echeance": "2026-12-27T09:23:00+00:00",
+          "controle_utc": "2026-12-27T09:26:10.103369+00:00",
+          "reference_utc": "2026-12-27T12:23:00+00:00",
+          "demarrage_utc": "2026-12-27T09:23:29.305632+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-27T09:25:19.795441+00:00",
+          "publication_utc": "2026-12-27T09:26:09.903903+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 189.903903,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-27T09:25:14.596708+00:00",
+              "publication_utc": "2026-12-27T09:26:09.903903+00:00",
+              "sha256": "14ba29735c71e14afe00aa81b84bcb12059c9c78b7e0d2c8d9aba50b0f710727",
+              "fichier": "jalons/2026-12-27_R4C5/H3_direct_20261227T092514596708Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-27T09:26:09.903903+00:00",
+              "capture_partants_utc": "2026-12-27T09:23:44.925504+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-27",
+                  "code": "R4C5",
+                  "hippodrome": "HIPPODROME DE CAGNES/MER",
+                  "nom": "GRAND PRIX DE NOEL",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2925
+                },
+                "depart": "2026-12-27T18:27:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-27T09:25:19.795441+00:00",
+              "publication_utc": "2026-12-27T09:26:09.903903+00:00",
+              "sha256": "6bc4af94e54aebf0f2bfa54c82bb5014e04c04aa3e9edb55c5b682ce7ab80e5a",
+              "fichier": "jalons/2026-12-27_R4C5/H3_ml_20261227T092519795441Z.json",
+              "empreinte_modele": "c08c8e3e6eda6b4721e35d5bc6f477016732552b6cb367ca4f4f580a327bf73e",
+              "lecture_sheets_utc": "2026-12-27T09:26:09.903903+00:00",
+              "capture_partants_utc": "2026-12-27T09:23:44.925504+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-27",
+                  "code": "R4C5",
+                  "hippodrome": "HIPPODROME DE CAGNES/MER",
+                  "nom": "GRAND PRIX DE NOEL",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2925
+                },
+                "depart": "2026-12-27T18:27:00+01:00"
+              }
+            }
+          }
+        },
+        "H2": {
+          "echeance": "2026-12-27T10:23:00+00:00",
+          "controle_utc": "2026-12-27T10:25:50.342072+00:00",
+          "reference_utc": "2026-12-27T12:23:00+00:00",
+          "demarrage_utc": "2026-12-27T10:23:26.277337+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-27T10:24:56.720933+00:00",
+          "publication_utc": "2026-12-27T10:25:50.169206+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 170.169206,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-27T10:24:52.410784+00:00",
+              "publication_utc": "2026-12-27T10:25:50.169206+00:00",
+              "sha256": "32f24a51fff7d96428e97d3f4244e31a8d969a7fd3d4c865337d03d05c31337b",
+              "fichier": "jalons/2026-12-27_R4C5/H2_direct_20261227T102452410784Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-27T10:25:50.169206+00:00",
+              "capture_partants_utc": "2026-12-27T10:23:39.145716+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-27",
+                  "code": "R4C5",
+                  "hippodrome": "HIPPODROME DE CAGNES/MER",
+                  "nom": "GRAND PRIX DE NOEL",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2925
+                },
+                "depart": "2026-12-27T18:27:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-27T10:24:56.720933+00:00",
+              "publication_utc": "2026-12-27T10:25:50.169206+00:00",
+              "sha256": "d2377d83886b5fd5b2e28f3035fb83e7b99820e552c6c8fe94bf7ea7de7b0d13",
+              "fichier": "jalons/2026-12-27_R4C5/H2_ml_20261227T102456720933Z.json",
+              "empreinte_modele": "c08c8e3e6eda6b4721e35d5bc6f477016732552b6cb367ca4f4f580a327bf73e",
+              "lecture_sheets_utc": "2026-12-27T10:25:50.169206+00:00",
+              "capture_partants_utc": "2026-12-27T10:23:39.145716+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-27",
+                  "code": "R4C5",
+                  "hippodrome": "HIPPODROME DE CAGNES/MER",
+                  "nom": "GRAND PRIX DE NOEL",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2925
+                },
+                "depart": "2026-12-27T18:27:00+01:00"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "erreurs": [],
+  "global": {
+    "statut": "PUBLIE",
+    "programmes": {
+      "2026-12-27": "2026-12-27T17:16:15.693015+00:00",
+      "2026-12-28": "2026-12-27T17:16:25.606661+00:00"
+    }
+  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-27",
@@ -134,6 +303,5 @@
     },
     "reference_utc": "2026-12-27T12:23:00+00:00"
   },
-  "ipr_jalons_figes": {},
-  "ipr_controle": "INDISPONIBLE"
+  "ipr_jalons_figes": {}
 }
