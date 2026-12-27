@@ -279,9 +279,11 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None,obser
                           if valoriser else {})
     if confrontation_geny:
         print(f"CONFRONTATIONS_GENY_CANDIDAT {course.get('date')} {course.get('code')} "
-              f"partants={len(confrontation_geny)} "
+              f"partants={sum('all' in v for v in confrontation_geny.values())} "
               f"distance_exacte={sum('exact' in v for v in confrontation_geny.values())} "
-              f"distance_proche={sum('near' in v for v in confrontation_geny.values())}", flush=True)
+              f"distance_proche={sum('near' in v for v in confrontation_geny.values())} "
+              f"distance_proche_24m={sum('near_24m' in v for v in confrontation_geny.values())} "
+              f"partants_24m={sum('all_24m' in v for v in confrontation_geny.values())}", flush=True)
     engagement = f"{course.get('date', '')}_{course.get('code', '')}"
     observations_zeturf = avis_zeturf.observations(cache, engagement, depart, avis_at) if not legacy else {}
     avis_pmu = observations_pmu(cache, course, depart, avis_at) if depart and not legacy else {}
