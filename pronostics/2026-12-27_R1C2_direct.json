@@ -3,13 +3,15 @@
   "course": "R1C2",
   "depart": "2026-12-27T13:58:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-27T08:23:39.999316+00:00",
-  "avis_observes_utc": "2026-12-27T08:23:51.573694+00:00",
+  "donnees_observees_utc": "2026-12-27T09:23:42.788521+00:00",
+  "avis_observes_utc": "2026-12-27T09:23:56.551315+00:00",
   "version_moteur": "direct-v34-secours-pmu",
-  "non_partants_confirmes": [],
+  "non_partants_confirmes": [
+    1
+  ],
   "statut": "COMPLET",
-  "observations": 14,
-  "partants_eligibles": 14,
+  "observations": 13,
+  "partants_eligibles": 13,
   "classement_complet": [
     {
       "numero": 8,
@@ -209,39 +211,6 @@
       }
     },
     {
-      "numero": 1,
-      "nom": "NOUMEA LIGNERIES",
-      "score_direct": 2.3064,
-      "score_direct_sans_avis": 2.3064,
-      "avis_direct": {
-        "sources": [
-          "Geny"
-        ],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 2.6579,
-      "forme_geny_direct": 2.1558,
-      "poids_geny_direct": 0.7,
-      "qualite_score": "CONTEXTE_DOCUMENTE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 9,
-      "distance_proche": 2,
-      "comparabilite_moyenne": 0.363,
-      "ferrures_historiques_comparees": 9,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2879128",
-      "record_parcours": {
-        "chrono_record_sec_km": 74.3,
-        "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 52,
-        "chrono_parcours_recent_sec_km": 74.3,
-        "chrono_parcours_recent_nb_sorties": 1
-      }
-    },
-    {
       "numero": 2,
       "nom": "NATIVE DE PLAY",
       "score_direct": 2.0473,
@@ -272,7 +241,8 @@
       "score_direct_sans_avis": 1.9394,
       "avis_direct": {
         "sources": [
-          "PMU"
+          "PMU",
+          "ZEturf"
         ],
         "signaux": {},
         "soutien_editorial": [],
@@ -705,36 +675,6 @@
   "note": "Direct heuristique: musique PMU et historiques Geny anterieurs ponderes par discipline, distance, hippodrome, ferrure documentee et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Scores non calibres; facteurs manquants explicites.",
   "version_profils": "trot-attele-v4",
   "profils_partants": {
-    "1": {
-      "nom": "NOUMEA LIGNERIES",
-      "statut": "",
-      "est_crack": false,
-      "est_haut_potentiel": false,
-      "crack": null,
-      "haut_potentiel": null,
-      "motif_crack": null,
-      "motif_haut_potentiel": null,
-      "gains_carriere_euros": 43590.0,
-      "age_ans": 3,
-      "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
-      "sorties_verifiees": 9,
-      "sorties_observees": 9,
-      "fenetre_crack_jours": 1095,
-      "fenetre_potentiel_jours": 730,
-      "jours_depuis_derniere_sortie": 39,
-      "rentree_apres_pause": false,
-      "performeur_regulier": false,
-      "specialiste_grands_rendez_vous": false,
-      "bilan_regularite": "2 victoires, 6 podiums / 9 sorties interprétables (730 j)",
-      "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
-      "bilan_disqualifications": "2/9 sorties documentées (1095 j)",
-      "profondeur_observee_jours": 300,
-      "historique_extrait_utc": "2026-12-24T13:47:08.834216+00:00",
-      "source_historique": "https://www.geny.com/cheval/2879128-noumea-ligneries",
-      "identifiant_historique": "2879128",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
-    },
     "2": {
       "nom": "NATIVE DE PLAY",
       "statut": "",
@@ -747,7 +687,7 @@
       "gains_carriere_euros": 46720.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T09:23:42.788521+00:00",
       "sorties_verifiees": 18,
       "sorties_observees": 18,
       "fenetre_crack_jours": 1095,
@@ -763,7 +703,7 @@
       "historique_extrait_utc": "2026-12-24T13:45:39.956994+00:00",
       "source_historique": "https://www.geny.com/cheval/2857194-native-de-play",
       "identifiant_historique": "2857194",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
+      "calcul_utc": "2026-12-27T09:23:58.678527+00:00"
     },
     "3": {
       "nom": "NEPTUNE DE BLARY",
@@ -777,7 +717,7 @@
       "gains_carriere_euros": 50690.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T09:23:42.788521+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -793,7 +733,7 @@
       "historique_extrait_utc": "2026-12-08T07:08:09.731448+00:00",
       "source_historique": "https://www.geny.com/cheval/2881458-neptune-de-blary",
       "identifiant_historique": "2881458",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
+      "calcul_utc": "2026-12-27T09:23:58.678527+00:00"
     },
     "4": {
       "nom": "NEVALE VET",
@@ -807,7 +747,7 @@
       "gains_carriere_euros": 52695.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T09:23:42.788521+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -823,7 +763,7 @@
       "historique_extrait_utc": "2026-12-08T07:08:38.343380+00:00",
       "source_historique": "https://www.geny.com/cheval/2882558-nevale-vet",
       "identifiant_historique": "2882558",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
+      "calcul_utc": "2026-12-27T09:23:58.678527+00:00"
     },
     "5": {
       "nom": "NO ONE",
@@ -837,7 +777,7 @@
       "gains_carriere_euros": 55210.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T09:23:42.788521+00:00",
       "sorties_verifiees": 11,
       "sorties_observees": 11,
       "fenetre_crack_jours": 1095,
@@ -853,7 +793,7 @@
       "historique_extrait_utc": "2026-12-08T06:19:59.003051+00:00",
       "source_historique": "https://www.geny.com/cheval/2862347-no-one",
       "identifiant_historique": "2862347",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
+      "calcul_utc": "2026-12-27T09:23:58.678527+00:00"
     },
     "6": {
       "nom": "NOMADE VRIE",
@@ -867,7 +807,7 @@
       "gains_carriere_euros": 59025.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T09:23:42.788521+00:00",
       "sorties_verifiees": 8,
       "sorties_observees": 8,
       "fenetre_crack_jours": 1095,
@@ -883,7 +823,7 @@
       "historique_extrait_utc": "2026-12-08T06:21:22.898590+00:00",
       "source_historique": "https://www.geny.com/cheval/2882174-nomade-vrie",
       "identifiant_historique": "2882174",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
+      "calcul_utc": "2026-12-27T09:23:58.678527+00:00"
     },
     "7": {
       "nom": "NENIGMA",
@@ -897,7 +837,7 @@
       "gains_carriere_euros": 64390.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T09:23:42.788521+00:00",
       "sorties_verifiees": 8,
       "sorties_observees": 8,
       "fenetre_crack_jours": 1095,
@@ -913,7 +853,7 @@
       "historique_extrait_utc": "2026-12-08T07:06:13.862347+00:00",
       "source_historique": "https://www.geny.com/cheval/2882521-nenigma",
       "identifiant_historique": "2882521",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
+      "calcul_utc": "2026-12-27T09:23:58.678527+00:00"
     },
     "8": {
       "nom": "NOHA JOSSELYN",
@@ -927,7 +867,7 @@
       "gains_carriere_euros": 68130.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T09:23:42.788521+00:00",
       "sorties_verifiees": 6,
       "sorties_observees": 6,
       "fenetre_crack_jours": 1095,
@@ -943,7 +883,7 @@
       "historique_extrait_utc": "2026-12-08T06:21:50.556907+00:00",
       "source_historique": "https://www.geny.com/cheval/2893483-noha-josselyn",
       "identifiant_historique": "2893483",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
+      "calcul_utc": "2026-12-27T09:23:58.678527+00:00"
     },
     "9": {
       "nom": "NIGHT DE REUX",
@@ -957,7 +897,7 @@
       "gains_carriere_euros": 68925.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T09:23:42.788521+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -973,7 +913,7 @@
       "historique_extrait_utc": "2026-12-25T19:45:53.723685+00:00",
       "source_historique": "https://www.geny.com/cheval/2884015-night-de-reux",
       "identifiant_historique": "2884015",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
+      "calcul_utc": "2026-12-27T09:23:58.678527+00:00"
     },
     "10": {
       "nom": "NEUILLY DE PLAY",
@@ -987,7 +927,7 @@
       "gains_carriere_euros": 69690.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T09:23:42.788521+00:00",
       "sorties_verifiees": 14,
       "sorties_observees": 14,
       "fenetre_crack_jours": 1095,
@@ -1003,7 +943,7 @@
       "historique_extrait_utc": "2026-12-04T19:08:01.168250+00:00",
       "source_historique": "https://www.geny.com/cheval/2872300-neuilly-de-play",
       "identifiant_historique": "2872300",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
+      "calcul_utc": "2026-12-27T09:23:58.678527+00:00"
     },
     "11": {
       "nom": "NONEKA",
@@ -1017,7 +957,7 @@
       "gains_carriere_euros": 70475.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T09:23:42.788521+00:00",
       "sorties_verifiees": 14,
       "sorties_observees": 14,
       "fenetre_crack_jours": 1095,
@@ -1033,7 +973,7 @@
       "historique_extrait_utc": "2026-12-25T19:45:04.635217+00:00",
       "source_historique": "https://www.geny.com/cheval/2865761-noneka",
       "identifiant_historique": "2865761",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
+      "calcul_utc": "2026-12-27T09:23:58.678527+00:00"
     },
     "12": {
       "nom": "NIKITA DU MOUTHIEU",
@@ -1047,7 +987,7 @@
       "gains_carriere_euros": 71720.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T09:23:42.788521+00:00",
       "sorties_verifiees": 13,
       "sorties_observees": 13,
       "fenetre_crack_jours": 1095,
@@ -1063,7 +1003,7 @@
       "historique_extrait_utc": "2026-12-25T19:44:40.001493+00:00",
       "source_historique": "https://www.geny.com/cheval/2861523-nikita-du-mouthieu",
       "identifiant_historique": "2861523",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
+      "calcul_utc": "2026-12-27T09:23:58.678527+00:00"
     },
     "13": {
       "nom": "NEREIDA",
@@ -1077,7 +1017,7 @@
       "gains_carriere_euros": 72210.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T09:23:42.788521+00:00",
       "sorties_verifiees": 10,
       "sorties_observees": 10,
       "fenetre_crack_jours": 1095,
@@ -1093,7 +1033,7 @@
       "historique_extrait_utc": "2026-12-24T13:46:44.573854+00:00",
       "source_historique": "https://www.geny.com/cheval/2857304-nereida",
       "identifiant_historique": "2857304",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
+      "calcul_utc": "2026-12-27T09:23:58.678527+00:00"
     },
     "14": {
       "nom": "NOOR DU CAMPUS",
@@ -1107,7 +1047,7 @@
       "gains_carriere_euros": 74450.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T08:23:39.999316+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T09:23:42.788521+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -1123,7 +1063,7 @@
       "historique_extrait_utc": "2026-12-25T19:45:29.411365+00:00",
       "source_historique": "https://www.geny.com/cheval/2867285-noor-du-campus",
       "identifiant_historique": "2867285",
-      "calcul_utc": "2026-12-27T08:23:53.073724+00:00"
+      "calcul_utc": "2026-12-27T09:23:58.678527+00:00"
     }
   },
   "candidat_geny": {
@@ -1158,15 +1098,15 @@
   "couverture_sources": {
     "avis_direct": {
       "PMU": 7,
-      "Geny": 3,
-      "ZEturf": 0
+      "Geny": 2,
+      "ZEturf": 1
     },
-    "pmu_musique": 14,
-    "geny_historique": 14,
+    "pmu_musique": 13,
+    "geny_historique": 13,
     "pmu_seul": 0,
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-27T08:23:53.073724+00:00",
+  "calcul_utc": "2026-12-27T09:23:58.678527+00:00",
   "premier_calcul_utc": "2026-12-24T12:06:10.755461+00:00"
 }
