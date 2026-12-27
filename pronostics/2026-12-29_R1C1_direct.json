@@ -3,8 +3,8 @@
   "course": "R1C1",
   "depart": "2026-12-29T13:55:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-27T16:31:37.471626+00:00",
-  "avis_observes_utc": "2026-12-27T16:31:37.792434+00:00",
+  "donnees_observees_utc": "2026-12-27T18:46:24.731426+00:00",
+  "avis_observes_utc": "2026-12-27T18:46:25.161807+00:00",
   "version_moteur": "direct-v34-secours-pmu",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -123,7 +123,9 @@
         "chrono_record_nb_sorties": 4,
         "chrono_record_age_jours": 308,
         "chrono_parcours_recent_sec_km": 72.0,
-        "chrono_parcours_recent_nb_sorties": 1
+        "chrono_parcours_recent_nb_sorties": 1,
+        "chrono_ecart_mediane_lot_sec_km": -0.4,
+        "chrono_record_couverture_lot": 0.5384615384615384
       }
     },
     {
@@ -212,35 +214,10 @@
         "chrono_record_nb_sorties": 1,
         "chrono_record_age_jours": 260,
         "chrono_parcours_recent_sec_km": 72.5,
-        "chrono_parcours_recent_nb_sorties": 1
+        "chrono_parcours_recent_nb_sorties": 1,
+        "chrono_ecart_mediane_lot_sec_km": 0.1,
+        "chrono_record_couverture_lot": 0.5384615384615384
       }
-    },
-    {
-      "numero": 6,
-      "nom": "EVERY TIME WINNER",
-      "score_direct": 1.8684,
-      "score_direct_sans_avis": 1.8684,
-      "avis_direct": {
-        "sources": [
-          "PMU",
-          "Geny"
-        ],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "source_forme": "PMU_MUSIQUE_SEULE",
-      "forme_pmu_direct": 1.8684,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
     },
     {
       "numero": 9,
@@ -320,6 +297,42 @@
       }
     },
     {
+      "numero": 6,
+      "nom": "EVERY TIME WINNER",
+      "score_direct": 1.7327,
+      "score_direct_sans_avis": 1.7327,
+      "avis_direct": {
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
+        "signaux": {},
+        "soutien_editorial": [],
+        "ajustement": 0.0
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 1.8684,
+      "forme_geny_direct": 1.6746,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 13,
+      "distance_proche": 7,
+      "comparabilite_moyenne": 0.5246,
+      "ferrures_historiques_comparees": 13,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2740873",
+      "record_parcours": {
+        "chrono_record_sec_km": 72.2,
+        "chrono_record_nb_sorties": 3,
+        "chrono_record_age_jours": 228,
+        "chrono_parcours_recent_sec_km": 72.2,
+        "chrono_parcours_recent_nb_sorties": 1,
+        "chrono_ecart_mediane_lot_sec_km": -0.2,
+        "chrono_record_couverture_lot": 0.5384615384615384
+      }
+    },
+    {
       "numero": 13,
       "nom": "HELIOS SOMOLLI",
       "score_direct": 1.3486,
@@ -348,7 +361,9 @@
       "record_parcours": {
         "chrono_record_sec_km": 73.2,
         "chrono_record_nb_sorties": 5,
-        "chrono_record_age_jours": 1374
+        "chrono_record_age_jours": 1374,
+        "chrono_ecart_mediane_lot_sec_km": 0.8,
+        "chrono_record_couverture_lot": 0.5384615384615384
       }
     },
     {
@@ -404,7 +419,9 @@
         "chrono_record_nb_sorties": 19,
         "chrono_record_age_jours": 423,
         "chrono_parcours_recent_sec_km": 73.2,
-        "chrono_parcours_recent_nb_sorties": 2
+        "chrono_parcours_recent_nb_sorties": 2,
+        "chrono_ecart_mediane_lot_sec_km": 0.0,
+        "chrono_record_couverture_lot": 0.5384615384615384
       }
     },
     {
@@ -438,7 +455,9 @@
         "chrono_record_nb_sorties": 3,
         "chrono_record_age_jours": 386,
         "chrono_parcours_recent_sec_km": 74.5,
-        "chrono_parcours_recent_nb_sorties": 1
+        "chrono_parcours_recent_nb_sorties": 1,
+        "chrono_ecart_mediane_lot_sec_km": -0.4,
+        "chrono_record_couverture_lot": 0.5384615384615384
       }
     },
     {
@@ -489,8 +508,8 @@
     {
       "numero": 3,
       "nom": "HERAKLION DESBOIS",
-      "score_direct": 0.0,
-      "score_direct_sans_avis": 0.0,
+      "score_direct": 0.6111,
+      "score_direct_sans_avis": 0.6111,
       "avis_direct": {
         "sources": [
           "PMU",
@@ -500,18 +519,25 @@
         "soutien_editorial": [],
         "ajustement": 0.0
       },
-      "source_forme": "PMU_MUSIQUE_SEULE",
+      "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 0.0,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
+      "forme_geny_direct": 0.873,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 2,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
+      "historique_exploitable": 16,
+      "distance_proche": 14,
+      "comparabilite_moyenne": 0.5817,
+      "ferrures_historiques_comparees": 16,
       "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
+      "identifiant_historique": "2616851",
+      "record_parcours": {
+        "chrono_record_sec_km": 73.0,
+        "chrono_record_nb_sorties": 8,
+        "chrono_record_age_jours": 1335,
+        "chrono_ecart_mediane_lot_sec_km": 0.6,
+        "chrono_record_couverture_lot": 0.5384615384615384
+      }
     }
   ],
   "top3": [
@@ -627,7 +653,9 @@
         "chrono_record_nb_sorties": 4,
         "chrono_record_age_jours": 308,
         "chrono_parcours_recent_sec_km": 72.0,
-        "chrono_parcours_recent_nb_sorties": 1
+        "chrono_parcours_recent_nb_sorties": 1,
+        "chrono_ecart_mediane_lot_sec_km": -0.4,
+        "chrono_record_couverture_lot": 0.5384615384615384
       }
     }
   ],
@@ -646,7 +674,7 @@
       "gains_carriere_euros": 176953.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T18:46:24.731426+00:00",
       "sorties_verifiees": 27,
       "sorties_observees": 27,
       "fenetre_crack_jours": 1095,
@@ -662,7 +690,7 @@
       "historique_extrait_utc": "2026-12-04T22:48:51.894866+00:00",
       "source_historique": "https://www.geny.com/cheval/2775637-patton",
       "identifiant_historique": "2775637",
-      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
+      "calcul_utc": "2026-12-27T18:46:26.726994+00:00"
     },
     "2": {
       "nom": "EL DORADO BAR",
@@ -676,7 +704,7 @@
       "gains_carriere_euros": 180522.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T18:46:24.731426+00:00",
       "sorties_verifiees": 32,
       "sorties_observees": 32,
       "fenetre_crack_jours": 1095,
@@ -692,26 +720,37 @@
       "historique_extrait_utc": "2026-12-27T16:10:24.569894+00:00",
       "source_historique": "https://www.geny.com/cheval/2744625-el-dorado-bar",
       "identifiant_historique": "2744625",
-      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
+      "calcul_utc": "2026-12-27T18:46:26.726994+00:00"
     },
     "3": {
       "nom": "HERAKLION DESBOIS",
       "statut": "",
-      "est_crack": null,
-      "est_haut_potentiel": null,
+      "est_crack": false,
+      "est_haut_potentiel": false,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": "Historique pré-départ vérifié indisponible",
-      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
+      "motif_crack": null,
+      "motif_haut_potentiel": null,
       "gains_carriere_euros": 204085.0,
       "age_ans": 9,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
-      "sorties_verifiees": 0,
-      "sorties_observees": 0,
+      "calcule_sur_releve_utc": "2026-12-27T18:46:24.731426+00:00",
+      "sorties_verifiees": 61,
+      "sorties_observees": 61,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
+      "jours_depuis_derniere_sortie": 8,
+      "rentree_apres_pause": false,
+      "performeur_regulier": false,
+      "specialiste_grands_rendez_vous": false,
+      "bilan_regularite": "0 victoires, 3 podiums / 35 sorties interprétables (730 j)",
+      "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
+      "bilan_disqualifications": "4/61 sorties documentées (1095 j)",
+      "profondeur_observee_jours": 1095,
+      "historique_extrait_utc": "2026-12-27T16:41:26.131145+00:00",
+      "source_historique": "https://www.geny.com/cheval/2616851-heraklion-desbois",
+      "identifiant_historique": "2616851",
+      "calcul_utc": "2026-12-27T18:46:26.726994+00:00"
     },
     "4": {
       "nom": "KISS ME AGAIN",
@@ -725,7 +764,7 @@
       "gains_carriere_euros": 212685.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T18:46:24.731426+00:00",
       "sorties_verifiees": 27,
       "sorties_observees": 27,
       "fenetre_crack_jours": 1095,
@@ -741,7 +780,7 @@
       "historique_extrait_utc": "2026-12-04T01:08:18.262256+00:00",
       "source_historique": "https://www.geny.com/cheval/2769209-kiss-me-again",
       "identifiant_historique": "2769209",
-      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
+      "calcul_utc": "2026-12-27T18:46:26.726994+00:00"
     },
     "5": {
       "nom": "FASHION MONGER",
@@ -755,7 +794,7 @@
       "gains_carriere_euros": 222516.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T18:46:24.731426+00:00",
       "sorties_verifiees": 21,
       "sorties_observees": 21,
       "fenetre_crack_jours": 1095,
@@ -771,26 +810,37 @@
       "historique_extrait_utc": "2026-12-27T16:25:51.600861+00:00",
       "source_historique": "https://www.geny.com/cheval/2768689-fashion-monger",
       "identifiant_historique": "2768689",
-      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
+      "calcul_utc": "2026-12-27T18:46:26.726994+00:00"
     },
     "6": {
       "nom": "EVERY TIME WINNER",
       "statut": "",
-      "est_crack": null,
-      "est_haut_potentiel": null,
+      "est_crack": false,
+      "est_haut_potentiel": false,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": "Historique pré-départ vérifié indisponible",
-      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
+      "motif_crack": null,
+      "motif_haut_potentiel": null,
       "gains_carriere_euros": 226538.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
-      "sorties_verifiees": 0,
-      "sorties_observees": 0,
+      "calcule_sur_releve_utc": "2026-12-27T18:46:24.731426+00:00",
+      "sorties_verifiees": 42,
+      "sorties_observees": 42,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
+      "jours_depuis_derniere_sortie": 54,
+      "rentree_apres_pause": false,
+      "performeur_regulier": false,
+      "specialiste_grands_rendez_vous": false,
+      "bilan_regularite": "2 victoires, 7 podiums / 25 sorties interprétables (730 j)",
+      "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
+      "bilan_disqualifications": "4/42 sorties documentées (1095 j)",
+      "profondeur_observee_jours": 1080,
+      "historique_extrait_utc": "2026-12-27T16:41:50.469613+00:00",
+      "source_historique": "https://www.geny.com/cheval/2740873-every-time-winner",
+      "identifiant_historique": "2740873",
+      "calcul_utc": "2026-12-27T18:46:26.726994+00:00"
     },
     "7": {
       "nom": "MATEO DI QUATTRO",
@@ -804,7 +854,7 @@
       "gains_carriere_euros": 228810.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T18:46:24.731426+00:00",
       "sorties_verifiees": 37,
       "sorties_observees": 37,
       "fenetre_crack_jours": 1095,
@@ -820,7 +870,7 @@
       "historique_extrait_utc": "2026-11-25T20:58:13.747076+00:00",
       "source_historique": "https://www.geny.com/cheval/2741652-mateo-di-quattro/course/1700113",
       "identifiant_historique": "2741652",
-      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
+      "calcul_utc": "2026-12-27T18:46:26.726994+00:00"
     },
     "8": {
       "nom": "CAVIAR FROM MINE",
@@ -834,7 +884,7 @@
       "gains_carriere_euros": 229207.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T18:46:24.731426+00:00",
       "sorties_verifiees": 26,
       "sorties_observees": 26,
       "fenetre_crack_jours": 1095,
@@ -850,7 +900,7 @@
       "historique_extrait_utc": "2026-12-27T16:11:30.240813+00:00",
       "source_historique": "https://www.geny.com/cheval/2766654-caviar-from-mine",
       "identifiant_historique": "2766654",
-      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
+      "calcul_utc": "2026-12-27T18:46:26.726994+00:00"
     },
     "9": {
       "nom": "PANTOCRATOR",
@@ -864,7 +914,7 @@
       "gains_carriere_euros": 230089.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T18:46:24.731426+00:00",
       "sorties_verifiees": 35,
       "sorties_observees": 35,
       "fenetre_crack_jours": 1095,
@@ -880,7 +930,7 @@
       "historique_extrait_utc": "2026-11-22T23:54:05.199244+00:00",
       "source_historique": "https://www.geny.com/cheval/2761505-pantocrator/course/1699526",
       "identifiant_historique": "2761505",
-      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
+      "calcul_utc": "2026-12-27T18:46:26.726994+00:00"
     },
     "10": {
       "nom": "KOMPANY VINCENT",
@@ -894,7 +944,7 @@
       "gains_carriere_euros": 230960.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T18:46:24.731426+00:00",
       "sorties_verifiees": 28,
       "sorties_observees": 28,
       "fenetre_crack_jours": 1095,
@@ -910,7 +960,7 @@
       "historique_extrait_utc": "2026-12-05T01:09:55.226967+00:00",
       "source_historique": "https://www.geny.com/cheval/2761944-kompany-vincent",
       "identifiant_historique": "2761944",
-      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
+      "calcul_utc": "2026-12-27T18:46:26.726994+00:00"
     },
     "11": {
       "nom": "COMPETIVO",
@@ -924,7 +974,7 @@
       "gains_carriere_euros": 245043.0,
       "age_ans": 6,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T18:46:24.731426+00:00",
       "sorties_verifiees": 37,
       "sorties_observees": 37,
       "fenetre_crack_jours": 1095,
@@ -940,7 +990,7 @@
       "historique_extrait_utc": "2026-12-27T16:26:17.306613+00:00",
       "source_historique": "https://www.geny.com/cheval/2783742-competivo",
       "identifiant_historique": "2783742",
-      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
+      "calcul_utc": "2026-12-27T18:46:26.726994+00:00"
     },
     "12": {
       "nom": "JIBI DU FRUITIER",
@@ -954,7 +1004,7 @@
       "gains_carriere_euros": 253865.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T18:46:24.731426+00:00",
       "sorties_verifiees": 48,
       "sorties_observees": 48,
       "fenetre_crack_jours": 1095,
@@ -970,7 +1020,7 @@
       "historique_extrait_utc": "2026-12-21T19:08:15.396522+00:00",
       "source_historique": "https://www.geny.com/cheval/2728036-jibi-du-fruitier",
       "identifiant_historique": "2728036",
-      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
+      "calcul_utc": "2026-12-27T18:46:26.726994+00:00"
     },
     "13": {
       "nom": "HELIOS SOMOLLI",
@@ -984,7 +1034,7 @@
       "gains_carriere_euros": 254120.0,
       "age_ans": 9,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-27T16:31:37.471626+00:00",
+      "calcule_sur_releve_utc": "2026-12-27T18:46:24.731426+00:00",
       "sorties_verifiees": 20,
       "sorties_observees": 20,
       "fenetre_crack_jours": 1095,
@@ -1000,7 +1050,7 @@
       "historique_extrait_utc": "2026-12-27T16:08:12.569465+00:00",
       "source_historique": "https://www.geny.com/cheval/2662919-helios-somolli",
       "identifiant_historique": "2662919",
-      "calcul_utc": "2026-12-27T16:31:39.339972+00:00"
+      "calcul_utc": "2026-12-27T18:46:26.726994+00:00"
     }
   },
   "candidat_geny": {
@@ -1011,6 +1061,16 @@
       4
     ],
     "partants_avec_signaux": 7
+  },
+  "candidat_record_parcours": {
+    "top3": [
+      5,
+      1,
+      2
+    ],
+    "partants_documentes": 7,
+    "promotion_production": false,
+    "bonus_max": 0.1
   },
   "candidat_tandem_carriere": {
     "top3": [
@@ -1039,11 +1099,11 @@
       "ZEturf": 0
     },
     "pmu_musique": 13,
-    "geny_historique": 11,
-    "pmu_seul": 2,
+    "geny_historique": 13,
+    "pmu_seul": 0,
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-27T16:31:39.339972+00:00",
+  "calcul_utc": "2026-12-27T18:46:26.726994+00:00",
   "premier_calcul_utc": "2026-12-26T12:03:33.593074+00:00"
 }

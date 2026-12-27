@@ -1,17 +1,17 @@
 {
   "date": "2026-12-29",
   "course": "R1C6",
-  "calcul_utc": "2026-12-27T16:32:15.238676+00:00",
+  "calcul_utc": "2026-12-27T18:47:03.435468+00:00",
   "depart": "2026-12-29T16:50:00+01:00",
-  "donnees_observees_utc": "2026-12-27T16:32:09.353882+00:00",
-  "avis_observes_utc": "2026-12-27T16:32:09.651972+00:00",
+  "donnees_observees_utc": "2026-12-27T18:46:57.468457+00:00",
+  "avis_observes_utc": "2026-12-27T18:46:57.724070+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-26T17:42:17.869707+00:00",
-  "dernier_label_entrainement_utc": "2026-12-26T17:40:42.659956+00:00",
-  "empreinte_modele": "c08c8e3e6eda6b4721e35d5bc6f477016732552b6cb367ca4f4f580a327bf73e",
+  "entrainement_utc": "2026-12-27T17:44:59.984796+00:00",
+  "dernier_label_entrainement_utc": "2026-12-27T17:43:37.655659+00:00",
+  "empreinte_modele": "6310f62b3e47c7233f94b81b101ab6b13609a8be233a700b905050193a7471fc",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -107,18 +107,18 @@
     "courses_30j": 13,
     "courses_60j": 13,
     "courses_120j": 13,
-    "podiums_30j": 1,
-    "podiums_120j": 4,
+    "podiums_30j": 5,
+    "podiums_120j": 6,
     "victoires_120j": 13,
     "disqualifications_120j": 13,
-    "score_forme": 4,
-    "forme_30j": 1,
+    "score_forme": 6,
+    "forme_30j": 5,
     "forme_ancien": 4,
-    "jours_repos": 10,
+    "jours_repos": 12,
     "distance_m": 13,
-    "distance_ecart_m": 10,
-    "aptitude_hippodrome": 5,
-    "taux_podium_distance": 5,
+    "distance_ecart_m": 12,
+    "aptitude_hippodrome": 9,
+    "taux_podium_distance": 6,
     "nb_partants": 13,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -139,9 +139,9 @@
     "discipline_montee": 13,
     "forme_pmu_discipline": 9,
     "forme_geny_comparable": 0,
-    "forme_ferrure_neutre": 8,
-    "forme_ferrure_moderee": 8,
-    "forme_ferrure_actuelle": 8,
+    "forme_ferrure_neutre": 10,
+    "forme_ferrure_moderee": 10,
+    "forme_ferrure_actuelle": 10,
     "chrono_comparable_mediane_sec_km": 0,
     "chrono_comparable_nb_sorties": 0,
     "tandem_podium_lisse": 4,
@@ -158,7 +158,7 @@
     "est_crack": 0,
     "est_haut_potentiel": 0,
     "sorties_geny_comparables_120j": 13,
-    "ferrures_historiques_comparees": 8,
+    "ferrures_historiques_comparees": 10,
     "duo_sorties": 4,
     "duo_victoires_pct": 4,
     "duo_podiums_pct": 4,
@@ -173,10 +173,10 @@
     "confrontations_gagnees_pct": 0,
     "avis_pmu_editorial_top3": 13,
     "avis_pmu_score_texte": 6,
-    "avis_geny_favori": 2,
-    "avis_geny_opposant": 2,
-    "avis_geny_outsider": 2,
-    "avis_geny_delaisse": 2,
+    "avis_geny_favori": 10,
+    "avis_geny_opposant": 10,
+    "avis_geny_outsider": 10,
+    "avis_geny_delaisse": 10,
     "avis_geny_aptitude_parcours": 0,
     "avis_geny_risque_faute": 0,
     "avis_geny_preparation": 0,
@@ -186,69 +186,69 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 12,
-    "carriere_victoires": 12,
-    "carriere_podiums": 12,
-    "saison_sorties": 8,
-    "saison_taux_victoires": 8,
-    "saison_taux_podiums": 8
+    "carriere_sorties": 13,
+    "carriere_victoires": 13,
+    "carriere_podiums": 13,
+    "saison_sorties": 10,
+    "saison_taux_victoires": 10,
+    "saison_taux_podiums": 10
   },
   "couverture_signaux": {
     "PMU": {
       "partants_renseignes": 13,
       "observations_apprentissage": {
-        "avis_pmu_editorial_top3": 686,
-        "avis_pmu_score_texte": 386,
+        "avis_pmu_editorial_top3": 804,
+        "avis_pmu_score_texte": 456,
         "avis_pmu_structure": 0
       }
     },
     "Geny": {
-      "partants_renseignes": 2,
+      "partants_renseignes": 10,
       "observations_apprentissage": {
-        "avis_geny_favori": 1110,
-        "avis_geny_opposant": 1110,
-        "avis_geny_outsider": 1110,
-        "avis_geny_delaisse": 1110,
-        "avis_geny_aptitude_parcours": 738,
-        "avis_geny_risque_faute": 738,
-        "avis_geny_preparation": 738
+        "avis_geny_favori": 1155,
+        "avis_geny_opposant": 1155,
+        "avis_geny_outsider": 1155,
+        "avis_geny_delaisse": 1155,
+        "avis_geny_aptitude_parcours": 754,
+        "avis_geny_risque_faute": 754,
+        "avis_geny_preparation": 754
       }
     },
     "ZEturf": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "zeturf_commentaire_parcours": 76,
-        "zeturf_commentaire_faute": 76,
-        "zeturf_commentaire_engagement": 76,
-        "zeturf_ecurie_parcours": 11,
-        "zeturf_ecurie_faute": 11,
-        "zeturf_ecurie_engagement": 11
+        "zeturf_commentaire_parcours": 95,
+        "zeturf_commentaire_faute": 95,
+        "zeturf_commentaire_engagement": 95,
+        "zeturf_ecurie_parcours": 14,
+        "zeturf_ecurie_faute": 14,
+        "zeturf_ecurie_engagement": 14
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 12,
+      "partants_renseignes": 13,
       "observations_apprentissage": {
-        "carriere_sorties": 676,
-        "carriere_victoires": 676,
-        "carriere_podiums": 676
+        "carriere_sorties": 793,
+        "carriere_victoires": 793,
+        "carriere_podiums": 793
       }
     },
     "Forme depuis janvier": {
-      "partants_renseignes": 8,
+      "partants_renseignes": 10,
       "observations_apprentissage": {
-        "saison_sorties": 641,
-        "saison_taux_victoires": 641,
-        "saison_taux_podiums": 641
+        "saison_sorties": 753,
+        "saison_taux_victoires": 753,
+        "saison_taux_podiums": 753
       }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 6,
       "observations_apprentissage": {
-        "tandem_courses": 407,
-        "tandem_podium_lisse": 407,
-        "duo_sorties": 348,
-        "duo_victoires_pct": 348,
-        "duo_podiums_pct": 348
+        "tandem_courses": 449,
+        "tandem_podium_lisse": 449,
+        "duo_sorties": 395,
+        "duo_victoires_pct": 395,
+        "duo_podiums_pct": 395
       }
     }
   },
@@ -469,8 +469,6 @@
       "nom": "LADY DE MAI",
       "qualite_criteres": {
         "historique": "QUALIFIE",
-        "disqualifications_documentees": "INEXISTANT",
-        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -487,7 +485,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2807579-lady-de-mai",
-      "historique_extrait_utc": "2026-11-30T03:16:52.056176+00:00",
+      "historique_extrait_utc": "2026-12-27T16:35:37.946078+00:00",
       "intervenants_pmu": {
         "driver_score": "WDERSOIRHABIB",
         "entraineur_score": "GUILLAUMEJOUVE"
@@ -495,29 +493,29 @@
       "driver_pmu_libelle": "W. DERSOIR-HABIB",
       "score_direct_pmu": 0.0,
       "features": {
-        "courses_30j": 0,
-        "courses_60j": 0,
-        "courses_120j": 0,
-        "podiums_30j": null,
-        "podiums_120j": null,
+        "courses_30j": 1,
+        "courses_60j": 1,
+        "courses_120j": 1,
+        "podiums_30j": 0.0,
+        "podiums_120j": 0.0,
         "victoires_120j": 0,
         "disqualifications_120j": 0,
-        "score_forme": null,
-        "forme_30j": null,
+        "score_forme": 0.0,
+        "forme_30j": 0.0,
         "forme_ancien": null,
-        "jours_repos": 121,
+        "jours_repos": 29,
         "distance_m": 2175.0,
         "discipline_montee": 1,
         "forme_geny_comparable": null,
         "distance_ecart_m": 25.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 0.0,
         "taux_podium_distance": 0.0,
         "nb_partants": 13.0,
         "sorties_geny_comparables_120j": 0,
-        "carriere_sorties": 41,
+        "carriere_sorties": 42,
         "carriere_victoires": 2,
         "carriere_podiums": 5,
-        "saison_sorties": 2,
+        "saison_sorties": 3,
         "saison_taux_victoires": 0.0,
         "saison_taux_podiums": 0.0,
         "avis_experts_score": null,
@@ -538,10 +536,12 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 0.0,
         "recul_depart_m": 0,
-        "forme_ferrure_neutre": 1.6064,
-        "ferrures_historiques_comparees": 2,
-        "forme_ferrure_moderee": 1.6149,
-        "forme_ferrure_actuelle": 1.6213,
+        "forme_ferrure_neutre": 1.4168,
+        "ferrures_historiques_comparees": 3,
+        "forme_ferrure_moderee": 1.4234,
+        "forme_ferrure_actuelle": 1.4283,
+        "disqualifications_120j_documentees": 0,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -560,6 +560,10 @@
         "effectif_partants_releve": 13,
         "rang_gains_lot": 11,
         "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 1,
         "duo_sorties": 1,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.0,
@@ -568,7 +572,8 @@
         "tandem_c_podiums_pct": 0.0,
         "tandem_c_leader_victoires": 0,
         "tandem_c_leader_podiums": 0,
-        "tandem_c_forme_sorties_120j": 1
+        "tandem_c_forme_sorties_120j": 2,
+        "tandem_c_forme_podiums_120j": 0.0
       }
     },
     {
@@ -593,8 +598,8 @@
       "historique_ok": true,
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
-      "source_historique": "https://www.geny.com/cheval/2790652-love-me-beco/course/1698538",
-      "historique_extrait_utc": "2026-11-15T13:30:35.381518+00:00",
+      "source_historique": "https://www.geny.com/cheval/2790652-love-me-beco",
+      "historique_extrait_utc": "2026-12-27T16:33:56.696961+00:00",
       "intervenants_pmu": {
         "driver_score": "ALAMY",
         "entraineur_score": "MBEZIER"
@@ -621,12 +626,12 @@
         "taux_podium_distance": null,
         "nb_partants": 13.0,
         "sorties_geny_comparables_120j": 0,
-        "carriere_sorties": 24,
+        "carriere_sorties": 26,
         "carriere_victoires": 2,
         "carriere_podiums": 5,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.30952380952380953,
+        "driver_score": 0.3023255813953488,
         "entraineur_score": null,
         "pmu_score_direct": 0.0,
         "age_ans": 5.0,
@@ -661,11 +666,10 @@
         "effectif_partants_releve": 13,
         "rang_gains_lot": 10,
         "avis_pmu_editorial_top3": 0,
-        "tandem_c_sorties": 1,
-        "tandem_c_victoires_pct": 0.0,
-        "tandem_c_podiums_pct": 0.0,
-        "tandem_c_leader_victoires": 0,
-        "tandem_c_leader_podiums": 0
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0
       }
     },
     {
@@ -691,7 +695,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2814641-laria-du-bellay",
-      "historique_extrait_utc": "2026-11-30T02:27:29.757800+00:00",
+      "historique_extrait_utc": "2026-12-27T16:49:07.949687+00:00",
       "intervenants_pmu": {
         "driver_score": "ERAFFIN",
         "entraineur_score": "CMEGISSIER"
@@ -718,7 +722,7 @@
         "taux_podium_distance": null,
         "nb_partants": 13.0,
         "sorties_geny_comparables_120j": 0,
-        "carriere_sorties": 28,
+        "carriere_sorties": 29,
         "carriere_victoires": 1,
         "carriere_podiums": 7,
         "saison_sorties": 3,
@@ -726,7 +730,7 @@
         "saison_taux_podiums": 1.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3611111111111111,
+        "driver_score": 0.38461538461538464,
         "entraineur_score": null,
         "pmu_score_direct": 6.8,
         "age_ans": 5.0,
@@ -766,6 +770,10 @@
         "rang_gains_lot": 9,
         "avis_pmu_editorial_top3": 1,
         "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 1,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
         "duo_sorties": 2,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 1.0,
@@ -982,7 +990,6 @@
       "nom": "LARIANA CLEVILLE",
       "qualite_criteres": {
         "historique": "QUALIFIE",
-        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "QUALIFIE",
         "avis": "NON_VERIFIE",
@@ -999,7 +1006,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2819859-lariana-cleville",
-      "historique_extrait_utc": "2026-11-30T03:18:12.025313+00:00",
+      "historique_extrait_utc": "2026-12-27T16:49:31.782927+00:00",
       "intervenants_pmu": {
         "driver_score": "BROCHARD",
         "entraineur_score": "VVIEL"
@@ -1007,34 +1014,34 @@
       "driver_pmu_libelle": "B. ROCHARD",
       "score_direct_pmu": 5.6,
       "features": {
-        "courses_30j": 0,
-        "courses_60j": 1,
-        "courses_120j": 4,
-        "podiums_30j": null,
-        "podiums_120j": 0.0,
+        "courses_30j": 1,
+        "courses_60j": 2,
+        "courses_120j": 5,
+        "podiums_30j": 1.0,
+        "podiums_120j": 0.2,
         "victoires_120j": 0,
         "disqualifications_120j": 2,
-        "score_forme": 0.65,
-        "forme_30j": null,
+        "score_forme": 1.22,
+        "forme_30j": 3.5,
         "forme_ancien": 0.65,
-        "jours_repos": 52,
+        "jours_repos": 29,
         "distance_m": 2175.0,
         "discipline_montee": 1,
         "forme_geny_comparable": null,
         "distance_ecart_m": 25.0,
-        "aptitude_hippodrome": null,
+        "aptitude_hippodrome": 1.0,
         "taux_podium_distance": 0.0,
         "nb_partants": 13.0,
         "sorties_geny_comparables_120j": 0,
-        "carriere_sorties": 28,
+        "carriere_sorties": 29,
         "carriere_victoires": 2,
-        "carriere_podiums": 9,
-        "saison_sorties": 12,
-        "saison_taux_victoires": 0.08333333333333333,
-        "saison_taux_podiums": 0.4166666666666667,
+        "carriere_podiums": 10,
+        "saison_sorties": 13,
+        "saison_taux_victoires": 0.07692307692307693,
+        "saison_taux_podiums": 0.46153846153846156,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.423728813559322,
+        "driver_score": 0.43548387096774194,
         "entraineur_score": null,
         "pmu_score_direct": 5.6,
         "age_ans": 5.0,
@@ -1050,13 +1057,14 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.4737,
         "recul_depart_m": 0,
-        "tandem_podium_lisse": 0.519774011299435,
+        "tandem_podium_lisse": 0.5295698924731183,
         "tandem_courses": 1,
-        "forme_ferrure_neutre": 1.7529,
-        "ferrures_historiques_comparees": 12,
-        "forme_ferrure_moderee": 1.7538,
-        "forme_ferrure_actuelle": 1.7546,
+        "forme_ferrure_neutre": 1.8889,
+        "ferrures_historiques_comparees": 13,
+        "forme_ferrure_moderee": 1.8716,
+        "forme_ferrure_actuelle": 1.8566,
         "disqualifications_120j_documentees": 2,
+        "aptitude_hippodrome_normalisee": 1.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1075,14 +1083,20 @@
         "effectif_partants_releve": 13,
         "rang_gains_lot": 6,
         "avis_pmu_editorial_top3": 1,
-        "avis_pmu_score_texte": 0.0
+        "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 1,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0
       }
     },
     {
       "numero": 9,
-      "cheval_id": "",
+      "cheval_id": "2797960",
       "nom": "LOUISIANE KERYVON",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "disqualifications_documentees": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -1095,11 +1109,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2797960-louisiane-keryvon",
+      "historique_extrait_utc": "2026-12-27T16:43:51.335984+00:00",
       "intervenants_pmu": {
         "driver_score": "ACOLLETTE",
         "entraineur_score": "AGMAILLARD"
@@ -1117,18 +1131,24 @@
         "score_forme": null,
         "forme_30j": null,
         "forme_ancien": null,
-        "jours_repos": null,
+        "jours_repos": 232,
         "distance_m": 2175.0,
         "discipline_montee": 1,
         "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "distance_ecart_m": 25.0,
+        "aptitude_hippodrome": 0.4,
+        "taux_podium_distance": 0.66667,
         "nb_partants": 13.0,
         "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 22,
+        "carriere_victoires": 0,
+        "carriere_podiums": 7,
+        "saison_sorties": 6,
+        "saison_taux_victoires": 0.0,
+        "saison_taux_podiums": 0.3333333333333333,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.24074074074074073,
+        "driver_score": 0.22807017543859648,
         "entraineur_score": 0.5,
         "pmu_score_direct": 2.38,
         "age_ans": 5.0,
@@ -1144,6 +1164,11 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.2652,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 1.7888,
+        "ferrures_historiques_comparees": 6,
+        "forme_ferrure_moderee": 1.7781,
+        "forme_ferrure_actuelle": 1.7699,
+        "aptitude_hippodrome_normalisee": 0.4,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1165,7 +1190,10 @@
         "avis_geny_favori": 0,
         "avis_geny_opposant": 0,
         "avis_geny_outsider": 1,
-        "avis_geny_delaisse": 0
+        "avis_geny_delaisse": 0,
+        "chrono_record_sec_km": 75.1,
+        "chrono_record_nb_sorties": 2,
+        "chrono_record_age_jours": 753
       }
     },
     {
@@ -1228,7 +1256,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.375,
-        "entraineur_score": 0.4,
+        "entraineur_score": 0.3870967741935484,
         "pmu_score_direct": 8.36,
         "age_ans": 5.0,
         "gains_euros": 50800.0,
@@ -1265,7 +1293,11 @@
         "effectif_partants_releve": 13,
         "rang_gains_lot": 4,
         "avis_pmu_editorial_top3": 0,
-        "avis_pmu_score_texte": 0.0
+        "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0
       }
     },
     {
@@ -1290,7 +1322,7 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2793159-lio-renka",
-      "historique_extrait_utc": "2026-11-30T03:16:14.942964+00:00",
+      "historique_extrait_utc": "2026-12-27T16:34:22.424136+00:00",
       "intervenants_pmu": {
         "driver_score": "MMEHHUYGENS",
         "entraineur_score": "MMEIHUYGENSDEWITTE"
@@ -1298,17 +1330,17 @@
       "driver_pmu_libelle": "Mme H. HUYGENS",
       "score_direct_pmu": 2.14,
       "features": {
-        "courses_30j": 0,
-        "courses_60j": 1,
-        "courses_120j": 2,
-        "podiums_30j": null,
+        "courses_30j": 1,
+        "courses_60j": 2,
+        "courses_120j": 3,
+        "podiums_30j": 0.0,
         "podiums_120j": 0.0,
         "victoires_120j": 0,
         "disqualifications_120j": 0,
-        "score_forme": 0.65,
-        "forme_30j": null,
+        "score_forme": 0.43333,
+        "forme_30j": 0.0,
         "forme_ancien": 0.65,
-        "jours_repos": 56,
+        "jours_repos": 29,
         "distance_m": 2175.0,
         "discipline_montee": 1,
         "forme_geny_comparable": null,
@@ -1317,10 +1349,10 @@
         "taux_podium_distance": 0.0,
         "nb_partants": 13.0,
         "sorties_geny_comparables_120j": 0,
-        "carriere_sorties": 20,
+        "carriere_sorties": 22,
         "carriere_victoires": 1,
         "carriere_podiums": 3,
-        "saison_sorties": 6,
+        "saison_sorties": 7,
         "saison_taux_victoires": 0.0,
         "saison_taux_podiums": 0.0,
         "avis_experts_score": null,
@@ -1343,10 +1375,10 @@
         "recul_depart_m": 0,
         "tandem_podium_lisse": 0.16666666666666666,
         "tandem_courses": 1,
-        "forme_ferrure_neutre": 1.3157,
-        "ferrures_historiques_comparees": 6,
-        "forme_ferrure_moderee": 1.3569,
-        "forme_ferrure_actuelle": 1.3895,
+        "forme_ferrure_neutre": 1.2017,
+        "ferrures_historiques_comparees": 7,
+        "forme_ferrure_moderee": 1.236,
+        "forme_ferrure_actuelle": 1.263,
         "disqualifications_120j_documentees": 0,
         "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
@@ -1367,6 +1399,10 @@
         "effectif_partants_releve": 13,
         "rang_gains_lot": 3,
         "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 1,
         "duo_sorties": 2,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.0,
@@ -1378,8 +1414,13 @@
         "tandem_c_podiums_pct": 0.0,
         "tandem_c_leader_victoires": 0,
         "tandem_c_leader_podiums": 0,
-        "tandem_c_forme_sorties_120j": 2,
-        "tandem_c_forme_podiums_120j": 0.0
+        "tandem_c_forme_sorties_120j": 3,
+        "tandem_c_forme_podiums_120j": 0.0,
+        "chrono_record_sec_km": 72.4,
+        "chrono_record_nb_sorties": 3,
+        "chrono_record_age_jours": 701,
+        "chrono_parcours_recent_sec_km": 74.5,
+        "chrono_parcours_recent_nb_sorties": 1
       }
     },
     {
@@ -1388,8 +1429,6 @@
       "nom": "LADY DAIRPET",
       "qualite_criteres": {
         "historique": "QUALIFIE",
-        "disqualifications_documentees": "INEXISTANT",
-        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "QUALIFIE",
         "avis": "NON_VERIFIE",
@@ -1405,8 +1444,8 @@
       "historique_ok": true,
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
-      "source_historique": "https://www.geny.com/cheval/2813694-lady-dairpet/course/1698228",
-      "historique_extrait_utc": "2026-11-26T03:04:51.750944+00:00",
+      "source_historique": "https://www.geny.com/cheval/2813694-lady-dairpet",
+      "historique_extrait_utc": "2026-12-27T16:36:03.174296+00:00",
       "intervenants_pmu": {
         "driver_score": "AABRIVARD",
         "entraineur_score": "LPESCHET"
@@ -1414,31 +1453,34 @@
       "driver_pmu_libelle": "A. ABRIVARD",
       "score_direct_pmu": 1.3,
       "features": {
-        "courses_30j": 0,
-        "courses_60j": 0,
-        "courses_120j": 0,
-        "podiums_30j": null,
-        "podiums_120j": null,
+        "courses_30j": 1,
+        "courses_60j": 1,
+        "courses_120j": 1,
+        "podiums_30j": 0.0,
+        "podiums_120j": 0.0,
         "victoires_120j": 0,
         "disqualifications_120j": 0,
-        "score_forme": null,
-        "forme_30j": null,
+        "score_forme": 0.0,
+        "forme_30j": 0.0,
         "forme_ancien": null,
-        "jours_repos": null,
+        "jours_repos": 29,
         "distance_m": 2175.0,
         "discipline_montee": 1,
         "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
+        "distance_ecart_m": 525.0,
+        "aptitude_hippodrome": 0.0,
         "taux_podium_distance": null,
         "nb_partants": 13.0,
         "sorties_geny_comparables_120j": 0,
-        "carriere_sorties": 23,
+        "carriere_sorties": 24,
         "carriere_victoires": 4,
         "carriere_podiums": 9,
+        "saison_sorties": 1,
+        "saison_taux_victoires": 0.0,
+        "saison_taux_podiums": 0.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3888888888888889,
+        "driver_score": 0.358974358974359,
         "entraineur_score": null,
         "pmu_score_direct": 1.3,
         "age_ans": 5.0,
@@ -1454,8 +1496,14 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 0.0,
         "recul_depart_m": 0,
-        "tandem_podium_lisse": 0.32407407407407407,
+        "tandem_podium_lisse": 0.29914529914529914,
         "tandem_courses": 1,
+        "forme_ferrure_neutre": 1.7143,
+        "ferrures_historiques_comparees": 1,
+        "forme_ferrure_moderee": 1.7143,
+        "forme_ferrure_actuelle": 1.7143,
+        "disqualifications_120j_documentees": 0,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1474,7 +1522,11 @@
         "effectif_partants_releve": 13,
         "rang_gains_lot": 2,
         "avis_pmu_editorial_top3": 0,
-        "avis_pmu_score_texte": 0.0
+        "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0
       }
     },
     {
@@ -1501,7 +1553,7 @@
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2805116-larafale-pasmarick",
-      "historique_extrait_utc": "2026-12-14T14:23:52.981062+00:00",
+      "historique_extrait_utc": "2026-12-27T16:35:12.703640+00:00",
       "intervenants_pmu": {
         "driver_score": "MMECLEAROGER",
         "entraineur_score": "PDANET"
@@ -1528,7 +1580,7 @@
         "taux_podium_distance": null,
         "nb_partants": 13.0,
         "sorties_geny_comparables_120j": 0,
-        "carriere_sorties": 30,
+        "carriere_sorties": 31,
         "carriere_victoires": 2,
         "carriere_podiums": 10,
         "avis_experts_score": null,
@@ -1567,7 +1619,11 @@
         "effectif_partants_releve": 13,
         "rang_gains_lot": 1,
         "avis_pmu_editorial_top3": 0,
-        "avis_pmu_score_texte": 0.1
+        "avis_pmu_score_texte": 0.1,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0
       }
     }
   ],
@@ -1578,7 +1634,7 @@
     "version": "record-parcours-departage-v1",
     "comparaison_disponible": false,
     "effectif": 13,
-    "partants_documentes": 0,
+    "partants_documentes": 2,
     "scores_modifies": 0,
     "bonus_max": 0.015
   },
@@ -1587,19 +1643,19 @@
       "numero": 5,
       "nom": "LARIA DU BELLAY",
       "cheval_id": "2814641",
-      "score_non_calibre": 0.90631
-    },
-    {
-      "numero": 7,
-      "nom": "LUARIA",
-      "cheval_id": "2807993",
-      "score_non_calibre": 0.75588
+      "score_non_calibre": 0.95194
     },
     {
       "numero": 10,
       "nom": "L'ULKA DI LEONE",
       "cheval_id": "2802335",
-      "score_non_calibre": 0.72825
+      "score_non_calibre": 0.84258
+    },
+    {
+      "numero": 8,
+      "nom": "LARIANA CLEVILLE",
+      "cheval_id": "2819859",
+      "score_non_calibre": 0.8132
     }
   ],
   "classement_complet": [
@@ -1607,79 +1663,79 @@
       "numero": 5,
       "nom": "LARIA DU BELLAY",
       "cheval_id": "2814641",
-      "score_non_calibre": 0.90631
-    },
-    {
-      "numero": 7,
-      "nom": "LUARIA",
-      "cheval_id": "2807993",
-      "score_non_calibre": 0.75588
+      "score_non_calibre": 0.95194
     },
     {
       "numero": 10,
       "nom": "L'ULKA DI LEONE",
       "cheval_id": "2802335",
-      "score_non_calibre": 0.72825
+      "score_non_calibre": 0.84258
     },
     {
       "numero": 8,
       "nom": "LARIANA CLEVILLE",
       "cheval_id": "2819859",
-      "score_non_calibre": 0.67846
+      "score_non_calibre": 0.8132
+    },
+    {
+      "numero": 7,
+      "nom": "LUARIA",
+      "cheval_id": "2807993",
+      "score_non_calibre": 0.7483
     },
     {
       "numero": 12,
       "nom": "LADY DAIRPET",
       "cheval_id": "2813694",
-      "score_non_calibre": 0.48071
-    },
-    {
-      "numero": 13,
-      "nom": "LARAFALE PASMARICK",
-      "cheval_id": "2805116",
-      "score_non_calibre": 0.41797
+      "score_non_calibre": 0.69479
     },
     {
       "numero": 4,
       "nom": "LOVE ME BECO",
       "cheval_id": "2790652",
-      "score_non_calibre": 0.28065
+      "score_non_calibre": 0.42205
+    },
+    {
+      "numero": 13,
+      "nom": "LARAFALE PASMARICK",
+      "cheval_id": "2805116",
+      "score_non_calibre": 0.29408
     },
     {
       "numero": 9,
       "nom": "LOUISIANE KERYVON",
-      "cheval_id": "",
-      "score_non_calibre": 0.24226
-    },
-    {
-      "numero": 11,
-      "nom": "LIO RENKA",
-      "cheval_id": "2793159",
-      "score_non_calibre": 0.20224
+      "cheval_id": "2797960",
+      "score_non_calibre": 0.27874
     },
     {
       "numero": 6,
       "nom": "LADY DE BEYLEV",
       "cheval_id": "2802338",
-      "score_non_calibre": 0.14697
+      "score_non_calibre": 0.1659
     },
     {
       "numero": 2,
       "nom": "LILIONALLY",
       "cheval_id": "2811932",
-      "score_non_calibre": 0.11175
-    },
-    {
-      "numero": 3,
-      "nom": "LADY DE MAI",
-      "cheval_id": "2807579",
-      "score_non_calibre": 0.1103
+      "score_non_calibre": 0.12712
     },
     {
       "numero": 1,
       "nom": "LUXELLA",
       "cheval_id": "2791445",
-      "score_non_calibre": 0.09585
+      "score_non_calibre": 0.1099
+    },
+    {
+      "numero": 11,
+      "nom": "LIO RENKA",
+      "cheval_id": "2793159",
+      "score_non_calibre": 0.05705
+    },
+    {
+      "numero": 3,
+      "nom": "LADY DE MAI",
+      "cheval_id": "2807579",
+      "score_non_calibre": 0.03528
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
