@@ -121,5 +121,6 @@ class AvisDirect:
             'signaux': signaux,
             'soutien_editorial': soutien,
             **({'preparation_attestee': preparation} if preuve == 'ENTOURAGE_ATTRIBUE' else {}),
+            **({'preparation_mention_editoriale': preparation} if preuve == 'MENTION_EDITORIALE' else {}),
             'ajustement': round(max(-0.25, min(0.25, ajustement)), 4),
         }

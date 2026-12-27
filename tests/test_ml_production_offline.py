@@ -163,6 +163,11 @@ class ProductionMLTests(unittest.TestCase):
         self.assertEqual(scores_intervenants(self.root, self.now, 'm'), {})
         self.assertEqual(scores_intervenants(self.root, self.now, 'a'),
                          {('entraineur_score', 'DUPONT'): 7/13})
+        support = scores_intervenants(self.root, self.now, 'a', with_support=True)
+        self.assertEqual(support['entraineur_support', 'DUPONT'], {
+            'entraineur_sorties_observees_90j': 8, 'entraineur_courses_observees_90j': 2,
+            'entraineur_podiums_observes_90j': 6, 'entraineur_sorties_observees_30j': 8,
+            'entraineur_podium_lisse_30j': 7/13})
         earlier = datetime.fromisoformat('2026-11-13T12:30:00+00:00')
         self.assertEqual(scores_intervenants(self.root, earlier, 'a'), {})
 
