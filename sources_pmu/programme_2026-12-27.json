@@ -1,5 +1,5 @@
 {
-  "date_controle_utc": "2026-12-27T17:05:52.321846+00:00",
+  "date_controle_utc": "2026-12-27T17:16:15.693015+00:00",
   "programme": [
     {
       "priorite_metier": "P1",
@@ -275,7 +275,7 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE GAMBAIS",
       "depart": "2026-12-27T18:13:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "DEPART_CONFIRME",
       "nombre_declares": 10,
       "num_reunion": 1,
       "num_course": 9,
@@ -303,8 +303,8 @@
       "code": "R4C5",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
       "nom": "GRAND PRIX DE NOEL",
-      "depart": "2026-12-27T18:27:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-27T18:29:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 12,
       "num_reunion": 4,
       "num_course": 5,
@@ -596,7 +596,7 @@
       "date": "2026-12-27",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-27T18:13:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "DEPART_CONFIRME",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -828,9 +828,13 @@
       "date": "2026-12-27",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
       "depart": "2026-12-27T17:52:00+01:00",
-      "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        9,
+        10,
+        4
+      ],
       "priorite_metier": null,
       "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
       "allocation_eur": 29000,
@@ -856,8 +860,8 @@
       "code": "R4C5",
       "date": "2026-12-27",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
-      "depart": "2026-12-27T18:27:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-27T18:29:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -1244,7 +1248,7 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE GAMBAIS",
       "depart": "2026-12-27T18:13:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "DEPART_CONFIRME",
       "nombre_declares": 10,
       "num_reunion": 1,
       "num_course": 9,
@@ -1272,8 +1276,8 @@
       "code": "R4C5",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
       "nom": "GRAND PRIX DE NOEL",
-      "depart": "2026-12-27T18:27:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-27T18:29:00+01:00",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "nombre_declares": 12,
       "num_reunion": 4,
       "num_course": 5,
@@ -1793,6 +1797,61 @@
             "priorite_metier": "P1",
             "motif_selection": "ALLOCATION_SUPERIEURE_40000",
             "depart": "2026-12-27T18:27:00+01:00"
+          }
+        }
+      },
+      {
+        "observation_utc": "2026-12-27T17:16:15.693015+00:00",
+        "selection": {
+          "R1C1": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-27T13:26:00+01:00"
+          },
+          "R1C2": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-27T14:01:00+01:00"
+          },
+          "R1C3": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-27T14:34:00+01:00"
+          },
+          "R1C4": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-27T15:15:00+01:00"
+          },
+          "R1C5": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-27T15:53:00+01:00"
+          },
+          "R1C6": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-27T16:27:00+01:00"
+          },
+          "R1C7": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-27T17:02:00+01:00"
+          },
+          "R1C8": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-27T17:36:00+01:00"
+          },
+          "R1C9": {
+            "priorite_metier": "P1",
+            "motif_selection": "VINCENNES",
+            "depart": "2026-12-27T18:13:00+01:00"
+          },
+          "R4C5": {
+            "priorite_metier": "P1",
+            "motif_selection": "ALLOCATION_SUPERIEURE_40000",
+            "depart": "2026-12-27T18:29:00+01:00"
           }
         }
       }
