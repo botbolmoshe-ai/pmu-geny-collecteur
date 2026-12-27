@@ -1,6 +1,6 @@
 """Profils du référentiel, sourcés hors réseau et sans modifier le score Direct/ML."""
 from collections import defaultdict
-from datetime import timedelta
+from datetime import date, timedelta
 import re
 
 from .echeances_production import PARIS, instant, lire
@@ -22,6 +22,9 @@ QUALIFICATIONS = {
     'prix de bourgogne', 'prix de belgique', 'prix jag de bellouet', 'prix bilibili', 'prix du calvados',
 }
 FINALES = {'prix d amerique', 'prix de france', 'prix de paris', 'prix de cornulier', 'prix de l ile de france'}
+# Titres ouverts de référence dont la discipline doit être cohérente.
+MAJEURES_ATTELE = {'prix d amerique', 'prix de france', 'prix de paris'}
+MAJEURES_MONTE = {'prix de cornulier', 'prix de l ile de france'}
 IDENTITES = {'ID_PMU_VERIFIE', 'NOM_EXACT_ET_ID_GENY_CONFIRME'}
 MIN_SORTIES = 10
 
@@ -40,6 +43,7 @@ PREUVES_ANTERIEURES = {
 def categorie_course(titre):
     titre = re.sub(r' (?:amerique|cornulier) races (?:q(?:ualif)? ?[1-6]|finale)$', '', normaliser(titre))
     titre = re.sub(r' (?:legend|speed|marathon) race$', '', titre)
+    titre = re.sub(r' (?:amerique|cornulier) races (?:pmu|zeturf)$', '', titre)
     return titre
 
 
@@ -61,12 +65,10 @@ def preuves_pmu(cache, observation, *, index=None):
     preuves = defaultdict(list)
     for path in sorted((cache / SORTIES).glob('????-??-??_R*C*.json')):
         jour, _, code = path.stem.partition('_')
-        if not any(debut <= jour <= fin for debut, fin, _ in SAISONS):
-            continue
         doc = lire(path)
         depart = instant(doc.get('depart'))
         if (doc.get('course') != path.stem or doc.get('date') != jour
-                or normaliser_hippodrome(doc.get('hippodrome')) != 'vincennes'
+                or not normaliser_hippodrome(doc.get('hippodrome'))
                 or not depart or depart >= observation):
             continue
         source = doc.get('source') or ''
@@ -79,8 +81,13 @@ def preuves_pmu(cache, observation, *, index=None):
         titre = info.get('nom') or ''
         cle = categorie_course(titre)
         groupe = normaliser(champs_course_pmu(info)['course_categorie_pmu']) == 'groupe i'
-        if (not (groupe or cle in QUALIFICATIONS | FINALES) or instant(info.get('depart')) != depart
-                or normaliser_hippodrome(info.get('hippodrome')) != 'vincennes'
+        # Un homonyme hors Vincennes ne constitue pas une grande finale.
+        if cle in FINALES and normaliser_hippodrome(doc.get('hippodrome')) != 'vincennes':
+            titre += ' · ' + str(doc.get('hippodrome'))
+        hiver = (normaliser_hippodrome(doc.get('hippodrome')) == 'vincennes'
+                 and any(debut <= jour <= fin for debut, fin, _ in SAISONS))
+        if (not (groupe or hiver and cle in QUALIFICATIONS | FINALES) or instant(info.get('depart')) != depart
+                or normaliser_hippodrome(info.get('hippodrome')) != normaliser_hippodrome(doc.get('hippodrome'))
                 or info.get('discipline') != doc.get('discipline')):
             continue
         arrivee = lire(cache / 'arrivees' / path.name)
@@ -111,11 +118,11 @@ def preuves_pmu(cache, observation, *, index=None):
             if 1 <= rang <= 3:
                 if podium[rang - 1] != s['numero']:
                     continue
-                if groupe or cle in FINALES:
+                if groupe or hiver and cle in FINALES:
                     for key in cles:
                         preuves[key].append((2, jour, titre, doc['discipline'], rang, source))
                     continue
-            if cle in QUALIFICATIONS | FINALES:
+            if hiver and cle in QUALIFICATIONS | FINALES:
                 for key in cles:
                     preuves[key].append((1, jour, titre, doc['discipline'], rang, source))
     return preuves
@@ -128,8 +135,12 @@ def preuves_geny(ident, historique, date_observation):
         jour = row.get('date_course_historique') or row.get('date') or ''
         rang = rang_signale(row.get('classement'))
         url = row.get('url_source_geny')
-        if (not jour or jour >= date_observation or not any(debut <= jour <= fin for debut, fin, _ in SAISONS)
-                or rang not in (1, 2, 3) or normaliser_hippodrome(row.get('hippodrome')) != 'vincennes'
+        try:
+            date.fromisoformat(jour)
+        except (TypeError, ValueError):
+            continue
+        if (jour >= date_observation or rang not in (1, 2, 3)
+                or not normaliser_hippodrome(row.get('hippodrome')) or _discipline(row.get('discipline')) not in {'a', 'm'}
                 or source_identifiant(ident, url) != 'geny' or row.get('cle_sortie_pmu')):
             continue
         cat = normaliser(row.get('groupe_geny') or row.get('categorie_geny'))
@@ -137,7 +148,9 @@ def preuves_geny(ident, historique, date_observation):
             continue
         texte = [element.strip() for element in str(row.get('texte_source') or '').split('|')]
         titre = (texte[4] if len(texte) >= 5 and texte[0] == jour
-                 and normaliser(texte[4]).startswith(('prix ', 'criterium ')) else 'Groupe I du meeting d’hiver')
+                 and normaliser(texte[4]).startswith(('prix ', 'criterium ')) else 'Groupe I')
+        if categorie_course(titre) in FINALES and normaliser_hippodrome(row.get('hippodrome')) != 'vincennes':
+            titre += ' · ' + str(row.get('hippodrome'))
         preuves.append((2, jour, titre, row.get('discipline', ''), rang, url))
     return preuves
 
@@ -166,6 +179,40 @@ def compte_sorties(historique, date_observation, *, attele_depuis=None, observat
     return (len(sorties), sum(v == 1 for v in resultats), sum(1 <= v <= 3 for v in resultats), len(resultats))
 
 
+def palmares_champion(elite):
+    """Des victoires distinctes, dans une même discipline et non un simple taux.
+    Deux grandes finales sur des saisons différentes, trois grandes finales,
+    ou trois Groupes I sur deux saisons dont au moins une grande finale.
+    Une ligne répétée PMU/Geny n'est jamais une nouvelle victoire.
+    """
+    dates = defaultdict(list)
+    for preuve in elite:
+        niveau, jour, titre, discipline, rang, url = preuve
+        d = _discipline(discipline)
+        if niveau == 2 and d in {'a', 'm'}:
+            dates[(d, jour)].append(preuve)
+    for d in ('a', 'm'):
+        victoires = []
+        majeures = []
+        titres = MAJEURES_ATTELE if d == 'a' else MAJEURES_MONTE
+        for (disc, jour), preuves in sorted(dates.items()):
+            if disc != d or {p[4] for p in preuves} != {1}:
+                continue
+            majeur = next((p for p in preuves if categorie_course(p[2]) in titres), None)
+            preuve = majeur or preuves[0]
+            victoires.append(preuve)
+            if majeur:
+                majeures.append(majeur)
+        # Saison de trot : novembre à octobre, afin de ne pas confondre
+        # deux courses du même meeting d'hiver de part et d'autre du 1er janvier.
+        def saisons(ps):
+            return {date.fromisoformat(p[1]).year - (date.fromisoformat(p[1]).month < 11) for p in ps}
+        if (len(majeures) >= 3 or len(majeures) >= 2 and len(saisons(majeures)) >= 2
+                or len(victoires) >= 3 and majeures and len(saisons(victoires)) >= 2):
+            return d, victoires, majeures
+    return None
+
+
 def classer(ident, historique, preuves, observation):
     date_obs = observation.astimezone(PARIS).date()
     jour = date_obs.isoformat()
@@ -177,18 +224,26 @@ def classer(ident, historique, preuves, observation):
     preuves_anciennes = [
         (2, date, titre, 'Attelé', 1, source)
         for date, titre, source in VICTOIRES_GROUPE_I_ATTESTEES.get(ident, ())
-        if date < jour and categorie_course(titre) in FINALES
+        if date < jour
     ]
     if (historique_preuve := PREUVES_ANTERIEURES.get(ident)) and historique_preuve[0] < jour:
         date, titre, source = historique_preuve
         preuves_anciennes.append((2, date, titre, 'Attelé', 1, source))
     elite = sorted(set([*preuves, *preuves_geny(ident, historique, jour), *preuves_anciennes]),
-                   key=lambda row: (row[0], row[1]), reverse=True)
+                   key=lambda row: (row[0], row[1], row[2], row[3], row[4], row[5]), reverse=True)
     profil, indices = '', []
     if elite:
         niveau, date, titre, discipline, rang, url = elite[0]
         discipline = {'TROT_ATTELE': 'Attelé', 'TROT_MONTE': 'Monté'}.get(discipline, discipline)
         profil = 'Crack confirmé' if niveau == 2 else 'Candidat Crack'
+        if champion := palmares_champion(elite):
+            d, victoires, majeures = champion
+            profil = 'Grand Champion'
+            indices.append(f'Grand Champion · {len(victoires)} victoires Groupe I distinctes, '
+                           f'dont {len(majeures)} grande(s) finale(s) · '
+                           f'{"Attelé" if d == "a" else "Monté"}')
+            for _, date_v, titre_v, _, _, url_v in victoires:
+                indices.append(f'Victoire · {titre_v} · {date_v} · {url_v}')
         indices.append(f'{profil} · {titre} · {discipline} · {date}' + (f' · rang {rang}' if rang else ''))
         indices.append(f'Preuve : {url}')
     if m >= MIN_SORTIES and (w >= 3 or q * 2 >= m):
