@@ -94,6 +94,82 @@ class IndexProgrammesTest(unittest.TestCase):
             actualiser(self.cache, suivant, fetch=fetch)
         self.assertEqual(appels, ['chevaux/2026-11-18', 'chevaux/2026-11-19'])
 
+    def test_preuves_refus_index_reelles_et_simulees(self):
+        from pmu_geny.collecte_geny_v4 import diagnostic_acces
+        from pmu_geny.rapprochement_v20_6 import mesure_refus_index
+
+        refus = (Path(__file__).parent / 'fixtures/diagnostic_geny_403.html').read_text(encoding='utf-8')
+        cas = [
+            (403, '', '', '', 'ACCES_REFUSE_403', 'CODE_HTTP'),
+            (429, '', '', '', 'ACCES_LIMITE_429', 'CODE_HTTP'),
+            (200, 'Accès refusé - Geny', '403\nAccès refusé', refus, 'ACCES_REFUSE_403', 'MARQUEUR_ERROR_STATUS'),
+            (200, '', '', '<title>Accès refusé - Geny</title>', 'ACCES_REFUSE_403', 'TITRE_HTML_ERREUR'),
+            (200, '', '403\nAccès refusé', '', 'ACCES_REFUSE_403', 'TEXTE_ERREUR'),
+            (200, 'Trop de requêtes - Geny', '', '', 'ACCES_LIMITE_429', 'TITRE_ERREUR'),
+            (200, '', '429\nTrop de requêtes', '', 'ACCES_LIMITE_429', 'TEXTE_ERREUR'),
+            (200, '', '', "error_status: '429'", 'ACCES_LIMITE_429', 'MARQUEUR_ERROR_STATUS'),
+            (200, '', '', '<title>Trop de requêtes</title>', 'ACCES_LIMITE_429', 'TITRE_HTML_ERREUR'),
+        ]
+        for http, titre, texte, html, verdict, preuve in cas:
+            with self.subTest(preuve=preuve, verdict=verdict):
+                self.assertEqual(diagnostic_acces(http, titre, texte, html), verdict)
+                mesure = mesure_refus_index(http, titre, texte, html, verdict)
+                self.assertEqual(mesure['preuve_refus'], preuve)
+                self.assertEqual(mesure['http'], http)
+                self.assertEqual(mesure['octets'], len(html.encode('utf-8')))
+
+    def test_index_refus_trace_sans_nouvelle_navigation_et_pause_inchangee(self):
+        from unittest.mock import Mock, patch
+        from pmu_geny.rapprochement_v20_6 import index_programme
+
+        page = Mock()
+        page.goto.return_value.status = 200
+        page.goto.return_value.header_value.return_value = '120'
+        page.title.return_value = 'Programme PMU'
+        page.locator.return_value.inner_text.return_value = 'Programme'
+        page.content.return_value = "<a href='/course/123-course-test'>Course</a> error_status: '403'"
+        etat = self.cache / 'etat.json'
+        with patch('playwright.sync_api.sync_playwright') as pw, \
+                patch('pmu_geny.cadence_geny.journaliser_refus') as journal:
+            browser = pw.return_value.__enter__.return_value.chromium.launch.return_value
+            browser.new_context.return_value.new_page.return_value = page
+            out = index_programme(self.cache, '2026-11-18', etat)
+        self.assertEqual(out['statut'], 'GENY_BLOQUE')
+        page.goto.assert_called_once()
+        page.content.assert_called_once()
+        journal.assert_called_once()
+        mesure = journal.call_args.kwargs['mesure']
+        self.assertEqual(mesure['http'], 200)
+        self.assertEqual(mesure['preuve_refus'], 'MARQUEUR_ERROR_STATUS')
+        self.assertEqual(mesure['indices_refus']['liens_course_html'], 1)
+        self.assertEqual(mesure['reponses_refusees'], {})
+        incident = json.loads(etat.read_text())['dernier_blocage_geny']
+        self.assertEqual(incident['code'], '403')
+        self.assertEqual(mesure['reprise_au_plus_tot_utc'], incident['reprise_au_plus_tot_utc'])
+        self.assertNotIn('Programme PMU', json.dumps(mesure))
+        browser.close.assert_called_once()
+
+    def test_index_valide_continue_sans_journal_refus(self):
+        from unittest.mock import Mock, patch
+        from pmu_geny.rapprochement_v20_6 import index_programme
+
+        page = Mock()
+        page.goto.return_value.status = 200
+        page.title.return_value = 'Programme'
+        page.locator.return_value.inner_text.return_value = 'Course'
+        page.content.return_value = '<title>Programme</title>'
+        anchors = [{'href': 'https://www.geny.com/course/123-2026-11-18-vincennes-prix-test', 'text': 'Prix Test'}]
+        with patch('playwright.sync_api.sync_playwright') as pw, \
+                patch('pmu_geny.cadence_geny.journaliser_refus') as journal, \
+                patch('pmu_geny.collecte_geny_v4.dismiss_consent'), \
+                patch('pmu_geny.rapprochement_v20_6.liens_programme_avec_contexte', return_value=anchors):
+            pw.return_value.__enter__.return_value.chromium.launch.return_value.new_context.return_value.new_page.return_value = page
+            out = index_programme(self.cache, '2026-11-18', self.cache / 'etat.json')
+        self.assertEqual(out['statut'], 'OK')
+        self.assertEqual(len(out['courses']), 1)
+        page.goto.assert_called_once()
+        journal.assert_not_called()
+
     def test_workflow_order(self):
         workflow = Path(__file__).resolve().parents[1]/".github/workflows/pmu-v16.yml"
         s = workflow.read_text(encoding="utf-8")

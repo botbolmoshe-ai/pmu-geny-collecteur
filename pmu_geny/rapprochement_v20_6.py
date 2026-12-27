@@ -234,6 +234,51 @@ def liens_programme_avec_contexte(page):
       return out;
     })""")
 
+def mesure_refus_index(http, titre, texte, html, verdict):
+    """TRACE_DIAGNOSTIC_GENY : preuve du verdict existant, sans contenu brut.
+
+    Les indices métier peuvent coexister avec un marqueur d'erreur ; ils
+    n'autorisent ni à ignorer un refus ni à relancer la navigation.
+    """
+    from hashlib import sha256
+
+    titre_norm = (titre or '').casefold()
+    texte = texte or ''
+    html = html or ''
+    texte_norm = texte.casefold()
+    indices = {
+        'titre_limitation': bool(re.search(r'trop de requ[eê]tes', titre_norm)),
+        'texte_limitation': bool(re.search(r'\b429\b', texte_norm[:1500])
+            and re.search(r'trop de requ[eê]tes', texte_norm[:1500])),
+        'titre_html_limitation': bool(re.search(r'<title>\s*Trop de requ[eê]tes', html, re.I)),
+        'titre_html_refus': bool(re.search(r'<title>\s*Acc[eè]s refus[eé]\s*-\s*Geny\s*</title>', html, re.I)),
+        'texte_refus': bool(re.search(r'(?m)^\s*403\s*$', texte[:1200])
+            and re.search(r'acc[eè]s refus[eé]', texte[:1200], re.I)),
+        'marqueur_429': bool(re.search(r"""error_status\s*:\s*['"]429['"]""", html)),
+        'marqueur_403': bool(re.search(r"""error_status\s*:\s*['"]403['"]""", html)),
+        'liens_course_html': len(re.findall(r"""href\s*=\s*['"](?:https://www\.geny\.com)?/course/\d+-""", html, re.I)),
+    }
+    # Reproduire l'ordre des conditions de diagnostic_acces, notamment pour
+    # les documents qui cumulent plusieurs marqueurs.
+    if verdict == 'ACCES_LIMITE_429':
+        preuve = ('CODE_HTTP' if http == 429 else
+                  'TITRE_ERREUR' if indices['titre_limitation'] else
+                  'TEXTE_ERREUR' if indices['texte_limitation'] else
+                  'MARQUEUR_ERROR_STATUS' if indices['marqueur_429'] else
+                  'TITRE_HTML_ERREUR' if indices['titre_html_limitation'] else 'NON_IDENTIFIEE')
+    elif verdict == 'ACCES_REFUSE_403':
+        preuve = ('CODE_HTTP' if http == 403 else
+                  'MARQUEUR_ERROR_STATUS' if indices['marqueur_403'] else
+                  'TITRE_HTML_ERREUR' if indices['titre_html_refus'] else
+                  'TEXTE_ERREUR' if indices['texte_refus'] else 'NON_IDENTIFIEE')
+    else:
+        preuve = None
+    brut = html.encode('utf-8')
+    indices['sha256_document'] = sha256(brut).hexdigest()
+    return {'http': http, 'preuve_refus': preuve, 'indices_refus': indices,
+            'octets': len(brut), 'reponses_refusees': {str(http): 1} if http in (403, 429) else {}}
+
+
 def index_programme(cache, date, etat_path, ttl_heures=6):
     """Interroger le programme une fois par TTL, pas une fois par course.
 
@@ -261,7 +306,8 @@ def index_programme(cache, date, etat_path, ttl_heures=6):
             page = ctx.new_page()
             resp = page.goto(url, wait_until='domcontentloaded', timeout=45000)
             http_status = resp.status if resp else None
-            verdict = diagnostic_acces(http_status, page.title(), page.locator('body').inner_text(), page.content())
+            titre, texte, html = page.title(), page.locator('body').inner_text(), page.content()
+            verdict = diagnostic_acces(http_status, titre, texte, html)
             if verdict in ('ACCES_LIMITE_429','ACCES_REFUSE_403'):
                 state = load(etat_path,{}) or {}
                 now = datetime.now(timezone.utc)
@@ -270,9 +316,10 @@ def index_programme(cache, date, etat_path, ttl_heures=6):
                     incident['reprise_au_plus_tot_utc'] = reprise.isoformat()
                 state['dernier_blocage_geny'] = incident
                 save(etat_path, state)
+                mesure = mesure_refus_index(http_status, titre, texte, html, verdict)
+                mesure['reprise_au_plus_tot_utc'] = incident.get('reprise_au_plus_tot_utc')
                 journaliser_refus(now, incident['code'], flux='index_programme', client='navigateur',
-                                  route=url, mesure={'http': http_status,
-                                  'reprise_au_plus_tot_utc': incident.get('reprise_au_plus_tot_utc')})
+                                  route=url, mesure=mesure)
                 return {'statut':'GENY_BLOQUE','motif':verdict, 'courses':[]}
             if http_status != 200:
                 return {'statut':f'HTTP_{http_status}','courses':[]}
