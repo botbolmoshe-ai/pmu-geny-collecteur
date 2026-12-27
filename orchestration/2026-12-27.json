@@ -123,7 +123,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C6": {
@@ -148,7 +148,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C7": {
@@ -173,7 +173,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C8": {
@@ -198,7 +198,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C9": {
@@ -223,7 +223,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R4C5": {
@@ -248,7 +248,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     }
   },
@@ -264,10 +264,10 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-27T13:31:30.825642+00:00",
+  "dernier_controle_pmu": "2026-12-27T14:15:57.571909+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-27",
-    "horodatage_utc": "2026-12-27T13:31:30.825642+00:00",
+    "horodatage_utc": "2026-12-27T14:15:57.571909+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/27122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 10,
@@ -797,9 +797,13 @@
         "date": "2026-12-27",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-27T14:34:00+01:00",
-        "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          11,
+          6,
+          5
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 35000,
@@ -826,7 +830,7 @@
         "date": "2026-12-27",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-27T15:15:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "DEPART_CONFIRME",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -1079,16 +1083,20 @@
         "date": "2026-12-27",
         "hippodrome": "HIPPODROME DE PAU",
         "depart": "2026-12-27T14:50:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          6,
+          3,
+          1
+        ]
       },
       {
         "code": "R3C8",
         "date": "2026-12-27",
         "hippodrome": "HIPPODROME DE PAU",
         "depart": "2026-12-27T15:32:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -1401,13 +1409,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE LA DROME",
         "depart": "2026-12-27T14:34:00+01:00",
-        "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 12,
         "num_reunion": 1,
         "num_course": 3,
         "distance_m": 2100,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          11,
+          6,
+          5
+        ],
         "parametres_pmu": {
           "distance": 2100,
           "discipline": "ATTELE",
@@ -1431,7 +1443,7 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX TENOR DE BAUNE-AMERIQUE RACES Q4",
         "depart": "2026-12-27T15:15:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "DEPART_CONFIRME",
         "nombre_declares": 18,
         "num_reunion": 1,
         "num_course": 4,
