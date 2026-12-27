@@ -16756,7 +16756,7 @@
         "url_geny": "https://www.geny.com/cheval/2697576-icare-du-beryl",
         "course": "1707085"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2697576",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-29T13:01:59.506567+00:00",
@@ -16764,7 +16764,7 @@
       "prochaine_verification_utc": "2026-11-30T13:01:59.506567+00:00",
       "nombre_performances": 92,
       "nombre_annonce_geny": 92,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-09",
       "sync_details": {
@@ -16790,7 +16790,22 @@
       },
       "sync_utc": "2026-11-29T13:37:21.810714+00:00",
       "derniere_course_officielle_utc": "2026-11-29T13:15:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-27T16:24:34.513381+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:92/93"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 93,
+        "nombre_extrait": 92,
+        "diagnostic": "resultats/incremental/2697576/1798388672611484431/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1701257/partants-pronostics"
+      }
     },
     "2697997": {
       "nom": "ISIS DE POULINE",
@@ -298354,13 +298369,13 @@
     }
   },
   "passage_utc": "2026-12-27T16:06:05.053080+00:00",
-  "maj_utc": "2026-12-27T16:24:28.316858+00:00",
+  "maj_utc": "2026-12-27T16:24:34.558921+00:00",
   "bilan": {
     "chevaux_suivis": 7127,
     "tentatives_collecte": 33,
     "captures_validees": 19,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 12,
+    "captures_incompletes_rejetees": 13,
     "collectes_rejetees": 14,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 5384
@@ -298928,24 +298943,24 @@
   "sync_kpi_utc": "2026-12-27T14:38:02.099022+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-27T16:06:05.053080+00:00",
-    "controle_utc": "2026-12-27T16:24:28.316858+00:00",
+    "controle_utc": "2026-12-27T16:24:34.558921+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 19,
     "premiere_carriere_validee_secondes": 127.65,
-    "captures_incompletes_rejetees": 12,
+    "captures_incompletes_rejetees": 13,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 33,
+    "requetes_http_geny": 34,
     "requetes_geny_par_ressource": {
-      "document": 33
+      "document": 34
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 635.13,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 39.61,
+    "duree_acces_geny_secondes": 41.51,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 62.0,
+    "carrieres_validees_par_heure_cycle": 61.65,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
