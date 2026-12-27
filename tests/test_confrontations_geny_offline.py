@@ -56,6 +56,25 @@ class TestConfrontationsGeny(unittest.TestCase):
     def test_rejets(self):
         test_rejet_course_discordante_date_du_jour_disqualification()
 
+    def test_fenetre_24m_complete_sans_alterer_12m(self):
+        data = donnees()
+        for n in (1, 2, 3):
+            hist = data[str(n)]['historique']['performances']
+            hist.append(dict(hist[1], course_geny=102, date='2025-08-03'))
+            hist.append(dict(hist[1], course_geny=103, date='2024-01-03'))
+        result = confrontations_geny(COURSE, PROFILS, data, NOW)
+        recent = confrontations_geny(COURSE, PROFILS, donnees(), NOW)
+        for n in (1, 2, 3):
+            assert {k: v for k, v in result[n].items() if not k.endswith('_24m')} == {
+                k: v for k, v in recent[n].items() if not k.endswith('_24m')}
+            assert result[n]['near_24m']['rencontres'] == 6
+            assert result[n]['exact_24m']['rencontres'] == 4
+        for n in (1, 2, 3):
+            hist = data[str(n)]['historique']['performances']
+            hist[:] = [p for p in hist if p['date'] < '2026-01-01']
+        result = confrontations_geny(COURSE, PROFILS, data, NOW)
+        assert all('near' not in v and v['near_24m']['rencontres'] == 2 for v in result.values())
+
     def test_capture_candidat_ne_change_pas_les_entrees_actives(self):
         import tempfile
         from pathlib import Path

@@ -137,13 +137,14 @@ def confrontations_geny(course, profils, association, observation):
     distance = numeric(course.get('distance_m'))
     fin = observation.astimezone(PARIS).date()
     debut = (fin - timedelta(days=365)).isoformat()
+    debut_24m = (fin - timedelta(days=730)).isoformat()
     fin = fin.isoformat()
     if not discipline:
         return {}
     partants = {n: (profil, association.get(str(n), {})) for n, profil in profils.items()
                 if profil.get('statut_np') == 'PARTANT'}
     ids = Counter(str(link.get('cheval_id') or '') for _, link in partants.values())
-    courses = defaultdict(dict)
+    courses = {'12m': defaultdict(dict), '24m': defaultdict(dict)}
     for n, (profil, link) in partants.items():
         ident = str(link.get('cheval_id') or '')
         hist = link.get('historique') or {}
@@ -155,7 +156,7 @@ def confrontations_geny(course, profils, association, observation):
                 or not re.match(r'^https://(?:www\.)?geny\.com/cheval/' + re.escape(ident) + r'(?:-|/|$)', url)
                 or not nom_geny_concordant(profil.get('nom'), hist)):
             continue
-        par_course = defaultdict(set)
+        par_course = {'12m': defaultdict(set), '24m': defaultdict(set)}
         for perf in hist.get('performances', []):
             if not isinstance(perf, dict):
                 continue
@@ -167,27 +168,33 @@ def confrontations_geny(course, profils, association, observation):
             rang = re.fullmatch(r'([1-9][0-9]?)(?:er|e|eme|ème)?',
                                 str(perf.get('classement') or '').strip(), re.I)
             if (cid.isdigit() and rang and lieu and dis == discipline and dist and dist > 0
-                    and re.fullmatch(r'\d{4}-\d{2}-\d{2}', jour) and debut <= jour < fin):
-                par_course[cid].add((jour, lieu, dis, dist, int(rang[1])))
-        for cid, valeurs in par_course.items():
-            if len(valeurs) == 1:
-                courses[cid][n] = next(iter(valeurs))
+                    and re.fullmatch(r'\d{4}-\d{2}-\d{2}', jour) and debut_24m <= jour < fin):
+                valeur = (jour, lieu, dis, dist, int(rang[1]))
+                par_course['24m'][cid].add(valeur)
+                if jour >= debut:
+                    par_course['12m'][cid].add(valeur)
+        for fenetre, par_cid in par_course.items():
+            for cid, valeurs in par_cid.items():
+                if len(valeurs) == 1:
+                    courses[fenetre][cid][n] = next(iter(valeurs))
     bilans = defaultdict(dict)
-    for releve in courses.values():
-        if len(releve) < 2 or len({v[:3] for v in releve.values()}) != 1:
-            continue
-        for n, a in releve.items():
-            for m, b in releve.items():
-                if n == m or a[-1] == b[-1]:
-                    continue
-                contextes = ('all',)
-                if distance and max(abs(a[3] - distance), abs(b[3] - distance)) <= 600:
-                    contextes += ('near',)
-                    if a[3] == b[3] == distance:
-                        contextes += ('exact',)
-                for contexte in contextes:
-                    total, wins, adversaires = bilans[n].setdefault(contexte, [0, 0, set()])
-                    bilans[n][contexte] = [total + 1, wins + int(a[-1] < b[-1]), adversaires | {m}]
+    for fenetre, suffixe in (('12m', ''), ('24m', '_24m')):
+        for releve in courses[fenetre].values():
+            if len(releve) < 2 or len({v[:3] for v in releve.values()}) != 1:
+                continue
+            for n, a in releve.items():
+                for m, b in releve.items():
+                    if n == m or a[-1] == b[-1]:
+                        continue
+                    contextes = ('all',)
+                    if distance and max(abs(a[3] - distance), abs(b[3] - distance)) <= 600:
+                        contextes += ('near',)
+                        if a[3] == b[3] == distance:
+                            contextes += ('exact',)
+                    for contexte in contextes:
+                        contexte += suffixe
+                        total, wins, adversaires = bilans[n].setdefault(contexte, [0, 0, set()])
+                        bilans[n][contexte] = [total + 1, wins + int(a[-1] < b[-1]), adversaires | {m}]
     return {n: {contexte: {'rencontres': total, 'devances': wins,
                            'adversaires_distincts': len(adversaires),
                            'taux_lisse': (wins + 1) / (total + 2)}
