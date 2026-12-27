@@ -124,6 +124,77 @@ def confrontations(cache, course, ids_partants, observation, *, index=None):
             for ident, total in rencontres.items()}
 
 
+def confrontations_geny(course, profils, association, observation):
+    """Candidat non actif : identifiants de courses Geny des carrières déjà liées.
+
+    Aucun accès supplémentaire. Ne fusionne pas les compteurs PMU et Geny :
+    la même confrontation peut être présente dans les deux sources.
+    """
+    from .ml_v19 import numeric
+    from .liaison_chevaux_v22 import nom_geny_concordant
+
+    discipline = _discipline(course.get('discipline'))
+    distance = numeric(course.get('distance_m'))
+    fin = observation.astimezone(PARIS).date()
+    debut = (fin - timedelta(days=365)).isoformat()
+    fin = fin.isoformat()
+    if not discipline:
+        return {}
+    partants = {n: (profil, association.get(str(n), {})) for n, profil in profils.items()
+                if profil.get('statut_np') == 'PARTANT'}
+    ids = Counter(str(link.get('cheval_id') or '') for _, link in partants.values())
+    courses = defaultdict(dict)
+    for n, (profil, link) in partants.items():
+        ident = str(link.get('cheval_id') or '')
+        hist = link.get('historique') or {}
+        stamp = instant(hist.get('extrait_utc'))
+        url = str(hist.get('source_url') or '')
+        if (not ident.isdigit() or ids[ident] != 1
+                or str(hist.get('identifiant_cheval')) != ident
+                or hist.get('complet') is not True or not stamp or stamp > observation
+                or not re.match(r'^https://(?:www\.)?geny\.com/cheval/' + re.escape(ident) + r'(?:-|/|$)', url)
+                or not nom_geny_concordant(profil.get('nom'), hist)):
+            continue
+        par_course = defaultdict(set)
+        for perf in hist.get('performances', []):
+            if not isinstance(perf, dict):
+                continue
+            cid = str(perf.get('course_geny') or '')
+            jour = str(perf.get('date') or '')
+            lieu = normaliser_hippodrome(perf.get('hippodrome'))
+            dis = _discipline(perf.get('discipline'))
+            dist = numeric(perf.get('distance_m'))
+            rang = re.fullmatch(r'([1-9][0-9]?)(?:er|e|eme|ème)?',
+                                str(perf.get('classement') or '').strip(), re.I)
+            if (cid.isdigit() and rang and lieu and dis == discipline and dist and dist > 0
+                    and re.fullmatch(r'\d{4}-\d{2}-\d{2}', jour) and debut <= jour < fin):
+                par_course[cid].add((jour, lieu, dis, dist, int(rang[1])))
+        for cid, valeurs in par_course.items():
+            if len(valeurs) == 1:
+                courses[cid][n] = next(iter(valeurs))
+    bilans = defaultdict(dict)
+    for releve in courses.values():
+        if len(releve) < 2 or len({v[:3] for v in releve.values()}) != 1:
+            continue
+        for n, a in releve.items():
+            for m, b in releve.items():
+                if n == m or a[-1] == b[-1]:
+                    continue
+                contextes = ('all',)
+                if distance and max(abs(a[3] - distance), abs(b[3] - distance)) <= 600:
+                    contextes += ('near',)
+                    if a[3] == b[3] == distance:
+                        contextes += ('exact',)
+                for contexte in contextes:
+                    total, wins, adversaires = bilans[n].setdefault(contexte, [0, 0, set()])
+                    bilans[n][contexte] = [total + 1, wins + int(a[-1] < b[-1]), adversaires | {m}]
+    return {n: {contexte: {'rencontres': total, 'devances': wins,
+                           'adversaires_distincts': len(adversaires),
+                           'taux_lisse': (wins + 1) / (total + 2)}
+                for contexte, (total, wins, adversaires) in compteurs.items()}
+            for n, compteurs in bilans.items()}
+
+
 def intention_course(cache, cle, course, numero, nom, avis_zeturf, observation):
     from .avis_zeturf import BRUIT, COMMENTAIRE
     from .experience_interactions_ml import textes_avant_course

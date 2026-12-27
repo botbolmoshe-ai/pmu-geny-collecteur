@@ -275,6 +275,13 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None,obser
     if valoriser and len(ids_partants) >= 2:
         index = index_confrontations() if index_confrontations is not None else None
         confrontation = valorisation_ml.confrontations(cache, course, ids_partants, now, index=index)
+    confrontation_geny = (valorisation_ml.confrontations_geny(course, profils, association, now)
+                          if valoriser else {})
+    if confrontation_geny:
+        print(f"CONFRONTATIONS_GENY_CANDIDAT {course.get('date')} {course.get('code')} "
+              f"partants={len(confrontation_geny)} "
+              f"distance_exacte={sum('exact' in v for v in confrontation_geny.values())} "
+              f"distance_proche={sum('near' in v for v in confrontation_geny.values())}", flush=True)
     engagement = f"{course.get('date', '')}_{course.get('code', '')}"
     observations_zeturf = avis_zeturf.observations(cache, engagement, depart, avis_at) if not legacy else {}
     avis_pmu = observations_pmu(cache, course, depart, avis_at) if depart and not legacy else {}
@@ -409,6 +416,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None,obser
                      'intervenants_pmu':intervenants,
                      'driver_pmu_libelle':profil.get('driver_jockey'),
                      'score_direct_pmu':direct,
+                     **({'confrontations_geny_candidat': confrontation_geny[numero]} if numero in confrontation_geny else {}),
                      'features':{**features_values, **research}})
     if records:
         relatifs = records_parcours.comparer(records, len(rows))
