@@ -297893,7 +297893,7 @@
     },
     "2838505": {
       "nom": "MASSILIO BLOND",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "1",
       "engagement": "2026-12-29_R1C3",
       "vu_utc": "2026-12-27T16:41:16.254271+00:00",
@@ -297901,7 +297901,7 @@
       "id_pmu": "MASSILIO BLOND-TOSCANE DU BOCAGE-ETONNANT",
       "verification_periodique": true,
       "id": "2838505",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2838505",
         "nom": "Massilio Blond",
@@ -297912,28 +297912,25 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2022,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "premier_depart_reunion_utc": "2026-12-29T12:55:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-27T16:16:00.171786+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:42/44"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 44,
-        "nombre_extrait": 42,
-        "diagnostic": "resultats/incremental/2838505/1798388159335374451/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "8102c6dacc78e7ac48112ada46eff955b205abe192ffb6f188e4e6a53341cbcb",
-          "capture_utc": "2026-12-27T16:16:00.097522+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-27T16:43:03.020965+00:00",
+      "derniere_verification_utc": "2026-12-27T16:43:03.020965+00:00",
+      "prochaine_verification_utc": "2026-12-28T16:43:03.020965+00:00",
+      "nombre_performances": 42,
+      "nombre_annonce_geny": 44,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-27T16:16:00.097522+00:00",
+        "empreinte": "8102c6dacc78e7ac48112ada46eff955b205abe192ffb6f188e4e6a53341cbcb",
+        "ecart": 2,
+        "origine": "COLLECTE_INCREMENTALE_PRODUCTION"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-10-27",
+      "format_structure_geny": true
     },
     "2816295": {
       "nom": "MEMPHIS ROCK",
@@ -298784,14 +298781,14 @@
     }
   },
   "passage_utc": "2026-12-27T16:41:16.254271+00:00",
-  "maj_utc": "2026-12-27T16:42:58.764445+00:00",
+  "maj_utc": "2026-12-27T16:43:03.146718+00:00",
   "bilan": {
     "chevaux_suivis": 7125,
     "tentatives_collecte": 4,
-    "captures_validees": 2,
+    "captures_validees": 3,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 0,
-    "collectes_rejetees": 2,
+    "collectes_rejetees": 1,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 5349
   },
@@ -299138,24 +299135,24 @@
   "sync_kpi_utc": "2026-12-27T16:39:57.963002+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-27T16:41:16.254271+00:00",
-    "controle_utc": "2026-12-27T16:42:58.764445+00:00",
+    "controle_utc": "2026-12-27T16:43:03.146718+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 2,
+    "carrieres_completes_distinctes": 3,
     "premiere_carriere_validee_secondes": 10.11,
     "captures_incompletes_rejetees": 0,
-    "captures_avec_reserve": 2,
+    "captures_avec_reserve": 3,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 4,
+    "requetes_http_geny": 5,
     "requetes_geny_par_ressource": {
-      "document": 4
+      "document": 5
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 53.54,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 2.52,
+    "duree_acces_geny_secondes": 3.24,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 70.24,
+    "carrieres_validees_par_heure_cycle": 101.04,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -299184,7 +299181,7 @@
     "synchronisations_en_attente": 0,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-27T16:41:50.469613+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-27T16:43:03.020965+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
