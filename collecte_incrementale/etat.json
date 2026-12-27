@@ -125235,7 +125235,7 @@
         "course": "1707070"
       },
       "id": "2837095",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2022,
       "recherche_geny_par_nom": false,
@@ -125248,7 +125248,7 @@
       "prochaine_verification_utc": "2026-12-01T22:57:20.874934+00:00",
       "nombre_performances": 17,
       "nombre_annonce_geny": 17,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-07",
       "sync_details": {
@@ -125274,7 +125274,22 @@
       },
       "sync_utc": "2026-11-30T22:57:47.776833+00:00",
       "derniere_course_officielle_utc": "2026-12-01T17:00:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-27T16:27:07.682554+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:18/19"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 19,
+        "nombre_extrait": 18,
+        "diagnostic": "resultats/incremental/2837095/1798388826910797317/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1701584/partants-pronostics"
+      }
     },
     "2837168": {
       "nom": "MAHANA RED",
@@ -298370,13 +298385,13 @@
     }
   },
   "passage_utc": "2026-12-27T16:06:05.053080+00:00",
-  "maj_utc": "2026-12-27T16:27:02.740158+00:00",
+  "maj_utc": "2026-12-27T16:27:07.741963+00:00",
   "bilan": {
     "chevaux_suivis": 7127,
     "tentatives_collecte": 39,
     "captures_validees": 24,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 13,
+    "captures_incompletes_rejetees": 14,
     "collectes_rejetees": 15,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 5384
@@ -298944,24 +298959,24 @@
   "sync_kpi_utc": "2026-12-27T14:38:02.099022+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-27T16:06:05.053080+00:00",
-    "controle_utc": "2026-12-27T16:27:02.740158+00:00",
+    "controle_utc": "2026-12-27T16:27:07.741963+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 24,
     "premiere_carriere_validee_secondes": 127.65,
-    "captures_incompletes_rejetees": 13,
+    "captures_incompletes_rejetees": 14,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 39,
+    "requetes_http_geny": 40,
     "requetes_geny_par_ressource": {
-      "document": 39
+      "document": 40
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 706.18,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 47.85,
+    "duree_acces_geny_secondes": 48.62,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 68.7,
+    "carrieres_validees_par_heure_cycle": 68.43,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
