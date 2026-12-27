@@ -283,12 +283,12 @@ def pourcentages(sheet_id, taille):
 
 
 CRITERES_HIVER = (
-    ('Nature du cheval', '', 'Profils descriptifs · palmarès hivernal et résultats documentés'),
-    ('Crack confirmé', '', 'Podium officiel dans un Groupe I du meeting d’hiver de Vincennes. Discipline précisée.'),
-    ('Candidat Crack', '', 'Départ officiel en qualification Amérique Races ou Cornulier Races, ou engagement disputé en finale, sans podium hivernal qualifiant documenté.'),
+    ('Nature du cheval', '', 'Profils descriptifs · palmarès de carrière et résultats documentés'),
+    ('Grand Champion / Crack confirmé', '', 'Grand Champion : 2 grandes finales gagnées sur 2 saisons, ou 3 grandes finales, ou 3 Groupes I sur 2 saisons dont une grande finale, dans une même discipline. Crack confirmé : podium documenté dans un Groupe I ou grande finale de référence.'),
+    ('Candidat Crack', '', 'Départ officiel en qualification Amérique Races ou Cornulier Races, ou engagement disputé en finale, sans podium qualifiant documenté.'),
     ('Performeur Régulier', '', '10 sorties au moins à l’attelé sur 365 jours, et 3 victoires ou au moins 50 % de podiums.'),
     ('Possible Gagnant', '', 'Plus de 65 % de podiums sur au moins 10 sorties documentées, sans plafond d’âge. Les victoires sont incluses une fois.'),
-    ('Périmètre', '', 'Saisons 2025–26 et 2026–27, plus palmarès antérieurs attestés. Résultats inconnus non comptés comme succès. Les profils ne changent pas les scores Direct/ML.'),
+    ('Périmètre', '', 'Carrière entière : Groupes I explicitement documentés ; qualifications d’hiver attestées. Forme actuelle distincte du palmarès. Résultats inconnus non comptés comme succès. Les profils ne changent pas les scores Direct/ML.'),
 )
 
 

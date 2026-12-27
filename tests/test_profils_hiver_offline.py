@@ -19,9 +19,19 @@ class ProfilsHiverTests(unittest.TestCase):
         self.assertEqual(classer('12345', [], [candidat], NOW)[0], 'Candidat Crack')
         self.assertEqual(classer('12345', [], [candidat, preuve], NOW)[0], 'Crack confirmé')
         self.assertIn('Monté', classer('12345', [], [preuve], NOW)[1])
-        self.assertEqual(classer('2678896', [], [candidat], NOW)[0], 'Crack confirmé')
+        self.assertEqual(classer('2678896', [], [candidat], NOW)[0], 'Grand Champion')
         self.assertEqual(classer('2609226', [], [candidat], NOW)[0], 'Crack confirmé')
         self.assertEqual(categorie_course('Prix Ténor de Baune - Amérique Races Q4'), 'prix tenor de baune')
+
+    def test_champion_sans_compter_deux_sources_ou_disciplines(self):
+        a = (2, '2025-01-26', 'Prix d’Amérique', 'Attelé', 1, 'source1')
+        b = (2, '2026-01-25', 'Prix d’Amérique', 'TROT_ATTELE', 1, 'source2')
+        self.assertEqual(classer('12345', [], [a, b], NOW)[0], 'Grand Champion')
+        self.assertEqual(classer('12345', [], [a, (*a[:-1], 'source3')], NOW)[0], 'Crack confirmé')
+        monte = (2, '2026-01-18', 'Prix de Cornulier', 'Monté', 1, 'source3')
+        self.assertEqual(classer('12345', [], [a, monte], NOW)[0], 'Crack confirmé')
+        self.assertEqual(classer('12345', [], [a, b, (*b[:4], 2, 'conflicting')], NOW)[0], 'Crack confirmé')
+        self.assertEqual(classer('12345', serie([9]*10), [a,b], NOW)[0], 'Grand Champion')
 
     def test_regularite_12_mois_ou_sans_melanger_monte(self):
         self.assertEqual(classer('12345', serie([1]*3+[9]*7), [], NOW)[0], 'Performeur Régulier')
@@ -63,9 +73,10 @@ class ProfilsHiverTests(unittest.TestCase):
         row = dict(serie([3])[0], date_course_historique='2026-12-20', discipline='Monté',
                    groupe_geny='Groupe I', url_source_geny='https://www.geny.com/cheval/12345-exemple')
         self.assertEqual(len(preuves_geny('12345', [row], '2026-12-21')), 1)
-        for variante in (dict(groupe_geny='Groupe II'), dict(hippodrome='Enghien'),
+        self.assertEqual(len(preuves_geny('12345', [dict(row, hippodrome='Enghien', date_course_historique='2024-08-20')], '2026-12-21')), 1)
+        for variante in (dict(groupe_geny='Groupe II'), dict(hippodrome=''),
                          dict(url_source_geny='https://www.geny.com/cheval/12346-autre'),
-                         dict(date_course_historique='2026-08-20')):
+                         dict(date_course_historique='2027-01-20')):
             self.assertEqual(preuves_geny('12345', [dict(row, **variante)], '2026-12-21'), [])
 
 

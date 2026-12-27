@@ -4,7 +4,7 @@ Kept identical to dashboard_nicegui/registry_views.py for standalone deployments
 """
 from datetime import datetime
 
-PROFILES = ('Crack confirmé', 'Candidat Crack', 'Performeur Régulier', 'Possible Gagnant', 'Haut potentiel')
+PROFILES = ('Grand Champion', 'Crack confirmé', 'Candidat Crack', 'Performeur Régulier', 'Possible Gagnant', 'Haut potentiel')
 COMMENTS = {
     'PMU': 'Avis expert PMU',
     'Geny': 'Avis synthétisé',
