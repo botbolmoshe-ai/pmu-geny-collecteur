@@ -358,6 +358,9 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None,obser
             coach = intervenants.get('entraineur_score')
             if coach and (support := connection_scores.get(('entraineur_support', coach))):
                 research.update(support)
+            if coach and (preuves := connection_scores.get(('entraineur_elite', coach))):
+                from .entraineur_elite import indicateurs
+                research.update(indicateurs(preuves, ident, horse_name))
             profils_course = evaluer_profils(course, {**link, 'historique': histo}, profil, now)
             research.update({key: int(profils_course[key]) for key in SIGNAUX_PROFILS
                              if profils_course[key] is not None})
@@ -447,7 +450,7 @@ def pmu_rows(cache,course,raw,now,*,legacy=False,index_confrontations=None,obser
         if valoriser:
             # Trace compacte, sans texte d'avis ni seconde requête.
             champs = ('age_relatif_lot', 'objectif_course_annonce', 'objectif_course_mention_editoriale',
-                      'entraineur_sorties_observees_90j', 'tandem_c_sorties')
+                      'entraineur_sorties_observees_90j', 'entraineur_g1_sorties_observees', 'tandem_c_sorties')
             print(f"CONTEXTE_COURSE {course.get('date')} {course.get('code')} partants={len(rows)} "
                   + " ".join(f"{champ}={sum(champ in row['features'] for row in rows)}" for champ in champs),
                   flush=True)
@@ -485,7 +488,7 @@ def snapshot_pmu(cache,course,raw,now=None,clock=None,*,prepared=None):
 VERSION_CORPUS = 'P1_P2_SANS_GRAIGNES_VIRE_CHARTRES'
 
 
-def dataset(cache, now=None):
+def dataset(cache, now=None, *, with_trainer_evidence=False):
     """Exemples pre-depart avec podium complet et labels deja observes."""
     now=now or datetime.now(timezone.utc)
     from functools import lru_cache
@@ -496,8 +499,12 @@ def dataset(cache, now=None):
     cache = Path(cache)
 
     @lru_cache(maxsize=None)
+    def programme_du_jour(day):
+        return load(cache/'sources_pmu'/f'programme_{day}.json', {}) or {}
+
+    @lru_cache(maxsize=None)
     def lieux(day):
-        programme = load(cache/'sources_pmu'/f'programme_{day}.json', {}) or {}
+        programme = programme_du_jour(day)
         return {
             c['code'] for c in [*inventaire_pmu(programme), *programme.get('programme', ())]
             if c.get('code') and (hippodrome_exclu(c.get('hippodrome')) or hors_perimetre_restreint(c))
@@ -539,6 +546,10 @@ def dataset(cache, now=None):
         if not observed or observed > capt:
             continue
         course_count+=1
+        elite = {}
+        if with_trainer_evidence and s.get('features_schema') in SCHEMAS_CAPTURES_PMU:
+            from .entraineur_elite import preuve_groupe_i
+            elite = preuve_groupe_i(programme_du_jour(s['date']), s, arr, now)
         for row in horses:
             examples.append({'course':key,'depart':s['depart'],'capture_utc':s['capture_utc'],
                 'verifie_utc':arr['verifie_utc'],'observation_utc':observed_raw,'numero':int(row['numero']),
@@ -548,6 +559,8 @@ def dataset(cache, now=None):
                     and s.get('source') == 'PMU_API_PARTICIPANTS'
                     and arr.get('source') == 'PMU_API_PARTICIPANTS',
                 'y':int(int(row['numero']) in placed),
+                **({'preuve_groupe_i': elite[int(row['numero'])]}
+                   if int(row['numero']) in elite else {}),
                 'intervenants_pmu': row.get('intervenants_pmu', {}),
                 'features': {champ: valeur for champ, valeur in row['features'].items()
                              if champ not in CHAMPS_RETIRES}
@@ -560,11 +573,18 @@ def dataset(cache, now=None):
 def scores_intervenants(cache, now, discipline, *, with_support=False):
     """Taux de podium lissé sur les captures PMU vérifiées des 90 derniers jours."""
     window = now - timedelta(days=90)
-    records, _ = dataset(cache, now)
+    records, _ = dataset(cache, now, with_trainer_evidence=with_support)
     from .liaison_chevaux_v22 import nom_normalise
     groups = defaultdict(list)
     tandems = defaultdict(dict)
+    elite = defaultdict(list)
     for row in records:
+        if with_support and row.get('preuve_groupe_i', {}).get('discipline') == discipline:
+            identities = row.get('intervenants_pmu')
+            coach = identities.get('entraineur_score') if isinstance(identities, dict) else None
+            if isinstance(coach, str) and coach:
+                elite[coach].append(row['preuve_groupe_i'])
+
         if (not row['capture_qualifiante'] or datetime.fromisoformat(row['depart']) < window
                 or numeric(row['features'].get('discipline_montee')) != int(discipline == 'm')):
             continue
@@ -586,6 +606,8 @@ def scores_intervenants(cache, now, discipline, *, with_support=False):
               for key, rows in groups.items()
               if len(rows) >= 5 and len({row['course'] for row in rows}) >= 2}
     if with_support:
+        for name, preuves in elite.items():
+            scores['entraineur_elite', name] = preuves
         for (role, name), rows in groups.items():
             if role != 'entraineur_score':
                 continue
