@@ -301078,7 +301078,19 @@
       "recherche_geny_par_nom": true,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-29T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "prochain_essai_utc": "2026-12-28T18:36:05.216456+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-28T18:06:05.216456+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE"
+      },
+      "collecte": "A_REPRENDRE",
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-28T18:06:05.216456+00:00",
+        "reprise_utc": "2026-12-28T18:36:05.216456+00:00"
+      }
     },
     "2026-12-29_R1C2_2": {
       "nom": "OLYMPE DU GUELIER",
@@ -301094,23 +301106,35 @@
       "recherche_geny_par_nom": true,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-29T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "prochain_essai_utc": "2026-12-28T18:36:05.257527+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-28T18:06:05.257527+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE"
+      },
+      "collecte": "A_REPRENDRE",
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-28T18:06:05.257527+00:00",
+        "reprise_utc": "2026-12-28T18:36:05.257527+00:00"
+      }
     }
   },
   "passage_utc": "2026-12-28T18:05:58.489556+00:00",
-  "maj_utc": "2026-12-28T18:06:01.373013+00:00",
+  "maj_utc": "2026-12-28T18:06:05.428131+00:00",
   "bilan": {
-    "chevaux_suivis": 7154,
+    "chevaux_suivis": 7156,
     "tentatives_collecte": 0,
     "captures_validees": 0,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 0,
     "collectes_rejetees": 0,
     "synchronisations_en_attente": 3,
-    "actualisations_en_attente": 5301
+    "actualisations_en_attente": 5303
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -301123,7 +301147,7 @@
   },
   "priorite_collecte": "ENGAGEMENTS_JOUR",
   "preparation_prochaines_courses": {
-    "controle_utc": "2026-12-28T18:05:58.489556+00:00",
+    "controle_utc": "2026-12-28T18:06:05.314587+00:00",
     "pret": false,
     "partants_a_venir": 201,
     "couverture_par_jour": {
@@ -301436,7 +301460,7 @@
   "sync_kpi_utc": "2026-12-28T17:37:53.022938+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-28T18:05:58.489556+00:00",
-    "controle_utc": "2026-12-28T18:06:01.373013+00:00",
+    "controle_utc": "2026-12-28T18:06:05.428131+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -301461,7 +301485,7 @@
       "403": 0,
       "429": 0
     },
-    "chevaux_differes_sans_lien_geny": 0,
+    "chevaux_differes_sans_lien_geny": 2,
     "prochain_acces_geny_utc": null,
     "statut_acquisition": "AUCUNE_TENTATIVE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
@@ -301863,5 +301887,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "motif_fin_passage": "IDENTITES_J_J1_PRIORITAIRES"
 }
