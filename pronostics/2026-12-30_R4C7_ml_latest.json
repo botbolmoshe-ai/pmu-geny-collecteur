@@ -1,17 +1,17 @@
 {
   "date": "2026-12-30",
   "course": "R4C7",
-  "calcul_utc": "2026-12-28T14:17:58.431775+00:00",
+  "calcul_utc": "2026-12-28T16:32:44.200740+00:00",
   "depart": "2026-12-30T17:42:00+01:00",
-  "donnees_observees_utc": "2026-12-28T14:17:53.592885+00:00",
-  "avis_observes_utc": "2026-12-28T14:17:53.812392+00:00",
+  "donnees_observees_utc": "2026-12-28T16:32:39.497959+00:00",
+  "avis_observes_utc": "2026-12-28T16:32:39.693455+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-27T19:38:41.889543+00:00",
-  "dernier_label_entrainement_utc": "2026-12-27T19:36:48.388204+00:00",
-  "empreinte_modele": "02bb50c866eddfcd40b46706e8f5645f2ad806d9fc2aeba9e18c91d0b057bd76",
+  "entrainement_utc": "2026-12-28T15:35:38.069437+00:00",
+  "dernier_label_entrainement_utc": "2026-12-28T15:34:28.801279+00:00",
+  "empreinte_modele": "503ad85b1702919c7a449b1b4235cb05ed0537192ef1bc2b125f031a3b9e1828",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -155,8 +155,8 @@
     "forme_geny_meme_depart": 0,
     "sorties_geny_meme_depart": 0,
     "recul_depart_m": 9,
-    "est_crack": 3,
-    "est_haut_potentiel": 3,
+    "est_crack": 4,
+    "est_haut_potentiel": 4,
     "sorties_geny_comparables_120j": 9,
     "ferrures_historiques_comparees": 9,
     "duo_sorties": 3,
@@ -171,12 +171,12 @@
     "confrontations_classees": 0,
     "adversaires_devances": 0,
     "confrontations_gagnees_pct": 0,
-    "avis_pmu_editorial_top3": 0,
-    "avis_pmu_score_texte": 0,
-    "avis_geny_favori": 2,
-    "avis_geny_opposant": 2,
-    "avis_geny_outsider": 2,
-    "avis_geny_delaisse": 2,
+    "avis_pmu_editorial_top3": 9,
+    "avis_pmu_score_texte": 4,
+    "avis_geny_favori": 4,
+    "avis_geny_opposant": 4,
+    "avis_geny_outsider": 4,
+    "avis_geny_delaisse": 4,
     "avis_geny_aptitude_parcours": 0,
     "avis_geny_risque_faute": 0,
     "avis_geny_preparation": 0,
@@ -195,20 +195,20 @@
   },
   "couverture_signaux": {
     "PMU": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 9,
       "observations_apprentissage": {
-        "avis_pmu_editorial_top3": 816,
-        "avis_pmu_score_texte": 462,
+        "avis_pmu_editorial_top3": 827,
+        "avis_pmu_score_texte": 468,
         "avis_pmu_structure": 0
       }
     },
     "Geny": {
-      "partants_renseignes": 2,
+      "partants_renseignes": 4,
       "observations_apprentissage": {
-        "avis_geny_favori": 1160,
-        "avis_geny_opposant": 1160,
-        "avis_geny_outsider": 1160,
-        "avis_geny_delaisse": 1160,
+        "avis_geny_favori": 1168,
+        "avis_geny_opposant": 1168,
+        "avis_geny_outsider": 1168,
+        "avis_geny_delaisse": 1168,
         "avis_geny_aptitude_parcours": 754,
         "avis_geny_risque_faute": 754,
         "avis_geny_preparation": 754
@@ -228,27 +228,27 @@
     "Palmarès carrière": {
       "partants_renseignes": 9,
       "observations_apprentissage": {
-        "carriere_sorties": 805,
-        "carriere_victoires": 805,
-        "carriere_podiums": 805
+        "carriere_sorties": 816,
+        "carriere_victoires": 816,
+        "carriere_podiums": 816
       }
     },
     "Forme depuis janvier": {
       "partants_renseignes": 9,
       "observations_apprentissage": {
-        "saison_sorties": 765,
-        "saison_taux_victoires": 765,
-        "saison_taux_podiums": 765
+        "saison_sorties": 776,
+        "saison_taux_victoires": 776,
+        "saison_taux_podiums": 776
       }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 4,
       "observations_apprentissage": {
-        "tandem_courses": 450,
-        "tandem_podium_lisse": 450,
-        "duo_sorties": 395,
-        "duo_victoires_pct": 395,
-        "duo_podiums_pct": 395
+        "tandem_courses": 451,
+        "tandem_podium_lisse": 451,
+        "duo_sorties": 399,
+        "duo_victoires_pct": 399,
+        "duo_podiums_pct": 399
       }
     }
   },
@@ -308,7 +308,7 @@
         "saison_taux_podiums": 0.5,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.41975308641975306,
+        "driver_score": 0.4233128834355828,
         "entraineur_score": 0.21875,
         "pmu_score_direct": 9.52,
         "age_ans": 2.0,
@@ -352,6 +352,8 @@
         "marge_plafond_gains_eur": 11370.0,
         "effectif_partants_releve": 9,
         "rang_gains_lot": 9,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0,
         "duo_sorties": 2,
         "duo_victoires_pct": 0.5,
         "duo_podiums_pct": 1.0,
@@ -473,6 +475,7 @@
         "marge_plafond_gains_eur": 11195.0,
         "effectif_partants_releve": 9,
         "rang_gains_lot": 8,
+        "avis_pmu_editorial_top3": 0,
         "age_relatif_lot": 0.0
       }
     },
@@ -503,6 +506,20 @@
       },
       "driver_pmu_libelle": "F. LAGADEUC",
       "score_direct_pmu": 10.12,
+      "confrontations_geny_candidat": {
+        "all": {
+          "rencontres": 1,
+          "devances": 0,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.3333333333333333
+        },
+        "all_24m": {
+          "rencontres": 1,
+          "devances": 0,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.3333333333333333
+        }
+      },
       "features": {
         "courses_30j": 0,
         "courses_60j": 0,
@@ -573,6 +590,7 @@
         "marge_plafond_gains_eur": 9235.0,
         "effectif_partants_releve": 9,
         "rang_gains_lot": 7,
+        "avis_pmu_editorial_top3": 0,
         "avis_geny_favori": 0,
         "avis_geny_opposant": 0,
         "avis_geny_outsider": 1,
@@ -679,6 +697,7 @@
         "marge_plafond_gains_eur": 6860.0,
         "effectif_partants_releve": 9,
         "rang_gains_lot": 6,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 4,
         "duo_victoires_pct": 0.25,
         "duo_podiums_pct": 0.5,
@@ -797,6 +816,7 @@
         "marge_plafond_gains_eur": 5955.0,
         "effectif_partants_releve": 9,
         "rang_gains_lot": 5,
+        "avis_pmu_editorial_top3": 0,
         "duo_sorties": 5,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.4,
@@ -832,25 +852,39 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2899344-odoacre-turgot",
-      "historique_extrait_utc": "2026-11-27T22:46:46.197123+00:00",
+      "historique_extrait_utc": "2026-12-28T15:42:45.393609+00:00",
       "intervenants_pmu": {
         "driver_score": "MABRIVARD",
         "entraineur_score": "SGUARATO"
       },
       "driver_pmu_libelle": "M. ABRIVARD",
       "score_direct_pmu": 9.66,
+      "confrontations_geny_candidat": {
+        "all": {
+          "rencontres": 1,
+          "devances": 1,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.6666666666666666
+        },
+        "all_24m": {
+          "rencontres": 1,
+          "devances": 1,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.6666666666666666
+        }
+      },
       "features": {
         "courses_30j": 0,
-        "courses_60j": 1,
-        "courses_120j": 3,
+        "courses_60j": 2,
+        "courses_120j": 4,
         "podiums_30j": null,
-        "podiums_120j": 0.66667,
+        "podiums_120j": 0.5,
         "victoires_120j": 1,
         "disqualifications_120j": 0,
-        "score_forme": 3.26667,
+        "score_forme": 2.7,
         "forme_30j": null,
-        "forme_ancien": 3.26667,
-        "jours_repos": 58,
+        "forme_ancien": 2.7,
+        "jours_repos": 32,
         "distance_m": 2850.0,
         "discipline_montee": 0,
         "forme_geny_comparable": null,
@@ -859,12 +893,12 @@
         "taux_podium_distance": 1.0,
         "nb_partants": 9.0,
         "sorties_geny_comparables_120j": 0,
-        "carriere_sorties": 4,
+        "carriere_sorties": 5,
         "carriere_victoires": 1,
         "carriere_podiums": 3,
-        "saison_sorties": 4,
-        "saison_taux_victoires": 0.25,
-        "saison_taux_podiums": 0.75,
+        "saison_sorties": 5,
+        "saison_taux_victoires": 0.2,
+        "saison_taux_podiums": 0.6,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2684563758389262,
@@ -885,8 +919,8 @@
         "entraineur_sorties_observees_90j": 59,
         "entraineur_courses_observees_90j": 42,
         "entraineur_podiums_observes_90j": 16,
-        "entraineur_sorties_observees_30j": 45,
-        "entraineur_podium_lisse_30j": 0.26,
+        "entraineur_sorties_observees_30j": 41,
+        "entraineur_podium_lisse_30j": 0.2826086956521739,
         "entraineur_g1_sorties_observees": 3,
         "entraineur_g1_courses_observees": 1,
         "entraineur_g1_podiums_observes": 1,
@@ -894,10 +928,10 @@
         "entraineur_g1_chevaux_distincts_podium": 1,
         "entraineur_g1_chevaux_distincts_victoire": 0,
         "recul_depart_m": 0,
-        "forme_ferrure_neutre": 2.2689,
-        "ferrures_historiques_comparees": 4,
-        "forme_ferrure_moderee": 2.2689,
-        "forme_ferrure_actuelle": 2.2689,
+        "forme_ferrure_neutre": 2.1577,
+        "ferrures_historiques_comparees": 5,
+        "forme_ferrure_moderee": 2.1577,
+        "forme_ferrure_actuelle": 2.1577,
         "disqualifications_120j_documentees": 0,
         "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
@@ -917,6 +951,12 @@
         "marge_plafond_gains_eur": 5560.0,
         "effectif_partants_releve": 9,
         "rang_gains_lot": 4,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
         "age_relatif_lot": 0.0
       }
     },
@@ -939,8 +979,8 @@
       "historique_ok": true,
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
-      "source_historique": "https://www.geny.com/cheval/2895695-okavango/course/1698831",
-      "historique_extrait_utc": "2026-11-17T08:00:54.030172+00:00",
+      "source_historique": "https://www.geny.com/cheval/2895695-okavango",
+      "historique_extrait_utc": "2026-12-28T15:42:19.975728+00:00",
       "intervenants_pmu": {
         "driver_score": "AABRIVARD",
         "entraineur_score": "SROUSSELLE"
@@ -949,33 +989,33 @@
       "score_direct_pmu": 8.96,
       "features": {
         "courses_30j": 0,
-        "courses_60j": 0,
-        "courses_120j": 3,
+        "courses_60j": 1,
+        "courses_120j": 4,
         "podiums_30j": null,
-        "podiums_120j": 0.33333,
-        "victoires_120j": 0,
+        "podiums_120j": 0.5,
+        "victoires_120j": 1,
         "disqualifications_120j": 2,
-        "score_forme": 1.16667,
+        "score_forme": 2.125,
         "forme_30j": null,
-        "forme_ancien": 1.16667,
-        "jours_repos": 75,
+        "forme_ancien": 2.125,
+        "jours_repos": 43,
         "distance_m": 2850.0,
         "discipline_montee": 0,
         "forme_geny_comparable": null,
         "distance_ecart_m": 600.0,
-        "aptitude_hippodrome": 0.0,
+        "aptitude_hippodrome": 0.33333,
         "taux_podium_distance": null,
         "nb_partants": 9.0,
         "sorties_geny_comparables_120j": 0,
-        "carriere_sorties": 5,
-        "carriere_victoires": 0,
-        "carriere_podiums": 2,
-        "saison_sorties": 5,
-        "saison_taux_victoires": 0.0,
-        "saison_taux_podiums": 0.4,
+        "carriere_sorties": 6,
+        "carriere_victoires": 1,
+        "carriere_podiums": 3,
+        "saison_sorties": 6,
+        "saison_taux_victoires": 0.16666666666666666,
+        "saison_taux_podiums": 0.5,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.28865979381443296,
+        "driver_score": 0.29591836734693877,
         "entraineur_score": 0.15384615384615385,
         "pmu_score_direct": 8.96,
         "age_ans": 2.0,
@@ -995,13 +1035,15 @@
         "entraineur_podiums_observes_90j": 1,
         "entraineur_sorties_observees_30j": 5,
         "entraineur_podium_lisse_30j": 0.2,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
-        "forme_ferrure_neutre": 1.6869,
-        "ferrures_historiques_comparees": 5,
-        "forme_ferrure_moderee": 1.6869,
-        "forme_ferrure_actuelle": 1.6869,
+        "forme_ferrure_neutre": 1.9839,
+        "ferrures_historiques_comparees": 6,
+        "forme_ferrure_moderee": 1.9839,
+        "forme_ferrure_actuelle": 1.9839,
         "disqualifications_120j_documentees": 2,
-        "aptitude_hippodrome_normalisee": 0.0,
+        "aptitude_hippodrome_normalisee": 0.3333333333333333,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1019,6 +1061,11 @@
         "marge_plafond_gains_eur": 3780.0,
         "effectif_partants_releve": 9,
         "rang_gains_lot": 3,
+        "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 1,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
         "age_relatif_lot": 0.0
       }
     },
@@ -1078,7 +1125,7 @@
         "saison_taux_podiums": 1.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3475609756097561,
+        "driver_score": 0.34545454545454546,
         "entraineur_score": 0.265625,
         "pmu_score_direct": 13.2,
         "age_ans": 2.0,
@@ -1096,8 +1143,8 @@
         "entraineur_sorties_observees_90j": 59,
         "entraineur_courses_observees_90j": 42,
         "entraineur_podiums_observes_90j": 16,
-        "entraineur_sorties_observees_30j": 45,
-        "entraineur_podium_lisse_30j": 0.26,
+        "entraineur_sorties_observees_30j": 41,
+        "entraineur_podium_lisse_30j": 0.2826086956521739,
         "entraineur_g1_sorties_observees": 3,
         "entraineur_g1_courses_observees": 1,
         "entraineur_g1_podiums_observes": 1,
@@ -1127,6 +1174,8 @@
         "marge_plafond_gains_eur": 3725.0,
         "effectif_partants_releve": 9,
         "rang_gains_lot": 2,
+        "avis_pmu_editorial_top3": 1,
+        "avis_pmu_score_texte": 0.0,
         "avis_geny_favori": 1,
         "avis_geny_opposant": 0,
         "avis_geny_outsider": 0,
@@ -1207,8 +1256,8 @@
         "entraineur_sorties_observees_90j": 59,
         "entraineur_courses_observees_90j": 42,
         "entraineur_podiums_observes_90j": 16,
-        "entraineur_sorties_observees_30j": 45,
-        "entraineur_podium_lisse_30j": 0.26,
+        "entraineur_sorties_observees_30j": 41,
+        "entraineur_podium_lisse_30j": 0.2826086956521739,
         "entraineur_g1_sorties_observees": 3,
         "entraineur_g1_courses_observees": 1,
         "entraineur_g1_podiums_observes": 1,
@@ -1243,6 +1292,8 @@
         "marge_plafond_gains_eur": 1225.0,
         "effectif_partants_releve": 9,
         "rang_gains_lot": 1,
+        "avis_pmu_editorial_top3": 0,
+        "avis_pmu_score_texte": 0.0,
         "age_relatif_lot": 0.0
       }
     }
@@ -1263,19 +1314,19 @@
       "numero": 1,
       "nom": "OCTAVE QUARTO",
       "cheval_id": "2902186",
-      "score_non_calibre": 0.84173
+      "score_non_calibre": 0.92608
+    },
+    {
+      "numero": 6,
+      "nom": "ODOACRE TURGOT",
+      "cheval_id": "2899344",
+      "score_non_calibre": 0.86846
     },
     {
       "numero": 8,
       "nom": "ONE TIME BOURBON",
       "cheval_id": "2898894",
-      "score_non_calibre": 0.68728
-    },
-    {
-      "numero": 7,
-      "nom": "OKAVANGO",
-      "cheval_id": "2895695",
-      "score_non_calibre": 0.68356
+      "score_non_calibre": 0.83655
     }
   ],
   "classement_complet": [
@@ -1283,55 +1334,55 @@
       "numero": 1,
       "nom": "OCTAVE QUARTO",
       "cheval_id": "2902186",
-      "score_non_calibre": 0.84173
-    },
-    {
-      "numero": 8,
-      "nom": "ONE TIME BOURBON",
-      "cheval_id": "2898894",
-      "score_non_calibre": 0.68728
-    },
-    {
-      "numero": 7,
-      "nom": "OKAVANGO",
-      "cheval_id": "2895695",
-      "score_non_calibre": 0.68356
+      "score_non_calibre": 0.92608
     },
     {
       "numero": 6,
       "nom": "ODOACRE TURGOT",
       "cheval_id": "2899344",
-      "score_non_calibre": 0.57401
+      "score_non_calibre": 0.86846
     },
     {
-      "numero": 4,
-      "nom": "ONLY THE BRAVE ONE",
-      "cheval_id": "2894476",
-      "score_non_calibre": 0.54312
+      "numero": 8,
+      "nom": "ONE TIME BOURBON",
+      "cheval_id": "2898894",
+      "score_non_calibre": 0.83655
+    },
+    {
+      "numero": 7,
+      "nom": "OKAVANGO",
+      "cheval_id": "2895695",
+      "score_non_calibre": 0.53595
     },
     {
       "numero": 9,
       "nom": "OTTO D'IQUAINE",
       "cheval_id": "2895998",
-      "score_non_calibre": 0.45013
+      "score_non_calibre": 0.40671
+    },
+    {
+      "numero": 4,
+      "nom": "ONLY THE BRAVE ONE",
+      "cheval_id": "2894476",
+      "score_non_calibre": 0.32249
     },
     {
       "numero": 3,
       "nom": "OSCAR DES BRUYERES",
       "cheval_id": "2896881",
-      "score_non_calibre": 0.42301
+      "score_non_calibre": 0.22494
     },
     {
       "numero": 2,
       "nom": "OSKAR WILDE",
       "cheval_id": "2895428",
-      "score_non_calibre": 0.37225
+      "score_non_calibre": 0.18807
     },
     {
       "numero": 5,
       "nom": "OLIVIO BELLO",
       "cheval_id": "2895697",
-      "score_non_calibre": 0.35372
+      "score_non_calibre": 0.18249
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."

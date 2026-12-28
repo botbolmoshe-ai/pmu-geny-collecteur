@@ -1,17 +1,17 @@
 {
   "date": "2026-12-29",
   "course": "R1C2",
-  "calcul_utc": "2026-12-28T14:16:42.967369+00:00",
+  "calcul_utc": "2026-12-28T16:31:31.517826+00:00",
   "depart": "2026-12-29T14:30:00+01:00",
-  "donnees_observees_utc": "2026-12-28T14:16:38.324830+00:00",
-  "avis_observes_utc": "2026-12-28T14:16:38.508602+00:00",
+  "donnees_observees_utc": "2026-12-28T16:31:26.962127+00:00",
+  "avis_observes_utc": "2026-12-28T16:31:26.979602+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-27T19:38:41.889543+00:00",
-  "dernier_label_entrainement_utc": "2026-12-27T19:36:48.388204+00:00",
-  "empreinte_modele": "02bb50c866eddfcd40b46706e8f5645f2ad806d9fc2aeba9e18c91d0b057bd76",
+  "entrainement_utc": "2026-12-28T15:35:38.069437+00:00",
+  "dernier_label_entrainement_utc": "2026-12-28T15:34:28.801279+00:00",
+  "empreinte_modele": "503ad85b1702919c7a449b1b4235cb05ed0537192ef1bc2b125f031a3b9e1828",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -177,9 +177,9 @@
     "avis_geny_opposant": 6,
     "avis_geny_outsider": 6,
     "avis_geny_delaisse": 6,
-    "avis_geny_aptitude_parcours": 0,
-    "avis_geny_risque_faute": 0,
-    "avis_geny_preparation": 0,
+    "avis_geny_aptitude_parcours": 1,
+    "avis_geny_risque_faute": 1,
+    "avis_geny_preparation": 1,
     "zeturf_commentaire_parcours": 0,
     "zeturf_commentaire_faute": 0,
     "zeturf_commentaire_engagement": 0,
@@ -197,18 +197,18 @@
     "PMU": {
       "partants_renseignes": 16,
       "observations_apprentissage": {
-        "avis_pmu_editorial_top3": 816,
-        "avis_pmu_score_texte": 462,
+        "avis_pmu_editorial_top3": 827,
+        "avis_pmu_score_texte": 468,
         "avis_pmu_structure": 0
       }
     },
     "Geny": {
       "partants_renseignes": 6,
       "observations_apprentissage": {
-        "avis_geny_favori": 1160,
-        "avis_geny_opposant": 1160,
-        "avis_geny_outsider": 1160,
-        "avis_geny_delaisse": 1160,
+        "avis_geny_favori": 1168,
+        "avis_geny_opposant": 1168,
+        "avis_geny_outsider": 1168,
+        "avis_geny_delaisse": 1168,
         "avis_geny_aptitude_parcours": 754,
         "avis_geny_risque_faute": 754,
         "avis_geny_preparation": 754
@@ -228,27 +228,27 @@
     "Palmarès carrière": {
       "partants_renseignes": 14,
       "observations_apprentissage": {
-        "carriere_sorties": 805,
-        "carriere_victoires": 805,
-        "carriere_podiums": 805
+        "carriere_sorties": 816,
+        "carriere_victoires": 816,
+        "carriere_podiums": 816
       }
     },
     "Forme depuis janvier": {
       "partants_renseignes": 11,
       "observations_apprentissage": {
-        "saison_sorties": 765,
-        "saison_taux_victoires": 765,
-        "saison_taux_podiums": 765
+        "saison_sorties": 776,
+        "saison_taux_victoires": 776,
+        "saison_taux_podiums": 776
       }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 2,
       "observations_apprentissage": {
-        "tandem_courses": 450,
-        "tandem_podium_lisse": 450,
-        "duo_sorties": 395,
-        "duo_victoires_pct": 395,
-        "duo_podiums_pct": 395
+        "tandem_courses": 451,
+        "tandem_podium_lisse": 451,
+        "duo_sorties": 399,
+        "duo_victoires_pct": 399,
+        "duo_podiums_pct": 399
       }
     }
   },
@@ -346,6 +346,9 @@
         "avis_geny_opposant": 1,
         "avis_geny_outsider": 0,
         "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "age_relatif_lot": 0.0
       }
     },
@@ -650,8 +653,6 @@
         "entraineur_sorties_observees_90j": 7,
         "entraineur_courses_observees_90j": 7,
         "entraineur_podiums_observes_90j": 2,
-        "entraineur_sorties_observees_30j": 5,
-        "entraineur_podium_lisse_30j": 0.3,
         "recul_depart_m": 0,
         "forme_ferrure_neutre": 1.3636,
         "ferrures_historiques_comparees": 1,
@@ -2049,19 +2050,19 @@
       "numero": 14,
       "nom": "OFFENSIVE LINE",
       "cheval_id": "2910616",
-      "score_non_calibre": 0.70328
+      "score_non_calibre": 0.70479
     },
     {
       "numero": 7,
       "nom": "OASIENNE",
       "cheval_id": "2898895",
-      "score_non_calibre": 0.63717
+      "score_non_calibre": 0.64695
     },
     {
       "numero": 12,
       "nom": "OCALA",
       "cheval_id": "2908809",
-      "score_non_calibre": 0.57709
+      "score_non_calibre": 0.58244
     }
   ],
   "classement_complet": [
@@ -2069,97 +2070,97 @@
       "numero": 14,
       "nom": "OFFENSIVE LINE",
       "cheval_id": "2910616",
-      "score_non_calibre": 0.70328
+      "score_non_calibre": 0.70479
     },
     {
       "numero": 7,
       "nom": "OASIENNE",
       "cheval_id": "2898895",
-      "score_non_calibre": 0.63717
+      "score_non_calibre": 0.64695
     },
     {
       "numero": 12,
       "nom": "OCALA",
       "cheval_id": "2908809",
-      "score_non_calibre": 0.57709
-    },
-    {
-      "numero": 1,
-      "nom": "OBILABAMA",
-      "cheval_id": "",
-      "score_non_calibre": 0.5293
+      "score_non_calibre": 0.58244
     },
     {
       "numero": 16,
       "nom": "ORNIKA DE MORGANE",
       "cheval_id": "2900158",
-      "score_non_calibre": 0.509
+      "score_non_calibre": 0.51195
+    },
+    {
+      "numero": 1,
+      "nom": "OBILABAMA",
+      "cheval_id": "",
+      "score_non_calibre": 0.497
     },
     {
       "numero": 15,
       "nom": "OLYANNA",
       "cheval_id": "2904175",
-      "score_non_calibre": 0.33518
+      "score_non_calibre": 0.33499
     },
     {
       "numero": 10,
       "nom": "OPHELISSIMA",
       "cheval_id": "2899350",
-      "score_non_calibre": 0.26132
+      "score_non_calibre": 0.25779
     },
     {
       "numero": 11,
       "nom": "OSLO DE BEYLEV",
       "cheval_id": "2898903",
-      "score_non_calibre": 0.1948
+      "score_non_calibre": 0.19072
     },
     {
       "numero": 9,
       "nom": "ONLY PERRINE",
       "cheval_id": "2910389",
-      "score_non_calibre": 0.19215
-    },
-    {
-      "numero": 6,
-      "nom": "OPALE DE L'AVRE",
-      "cheval_id": "2908813",
-      "score_non_calibre": 0.18564
-    },
-    {
-      "numero": 4,
-      "nom": "OLGA PASS",
-      "cheval_id": "2910384",
-      "score_non_calibre": 0.18231
+      "score_non_calibre": 0.18691
     },
     {
       "numero": 8,
       "nom": "OCARINA LEBEL",
       "cheval_id": "2904245",
-      "score_non_calibre": 0.17898
+      "score_non_calibre": 0.18218
+    },
+    {
+      "numero": 6,
+      "nom": "OPALE DE L'AVRE",
+      "cheval_id": "2908813",
+      "score_non_calibre": 0.18168
+    },
+    {
+      "numero": 4,
+      "nom": "OLGA PASS",
+      "cheval_id": "2910384",
+      "score_non_calibre": 0.17634
     },
     {
       "numero": 5,
       "nom": "OMAHA DE SAFRAN",
       "cheval_id": "2910617",
-      "score_non_calibre": 0.17525
+      "score_non_calibre": 0.1706
     },
     {
       "numero": 13,
       "nom": "OPPIDA",
       "cheval_id": "2908814",
-      "score_non_calibre": 0.16997
+      "score_non_calibre": 0.16602
     },
     {
       "numero": 3,
       "nom": "OLIVERIE D'AGADIR",
       "cheval_id": "2908624",
-      "score_non_calibre": 0.15114
+      "score_non_calibre": 0.14875
     },
     {
       "numero": 2,
       "nom": "OLYMPE DU GUELIER",
       "cheval_id": "",
-      "score_non_calibre": 0.14402
+      "score_non_calibre": 0.1428
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."

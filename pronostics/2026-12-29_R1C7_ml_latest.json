@@ -1,17 +1,17 @@
 {
   "date": "2026-12-29",
   "course": "R1C7",
-  "calcul_utc": "2026-12-28T14:17:14.439337+00:00",
+  "calcul_utc": "2026-12-28T16:32:01.572284+00:00",
   "depart": "2026-12-29T17:25:00+01:00",
-  "donnees_observees_utc": "2026-12-28T14:17:09.620550+00:00",
-  "avis_observes_utc": "2026-12-28T14:17:09.800002+00:00",
+  "donnees_observees_utc": "2026-12-28T16:31:56.950651+00:00",
+  "avis_observes_utc": "2026-12-28T16:31:56.967156+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-27T19:38:41.889543+00:00",
-  "dernier_label_entrainement_utc": "2026-12-27T19:36:48.388204+00:00",
-  "empreinte_modele": "02bb50c866eddfcd40b46706e8f5645f2ad806d9fc2aeba9e18c91d0b057bd76",
+  "entrainement_utc": "2026-12-28T15:35:38.069437+00:00",
+  "dernier_label_entrainement_utc": "2026-12-28T15:34:28.801279+00:00",
+  "empreinte_modele": "503ad85b1702919c7a449b1b4235cb05ed0537192ef1bc2b125f031a3b9e1828",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -177,9 +177,9 @@
     "avis_geny_opposant": 12,
     "avis_geny_outsider": 12,
     "avis_geny_delaisse": 12,
-    "avis_geny_aptitude_parcours": 0,
-    "avis_geny_risque_faute": 0,
-    "avis_geny_preparation": 0,
+    "avis_geny_aptitude_parcours": 1,
+    "avis_geny_risque_faute": 1,
+    "avis_geny_preparation": 1,
     "zeturf_commentaire_parcours": 0,
     "zeturf_commentaire_faute": 0,
     "zeturf_commentaire_engagement": 0,
@@ -197,18 +197,18 @@
     "PMU": {
       "partants_renseignes": 17,
       "observations_apprentissage": {
-        "avis_pmu_editorial_top3": 816,
-        "avis_pmu_score_texte": 462,
+        "avis_pmu_editorial_top3": 827,
+        "avis_pmu_score_texte": 468,
         "avis_pmu_structure": 0
       }
     },
     "Geny": {
       "partants_renseignes": 12,
       "observations_apprentissage": {
-        "avis_geny_favori": 1160,
-        "avis_geny_opposant": 1160,
-        "avis_geny_outsider": 1160,
-        "avis_geny_delaisse": 1160,
+        "avis_geny_favori": 1168,
+        "avis_geny_opposant": 1168,
+        "avis_geny_outsider": 1168,
+        "avis_geny_delaisse": 1168,
         "avis_geny_aptitude_parcours": 754,
         "avis_geny_risque_faute": 754,
         "avis_geny_preparation": 754
@@ -228,27 +228,27 @@
     "Palmarès carrière": {
       "partants_renseignes": 17,
       "observations_apprentissage": {
-        "carriere_sorties": 805,
-        "carriere_victoires": 805,
-        "carriere_podiums": 805
+        "carriere_sorties": 816,
+        "carriere_victoires": 816,
+        "carriere_podiums": 816
       }
     },
     "Forme depuis janvier": {
       "partants_renseignes": 17,
       "observations_apprentissage": {
-        "saison_sorties": 765,
-        "saison_taux_victoires": 765,
-        "saison_taux_podiums": 765
+        "saison_sorties": 776,
+        "saison_taux_victoires": 776,
+        "saison_taux_podiums": 776
       }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 6,
       "observations_apprentissage": {
-        "tandem_courses": 450,
-        "tandem_podium_lisse": 450,
-        "duo_sorties": 395,
-        "duo_victoires_pct": 395,
-        "duo_podiums_pct": 395
+        "tandem_courses": 451,
+        "tandem_podium_lisse": 451,
+        "duo_sorties": 399,
+        "duo_victoires_pct": 399,
+        "duo_podiums_pct": 399
       }
     }
   },
@@ -1057,7 +1057,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.2,
-        "entraineur_score": 0.11320754716981132,
+        "entraineur_score": 0.1111111111111111,
         "pmu_score_direct": 8.82,
         "age_ans": 6.0,
         "gains_euros": 82105.0,
@@ -1071,8 +1071,8 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 2.689,
-        "entraineur_sorties_observees_90j": 48,
-        "entraineur_courses_observees_90j": 42,
+        "entraineur_sorties_observees_90j": 49,
+        "entraineur_courses_observees_90j": 43,
         "entraineur_podiums_observes_90j": 5,
         "entraineur_sorties_observees_30j": 34,
         "entraineur_podium_lisse_30j": 0.1282051282051282,
@@ -1202,7 +1202,7 @@
         "saison_taux_podiums": 0.5454545454545454,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.41975308641975306,
+        "driver_score": 0.4233128834355828,
         "entraineur_score": 0.4,
         "pmu_score_direct": 10.92,
         "age_ans": 6.0,
@@ -1534,6 +1534,9 @@
         "avis_geny_opposant": 0,
         "avis_geny_outsider": 1,
         "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "age_relatif_lot": 0.0
       }
     },
@@ -1920,7 +1923,7 @@
         "saison_taux_podiums": 0.14285714285714285,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3475609756097561,
+        "driver_score": 0.34545454545454546,
         "entraineur_score": 0.20689655172413793,
         "pmu_score_direct": 0.88,
         "age_ans": 6.0,
@@ -2728,19 +2731,19 @@
       "numero": 1,
       "nom": "KISS ME TO LIVE",
       "cheval_id": "2762580",
-      "score_non_calibre": 0.79176
+      "score_non_calibre": 0.79399
     },
     {
       "numero": 5,
       "nom": "KELLY D'ERABLE",
       "cheval_id": "2781260",
-      "score_non_calibre": 0.76201
+      "score_non_calibre": 0.76279
     },
     {
       "numero": 7,
       "nom": "KAABA RINGEAT",
       "cheval_id": "2824296",
-      "score_non_calibre": 0.75885
+      "score_non_calibre": 0.76065
     }
   ],
   "classement_complet": [
@@ -2748,103 +2751,103 @@
       "numero": 1,
       "nom": "KISS ME TO LIVE",
       "cheval_id": "2762580",
-      "score_non_calibre": 0.79176
+      "score_non_calibre": 0.79399
     },
     {
       "numero": 5,
       "nom": "KELLY D'ERABLE",
       "cheval_id": "2781260",
-      "score_non_calibre": 0.76201
+      "score_non_calibre": 0.76279
     },
     {
       "numero": 7,
       "nom": "KAABA RINGEAT",
       "cheval_id": "2824296",
-      "score_non_calibre": 0.75885
+      "score_non_calibre": 0.76065
     },
     {
       "numero": 3,
       "nom": "KINA FOUTEAU",
       "cheval_id": "2811792",
-      "score_non_calibre": 0.69788
+      "score_non_calibre": 0.70369
     },
     {
       "numero": 2,
       "nom": "KENISA",
       "cheval_id": "2769007",
-      "score_non_calibre": 0.56593
+      "score_non_calibre": 0.57338
     },
     {
       "numero": 8,
       "nom": "KHOSIAB",
       "cheval_id": "2804741",
-      "score_non_calibre": 0.501
+      "score_non_calibre": 0.51204
     },
     {
       "numero": 6,
       "nom": "KALOUGA",
       "cheval_id": "2782038",
-      "score_non_calibre": 0.42894
+      "score_non_calibre": 0.42535
     },
     {
       "numero": 4,
       "nom": "KOH PHI PHI ISLAND",
       "cheval_id": "2802990",
-      "score_non_calibre": 0.24736
+      "score_non_calibre": 0.24315
     },
     {
       "numero": 13,
       "nom": "KENACHA",
       "cheval_id": "2769009",
-      "score_non_calibre": 0.11273
+      "score_non_calibre": 0.11102
     },
     {
       "numero": 11,
       "nom": "KESA DES THIRONS",
       "cheval_id": "2797958",
-      "score_non_calibre": 0.09171
+      "score_non_calibre": 0.09399
     },
     {
       "numero": 15,
       "nom": "KIRENE FLASH",
       "cheval_id": "2762595",
-      "score_non_calibre": 0.07373
+      "score_non_calibre": 0.07473
     },
     {
       "numero": 10,
       "nom": "KARA DU VAUTOUR",
       "cheval_id": "2773944",
-      "score_non_calibre": 0.0712
+      "score_non_calibre": 0.06038
     },
     {
       "numero": 17,
       "nom": "KAROLINE CADE",
       "cheval_id": "2782167",
-      "score_non_calibre": 0.04302
+      "score_non_calibre": 0.04314
     },
     {
       "numero": 16,
       "nom": "KARELLE DU DORAT",
       "cheval_id": "2778300",
-      "score_non_calibre": 0.04041
+      "score_non_calibre": 0.03958
     },
     {
       "numero": 14,
       "nom": "KIARHA DE NAPPES",
       "cheval_id": "2777392",
-      "score_non_calibre": 0.0367
+      "score_non_calibre": 0.03672
     },
     {
       "numero": 12,
       "nom": "KEVIVE DE MAIL",
       "cheval_id": "2765571",
-      "score_non_calibre": 0.01389
+      "score_non_calibre": 0.01404
     },
     {
       "numero": 18,
       "nom": "KARMEN DE MONTCEAU",
       "cheval_id": "2762410",
-      "score_non_calibre": 0.00862
+      "score_non_calibre": 0.00888
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
