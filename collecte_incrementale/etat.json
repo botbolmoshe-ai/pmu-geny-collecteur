@@ -300075,16 +300075,16 @@
     }
   },
   "passage_utc": "2026-12-28T12:06:04.366501+00:00",
-  "maj_utc": "2026-12-28T12:09:37.901473+00:00",
+  "maj_utc": "2026-12-28T12:09:41.889821+00:00",
   "bilan": {
-    "chevaux_suivis": 7125,
+    "chevaux_suivis": 7154,
     "tentatives_collecte": 4,
     "captures_validees": 1,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 0,
     "collectes_rejetees": 3,
-    "synchronisations_en_attente": 0,
-    "actualisations_en_attente": 5329
+    "synchronisations_en_attente": 1,
+    "actualisations_en_attente": 5355
   },
   "statut": "PARTIEL_REPRENABLE",
   "sync_kpi": "A_REPRENDRE",
@@ -300100,7 +300100,7 @@
   },
   "priorite_collecte": "ENGAGEMENTS_JOUR",
   "preparation_prochaines_courses": {
-    "controle_utc": "2026-12-28T12:06:04.366501+00:00",
+    "controle_utc": "2026-12-28T12:09:41.770325+00:00",
     "pret": false,
     "partants_a_venir": 212,
     "couverture_par_jour": {
@@ -300120,9 +300120,9 @@
       },
       "2026-12-30": {
         "partants": 92,
-        "historiques_complets": 63,
-        "sans_historique_complet": 29,
-        "historiques_a_actualiser": 68,
+        "historiques_complets": 64,
+        "sans_historique_complet": 28,
+        "historiques_a_actualiser": 67,
         "historiques_couverts_par_sortie_pmu_relue": 13
       }
     },
@@ -300259,8 +300259,7 @@
       },
       {
         "course": "2026-12-30_R4C3",
-        "numero": "4",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2026-12-30_R4C3",
@@ -300693,7 +300692,7 @@
   "sync_kpi_utc": "2026-12-28T11:40:38.428208+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-28T12:06:04.366501+00:00",
-    "controle_utc": "2026-12-28T12:09:37.901473+00:00",
+    "controle_utc": "2026-12-28T12:09:41.889821+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 142.17,
@@ -300711,7 +300710,7 @@
     "intervalle_inter_chevaux_secondes": 60,
     "duree_acces_geny_secondes": 5.14,
     "refus_sans_validation": 1,
-    "carrieres_validees_par_heure_cycle": 16.86,
+    "carrieres_validees_par_heure_cycle": 16.55,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 1,
@@ -301124,5 +301123,6 @@
       "partants_lus": 0
     }
   },
-  "prochain_acces_geny_utc": "2026-12-28T12:29:33.634818+00:00"
+  "prochain_acces_geny_utc": "2026-12-28T12:29:33.634818+00:00",
+  "motif_fin_passage": "COOLDOWN"
 }
