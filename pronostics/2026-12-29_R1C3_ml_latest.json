@@ -1,10 +1,10 @@
 {
   "date": "2026-12-29",
   "course": "R1C3",
-  "calcul_utc": "2026-12-28T16:31:37.547949+00:00",
+  "calcul_utc": "2026-12-28T18:46:35.281282+00:00",
   "depart": "2026-12-29T15:05:00+01:00",
-  "donnees_observees_utc": "2026-12-28T16:31:32.961811+00:00",
-  "avis_observes_utc": "2026-12-28T16:31:32.979293+00:00",
+  "donnees_observees_utc": "2026-12-28T18:46:27.706431+00:00",
+  "avis_observes_utc": "2026-12-28T18:46:27.735126+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -177,15 +177,15 @@
     "avis_geny_opposant": 11,
     "avis_geny_outsider": 11,
     "avis_geny_delaisse": 11,
-    "avis_geny_aptitude_parcours": 0,
-    "avis_geny_risque_faute": 0,
-    "avis_geny_preparation": 0,
+    "avis_geny_aptitude_parcours": 2,
+    "avis_geny_risque_faute": 2,
+    "avis_geny_preparation": 2,
     "zeturf_commentaire_parcours": 0,
     "zeturf_commentaire_faute": 0,
     "zeturf_commentaire_engagement": 0,
-    "zeturf_ecurie_parcours": 0,
-    "zeturf_ecurie_faute": 0,
-    "zeturf_ecurie_engagement": 0,
+    "zeturf_ecurie_parcours": 1,
+    "zeturf_ecurie_faute": 1,
+    "zeturf_ecurie_engagement": 1,
     "carriere_sorties": 16,
     "carriere_victoires": 16,
     "carriere_podiums": 16,
@@ -215,7 +215,7 @@
       }
     },
     "ZEturf": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 1,
       "observations_apprentissage": {
         "zeturf_commentaire_parcours": 96,
         "zeturf_commentaire_faute": 96,
@@ -646,6 +646,9 @@
         "avis_geny_opposant": 0,
         "avis_geny_outsider": 0,
         "avis_geny_delaisse": 0,
+        "zeturf_ecurie_parcours": 0,
+        "zeturf_ecurie_faute": 0,
+        "zeturf_ecurie_engagement": 0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 1.0,
@@ -1315,6 +1318,9 @@
         "avis_geny_opposant": 0,
         "avis_geny_outsider": 1,
         "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 1.0,
@@ -1550,8 +1556,8 @@
         "entraineur_sorties_observees_90j": 14,
         "entraineur_courses_observees_90j": 14,
         "entraineur_podiums_observes_90j": 3,
-        "entraineur_sorties_observees_30j": 12,
-        "entraineur_podium_lisse_30j": 0.23529411764705882,
+        "entraineur_sorties_observees_30j": 11,
+        "entraineur_podium_lisse_30j": 0.25,
         "depart_autostart": 1,
         "distance_autostart": 2100.0,
         "position_autostart_absolue": 10,
@@ -2360,6 +2366,9 @@
         "avis_geny_opposant": 0,
         "avis_geny_outsider": 1,
         "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "age_relatif_lot": 0.0
       }
     }
@@ -2377,16 +2386,16 @@
   },
   "top3": [
     {
-      "numero": 3,
-      "nom": "MAX DE LA NOE",
-      "cheval_id": "2849376",
-      "score_non_calibre": 0.85197
-    },
-    {
       "numero": 2,
       "nom": "MEMPHIS D'ECHAL",
       "cheval_id": "2833052",
       "score_non_calibre": 0.8144
+    },
+    {
+      "numero": 3,
+      "nom": "MAX DE LA NOE",
+      "cheval_id": "2849376",
+      "score_non_calibre": 0.81215
     },
     {
       "numero": 5,
@@ -2397,16 +2406,16 @@
   ],
   "classement_complet": [
     {
-      "numero": 3,
-      "nom": "MAX DE LA NOE",
-      "cheval_id": "2849376",
-      "score_non_calibre": 0.85197
-    },
-    {
       "numero": 2,
       "nom": "MEMPHIS D'ECHAL",
       "cheval_id": "2833052",
       "score_non_calibre": 0.8144
+    },
+    {
+      "numero": 3,
+      "nom": "MAX DE LA NOE",
+      "cheval_id": "2849376",
+      "score_non_calibre": 0.81215
     },
     {
       "numero": 5,
@@ -2448,7 +2457,7 @@
       "numero": 8,
       "nom": "MAGE DES MONTS",
       "cheval_id": "2848493",
-      "score_non_calibre": 0.16437
+      "score_non_calibre": 0.14321
     },
     {
       "numero": 15,
@@ -2472,7 +2481,7 @@
       "numero": 16,
       "nom": "MIMI D'AMBRI",
       "cheval_id": "2837095",
-      "score_non_calibre": 0.08516
+      "score_non_calibre": 0.0733
     },
     {
       "numero": 13,

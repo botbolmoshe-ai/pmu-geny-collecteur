@@ -1,10 +1,10 @@
 {
   "date": "2026-12-29",
   "course": "R1C6",
-  "calcul_utc": "2026-12-28T16:31:55.496803+00:00",
+  "calcul_utc": "2026-12-28T18:47:05.086704+00:00",
   "depart": "2026-12-29T16:50:00+01:00",
-  "donnees_observees_utc": "2026-12-28T16:31:50.964112+00:00",
-  "avis_observes_utc": "2026-12-28T16:31:50.981218+00:00",
+  "donnees_observees_utc": "2026-12-28T18:46:57.509995+00:00",
+  "avis_observes_utc": "2026-12-28T18:46:57.646495+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -173,19 +173,19 @@
     "confrontations_gagnees_pct": 0,
     "avis_pmu_editorial_top3": 13,
     "avis_pmu_score_texte": 6,
-    "avis_geny_favori": 10,
-    "avis_geny_opposant": 10,
-    "avis_geny_outsider": 10,
-    "avis_geny_delaisse": 10,
-    "avis_geny_aptitude_parcours": 1,
-    "avis_geny_risque_faute": 1,
-    "avis_geny_preparation": 1,
+    "avis_geny_favori": 11,
+    "avis_geny_opposant": 11,
+    "avis_geny_outsider": 11,
+    "avis_geny_delaisse": 11,
+    "avis_geny_aptitude_parcours": 2,
+    "avis_geny_risque_faute": 2,
+    "avis_geny_preparation": 2,
     "zeturf_commentaire_parcours": 0,
     "zeturf_commentaire_faute": 0,
     "zeturf_commentaire_engagement": 0,
-    "zeturf_ecurie_parcours": 0,
-    "zeturf_ecurie_faute": 0,
-    "zeturf_ecurie_engagement": 0,
+    "zeturf_ecurie_parcours": 1,
+    "zeturf_ecurie_faute": 1,
+    "zeturf_ecurie_engagement": 1,
     "carriere_sorties": 13,
     "carriere_victoires": 13,
     "carriere_podiums": 13,
@@ -203,7 +203,7 @@
       }
     },
     "Geny": {
-      "partants_renseignes": 10,
+      "partants_renseignes": 11,
       "observations_apprentissage": {
         "avis_geny_favori": 1168,
         "avis_geny_opposant": 1168,
@@ -215,7 +215,7 @@
       }
     },
     "ZEturf": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 1,
       "observations_apprentissage": {
         "zeturf_commentaire_parcours": 96,
         "zeturf_commentaire_faute": 96,
@@ -357,6 +357,13 @@
         "effectif_partants_releve": 13,
         "rang_gains_lot": 13,
         "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 1,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "duo_sorties": 2,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.0,
@@ -821,6 +828,9 @@
         "avis_geny_opposant": 0,
         "avis_geny_outsider": 0,
         "avis_geny_delaisse": 0,
+        "zeturf_ecurie_parcours": 0,
+        "zeturf_ecurie_faute": 0,
+        "zeturf_ecurie_engagement": 0,
         "duo_sorties": 2,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 1.0,
@@ -1379,8 +1389,8 @@
         "entraineur_sorties_observees_90j": 26,
         "entraineur_courses_observees_90j": 26,
         "entraineur_podiums_observes_90j": 11,
-        "entraineur_sorties_observees_30j": 20,
-        "entraineur_podium_lisse_30j": 0.32,
+        "entraineur_sorties_observees_30j": 19,
+        "entraineur_podium_lisse_30j": 0.3333333333333333,
         "entraineur_g1_sorties_observees": 1,
         "entraineur_g1_courses_observees": 1,
         "entraineur_g1_podiums_observes": 0,
@@ -1825,7 +1835,7 @@
       "numero": 5,
       "nom": "LARIA DU BELLAY",
       "cheval_id": "2814641",
-      "score_non_calibre": 0.95554
+      "score_non_calibre": 0.94167
     },
     {
       "numero": 8,
@@ -1845,7 +1855,7 @@
       "numero": 5,
       "nom": "LARIA DU BELLAY",
       "cheval_id": "2814641",
-      "score_non_calibre": 0.95554
+      "score_non_calibre": 0.94167
     },
     {
       "numero": 8,
@@ -1902,12 +1912,6 @@
       "score_non_calibre": 0.12093
     },
     {
-      "numero": 1,
-      "nom": "LUXELLA",
-      "cheval_id": "2791445",
-      "score_non_calibre": 0.10915
-    },
-    {
       "numero": 11,
       "nom": "LIO RENKA",
       "cheval_id": "2793159",
@@ -1918,6 +1922,12 @@
       "nom": "LADY DE MAI",
       "cheval_id": "2807579",
       "score_non_calibre": 0.033
+    },
+    {
+      "numero": 1,
+      "nom": "LUXELLA",
+      "cheval_id": "2791445",
+      "score_non_calibre": 0.02829
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
