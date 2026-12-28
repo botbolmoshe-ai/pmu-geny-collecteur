@@ -89577,7 +89577,7 @@
       "id_pmu": "LUCAS DE TOURNAI-EASY QUEEN-EARL SIMON",
       "verification_periodique": true,
       "id": "2805034",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2805034",
         "nom": "Lucas de Tournai",
@@ -89597,7 +89597,7 @@
       "prochaine_verification_utc": "2026-12-05T06:07:41.614241+00:00",
       "nombre_performances": 36,
       "nombre_annonce_geny": 36,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-17",
       "sync_details": {
@@ -89628,7 +89628,22 @@
         "utc": "2026-12-04T17:18:25.267409+00:00"
       },
       "derniere_course_officielle_utc": "2026-12-05T12:23:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-28T15:43:37.595959+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:36/37"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 37,
+        "nombre_extrait": 36,
+        "diagnostic": "resultats/incremental/2805034/1798472616090721745/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1702729/partants-pronostics"
+      }
     },
     "2805036": {
       "nom": "LIBERATA",
@@ -300947,13 +300962,13 @@
     }
   },
   "passage_utc": "2026-12-28T15:36:01.062250+00:00",
-  "maj_utc": "2026-12-28T15:43:31.369064+00:00",
+  "maj_utc": "2026-12-28T15:43:37.648078+00:00",
   "bilan": {
     "chevaux_suivis": 7154,
     "tentatives_collecte": 17,
     "captures_validees": 7,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 8,
+    "captures_incompletes_rejetees": 9,
     "collectes_rejetees": 10,
     "synchronisations_en_attente": 17,
     "actualisations_en_attente": 5311
@@ -301376,24 +301391,24 @@
   "sync_kpi_utc": "2026-12-28T14:39:54.213308+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-28T15:36:01.062250+00:00",
-    "controle_utc": "2026-12-28T15:43:31.369064+00:00",
+    "controle_utc": "2026-12-28T15:43:37.648078+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 7,
     "premiere_carriere_validee_secondes": 276.0,
-    "captures_incompletes_rejetees": 8,
+    "captures_incompletes_rejetees": 9,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 17,
+    "requetes_http_geny": 18,
     "requetes_geny_par_ressource": {
-      "document": 17
+      "document": 18
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 189.61,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 22.04,
+    "duree_acces_geny_secondes": 23.54,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 55.96,
+    "carrieres_validees_par_heure_cycle": 55.19,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
