@@ -11,10 +11,12 @@ STAKE = 5
 KEY = re.compile(r'(\d{4}-\d{2}-\d{2})_(R[1-9]\d*C[1-9]\d*)$')
 
 def choose(direct, ml):
+    if not direct or not ml:
+        return None
     common = set(direct) & set(ml)
     # Rank aggregation, not a calibrated probability. Winner only if both rank it first.
     if not common:
-        return None
+        return ml[0], 'PLACE'
     n = min(common, key=lambda n: (direct.index(n)+ml.index(n), ml.index(n), n))
     return n, 'GAGNANT' if direct[0] == ml[0] == n else 'PLACE'
 
@@ -95,8 +97,7 @@ def freeze(cache, key, course, now):
     direct, ml = ([int(h['numero']) for h in doc['top3']] for doc in docs)
     choice = choose(direct, ml)
     if not choice:
-        return {'statut':'ABSTENTION_SANS_COMMUN','depart':course['depart'],'fige':now.isoformat(),
-                'hippodrome':course['hippodrome'],'preuves':hashes}
+        return None
     n, kind = choice
     profile = lire(cache/'partants_actuels'/f'{key}.json')
     h = profile.get('chevaux', {}).get(str(n), {})

@@ -13,7 +13,10 @@ class SimulationTests(unittest.TestCase):
     def test_choice(self):
         self.assertEqual(choose([1,7,11],[11,10,6]),(11,'PLACE'))
         self.assertEqual(choose([1,2,3],[1,4,5]),(1,'GAGNANT'))
-        self.assertIsNone(choose([1,2,3],[4,5,6]))
+        self.assertEqual(choose([1,2,3],[4,5,6]),(4,'PLACE'))
+        self.assertEqual(choose([1,2,3],[2,1,4]),(2,'PLACE'))
+        self.assertIsNone(choose([], [4,5,6]))
+        self.assertIsNone(choose([1,2,3], []))
     def test_win_loss_pending_refund(self):
         self.assertEqual(settle(self.bet,self.arrival,self.payload),{'statut':'GAGNE','rapport':1.1,'retour':5.5,'net':.5})
         self.assertEqual(settle(dict(self.bet,numero=7),self.arrival,self.payload)['net'],-5)
