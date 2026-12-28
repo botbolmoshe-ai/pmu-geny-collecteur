@@ -7,6 +7,7 @@ _repository_root = str(Path(__file__).resolve().parents[1])
 if _repository_root not in sys.path:
     sys.path.append(_repository_root)
 
+from dashboard_nicegui.simulation_view import FIELDS as SIM_FIELDS, summary as simulation_summary
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -498,6 +499,14 @@ elif page=="Courses":
                             st.markdown(f"*{libelle} · « {extrait} »*")
 elif page=="Résultats":
     st.caption("Matching en % · uniquement sur preuves disponibles. Absence ≠ 0 %. ML non évaluable sans preuve enregistrée.")
+    st.subheader("Simulation fictive · 5 € par course")
+    sim = simulation_summary(results)
+    a, b, c, d = st.columns(4)
+    a.metric("Mises dénouées", f"{sim['stake']:.2f} €")
+    b.metric("Net cumulé", f"{sim['net']:+.2f} €")
+    c.metric("ROI cumulé", f"{sim['roi']:.1f} %" if sim['roi'] is not None else "N/D")
+    d.metric("Réussite", f"{sim['success']:.1f} %" if sim['success'] is not None else "N/D")
+    st.caption(f"Campagne complète : {sim['n']} sélections, {sim['pending']} en attente. Cote gagnant indicative ; rapport e-PMU définitif pour le calcul.")
     table=[]
     for r in day_results:
         direct_score = result_matching(r, "direct", now)
@@ -529,6 +538,7 @@ elif page=="Résultats":
             numbers = str(r.get(top3 + " · Chevaux") or "").split(",")
             winner = number(r.get(f"Gagnant potentiel {mode} · N°"))
             row[key] = names[0] if winner and winner == number(numbers[0]) and len(names) == 3 else None
+        row.update({field: r.get(field) for field in SIM_FIELDS})
         row["Jalon comparé"] = r.get("Jalon comparé") or None
         table.append(row)
     if not table: st.info("Aucun bilan enregistré.")
@@ -618,3 +628,4 @@ else:
     with st.expander("Couverture des champs Geny"):
         if st.checkbox("Afficher la couverture Geny"):
             render_geny(page)
+

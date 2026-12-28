@@ -22,6 +22,7 @@ from .engagement_ml import LIBELLES as ENGAGEMENT_ML
 from .statistiques_driver import ArchivesDriver, LIBELLES as STATS_DRIVER, NUMERIQUES as STATS_DRIVER_NUMERIC
 
 from . import avis_zeturf
+from dashboard_nicegui.simulation_view import LABELS as SIM_LABELS, NUMERIC as SIM_NUMERIC
 
 SHEET_TABS = ('Courses & Prévisions', 'Historique chevaux', 'Résultats & Analyse')
 # Nouvelle base visuelle : ne pas republier les anciennes courses apres le nettoyage.
@@ -77,7 +78,7 @@ REPORT_COLUMNS = ('course_key','date_course','hippodrome','rncn','heure_depart_p
                   'top3_ml_numeros','top3_ml_noms','score_ml','etat_ml',
                   'arrivee_officielle_numeros','arrivee_officielle_noms','arrivee_verifiee_utc',
                   'statut_evaluation','conclusion','matching_direct_pct','matching_ml_pct',
-                  'motif_ml_non_evaluable','top3_ml_calcule_utc') + WINNER_REPORT_COLUMNS + RAPPROCHEMENT_COLUMNS + ('analyse_ecarts_podium',)
+                  'motif_ml_non_evaluable','top3_ml_calcule_utc') + WINNER_REPORT_COLUMNS + RAPPROCHEMENT_COLUMNS + ('analyse_ecarts_podium',) + tuple(SIM_LABELS)
 REPORT_PUBLICATION_COLUMNS = tuple(field for field in REPORT_COLUMNS if field not in DETAILS_JALONS)
 PREVISIONS_EN_ATTENTE = 'PREVISIONS_EN_ATTENTE_ARRIVEE'
 NUMERIC_SCORES = frozenset({'score_direct','score_cotes','score_ml','score_sur_3',
@@ -96,6 +97,8 @@ IPR_NUMERIC = frozenset({'ipr_score', 'ipr_rang_shadow', 'ipr_n_historiques_comp
 
 def sheet_value(field, value):
     if value is None:return ''
+    if field in SIM_NUMERIC:
+        return value if type(value) in (int,float) else ''
     if field in IPR_NUMERIC or field in ENGAGEMENT_ML or field in STATS_DRIVER_NUMERIC:
         return value if type(value) in (int, float) else ''
     if field == 'top3_cotes_valeur':
@@ -241,6 +244,7 @@ DISPLAY_NAMES.update({
        for phase in ('h3', 'h2') for field, label in (
            ('statut', 'État'), ('echeance_utc', 'Échéance UTC'), ('publication_utc', 'Publication UTC'))},
 })
+DISPLAY_NAMES.update(SIM_LABELS)
 DISPLAY_NAMES.update(ENGAGEMENT_ML)
 DISPLAY_NAMES.update(STATS_DRIVER)
 DISPLAY_NAMES.update(IPR.libelles)
@@ -1131,6 +1135,9 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
             if k in ambiguous and tab=='Historique chevaux':continue
             row_number = present[k]
             old = existing_rows[row_number - 2]
+            if tab == SHEET_TABS[2] and any(name in SIM_LABELS for name in item) and 'statut_evaluation' not in item:
+                # La simulation ne modifie jamais le départ ni le bilan sportif déjà publiés.
+                item = {name: val for name, val in item.items() if name in SIM_LABELS}
             if tab == SHEET_TABS[2] and item.get('statut_evaluation') == PREVISIONS_EN_ATTENTE:
                 # Ne jamais rouvrir un résultat déjà traité si une archive manque.
                 if (old.get('arrivee_officielle_numeros') or old.get('rapprochement_statut')
@@ -1177,7 +1184,7 @@ def plan_sheet(existing_headers,existing_rows,new_items,tab,now=None):
                     differs = ''.join(str(before).split()) != str(value)
                     if not value:
                         continue
-                if name in IPR_NUMERIC or name in ENGAGEMENT_ML or name in STATS_DRIVER_NUMERIC:
+                if name in SIM_NUMERIC or name in IPR_NUMERIC or name in ENGAGEMENT_ML or name in STATS_DRIVER_NUMERIC:
                     differs = before != value or type(before) is bool
                 # Nettoyage ciblé de l'ancien scan texte : PP de petite piste,
                 # DA du nom Da Costa. Une vraie ferrure sourcée reste prioritaire.
@@ -1667,4 +1674,5 @@ def main():
         if engine:engine.fermer()
 
 if __name__=='__main__':sys.exit(main())
+
 

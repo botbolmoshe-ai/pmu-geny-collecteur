@@ -13,6 +13,7 @@ from pathlib import Path
 from google.oauth2.service_account import Credentials
 from google.auth.transport.requests import AuthorizedSession
 from nicegui import app, ui
+from simulation_view import FIELDS as SIM_FIELDS, summary as simulation_summary
 from performance import METHODS, evaluate, metrics, common, winner_metrics
 from history_view import render_history
 from registry_views import (
@@ -387,7 +388,20 @@ async def index():
                                'Historique · État','Non-partant (NP)', 'Profil · Indices', *DETAIL])
             elif state['page'] == 'Résultats':
                 selected = [r for r in data[TABS[1]] if day_of(r.get('Date')) == state['day'] and (state['hip']=='Tous' or r.get('Hippodrome')==state['hip'])]
-                table(selected,['Course R/C','Hippodrome','Arrivée · N° officiels','TOP3 direct · Chevaux','TOP3 ML · Chevaux','Évaluation · Conclusion'])
+                ui.label('Simulation fictive · 5 € par course').classes('text-lg font-bold')
+                sim = simulation_summary(data[TABS[1]])
+                with ui.element('div').classes('pmu-grid'):
+                    for title, value in (
+                        ('Mises dénouées', f"{sim['stake']:.2f} €"),
+                        ('Net cumulé', f"{sim['net']:+.2f} €"),
+                        ('ROI cumulé', f"{sim['roi']:.1f} %" if sim['roi'] is not None else 'N/D'),
+                        ('Réussite', f"{sim['success']:.1f} %" if sim['success'] is not None else 'N/D'),
+                    ):
+                        with ui.card():
+                            ui.label(title).classes('text-sm')
+                            ui.label(value).classes('text-xl font-bold')
+                ui.label(f"Campagne complète : {sim['n']} sélections, {sim['pending']} en attente. Cote gagnant indicative ; rapport e-PMU définitif pour le calcul.").classes('text-sm text-grey')
+                table(selected,['Course R/C','Hippodrome','Arrivée · N° officiels','TOP3 direct · Chevaux','TOP3 ML · Chevaux','Évaluation · Conclusion', *SIM_FIELDS])
             elif state['page'] == 'Performance':
                 end = datetime.fromisoformat(state['day']).date()
                 start = end - timedelta(days=int(state['perf_days'])-1)
@@ -457,3 +471,4 @@ async def index():
     await render()
 
 ui.run(host='0.0.0.0', port=int(os.environ.get('PORT','10000')), storage_secret=SECRET, reload=False, show=False, title='PMU Intelligence')
+
