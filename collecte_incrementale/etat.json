@@ -14983,7 +14983,7 @@
         "url_geny": "https://www.geny.com/cheval/2692092-iquito-planchette",
         "course": "1707325"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2692092",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-04T14:28:25.151690+00:00",
@@ -14991,7 +14991,7 @@
       "prochaine_verification_utc": "2026-12-05T14:28:25.151690+00:00",
       "nombre_performances": 110,
       "nombre_annonce_geny": 110,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-25",
       "sync_details": {
@@ -15017,7 +15017,22 @@
       },
       "sync_utc": "2026-12-04T14:43:06.394885+00:00",
       "derniere_course_officielle_utc": "2026-12-04T20:51:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-28T15:13:51.059534+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:109/112"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 112,
+        "nombre_extrait": 109,
+        "diagnostic": "resultats/incremental/2692092/1798470829316704628/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS",
+        "course_url_essayee": "https://www.geny.com/course/1702514/partants-pronostics"
+      }
     },
     "2692106": {
       "nom": "ILOU FIRST RICHER",
@@ -300859,13 +300874,13 @@
     }
   },
   "passage_utc": "2026-12-28T15:06:00.710130+00:00",
-  "maj_utc": "2026-12-28T15:13:45.194175+00:00",
+  "maj_utc": "2026-12-28T15:13:51.102551+00:00",
   "bilan": {
     "chevaux_suivis": 7154,
     "tentatives_collecte": 7,
     "captures_validees": 0,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 5,
+    "captures_incompletes_rejetees": 6,
     "collectes_rejetees": 7,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 5327
@@ -301305,22 +301320,22 @@
   "sync_kpi_utc": "2026-12-28T14:39:54.213308+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-28T15:06:00.710130+00:00",
-    "controle_utc": "2026-12-28T15:13:45.194175+00:00",
+    "controle_utc": "2026-12-28T15:13:51.102551+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
-    "captures_incompletes_rejetees": 5,
+    "captures_incompletes_rejetees": 6,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 7,
+    "requetes_http_geny": 8,
     "requetes_geny_par_ressource": {
-      "document": 7
+      "document": 8
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 362.03,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 6.94,
+    "duree_acces_geny_secondes": 8.69,
     "refus_sans_validation": 3,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
