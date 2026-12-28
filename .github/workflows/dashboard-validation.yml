@@ -34,3 +34,5 @@ jobs:
       - run: pip install -r dashboard_nicegui/requirements.txt
       - run: python -m compileall -q dashboard_nicegui
       - run: python -m unittest discover -s dashboard_nicegui -p 'test_*.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_simulation_pmu_offline.py' -v

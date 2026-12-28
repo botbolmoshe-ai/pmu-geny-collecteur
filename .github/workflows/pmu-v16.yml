@@ -389,10 +389,22 @@ jobs:
           PMU_STREAMLIT_J1: ${{ steps.streamlit_j1.outcome }}
         run: python -m pmu_geny.preparation_j1
 
+      - name: Actualiser la simulation fictive de 5 EUR
+        if: always() && !cancelled() && steps.plan.outputs.executer == 'true' && steps.publication.conclusion == 'success'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python -m pmu_geny.simulation_pmu --cache cache_pmu
       - name: Persister immédiatement les versions figées et les preuves
         id: persistance_preuves
         if: always() && steps.plan.outputs.executer == 'true'
         run: python -m pmu_geny.persistance_production --cache cache_pmu
+      - name: Publier la simulation dans Résultats & Analyse
+        if: always() && !cancelled() && steps.publication.conclusion == 'success' && steps.persistance_preuves.conclusion == 'success'
+        continue-on-error: true
+        env:
+          GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
+        run: python -m pmu_geny.simulation_pmu --cache cache_pmu --publish
       - name: Signaler les obligations dues au prochain passage
         if: always() && !cancelled() && github.ref == 'refs/heads/main' && contains(fromJSON('["JALONS", "RAPPROCHEMENT"]'), steps.perimetre.outputs.mode) && steps.publication.conclusion == 'success' && steps.persistance_preuves.conclusion == 'success'
         run: |
@@ -546,3 +558,4 @@ jobs:
             cache_pmu/partants_actuels/
           retention-days: 30
           if-no-files-found: warn
+
