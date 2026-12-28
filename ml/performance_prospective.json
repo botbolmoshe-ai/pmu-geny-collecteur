@@ -1,12 +1,12 @@
 {
   "nature": "PREVISIONS_PUBLIEES_AVANT_DEPART",
-  "controle_utc": "2026-12-28T15:02:33.902967+00:00",
-  "courses": 434,
-  "moyenne_ml": 1.1336405529953917,
-  "moyenne_direct": 1.0944700460829493,
-  "ecart_ml_direct": 0.03917050691244239,
-  "exact_3_sur_3_ml": 7,
-  "au_moins_2_sur_3_ml": 136,
+  "controle_utc": "2026-12-28T15:35:38.069437+00:00",
+  "courses": 435,
+  "moyenne_ml": 1.1379310344827587,
+  "moyenne_direct": 1.0942528735632184,
+  "ecart_ml_direct": 0.04367816091954023,
+  "exact_3_sur_3_ml": 8,
+  "au_moins_2_sur_3_ml": 137,
   "resultats": [
     {
       "course": "2026-11-17_R3C6",
@@ -6083,6 +6083,20 @@
         "ml": "3998c742fda5b0cc5c84d2e710b2f26628bed5df3e252c0d49826a3ad70b5885"
       },
       "empreinte_modele": "c08c8e3e6eda6b4721e35d5bc6f477016732552b6cb367ca4f4f580a327bf73e"
+    },
+    {
+      "course": "2026-12-28_R2C8",
+      "depart": "2026-12-28T16:04:00+01:00",
+      "arrivee_verifiee_utc": "2026-12-28T15:34:28.801279+00:00",
+      "scores": {
+        "direct": 1,
+        "ml": 3
+      },
+      "versions": {
+        "direct": "8d8d87801c697d506c2a3e0a5e8df4d5ba90ee25a54071de12909b23e119415a",
+        "ml": "7448fd38c681d939396a749fbbb00546a69053fac5aa5024b90f1fd3d33bbb48"
+      },
+      "empreinte_modele": "02bb50c866eddfcd40b46706e8f5645f2ad806d9fc2aeba9e18c91d0b057bd76"
     }
   ],
   "rejets": [
@@ -6103,8 +6117,8 @@
       "ml_publies_avant_depart": 26
     },
     "hors_vincennes": {
-      "courses_parties": 1,
-      "ml_publies_avant_depart": 1
+      "courses_parties": 2,
+      "ml_publies_avant_depart": 2
     },
     "courses_sans_ml_avant_depart": [
       {
@@ -6197,7 +6211,7 @@
   "regle_ajustement": "Réentraînement sur nouveaux labels admissibles ; choix sur validation temporelle, sans promotion sur ces seuls scores.",
   "candidat_depart": {
     "courses": 70,
-    "direct_evaluable": 418,
+    "direct_evaluable": 419,
     "rejets": [],
     "statut": "EXPERIMENTAL",
     "moyenne": 1.0857142857142856,
