@@ -71649,14 +71649,14 @@
         "url_geny": "https://www.geny.com/cheval/2790374-loupiac-de-godrel",
         "course": "1707321"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2790374",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-06T11:20:22.739441+00:00",
       "derniere_verification_utc": "2026-12-06T11:20:22.739441+00:00",
       "prochaine_verification_utc": "2026-12-07T11:20:22.739441+00:00",
       "nombre_performances": 76,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-24",
       "sync_details": {
@@ -71691,7 +71691,22 @@
         "resultat": "SOURCE_STRUCTUREE",
         "champs": []
       },
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-28T15:17:07.965067+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:77/78"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 78,
+        "nombre_extrait": 77,
+        "diagnostic": "resultats/incremental/2790374/1798471026527662556/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1702772/partants-pronostics"
+      }
     },
     "2790382": {
       "nom": "LATINO LA MAZURE",
@@ -300875,13 +300890,13 @@
     }
   },
   "passage_utc": "2026-12-28T15:06:00.710130+00:00",
-  "maj_utc": "2026-12-28T15:17:02.302481+00:00",
+  "maj_utc": "2026-12-28T15:17:08.006693+00:00",
   "bilan": {
     "chevaux_suivis": 7154,
     "tentatives_collecte": 10,
     "captures_validees": 2,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 6,
+    "captures_incompletes_rejetees": 7,
     "collectes_rejetees": 8,
     "synchronisations_en_attente": 0,
     "actualisations_en_attente": 5327
@@ -301321,24 +301336,24 @@
   "sync_kpi_utc": "2026-12-28T14:39:54.213308+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-28T15:06:00.710130+00:00",
-    "controle_utc": "2026-12-28T15:17:02.302481+00:00",
+    "controle_utc": "2026-12-28T15:17:08.006693+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 535.9,
-    "captures_incompletes_rejetees": 6,
+    "captures_incompletes_rejetees": 7,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 10,
+    "requetes_http_geny": 11,
     "requetes_geny_par_ressource": {
-      "document": 10
+      "document": 11
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 515.25,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 10.95,
+    "duree_acces_geny_secondes": 12.39,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 10.88,
+    "carrieres_validees_par_heure_cycle": 10.79,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
