@@ -1,25 +1,35 @@
 {
-  "controle_utc": "2026-12-28T11:16:38.730292+00:00",
+  "controle_utc": "2026-12-28T11:58:37.042028+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-28T11:15:52.993076+00:00",
+    "plan_utc": "2026-12-28T11:57:27.043304+00:00",
     "date": "2026-12-28",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "GLOBAL",
+    "mode": "JALONS",
     "date_preparation": null,
     "preparation_j1": null,
     "date_bilan": null,
-    "global_du": true,
+    "global_du": false,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-28T14:57:00+00:00",
-    "selection": [],
-    "prochain_jalon_utc": "2026-12-28T11:57:00+00:00",
-    "jalons_dus": [],
+    "selection": [
+      "R2C8"
+    ],
+    "prochain_jalon_utc": "2026-12-28T12:57:00+00:00",
+    "jalons_dus": [
+      {
+        "course": "2026-12-28_R2C8",
+        "phase": "H3",
+        "echeance": "2026-12-28T11:57:00+00:00",
+        "reference_utc": "2026-12-28T14:57:00+00:00",
+        "depart": "2026-12-28T15:57:00+01:00"
+      }
+    ],
     "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2026-12-28T15:27:00+00:00",
-    "prochain_besoin_utc": "2026-12-28T11:57:00+00:00"
+    "prochain_besoin_utc": "2026-12-28T12:00:00+00:00"
   },
   "courses": [
     {
@@ -78,18 +88,64 @@
               }
             }
           }
+        },
+        "H3": {
+          "echeance": "2026-12-28T11:57:00+00:00",
+          "controle_utc": "2026-12-28T11:58:37.042028+00:00",
+          "reference_utc": "2026-12-28T14:57:00+00:00",
+          "demarrage_utc": "2026-12-28T11:57:27.043304+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2026-12-28T11:57:46.906901+00:00",
+          "publication_utc": "2026-12-28T11:58:36.873583+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 96.873583,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2026-12-28T11:57:41.023190+00:00",
+              "publication_utc": "2026-12-28T11:58:36.873583+00:00",
+              "sha256": "926d3e3698e09529457514a55c63136f16a8678c8b380be706b5fafd11ebfd72",
+              "fichier": "jalons/2026-12-28_R2C8/H3_direct_20261228T115741023190Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2026-12-28T11:58:36.873583+00:00",
+              "capture_partants_utc": "2026-12-28T11:57:38.854029+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-28",
+                  "code": "R2C8",
+                  "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
+                  "nom": "GRAND PRIX DYNAVENA",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2650
+                },
+                "depart": "2026-12-28T15:57:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2026-12-28T11:57:46.906901+00:00",
+              "publication_utc": "2026-12-28T11:58:36.873583+00:00",
+              "sha256": "7b51864ba2455e26539fcb3b76518a3ab0fb0a2ebaaa581df61ad49804cafcd6",
+              "fichier": "jalons/2026-12-28_R2C8/H3_ml_20261228T115746906901Z.json",
+              "empreinte_modele": "02bb50c866eddfcd40b46706e8f5645f2ad806d9fc2aeba9e18c91d0b057bd76",
+              "lecture_sheets_utc": "2026-12-28T11:58:36.873583+00:00",
+              "capture_partants_utc": "2026-12-28T11:57:38.854029+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2026-12-28",
+                  "code": "R2C8",
+                  "hippodrome": "HIPPODROME BORDEAUX LE BOUSCAT",
+                  "nom": "GRAND PRIX DYNAVENA",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2650
+                },
+                "depart": "2026-12-28T15:57:00+01:00"
+              }
+            }
+          }
         }
       }
     }
   ],
   "erreurs": [],
-  "global": {
-    "statut": "PUBLIE",
-    "programmes": {
-      "2026-12-28": "2026-12-28T11:16:02.486862+00:00",
-      "2026-12-29": "2026-12-28T11:16:04.902410+00:00"
-    }
-  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-28",
@@ -109,9 +165,26 @@
         "courses_sans_preuve": [],
         "publication_utc": "2026-12-28T10:58:41.699154+00:00",
         "retard_secondes": 101.699154
+      },
+      "H3": {
+        "statut": "PUBLIE_A_TEMPS",
+        "echeance": "2026-12-28T11:57:00+00:00",
+        "courses_attendues": [
+          "R2C8"
+        ],
+        "courses_certifiees": [
+          "R2C8"
+        ],
+        "courses_eligibles_apres_echeance": {},
+        "courses_a_reprendre": [],
+        "courses_sans_preuve": [],
+        "publication_utc": "2026-12-28T11:58:36.873583+00:00",
+        "retard_secondes": 96.873583
       }
     },
     "reference_utc": "2026-12-28T14:57:00+00:00"
   },
-  "ipr_jalons_figes": {}
+  "ipr_jalons_figes": {
+    "2026-12-28_R2C8": "H3"
+  }
 }
