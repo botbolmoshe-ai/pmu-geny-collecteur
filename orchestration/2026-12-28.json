@@ -3,7 +3,7 @@
   "courses": {
     "R2C8": {
       "identifiant_geny": null,
-      "etat": "A_DECOUVRIR",
+      "etat": "GENY_NON_ASSOCIE",
       "tentative_anticipation_utc": "2026-12-27T18:46:14.583103+00:00",
       "depart": "2026-12-28T15:57:00+01:00",
       "nom": "GRAND PRIX DYNAVENA",
@@ -19,7 +19,11 @@
         "cotes": null
       },
       "statut_ml": "ML_EXPERIMENTAL_CALCULE",
-      "statut_ipr": "CALCULE"
+      "statut_ipr": "CALCULE",
+      "statut_cotes": "COTES_PARTIELLES",
+      "statut_top3_cotes": "CALCULE_PARTIEL",
+      "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT"
     }
   },
   "alertes": [
@@ -54,10 +58,10 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-27T19:42:01.255253+00:00",
+  "dernier_controle_pmu": "2026-12-28T05:01:33.001560+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-28",
-    "horodatage_utc": "2026-12-27T19:42:01.255253+00:00",
+    "horodatage_utc": "2026-12-28T05:01:33.001560+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 1,
