@@ -23,7 +23,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT"
+      "motif_attente_geny": "COOLDOWN_GENY"
     }
   },
   "alertes": [
@@ -58,10 +58,10 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-28T07:31:09.744510+00:00",
+  "dernier_controle_pmu": "2026-12-28T08:15:59.243660+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-28",
-    "horodatage_utc": "2026-12-28T07:31:09.744510+00:00",
+    "horodatage_utc": "2026-12-28T08:15:59.243660+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/28122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 1,
@@ -754,7 +754,8 @@
           "conditions": "PRIX DE L'HIPPODROME DE LAVAL Course 1 Course D Challenge de l'Avenir APPRENTIS - LADS-JOCKEYS Départ à l'Autostart 29.000. - Attelé. - 2.550 mètres. 13.050, 7.250, 4.060, 2.320, 1.450, 580, 290.- alloués par la S.E.T.F. Pour 6, 7 et 8 ans, n'ayant pas gagné 173.000.",
           "conditionSexe": "TOUS_CHEVAUX",
           "categorieParticularite": "APPRENTIS_LADS_JOCKEYS_AUTOSTART",
-          "montantPrix": 29000
+          "montantPrix": 29000,
+          "corde": "CORDE_DROITE"
         }
       },
       {
@@ -782,7 +783,8 @@
           "conditions": "PRIX KAMOK Course  4 Course D Départ à l'Autostart 23.000. - Attelé. - 2.550 mètres. 10.350, 5.750, 3.220, 1.840, 1.150, 460, 230.- alloués par la S.E.T.F. Pour 3 ans, n'ayant pas gagné 28.000.",
           "conditionSexe": "TOUS_CHEVAUX",
           "categorieParticularite": "AUTOSTART",
-          "montantPrix": 23000
+          "montantPrix": 23000,
+          "corde": "CORDE_DROITE"
         }
       },
       {
@@ -810,7 +812,8 @@
           "conditions": "PRIX DE L'HIPPODROME DE CABOURG Course  5 Course D Départ à l'Autostart 23.000. - Attelé. - 2.550 mètres. 10.350, 5.750, 3.220, 1.840, 1.150, 460, 230.- alloués par la S.E.T.F. Pour 4 ans, n'ayant pas gagné 68.000.",
           "conditionSexe": "TOUS_CHEVAUX",
           "categorieParticularite": "AUTOSTART",
-          "montantPrix": 23000
+          "montantPrix": 23000,
+          "corde": "CORDE_DROITE"
         }
       },
       {
@@ -954,7 +957,8 @@
           "conditions": "PRIX DES VACATAIRES Course  4 Course F Départ à l'Autostart 20.000. - Attelé, femelles. - 2.400 mètres. 9.000, 5.000, 2.800, 1.600, 1.000, 400, 200.- alloués par la S.E.T.F. Pour juments de 5 ans, n'ayant pas gagné 47.000.",
           "conditionSexe": "FEMELLES",
           "categorieParticularite": "AUTOSTART",
-          "montantPrix": 20000
+          "montantPrix": 20000,
+          "corde": "CORDE_DROITE"
         }
       },
       {
@@ -982,7 +986,8 @@
           "conditions": "PRIX DES PARTENAIRES Course  2 Course E Départ à l'Autostart 28.000. - Attelé. - 2.400 mètres. 12.600, 7.000, 3.920, 2.240, 1.400, 560, 280.- alloués par la S.E.T.F. Pour 7 et 8 ans, n'ayant pas gagné 129.000. Sont seules admises à driver les personnes ayant gagné au moins cinq courses (en étant titulaire d'une autorisation de monter à titre professionnel).",
           "conditionSexe": "TOUS_CHEVAUX",
           "categorieParticularite": "AUTOSTART",
-          "montantPrix": 28000
+          "montantPrix": 28000,
+          "corde": "CORDE_DROITE"
         }
       },
       {
@@ -1039,7 +1044,8 @@
           "conditions": "PRIX DE L'HIVER Course  3 Course F Départ à l'Autostart 20.000. - Attelé, mâles. - 2.400 mètres. 9.000, 5.000, 2.800, 1.600, 1.000, 400, 200.- alloués par la S.E.T.F. Pour chevaux entiers et hongres de 5 ans, n'ayant pas gagné 47.000.",
           "conditionSexe": "MALES_ET_HONGRES",
           "categorieParticularite": "AUTOSTART",
-          "montantPrix": 20000
+          "montantPrix": 20000,
+          "corde": "CORDE_DROITE"
         }
       },
       {
@@ -1067,7 +1073,8 @@
           "conditions": "PRIX UN MEC D'HERIPRE Course  6 Course F Départ à l'Autostart 17.500. - Attelé, mâles. - 2.400 mètres. 7.875, 4.375, 2.450, 1.400, 875, 350, 175.- alloués par la S.E.T.F. Pour poulains entiers et hongres de 4 ans, n'ayant pas gagné 26.000.",
           "conditionSexe": "MALES_ET_HONGRES",
           "categorieParticularite": "AUTOSTART",
-          "montantPrix": 17500
+          "montantPrix": 17500,
+          "corde": "CORDE_DROITE"
         }
       },
       {
@@ -1095,7 +1102,8 @@
           "conditions": "PRIX DE LA COMPETITIVITE Course  8 Course E Départ à l'Autostart 20.000. - Attelé, femelles. - 2.400 mètres. 9.000, 5.000, 2.800, 1.600, 1.000, 400, 200.- alloués par la S.E.T.F. Pour pouliches de 3 ans, n'ayant pas gagné 12.100.",
           "conditionSexe": "FEMELLES",
           "categorieParticularite": "AUTOSTART",
-          "montantPrix": 20000
+          "montantPrix": 20000,
+          "corde": "CORDE_DROITE"
         }
       },
       {
