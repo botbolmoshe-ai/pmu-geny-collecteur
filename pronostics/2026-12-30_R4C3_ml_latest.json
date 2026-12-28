@@ -1,10 +1,10 @@
 {
   "date": "2026-12-30",
   "course": "R4C3",
-  "calcul_utc": "2026-12-28T12:03:17.611273+00:00",
+  "calcul_utc": "2026-12-28T14:17:38.279688+00:00",
   "depart": "2026-12-30T15:22:00+01:00",
-  "donnees_observees_utc": "2026-12-28T12:03:10.137609+00:00",
-  "avis_observes_utc": "2026-12-28T12:03:10.296808+00:00",
+  "donnees_observees_utc": "2026-12-28T14:17:33.590102+00:00",
+  "avis_observes_utc": "2026-12-28T14:17:33.807662+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -104,21 +104,21 @@
     "saison_taux_podiums"
   ],
   "couverture_variables": {
-    "courses_30j": 4,
-    "courses_60j": 4,
-    "courses_120j": 4,
-    "podiums_30j": 4,
-    "podiums_120j": 4,
-    "victoires_120j": 4,
-    "disqualifications_120j": 4,
-    "score_forme": 4,
-    "forme_30j": 4,
-    "forme_ancien": 2,
-    "jours_repos": 4,
+    "courses_30j": 8,
+    "courses_60j": 8,
+    "courses_120j": 8,
+    "podiums_30j": 6,
+    "podiums_120j": 7,
+    "victoires_120j": 8,
+    "disqualifications_120j": 8,
+    "score_forme": 7,
+    "forme_30j": 6,
+    "forme_ancien": 5,
+    "jours_repos": 7,
     "distance_m": 8,
-    "distance_ecart_m": 4,
-    "aptitude_hippodrome": 3,
-    "taux_podium_distance": 1,
+    "distance_ecart_m": 7,
+    "aptitude_hippodrome": 4,
+    "taux_podium_distance": 4,
     "nb_partants": 8,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -138,12 +138,12 @@
     "ferrure_pp": 8,
     "discipline_montee": 8,
     "forme_pmu_discipline": 7,
-    "forme_geny_comparable": 1,
-    "forme_ferrure_neutre": 2,
-    "forme_ferrure_moderee": 2,
-    "forme_ferrure_actuelle": 2,
-    "chrono_comparable_mediane_sec_km": 0,
-    "chrono_comparable_nb_sorties": 0,
+    "forme_geny_comparable": 4,
+    "forme_ferrure_neutre": 6,
+    "forme_ferrure_moderee": 6,
+    "forme_ferrure_actuelle": 6,
+    "chrono_comparable_mediane_sec_km": 1,
+    "chrono_comparable_nb_sorties": 1,
     "tandem_podium_lisse": 1,
     "tandem_courses": 1,
     "avis_pmu_structure": 0,
@@ -157,8 +157,8 @@
     "recul_depart_m": 8,
     "est_crack": 0,
     "est_haut_potentiel": 0,
-    "sorties_geny_comparables_120j": 4,
-    "ferrures_historiques_comparees": 2,
+    "sorties_geny_comparables_120j": 8,
+    "ferrures_historiques_comparees": 6,
     "duo_sorties": 0,
     "duo_victoires_pct": 0,
     "duo_podiums_pct": 0,
@@ -173,10 +173,10 @@
     "confrontations_gagnees_pct": 0,
     "avis_pmu_editorial_top3": 0,
     "avis_pmu_score_texte": 0,
-    "avis_geny_favori": 0,
-    "avis_geny_opposant": 0,
-    "avis_geny_outsider": 0,
-    "avis_geny_delaisse": 0,
+    "avis_geny_favori": 4,
+    "avis_geny_opposant": 4,
+    "avis_geny_outsider": 4,
+    "avis_geny_delaisse": 4,
     "avis_geny_aptitude_parcours": 0,
     "avis_geny_risque_faute": 0,
     "avis_geny_preparation": 0,
@@ -186,12 +186,12 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 3,
-    "carriere_victoires": 3,
-    "carriere_podiums": 3,
-    "saison_sorties": 3,
-    "saison_taux_victoires": 3,
-    "saison_taux_podiums": 3
+    "carriere_sorties": 8,
+    "carriere_victoires": 8,
+    "carriere_podiums": 8,
+    "saison_sorties": 7,
+    "saison_taux_victoires": 7,
+    "saison_taux_podiums": 7
   },
   "couverture_signaux": {
     "PMU": {
@@ -203,7 +203,7 @@
       }
     },
     "Geny": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 4,
       "observations_apprentissage": {
         "avis_geny_favori": 1160,
         "avis_geny_opposant": 1160,
@@ -226,7 +226,7 @@
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 3,
+      "partants_renseignes": 8,
       "observations_apprentissage": {
         "carriere_sorties": 805,
         "carriere_victoires": 805,
@@ -234,7 +234,7 @@
       }
     },
     "Forme depuis janvier": {
-      "partants_renseignes": 3,
+      "partants_renseignes": 7,
       "observations_apprentissage": {
         "saison_sorties": 765,
         "saison_taux_victoires": 765,
@@ -382,6 +382,32 @@
       },
       "driver_pmu_libelle": "B. ROCHARD",
       "score_direct_pmu": 0.0,
+      "confrontations_geny_candidat": {
+        "all": {
+          "rencontres": 2,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.75
+        },
+        "near": {
+          "rencontres": 2,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.75
+        },
+        "all_24m": {
+          "rencontres": 2,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.75
+        },
+        "near_24m": {
+          "rencontres": 2,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.75
+        }
+      },
       "features": {
         "courses_30j": 2,
         "courses_60j": 3,
@@ -465,9 +491,11 @@
     },
     {
       "numero": 3,
-      "cheval_id": "",
+      "cheval_id": "2888703",
       "nom": "NEMESIS DU TRIO",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -480,11 +508,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2888703-nemesis-du-trio",
+      "historique_extrait_utc": "2026-12-28T12:47:02.368575+00:00",
       "intervenants_pmu": {
         "driver_score": "SEPASQUIER",
         "entraineur_score": "THLAMARE"
@@ -492,24 +520,31 @@
       "driver_pmu_libelle": "S.E. PASQUIER",
       "score_direct_pmu": 3.2,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 1,
+        "courses_120j": 1,
         "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
+        "podiums_120j": 0.0,
+        "victoires_120j": 0,
+        "disqualifications_120j": 1,
+        "score_forme": 0.0,
         "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "forme_ancien": 0.0,
+        "jours_repos": 31,
         "distance_m": 2175.0,
         "discipline_montee": 1,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
+        "forme_geny_comparable": 0.0,
+        "distance_ecart_m": 225.0,
         "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "taux_podium_distance": 0.0,
         "nb_partants": 8.0,
+        "sorties_geny_comparables_120j": 1,
+        "carriere_sorties": 5,
+        "carriere_victoires": 1,
+        "carriere_podiums": 1,
+        "saison_sorties": 1,
+        "saison_taux_victoires": 0.0,
+        "saison_taux_podiums": 0.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.17391304347826086,
@@ -528,6 +563,11 @@
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 0.0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 1.4957,
+        "ferrures_historiques_comparees": 1,
+        "forme_ferrure_moderee": 1.4957,
+        "forme_ferrure_actuelle": 1.4957,
+        "disqualifications_120j_documentees": 1,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -545,6 +585,10 @@
         "marge_plafond_gains_eur": 7875.0,
         "effectif_partants_releve": 8,
         "rang_gains_lot": 6,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
         "age_relatif_lot": 0.0
       }
     },
@@ -553,6 +597,8 @@
       "cheval_id": "2910410",
       "nom": "NANCA DU VIVIER",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "QUALIFIE",
         "avis": "NON_VERIFIE",
@@ -565,11 +611,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
+      "historique_ok": true,
+      "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "source_historique": "https://www.geny.com/cheval/2910410-nanca-du-vivier",
+      "historique_extrait_utc": "2026-12-28T12:08:26.448915+00:00",
       "intervenants_pmu": {
         "driver_score": "ALAMY",
         "entraineur_score": "GSALLES"
@@ -577,24 +623,31 @@
       "driver_pmu_libelle": "A. LAMY",
       "score_direct_pmu": 5.0,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
-        "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
-        "forme_30j": null,
+        "courses_30j": 1,
+        "courses_60j": 1,
+        "courses_120j": 1,
+        "podiums_30j": 1.0,
+        "podiums_120j": 1.0,
+        "victoires_120j": 1,
+        "disqualifications_120j": 0,
+        "score_forme": 5.0,
+        "forme_30j": 5.0,
         "forme_ancien": null,
-        "jours_repos": null,
+        "jours_repos": 24,
         "distance_m": 2175.0,
         "discipline_montee": 1,
         "forme_geny_comparable": null,
-        "distance_ecart_m": null,
+        "distance_ecart_m": 675.0,
         "aptitude_hippodrome": null,
         "taux_podium_distance": null,
         "nb_partants": 8.0,
+        "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 1,
+        "carriere_victoires": 1,
+        "carriere_podiums": 1,
+        "saison_sorties": 1,
+        "saison_taux_victoires": 1.0,
+        "saison_taux_podiums": 1.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.3023255813953488,
@@ -620,6 +673,11 @@
         "recul_depart_m": 0,
         "tandem_podium_lisse": 0.4186046511627907,
         "tandem_courses": 1,
+        "forme_ferrure_neutre": 2.3134,
+        "ferrures_historiques_comparees": 1,
+        "forme_ferrure_moderee": 2.3134,
+        "forme_ferrure_actuelle": 2.3134,
+        "disqualifications_120j_documentees": 0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -642,9 +700,10 @@
     },
     {
       "numero": 5,
-      "cheval_id": "",
+      "cheval_id": "2898881",
       "nom": "NAYA D'AGICE",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -657,37 +716,69 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2898881-naya-d-agice",
+      "historique_extrait_utc": "2026-12-28T12:47:26.386576+00:00",
       "intervenants_pmu": {
         "driver_score": "MMETMATHIASMAISONNETTE",
         "entraineur_score": "LLETEXIER"
       },
       "driver_pmu_libelle": "Mme T. MATHIAS-MAISONNETTE",
       "score_direct_pmu": 1.52,
+      "confrontations_geny_candidat": {
+        "all": {
+          "rencontres": 2,
+          "devances": 1,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.5
+        },
+        "near": {
+          "rencontres": 2,
+          "devances": 1,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.5
+        },
+        "all_24m": {
+          "rencontres": 2,
+          "devances": 1,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.5
+        },
+        "near_24m": {
+          "rencontres": 2,
+          "devances": 1,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.5
+        }
+      },
       "features": {
-        "courses_30j": 1,
-        "courses_60j": 1,
-        "courses_120j": 1,
+        "courses_30j": 3,
+        "courses_60j": 5,
+        "courses_120j": 7,
         "podiums_30j": 0.0,
         "podiums_120j": 0.0,
         "victoires_120j": 0,
-        "disqualifications_120j": 0,
-        "score_forme": 1.0,
-        "forme_30j": 1.0,
-        "forme_ancien": null,
-        "jours_repos": 18,
+        "disqualifications_120j": 1,
+        "score_forme": 0.47143,
+        "forme_30j": 0.33333,
+        "forme_ancien": 0.575,
+        "jours_repos": 7,
         "distance_m": 2175.0,
         "discipline_montee": 1,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": 525.0,
+        "forme_geny_comparable": 0.5,
+        "distance_ecart_m": 25.0,
         "aptitude_hippodrome": 0.0,
-        "taux_podium_distance": null,
+        "taux_podium_distance": 0.0,
         "nb_partants": 8.0,
-        "sorties_geny_comparables_120j": 0,
+        "sorties_geny_comparables_120j": 2,
+        "carriere_sorties": 7,
+        "carriere_victoires": 0,
+        "carriere_podiums": 0,
+        "saison_sorties": 7,
+        "saison_taux_victoires": 0.0,
+        "saison_taux_podiums": 0.0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.03571428571428571,
@@ -709,6 +800,14 @@
         "entraineur_courses_observees_90j": 1,
         "entraineur_podiums_observes_90j": 0,
         "recul_depart_m": 0,
+        "chrono_comparable_mediane_sec_km": 77.85,
+        "chrono_comparable_nb_sorties": 2,
+        "forme_ferrure_neutre": 1.0172,
+        "ferrures_historiques_comparees": 7,
+        "forme_ferrure_moderee": 1.0312,
+        "forme_ferrure_actuelle": 1.042,
+        "disqualifications_120j_documentees": 1,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -726,6 +825,10 @@
         "marge_plafond_gains_eur": 6100.0,
         "effectif_partants_releve": 8,
         "rang_gains_lot": 4,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
         "age_relatif_lot": 0.0
       }
     },
@@ -758,6 +861,32 @@
       },
       "driver_pmu_libelle": "M. MOTTIER",
       "score_direct_pmu": 3.96,
+      "confrontations_geny_candidat": {
+        "all": {
+          "rencontres": 1,
+          "devances": 1,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.6666666666666666
+        },
+        "near": {
+          "rencontres": 1,
+          "devances": 1,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.6666666666666666
+        },
+        "all_24m": {
+          "rencontres": 1,
+          "devances": 1,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.6666666666666666
+        },
+        "near_24m": {
+          "rencontres": 1,
+          "devances": 1,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.6666666666666666
+        }
+      },
       "features": {
         "courses_30j": 1,
         "courses_60j": 1,
@@ -835,9 +964,12 @@
     },
     {
       "numero": 7,
-      "cheval_id": "",
+      "cheval_id": "2879459",
       "nom": "NORIA DU GUELIER",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "disqualifications_documentees": "INEXISTANT",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -850,11 +982,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2879459-noria-du-guelier",
+      "historique_extrait_utc": "2026-12-28T12:46:37.390357+00:00",
       "intervenants_pmu": {
         "driver_score": "FDESMIGNEUX",
         "entraineur_score": "AGARANDEAU"
@@ -862,13 +994,13 @@
       "driver_pmu_libelle": "F. DESMIGNEUX",
       "score_direct_pmu": 3.6,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 0,
+        "courses_120j": 0,
         "podiums_30j": null,
         "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
         "score_forme": null,
         "forme_30j": null,
         "forme_ancien": null,
@@ -880,6 +1012,10 @@
         "aptitude_hippodrome": null,
         "taux_podium_distance": null,
         "nb_partants": 8.0,
+        "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 6,
+        "carriere_victoires": 1,
+        "carriere_podiums": 1,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.30434782608695654,
@@ -915,14 +1051,19 @@
         "marge_plafond_gains_eur": 4825.0,
         "effectif_partants_releve": 8,
         "rang_gains_lot": 2,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
         "age_relatif_lot": 0.0
       }
     },
     {
       "numero": 8,
-      "cheval_id": "",
+      "cheval_id": "2863995",
       "nom": "NOUBA CASTELETS",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -935,36 +1076,69 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2863995-nouba-castelets",
+      "historique_extrait_utc": "2026-12-28T12:45:32.781546+00:00",
       "intervenants_pmu": {
         "driver_score": "ACOLLETTE",
         "entraineur_score": "THOMASLEBREC"
       },
       "driver_pmu_libelle": "A. COLLETTE",
       "score_direct_pmu": 4.06,
+      "confrontations_geny_candidat": {
+        "all": {
+          "rencontres": 3,
+          "devances": 0,
+          "adversaires_distincts": 3,
+          "taux_lisse": 0.2
+        },
+        "near": {
+          "rencontres": 3,
+          "devances": 0,
+          "adversaires_distincts": 3,
+          "taux_lisse": 0.2
+        },
+        "all_24m": {
+          "rencontres": 3,
+          "devances": 0,
+          "adversaires_distincts": 3,
+          "taux_lisse": 0.2
+        },
+        "near_24m": {
+          "rencontres": 3,
+          "devances": 0,
+          "adversaires_distincts": 3,
+          "taux_lisse": 0.2
+        }
+      },
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
-        "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
-        "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "courses_30j": 1,
+        "courses_60j": 2,
+        "courses_120j": 3,
+        "podiums_30j": 0.0,
+        "podiums_120j": 0.0,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
+        "score_forme": 0.86667,
+        "forme_30j": 0.0,
+        "forme_ancien": 1.3,
+        "jours_repos": 28,
         "distance_m": 2175.0,
         "discipline_montee": 1,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "forme_geny_comparable": 0.65,
+        "distance_ecart_m": 25.0,
+        "aptitude_hippodrome": 0.0,
+        "taux_podium_distance": 0.0,
         "nb_partants": 8.0,
+        "sorties_geny_comparables_120j": 2,
+        "carriere_sorties": 16,
+        "carriere_victoires": 0,
+        "carriere_podiums": 2,
+        "saison_sorties": 7,
+        "saison_taux_victoires": 0.0,
+        "saison_taux_podiums": 0.14285714285714285,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.22807017543859648,
@@ -986,6 +1160,12 @@
         "entraineur_courses_observees_90j": 2,
         "entraineur_podiums_observes_90j": 0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 1.1247,
+        "ferrures_historiques_comparees": 7,
+        "forme_ferrure_moderee": 1.1775,
+        "forme_ferrure_actuelle": 1.2233,
+        "disqualifications_120j_documentees": 0,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1003,6 +1183,10 @@
         "marge_plafond_gains_eur": 3370.0,
         "effectif_partants_releve": 8,
         "rang_gains_lot": 1,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
         "age_relatif_lot": 0.0
       }
     }
@@ -1020,48 +1204,48 @@
   },
   "top3": [
     {
-      "numero": 4,
-      "nom": "NANCA DU VIVIER",
-      "cheval_id": "2910410",
-      "score_non_calibre": 0.83676
-    },
-    {
       "numero": 6,
       "nom": "NATIVE D'AUVERS",
       "cheval_id": "2875779",
       "score_non_calibre": 0.77548
-    },
-    {
-      "numero": 2,
-      "nom": "NOUBA DU SAPHIR",
-      "cheval_id": "2892833",
-      "score_non_calibre": 0.6657
-    }
-  ],
-  "classement_complet": [
-    {
-      "numero": 4,
-      "nom": "NANCA DU VIVIER",
-      "cheval_id": "2910410",
-      "score_non_calibre": 0.83676
-    },
-    {
-      "numero": 6,
-      "nom": "NATIVE D'AUVERS",
-      "cheval_id": "2875779",
-      "score_non_calibre": 0.77548
-    },
-    {
-      "numero": 2,
-      "nom": "NOUBA DU SAPHIR",
-      "cheval_id": "2892833",
-      "score_non_calibre": 0.6657
     },
     {
       "numero": 7,
       "nom": "NORIA DU GUELIER",
-      "cheval_id": "",
-      "score_non_calibre": 0.65524
+      "cheval_id": "2879459",
+      "score_non_calibre": 0.77533
+    },
+    {
+      "numero": 8,
+      "nom": "NOUBA CASTELETS",
+      "cheval_id": "2863995",
+      "score_non_calibre": 0.72721
+    }
+  ],
+  "classement_complet": [
+    {
+      "numero": 6,
+      "nom": "NATIVE D'AUVERS",
+      "cheval_id": "2875779",
+      "score_non_calibre": 0.77548
+    },
+    {
+      "numero": 7,
+      "nom": "NORIA DU GUELIER",
+      "cheval_id": "2879459",
+      "score_non_calibre": 0.77533
+    },
+    {
+      "numero": 8,
+      "nom": "NOUBA CASTELETS",
+      "cheval_id": "2863995",
+      "score_non_calibre": 0.72721
+    },
+    {
+      "numero": 2,
+      "nom": "NOUBA DU SAPHIR",
+      "cheval_id": "2892833",
+      "score_non_calibre": 0.6657
     },
     {
       "numero": 1,
@@ -1070,22 +1254,22 @@
       "score_non_calibre": 0.61668
     },
     {
-      "numero": 5,
-      "nom": "NAYA D'AGICE",
-      "cheval_id": "",
-      "score_non_calibre": 0.55757
-    },
-    {
-      "numero": 8,
-      "nom": "NOUBA CASTELETS",
-      "cheval_id": "",
-      "score_non_calibre": 0.52583
+      "numero": 4,
+      "nom": "NANCA DU VIVIER",
+      "cheval_id": "2910410",
+      "score_non_calibre": 0.57776
     },
     {
       "numero": 3,
       "nom": "NEMESIS DU TRIO",
-      "cheval_id": "",
-      "score_non_calibre": 0.45103
+      "cheval_id": "2888703",
+      "score_non_calibre": 0.44004
+    },
+    {
+      "numero": 5,
+      "nom": "NAYA D'AGICE",
+      "cheval_id": "2898881",
+      "score_non_calibre": 0.39367
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
