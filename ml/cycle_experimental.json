@@ -1,61 +1,105 @@
 {
   "version_cycle": 1,
-  "empreinte_donnees": "dc6af571d5310bed2dde3012967053c51e130187c4feb1394316b73f687ea6ac",
-  "execute_utc": "2026-12-29T09:03:10.703561+00:00",
+  "empreinte_donnees": "632398d09a10e99cb568e693b412b26ac53e476035819e62c5051fe47ae43c4b",
+  "execute_utc": "2026-12-29T17:35:26.905902+00:00",
   "statut": "EXPERIMENTAL_NON_CALIBRE_NON_DEPLOYE",
-  "courses_admissibles": 538,
-  "lignes_admissibles": 7276,
+  "courses_admissibles": 546,
+  "lignes_admissibles": 7383,
   "promotion_production": false,
-  "rapport": "ml/experiences/automatique-dc6af571d5310bed2dde/rapport.json",
-  "validation_day": "2026-12-27",
-  "test_day": "2026-12-28",
+  "rapport": "ml/experiences/automatique-632398d09a10e99cb568/rapport.json",
+  "validation_day": "2026-12-28",
+  "test_day": "2026-12-29",
   "modele": "regression_logistique",
   "test_ml": {
-    "courses": 1,
-    "chevaux_retrouves": 2,
-    "moyenne": 2.0,
-    "au_moins_2_sur_3": 1,
+    "courses": 8,
+    "chevaux_retrouves": 9,
+    "moyenne": 1.125,
+    "au_moins_2_sur_3": 3,
     "exact_3_sur_3": 0,
     "distribution": {
-      "2": 1
+      "0": 2,
+      "1": 3,
+      "2": 3
     },
     "hits_par_course": {
-      "2026-12-28_R2C8": 2
+      "2026-12-29_R1C1": 2,
+      "2026-12-29_R1C2": 1,
+      "2026-12-29_R1C3": 1,
+      "2026-12-29_R1C4": 2,
+      "2026-12-29_R1C5": 0,
+      "2026-12-29_R1C6": 2,
+      "2026-12-29_R1C7": 1,
+      "2026-12-29_R1C8": 0
     },
     "selections": {
-      "2026-12-28_R2C8": [
+      "2026-12-29_R1C1": [
+        5,
         11,
+        1
+      ],
+      "2026-12-29_R1C2": [
+        1,
+        2,
+        16
+      ],
+      "2026-12-29_R1C3": [
+        3,
+        2,
+        15
+      ],
+      "2026-12-29_R1C4": [
+        4,
+        3,
+        2
+      ],
+      "2026-12-29_R1C5": [
+        3,
+        6,
+        1
+      ],
+      "2026-12-29_R1C6": [
+        5,
+        10,
+        8
+      ],
+      "2026-12-29_R1C7": [
         7,
-        10
+        3,
+        1
+      ],
+      "2026-12-29_R1C8": [
+        9,
+        11,
+        6
       ]
     }
   },
   "comparaison": {
-    "courses": 1,
-    "ecart_moyen": 1.0,
+    "courses": 6,
+    "ecart_moyen": -0.16666666666666666,
     "ic95_bootstrap_par_course": [
-      1.0,
-      1.0
+      -0.5,
+      0.0
     ]
   },
   "decoupage": {
     "train": {
-      "courses": 504,
-      "lignes": 6823,
+      "courses": 514,
+      "lignes": 6953,
       "premier_depart": "2026-11-11T16:42:00+01:00",
-      "dernier_depart": "2026-12-26T18:10:00+01:00"
-    },
-    "validation": {
-      "courses": 10,
-      "lignes": 130,
-      "premier_depart": "2026-12-27T13:23:00+01:00",
       "dernier_depart": "2026-12-27T18:27:00+01:00"
     },
-    "test": {
+    "validation": {
       "courses": 1,
       "lignes": 11,
       "premier_depart": "2026-12-28T15:57:00+01:00",
       "dernier_depart": "2026-12-28T15:57:00+01:00"
+    },
+    "test": {
+      "courses": 8,
+      "lignes": 107,
+      "premier_depart": "2026-12-29T13:55:00+01:00",
+      "dernier_depart": "2026-12-29T18:00:00+01:00"
     }
   }
 }
