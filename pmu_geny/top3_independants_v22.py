@@ -11,7 +11,7 @@ from .cotes_v19 import calculer_cotes, collecter
 from .departs_trot import POIDS_FORME_MEME_DEPART
 from .profils_partants import PRIORITE, VERSION_PROFILS, evaluer_profils
 
-VERSION_MOTEUR = 'direct-v34-secours-pmu'
+VERSION_MOTEUR = 'direct-v35-engagement-gains'
 
 def _musique(value):
     if isinstance(value,dict):
@@ -66,7 +66,9 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
     from . import records_parcours
     from .departs_trot import depart_partant_pmu
     from .tandem_carriere import candidat_direct as candidat_tandem, evaluer as evaluer_tandem
+    from .engagement_ml import calculer as calculer_engagement, bonus_direct
     profils=extraire_partants(raw)
+    engagements = calculer_engagement(course, profils, now)
     # Les critères courants proviennent exclusivement du relevé PMU fourni.
     identites=[{'numero':numero, **profil}
                for numero,profil in profils.items() if profil.get('nom')]
@@ -112,9 +114,13 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
                     course, lien, now, recul_m=depart_partant_pmu(course, item).get('recul_m', 0))
             historiques[n] = signaux_historiques(course, profil, lien, now)
             synthese = avis.synthese(n, profil)
-            score = round(max(0.0, min(ECHELLE, info['score'] + synthese['ajustement'])), 4)
+            engagement = engagements.get(n, {})
+            bonus = bonus_direct(engagement.get('marge_plafond_gains_relative'))
+            score = round(max(0.0, min(ECHELLE, info['score'] + synthese['ajustement'] + bonus)), 4)
             direct.append({'numero':n,'nom':label,'score_direct':score,
                            'score_direct_sans_avis':info['score'], 'avis_direct':synthese,
+                           **({'engagement_gains': {**engagement, 'bonus_direct': bonus}}
+                              if 'marge_plafond_gains_relative' in engagement else {}),
                            'source_forme':info['source_forme'],
                            'forme_pmu_direct':info.get('forme_pmu_direct'),
                            'forme_geny_direct':info.get('forme_geny_direct'),
@@ -167,7 +173,7 @@ def _calculer_direct(cache, course, raw, now, clock, *, jalon=False, observation
            'classement_complet':ranking if sufficient else [],'top3':ranking[:3] if sufficient else [],
            'note':'Direct heuristique: musique PMU et historiques Geny anterieurs'
                   ' ponderes par discipline, distance, hippodrome, ferrure documentee'
-                  ' et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Scores non calibres; facteurs manquants explicites.'}
+                  ' et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Bonus borne engagement aux gains si plafond atteste. Scores non calibres; facteurs manquants explicites.'}
     if not reuse_previous or old.get('version_profils'):
         doc['version_profils'] = old['version_profils'] if reuse_previous else VERSION_PROFILS
         doc['profils_partants'] = signaux
