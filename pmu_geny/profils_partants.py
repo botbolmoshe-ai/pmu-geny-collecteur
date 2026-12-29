@@ -9,6 +9,7 @@ from dashboard.trot_analytics.profils import (
 
 from .echeances_production import PARIS, instant
 from .formes_contextuelles_v32 import _classement, _discipline, _distance_factor
+from .preuve_historique import pmu_avant_decision
 
 VERSION_PROFILS = 'trot-attele-v4'
 FENETRE_CRACK_JOURS = 1095
@@ -55,10 +56,10 @@ def sorties_verifiees(course, lien, observation):
             or document.get('statut') not in ('COMPLET', 'PARTIEL', 'PARTIEL_HISTORIQUE')
             or not document.get('source_url') or not capture or capture > observation):
         return []
-    return _sorties_documentees(document, depart.astimezone(PARIS).date(), capture, course.get('distance_m'))
+    return _sorties_documentees(document, depart.astimezone(PARIS).date(), capture, course.get('distance_m'), observation=observation)
 
 
-def _sorties_documentees(document, jour_course, capture, distance_cible=None):
+def _sorties_documentees(document, jour_course, capture, distance_cible=None, *, observation=None):
     jour_capture = capture.astimezone(PARIS).date()
     jours = {}
     for ligne in document.get('performances', []):
@@ -70,7 +71,12 @@ def _sorties_documentees(document, jour_course, capture, distance_cible=None):
             continue
         anciennete = (jour_course - jour).days
         rang = str(ligne.get('classement') or '').strip().casefold()
-        if not 1 <= anciennete <= FENETRE_CRACK_JOURS or jour > jour_capture or rang in ('np', 'non partant'):
+        if not 1 <= anciennete <= FENETRE_CRACK_JOURS or rang in ('np', 'non partant'):
+            continue
+        if ligne.get('course_pmu'):
+            if not pmu_avant_decision(ligne, jour, observation):
+                continue
+        elif jour > jour_capture:
             continue
         points = 0.0 if rang == 'tb' else _classement(rang)
         distance, connue = _distance_factor(distance_cible, ligne.get('distance_m'))
@@ -242,7 +248,7 @@ def evaluer_carriere(ident, nom, document, gains, age, observation):
     if (ident and observation.tzinfo and capture and capture <= observation
             and document.get('source_url')
             and document.get('statut') in ('COMPLET', 'PARTIEL', 'PARTIEL_HISTORIQUE')):
-        sorties = _sorties_documentees(document, observation.astimezone(PARIS).date(), capture)
+        sorties = _sorties_documentees(document, observation.astimezone(PARIS).date(), capture, observation=observation)
     crack = detecter_crack(sorties, gains)
     potentiel = detecter_haut_potentiel(sorties, age, distance_requise=False)
     motif = ('Historique attelé vérifié indisponible' if not sorties else

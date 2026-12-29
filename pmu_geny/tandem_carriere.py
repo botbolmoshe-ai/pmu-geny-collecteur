@@ -6,6 +6,7 @@ import re
 from .echeances_production import PARIS, instant
 from .formes_contextuelles_v32 import ECHELLE, _classement, _discipline
 from .profils_partants import LIENS_VERIFIES
+from .preuve_historique import pmu_avant_decision
 from .selection_metier_v20_4 import normaliser_hippodrome
 from .statistiques_driver import _identite_statistique
 from .structure_geny import structurer
@@ -46,6 +47,7 @@ def evaluer(course, profil, lien, observation, *, preparation=None, transition_d
     limite = min(observation, depart).astimezone(PARIS).date()
     jour_capture = capture.astimezone(PARIS).date()
     regroupes = defaultdict(set)
+    forme_pmu = defaultdict(set)
     for ligne in doc.get('performances') or ():
         if not isinstance(ligne, dict) or _discipline(ligne.get('discipline')) != discipline:
             continue
@@ -53,8 +55,7 @@ def evaluer(course, profil, lien, observation, *, preparation=None, transition_d
             jour = date.fromisoformat(ligne.get('date'))
         except (ValueError, TypeError):
             continue
-        if jour >= limite or jour > jour_capture or ligne.get('course_pmu'):
-            # Une sortie PMU greffée ne prouve pas l'identité du driver historique.
+        if jour >= limite or (jour > jour_capture and not ligne.get('course_pmu')):
             continue
         classement = str(ligne.get('classement') or '').strip()
         if _classement(classement) is None:
@@ -65,6 +66,11 @@ def evaluer(course, profil, lien, observation, *, preparation=None, transition_d
         conducteur = _identite_statistique(label)
         lieu = normaliser_hippodrome(ligne.get('hippodrome'))
         metres = _distance(ligne.get('distance_m'))
+        if ligne.get('course_pmu'):
+            # Une sortie PMU attestée renseigne la forme, pas ici le tandem.
+            if pmu_avant_decision(ligne, jour, observation):
+                forme_pmu[jour, lieu, metres].add(rang)
+            continue
         regroupes[jour, lieu, metres].add((conducteur, rang))
     par_driver = defaultdict(list)
     dates_driver = defaultdict(list)
@@ -77,6 +83,9 @@ def evaluer(course, profil, lien, observation, *, preparation=None, transition_d
         if conducteur:
             par_driver[conducteur].append((rang, lieu, metres))
             dates_driver[conducteur].append((jour, rang))
+    for cle, preuves in forme_pmu.items():
+        if cle not in regroupes and len(preuves) == 1:
+            forme.append((cle[0], next(iter(preuves))))
     if actuel not in par_driver:
         return {}  # Inconnu n'est pas zéro.
     bilans = {driver: _bilan(sorties) for driver, sorties in par_driver.items()}
