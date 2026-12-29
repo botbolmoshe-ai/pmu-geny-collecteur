@@ -13,7 +13,7 @@ from .rapprochement_v20_6 import norm
 THEMES = {
     'parcours': (0.10, r'(?:son parcours favori|a deja (?:gagne|brille) sur ce (?:parcours|trace))',
                  r'(?:parcours peu adapte|distance trop (?:longue|courte))'),
-    'engagement': (0.10, r'(?:idealement engagee?|engagement (?:ideal|favorable)|au plafond des gains)',
+    'engagement': (0.10, r'(?:idealement engagee?|engagement (?:ideal|favorable|interessant)|au plafond des gains)',
                     r'(?:engagement (?:defavorable|delicat)|mal engagee?)'),
     'faute': (0.12, None,
               r'(?:question de sagesse|s il reste sage|doit rester sage|risque de faute)'),
