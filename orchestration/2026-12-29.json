@@ -105,7 +105,7 @@
       "identifiant_geny": null,
       "etat": "GENY_NON_ASSOCIE",
       "tentative_anticipation_utc": "2026-12-28T18:46:47.460006+00:00",
-      "depart": "2026-12-29T16:15:00+01:00",
+      "depart": "2026-12-29T16:18:00+01:00",
       "nom": "PRIX DE PARAY-LE-MONIAL",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nombre_declares": 13,
@@ -123,7 +123,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C6": {
@@ -148,7 +148,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C7": {
@@ -173,7 +173,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C8": {
@@ -198,7 +198,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "COOLDOWN_GENY",
+      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     }
   },
@@ -214,10 +214,10 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-29T14:16:27.934047+00:00",
+  "dernier_controle_pmu": "2026-12-29T15:01:37.207349+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-29",
-    "horodatage_utc": "2026-12-29T14:16:27.934047+00:00",
+    "horodatage_utc": "2026-12-29T15:01:37.207349+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/29122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 8,
@@ -319,7 +319,6 @@
           "offresInternet",
           "parisEvenement",
           "pays",
-          "prochaineCourse",
           "regionHippique",
           "specialites",
           "statut",
@@ -725,9 +724,13 @@
         "date": "2026-12-29",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-29T15:07:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          2,
+          5,
+          13
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 32000,
@@ -754,9 +757,13 @@
         "date": "2026-12-29",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-29T15:40:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          6,
+          3,
+          4
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 40000,
@@ -782,8 +789,8 @@
         "code": "R1C5",
         "date": "2026-12-29",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-        "depart": "2026-12-29T16:15:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-29T16:18:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -977,16 +984,20 @@
         "date": "2026-12-29",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2026-12-29T15:22:00+01:00",
-        "statut_pmu": "JOKEYS_MONTENT_A_CHEVAL",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          8,
+          9,
+          2
+        ]
       },
       {
         "code": "R4C1",
         "date": "2026-12-29",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
-        "depart": "2026-12-29T15:57:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-29T15:59:00+01:00",
+        "statut_pmu": "DEPART_CONFIRME",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -1131,13 +1142,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE BRIVE LA GAILLARDE",
         "depart": "2026-12-29T15:07:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 16,
         "num_reunion": 1,
         "num_course": 3,
         "distance_m": 2100,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          2,
+          5,
+          13
+        ],
         "parametres_pmu": {
           "distance": 2100,
           "discipline": "ATTELE",
@@ -1160,13 +1175,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE GENCAY",
         "depart": "2026-12-29T15:40:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 9,
         "num_reunion": 1,
         "num_course": 4,
         "distance_m": 2700,
         "discipline": "TROT_MONTE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          6,
+          3,
+          4
+        ],
         "parametres_pmu": {
           "distance": 2700,
           "discipline": "MONTE",
@@ -1188,8 +1207,8 @@
         "code": "R1C5",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE PARAY-LE-MONIAL",
-        "depart": "2026-12-29T16:15:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-29T16:18:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 13,
         "num_reunion": 1,
         "num_course": 5,

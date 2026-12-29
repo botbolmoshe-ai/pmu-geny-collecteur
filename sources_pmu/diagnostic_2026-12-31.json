@@ -1,19 +1,22 @@
 {
   "date": "2026-12-31",
-  "horodatage_utc": "2026-12-29T14:17:47.734472+00:00",
+  "horodatage_utc": "2026-12-29T15:01:52.491025+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 9,
-  "reunions_recues": 2,
+  "reunions_recues": 4,
   "reunions_francaises": 2,
   "reunions_pays_inconnu": 0,
-  "reunions_etrangeres": 0,
-  "courses_recues": 15,
+  "reunions_etrangeres": 2,
+  "courses_recues": 27,
   "exclusions": {
-    "metier_hors_trot": 6
+    "metier_hors_trot": 6,
+    "pays_etranger": 2
   },
   "pays_observes": {
-    "FRA": 2
+    "FRA": 2,
+    "NLD": 1,
+    "BEL": 1
   },
   "exemples_reunions": [
     {
@@ -69,6 +72,68 @@
         "pays",
         "prochaineCourse",
         "regionHippique",
+        "specialites",
+        "statut",
+        "timezoneOffset"
+      ],
+      "champs_hippodrome": [
+        "code",
+        "libelleCourt",
+        "libelleLong"
+      ]
+    },
+    {
+      "pays": "NLD",
+      "champs_reunion": [
+        "audience",
+        "cached",
+        "cagnottes",
+        "courses",
+        "dateReunion",
+        "derniereReunion",
+        "disciplinesMere",
+        "hippodrome",
+        "meteo",
+        "nature",
+        "numExterne",
+        "numOfficiel",
+        "numOfficielReunionPrecedente",
+        "numOfficielReunionSuivante",
+        "offresInternet",
+        "parisEvenement",
+        "pays",
+        "prochaineCourse",
+        "specialites",
+        "statut",
+        "timezoneOffset"
+      ],
+      "champs_hippodrome": [
+        "code",
+        "libelleCourt",
+        "libelleLong"
+      ]
+    },
+    {
+      "pays": "BEL",
+      "champs_reunion": [
+        "audience",
+        "cached",
+        "cagnottes",
+        "courses",
+        "dateReunion",
+        "derniereReunion",
+        "disciplinesMere",
+        "hippodrome",
+        "meteo",
+        "nature",
+        "numExterne",
+        "numOfficiel",
+        "numOfficielReunionPrecedente",
+        "numOfficielReunionSuivante",
+        "offresInternet",
+        "parisEvenement",
+        "pays",
+        "prochaineCourse",
         "specialites",
         "statut",
         "timezoneOffset"
