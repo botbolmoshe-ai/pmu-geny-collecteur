@@ -21,7 +21,7 @@ COMPARE = 'Comparatif ML – Top 3'
 VIEWS = {
     REF: ('AB', ('ID Geny', 'Cheval', 'Nature du cheval')),
     TANDEM: ('X', ('Cheval', 'ID historique', 'Discipline')),
-    COMPARE: ('L', ('Date', 'Course', 'Prix', 'Départ (Paris)')),
+    COMPARE: ('P', ('Date', 'Course', 'Prix', 'Départ (Paris)')),
 }
 REF_FIELDS = ('Cheval', 'ID Geny', 'Nature du cheval', 'Profil · Indices',
               'Carrière · Sorties documentées', 'Carrière · Résultats connus',
@@ -38,7 +38,8 @@ TANDEM_FIELDS = ('Cheval', 'ID historique', 'Discipline', 'Sorties cheval',
                  'Podiums / sorties du duo', 'Hippodrome · P', 'Distance · P (m)')
 COMPARE_FIELDS = ('Date', 'Course', 'Prix', 'Départ (Paris)', 'ML Gradient Boosting',
                   'ML LightGBM', 'Arrivée officielle', 'Podiums GB /3',
-                  'Podiums LightGBM /3', 'Photo H−2', 'Calcul LightGBM (Paris)', 'Statut')
+                  'Podiums LightGBM /3', 'Photo H−2', 'Calcul LightGBM (Paris)', 'Statut',
+                  'ML Plackett-Luce', 'Podiums Plackett-Luce /3', 'Calcul Plackett-Luce (Paris)', 'Statut Plackett-Luce')
 FIELDS = {REF: REF_FIELDS, TANDEM: TANDEM_FIELDS, COMPARE: COMPARE_FIELDS}
 
 

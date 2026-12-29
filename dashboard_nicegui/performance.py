@@ -25,7 +25,7 @@ def number(v):
     except (ValueError, TypeError):
         return None
 
-def evaluate(results, courses, start, end, hip='Tous', jalon='Tous', now=None):
+def evaluate(results, courses, start, end, hip='Tous', jalon='Tous', now=None, *, disciplines=('TROT_ATTELE',)):
     now = now or datetime.now(timezone.utc)
     by_key = defaultdict(list)
     for row in courses:
@@ -43,7 +43,7 @@ def evaluate(results, courses, start, end, hip='Tous', jalon='Tous', now=None):
         if jalon != 'Tous' and r.get('Jalon comparé') != jalon:
             continue
         group = by_key.get(key, [])
-        if not group or {x.get('Discipline') for x in group} != {'TROT_ATTELE'}:
+        if not group or len({x.get('Discipline') for x in group}) != 1 or group[0].get('Discipline') not in disciplines:
             continue
         depart, arrival = stamp(r.get('Départ (Paris)')), stamp(r.get('Arrivée · Vérifiée UTC'))
         actual = trio(r.get('Arrivée · N° officiels'))

@@ -7,6 +7,7 @@ _repository_root = str(Path(__file__).resolve().parents[1])
 if _repository_root not in sys.path:
     sys.path.append(_repository_root)
 
+from dashboard_nicegui.model_comparison import MODELS, LABELS, comparison_index, predictions
 from dashboard_nicegui.simulation_view import FIELDS as SIM_FIELDS, campaign_rows, summary as simulation_summary
 import streamlit as st
 import pandas as pd
@@ -320,7 +321,7 @@ elif page=="Courses":
             st.markdown("#### Les pronostics")
             st.caption("Sélections enregistrées · aucun nouveau calcul.")
             direct_card, ml_card, cotes_card = st.columns(3)
-            for card, method, title in ((direct_card, "direct", "TOP3 direct"), (ml_card, "ml", "TOP3 ML")):
+            for card, method, title in ((direct_card, "direct", "TOP3 direct"), (ml_card, "ml", "TOP3 ML actif (logistique)")):
                 with card.container(border=True):
                     chosen = selected(rows, method)
                     if chosen:
@@ -336,6 +337,21 @@ elif page=="Courses":
                     st.caption(" / ".join(str(h.get("Cheval", "")) for h in odds_top3))
                 else:
                     st.caption("TOP3 Cotes indisponible")
+            st.caption("Autres modèles ML · prévisions H−2 figées")
+            try:
+                alternatives = predictions(rows, comparison_index(read_view(COMPARE)))
+            except Exception:
+                alternatives = {}
+            for card, model in zip(st.columns(3), MODELS):
+                with card.container(border=True):
+                    pick = alternatives.get(model)
+                    if pick:
+                        st.markdown("**TOP3 " + LABELS[model] + " : " + " — ".join(map(str, pick["numbers"])) + "**")
+                        st.caption(" / ".join(pick["names"]))
+                        if not pick["prospective"]:
+                            st.caption("Hors mesure prospective")
+                    else:
+                        st.caption("TOP3 " + LABELS[model] + " : non publié ou non vérifiable")
             with st.popover("Détails des pronostics"):
                 for method, title in (("direct", "direct"), ("ml", "ML")):
                     chosen = selected(rows, method)
@@ -582,6 +598,13 @@ elif page=="Performance":
             from trot_analytics.winner_view import render_winners
 
             render_winners(results, courses, period, now)
+        if period:
+            from trot_analytics.model_comparison_view import render_model_comparison
+            try:
+                alternative_rows = read_view(COMPARE)
+            except Exception:
+                alternative_rows = []
+            render_model_comparison(results, courses, alternative_rows, period, now)
         render_performance(comparison, period)
 elif page=="Historique":
     render_geny(page)
