@@ -28,6 +28,7 @@ def calculer(course, profils, observation):
             ecart = ecart_plafond(conditions, p.get('gains_euros'))
             if ecart:
                 valeurs[n]['marge_plafond_gains_eur'] = ecart[2]
+                valeurs[n]['marge_plafond_gains_relative'] = ecart[2] / ecart[0]
 
     nombre = len(partants)
     attendu = entier(course.get('nombre_declares'), maximum=40)
@@ -52,3 +53,19 @@ def rangs_gains(gains):
         rangs[gain] = rang
         rang += effectifs[gain]
     return {n: rangs[gain] for n, gain in gains.items()}
+
+
+def marge_relative_archive(champs):
+    """Calcul dérivé uniquement de deux champs attestés dans la capture pré-départ."""
+    marge, gains = champs.get('marge_plafond_gains_eur'), champs.get('gains_euros')
+    if (type(marge) in (float, int) and type(gains) in (float, int)
+            and 0 < marge < float('inf') and 0 <= gains < float('inf')):
+        return marge / (marge + gains)
+    return None
+
+
+def bonus_direct(marge_relative):
+    """Bonus modeste sur 5 points, nul au-delà de 5 % et sans plafond fiable."""
+    if marge_relative is None or not 0 < marge_relative <= 0.05:
+        return 0.0
+    return round(0.15 * (1 - marge_relative / 0.05), 4)
