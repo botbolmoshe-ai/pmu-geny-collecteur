@@ -1,0 +1,473 @@
+{
+  "date": "2026-12-31",
+  "course": "R1C2",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "handicapPoids",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NOBLE LOVE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 111000,
+        "gainsVictoires": 0,
+        "gainsPlace": 111000,
+        "gainsAnneeEnCours": 111000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NOBEL DE BUSSET",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 120000,
+        "gainsVictoires": 0,
+        "gainsPlace": 120000,
+        "gainsAnneeEnCours": 120000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NAVARO DU CAPRE",
+      "deferre": "PROTEGE_ANTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 128000,
+        "gainsVictoires": 0,
+        "gainsPlace": 128000,
+        "gainsAnneeEnCours": 128000,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-29T11:16:59.616576+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NOBLE LOVE-ROSE LOVE-FELICIANO",
+      "driver_jockey": "O. PLACIER",
+      "entraineur": "M. ABRIVARD",
+      "proprietaire": "D. HOLZAPFEL",
+      "musique_pmu": "Da7a4aDa8a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 1110.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+          "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+        }
+      },
+      "nom": "NOBLE LOVE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+        "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NOBEL DE BUSSET-GLORIA DE TILLARD-ROYAL DREAM",
+      "driver_jockey": "W. DERSOIR-HABIB",
+      "entraineur": "B. ROBIN",
+      "proprietaire": "B. ROBIN",
+      "musique_pmu": "4a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 1200.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+          "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+        }
+      },
+      "nom": "NOBEL DE BUSSET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+        "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NAVARO DU CAPRE-HISTOIRE MAGIQUE-MAGNIFICENT RODNEY",
+      "driver_jockey": "L. CASTEL",
+      "entraineur": "Lorenzo ZOLLO",
+      "proprietaire": "Lorenzo ZOLLO",
+      "ferrure": "PA",
+      "musique_pmu": "Da9a4a6a9a9aDaDa",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 1280.0,
+      "nom": "NAVARO DU CAPRE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+        "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+          "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NEW MAN DU CHENE-ROYALE DU CHENE-FEELING CASH",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "J. LE MER",
+      "proprietaire": "Mme Y. GUEDJ",
+      "ferrure": "PA",
+      "musique_pmu": "Dm3mDa",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 2100.0,
+      "nom": "NEW MAN DU CHENE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+        "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+          "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NEVE LEMAN-URGANDE LEMAN-FIRELLO",
+      "driver_jockey": "Mlle A. POULAIN",
+      "entraineur": "H. COMBOT",
+      "proprietaire": "H. COMBOT",
+      "ferrure": "PA",
+      "musique_pmu": "6m3aDm7aDa8a7aDaDmDm",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 3440.0,
+      "nom": "NEVE LEMAN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+        "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+          "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NIKE DE JANEIRO-FEE DE JANEIRO-IDEAL LIGNERIES",
+      "driver_jockey": "A. ANGOT",
+      "entraineur": "B. ANGOT",
+      "proprietaire": "Ecurie A & B ANGOT",
+      "ferrure": "P4",
+      "musique_pmu": "8a6a6a5a5a3a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 3755.0,
+      "nom": "NIKE DE JANEIRO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+        "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+          "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NOBLE SALICE-ELVERA-ALTO DE VIETTE",
+      "driver_jockey": "A. ANDRE",
+      "entraineur": "F. GHEKIERE",
+      "proprietaire": "Bvba ALVARINHO",
+      "musique_pmu": "1a2a3aDa",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 4100.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+          "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+        }
+      },
+      "nom": "NOBLE SALICE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+        "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NUEVO D'ARELINE-FARAH DU BELLAY-FELICIANO",
+      "driver_jockey": "V. HERARD",
+      "entraineur": "M. MONACO",
+      "proprietaire": "Mme P. DEHAUMONT",
+      "musique_pmu": "7a5a7a0a9a8aDa5aDm1a",
+      "sexe": "Mâle",
+      "age_ans": 3,
+      "gains_euros": 7040.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+          "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+        }
+      },
+      "nom": "NUEVO D'ARELINE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+        "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NOMEO-CORAMES-LOVE YOU",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "M. MOTTIER",
+      "proprietaire": "Ecurie D.M. MOTTIER",
+      "ferrure": "P4",
+      "musique_pmu": "1a3a7aDa",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 7230.0,
+      "nom": "NOMEO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+        "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+          "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NARCOS DE MELLERAY-ELITE DE MELLERAY-BRIAC DARK",
+      "driver_jockey": "A. GENDROT",
+      "entraineur": "D. LEFAUCHEUX",
+      "proprietaire": "Mme M.O. VALLEE",
+      "musique_pmu": "5m6m2mDmDm5mDa",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 7640.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+          "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+        }
+      },
+      "nom": "NARCOS DE MELLERAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+        "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NYDAM DE FELLIERE-CARENA DE FELLIERE-FAIRPLAY D'URZY",
+      "driver_jockey": "G. LENAIN",
+      "entraineur": "C. FERRE",
+      "proprietaire": "C. FERRE",
+      "ferrure": "P4",
+      "musique_pmu": "2mDmDm0a2m3m",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 9935.0,
+      "nom": "NYDAM DE FELLIERE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+        "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+          "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NAOS DE CHOC-VASTORIA-CAPTAIN SPARROW",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "M. IZZO",
+      "proprietaire": "Rugiero TOTARO",
+      "musique_pmu": "8a0a1aDa3a6a5a4a(25)7a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 10525.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+          "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+        }
+      },
+      "nom": "NAOS DE CHOC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+        "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "NIGHTWISH TOR-DIVINE ACTION JOB-DIABLE DE VAUVERT",
+      "driver_jockey": "GUILLAUME MARTIN",
+      "entraineur": "C. FERRE",
+      "proprietaire": "J.M. FERRE",
+      "ferrure": "P4",
+      "musique_pmu": "6m7a7a8a6a8a6a1a2a4a",
+      "sexe": "Hongre",
+      "age_ans": 3,
+      "gains_euros": 11645.0,
+      "nom": "NIGHTWISH TOR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+        "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C2/participants",
+          "capture_utc": "2026-12-29T11:16:59.616576+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

@@ -1,0 +1,515 @@
+{
+  "date": "2026-12-31",
+  "course": "R1C6",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "TOSCANA SOUTHWIND",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 15112100,
+        "gainsVictoires": 1395000,
+        "gainsPlace": 2425000,
+        "gainsAnneeEnCours": 3820000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "JESTA BUISSONAY",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 18611000,
+        "gainsVictoires": 8595000,
+        "gainsPlace": 10016000,
+        "gainsAnneeEnCours": 1200000,
+        "gainsAnneePrecedente": 4980000
+      }
+    },
+    {
+      "nom": "DADA DEL RONCO",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 20164800,
+        "gainsVictoires": 6345000,
+        "gainsPlace": 8600000,
+        "gainsAnneeEnCours": 3052000,
+        "gainsAnneePrecedente": 8675000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-29T11:17:24.285986+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "TOSCANA SOUTHWIND-COCO CHIP-BOLD EAGLE",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "H.E. BONDO",
+      "proprietaire": "Jorgen Jensen TRAVSPORT HB (SWE)",
+      "musique_pmu": "DaDa6a3a7a3a0aDa7a1a",
+      "sexe": "Femelle",
+      "age_ans": 8,
+      "gains_euros": 151121.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "nom": "TOSCANA SOUTHWIND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "JESTA BUISSONAY-DANICA BUISSONAY-REAL DE LOU",
+      "driver_jockey": "G. GELORMINI",
+      "entraineur": "S. ROGER",
+      "proprietaire": "N. LOLIC",
+      "ferrure": "D4",
+      "musique_pmu": "8a0a0a0a0a7m4m4mDaDm",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 186110.0,
+      "nom": "JESTA BUISSONAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "DADA DEL RONCO-PAULA DEL RONCO-LORENZ DEL RONCO",
+      "driver_jockey": "F. NIVARD",
+      "entraineur": "H.E. BONDO",
+      "proprietaire": "Scuderia MUNACONE (ITY)",
+      "ferrure": "D4",
+      "musique_pmu": "7a4a5a7a3a2a4a0a8a8a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 201648.0,
+      "nom": "DADA DEL RONCO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "KASSYA-BLUE ISLAND-READY CASH",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "D. LOCQUENEUX",
+      "proprietaire": "Ecurie des CHARMES",
+      "ferrure": "D4",
+      "musique_pmu": "6a2a3a5a1a2a5a1aDa5a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 211770.0,
+      "nom": "KASSYA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "KEY LADY-MAFLYMEDE-PRODIGIOUS",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "L. BAUDRON",
+      "proprietaire": "Ecurie Louis BAUDRON",
+      "ferrure": "D4",
+      "musique_pmu": "2a0a5a3a2a0aDa6a2a0a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 222630.0,
+      "nom": "KEY LADY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "JAFLOSA GIRL-SAPHIRA DE FAEL-JAG DE BELLOUET",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "Y. DREUX",
+      "proprietaire": "Y. DREUX",
+      "ferrure": "D4",
+      "musique_pmu": "1a4a0a4a0a9aDaDa1a(25)",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 234065.0,
+      "nom": "JAFLOSA GIRL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "CORAL COGER-HANNAH COGER-KEN WARKENTIN",
+      "driver_jockey": "Mlle M. NORBERG",
+      "entraineur": "Mlle M. NORBERG",
+      "proprietaire": "Ola ASEBO (SWE)",
+      "ferrure": "DA",
+      "musique_pmu": "7a6a3a4a5a5a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 234374.0,
+      "nom": "CORAL COGER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "KOUFRA IRIS'EYES-BEAUTY DE JAMAC-UN CHARME FOU",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "J.M. CHAINEUX",
+      "proprietaire": "D. FLAMME",
+      "ferrure": "D4",
+      "musique_pmu": "7a6a5a3a2aDa1a0a(25)1a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 234445.0,
+      "nom": "KOUFRA IRIS'EYES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "JUST A LADY (DEN)-GLOBAL LADY-S.J.'S PHOTO",
+      "driver_jockey": "CL. DUVALDESTIN",
+      "entraineur": "TH. DUVALDESTIN",
+      "proprietaire": "Rikard AANONSEN (NOR)",
+      "ferrure": "D4",
+      "musique_pmu": "1a2aDm3a0a8a(25)Da1m1a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 236875.0,
+      "nom": "JUST A LADY (DEN)",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NILLA LANE-CADDIE GIRL-READY CASH",
+      "driver_jockey": "J. UNTERSTEINER",
+      "entraineur": "J. UNTERSTEINER",
+      "proprietaire": "Stall HBK - EASY (SWE)",
+      "ferrure": "DP",
+      "musique_pmu": "1a1a1a1a6a2a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 238036.0,
+      "nom": "NILLA LANE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "IENA D'ORGERES-MOOREA D'ORGERES-VILLAGE MYSTIC",
+      "driver_jockey": "CEDRIC TERRY",
+      "entraineur": "F. TERRY",
+      "proprietaire": "David ARNAUD",
+      "ferrure": "P4",
+      "musique_pmu": "0aDa0a5a4a9a(25)4a2a2a",
+      "sexe": "Femelle",
+      "age_ans": 8,
+      "gains_euros": 241065.0,
+      "nom": "IENA D'ORGERES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "ESPERIA FONT-ELENOR BOKO (SWE)-FACE TIME BOURBON",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "A. GOCCIADORO",
+      "proprietaire": "L. CECCHI (ITY)",
+      "ferrure": "DA",
+      "musique_pmu": "1a3a4a5a6aDa",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 244283.0,
+      "nom": "ESPERIA FONT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "JOIE DE LA COTE-URANIE DES ELFES-CASH AND GO",
+      "driver_jockey": "F. LAGADEUC",
+      "entraineur": "S. GUARATO",
+      "proprietaire": "J. FERTE",
+      "ferrure": "D4",
+      "musique_pmu": "9a4m0a4a5m2a3a6a5a8a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 253950.0,
+      "nom": "JOIE DE LA COTE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "KOUREAS D'ELA-ONDINE D'URZY-URIEL SPEED",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "M. SASSIER",
+      "proprietaire": "E. PIERRE",
+      "ferrure": "D4",
+      "musique_pmu": "3a4a7a1a1a1a1a2a1a1a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 254755.0,
+      "nom": "KOUREAS D'ELA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "IDOLE DE MEAT-TAHITA DE JAG-ALDO DES CHAMPS",
+      "driver_jockey": "F. GUINHUT",
+      "entraineur": "F. GUINHUT",
+      "proprietaire": "F. GUINHUT",
+      "ferrure": "D4",
+      "musique_pmu": "0a8a8a0a6a4aDa7a3a9a",
+      "sexe": "Femelle",
+      "age_ans": 8,
+      "gains_euros": 254890.0,
+      "nom": "IDOLE DE MEAT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+        "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026/R1/C6/participants",
+          "capture_utc": "2026-12-29T11:17:24.285986+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
