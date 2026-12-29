@@ -146001,7 +146001,7 @@
       "nombre_performances": 21,
       "nombre_annonce_geny": 21,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2851287",
         "nom": "MUTINE DE L'ITON",
@@ -146021,7 +146021,7 @@
       "course_url": "https://www.geny.com/course/1703756/partants-pronostics",
       "derniere_verification_utc": "2026-12-09T07:46:17.190440+00:00",
       "prochaine_verification_utc": "2026-12-10T07:46:17.190440+00:00",
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "erreur": "PermissionError: ACCES_REFUSE_403",
       "sync_details": {
         "Historique chevaux": {
           "controle": {
@@ -146050,19 +146050,19 @@
       "couverture_derniere_sortie_pmu": "",
       "lecture_incidents_v2": true,
       "dernier_echec_collecte": {
-        "utc": "2026-12-28T22:39:54.158393+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
+        "utc": "2026-12-29T18:07:10.613611+00:00",
+        "statut": "ACCES_REFUSE_403",
         "motifs": [
-          "NB_COURSES_DIFFERENT:22/23"
+          "ACCES_REFUSE_403"
         ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 23,
-        "nombre_extrait": 22,
-        "diagnostic": "resultats/incremental/2851287/1798497593369450925/resultat.json",
-        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "erreur": "ACCES_REFUSE_403",
+        "identite_verifiee": false,
+        "nombre_annonce_geny": null,
+        "nombre_extrait": null,
+        "diagnostic": "resultats/incremental/2851287/1798567627991746005/resultat.json",
         "course_url_essayee": "https://www.geny.com/course/1703756/partants-pronostics"
-      }
+      },
+      "prochain_essai_utc": "2026-12-29T18:37:10.613611+00:00"
     },
     "2851298": {
       "nom": "LICKING CELESTE",
@@ -303338,7 +303338,7 @@
     }
   },
   "passage_utc": "2026-12-29T18:05:52.492610+00:00",
-  "maj_utc": "2026-12-29T18:07:03.765194+00:00",
+  "maj_utc": "2026-12-29T18:07:10.846675+00:00",
   "bilan": {
     "chevaux_suivis": 7190,
     "tentatives_collecte": 1,
@@ -303841,7 +303841,7 @@
   "sync_kpi_utc": "2026-12-29T17:42:08.954557+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-29T18:05:52.492610+00:00",
-    "controle_utc": "2026-12-29T18:07:03.765194+00:00",
+    "controle_utc": "2026-12-29T18:07:10.846675+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -303849,19 +303849,20 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 1,
+    "requetes_http_geny": 3,
     "requetes_geny_par_ressource": {
-      "document": 1
+      "document": 2,
+      "script": 1
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 52.93,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 1.59,
-    "refus_sans_validation": 10,
+    "duree_acces_geny_secondes": 4.21,
+    "refus_sans_validation": 11,
     "carrieres_validees_par_heure_cycle": 0.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
-      "403": 0,
+      "403": 1,
       "429": 0
     },
     "reponses_http_refusees_geny": {
@@ -303869,7 +303870,7 @@
       "429": 0
     },
     "chevaux_differes_sans_lien_geny": 0,
-    "prochain_acces_geny_utc": null,
+    "prochain_acces_geny_utc": "2026-12-29T18:27:10.613254+00:00",
     "statut_acquisition": "AVEC_REJETS",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
     "statut_publication": "EN_ATTENTE"
@@ -304270,5 +304271,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "prochain_acces_geny_utc": "2026-12-29T18:27:10.613254+00:00"
 }
