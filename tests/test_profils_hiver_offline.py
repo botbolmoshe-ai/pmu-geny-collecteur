@@ -73,6 +73,7 @@ class ProfilsHiverTests(unittest.TestCase):
         self.assertEqual(changements[0][2][0], 'Performeur Régulier')
         self.assertEqual(changements[1][2], [10, '21/12/2026'])
         self.assertEqual(changements[2][2][:6], [10, 10, 3, .3, 3, .3])
+        self.assertIn('1 sortie(s) officielle(s) PMU complémentaire(s)', changements[2][2][-1])
         for i, col, champs in changements:
             valeurs[i-1][col:col+len(champs)] = champs
         self.assertEqual(planifier(valeurs, {}, anciens + [sortie], {'2026-12-21_R1C1'}, NOW), [])

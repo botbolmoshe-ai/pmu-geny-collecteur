@@ -83,6 +83,12 @@ def compteurs(historique, observation, row):
         sorties.append({**s, 'date': d.isoformat()})
     niveau = {'Complet': 2, 'Complet avec réserve': 1, 'Partiel': 0}.get(row[16] if len(row) > 16 else '', 0)
     palmares = palmares_documente(sorties, jour, niveau)
+    complement = [s for s in sorties if s.get('cle_sortie_pmu')
+                  and s.get('statut_verification') in STATUTS_PMU_CONFIRMES]
+    if complement:
+        nb_pmu = palmares_documente(complement, jour, niveau)[0]
+        note = f'{nb_pmu} sortie(s) officielle(s) PMU complémentaire(s)'
+        palmares = (*palmares[:-1], ' · '.join(filter(None, (palmares[-1], note))))
     try:
         # L'ancienne base reste en place si la projection est moins complète.
         avant = max(int(row[17] or 0), int(row[21] or 0))
