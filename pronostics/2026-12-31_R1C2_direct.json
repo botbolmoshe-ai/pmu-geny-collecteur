@@ -3,9 +3,9 @@
   "course": "R1C2",
   "depart": "2026-12-31T12:48:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-29T15:46:29.391176+00:00",
-  "avis_observes_utc": "2026-12-29T15:46:29.588896+00:00",
-  "version_moteur": "direct-v34-secours-pmu",
+  "donnees_observees_utc": "2026-12-29T18:06:03.678523+00:00",
+  "avis_observes_utc": "2026-12-29T18:06:03.964722+00:00",
+  "version_moteur": "direct-v35-engagement-gains",
   "non_partants_confirmes": [],
   "statut": "PARTIEL",
   "observations": 6,
@@ -25,6 +25,13 @@
           "PMU"
         ],
         "ajustement": 0.05
+      },
+      "engagement_gains": {
+        "marge_plafond_gains_eur": 3565.0,
+        "marge_plafond_gains_relative": 0.26407407407407407,
+        "effectif_partants_releve": 13,
+        "rang_gains_lot": 3,
+        "bonus_direct": 0.0
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.75,
@@ -73,6 +80,13 @@
         "soutien_editorial": [],
         "ajustement": 0.0
       },
+      "engagement_gains": {
+        "marge_plafond_gains_eur": 6460.0,
+        "marge_plafond_gains_relative": 0.4785185185185185,
+        "effectif_partants_releve": 13,
+        "rang_gains_lot": 6,
+        "bonus_direct": 0.0
+      },
       "source_forme": "GENY_CONTEXTUEL_SEUL",
       "forme_pmu_direct": null,
       "forme_geny_direct": 1.9108,
@@ -101,6 +115,13 @@
         ],
         "ajustement": 0.05
       },
+      "engagement_gains": {
+        "marge_plafond_gains_eur": 11400.0,
+        "marge_plafond_gains_relative": 0.8444444444444444,
+        "effectif_partants_releve": 13,
+        "rang_gains_lot": 10,
+        "bonus_direct": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.1702,
       "forme_geny_direct": 1.6366,
@@ -127,6 +148,13 @@
         "soutien_editorial": [],
         "ajustement": 0.0
       },
+      "engagement_gains": {
+        "marge_plafond_gains_eur": 5860.0,
+        "marge_plafond_gains_relative": 0.43407407407407406,
+        "effectif_partants_releve": 13,
+        "rang_gains_lot": 4,
+        "bonus_direct": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 0.9632,
       "forme_geny_direct": 1.5642,
@@ -151,6 +179,13 @@
         "soutien_editorial": [],
         "ajustement": 0.0
       },
+      "engagement_gains": {
+        "marge_plafond_gains_eur": 10060.0,
+        "marge_plafond_gains_relative": 0.7451851851851852,
+        "effectif_partants_releve": 13,
+        "rang_gains_lot": 9,
+        "bonus_direct": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 0.0,
       "forme_geny_direct": 1.0741,
@@ -174,6 +209,13 @@
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
+      },
+      "engagement_gains": {
+        "marge_plafond_gains_eur": 1855.0,
+        "marge_plafond_gains_relative": 0.1374074074074074,
+        "effectif_partants_releve": 13,
+        "rang_gains_lot": 1,
+        "bonus_direct": 0.0
       },
       "source_forme": "PMU_MUSIQUE_SEULE",
       "forme_pmu_direct": 0.0,
@@ -205,6 +247,13 @@
         ],
         "ajustement": 0.05
       },
+      "engagement_gains": {
+        "marge_plafond_gains_eur": 3565.0,
+        "marge_plafond_gains_relative": 0.26407407407407407,
+        "effectif_partants_releve": 13,
+        "rang_gains_lot": 3,
+        "bonus_direct": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.75,
       "forme_geny_direct": 1.9988,
@@ -252,6 +301,13 @@
         "soutien_editorial": [],
         "ajustement": 0.0
       },
+      "engagement_gains": {
+        "marge_plafond_gains_eur": 6460.0,
+        "marge_plafond_gains_relative": 0.4785185185185185,
+        "effectif_partants_releve": 13,
+        "rang_gains_lot": 6,
+        "bonus_direct": 0.0
+      },
       "source_forme": "GENY_CONTEXTUEL_SEUL",
       "forme_pmu_direct": null,
       "forme_geny_direct": 1.9108,
@@ -280,6 +336,13 @@
         ],
         "ajustement": 0.05
       },
+      "engagement_gains": {
+        "marge_plafond_gains_eur": 11400.0,
+        "marge_plafond_gains_relative": 0.8444444444444444,
+        "effectif_partants_releve": 13,
+        "rang_gains_lot": 10,
+        "bonus_direct": 0.0
+      },
       "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.1702,
       "forme_geny_direct": 1.6366,
@@ -294,7 +357,7 @@
       "identifiant_historique": "2903818"
     }
   ],
-  "note": "Direct heuristique: musique PMU et historiques Geny anterieurs ponderes par discipline, distance, hippodrome, ferrure documentee et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Scores non calibres; facteurs manquants explicites.",
+  "note": "Direct heuristique: musique PMU et historiques Geny anterieurs ponderes par discipline, distance, hippodrome, ferrure documentee et anciennete. Ajustement borne par les avis PMU, Geny et ZEturf. Bonus borne engagement aux gains si plafond atteste. Scores non calibres; facteurs manquants explicites.",
   "version_profils": "trot-attele-v4",
   "profils_partants": {
     "1": {
@@ -309,12 +372,12 @@
       "gains_carriere_euros": 1110.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-29T15:46:29.391176+00:00",
+      "calcule_sur_releve_utc": "2026-12-29T18:06:03.678523+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-29T15:46:31.118351+00:00"
+      "calcul_utc": "2026-12-29T18:06:05.143525+00:00"
     },
     "2": {
       "nom": "NOBEL DE BUSSET",
@@ -328,12 +391,12 @@
       "gains_carriere_euros": 1200.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-29T15:46:29.391176+00:00",
+      "calcule_sur_releve_utc": "2026-12-29T18:06:03.678523+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-29T15:46:31.118351+00:00"
+      "calcul_utc": "2026-12-29T18:06:05.143525+00:00"
     },
     "3": {
       "nom": "NAVARO DU CAPRE",
@@ -347,12 +410,12 @@
       "gains_carriere_euros": 1280.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-29T15:46:29.391176+00:00",
+      "calcule_sur_releve_utc": "2026-12-29T18:06:03.678523+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-29T15:46:31.118351+00:00"
+      "calcul_utc": "2026-12-29T18:06:05.143525+00:00"
     },
     "4": {
       "nom": "NEW MAN DU CHENE",
@@ -366,12 +429,12 @@
       "gains_carriere_euros": 2100.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-29T15:46:29.391176+00:00",
+      "calcule_sur_releve_utc": "2026-12-29T18:06:03.678523+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-29T15:46:31.118351+00:00"
+      "calcul_utc": "2026-12-29T18:06:05.143525+00:00"
     },
     "5": {
       "nom": "NEVE LEMAN",
@@ -385,12 +448,12 @@
       "gains_carriere_euros": 3440.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-29T15:46:29.391176+00:00",
+      "calcule_sur_releve_utc": "2026-12-29T18:06:03.678523+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-29T15:46:31.118351+00:00"
+      "calcul_utc": "2026-12-29T18:06:05.143525+00:00"
     },
     "6": {
       "nom": "NIKE DE JANEIRO",
@@ -404,12 +467,12 @@
       "gains_carriere_euros": 3755.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-29T15:46:29.391176+00:00",
+      "calcule_sur_releve_utc": "2026-12-29T18:06:03.678523+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-29T15:46:31.118351+00:00"
+      "calcul_utc": "2026-12-29T18:06:05.143525+00:00"
     },
     "7": {
       "nom": "NOBLE SALICE",
@@ -423,12 +486,12 @@
       "gains_carriere_euros": 4100.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-29T15:46:29.391176+00:00",
+      "calcule_sur_releve_utc": "2026-12-29T18:06:03.678523+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-29T15:46:31.118351+00:00"
+      "calcul_utc": "2026-12-29T18:06:05.143525+00:00"
     },
     "8": {
       "nom": "NUEVO D'ARELINE",
@@ -442,12 +505,12 @@
       "gains_carriere_euros": 7040.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-29T15:46:29.391176+00:00",
+      "calcule_sur_releve_utc": "2026-12-29T18:06:03.678523+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-29T15:46:31.118351+00:00"
+      "calcul_utc": "2026-12-29T18:06:05.143525+00:00"
     },
     "9": {
       "nom": "NOMEO",
@@ -461,12 +524,12 @@
       "gains_carriere_euros": 7230.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-29T15:46:29.391176+00:00",
+      "calcule_sur_releve_utc": "2026-12-29T18:06:03.678523+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-29T15:46:31.118351+00:00"
+      "calcul_utc": "2026-12-29T18:06:05.143525+00:00"
     },
     "10": {
       "nom": "NARCOS DE MELLERAY",
@@ -480,12 +543,12 @@
       "gains_carriere_euros": 7640.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-29T15:46:29.391176+00:00",
+      "calcule_sur_releve_utc": "2026-12-29T18:06:03.678523+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-29T15:46:31.118351+00:00"
+      "calcul_utc": "2026-12-29T18:06:05.143525+00:00"
     },
     "11": {
       "nom": "NYDAM DE FELLIERE",
@@ -499,12 +562,12 @@
       "gains_carriere_euros": 9935.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-29T15:46:29.391176+00:00",
+      "calcule_sur_releve_utc": "2026-12-29T18:06:03.678523+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-29T15:46:31.118351+00:00"
+      "calcul_utc": "2026-12-29T18:06:05.143525+00:00"
     },
     "12": {
       "nom": "NAOS DE CHOC",
@@ -518,12 +581,12 @@
       "gains_carriere_euros": 10525.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-29T15:46:29.391176+00:00",
+      "calcule_sur_releve_utc": "2026-12-29T18:06:03.678523+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-29T15:46:31.118351+00:00"
+      "calcul_utc": "2026-12-29T18:06:05.143525+00:00"
     },
     "13": {
       "nom": "NIGHTWISH TOR",
@@ -537,12 +600,12 @@
       "gains_carriere_euros": 11645.0,
       "age_ans": 3,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-29T15:46:29.391176+00:00",
+      "calcule_sur_releve_utc": "2026-12-29T18:06:03.678523+00:00",
       "sorties_verifiees": 0,
       "sorties_observees": 0,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-29T15:46:31.118351+00:00"
+      "calcul_utc": "2026-12-29T18:06:05.143525+00:00"
     }
   },
   "couverture_sources": {
@@ -557,6 +620,6 @@
     "sans_score": 7,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-29T15:46:31.118351+00:00",
+  "calcul_utc": "2026-12-29T18:06:05.143525+00:00",
   "premier_calcul_utc": "2026-12-29T11:17:01.291817+00:00"
 }
