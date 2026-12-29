@@ -42,7 +42,6 @@ PALETTE = {
     'Candidat Crack': ('#123b72', '#75eee1', '◆'),
     'Performeur Régulier': ('#14532d', '#dcfce7', '●'),
     'Performeur régulier': ('#14532d', '#dcfce7', '●'),
-    'Possible Gagnant': ('#854d0e', '#fef3c7', '▲'),
 }
 
 st.set_page_config(page_title="TROT Analytics", page_icon="📊", layout="wide", initial_sidebar_state="collapsed")

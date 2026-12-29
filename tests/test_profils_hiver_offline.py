@@ -39,9 +39,11 @@ class ProfilsHiverTests(unittest.TestCase):
         self.assertEqual(classer('12345', serie([1]*3+[9]*7, discipline='Monté'), [], NOW)[0],
                          'Évalué · aucun profil confirmé')
 
-    def test_possible_gagnant_strict_et_taille_documentee(self):
-        self.assertEqual(classer('12345', serie([2]*7+[9]*3, discipline='Monté'), [], NOW)[0],
-                         'Possible Gagnant')
+    def test_taux_carriere_ne_qualifie_pas_un_gagnant_permanent(self):
+        profil, indices = classer('12345', serie([2]*7+[9]*3, discipline='Monté'), [], NOW)
+        self.assertEqual(profil, 'Évalué · aucun profil confirmé')
+        self.assertIn('7/10 podiums', indices)
+        self.assertNotIn('Possible Gagnant', indices)
         self.assertEqual(classer('12345', serie([1]*2, discipline='Monté'), [], NOW)[0], 'Données insuffisantes')
         self.assertEqual(classer('12345', serie([2]*13+[9]*7, discipline='Monté'), [], NOW)[0],
                          'Évalué · aucun profil confirmé')
@@ -50,22 +52,34 @@ class ProfilsHiverTests(unittest.TestCase):
     def test_actualisation_ciblee_apres_arrivee(self):
         from pmu_geny.sync_profils_hiver import planifier
 
+        from pmu_geny.referentiel_chevaux import ENTETES
+        from pmu_geny.sorties_pmu import ATTENTE
         valeurs = [[] for _ in range(6)] + [
-            ['ID Geny', 'Cheval', 'Nature du cheval', 'Profil · Indices', 'Profil · Relevé Paris', 'ID PMU'],
-            ['12345', 'Étoile', '', '', '', 'PMU1'],
+            list(ENTETES),
+            ['12345', 'Étoile', '', '', '', 'PMU1'] + [''] * 10 +
+            ['Complet', 9, '09/12/2026', '', '', 9, 9, 3, 3/9, 3, 3/9, ''],
             ['23456', 'Autre', '', '', '', 'PMU2'],
         ]
         anciens = [dict(x, identifiant_cheval='12345') for x in serie([1]*3 + [9]*6)]
         sortie = dict(date_course_historique='2026-12-21', hippodrome='Vincennes',
                       discipline='Attelé', distance_m=2700, classement=4, cheval='ETOILE',
                       identifiant_cheval='12345', cle_sortie_pmu='PMU|2026-12-21_R1C1|PMU1',
-                      id_cheval_pmu='PMU1', sortie_pmu_verifiee_utc='2026-12-21T18:00:00Z')
+                      id_cheval_pmu='PMU1', sortie_pmu_verifiee_utc='2026-12-21T18:00:00Z',
+                      statut_verification=ATTENTE)
         self.assertEqual(compte_sorties(anciens + [sortie], '2026-12-21')[0], 9)
         self.assertEqual(compte_sorties(anciens + [sortie], '2026-12-21', observation=NOW)[0], 10)
         changements = planifier(valeurs, {}, anciens + [sortie], {'2026-12-21_R1C1'}, NOW)
-        self.assertEqual([(i, c[0]) for i, c in changements], [(8, 'Performeur Régulier')])
-        valeurs[7][2:5] = changements[0][1]
+        self.assertEqual([(i, col) for i, col, c in changements], [(8, 2), (8, 17), (8, 21)])
+        self.assertEqual(changements[0][2][0], 'Performeur Régulier')
+        self.assertEqual(changements[1][2], [10, '21/12/2026'])
+        self.assertEqual(changements[2][2][:6], [10, 10, 3, .3, 3, .3])
+        self.assertIn('1 sortie(s) officielle(s) PMU complémentaire(s)', changements[2][2][-1])
+        for i, col, champs in changements:
+            valeurs[i-1][col:col+len(champs)] = champs
         self.assertEqual(planifier(valeurs, {}, anciens + [sortie], {'2026-12-21_R1C1'}, NOW), [])
+        # Une projection amputée ne réduit pas un palmarès déjà publié.
+        self.assertFalse(any(col in (17, 21) for _, col, _ in
+            planifier(valeurs, {}, anciens[:3] + [sortie], {'2026-12-21_R1C1'}, NOW)))
         valeurs[7][5] = 'AUTRE'
         self.assertEqual(planifier(valeurs, {}, anciens + [sortie], {'2026-12-21_R1C1'}, NOW), [])
 

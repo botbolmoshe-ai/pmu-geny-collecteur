@@ -253,8 +253,7 @@ def classer(ident, historique, preuves, observation):
         indices.append(f'Attelé · {w} victoire(s), {q} podium(s) / {m} sorties sur 12 mois')
     if n and p * 100 > 65 * n:
         if n >= MIN_SORTIES:
-            profil = profil or 'Possible Gagnant'
-            indices.append(f'Possible Gagnant · {p}/{n} podiums ({100*p/n:.1f} %) · {v} victoire(s)')
+            indices.append(f'Palmarès carrière · {p}/{n} podiums ({100*p/n:.1f} %) · {v} victoire(s)')
         else:
             indices.append(f'Taux >65 % à confirmer · {p}/{n} podiums · moins de {MIN_SORTIES} sorties')
     if connus < n:

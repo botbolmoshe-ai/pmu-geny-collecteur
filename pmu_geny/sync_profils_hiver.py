@@ -1,16 +1,19 @@
-"""Actualisation du profil des seuls partants après résultat officiel relu."""
+"""Actualisation des profils et compteurs des seuls partants après résultat officiel relu."""
 from collections import Counter, defaultdict
+from datetime import date
 from urllib.parse import quote
 
 from .liaison_chevaux_v22 import nom_normalise
 from .profils_hiver import classer, preuves_pmu
-from .referentiel_chevaux import ONGLET, date_paris
+from .referentiel_chevaux import ONGLET, ENTETES, date_paris, palmares_documente
+from .echeances_production import PARIS, instant
+from .selection_metier_v20_4 import normaliser_hippodrome, normaliser
+from .sorties_pmu import STATUTS_PMU_CONFIRMES, CONFIRME
 
 
 def planifier(valeurs, preuves, historique, engagements, observation):
     """Calculer uniquement pour les identités dont la sortie PMU a été publiée."""
-    if len(valeurs) < 7 or valeurs[6][:6] != [
-            'ID Geny', 'Cheval', 'Nature du cheval', 'Profil · Indices', 'Profil · Relevé Paris', 'ID PMU']:
+    if len(valeurs) < 7 or tuple(valeurs[6][:len(ENTETES)]) != ENTETES:
         return []
     cible = defaultdict(set)
     courses_identifiees = defaultdict(list)
@@ -41,8 +44,60 @@ def planifier(valeurs, preuves, historique, engagements, observation):
             preuve.extend(preuves.get(('PMU', id_pmu, nom), ()))
         nature, indices = classer(ident, courses_identifiees[ident], preuve, observation)
         if row[2:4] != [nature, indices]:
-            changements.append((index, [nature, indices, date_paris(observation)]))
+            changements.append((index, 2, [nature, indices, date_paris(observation)]))
+        donnees = compteurs(courses_identifiees[ident], observation, row)
+        if donnees:
+            derniers, palmares = donnees
+            if row[17:19] != derniers:
+                changements.append((index, 17, derniers))
+            avant = (row[21:28] + [''] * 7)[:7]
+            if avant != [v if v is not None else '' for v in palmares]:
+                changements.append((index, 21, list(palmares)))
     return changements
+
+
+def compteurs(historique, observation, row):
+    """Réutiliser la projection de carrière ; ne compter que les sorties attestées.
+
+    Conserver une carrière déjà plus complète si le lot projeté est incomplet.
+    Les réserves de la carrière restent distinctes du nombre de résultats connus.
+    """
+    jour = observation.astimezone(PARIS).date()
+    sorties = []
+    for s in historique:
+        try:
+            d = date.fromisoformat(s.get('date_course_historique') or '')
+        except ValueError:
+            continue
+        if d > jour or not normaliser_hippodrome(s.get('hippodrome')):
+            continue
+        if normaliser(s.get('classement')) in {'np', 'n p', 'non partant', 'non partante', 'forfait'}:
+            continue
+        if s.get('cle_sortie_pmu'):
+            stamp = instant(s.get('sortie_pmu_verifiee_utc'))
+            if (not stamp or stamp > observation or s.get('motif_verification_sortie')
+                    or s.get('statut_verification') not in STATUTS_PMU_CONFIRMES | {CONFIRME}):
+                continue
+        elif d == jour:
+            continue
+        sorties.append({**s, 'date': d.isoformat()})
+    niveau = {'Complet': 2, 'Complet avec réserve': 1, 'Partiel': 0}.get(row[16] if len(row) > 16 else '', 0)
+    palmares = palmares_documente(sorties, jour, niveau)
+    complement = [s for s in sorties if s.get('cle_sortie_pmu')
+                  and s.get('statut_verification') in STATUTS_PMU_CONFIRMES]
+    if complement:
+        nb_pmu = palmares_documente(complement, jour, niveau)[0]
+        note = f'{nb_pmu} sortie(s) officielle(s) PMU complémentaire(s)'
+        palmares = (*palmares[:-1], ' · '.join(filter(None, (palmares[-1], note))))
+    try:
+        # L'ancienne base reste en place si la projection est moins complète.
+        avant = max(int(row[17] or 0), int(row[21] or 0))
+    except (ValueError, TypeError, IndexError):
+        return None
+    if not sorties or palmares[0] < avant:
+        return None
+    derniere = max(date.fromisoformat(s['date']) for s in sorties)
+    return [palmares[0], derniere.strftime('%d/%m/%Y')], palmares
 
 
 def actualiser(engine, historique, engagements, observation):
@@ -52,20 +107,25 @@ def actualiser(engine, historique, engagements, observation):
     table = engine.metadata().get(ONGLET)
     if not table:
         return 0
-    plage = quote(f"'{ONGLET}'!A:F", safe='')
-    r = engine.session.get(f'{engine.base}/values/{plage}', timeout=25)
+    plage = quote(f"'{ONGLET}'!A:AB", safe='')
+    r = engine.session.get(f'{engine.base}/values/{plage}', params={'valueRenderOption': 'UNFORMATTED_VALUE'}, timeout=25)
     engine.check(r)
     lignes = planifier(r.json().get('values', []), preuves_pmu(engine.cache, observation),
                        historique, engagements, observation)
     if not lignes:
         return 0
+    def cellule(x):
+        if x is None or x == '':
+            return {}
+        return {'userEnteredValue': {'numberValue' if type(x) in (int, float) else 'stringValue': x}}
+
     requetes = [
         {'updateCells': {
-            'start': {'sheetId': table['sheetId'], 'rowIndex': i - 1, 'columnIndex': 2},
-            'rows': [{'values': [{'userEnteredValue': {'stringValue': x}} for x in valeurs]}],
+            'start': {'sheetId': table['sheetId'], 'rowIndex': i - 1, 'columnIndex': col},
+            'rows': [{'values': [cellule(x) for x in valeurs]}],
             'fields': 'userEnteredValue',
         }}
-        for i, valeurs in lignes
+        for i, col, valeurs in lignes
     ]
     engine.check(engine.session.post(engine.base + ':batchUpdate', json={'requests': requetes}, timeout=45))
-    return len(lignes)
+    return len({i for i, _, _ in lignes})
