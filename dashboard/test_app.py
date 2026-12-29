@@ -84,6 +84,26 @@ class AppTests(unittest.TestCase):
         self.api.spreadsheets().get().execute.return_value={'sheets':[{'properties':{'title':'Historique qualité'}}] if history else []}
         self.api.spreadsheets().values().batchGet().execute.return_value={'valueRanges':data}
 
+    def test_simulation_campaign_visible_across_dates(self):
+        self.source(history=False)
+        from dashboard_nicegui.simulation_view import LABELS
+        payload = self.api.spreadsheets().values().batchGet().execute.return_value
+        row = {'Clé course (technique)': '2026-12-28|BORDEAUX|R2C8',
+               'Date': '2026-12-28', 'Hippodrome': 'BORDEAUX', 'Course R/C': 'R2C8',
+               'TOP3 direct · Chevaux': '1,7,11', 'TOP3 ML · Chevaux': '11,10,6',
+               LABELS['sim_numero']: 11, LABELS['sim_cheval']: 'CHEVAL TEST',
+               LABELS['sim_type']: 'PLACE', LABELS['sim_mise']: 5,
+               LABELS['sim_statut']: 'GAGNE', LABELS['sim_net']: 0.5}
+        payload['valueRanges'][1] = {'values': [list(row), list(row.values())]}
+        self.app.session_state.authenticated = True
+        self.app.run()
+        self.app.radio[0].set_value('Résultats').run()
+        self.assertEqual(len(self.app.exception), 0)
+        frame = self.app.dataframe[0].value
+        self.assertEqual(list(frame['Cheval']), ['11 · CHEVAL TEST'])
+        self.assertEqual(list(frame['Critère (Top 3 enregistrés)']), ['Commun · Direct 3 / ML 1'])
+        self.assertEqual(list(frame['Net (€)']), [0.5])
+
     def test_comparatif_et_referentiel_sont_visibles_sans_recalcul(self):
         self.source(history=False)
         self.app.session_state.authenticated = True
