@@ -16,6 +16,7 @@ from nicegui import app, ui
 from simulation_view import CAMPAIGN_FIELDS, FIELDS as SIM_FIELDS, campaign_rows, summary as simulation_summary
 from performance import METHODS, evaluate, metrics, common, winner_metrics
 from history_view import render_history
+from model_comparison import MODELS, COLORS, LABELS, comparison_index, predictions, enrich_performance
 from registry_views import (
     REF, TANDEM, COMPARE, VIEWS, FIELDS, PROFILES, DETAIL, coverage_comments,
     parse_view, filter_view, profiles_in,
@@ -355,10 +356,27 @@ async def index():
                 with ui.element('div').classes('pmu-grid'):
                     for m in methods:
                         with ui.card():
-                            ui.label('TOP 3 '+m).classes('font-bold')
+                            ui.label('TOP 3 '+LABELS.get(m,m)).classes('font-bold')
                             picks = top(g,m)
                             ui.label(' · '.join(str(r.get('N°')) for r in picks) or 'Indisponible').classes('text-xl')
                             ui.label(' / '.join(str(r.get('Cheval','')) for r in picks)).classes('text-sm')
+                try:
+                    alternatives = predictions(g, comparison_index(await registry_view(COMPARE, force)))
+                except Exception:
+                    alternatives = {}
+                ui.label('Autres modèles ML · prévisions H−2 figées').classes('text-sm font-bold')
+                with ui.element('div').classes('pmu-grid'):
+                    for model in MODELS:
+                        with ui.card():
+                            ui.label('TOP 3 '+LABELS[model]).classes('font-bold').style(f'color:{COLORS[model]}')
+                            pick = alternatives.get(model)
+                            if pick:
+                                ui.label(' · '.join(map(str, pick['numbers']))).classes('text-xl')
+                                ui.label(' / '.join(pick['names'])).classes('text-sm')
+                                if not pick['prospective']:
+                                    ui.label('Hors mesure prospective').classes('text-xs text-grey')
+                            else:
+                                ui.label('Non publié ou non vérifiable').classes('text-sm text-grey')
                 chevaux = {str(r['Cheval']): f"{r.get('N°', '')} · {r['Cheval']}"
                            for r in g if r.get('Cheval')}
                 if chevaux:
@@ -409,7 +427,7 @@ async def index():
             elif state['page'] == 'Performance':
                 end = datetime.fromisoformat(state['day']).date()
                 start = end - timedelta(days=int(state['perf_days'])-1)
-                ui.label(f'Période : {start:%d/%m/%Y} – {end:%d/%m/%Y} · Trot attelé P1/P2').classes('font-bold')
+                ui.label(f'Période : {start:%d/%m/%Y} – {end:%d/%m/%Y} · Trot du périmètre').classes('font-bold')
                 ui.label('Résultats officiels et sélections pré-départ conservées. Les cotes peuvent provenir d’un relevé plus proche du départ que le jalon Direct/ML.').classes('text-sm text-grey')
                 async def perf_change(field, e):
                     state[field] = e.value
@@ -420,19 +438,27 @@ async def index():
                     ui.select(all_hips, value=state['perf_hip'], label='Hippodrome performance', on_change=lambda e: perf_change('perf_hip', e)).classes('pmu-select')
                     ui.select(['Tous','H-3','H-2'], value=state['perf_jalon'], label='Jalon Direct/ML', on_change=lambda e: perf_change('perf_jalon', e)).classes('pmu-select')
                     ui.select(['Commun disponible','Commun 3 méthodes','Individuel'], value=state['perf_scope'], label='Comparaison', on_change=lambda e: perf_change('perf_scope', e)).classes('pmu-select')
-                eligible = evaluate(data[TABS[1]], rows, start.isoformat(), end.isoformat(), state['perf_hip'], state['perf_jalon'])
-                available = [m for m in METHODS if any(m in r for r in eligible)]
+                eligible = evaluate(data[TABS[1]], rows, start.isoformat(), end.isoformat(), state['perf_hip'], state['perf_jalon'],
+                                    disciplines=('TROT_ATTELE', 'TROT_MONTE'))
+                try:
+                    eligible = enrich_performance(eligible, rows, data[TABS[1]],
+                                                   comparison_index(await registry_view(COMPARE, force)))
+                except Exception:
+                    ui.label('Comparatif ML indisponible ; méthodes historiques conservées.').classes('text-sm text-orange-800')
+                all_methods = (*METHODS, *MODELS)
+                available = [m for m in all_methods if any(m in r for r in eligible)]
                 scope = state['perf_scope']
                 compared = list(METHODS) if scope == 'Commun 3 méthodes' else available
                 sample = common(eligible, compared) if compared and scope != 'Individuel' else eligible
                 ui.label(f'{len(eligible)} courses évaluées · {len(sample)} dans le périmètre affiché · {", ".join(compared) or "aucun modèle disponible"}').classes('text-sm')
-                colors = {'Cotes':'#64748b','Direct':'#2563eb','ML':'#059669'}
+                colors = COLORS
+                displayed = list(METHODS) if scope == 'Commun 3 méthodes' else list(all_methods)
                 with ui.element('div').classes('pmu-grid'):
-                    for m in METHODS:
+                    for m in displayed:
                         k = metrics(sample,m)
                         total = metrics(eligible,m)['n']
                         with ui.card():
-                            ui.label('TOP3 '+m).classes('font-bold').style(f'color:{colors[m]}')
+                            ui.label('TOP3 '+LABELS.get(m,m)).classes('font-bold').style(f'color:{colors[m]}')
                             ui.label(f"{k['mean']:.2f} / 3" if k['n'] else 'N/D').classes('text-2xl font-bold')
                             ui.label(f"{k['n']} courses · {total} disponibles").classes('text-xs')
                             if k['n']:
@@ -444,25 +470,25 @@ async def index():
                                 ui.label(f'Vainqueur dans le TOP3 · {top3}/{n} ({top3/n:.1%})').classes('text-sm')
                 dates = sorted({r['date'] for r in sample})
                 series = []
-                for m in METHODS:
+                for m in displayed:
                     if not any(m in r for r in sample):
                         continue
                     values = []
                     for d in dates:
                         k = metrics([r for r in sample if r['date']<=d],m)
                         values.append(round(k['mean'],3) if k['n'] else None)
-                    series.append({'name':m,'type':'line','data':values,'connectNulls':False,'itemStyle':{'color':colors[m]}})
+                    series.append({'name':LABELS.get(m,m),'type':'line','data':values,'connectNulls':False,'itemStyle':{'color':colors[m]}})
                 if series:
                     ui.label('Évolution cumulée — chevaux retrouvés par course').classes('text-lg font-bold')
-                    ui.echart({'tooltip':{'trigger':'axis'},'legend':{'bottom':0},'grid':{'left':45,'right':20,'bottom':70},'xAxis':{'type':'category','data':dates},'yAxis':{'type':'value','min':0,'max':3},'series':series}).classes('w-full h-72')
+                    ui.echart({'tooltip':{'trigger':'axis'},'legend':{'bottom':0,'type':'scroll'},'grid':{'left':45,'right':20,'bottom':70},'xAxis':{'type':'category','data':dates},'yAxis':{'type':'value','min':0,'max':3},'series':series}).classes('w-full h-72')
                     ui.label('Répartition des scores par modèle').classes('text-lg font-bold')
-                    ui.echart({'tooltip':{'trigger':'axis'},'legend':{'bottom':0},'grid':{'left':50,'right':20,'bottom':55},'xAxis':{'type':'category','data':['0/3','1/3','2/3','3/3']},'yAxis':{'type':'value','name':'Courses'},'series':[{'name':m,'type':'bar','data':metrics(sample,m)['distribution'],'itemStyle':{'color':colors[m]}} for m in METHODS if metrics(sample,m)['n']]}).classes('w-full h-64')
+                    ui.echart({'tooltip':{'trigger':'axis'},'legend':{'bottom':0,'type':'scroll'},'grid':{'left':50,'right':20,'bottom':55},'xAxis':{'type':'category','data':['0/3','1/3','2/3','3/3']},'yAxis':{'type':'value','name':'Courses'},'series':[{'name':LABELS.get(m,m),'type':'bar','data':metrics(sample,m)['distribution'],'itemStyle':{'color':colors[m]}} for m in displayed if metrics(sample,m)['n']]}).classes('w-full h-64')
                 if scope == 'Individuel':
                     ui.label('Attention : échantillons différents, classement des modèles non comparable.').classes('text-amber-800')
                 elif 'Cotes' in compared:
                     ui.label('Comparaison sur les mêmes courses, mais pas nécessairement au même instant de capture des cotes.').classes('text-amber-800')
                 ui.label('Détail par course').classes('text-lg font-bold')
-                table([{**r, **{m:r.get(m,'N/D') for m in METHODS}} for r in reversed(sample)], ['date','hip','course','jalon','arrivee',*METHODS])
+                table([{**r, **{m:r.get(m,'N/D') for m in displayed}} for r in reversed(sample)], ['date','hip','course','jalon','arrivee',*displayed])
             elif state['page'] == 'Cracks & potentiels':
                 table([r for g in groups.values() for r in g if any(p in PROFILES for p in profiles_in(r.get('Profil du cheval')))],['Course R/C','Hippodrome','N°','Cheval','Profil du cheval','Profil · Indices'])
             else:

@@ -104,6 +104,25 @@ class AppTests(unittest.TestCase):
         self.assertEqual(list(frame['Critère (Top 3 enregistrés)']), ['Commun · Direct 3 / ML 1'])
         self.assertEqual(list(frame['Net (€)']), [0.5])
 
+    def test_forecast_cards_show_each_published_ml(self):
+        self.source(history=False)
+        self.app.session_state.authenticated = True
+        self.app.run()
+        record = {'Date': self.today.isoformat(), 'Course': 'R1C1', 'Prix': 'PRIX TEST',
+                  'Départ (Paris)': '12:00:00', 'Photo H−2': '10:00:00',
+                  'ML Gradient Boosting': '2 – 3 – 1', 'ML LightGBM': '3 – 1 – 2',
+                  'ML Plackett-Luce': '1 – 3 – 2', 'Calcul LightGBM (Paris)': '10:05:00',
+                  'Calcul Plackett-Luce (Paris)': '10:06:00', 'Statut': 'mesure prospective',
+                  'Statut Plackett-Luce': 'mesure prospective'}
+        self.api.spreadsheets().values().get().execute.return_value = {
+            'values': [list(record), list(record.values())]}
+        self.app.radio[0].set_value('Courses').run()
+        self.assertFalse(self.app.exception)
+        markdown = ' '.join(x.value for x in self.app.markdown)
+        for expected in ('TOP3 ML actif (logistique)', 'TOP3 ML Gradient Boosting : 2 — 3 — 1',
+                         'TOP3 ML LightGBM : 3 — 1 — 2', 'TOP3 ML Plackett-Luce : 1 — 3 — 2'):
+            self.assertIn(expected, markdown)
+
     def test_comparatif_et_referentiel_sont_visibles_sans_recalcul(self):
         self.source(history=False)
         self.app.session_state.authenticated = True
