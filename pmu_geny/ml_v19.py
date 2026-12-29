@@ -56,8 +56,11 @@ OPTIONAL_FEATURES = (*FERRURE_RESEARCH, *CHRONO_RESEARCH, 'tandem_podium_lisse',
 PREVIOUS_ACTIVE_FEATURES = (*FEATURES, *OPTIONAL_FEATURES, *SIGNAUX_PROFILS,
                    'sorties_geny_comparables_120j', 'ferrures_historiques_comparees')
 ACTIVE_FEATURES_AVANT_AVIS = (*PREVIOUS_ACTIVE_FEATURES, *VALORISATION)
-ACTIVE_FEATURES = (*ACTIVE_FEATURES_AVANT_AVIS, *AVIS_MODELE, *PALMARES_FIELDS)
+ACTIVE_FEATURES_AVANT_ENGAGEMENT = (*ACTIVE_FEATURES_AVANT_AVIS, *AVIS_MODELE, *PALMARES_FIELDS)
+ENGAGEMENT_ACTIF = ('marge_plafond_gains_relative',)
+ACTIVE_FEATURES = (*ACTIVE_FEATURES_AVANT_ENGAGEMENT, *ENGAGEMENT_ACTIF)
 GROUPES_INTERPRETATION_ML = {**GROUPES_AVIS_ML, **PALMARES_RESEARCH,
+    'Engagement aux gains': ENGAGEMENT_ACTIF,
     'Tandem cheval-driver': ('tandem_courses', 'tandem_podium_lisse',
                              'duo_sorties', 'duo_victoires_pct', 'duo_podiums_pct')}
 
@@ -567,6 +570,14 @@ def dataset(cache, now=None, *, with_trainer_evidence=False):
                     if s.get('features_schema') in SCHEMAS_CAPTURES_PMU else
                     {k: row['features'][k] for k in ('pmu_score_direct', 'distance_m', 'age_ans', 'gains_euros',
                      'sexe_male', 'sexe_femelle', 'sexe_hongre') if k in row['features']}})
+    # Exploiter les marges déjà attestées sans modifier les archives.
+    from .engagement_ml import marge_relative_archive
+    for exemple in examples:
+        champs = exemple['features']
+        if 'marge_plafond_gains_relative' not in champs:
+            marge = marge_relative_archive(champs)
+            if marge is not None:
+                champs['marge_plafond_gains_relative'] = marge
     return examples,course_count
 
 
@@ -825,10 +836,10 @@ def predict_pmu(cache,course,raw,now=None,clock=None,*,prepared=None,anticipatio
     schema, fields = signature
     added = fields[len(FEATURES):]
     supported = (schema == MODEL_SCHEMA and fields[:len(FEATURES)] == FEATURES
-                 and len(set(added)) == len(added) and set(added) <= set((*OPTIONAL_FEATURES, *VALORISATION, *PALMARES_FIELDS, *AVIS_MODELE, *TANDEM_CARRIERE))) or (
+                 and len(set(added)) == len(added) and set(added) <= set((*OPTIONAL_FEATURES, *VALORISATION, *PALMARES_FIELDS, *AVIS_MODELE, *TANDEM_CARRIERE, *ENGAGEMENT_ACTIF))) or (
         signature == ('pmu-podium-v33', LEGACY_FEATURES)) or (
         experimental and schema == ACTIVE_MODEL_SCHEMA
-        and fields in (PREVIOUS_ACTIVE_FEATURES, ACTIVE_FEATURES_AVANT_AVIS, ACTIVE_FEATURES))
+        and fields in (PREVIOUS_ACTIVE_FEATURES, ACTIVE_FEATURES_AVANT_AVIS, ACTIVE_FEATURES_AVANT_ENGAGEMENT, ACTIVE_FEATURES))
     if not supported:
         return 'MODELE_SCHEMA_OBSOLETE_REENTRAINEMENT_REQUIS'
     if experimental:
