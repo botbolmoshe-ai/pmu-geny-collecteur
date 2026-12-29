@@ -83,8 +83,34 @@ def zeturf_non_visitees(cache, courses, debut):
     return [c for c in courses if not visitee(c)] if any(map(visitee, courses)) else []
 
 
+def geny_rotation_partielle(cache, courses, debut, now):
+    """Repérer les courses avec des partants encore sans tentative attestée."""
+    if not (instant(debut) and instant(debut) < now):
+        return []
+    state = lire(cache / ETAT)
+    if state.get('jour') != courses[0]['date']:
+        return []
+    essais = state.get('essais', {})
+    non_visitees = []
+    visite_attestee = False
+    for course in courses:
+        engagement = f"{course['date']}_{course['code']}"
+        partants = lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {})
+        a_visiter = False
+        for numero, partant in partants.items():
+            if partant.get('statut_np') != 'PARTANT':
+                continue
+            essai = essais.get(f'{engagement}_{numero}', {})
+            releve = instant(essai.get('releve_utc'))
+            visite_attestee |= bool(releve and instant(debut) <= releve <= now)
+            a_visiter |= not bool(essai)
+        if a_visiter:
+            non_visitees.append({**course, 'continuation_geny': True})
+    return non_visitees if visite_attestee else []
+
+
 def preparation_jour(cache, source, now):
-    """Un passage par phase, sauf reprise des courses ZEturf non visitées."""
+    """Reprendre les rotations incomplètes sur les créneaux existants."""
     phase, courses = fenetre_avis(cache, now)
     if not courses:
         return None, [], {}
@@ -94,9 +120,12 @@ def preparation_jour(cache, source, now):
     if source_en_pause(cache, source, now):
         return None, [], {}
     if phase in passages:
-        if source != 'zeturf':
-            return None, [], {}
-        courses = zeturf_non_visitees(cache, courses, passages[phase])
+        if source == 'geny':
+            if f'{phase}_reprise' in passages:
+                return None, [], {}
+            courses = geny_rotation_partielle(cache, courses, passages[phase], now)
+        else:
+            courses = zeturf_non_visitees(cache, courses, passages[phase])
         if not courses:
             return None, [], {}
     manquants = [c for c in courses if profil_preparation_disponible(cache, jour, c, now)
@@ -339,6 +368,8 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
             # Sans les compter, les premières courses monopolisent chaque reprise.
             if individuel_only and precedent:
                 lus[engagement] += 1
+            if c.get('continuation_geny') and precedent:
+                continue
             if (not reprise_j1 and precedent.get('termine')) or (instant(precedent.get('reprise')) or now) > now:
                 ecarts['termine' if precedent.get('termine') else 'reprise_differee'] += 1
                 if individuel_only and precedent.get('termine'):
@@ -464,7 +495,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
             ajoute = avis_geny.enregistrer(cache, engagement, numero, p, valeurs, url, fin, structure=structure)
         connus[key].update(champ for champ, texte in (valeurs or {}).items() if texte)
         essais[key] = dict(termine=all(champ in connus[key] for champ in avis_geny.COLONNES),
-                           reprise=(fin + timedelta(hours=1)).isoformat())
+                           reprise=(fin + timedelta(hours=1)).isoformat(), releve_utc=fin.isoformat())
         sauver(path, state)
         verdict = ('ENGAGEMENT_NON_CONFIRMÉ' if valeurs is None else
                    'AVIS_LU' if valeurs else 'AUCUN_AVIS_DANS_LA_SOURCE')
@@ -552,6 +583,8 @@ def main():
     else:
         receipt = PASSAGES_JOUR[source]
         passages.setdefault(phase, maintenant.isoformat())
+        if source == 'geny' and courses[0].get('continuation_geny'):
+            passages[f'{phase}_reprise'] = maintenant.isoformat()
         sauver(cache / receipt, {'date_cible': courses[0]['date'], 'passages': passages})
         chemins = (*chemins, receipt)
         print('AVIS_PHASE_JOUR', source, phase, len(courses), flush=True)
