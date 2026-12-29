@@ -1,10 +1,10 @@
 {
   "date": "2026-12-29",
   "course": "R1C2",
-  "calcul_utc": "2026-12-28T18:46:25.406259+00:00",
+  "calcul_utc": "2026-12-29T08:55:54.713591+00:00",
   "depart": "2026-12-29T14:30:00+01:00",
-  "donnees_observees_utc": "2026-12-28T18:46:17.879437+00:00",
-  "avis_observes_utc": "2026-12-28T18:46:17.902169+00:00",
+  "donnees_observees_utc": "2026-12-29T08:55:39.191717+00:00",
+  "avis_observes_utc": "2026-12-29T08:55:49.235071+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -173,13 +173,13 @@
     "confrontations_gagnees_pct": 0,
     "avis_pmu_editorial_top3": 16,
     "avis_pmu_score_texte": 7,
-    "avis_geny_favori": 6,
-    "avis_geny_opposant": 6,
-    "avis_geny_outsider": 6,
-    "avis_geny_delaisse": 6,
-    "avis_geny_aptitude_parcours": 2,
-    "avis_geny_risque_faute": 2,
-    "avis_geny_preparation": 2,
+    "avis_geny_favori": 7,
+    "avis_geny_opposant": 7,
+    "avis_geny_outsider": 7,
+    "avis_geny_delaisse": 7,
+    "avis_geny_aptitude_parcours": 3,
+    "avis_geny_risque_faute": 3,
+    "avis_geny_preparation": 3,
     "zeturf_commentaire_parcours": 0,
     "zeturf_commentaire_faute": 0,
     "zeturf_commentaire_engagement": 0,
@@ -203,7 +203,7 @@
       }
     },
     "Geny": {
-      "partants_renseignes": 6,
+      "partants_renseignes": 7,
       "observations_apprentissage": {
         "avis_geny_favori": 1168,
         "avis_geny_opposant": 1168,
@@ -255,7 +255,7 @@
   "entrees_modele": [
     {
       "numero": 1,
-      "cheval_id": "",
+      "cheval_id": "2912503",
       "nom": "OBILABAMA",
       "qualite_criteres": {
         "ferrure_courante": "QUALIFIE",
@@ -272,7 +272,7 @@
       },
       "historique_ok": false,
       "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": null,
       "historique_extrait_utc": null,
       "intervenants_pmu": {
@@ -354,7 +354,7 @@
     },
     {
       "numero": 2,
-      "cheval_id": "",
+      "cheval_id": "2912504",
       "nom": "OLYMPE DU GUELIER",
       "qualite_criteres": {
         "ferrure_courante": "QUALIFIE",
@@ -371,7 +371,7 @@
       },
       "historique_ok": false,
       "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": null,
       "historique_extrait_utc": null,
       "intervenants_pmu": {
@@ -466,7 +466,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2908624-oliverie-d-agadir",
       "historique_extrait_utc": "2026-12-27T16:13:26.251115+00:00",
       "intervenants_pmu": {
@@ -703,7 +703,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2910617-omaha-de-safran",
       "historique_extrait_utc": "2026-12-26T12:10:42.266884+00:00",
       "intervenants_pmu": {
@@ -828,7 +828,7 @@
         "parcours_podiums_pct": 0.0,
         "chrono_record_sec_km": 79.2,
         "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 20,
+        "chrono_record_age_jours": 21,
         "chrono_parcours_recent_sec_km": 79.2,
         "chrono_parcours_recent_nb_sorties": 1,
         "age_relatif_lot": 0.0
@@ -854,7 +854,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2908813-opale-de-l-avre",
       "historique_extrait_utc": "2026-12-08T09:12:34.175633+00:00",
       "intervenants_pmu": {
@@ -964,7 +964,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2898895-oasienne",
       "historique_extrait_utc": "2026-12-27T16:12:35.800391+00:00",
       "intervenants_pmu": {
@@ -1367,6 +1367,13 @@
         "rang_gains_lot": 7,
         "avis_pmu_editorial_top3": 0,
         "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "age_relatif_lot": 0.0
       }
     },
@@ -1390,7 +1397,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2898903-oslo-de-beylev",
       "historique_extrait_utc": "2026-12-08T09:10:40.051326+00:00",
       "intervenants_pmu": {
@@ -1494,7 +1501,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2908809-ocala",
       "historique_extrait_utc": "2026-12-07T07:59:41.987912+00:00",
       "intervenants_pmu": {
@@ -1586,7 +1593,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2908814-oppida",
       "historique_extrait_utc": "2026-12-08T09:13:02.726453+00:00",
       "intervenants_pmu": {
@@ -1690,7 +1697,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2910616-offensive-line",
       "historique_extrait_utc": "2026-12-26T12:10:17.772230+00:00",
       "intervenants_pmu": {
@@ -1816,7 +1823,7 @@
         "parcours_podiums_pct": 0.0,
         "chrono_record_sec_km": 78.6,
         "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 20,
+        "chrono_record_age_jours": 21,
         "chrono_parcours_recent_sec_km": 78.6,
         "chrono_parcours_recent_nb_sorties": 1,
         "age_relatif_lot": 0.0
@@ -1843,7 +1850,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2904175-olyanna",
       "historique_extrait_utc": "2026-12-27T16:13:01.217330+00:00",
       "intervenants_pmu": {
@@ -1951,7 +1958,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2900158-ornika-de-morgane",
       "historique_extrait_utc": "2026-12-08T09:11:08.823019+00:00",
       "intervenants_pmu": {
@@ -2096,20 +2103,20 @@
     {
       "numero": 1,
       "nom": "OBILABAMA",
-      "cheval_id": "",
+      "cheval_id": "2912503",
       "score_non_calibre": 0.497
+    },
+    {
+      "numero": 10,
+      "nom": "OPHELISSIMA",
+      "cheval_id": "2899350",
+      "score_non_calibre": 0.34389
     },
     {
       "numero": 15,
       "nom": "OLYANNA",
       "cheval_id": "2904175",
       "score_non_calibre": 0.33499
-    },
-    {
-      "numero": 10,
-      "nom": "OPHELISSIMA",
-      "cheval_id": "2899350",
-      "score_non_calibre": 0.25779
     },
     {
       "numero": 11,
@@ -2162,7 +2169,7 @@
     {
       "numero": 2,
       "nom": "OLYMPE DU GUELIER",
-      "cheval_id": "",
+      "cheval_id": "2912504",
       "score_non_calibre": 0.124
     }
   ],
