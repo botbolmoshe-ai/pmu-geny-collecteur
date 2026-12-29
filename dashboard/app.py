@@ -7,7 +7,7 @@ _repository_root = str(Path(__file__).resolve().parents[1])
 if _repository_root not in sys.path:
     sys.path.append(_repository_root)
 
-from dashboard_nicegui.simulation_view import FIELDS as SIM_FIELDS, summary as simulation_summary
+from dashboard_nicegui.simulation_view import FIELDS as SIM_FIELDS, campaign_rows, summary as simulation_summary
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -506,6 +506,13 @@ elif page=="Résultats":
     c.metric("ROI cumulé", f"{sim['roi']:.1f} %" if sim['roi'] is not None else "N/D")
     d.metric("Réussite", f"{sim['success']:.1f} %" if sim['success'] is not None else "N/D")
     st.caption(f"Campagne complète : {sim['n']} sélections, {sim['pending']} en attente. Cote gagnant indicative ; rapport e-PMU définitif pour le calcul.")
+    st.caption("Toute la campagne, indépendamment du filtre de date et d’hippodrome. Aucun pari réel.")
+    sim_rows = campaign_rows(results)
+    if sim_rows:
+        st.dataframe(pd.DataFrame(sim_rows), hide_index=True, use_container_width=True)
+    else:
+        st.info("Aucune simulation publiée.")
+    st.subheader("Résultats de la journée sélectionnée")
     table=[]
     for r in day_results:
         direct_score = result_matching(r, "direct", now)

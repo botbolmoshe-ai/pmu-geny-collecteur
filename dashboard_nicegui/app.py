@@ -13,7 +13,7 @@ from pathlib import Path
 from google.oauth2.service_account import Credentials
 from google.auth.transport.requests import AuthorizedSession
 from nicegui import app, ui
-from simulation_view import FIELDS as SIM_FIELDS, summary as simulation_summary
+from simulation_view import CAMPAIGN_FIELDS, FIELDS as SIM_FIELDS, campaign_rows, summary as simulation_summary
 from performance import METHODS, evaluate, metrics, common, winner_metrics
 from history_view import render_history
 from registry_views import (
@@ -401,6 +401,10 @@ async def index():
                             ui.label(title).classes('text-sm')
                             ui.label(value).classes('text-xl font-bold')
                 ui.label(f"Campagne complète : {sim['n']} sélections, {sim['pending']} en attente. Cote gagnant indicative ; rapport e-PMU définitif pour le calcul.").classes('text-sm text-grey')
+                ui.label('Toute la campagne, indépendamment du filtre de date et d’hippodrome. Aucun pari réel.').classes('text-sm text-grey')
+                table([{k: v if v is not None else '' for k, v in r.items()}
+                       for r in campaign_rows(data[TABS[1]])], CAMPAIGN_FIELDS)
+                ui.label('Résultats de la journée sélectionnée').classes('text-lg font-bold')
                 table(selected,['Course R/C','Hippodrome','Arrivée · N° officiels','TOP3 direct · Chevaux','TOP3 ML · Chevaux','Évaluation · Conclusion', *SIM_FIELDS])
             elif state['page'] == 'Performance':
                 end = datetime.fromisoformat(state['day']).date()
