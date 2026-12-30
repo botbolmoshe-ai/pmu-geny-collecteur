@@ -305096,7 +305096,7 @@
     },
     "2683782": {
       "nom": "IMPARTIAL",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "3",
       "engagement": "2027-01-01_R1C8",
       "vu_utc": "2026-12-30T13:05:55.930078+00:00",
@@ -305104,7 +305104,7 @@
       "id_pmu": "IMPARTIAL-QUI SAURA-VANISHING POINT",
       "verification_periodique": true,
       "id": "2683782",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2683782",
         "nom": "Impartial",
@@ -305115,28 +305115,25 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2018,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "premier_depart_reunion_utc": "2027-01-01T11:13:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-30T12:35:33.959467+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:88/90"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 90,
-        "nombre_extrait": 88,
-        "diagnostic": "resultats/incremental/2683782/1798634132552291604/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "7a8533f9aac4bf7acdf2e1a924ba519315c3520a0a6aab6fe99dbdbaea6c4bec",
-          "capture_utc": "2026-12-30T12:35:33.806228+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-30T13:20:36.367019+00:00",
+      "derniere_verification_utc": "2026-12-30T13:20:36.367019+00:00",
+      "prochaine_verification_utc": "2026-12-31T13:20:36.367019+00:00",
+      "nombre_performances": 88,
+      "nombre_annonce_geny": 90,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-30T12:35:33.806228+00:00",
+        "empreinte": "7a8533f9aac4bf7acdf2e1a924ba519315c3520a0a6aab6fe99dbdbaea6c4bec",
+        "ecart": 2,
+        "origine": "COLLECTE_INCREMENTALE_PRODUCTION"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-08-01",
+      "format_structure_geny": true
     },
     "2688477": {
       "nom": "INVICTUS DE NILREM",
@@ -305234,14 +305231,14 @@
     }
   },
   "passage_utc": "2026-12-30T13:05:55.930078+00:00",
-  "maj_utc": "2026-12-30T13:20:31.844094+00:00",
+  "maj_utc": "2026-12-30T13:20:36.535841+00:00",
   "bilan": {
     "chevaux_suivis": 7226,
     "tentatives_collecte": 17,
-    "captures_validees": 9,
+    "captures_validees": 10,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 5,
-    "collectes_rejetees": 8,
+    "collectes_rejetees": 7,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5332
   },
@@ -306045,24 +306042,24 @@
   "sync_kpi_utc": "2026-12-30T12:43:58.181879+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-30T13:05:55.930078+00:00",
-    "controle_utc": "2026-12-30T13:20:31.844094+00:00",
+    "controle_utc": "2026-12-30T13:20:36.535841+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 9,
+    "carrieres_completes_distinctes": 10,
     "premiere_carriere_validee_secondes": 467.84,
     "captures_incompletes_rejetees": 5,
-    "captures_avec_reserve": 9,
+    "captures_avec_reserve": 10,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 17,
+    "requetes_http_geny": 18,
     "requetes_geny_par_ressource": {
-      "document": 17
+      "document": 18
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 648.28,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 15.99,
+    "duree_acces_geny_secondes": 16.87,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 36.99,
+    "carrieres_validees_par_heure_cycle": 40.88,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -306091,7 +306088,7 @@
     "synchronisations_en_attente": 3,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-30T13:20:11.719765+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-30T13:20:36.367019+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
