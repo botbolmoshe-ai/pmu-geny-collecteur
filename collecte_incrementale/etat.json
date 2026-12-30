@@ -303863,7 +303863,26 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2027-01-01T11:13:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-30T12:18:04.545627+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:65/66"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 66,
+        "nombre_extrait": 65,
+        "diagnostic": "resultats/incremental/2705877/1798633083235388366/resultat.json",
+        "preuve_ecart_unitaire": {
+          "empreinte": "ac67aad558bc83a1d43afff5dce9d2a93281a7056ddfdfc618614f5dca63be43",
+          "capture_utc": "2026-12-30T12:18:04.419973+00:00"
+        },
+        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
+      }
     },
     "2849496": {
       "nom": "MONSEIGNEUR MADRIK",
@@ -304467,13 +304486,13 @@
     }
   },
   "passage_utc": "2026-12-30T12:06:07.958308+00:00",
-  "maj_utc": "2026-12-30T12:17:58.818248+00:00",
+  "maj_utc": "2026-12-30T12:18:04.592434+00:00",
   "bilan": {
     "chevaux_suivis": 7230,
     "tentatives_collecte": 10,
     "captures_validees": 3,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 4,
+    "captures_incompletes_rejetees": 5,
     "collectes_rejetees": 7,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5356
@@ -305382,24 +305401,24 @@
   "sync_kpi_utc": "2026-12-30T11:41:34.501648+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-30T12:06:07.958308+00:00",
-    "controle_utc": "2026-12-30T12:17:58.818248+00:00",
+    "controle_utc": "2026-12-30T12:18:04.592434+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 3,
     "premiere_carriere_validee_secondes": 127.16,
-    "captures_incompletes_rejetees": 4,
+    "captures_incompletes_rejetees": 5,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 10,
+    "requetes_http_geny": 11,
     "requetes_geny_par_ressource": {
-      "document": 10
+      "document": 11
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 562.56,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 9.08,
+    "duree_acces_geny_secondes": 10.39,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 15.19,
+    "carrieres_validees_par_heure_cycle": 15.07,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
