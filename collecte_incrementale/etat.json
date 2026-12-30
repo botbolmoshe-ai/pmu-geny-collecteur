@@ -306068,7 +306068,7 @@
     },
     "2662044": {
       "nom": "ISSI TOP",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "5",
       "engagement": "2027-01-02_R1C4",
       "vu_utc": "2026-12-30T17:06:30.021184+00:00",
@@ -306076,7 +306076,7 @@
       "id_pmu": "ISSI TOP-SISSI D'AR-UNIVERS DE PAN",
       "verification_periodique": true,
       "id": "2662044",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2662044",
         "nom": "Issi Top",
@@ -306087,28 +306087,23 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2018,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "premier_depart_reunion_utc": "2027-01-02T12:23:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-30T15:49:37.214463+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:73/74"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 74,
-        "nombre_extrait": 73,
-        "diagnostic": "resultats/incremental/2662044/1798645775979074815/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "2f0035500551183d14192d6d4f56ce2fe7f0af858996a784072dda8fd42d0150",
-          "capture_utc": "2026-12-30T15:49:37.137740+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-30T17:18:20.729547+00:00",
+      "derniere_verification_utc": "2026-12-30T17:18:20.729547+00:00",
+      "prochaine_verification_utc": "2026-12-31T17:18:20.729547+00:00",
+      "nombre_performances": 73,
+      "nombre_annonce_geny": 74,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-30T15:49:37.137740+00:00",
+        "empreinte": "2f0035500551183d14192d6d4f56ce2fe7f0af858996a784072dda8fd42d0150"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-12-07",
+      "format_structure_geny": true
     },
     "2617802": {
       "nom": "HOPE YOU CAN",
@@ -307179,14 +307174,14 @@
     }
   },
   "passage_utc": "2026-12-30T17:06:30.021184+00:00",
-  "maj_utc": "2026-12-30T17:18:15.549799+00:00",
+  "maj_utc": "2026-12-30T17:18:20.916246+00:00",
   "bilan": {
     "chevaux_suivis": 7258,
     "tentatives_collecte": 10,
-    "captures_validees": 1,
+    "captures_validees": 2,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 6,
-    "collectes_rejetees": 9,
+    "collectes_rejetees": 8,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5328
   },
@@ -308230,24 +308225,24 @@
   "sync_kpi_utc": "2026-12-30T16:38:46.234476+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-30T17:06:30.021184+00:00",
-    "controle_utc": "2026-12-30T17:18:15.549799+00:00",
+    "controle_utc": "2026-12-30T17:18:20.916246+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 1,
+    "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 645.55,
     "captures_incompletes_rejetees": 6,
-    "captures_avec_reserve": 1,
+    "captures_avec_reserve": 2,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 10,
+    "requetes_http_geny": 11,
     "requetes_geny_par_ressource": {
-      "document": 10
+      "document": 11
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 581.74,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 11.29,
+    "duree_acces_geny_secondes": 12.55,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 5.1,
+    "carrieres_validees_par_heure_cycle": 10.13,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -308276,7 +308271,7 @@
     "synchronisations_en_attente": 3,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-30T17:17:15.327894+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-30T17:18:20.729547+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
