@@ -303852,7 +303852,7 @@
     },
     "2749077": {
       "nom": "KAISER RIVER",
-      "sync": "SANS_MODIFICATION",
+      "sync": "A_FAIRE",
       "numero": "11",
       "engagement": "2027-01-01_R1C2",
       "vu_utc": "2026-12-30T13:05:55.930078+00:00",
@@ -303860,7 +303860,7 @@
       "id_pmu": "KAISER RIVER-OLGA DE LA GRENNE-BOLD EAGLE",
       "verification_periodique": true,
       "id": "2749077",
-      "collecte": "A_REPRENDRE",
+      "collecte": "COMPLET",
       "geny": {
         "id": "2749077",
         "nom": "Kaiser River",
@@ -303871,28 +303871,23 @@
       "rapprochement_geny": "REPERTOIRE_GENY",
       "annee_naissance_pmu": 2020,
       "recherche_geny_par_nom": false,
-      "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
+      "motif_actualisation": "",
       "premier_depart_reunion_utc": "2027-01-01T11:13:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-      "dernier_echec_collecte": {
-        "utc": "2026-12-30T12:22:28.223277+00:00",
-        "statut": "PARTIEL_HISTORIQUE",
-        "motifs": [
-          "NB_COURSES_DIFFERENT:36/37"
-        ],
-        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
-        "identite_verifiee": true,
-        "nombre_annonce_geny": 37,
-        "nombre_extrait": 36,
-        "diagnostic": "resultats/incremental/2749077/1798633346772038269/resultat.json",
-        "preuve_ecart_unitaire": {
-          "empreinte": "9dd554b97d39a2af25a76bc7de7626ccdca052ae1ba0ccc87e90c270a10ca1f8",
-          "capture_utc": "2026-12-30T12:22:28.144582+00:00"
-        },
-        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
-      }
+      "erreur": "",
+      "historique_complet_au_utc": "2026-12-30T13:18:05.617615+00:00",
+      "derniere_verification_utc": "2026-12-30T13:18:05.617615+00:00",
+      "prochaine_verification_utc": "2026-12-31T13:18:05.617615+00:00",
+      "nombre_performances": 36,
+      "nombre_annonce_geny": 37,
+      "tolerance_ecart_unitaire": {
+        "premiere_capture_utc": "2026-12-30T12:22:28.144582+00:00",
+        "empreinte": "9dd554b97d39a2af25a76bc7de7626ccdca052ae1ba0ccc87e90c270a10ca1f8"
+      },
+      "ferrures_manquantes": 0,
+      "derniere_performance_date": "2026-12-06",
+      "format_structure_geny": true
     },
     "2705549": {
       "nom": "JENJOY MAYBE",
@@ -305258,14 +305253,14 @@
     }
   },
   "passage_utc": "2026-12-30T13:05:55.930078+00:00",
-  "maj_utc": "2026-12-30T13:18:01.014904+00:00",
+  "maj_utc": "2026-12-30T13:18:05.747535+00:00",
   "bilan": {
     "chevaux_suivis": 7226,
     "tentatives_collecte": 11,
-    "captures_validees": 3,
+    "captures_validees": 4,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 5,
-    "collectes_rejetees": 8,
+    "collectes_rejetees": 7,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5332
   },
@@ -306069,24 +306064,24 @@
   "sync_kpi_utc": "2026-12-30T12:43:58.181879+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-30T13:05:55.930078+00:00",
-    "controle_utc": "2026-12-30T13:18:01.014904+00:00",
+    "controle_utc": "2026-12-30T13:18:05.747535+00:00",
     "source": "Geny",
-    "carrieres_completes_distinctes": 3,
+    "carrieres_completes_distinctes": 4,
     "premiere_carriere_validee_secondes": 467.84,
     "captures_incompletes_rejetees": 5,
-    "captures_avec_reserve": 3,
+    "captures_avec_reserve": 4,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 11,
+    "requetes_http_geny": 12,
     "requetes_geny_par_ressource": {
-      "document": 11
+      "document": 12
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 572.51,
-    "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 10.76,
+    "intervalle_inter_chevaux_secondes": 20,
+    "duree_acces_geny_secondes": 11.46,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 14.89,
+    "carrieres_validees_par_heure_cycle": 19.73,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -306115,7 +306110,7 @@
     "synchronisations_en_attente": 3,
     "statut_reconciliation": "OK"
   },
-  "derniere_acquisition_validee_utc": "2026-12-30T13:17:00.854086+00:00",
+  "derniere_acquisition_validee_utc": "2026-12-30T13:18:05.617615+00:00",
   "politique_collecte": "PROCHAINS_DEPARTS_SEULEMENT",
   "dernieres_lectures_avis_courses": {
     "2026-12-06_R11C1": {
