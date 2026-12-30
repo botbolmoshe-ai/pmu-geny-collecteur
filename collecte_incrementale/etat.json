@@ -11992,7 +11992,7 @@
       "motif_actualisation": "PUBLICATION_GENY_EN_ATTENTE",
       "depart_a_venir_utc": "2026-12-31T14:15:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2683459",
       "geny": {
         "id": "2683459",
@@ -12005,7 +12005,7 @@
       "derniere_verification_utc": "2026-12-09T08:11:00.619762+00:00",
       "prochaine_verification_utc": "2026-12-10T08:11:00.619762+00:00",
       "nombre_performances": 64,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-18",
       "sync_details": {
@@ -12040,7 +12040,22 @@
       "hippodrome_avis": "HIPPODROME DE PARIS-VINCENNES",
       "format_structure_geny": false,
       "derniere_course_officielle": "2026-12-10_R1C7",
-      "couverture_derniere_sortie_pmu": ""
+      "couverture_derniere_sortie_pmu": "",
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-30T17:31:15.269003+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:65/66"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 66,
+        "nombre_extrait": 65,
+        "diagnostic": "resultats/incremental/2683459/1798651874154213480/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1703746/partants-pronostics"
+      }
     },
     "2683666": {
       "nom": "INFINITY JET",
@@ -307179,13 +307194,13 @@
     }
   },
   "passage_utc": "2026-12-30T17:06:30.021184+00:00",
-  "maj_utc": "2026-12-30T17:31:10.585869+00:00",
+  "maj_utc": "2026-12-30T17:31:15.301334+00:00",
   "bilan": {
     "chevaux_suivis": 7258,
     "tentatives_collecte": 33,
     "captures_validees": 21,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 9,
+    "captures_incompletes_rejetees": 10,
     "collectes_rejetees": 12,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5328
@@ -308230,24 +308245,24 @@
   "sync_kpi_utc": "2026-12-30T16:38:46.234476+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-30T17:06:30.021184+00:00",
-    "controle_utc": "2026-12-30T17:31:10.585869+00:00",
+    "controle_utc": "2026-12-30T17:31:15.301334+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 21,
     "premiere_carriere_validee_secondes": 645.55,
-    "captures_incompletes_rejetees": 9,
+    "captures_incompletes_rejetees": 10,
     "captures_avec_reserve": 7,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 33,
+    "requetes_http_geny": 34,
     "requetes_geny_par_ressource": {
-      "document": 33
+      "document": 34
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 1068.98,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 30.29,
+    "duree_acces_geny_secondes": 31.4,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 51.06,
+    "carrieres_validees_par_heure_cycle": 50.9,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
