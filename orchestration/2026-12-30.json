@@ -234,10 +234,10 @@
     "PMU_ZERO_COURSE: programme reçu, aucun candidat retenu; voir diagnostics_pmu"
   ],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-30T16:31:32.723748+00:00",
+  "dernier_controle_pmu": "2026-12-30T17:16:08.133697+00:00",
   "diagnostic_pmu": {
     "date": "2026-12-30",
-    "horodatage_utc": "2026-12-30T16:31:32.723748+00:00",
+    "horodatage_utc": "2026-12-30T17:16:08.133697+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 8,
@@ -278,7 +278,6 @@
           "offresInternet",
           "parisEvenement",
           "pays",
-          "prochaineCourse",
           "specialites",
           "statut",
           "timezoneOffset"
@@ -831,18 +830,26 @@
         "date": "2026-12-30",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
         "depart": "2026-12-30T17:25:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_AVEC_PHOTO",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          1,
+          5,
+          6
+        ]
       },
       {
         "code": "R1C8",
         "date": "2026-12-30",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
         "depart": "2026-12-30T18:00:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          11,
+          7,
+          9
+        ]
       },
       {
         "code": "R3C1",
@@ -1278,9 +1285,13 @@
         "date": "2026-12-30",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-30T17:42:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          6,
+          3,
+          8
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 51000,
@@ -1307,7 +1318,7 @@
         "date": "2026-12-30",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-30T18:20:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -1771,13 +1782,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DES EGLANTIERS",
         "depart": "2026-12-30T17:42:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 9,
         "num_reunion": 4,
         "num_course": 7,
         "distance_m": 2850,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          6,
+          3,
+          8
+        ],
         "parametres_pmu": {
           "distance": 2850,
           "discipline": "ATTELE",
@@ -1800,7 +1815,7 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE LA NIEVRE",
         "depart": "2026-12-30T18:20:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 11,
         "num_reunion": 4,
         "num_course": 8,
