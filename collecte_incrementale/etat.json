@@ -305977,7 +305977,22 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2027-01-02T12:23:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-30T15:48:48.371224+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:103/106"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 106,
+        "nombre_extrait": 103,
+        "diagnostic": "resultats/incremental/2617802/1798645727504874693/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS"
+      }
     },
     "2676183": {
       "nom": "IDEFIX DHELPA",
@@ -306466,13 +306481,13 @@
     }
   },
   "passage_utc": "2026-12-30T15:36:15.653871+00:00",
-  "maj_utc": "2026-12-30T15:48:43.879700+00:00",
+  "maj_utc": "2026-12-30T15:48:48.401942+00:00",
   "bilan": {
     "chevaux_suivis": 7261,
     "tentatives_collecte": 12,
     "captures_validees": 4,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 5,
+    "captures_incompletes_rejetees": 6,
     "collectes_rejetees": 8,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5349
@@ -307632,24 +307647,24 @@
   "sync_kpi_utc": "2026-12-30T15:07:58.871691+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-30T15:36:15.653871+00:00",
-    "controle_utc": "2026-12-30T15:48:43.879700+00:00",
+    "controle_utc": "2026-12-30T15:48:48.401942+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 4,
     "premiere_carriere_validee_secondes": 575.88,
-    "captures_incompletes_rejetees": 5,
+    "captures_incompletes_rejetees": 6,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 12,
+    "requetes_http_geny": 13,
     "requetes_geny_par_ressource": {
-      "document": 12
+      "document": 13
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 603.71,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 8.85,
+    "duree_acces_geny_secondes": 9.72,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 19.25,
+    "carrieres_validees_par_heure_cycle": 19.13,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
