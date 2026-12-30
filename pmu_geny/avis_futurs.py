@@ -83,8 +83,53 @@ def zeturf_non_visitees(cache, courses, debut):
     return [c for c in courses if not visitee(c)] if any(map(visitee, courses)) else []
 
 
+def releve_geny(essai):
+    """Les anciens reçus individuels ont une reprise exactement une heure après la lecture."""
+    releve = instant(essai.get('releve_utc'))
+    if releve is None and isinstance(essai.get('termine'), bool):
+        reprise = instant(essai.get('reprise'))
+        if reprise:
+            releve = reprise - timedelta(hours=1)
+    return releve
+
+
+def geny_rotation_partielle(cache, courses, debut, dernier_lot, now):
+    """Reprendre seulement les fiches non lues dans cette phase, sur les créneaux existants.
+
+    Une nouvelle tentative exige un progrès attesté depuis le dernier lot. Cela
+    empêche les relances en boucle si le répertoire ou tous les liens sont absents.
+    Les pauses fournisseur restent contrôlées par l'appelant.
+    """
+    debut, dernier_lot = instant(debut), instant(dernier_lot)
+    if not courses or not debut or not dernier_lot or not debut <= dernier_lot < now:
+        return []
+    state = lire(cache / ETAT)
+    if state.get('jour') != courses[0]['date']:
+        return []
+    essais = state.get('essais', {})
+    progression = any((r := releve_geny(e)) and dernier_lot <= r <= now for e in essais.values())
+    if not progression:
+        return []
+    suite = []
+    for course in courses:
+        engagement = f"{course['date']}_{course['code']}"
+        depart = instant(course['depart'])
+        partants = lire(cache / 'partants_actuels' / f'{engagement}.json').get('chevaux', {})
+        for numero, partant in partants.items():
+            essai = essais.get(f'{engagement}_{numero}', {})
+            r = releve_geny(essai)
+            if (partant.get('statut_np') != 'PARTANT' or essai.get('termine')
+                    or (r and r >= debut) or (instant(essai.get('reprise')) or now) > now):
+                continue
+            if not set(avis_geny.COLONNES).issubset(
+                    avis_geny.champs_sheet(cache, engagement, numero, partant, depart, now)):
+                suite.append({**course, 'continuation_geny_depuis': debut.isoformat()})
+                break
+    return suite
+
+
 def preparation_jour(cache, source, now):
-    """Un passage par phase, sauf reprise des courses ZEturf non visitées."""
+    """Passage initial par phase, puis reprise ciblée selon chaque source."""
     phase, courses = fenetre_avis(cache, now)
     if not courses:
         return None, [], {}
@@ -94,9 +139,11 @@ def preparation_jour(cache, source, now):
     if source_en_pause(cache, source, now):
         return None, [], {}
     if phase in passages:
-        if source != 'zeturf':
-            return None, [], {}
-        courses = zeturf_non_visitees(cache, courses, passages[phase])
+        if source == 'geny':
+            courses = geny_rotation_partielle(cache, courses, passages[phase],
+                                              passages.get(f'{phase}_dernier_lot', passages[phase]), now)
+        else:
+            courses = zeturf_non_visitees(cache, courses, passages[phase])
         if not courses:
             return None, [], {}
     manquants = [c for c in courses if profil_preparation_disponible(cache, jour, c, now)
@@ -159,14 +206,20 @@ def preparation_j1(cache, source, now):
     recu = lire(cache / ANTICIPATION[source])
     reprise = recu.get('date_cible') == date
     continuation_zeturf = False
+    continuation_geny = False
     if reprise:
         premier = instant(recu.get('controle_utc'))
         if (recu.get('reprise_soir_utc') or locale.hour < REPRISE_J1_HEURE_PARIS
                 or not premier or premier >= now or premier.astimezone(PARIS).date() != locale.date()
                 or premier.astimezone(PARIS).hour >= REPRISE_J1_HEURE_PARIS):
-            if source != 'zeturf' or not premier or premier >= now:
+            if not premier or premier >= now:
                 return []
-            continuation_zeturf = True
+            if source == 'geny':
+                if locale.hour < REPRISE_J1_HEURE_PARIS or premier.astimezone(PARIS).date() != locale.date():
+                    return []
+                continuation_geny = True
+            else:
+                continuation_zeturf = True
     doc = lire(cache / 'sources_pmu' / f'programme_{date}.json')
     stamp = instant(doc.get('date_controle_utc'))
     if not stamp or stamp > now:
@@ -181,6 +234,11 @@ def preparation_j1(cache, source, now):
                 and profil_preparation_disponible(cache, date, c, now)
                 and (not (reprise or soir) or commentaire_incomplet(cache, source, c, depart, now))):
             valides.append({**c, 'reprise_avis_j1': True} if reprise else c)
+    if continuation_geny:
+        debut = recu.get('reprise_soir_utc') or recu.get('controle_utc')
+        valides = geny_rotation_partielle(cache, valides, debut,
+                                         recu.get('continuation_geny_utc') or debut, now)
+        valides = [{**c, 'continuation_avis_j1': True} for c in valides]
     if continuation_zeturf:
         # Le reçu reste celui de la rotation en cours, non celui du prochain lot.
         debut = recu.get('reprise_soir_utc') or recu.get('controle_utc')
@@ -339,6 +397,13 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
             # Sans les compter, les premières courses monopolisent chaque reprise.
             if individuel_only and precedent:
                 lus[engagement] += 1
+            debut_rotation = instant(c.get('continuation_geny_depuis'))
+            releve = releve_geny(precedent)
+            if debut_rotation and releve and releve >= debut_rotation:
+                ecarts['deja_lu_phase'] += 1
+                if individuel_only and precedent.get('termine'):
+                    couverts[engagement] += 1
+                continue
             if (not reprise_j1 and precedent.get('termine')) or (instant(precedent.get('reprise')) or now) > now:
                 ecarts['termine' if precedent.get('termine') else 'reprise_differee'] += 1
                 if individuel_only and precedent.get('termine'):
@@ -464,7 +529,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
             ajoute = avis_geny.enregistrer(cache, engagement, numero, p, valeurs, url, fin, structure=structure)
         connus[key].update(champ for champ, texte in (valeurs or {}).items() if texte)
         essais[key] = dict(termine=all(champ in connus[key] for champ in avis_geny.COLONNES),
-                           reprise=(fin + timedelta(hours=1)).isoformat())
+                           reprise=(fin + timedelta(hours=1)).isoformat(), releve_utc=fin.isoformat())
         sauver(path, state)
         verdict = ('ENGAGEMENT_NON_CONFIRMÉ' if valeurs is None else
                    'AVIS_LU' if valeurs else 'AUCUN_AVIS_DANS_LA_SOURCE')
@@ -538,6 +603,8 @@ def main():
         if courses[0].get('continuation_avis_j1'):
             recu = lire(cache / receipt)
             etiquette = 'AVIS_ANTICIPES_J1_CONTINUATION'
+            if source == 'geny':
+                recu['continuation_geny_utc'] = maintenant.isoformat()
         elif courses[0].get('reprise_avis_j1'):
             recu = lire(cache / receipt)
             recu.update(reprise_soir_utc=maintenant.isoformat(), courses_reprise_soir=codes)
@@ -552,6 +619,8 @@ def main():
     else:
         receipt = PASSAGES_JOUR[source]
         passages.setdefault(phase, maintenant.isoformat())
+        if source == 'geny' and courses[0].get('continuation_geny_depuis'):
+            passages[f'{phase}_dernier_lot'] = maintenant.isoformat()
         sauver(cache / receipt, {'date_cible': courses[0]['date'], 'passages': passages})
         chemins = (*chemins, receipt)
         print('AVIS_PHASE_JOUR', source, phase, len(courses), flush=True)
