@@ -1,0 +1,488 @@
+{
+  "date": "2027-01-01",
+  "course": "R1C8",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "ecurie",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "JAG HAUFOR",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 18604500,
+        "gainsVictoires": 9855000,
+        "gainsPlace": 8749500,
+        "gainsAnneeEnCours": 2728000,
+        "gainsAnneePrecedente": 8031000
+      }
+    },
+    {
+      "nom": "JAGUAR DE LAUMAC",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 18932000,
+        "gainsVictoires": 7627500,
+        "gainsPlace": 11304500,
+        "gainsAnneeEnCours": 3233000,
+        "gainsAnneePrecedente": 5120000
+      }
+    },
+    {
+      "nom": "IMPARTIAL",
+      "deferre": "PROTEGE_ANTERIEURS_DEFERRRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 19295000,
+        "gainsVictoires": 5085000,
+        "gainsPlace": 14210000,
+        "gainsAnneeEnCours": 825000,
+        "gainsAnneePrecedente": 2484000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-30T11:17:50.376151+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "JAG HAUFOR-SAISON D'HAUFOR-REAL DE LOU",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "CH. BIGEON",
+      "proprietaire": "Ecurie Christian BIGEON",
+      "ferrure": "D4",
+      "musique_pmu": "5a8a6aDa8a0a2a6aDa3a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 186045.0,
+      "nom": "JAG HAUFOR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "JAGUAR DE LAUMAC-TERNOISE-DJANGO RIFF",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "P.Y. VERVA",
+      "proprietaire": "Manuel BAUWENS",
+      "musique_pmu": "8a5a2a4a5a9a2a4a0a4a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 189320.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "nom": "JAGUAR DE LAUMAC",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "IMPARTIAL-QUI SAURA-VANISHING POINT",
+      "driver_jockey": "M. LEGROS",
+      "entraineur": "B. MARIE",
+      "proprietaire": "Ecurie D L",
+      "ferrure": "DP/PA",
+      "musique_pmu": "0a5a6aDa5aDaDmDm3a0a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 192950.0,
+      "nom": "IMPARTIAL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "JOVIAL HAUFOR-DOLORES HAUFOR-UN AMOUR D'HAUFOR",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "CH. BIGEON",
+      "proprietaire": "Ecurie Christian BIGEON",
+      "ferrure": "D4",
+      "musique_pmu": "0a6a8a6a5a8a1a5a4a1a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 194140.0,
+      "nom": "JOVIAL HAUFOR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "INVICTUS DE NILREM-PAOLA D'OR FIX-VULCAIN DE VANDEL",
+      "driver_jockey": "A. ANDRE",
+      "entraineur": "B. MICHARDIERE",
+      "proprietaire": "Stéphane PROVOST",
+      "ferrure": "DA",
+      "musique_pmu": "0a0a2a3a1a3aDaDa4a2a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 202305.0,
+      "nom": "INVICTUS DE NILREM",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "JOYCE DES GRANGES-RINALDA CHAMPFLEUR-GOETMALS WOOD",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "Ch. NICOLE",
+      "proprietaire": "P. DEQUEKER",
+      "ferrure": "PA",
+      "musique_pmu": "7a9a8a8a5a2a6a4a8a4a",
+      "sexe": "Femelle",
+      "age_ans": 8,
+      "gains_euros": 203240.0,
+      "nom": "JOYCE DES GRANGES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "JUST D'ERONVILLE-AUSTIN D'ERONVILLE-CARAT WILLIAMS",
+      "driver_jockey": "F. LAGADEUC",
+      "entraineur": "Sté. Ent. Anthony TINTILLIER",
+      "proprietaire": "G. RUSSO",
+      "ferrure": "D4",
+      "musique_pmu": "3a8a0a8a6a3a7a4a(25)7a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 209900.0,
+      "nom": "JUST D'ERONVILLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "JAIFA DE L'ITON-UPSALA DE L'ITON-RODRIGO JET",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "HUGHES LEVESQUE",
+      "proprietaire": "Ecurie de l' ITON",
+      "ferrure": "D4",
+      "musique_pmu": "0a6a1a1a0a1a1a4a0a5a",
+      "sexe": "Femelle",
+      "age_ans": 8,
+      "gains_euros": 212205.0,
+      "nom": "JAIFA DE L'ITON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "IN LOVE MESLOIS-VERY NICE GIRL-LOVE YOU",
+      "driver_jockey": "R. VILAULT",
+      "entraineur": "M. VARIN",
+      "proprietaire": "Ecurie DANOVER",
+      "ferrure": "DP/PA",
+      "musique_pmu": "0a0a6aAa4a7a3a0a0a(25)",
+      "sexe": "Mâle",
+      "age_ans": 9,
+      "gains_euros": 217950.0,
+      "nom": "IN LOVE MESLOIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "JACKSON BOY-TAHITIENNE GIRL-PARIS HAUFOR",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "Y. DREUX",
+      "proprietaire": "Y. DREUX",
+      "ferrure": "D4",
+      "musique_pmu": "1a1a1a0a1a4aDa(25)Da5a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 218250.0,
+      "nom": "JACKSON BOY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "JEWEL DE BANVILLE-TEMPETE DE BLARY-MAGNIFICENT RODNEY",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "A. CHAVATTE",
+      "proprietaire": "Ec. Alain et Arnaud CHAVATTE",
+      "ferrure": "DP/PA",
+      "musique_pmu": "1a2a9a6a(25)Da4mDa0a0a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 220890.0,
+      "nom": "JEWEL DE BANVILLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "JAGUAR DU FAN-RADIEUSE DU FAN-DIABLO DU NOYER",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "CH.A. MARY",
+      "proprietaire": "G. BERTHAULT",
+      "ferrure": "D4",
+      "musique_pmu": "Da4a6a7a9aDa2a6a9a4a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 221885.0,
+      "nom": "JAGUAR DU FAN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "JUSSEO-LADY FROMENTRO-VIVALDO BELLO",
+      "driver_jockey": "G. GELORMINI",
+      "entraineur": "Julien RAFFESTIN",
+      "proprietaire": "PH. GENTIL",
+      "ferrure": "DA/PP",
+      "musique_pmu": "DaDa9a6a1aDa(24)1aDa1a",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 226680.0,
+      "nom": "JUSSEO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "JOCELYNE-PRETTY-PRINCE GEDE",
+      "driver_jockey": "A. POPOT",
+      "entraineur": "Alexis POPOT",
+      "proprietaire": "Mme R. POPOT",
+      "ferrure": "D4",
+      "musique_pmu": "2a1a4aDa4a1a4a4a4a2a",
+      "sexe": "Femelle",
+      "age_ans": 8,
+      "gains_euros": 227042.0,
+      "nom": "JOCELYNE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+        "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C8/participants",
+          "capture_utc": "2026-12-30T11:17:50.376151+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

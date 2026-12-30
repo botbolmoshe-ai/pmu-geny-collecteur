@@ -1,0 +1,561 @@
+{
+  "date": "2027-01-01",
+  "course": "R1C5",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NIAGARA PLANCHETTE",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 3445000,
+        "gainsVictoires": 2430000,
+        "gainsPlace": 1015000,
+        "gainsAnneeEnCours": 3445000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NEBBIO DU LIAMONE",
+      "deferre": "PROTEGE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 3160000,
+        "gainsVictoires": 1260000,
+        "gainsPlace": 1900000,
+        "gainsAnneeEnCours": 2195000,
+        "gainsAnneePrecedente": 965000
+      }
+    },
+    {
+      "nom": "NOUGAYORQUE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 3092500,
+        "gainsVictoires": 652500,
+        "gainsPlace": 2440000,
+        "gainsAnneeEnCours": 2146000,
+        "gainsAnneePrecedente": 946500
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-30T11:17:35.027645+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NIAGARA PLANCHETTE-BARONNE PLANCHETTE-INOUI DANICA",
+      "driver_jockey": "B. ROCHARD",
+      "entraineur": "G. TADDEI",
+      "proprietaire": "G. TADDEI",
+      "ferrure": "D4",
+      "musique_pmu": "Da5a6a1a2a3a1aDmDa",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 34450.0,
+      "nom": "NIAGARA PLANCHETTE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NEBBIO DU LIAMONE-GESIRA-HUSSARD DU LANDRET",
+      "driver_jockey": "R. VILAULT",
+      "entraineur": "Sté. Ent. Guillaume GILLOT",
+      "proprietaire": "Ecurie LES FRERES DU TROT",
+      "ferrure": "P4",
+      "musique_pmu": "DaDaDa6a4a1aDm4aDaDa",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 31600.0,
+      "nom": "NEBBIO DU LIAMONE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NOUGAYORQUE-ENVIE DU VIVIER-BOCCADOR DE SIMM",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "TANGUY DEVOUASSOUX",
+      "proprietaire": "F. CLAVET",
+      "musique_pmu": "2a7a5aDa4a5aDa5a4a3a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 30925.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "nom": "NOUGAYORQUE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NAPOLEON AS-URELLA-BOLD EAGLE",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "N. BAZIRE",
+      "proprietaire": "Ecurie MOUREAUX AS",
+      "ferrure": "D4",
+      "musique_pmu": "0a2a7a7a1a(25)6a5a4a5a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 30370.0,
+      "nom": "NAPOLEON AS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NOXUS JIEL-VENTURA JIEL-FACE TIME BOURBON",
+      "driver_jockey": "G. GELORMINI",
+      "entraineur": "J.L. DERSOIR",
+      "proprietaire": "Ecurie LUCK",
+      "ferrure": "DP/PA",
+      "musique_pmu": "1a4a3a2a1a8a3a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 32780.0,
+      "nom": "NOXUS JIEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NOTRE SAXO D'AURE-INSATIABLE D'AURE-SAXO DE VANDEL",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "P.Y. VERVA",
+      "proprietaire": "Ecurie Eric LEMAITRE",
+      "ferrure": "D4",
+      "musique_pmu": "7a5a2aDa5a6a5a6a3a2a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 33000.0,
+      "nom": "NOTRE SAXO D'AURE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NOBEL DU GERS-GLORIA DU GERS-ROYAL DREAM",
+      "driver_jockey": "N. BAZIRE",
+      "entraineur": "N. BAZIRE",
+      "proprietaire": "Ecurie Jean-Michel RANCOULE",
+      "ferrure": "DP",
+      "musique_pmu": "Da2a1aDa4a1a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 33730.0,
+      "nom": "NOBEL DU GERS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NAIMAR-ANASTASIA FELLA-ORLANDO VICI",
+      "driver_jockey": "THEO DUVALDESTIN",
+      "entraineur": "TH. DUVALDESTIN",
+      "proprietaire": "Ecurie Thierry DUVALDESTIN",
+      "ferrure": "D4",
+      "musique_pmu": "3a3a2a2a1a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 31900.0,
+      "nom": "NAIMAR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NOWAK BONBON-SAMARA-GOTLAND",
+      "driver_jockey": "F. LAGADEUC",
+      "entraineur": "R. JAJOLET",
+      "proprietaire": "Lukasz* KURYS",
+      "ferrure": "D4",
+      "musique_pmu": "7a4a1a3aDa3a6a2aDa6a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 29305.0,
+      "nom": "NOWAK BONBON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NEVADA HAUFOR-BASTIA HAUFOR-CARAT WILLIAMS",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "CH. BIGEON",
+      "proprietaire": "Ecurie Christian BIGEON",
+      "ferrure": "D4",
+      "musique_pmu": "1a4a1a2a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 26935.0,
+      "nom": "NEVADA HAUFOR",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NEW SPIRIT-CALA ROSSA-IMPRESSIONIST",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "Sté. Ent. Grégory THOREL",
+      "proprietaire": "J. DUBOIS",
+      "ferrure": "DP",
+      "musique_pmu": "DaDaDa1a3aDa5a4aDaDa",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 14165.0,
+      "nom": "NEW SPIRIT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NYSKIO SPORT-GARANCE DE HOERDT-UZO JOSSELYN",
+      "driver_jockey": "E. ALLARD",
+      "entraineur": "Sté. Ent. Emmanuel ALLARD",
+      "proprietaire": "Sté. Ent. Emmanuel ALLARD",
+      "ferrure": "D4",
+      "musique_pmu": "1mDaDa7a4aDa4aDa1a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 27780.0,
+      "nom": "NYSKIO SPORT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "NO LIMITS QUICK-HIGHNESS QUICK-PRODIGIOUS",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "A. RIPOLL RIGO",
+      "proprietaire": "A. RIPOLL RIGO",
+      "ferrure": "D4",
+      "musique_pmu": "Da4a2a1aDa1aDa4a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 27120.0,
+      "nom": "NO LIMITS QUICK",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "NOTORIOUS JIEL-DESTINY JIEL-VILLAGE MYSTIC",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "M. MOTTIER",
+      "proprietaire": "J. DAVET",
+      "musique_pmu": "1a1a1aDa",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 29250.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+          "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+        }
+      },
+      "nom": "NOTORIOUS JIEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 14,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/01012027/R1/C5/participants",
+        "capture_utc": "2026-12-30T11:17:35.027645+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    }
+  }
+}
