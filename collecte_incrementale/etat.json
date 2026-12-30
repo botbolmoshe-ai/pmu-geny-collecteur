@@ -47127,7 +47127,7 @@
       "course_url": "https://www.geny.com/course/1701299/partants-pronostics",
       "depart_a_venir_utc": "2026-12-31T13:33:00+00:00",
       "preparation_pmu_ok": true,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2762177",
       "geny": {
         "id": "2762177",
@@ -47140,7 +47140,7 @@
       "derniere_verification_utc": "2026-11-19T07:57:42.938954+00:00",
       "prochaine_verification_utc": "2026-11-20T07:57:42.938954+00:00",
       "nombre_performances": 38,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-10-25",
       "sync_details": {
@@ -47178,7 +47178,22 @@
       "id_pmu": "KIKI DU ROC-NAROLDA DU HAUZEY-FAKIR DU LORAULT",
       "nombre_annonce_geny": 38,
       "premier_depart_reunion_utc": "2026-12-31T11:13:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-30T17:30:22.960265+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:40/41"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 41,
+        "nombre_extrait": 40,
+        "diagnostic": "resultats/incremental/2762177/1798651822036787517/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1701299/partants-pronostics"
+      }
     },
     "2762183": {
       "nom": "KRACDARCHE",
@@ -307163,13 +307178,13 @@
     }
   },
   "passage_utc": "2026-12-30T17:06:30.021184+00:00",
-  "maj_utc": "2026-12-30T17:30:18.344986+00:00",
+  "maj_utc": "2026-12-30T17:30:22.993001+00:00",
   "bilan": {
     "chevaux_suivis": 7258,
     "tentatives_collecte": 31,
     "captures_validees": 20,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 8,
+    "captures_incompletes_rejetees": 9,
     "collectes_rejetees": 11,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5328
@@ -308214,24 +308229,24 @@
   "sync_kpi_utc": "2026-12-30T16:38:46.234476+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-30T17:06:30.021184+00:00",
-    "controle_utc": "2026-12-30T17:30:18.344986+00:00",
+    "controle_utc": "2026-12-30T17:30:22.993001+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 20,
     "premiere_carriere_validee_secondes": 645.55,
-    "captures_incompletes_rejetees": 8,
+    "captures_incompletes_rejetees": 9,
     "captures_avec_reserve": 7,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 31,
+    "requetes_http_geny": 32,
     "requetes_geny_par_ressource": {
-      "document": 31
+      "document": 32
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 1045.14,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 28.4,
+    "duree_acces_geny_secondes": 29.32,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 50.41,
+    "carrieres_validees_par_heure_cycle": 50.25,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
