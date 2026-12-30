@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "horodatage_utc": "2026-12-30T15:01:23.896790+00:00",
+  "horodatage_utc": "2026-12-30T15:36:03.053484+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/30122026",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 8,
@@ -568,16 +568,20 @@
       "date": "2026-12-30",
       "hippodrome": "HIPPODROME DE DEAUVILLE",
       "depart": "2026-12-30T16:16:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": []
+      "podium_definitif_pmu": [
+        3,
+        2,
+        5
+      ]
     },
     {
       "code": "R1C6",
       "date": "2026-12-30",
       "hippodrome": "HIPPODROME DE DEAUVILLE",
       "depart": "2026-12-30T16:50:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "ROUGE_AUX_PARTANTS",
       "top3_attendu": false,
       "podium_definitif_pmu": []
     },
@@ -934,9 +938,13 @@
       "date": "2026-12-30",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "depart": "2026-12-30T15:59:00+01:00",
-      "statut_pmu": "DEPART_CONFIRME",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": true,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        14,
+        13,
+        5
+      ],
       "priorite_metier": "P1",
       "motif_selection": "VINCENNES",
       "allocation_eur": 35000,
@@ -962,8 +970,8 @@
       "code": "R4C5",
       "date": "2026-12-30",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-      "depart": "2026-12-30T16:32:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-30T16:33:00+01:00",
+      "statut_pmu": "DEPART_CONFIRME",
       "top3_attendu": true,
       "podium_definitif_pmu": [],
       "priorite_metier": "P1",
@@ -1244,9 +1252,13 @@
       "date": "2026-12-30",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
       "depart": "2026-12-30T16:05:00+01:00",
-      "statut_pmu": "ROUGE_AUX_PARTANTS",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "top3_attendu": false,
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        9,
+        10,
+        1
+      ],
       "priorite_metier": null,
       "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
       "allocation_eur": 16500,
@@ -1273,7 +1285,7 @@
       "date": "2026-12-30",
       "hippodrome": "HIPPODROME DE CAGNES/MER",
       "depart": "2026-12-30T16:35:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "statut_pmu": "DEPART_CONFIRME",
       "top3_attendu": false,
       "podium_definitif_pmu": [],
       "priorite_metier": null,
@@ -1407,13 +1419,17 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE BARCELONNETTE",
       "depart": "2026-12-30T15:59:00+01:00",
-      "statut_pmu": "DEPART_CONFIRME",
+      "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
       "nombre_declares": 15,
       "num_reunion": 4,
       "num_course": 4,
       "distance_m": 2700,
       "discipline": "TROT_ATTELE",
-      "podium_definitif_pmu": [],
+      "podium_definitif_pmu": [
+        14,
+        13,
+        5
+      ],
       "parametres_pmu": {
         "distance": 2700,
         "discipline": "ATTELE",
@@ -1435,8 +1451,8 @@
       "code": "R4C5",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nom": "PRIX DE LA MEUSE",
-      "depart": "2026-12-30T16:32:00+01:00",
-      "statut_pmu": "PROGRAMMEE",
+      "depart": "2026-12-30T16:33:00+01:00",
+      "statut_pmu": "DEPART_CONFIRME",
       "nombre_declares": 9,
       "num_reunion": 4,
       "num_course": 5,
@@ -1543,5 +1559,6 @@
       },
       "top3_attendu": true
     }
-  ]
+  ],
+  "partants_a_reprendre": []
 }
