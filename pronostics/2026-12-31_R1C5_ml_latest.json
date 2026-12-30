@@ -1,17 +1,17 @@
 {
   "date": "2026-12-31",
   "course": "R1C5",
-  "calcul_utc": "2026-12-30T16:32:22.010128+00:00",
+  "calcul_utc": "2026-12-30T18:46:49.092938+00:00",
   "depart": "2026-12-31T14:33:00+01:00",
-  "donnees_observees_utc": "2026-12-30T16:32:15.552801+00:00",
-  "avis_observes_utc": "2026-12-30T16:32:15.613606+00:00",
-  "modele": "regression_logistique",
+  "donnees_observees_utc": "2026-12-30T18:46:42.444168+00:00",
+  "avis_observes_utc": "2026-12-30T18:46:42.568630+00:00",
+  "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-29T18:08:19.262223+00:00",
-  "dernier_label_entrainement_utc": "2026-12-29T17:33:53.382939+00:00",
-  "empreinte_modele": "ea7f535e369834312f604c0e7d826df17ab5ad32aa27c55671cea87f9c771f98",
+  "entrainement_utc": "2026-12-30T17:52:13.740277+00:00",
+  "dernier_label_entrainement_utc": "2026-12-30T17:50:55.440553+00:00",
+  "empreinte_modele": "3db543cbe1547909e7c3dc9f2f2186650d40fd152308d8ca12c99860e8afd92e",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -163,9 +163,9 @@
     "duo_sorties": 4,
     "duo_victoires_pct": 4,
     "duo_podiums_pct": 4,
-    "parcours_sorties": 4,
-    "parcours_victoires_pct": 4,
-    "parcours_podiums_pct": 4,
+    "parcours_sorties": 5,
+    "parcours_victoires_pct": 5,
+    "parcours_podiums_pct": 5,
     "objectif_course_annonce": 0,
     "course_transition_annoncee": 0,
     "preparation_longue_attestee": 0,
@@ -174,13 +174,13 @@
     "confrontations_gagnees_pct": 0,
     "avis_pmu_editorial_top3": 12,
     "avis_pmu_score_texte": 6,
-    "avis_geny_favori": 2,
-    "avis_geny_opposant": 2,
-    "avis_geny_outsider": 2,
-    "avis_geny_delaisse": 2,
-    "avis_geny_aptitude_parcours": 0,
-    "avis_geny_risque_faute": 0,
-    "avis_geny_preparation": 0,
+    "avis_geny_favori": 4,
+    "avis_geny_opposant": 4,
+    "avis_geny_outsider": 4,
+    "avis_geny_delaisse": 4,
+    "avis_geny_aptitude_parcours": 2,
+    "avis_geny_risque_faute": 2,
+    "avis_geny_preparation": 2,
     "zeturf_commentaire_parcours": 0,
     "zeturf_commentaire_faute": 0,
     "zeturf_commentaire_engagement": 0,
@@ -199,64 +199,64 @@
     "PMU": {
       "partants_renseignes": 12,
       "observations_apprentissage": {
-        "avis_pmu_editorial_top3": 934,
-        "avis_pmu_score_texte": 523,
+        "avis_pmu_editorial_top3": 1022,
+        "avis_pmu_score_texte": 567,
         "avis_pmu_structure": 0
       }
     },
     "Geny": {
-      "partants_renseignes": 2,
+      "partants_renseignes": 4,
       "observations_apprentissage": {
-        "avis_geny_favori": 1235,
-        "avis_geny_opposant": 1235,
-        "avis_geny_outsider": 1235,
-        "avis_geny_delaisse": 1235,
-        "avis_geny_aptitude_parcours": 776,
-        "avis_geny_risque_faute": 776,
-        "avis_geny_preparation": 776
+        "avis_geny_favori": 1291,
+        "avis_geny_opposant": 1291,
+        "avis_geny_outsider": 1291,
+        "avis_geny_delaisse": 1291,
+        "avis_geny_aptitude_parcours": 780,
+        "avis_geny_risque_faute": 780,
+        "avis_geny_preparation": 780
       }
     },
     "ZEturf": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "zeturf_commentaire_parcours": 109,
-        "zeturf_commentaire_faute": 109,
-        "zeturf_commentaire_engagement": 109,
-        "zeturf_ecurie_parcours": 18,
-        "zeturf_ecurie_faute": 18,
-        "zeturf_ecurie_engagement": 18
+        "zeturf_commentaire_parcours": 110,
+        "zeturf_commentaire_faute": 110,
+        "zeturf_commentaire_engagement": 110,
+        "zeturf_ecurie_parcours": 21,
+        "zeturf_ecurie_faute": 21,
+        "zeturf_ecurie_engagement": 21
       }
     },
     "Palmarès carrière": {
       "partants_renseignes": 12,
       "observations_apprentissage": {
-        "carriere_sorties": 921,
-        "carriere_victoires": 921,
-        "carriere_podiums": 921
+        "carriere_sorties": 1009,
+        "carriere_victoires": 1009,
+        "carriere_podiums": 1009
       }
     },
     "Forme depuis janvier": {
       "partants_renseignes": 11,
       "observations_apprentissage": {
-        "saison_sorties": 874,
-        "saison_taux_victoires": 874,
-        "saison_taux_podiums": 874
+        "saison_sorties": 956,
+        "saison_taux_victoires": 956,
+        "saison_taux_podiums": 956
       }
     },
     "Engagement aux gains": {
       "partants_renseignes": 12,
       "observations_apprentissage": {
-        "marge_plafond_gains_relative": 2853
+        "marge_plafond_gains_relative": 2917
       }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 4,
       "observations_apprentissage": {
-        "tandem_courses": 479,
-        "tandem_podium_lisse": 479,
-        "duo_sorties": 420,
-        "duo_victoires_pct": 420,
-        "duo_podiums_pct": 420
+        "tandem_courses": 506,
+        "tandem_podium_lisse": 506,
+        "duo_sorties": 441,
+        "duo_victoires_pct": 441,
+        "duo_podiums_pct": 441
       }
     }
   },
@@ -783,8 +783,8 @@
       "historique_ok": true,
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
-      "source_historique": "https://www.geny.com/cheval/2763991-kiviana/course/1699043",
-      "historique_extrait_utc": "2026-11-19T07:56:08.920376+00:00",
+      "source_historique": "https://www.geny.com/cheval/2763991-kiviana",
+      "historique_extrait_utc": "2026-12-30T17:30:50.435031+00:00",
       "intervenants_pmu": {
         "driver_score": "LPITON",
         "entraineur_score": "CMEGISSIER"
@@ -792,31 +792,31 @@
       "driver_pmu_libelle": "L. PITON",
       "score_direct_pmu": 5.66,
       "features": {
-        "courses_30j": 1,
-        "courses_60j": 1,
-        "courses_120j": 3,
+        "courses_30j": 2,
+        "courses_60j": 3,
+        "courses_120j": 5,
         "podiums_30j": 0.0,
-        "podiums_120j": 0.66667,
+        "podiums_120j": 0.4,
         "victoires_120j": 0,
         "disqualifications_120j": 0,
-        "score_forme": 2.0,
+        "score_forme": 1.4,
         "forme_30j": 0.0,
-        "forme_ancien": 3.0,
+        "forme_ancien": 2.33333,
         "jours_repos": 17,
         "distance_m": 2700.0,
         "discipline_montee": 1,
-        "forme_geny_comparable": 3.0,
+        "forme_geny_comparable": 2.33333,
         "distance_ecart_m": 0.0,
         "aptitude_hippodrome": 0.0,
-        "taux_podium_distance": 0.35714,
+        "taux_podium_distance": 0.33333,
         "nb_partants": 12.0,
-        "sorties_geny_comparables_120j": 2,
-        "carriere_sorties": 44,
+        "sorties_geny_comparables_120j": 3,
+        "carriere_sorties": 46,
         "carriere_victoires": 2,
         "carriere_podiums": 12,
-        "saison_sorties": 7,
+        "saison_sorties": 9,
         "saison_taux_victoires": 0.0,
-        "saison_taux_podiums": 0.2857142857142857,
+        "saison_taux_podiums": 0.2222222222222222,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.06666666666666667,
@@ -838,11 +838,10 @@
         "entraineur_courses_observees_90j": 3,
         "entraineur_podiums_observes_90j": 0,
         "recul_depart_m": 0,
-        "forme_ferrure_neutre": 1.5613,
-        "ferrures_historiques_comparees": 6,
-        "forme_ferrure_moderee": 1.6421,
-        "forme_ferrure_actuelle": 1.706,
-        "disqualifications_120j_documentees": 0,
+        "forme_ferrure_neutre": 1.3395,
+        "ferrures_historiques_comparees": 8,
+        "forme_ferrure_moderee": 1.3863,
+        "forme_ferrure_actuelle": 1.4219,
         "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
@@ -863,6 +862,21 @@
         "effectif_partants_releve": 12,
         "rang_gains_lot": 8,
         "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
+        "parcours_sorties": 1,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0,
+        "chrono_record_sec_km": 74.1,
+        "chrono_record_nb_sorties": 8,
+        "chrono_record_age_jours": 449,
+        "chrono_parcours_recent_sec_km": 76.6,
+        "chrono_parcours_recent_nb_sorties": 1,
         "age_relatif_lot": 0.0
       }
     },
@@ -968,6 +982,13 @@
         "effectif_partants_releve": 12,
         "rang_gains_lot": 7,
         "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "duo_sorties": 2,
         "duo_victoires_pct": 0.5,
         "duo_podiums_pct": 0.5,
@@ -1667,102 +1688,102 @@
     "version": "record-parcours-departage-v1",
     "comparaison_disponible": false,
     "effectif": 12,
-    "partants_documentes": 0,
+    "partants_documentes": 1,
     "scores_modifies": 0,
     "bonus_max": 0.015
   },
   "top3": [
     {
-      "numero": 7,
-      "nom": "KELMONDO BOY",
-      "cheval_id": "2771923",
-      "score_non_calibre": 0.90039
-    },
-    {
       "numero": 9,
       "nom": "KAMES MERITE",
       "cheval_id": "2779709",
-      "score_non_calibre": 0.70087
+      "score_non_calibre": 0.49353
+    },
+    {
+      "numero": 7,
+      "nom": "KELMONDO BOY",
+      "cheval_id": "2771923",
+      "score_non_calibre": 0.46601
     },
     {
       "numero": 12,
       "nom": "KRACKSMAN",
       "cheval_id": "2763968",
-      "score_non_calibre": 0.55735
+      "score_non_calibre": 0.33173
     }
   ],
   "classement_complet": [
     {
-      "numero": 7,
-      "nom": "KELMONDO BOY",
-      "cheval_id": "2771923",
-      "score_non_calibre": 0.90039
-    },
-    {
       "numero": 9,
       "nom": "KAMES MERITE",
       "cheval_id": "2779709",
-      "score_non_calibre": 0.70087
+      "score_non_calibre": 0.49353
+    },
+    {
+      "numero": 7,
+      "nom": "KELMONDO BOY",
+      "cheval_id": "2771923",
+      "score_non_calibre": 0.46601
     },
     {
       "numero": 12,
       "nom": "KRACKSMAN",
       "cheval_id": "2763968",
-      "score_non_calibre": 0.55735
-    },
-    {
-      "numero": 4,
-      "nom": "KINGALO DU CHENE",
-      "cheval_id": "2774282",
-      "score_non_calibre": 0.53723
-    },
-    {
-      "numero": 10,
-      "nom": "KERSIGAN",
-      "cheval_id": "2783334",
-      "score_non_calibre": 0.5018
-    },
-    {
-      "numero": 2,
-      "nom": "KING STALLION",
-      "cheval_id": "2756213",
-      "score_non_calibre": 0.35744
-    },
-    {
-      "numero": 5,
-      "nom": "KIVIANA",
-      "cheval_id": "2763991",
-      "score_non_calibre": 0.26933
-    },
-    {
-      "numero": 3,
-      "nom": "KLEOPATRE D'ALFORT",
-      "cheval_id": "2783483",
-      "score_non_calibre": 0.19901
-    },
-    {
-      "numero": 6,
-      "nom": "KIKI DU ROC",
-      "cheval_id": "2762177",
-      "score_non_calibre": 0.1901
-    },
-    {
-      "numero": 11,
-      "nom": "KAISER DE MORTREE",
-      "cheval_id": "2754274",
-      "score_non_calibre": 0.1733
+      "score_non_calibre": 0.33173
     },
     {
       "numero": 8,
       "nom": "KING EVOLUTION",
       "cheval_id": "2796597",
-      "score_non_calibre": 0.15635
+      "score_non_calibre": 0.20998
+    },
+    {
+      "numero": 5,
+      "nom": "KIVIANA",
+      "cheval_id": "2763991",
+      "score_non_calibre": 0.19989
+    },
+    {
+      "numero": 10,
+      "nom": "KERSIGAN",
+      "cheval_id": "2783334",
+      "score_non_calibre": 0.17886
+    },
+    {
+      "numero": 4,
+      "nom": "KINGALO DU CHENE",
+      "cheval_id": "2774282",
+      "score_non_calibre": 0.1581
+    },
+    {
+      "numero": 11,
+      "nom": "KAISER DE MORTREE",
+      "cheval_id": "2754274",
+      "score_non_calibre": 0.14824
     },
     {
       "numero": 1,
       "nom": "KOKA DE MALAC",
       "cheval_id": "2759647",
-      "score_non_calibre": 0.09108
+      "score_non_calibre": 0.14711
+    },
+    {
+      "numero": 2,
+      "nom": "KING STALLION",
+      "cheval_id": "2756213",
+      "score_non_calibre": 0.13961
+    },
+    {
+      "numero": 3,
+      "nom": "KLEOPATRE D'ALFORT",
+      "cheval_id": "2783483",
+      "score_non_calibre": 0.12784
+    },
+    {
+      "numero": 6,
+      "nom": "KIKI DU ROC",
+      "cheval_id": "2762177",
+      "score_non_calibre": 0.09188
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
