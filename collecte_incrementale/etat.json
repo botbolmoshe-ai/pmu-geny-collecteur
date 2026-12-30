@@ -24879,7 +24879,7 @@
       "id_pmu": "JESTA BUISSONAY-DANICA BUISSONAY-REAL DE LOU",
       "verification_periodique": true,
       "id": "2724368",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2724368",
         "nom": "Jesta Buissonay",
@@ -24899,7 +24899,7 @@
       "prochaine_verification_utc": "2026-12-13T21:55:40.199456+00:00",
       "nombre_performances": 76,
       "nombre_annonce_geny": 76,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-11",
       "format_structure_geny": true,
@@ -24927,7 +24927,21 @@
       "sync_utc": "2026-12-12T22:03:55.669485+00:00",
       "derniere_course_officielle_utc": "2026-12-13T15:25:00+00:00",
       "derniere_course_officielle": "2026-12-13_R1C6",
-      "couverture_derniere_sortie_pmu": ""
+      "couverture_derniere_sortie_pmu": "",
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2026-12-30T17:32:05.161699+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:75/77"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 77,
+        "nombre_extrait": 75,
+        "diagnostic": "resultats/incremental/2724368/1798651924104370860/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS"
+      }
     },
     "2724369": {
       "nom": "JIM PERRINE",
@@ -307194,13 +307208,13 @@
     }
   },
   "passage_utc": "2026-12-30T17:06:30.021184+00:00",
-  "maj_utc": "2026-12-30T17:32:00.376951+00:00",
+  "maj_utc": "2026-12-30T17:32:05.194056+00:00",
   "bilan": {
     "chevaux_suivis": 7258,
     "tentatives_collecte": 35,
     "captures_validees": 22,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 10,
+    "captures_incompletes_rejetees": 11,
     "collectes_rejetees": 13,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5328
@@ -308245,24 +308259,24 @@
   "sync_kpi_utc": "2026-12-30T16:38:46.234476+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-30T17:06:30.021184+00:00",
-    "controle_utc": "2026-12-30T17:32:00.376951+00:00",
+    "controle_utc": "2026-12-30T17:32:05.194056+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 22,
     "premiere_carriere_validee_secondes": 645.55,
-    "captures_incompletes_rejetees": 10,
+    "captures_incompletes_rejetees": 11,
     "captures_avec_reserve": 7,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 35,
+    "requetes_http_geny": 36,
     "requetes_geny_par_ressource": {
-      "document": 35
+      "document": 36
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 1092.27,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 32.56,
+    "duree_acces_geny_secondes": 33.61,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 51.75,
+    "carrieres_validees_par_heure_cycle": 51.59,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
