@@ -10086,10 +10086,23 @@
       "premier_depart_reunion_utc": "2027-01-01T11:13:00+00:00",
       "preparation_pmu_ok": true,
       "lecture_incidents_v2": true,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "derniere_course_officielle_utc": "2026-12-14T17:19:00+00:00",
       "derniere_course_officielle": "2026-12-14_R3C4",
-      "couverture_derniere_sortie_pmu": "A_PUBLIER_PMU"
+      "couverture_derniere_sortie_pmu": "A_PUBLIER_PMU",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-30T11:38:07.894079+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:86/89"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 89,
+        "nombre_extrait": 86,
+        "diagnostic": "resultats/incremental/2673566/1798630686951671051/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS"
+      }
     },
     "2674228": {
       "nom": "IN LOVE D'ECAJEUL",
@@ -304156,13 +304169,13 @@
     }
   },
   "passage_utc": "2026-12-30T11:35:49.430794+00:00",
-  "maj_utc": "2026-12-30T11:38:03.378215+00:00",
+  "maj_utc": "2026-12-30T11:38:07.944683+00:00",
   "bilan": {
     "chevaux_suivis": 7190,
     "tentatives_collecte": 2,
     "captures_validees": 1,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 1,
+    "captures_incompletes_rejetees": 2,
     "collectes_rejetees": 1,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5319
@@ -305076,24 +305089,24 @@
   "sync_kpi_utc": "2026-12-30T10:39:18.778430+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-30T11:35:49.430794+00:00",
-    "controle_utc": "2026-12-30T11:38:03.378215+00:00",
+    "controle_utc": "2026-12-30T11:38:07.944683+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 1,
     "premiere_carriere_validee_secondes": 73.92,
-    "captures_incompletes_rejetees": 1,
+    "captures_incompletes_rejetees": 2,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 2,
+    "requetes_http_geny": 3,
     "requetes_geny_par_ressource": {
-      "document": 2
+      "document": 3
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 106.13,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 1.58,
+    "duree_acces_geny_secondes": 2.52,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 26.88,
+    "carrieres_validees_par_heure_cycle": 25.99,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
