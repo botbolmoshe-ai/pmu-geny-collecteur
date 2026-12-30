@@ -79,8 +79,20 @@ def observations(cache, engagement, depart, observation):
 
 
 def champs_partant(releves, numero, nom):
-    from .liaison_chevaux_v22 import nom_normalise
-    return releves.get((str(numero), nom_normalise(nom)), {})
+    from .liaison_chevaux_v22 import nom_normalise, separer_pays_pmu
+    numero = str(numero)
+    exact = releves.get((numero, nom_normalise(nom)))
+    if exact is not None:
+        return exact
+    # La course et le numéro sont déjà attestés par observations().
+    # PMU ajoute parfois un suffixe national absent du libellé ZEturf.
+    base, pays = separer_pays_pmu(nom)
+    if not pays or not nom_normalise(base):
+        return {}
+    candidats = [(cle, champs) for cle, champs in releves.items() if cle[0] == numero]
+    if len(candidats) == 1 and candidats[0][0][1] == nom_normalise(base):
+        return candidats[0][1]
+    return {}
 
 
 def variables(champs):

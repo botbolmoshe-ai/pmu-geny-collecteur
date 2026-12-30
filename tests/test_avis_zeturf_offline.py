@@ -50,6 +50,17 @@ class AvisZeturfTests(unittest.TestCase):
             self.assertEqual(avis.variables(nouveau)['zeturf_ecurie_engagement'], 1)
             self.assertNotIn('zeturf_ecurie_engagement', avis.variables(ancien))
 
+    def test_suffixe_pays_pmu_avec_numero_et_identite_unique(self):
+        champs = {avis.COMMENTAIRE: 'Texte sourcé', avis.SOURCE: 'preuve'}
+        releves = {('9', 'JUSTALADY'): champs}
+        self.assertEqual(avis.champs_partant(releves, 9, 'JUST A LADY (DEN)'), champs)
+        self.assertEqual(avis.champs_partant(releves, 9, 'Just a Lady'), champs)
+        self.assertFalse(avis.champs_partant(releves, 8, 'JUST A LADY (DEN)'))
+        self.assertFalse(avis.champs_partant(releves, 9, 'JUST A LADY (XYZ)'))
+        self.assertFalse(avis.champs_partant(releves, 9, 'AUTRE (DEN)'))
+        self.assertFalse(avis.champs_partant({('9', 'JUSTALADYGER'): champs}, 9, 'JUST A LADY (DEN)'))
+        self.assertFalse(avis.champs_partant({**releves, ('9', 'AUTRE'): champs}, 9, 'JUST A LADY (DEN)'))
+
     def test_entetes_crees_avec_un_releve(self):
         cle = ['course_key', 'numero']
         partant = {'course_key': 'course', 'numero': '1'}
