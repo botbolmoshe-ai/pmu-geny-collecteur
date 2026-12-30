@@ -3,8 +3,8 @@
   "course": "R1C8",
   "depart": "2027-01-01T16:25:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-30T13:32:38.340030+00:00",
-  "avis_observes_utc": "2026-12-30T13:32:38.544499+00:00",
+  "donnees_observees_utc": "2026-12-30T15:46:45.198578+00:00",
+  "avis_observes_utc": "2026-12-30T15:46:45.402297+00:00",
   "version_moteur": "direct-v35-engagement-gains",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -14,13 +14,17 @@
     {
       "numero": 10,
       "nom": "JACKSON BOY",
-      "score_direct": 3.5615,
+      "score_direct": 3.6115,
       "score_direct_sans_avis": 3.5523,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 10750.0,
@@ -52,13 +56,22 @@
     {
       "numero": 14,
       "nom": "JOCELYNE",
-      "score_direct": 2.6591,
+      "score_direct": 2.7591,
       "score_direct_sans_avis": 2.5348,
       "avis_direct": {
-        "sources": [],
-        "signaux": {},
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {
+          "engagement": {
+            "favorable": [
+              "PMU"
+            ],
+            "defavorable": []
+          }
+        },
         "soutien_editorial": [],
-        "ajustement": 0.0
+        "ajustement": 0.1
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 1958.0,
@@ -83,13 +96,17 @@
     {
       "numero": 11,
       "nom": "JEWEL DE BANVILLE",
-      "score_direct": 2.2407,
+      "score_direct": 2.2907,
       "score_direct_sans_avis": 2.1969,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 8110.0,
@@ -117,7 +134,9 @@
       "score_direct": 2.0466,
       "score_direct_sans_avis": 2.0466,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -145,8 +164,8 @@
     {
       "numero": 5,
       "nom": "INVICTUS DE NILREM",
-      "score_direct": 1.8053,
-      "score_direct_sans_avis": 1.8053,
+      "score_direct": 1.7235,
+      "score_direct_sans_avis": 1.7235,
       "avis_direct": {
         "sources": [],
         "signaux": {},
@@ -160,18 +179,25 @@
         "rang_gains_lot": 10,
         "bonus_direct": 0.0
       },
-      "source_forme": "PMU_MUSIQUE_SEULE",
+      "source_forme": "PMU+GENY_CONTEXTUEL",
       "forme_pmu_direct": 1.8053,
-      "forme_geny_direct": null,
-      "poids_geny_direct": 0.0,
-      "qualite_score": "PMU_NON_CONTEXTUALISE",
+      "forme_geny_direct": 1.6885,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 5,
-      "historique_exploitable": 0,
-      "distance_proche": 0,
-      "comparabilite_moyenne": null,
-      "ferrures_historiques_comparees": 0,
+      "historique_exploitable": 11,
+      "distance_proche": 8,
+      "comparabilite_moyenne": 0.5727,
+      "ferrures_historiques_comparees": 11,
       "source_ferrure_courante": "PMU",
-      "identifiant_historique": null
+      "identifiant_historique": "2688477",
+      "record_parcours": {
+        "chrono_record_sec_km": 73.9,
+        "chrono_record_nb_sorties": 2,
+        "chrono_record_age_jours": 419,
+        "chrono_parcours_recent_sec_km": 74.3,
+        "chrono_parcours_recent_nb_sorties": 1
+      }
     },
     {
       "numero": 13,
@@ -265,7 +291,9 @@
       "score_direct": 1.2634,
       "score_direct_sans_avis": 1.2634,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -318,13 +346,17 @@
     {
       "numero": 7,
       "nom": "JUST D'ERONVILLE",
-      "score_direct": 1.2128,
+      "score_direct": 1.2628,
       "score_direct_sans_avis": 1.2128,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 19100.0,
@@ -461,7 +493,9 @@
       "score_direct": 0.9377,
       "score_direct_sans_avis": 0.9377,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -550,7 +584,9 @@
       "score_direct": 0.8405,
       "score_direct_sans_avis": 0.7837,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -585,13 +621,17 @@
     {
       "numero": 10,
       "nom": "JACKSON BOY",
-      "score_direct": 3.5615,
+      "score_direct": 3.6115,
       "score_direct_sans_avis": 3.5523,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 10750.0,
@@ -623,13 +663,22 @@
     {
       "numero": 14,
       "nom": "JOCELYNE",
-      "score_direct": 2.6591,
+      "score_direct": 2.7591,
       "score_direct_sans_avis": 2.5348,
       "avis_direct": {
-        "sources": [],
-        "signaux": {},
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {
+          "engagement": {
+            "favorable": [
+              "PMU"
+            ],
+            "defavorable": []
+          }
+        },
         "soutien_editorial": [],
-        "ajustement": 0.0
+        "ajustement": 0.1
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 1958.0,
@@ -654,13 +703,17 @@
     {
       "numero": 11,
       "nom": "JEWEL DE BANVILLE",
-      "score_direct": 2.2407,
+      "score_direct": 2.2907,
       "score_direct_sans_avis": 2.1969,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 8110.0,
@@ -698,7 +751,7 @@
       "gains_carriere_euros": 186045.0,
       "age_ans": 8,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
       "sorties_verifiees": 32,
       "sorties_observees": 32,
       "fenetre_crack_jours": 1095,
@@ -714,7 +767,7 @@
       "historique_extrait_utc": "2026-12-06T18:50:48.058480+00:00",
       "source_historique": "https://www.geny.com/cheval/2769177-jag-haufor",
       "identifiant_historique": "2769177",
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     },
     "2": {
       "nom": "JAGUAR DE LAUMAC",
@@ -728,7 +781,7 @@
       "gains_carriere_euros": 189320.0,
       "age_ans": 8,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
       "sorties_verifiees": 37,
       "sorties_observees": 37,
       "fenetre_crack_jours": 1095,
@@ -744,7 +797,7 @@
       "historique_extrait_utc": "2026-12-03T16:48:03.334680+00:00",
       "source_historique": "https://www.geny.com/cheval/2746598-jaguar-de-laumac",
       "identifiant_historique": "2746598",
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     },
     "3": {
       "nom": "IMPARTIAL",
@@ -758,7 +811,7 @@
       "gains_carriere_euros": 192950.0,
       "age_ans": 9,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
       "sorties_verifiees": 40,
       "sorties_observees": 40,
       "fenetre_crack_jours": 1095,
@@ -774,7 +827,7 @@
       "historique_extrait_utc": "2026-12-30T13:20:36.367019+00:00",
       "source_historique": "https://www.geny.com/cheval/2683782-impartial",
       "identifiant_historique": "2683782",
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     },
     "4": {
       "nom": "JOVIAL HAUFOR",
@@ -788,7 +841,7 @@
       "gains_carriere_euros": 194140.0,
       "age_ans": 8,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
       "sorties_verifiees": 29,
       "sorties_observees": 29,
       "fenetre_crack_jours": 1095,
@@ -804,26 +857,37 @@
       "historique_extrait_utc": "2026-12-06T18:49:24.414955+00:00",
       "source_historique": "https://www.geny.com/cheval/2732329-jovial-haufor",
       "identifiant_historique": "2732329",
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     },
     "5": {
       "nom": "INVICTUS DE NILREM",
       "statut": "",
-      "est_crack": null,
-      "est_haut_potentiel": null,
+      "est_crack": false,
+      "est_haut_potentiel": false,
       "crack": null,
       "haut_potentiel": null,
-      "motif_crack": "Historique pré-départ vérifié indisponible",
-      "motif_haut_potentiel": "Historique pré-départ vérifié indisponible",
+      "motif_crack": null,
+      "motif_haut_potentiel": null,
       "gains_carriere_euros": 202305.0,
       "age_ans": 9,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
-      "sorties_verifiees": 0,
-      "sorties_observees": 0,
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
+      "sorties_verifiees": 40,
+      "sorties_observees": 40,
       "fenetre_crack_jours": 1095,
       "fenetre_potentiel_jours": 730,
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "jours_depuis_derniere_sortie": 11,
+      "rentree_apres_pause": false,
+      "performeur_regulier": false,
+      "specialiste_grands_rendez_vous": false,
+      "bilan_regularite": "4 victoires, 10 podiums / 26 sorties interprétables (730 j)",
+      "bilan_elite": "Niveau Groupe I/II non documenté dans cet historique (1095 j)",
+      "bilan_disqualifications": "7/40 sorties documentées (1095 j)",
+      "profondeur_observee_jours": 971,
+      "historique_extrait_utc": "2026-12-30T14:45:42.214352+00:00",
+      "source_historique": "https://www.geny.com/cheval/2688477-invictus-de-nilrem",
+      "identifiant_historique": "2688477",
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     },
     "6": {
       "nom": "JOYCE DES GRANGES",
@@ -837,7 +901,7 @@
       "gains_carriere_euros": 203240.0,
       "age_ans": 8,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
       "sorties_verifiees": 47,
       "sorties_observees": 47,
       "fenetre_crack_jours": 1095,
@@ -853,7 +917,7 @@
       "historique_extrait_utc": "2026-12-09T08:11:56.272808+00:00",
       "source_historique": "https://www.geny.com/cheval/2708623-joyce-des-granges",
       "identifiant_historique": "2708623",
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     },
     "7": {
       "nom": "JUST D'ERONVILLE",
@@ -867,7 +931,7 @@
       "gains_carriere_euros": 209900.0,
       "age_ans": 8,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
       "sorties_verifiees": 33,
       "sorties_observees": 33,
       "fenetre_crack_jours": 1095,
@@ -883,7 +947,7 @@
       "historique_extrait_utc": "2026-11-26T01:17:00.107768+00:00",
       "source_historique": "https://www.geny.com/cheval/2722355-just-d-eronville/course/1697659",
       "identifiant_historique": "2722355",
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     },
     "8": {
       "nom": "JAIFA DE L'ITON",
@@ -897,7 +961,7 @@
       "gains_carriere_euros": 212205.0,
       "age_ans": 8,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
       "sorties_verifiees": 35,
       "sorties_observees": 35,
       "fenetre_crack_jours": 1095,
@@ -913,7 +977,7 @@
       "historique_extrait_utc": "2026-12-05T05:17:39.125619+00:00",
       "source_historique": "https://www.geny.com/cheval/2730643-jaifa-de-l-iton",
       "identifiant_historique": "2730643",
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     },
     "9": {
       "nom": "IN LOVE MESLOIS",
@@ -927,7 +991,7 @@
       "gains_carriere_euros": 217950.0,
       "age_ans": 9,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
       "sorties_verifiees": 36,
       "sorties_observees": 36,
       "fenetre_crack_jours": 1095,
@@ -943,7 +1007,7 @@
       "historique_extrait_utc": "2026-12-30T13:21:01.935310+00:00",
       "source_historique": "https://www.geny.com/cheval/2686525-in-love-meslois",
       "identifiant_historique": "2686525",
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     },
     "10": {
       "nom": "JACKSON BOY",
@@ -957,7 +1021,7 @@
       "gains_carriere_euros": 218250.0,
       "age_ans": 8,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
       "sorties_verifiees": 23,
       "sorties_observees": 23,
       "fenetre_crack_jours": 1095,
@@ -973,7 +1037,7 @@
       "historique_extrait_utc": "2026-12-12T21:56:03.426960+00:00",
       "source_historique": "https://www.geny.com/cheval/2745330-jackson-boy",
       "identifiant_historique": "2745330",
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     },
     "11": {
       "nom": "JEWEL DE BANVILLE",
@@ -987,7 +1051,7 @@
       "gains_carriere_euros": 220890.0,
       "age_ans": 8,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
       "sorties_verifiees": 17,
       "sorties_observees": 17,
       "fenetre_crack_jours": 1095,
@@ -1003,7 +1067,7 @@
       "historique_extrait_utc": "2026-11-25T03:44:53.751312+00:00",
       "source_historique": "https://www.geny.com/cheval/2717253-jewel-de-banville/course/1698709",
       "identifiant_historique": "2717253",
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     },
     "12": {
       "nom": "JAGUAR DU FAN",
@@ -1017,7 +1081,7 @@
       "gains_carriere_euros": 221885.0,
       "age_ans": 8,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
       "sorties_verifiees": 33,
       "sorties_observees": 33,
       "fenetre_crack_jours": 1095,
@@ -1033,7 +1097,7 @@
       "historique_extrait_utc": "2026-12-30T13:21:52.178421+00:00",
       "source_historique": "https://www.geny.com/cheval/2742218-jaguar-du-fan",
       "identifiant_historique": "2742218",
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     },
     "13": {
       "nom": "JUSSEO",
@@ -1047,7 +1111,7 @@
       "gains_carriere_euros": 226680.0,
       "age_ans": 8,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
       "sorties_verifiees": 14,
       "sorties_observees": 14,
       "fenetre_crack_jours": 1095,
@@ -1063,7 +1127,7 @@
       "historique_extrait_utc": "2026-11-26T02:51:47.542846+00:00",
       "source_historique": "https://www.geny.com/cheval/2734281-jusseo/course/1700113",
       "identifiant_historique": "2734281",
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     },
     "14": {
       "nom": "JOCELYNE",
@@ -1077,7 +1141,7 @@
       "gains_carriere_euros": 227042.0,
       "age_ans": 8,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:38.340030+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:45.198578+00:00",
       "sorties_verifiees": 31,
       "sorties_observees": 31,
       "fenetre_crack_jours": 1095,
@@ -1093,7 +1157,7 @@
       "historique_extrait_utc": "2026-12-14T05:59:24.433650+00:00",
       "source_historique": "https://www.geny.com/cheval/2750092-jocelyne",
       "identifiant_historique": "2750092",
-      "calcul_utc": "2026-12-30T13:32:40.798787+00:00"
+      "calcul_utc": "2026-12-30T15:46:46.561824+00:00"
     }
   },
   "candidat_geny": {
@@ -1127,16 +1191,16 @@
   },
   "couverture_sources": {
     "avis_direct": {
-      "PMU": 0,
+      "PMU": 8,
       "Geny": 0,
       "ZEturf": 0
     },
     "pmu_musique": 14,
-    "geny_historique": 13,
-    "pmu_seul": 1,
+    "geny_historique": 14,
+    "pmu_seul": 0,
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-30T13:32:40.798787+00:00",
+  "calcul_utc": "2026-12-30T15:46:46.561824+00:00",
   "premier_calcul_utc": "2026-12-30T11:17:51.736006+00:00"
 }

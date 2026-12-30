@@ -3,8 +3,8 @@
   "course": "R1C5",
   "depart": "2027-01-01T14:33:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2026-12-30T13:32:12.330821+00:00",
-  "avis_observes_utc": "2026-12-30T13:32:12.549456+00:00",
+  "donnees_observees_utc": "2026-12-30T15:46:29.915926+00:00",
+  "avis_observes_utc": "2026-12-30T15:46:30.096471+00:00",
   "version_moteur": "direct-v35-engagement-gains",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -14,13 +14,17 @@
     {
       "numero": 10,
       "nom": "NEVADA HAUFOR",
-      "score_direct": 3.3565,
+      "score_direct": 3.4065,
       "score_direct_sans_avis": 3.3565,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 7565.0,
@@ -48,7 +52,9 @@
       "score_direct": 3.1155,
       "score_direct_sans_avis": 3.1151,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -128,13 +134,17 @@
     {
       "numero": 8,
       "nom": "NAIMAR",
-      "score_direct": 2.5454,
+      "score_direct": 2.5954,
       "score_direct_sans_avis": 2.5454,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 2600.0,
@@ -164,7 +174,9 @@
       "score_direct": 2.3038,
       "score_direct_sans_avis": 2.2208,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -211,6 +223,43 @@
         "podiums_parcours": 0,
         "capture_historique_utc": "2026-12-21T19:11:08.278961+00:00"
       }
+    },
+    {
+      "numero": 4,
+      "nom": "NAPOLEON AS",
+      "score_direct": 2.0355,
+      "score_direct_sans_avis": 1.9855,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {},
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
+      },
+      "engagement_gains": {
+        "marge_plafond_gains_eur": 4130.0,
+        "marge_plafond_gains_relative": 0.11971014492753623,
+        "effectif_partants_releve": 14,
+        "rang_gains_lot": 8,
+        "bonus_direct": 0.0
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 1.4947,
+      "forme_geny_direct": 2.1958,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_PARTIEL",
+      "musique_exploitable": 5,
+      "historique_exploitable": 4,
+      "distance_proche": 1,
+      "comparabilite_moyenne": 0.2682,
+      "ferrures_historiques_comparees": 4,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2864015",
+      "forme_geny_meme_depart": 2.0754,
+      "sorties_geny_meme_depart": 1
     },
     {
       "numero": 13,
@@ -267,39 +316,6 @@
       },
       "forme_geny_meme_depart": 2.3614,
       "sorties_geny_meme_depart": 2
-    },
-    {
-      "numero": 4,
-      "nom": "NAPOLEON AS",
-      "score_direct": 1.9855,
-      "score_direct_sans_avis": 1.9855,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "engagement_gains": {
-        "marge_plafond_gains_eur": 4130.0,
-        "marge_plafond_gains_relative": 0.11971014492753623,
-        "effectif_partants_releve": 14,
-        "rang_gains_lot": 8,
-        "bonus_direct": 0.0
-      },
-      "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 1.4947,
-      "forme_geny_direct": 2.1958,
-      "poids_geny_direct": 0.7,
-      "qualite_score": "CONTEXTE_PARTIEL",
-      "musique_exploitable": 5,
-      "historique_exploitable": 4,
-      "distance_proche": 1,
-      "comparabilite_moyenne": 0.2682,
-      "ferrures_historiques_comparees": 4,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2864015",
-      "forme_geny_meme_depart": 2.0754,
-      "sorties_geny_meme_depart": 1
     },
     {
       "numero": 9,
@@ -363,7 +379,9 @@
       "score_direct": 1.6721,
       "score_direct_sans_avis": 1.5264,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -495,7 +513,9 @@
       "score_direct": 1.3562,
       "score_direct_sans_avis": 1.3562,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -623,13 +643,17 @@
     {
       "numero": 10,
       "nom": "NEVADA HAUFOR",
-      "score_direct": 3.3565,
+      "score_direct": 3.4065,
       "score_direct_sans_avis": 3.3565,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 7565.0,
@@ -657,7 +681,9 @@
       "score_direct": 3.1155,
       "score_direct_sans_avis": 3.1151,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -750,7 +776,7 @@
       "gains_carriere_euros": 34450.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 8,
       "sorties_observees": 8,
       "fenetre_crack_jours": 1095,
@@ -766,7 +792,7 @@
       "historique_extrait_utc": "2026-12-13T10:41:59.963763+00:00",
       "source_historique": "https://www.geny.com/cheval/2875103-niagara-planchette",
       "identifiant_historique": "2875103",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     },
     "2": {
       "nom": "NEBBIO DU LIAMONE",
@@ -780,7 +806,7 @@
       "gains_carriere_euros": 31600.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 16,
       "sorties_observees": 16,
       "fenetre_crack_jours": 1095,
@@ -796,7 +822,7 @@
       "historique_extrait_utc": "2026-12-30T12:30:01.549979+00:00",
       "source_historique": "https://www.geny.com/cheval/2868298-nebbio-du-liamone",
       "identifiant_historique": "2868298",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     },
     "3": {
       "nom": "NOUGAYORQUE",
@@ -810,7 +836,7 @@
       "gains_carriere_euros": 30925.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 14,
       "sorties_observees": 14,
       "fenetre_crack_jours": 1095,
@@ -826,7 +852,7 @@
       "historique_extrait_utc": "2026-12-30T12:29:36.719800+00:00",
       "source_historique": "https://www.geny.com/cheval/2861475-nougayorque",
       "identifiant_historique": "2861475",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     },
     "4": {
       "nom": "NAPOLEON AS",
@@ -840,7 +866,7 @@
       "gains_carriere_euros": 30370.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -856,7 +882,7 @@
       "historique_extrait_utc": "2026-12-02T22:22:57.147684+00:00",
       "source_historique": "https://www.geny.com/cheval/2864015-napoleon-as",
       "identifiant_historique": "2864015",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     },
     "5": {
       "nom": "NOXUS JIEL",
@@ -870,7 +896,7 @@
       "gains_carriere_euros": 32780.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 7,
       "sorties_observees": 7,
       "fenetre_crack_jours": 1095,
@@ -886,7 +912,7 @@
       "historique_extrait_utc": "2026-12-14T05:29:46.140670+00:00",
       "source_historique": "https://www.geny.com/cheval/2878547-noxus-jiel",
       "identifiant_historique": "2878547",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     },
     "6": {
       "nom": "NOTRE SAXO D'AURE",
@@ -900,7 +926,7 @@
       "gains_carriere_euros": 33000.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 14,
       "sorties_observees": 14,
       "fenetre_crack_jours": 1095,
@@ -916,7 +942,7 @@
       "historique_extrait_utc": "2026-12-21T19:10:43.452114+00:00",
       "source_historique": "https://www.geny.com/cheval/2876330-notre-saxo-d-aure",
       "identifiant_historique": "2876330",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     },
     "7": {
       "nom": "NOBEL DU GERS",
@@ -930,7 +956,7 @@
       "gains_carriere_euros": 33730.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 6,
       "sorties_observees": 6,
       "fenetre_crack_jours": 1095,
@@ -946,7 +972,7 @@
       "historique_extrait_utc": "2026-12-21T19:11:08.278961+00:00",
       "source_historique": "https://www.geny.com/cheval/2882192-nobel-du-gers",
       "identifiant_historique": "2882192",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     },
     "8": {
       "nom": "NAIMAR",
@@ -960,7 +986,7 @@
       "gains_carriere_euros": 31900.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 5,
       "sorties_observees": 5,
       "fenetre_crack_jours": 1095,
@@ -976,7 +1002,7 @@
       "historique_extrait_utc": "2026-12-09T07:32:59.594426+00:00",
       "source_historique": "https://www.geny.com/cheval/2879002-naimar",
       "identifiant_historique": "2879002",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     },
     "9": {
       "nom": "NOWAK BONBON",
@@ -990,7 +1016,7 @@
       "gains_carriere_euros": 29305.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 11,
       "sorties_observees": 11,
       "fenetre_crack_jours": 1095,
@@ -1006,7 +1032,7 @@
       "historique_extrait_utc": "2026-12-09T07:14:59.483364+00:00",
       "source_historique": "https://www.geny.com/cheval/2885888-nowak-bonbon",
       "identifiant_historique": "2885888",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     },
     "10": {
       "nom": "NEVADA HAUFOR",
@@ -1020,7 +1046,7 @@
       "gains_carriere_euros": 26935.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 4,
       "sorties_observees": 4,
       "fenetre_crack_jours": 1095,
@@ -1036,7 +1062,7 @@
       "historique_extrait_utc": "2026-12-06T18:08:43.838658+00:00",
       "source_historique": "https://www.geny.com/cheval/2888540-nevada-haufor",
       "identifiant_historique": "2888540",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     },
     "11": {
       "nom": "NEW SPIRIT",
@@ -1050,7 +1076,7 @@
       "gains_carriere_euros": 14165.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -1066,7 +1092,7 @@
       "historique_extrait_utc": "2026-11-28T11:07:11.512506+00:00",
       "source_historique": "https://www.geny.com/cheval/2882986-new-spirit",
       "identifiant_historique": "2882986",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     },
     "12": {
       "nom": "NYSKIO SPORT",
@@ -1080,7 +1106,7 @@
       "gains_carriere_euros": 27780.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 8,
       "sorties_observees": 8,
       "fenetre_crack_jours": 1095,
@@ -1096,7 +1122,7 @@
       "historique_extrait_utc": "2026-11-30T21:10:04.852734+00:00",
       "source_historique": "https://www.geny.com/cheval/2870983-nyskio-sport",
       "identifiant_historique": "2870983",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     },
     "13": {
       "nom": "NO LIMITS QUICK",
@@ -1110,7 +1136,7 @@
       "gains_carriere_euros": 27120.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 8,
       "sorties_observees": 8,
       "fenetre_crack_jours": 1095,
@@ -1126,7 +1152,7 @@
       "historique_extrait_utc": "2026-12-09T07:34:50.144451+00:00",
       "source_historique": "https://www.geny.com/cheval/2885897-no-limits-quick",
       "identifiant_historique": "2885897",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     },
     "14": {
       "nom": "NOTORIOUS JIEL",
@@ -1140,7 +1166,7 @@
       "gains_carriere_euros": 29250.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2026-12-30T13:32:12.330821+00:00",
+      "calcule_sur_releve_utc": "2026-12-30T15:46:29.915926+00:00",
       "sorties_verifiees": 3,
       "sorties_observees": 3,
       "fenetre_crack_jours": 1095,
@@ -1156,7 +1182,7 @@
       "historique_extrait_utc": "2026-11-26T01:08:59.368616+00:00",
       "source_historique": "https://www.geny.com/cheval/2896002-notorious-jiel/course/1700112",
       "identifiant_historique": "2896002",
-      "calcul_utc": "2026-12-30T13:32:14.782144+00:00"
+      "calcul_utc": "2026-12-30T15:46:31.168793+00:00"
     }
   },
   "candidat_depart": {
@@ -1199,7 +1225,7 @@
   },
   "couverture_sources": {
     "avis_direct": {
-      "PMU": 0,
+      "PMU": 7,
       "Geny": 0,
       "ZEturf": 0
     },
@@ -1209,6 +1235,6 @@
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2026-12-30T13:32:14.782144+00:00",
+  "calcul_utc": "2026-12-30T15:46:31.168793+00:00",
   "premier_calcul_utc": "2026-12-30T11:17:36.372250+00:00"
 }
