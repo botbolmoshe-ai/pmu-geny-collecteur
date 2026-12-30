@@ -1,17 +1,21 @@
 {
-  "controle_utc": "2026-12-30T17:17:09.886490+00:00",
+  "controle_utc": "2026-12-30T17:32:15.788744+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2026-12-30T17:15:55.682342+00:00",
+    "plan_utc": "2026-12-30T17:31:19.729358+00:00",
     "date": "2026-12-30",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "GLOBAL",
+    "mode": "PREPARATION_J1",
     "date_preparation": null,
-    "preparation_j1": null,
+    "preparation_j1": {
+      "date": "2026-12-31",
+      "creneau": "2026-12-30T18:30:00+01:00",
+      "controle_21h": false
+    },
     "date_bilan": null,
-    "global_du": true,
+    "global_du": false,
     "secours_pmu": true,
     "reference_jalons_utc": "2026-12-30T13:12:00+00:00",
     "selection": [],
@@ -21,181 +25,8 @@
     "prochain_rapprochement_utc": "2026-12-30T17:50:00+00:00",
     "prochain_besoin_utc": "2026-12-30T17:50:00+00:00"
   },
-  "courses": [
-    {
-      "course": "2026-12-30_R4C8",
-      "top3_direct_et_ml": true,
-      "jalons": {
-        "H4": {
-          "echeance": "2026-12-30T09:12:00+00:00",
-          "controle_utc": "2026-12-30T09:14:32.936426+00:00",
-          "reference_utc": "2026-12-30T13:12:00+00:00",
-          "demarrage_utc": "2026-12-30T09:12:27.363482+00:00",
-          "version_jalons": "H3_H2_QUOTIDIENS",
-          "fin_calcul_utc": "2026-12-30T09:13:41.502041+00:00",
-          "publication_utc": "2026-12-30T09:14:32.766249+00:00",
-          "statut": "PUBLIE_A_TEMPS",
-          "retard_secondes": 152.766249,
-          "versions": {
-            "direct": {
-              "calcul_utc": "2026-12-30T09:13:37.339670+00:00",
-              "publication_utc": "2026-12-30T09:14:32.766249+00:00",
-              "sha256": "0ef2869a1d80e67096801ec5bf47f5d6d93046ff0b2538abad494ecb805b47fa",
-              "fichier": "jalons/2026-12-30_R4C8/H4_direct_20261230T091337339670Z.json",
-              "empreinte_modele": null,
-              "lecture_sheets_utc": "2026-12-30T09:14:32.766249+00:00",
-              "capture_partants_utc": "2026-12-30T09:12:42.257678+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-30",
-                  "code": "R4C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE LA NIEVRE",
-                  "discipline": "TROT_MONTE",
-                  "distance_m": 2850
-                },
-                "depart": "2026-12-30T18:20:00+01:00"
-              }
-            },
-            "ml": {
-              "calcul_utc": "2026-12-30T09:13:41.502041+00:00",
-              "publication_utc": "2026-12-30T09:14:32.766249+00:00",
-              "sha256": "c5bea224f979c018f226409192244ad501a1407b6f252e4d8ab86a9f26005354",
-              "fichier": "jalons/2026-12-30_R4C8/H4_ml_20261230T091341502041Z.json",
-              "empreinte_modele": "ea7f535e369834312f604c0e7d826df17ab5ad32aa27c55671cea87f9c771f98",
-              "lecture_sheets_utc": "2026-12-30T09:14:32.766249+00:00",
-              "capture_partants_utc": "2026-12-30T09:12:42.257678+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-30",
-                  "code": "R4C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE LA NIEVRE",
-                  "discipline": "TROT_MONTE",
-                  "distance_m": 2850
-                },
-                "depart": "2026-12-30T18:20:00+01:00"
-              }
-            }
-          }
-        },
-        "H3": {
-          "echeance": "2026-12-30T10:12:00+00:00",
-          "controle_utc": "2026-12-30T10:14:41.131585+00:00",
-          "reference_utc": "2026-12-30T13:12:00+00:00",
-          "demarrage_utc": "2026-12-30T10:12:28.567519+00:00",
-          "version_jalons": "H3_H2_QUOTIDIENS",
-          "fin_calcul_utc": "2026-12-30T10:13:47.485130+00:00",
-          "publication_utc": "2026-12-30T10:14:40.962789+00:00",
-          "statut": "PUBLIE_A_TEMPS",
-          "retard_secondes": 160.962789,
-          "versions": {
-            "direct": {
-              "calcul_utc": "2026-12-30T10:13:42.928758+00:00",
-              "publication_utc": "2026-12-30T10:14:40.962789+00:00",
-              "sha256": "61ef443a4e5637733930f2a3cc7afb31e832e007a38de322d198b7d8d80a9992",
-              "fichier": "jalons/2026-12-30_R4C8/H3_direct_20261230T101342928758Z.json",
-              "empreinte_modele": null,
-              "lecture_sheets_utc": "2026-12-30T10:14:40.962789+00:00",
-              "capture_partants_utc": "2026-12-30T10:12:43.276156+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-30",
-                  "code": "R4C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE LA NIEVRE",
-                  "discipline": "TROT_MONTE",
-                  "distance_m": 2850
-                },
-                "depart": "2026-12-30T18:20:00+01:00"
-              }
-            },
-            "ml": {
-              "calcul_utc": "2026-12-30T10:13:47.485130+00:00",
-              "publication_utc": "2026-12-30T10:14:40.962789+00:00",
-              "sha256": "d103d093359b2a15521f348c891fb75d7234bb36363ff818311e922df4f24624",
-              "fichier": "jalons/2026-12-30_R4C8/H3_ml_20261230T101347485130Z.json",
-              "empreinte_modele": "ea7f535e369834312f604c0e7d826df17ab5ad32aa27c55671cea87f9c771f98",
-              "lecture_sheets_utc": "2026-12-30T10:14:40.962789+00:00",
-              "capture_partants_utc": "2026-12-30T10:12:43.276156+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-30",
-                  "code": "R4C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE LA NIEVRE",
-                  "discipline": "TROT_MONTE",
-                  "distance_m": 2850
-                },
-                "depart": "2026-12-30T18:20:00+01:00"
-              }
-            }
-          }
-        },
-        "H2": {
-          "echeance": "2026-12-30T11:12:00+00:00",
-          "controle_utc": "2026-12-30T11:14:24.515581+00:00",
-          "reference_utc": "2026-12-30T13:12:00+00:00",
-          "demarrage_utc": "2026-12-30T11:12:28.397471+00:00",
-          "version_jalons": "H3_H2_QUOTIDIENS",
-          "fin_calcul_utc": "2026-12-30T11:13:40.788221+00:00",
-          "publication_utc": "2026-12-30T11:14:24.343968+00:00",
-          "statut": "PUBLIE_A_TEMPS",
-          "retard_secondes": 144.343968,
-          "versions": {
-            "direct": {
-              "calcul_utc": "2026-12-30T11:13:36.555103+00:00",
-              "publication_utc": "2026-12-30T11:14:24.343968+00:00",
-              "sha256": "39fc013e5da3a51809e699e32a8fab519212b938ba4633988e48991e13c7b52e",
-              "fichier": "jalons/2026-12-30_R4C8/H2_direct_20261230T111336555103Z.json",
-              "empreinte_modele": null,
-              "lecture_sheets_utc": "2026-12-30T11:14:24.343968+00:00",
-              "capture_partants_utc": "2026-12-30T11:12:42.194372+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-30",
-                  "code": "R4C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE LA NIEVRE",
-                  "discipline": "TROT_MONTE",
-                  "distance_m": 2850
-                },
-                "depart": "2026-12-30T18:20:00+01:00"
-              }
-            },
-            "ml": {
-              "calcul_utc": "2026-12-30T11:13:40.788221+00:00",
-              "publication_utc": "2026-12-30T11:14:24.343968+00:00",
-              "sha256": "b2a94518a83fd72618c09a67a9c0155a4ac8f0342f9ccfe714745b9a4faf16de",
-              "fichier": "jalons/2026-12-30_R4C8/H2_ml_20261230T111340788221Z.json",
-              "empreinte_modele": "ea7f535e369834312f604c0e7d826df17ab5ad32aa27c55671cea87f9c771f98",
-              "lecture_sheets_utc": "2026-12-30T11:14:24.343968+00:00",
-              "capture_partants_utc": "2026-12-30T11:12:42.194372+00:00",
-              "programme_pmu": {
-                "identite": {
-                  "date": "2026-12-30",
-                  "code": "R4C8",
-                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-                  "nom": "PRIX DE LA NIEVRE",
-                  "discipline": "TROT_MONTE",
-                  "distance_m": 2850
-                },
-                "depart": "2026-12-30T18:20:00+01:00"
-              }
-            }
-          }
-        }
-      }
-    }
-  ],
+  "courses": [],
   "erreurs": [],
-  "global": {
-    "statut": "PUBLIE",
-    "programmes": {
-      "2026-12-30": "2026-12-30T17:16:08.133697+00:00",
-      "2026-12-31": "2026-12-30T17:16:10.961267+00:00"
-    }
-  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2026-12-30",
@@ -291,5 +122,6 @@
     },
     "reference_utc": "2026-12-30T13:12:00+00:00"
   },
-  "ipr_jalons_figes": {}
+  "ipr_jalons_figes": {},
+  "ipr_controle": "INDISPONIBLE"
 }
