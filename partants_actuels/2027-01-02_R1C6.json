@@ -1,0 +1,493 @@
+{
+  "date": "2027-01-02",
+  "course": "R1C6",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "handicapPoids",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "JEZABELLE BIE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 23396500,
+        "gainsVictoires": 11970000,
+        "gainsPlace": 11426500,
+        "gainsAnneeEnCours": 240000,
+        "gainsAnneePrecedente": 1525000
+      }
+    },
+    {
+      "nom": "KATCHINA FOR CLARA",
+      "deferre": "PROTEGE_ANTERIEURS_DEFERRRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 26086500,
+        "gainsVictoires": 11165000,
+        "gainsPlace": 14921500,
+        "gainsAnneeEnCours": 10675000,
+        "gainsAnneePrecedente": 10030000
+      }
+    },
+    {
+      "nom": "JOKER DE FROULAY",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 29204000,
+        "gainsVictoires": 11295000,
+        "gainsPlace": 17909000,
+        "gainsAnneeEnCours": 11672000,
+        "gainsAnneePrecedente": 2780000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-30T13:33:30.336868+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "JEZABELLE BIE-ALL IN LAS VEGAS-DIJON",
+      "driver_jockey": "J. MAILLARD",
+      "entraineur": "M. IZZO",
+      "proprietaire": "J.Ph. IZZO",
+      "musique_pmu": "0mDa0a0a8a0a6m(25)6mDm",
+      "sexe": "Femelle",
+      "age_ans": 8,
+      "gains_euros": 233965.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "nom": "JEZABELLE BIE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "KATCHINA FOR CLARA-VISTA FOR CLARA-TORNADO BELLO",
+      "driver_jockey": "Mlle M. MENDIBOURE",
+      "entraineur": "CH. MOTTIER",
+      "proprietaire": "J.G. VAN EECKHAUTE",
+      "ferrure": "DP/PA",
+      "musique_pmu": "3mDm1mDm3m1m3m1m3mDm",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 260865.0,
+      "nom": "KATCHINA FOR CLARA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "JOKER DE FROULAY-ALEZANE-MAGNIFICENT RODNEY",
+      "driver_jockey": "Mlle E. BOUCLET",
+      "entraineur": "M. MOTTIER",
+      "proprietaire": "Ecurie D.M. MOTTIER",
+      "ferrure": "D4",
+      "musique_pmu": "Dm1m1mAm2m1m2m2mDm4m",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 292040.0,
+      "nom": "JOKER DE FROULAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "JANE AIMEE-ORANGE AMERE-PACHA DU PONT",
+      "driver_jockey": "P. MAUGENDRE-LE MEUR",
+      "entraineur": "Sté. Ent. Christophe CLIN",
+      "proprietaire": "M. HULMEL",
+      "musique_pmu": "2m2a8a0a3m(25)9a6a1m8a",
+      "sexe": "Femelle",
+      "age_ans": 8,
+      "gains_euros": 309390.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "nom": "JANE AIMEE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "IMPERATOR D'ELA-REVILLE-CARAT WILLIAMS",
+      "driver_jockey": "A. LAY POTTIER",
+      "entraineur": "M. VARIN",
+      "proprietaire": "Ecurie Hervé GUERIN",
+      "ferrure": "D4",
+      "musique_pmu": "9a5a5a1a4a0aAa7a6a0a",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 366964.0,
+      "nom": "IMPERATOR D'ELA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "ILTON ROYAL-UMA ROYALE-TAG WOOD",
+      "driver_jockey": "Mlle A. POULAIN",
+      "entraineur": "A.PH. GRIMAULT",
+      "proprietaire": "Ecurie Alexis GRIMAULT",
+      "ferrure": "D4",
+      "musique_pmu": "7m5m8a6m0a5m8m5m(25)8m",
+      "sexe": "Hongre",
+      "age_ans": 9,
+      "gains_euros": 368160.0,
+      "nom": "ILTON ROYAL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "JUPITER DE PLAY-CEPHEE DE KACY-DRAGON DU FRESNE",
+      "driver_jockey": "TH. ROULLIER",
+      "entraineur": "LEO ABRIVARD",
+      "proprietaire": "J. COTTEL",
+      "ferrure": "D4",
+      "musique_pmu": "3mDm3m3m8mDm1m2m9mDm",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 395360.0,
+      "nom": "JUPITER DE PLAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "JONGLEUSE DE LUNE-COLOMBE ROYALE-CASH AND GO",
+      "driver_jockey": "Mme CL. VERVA",
+      "entraineur": "K. LEBLANC",
+      "proprietaire": "ELEVAGE ALWAYS WITH ME",
+      "ferrure": "DP/PA",
+      "musique_pmu": "Da0a5a6a2a5aAa0a7a0a",
+      "sexe": "Femelle",
+      "age_ans": 8,
+      "gains_euros": 409220.0,
+      "nom": "JONGLEUSE DE LUNE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "JE REVE DU BOIS-BALLERINE DU BOIS-REVE DE BEYLEV",
+      "driver_jockey": "L. CHEVROLLIER",
+      "entraineur": "CH.M. BRUNEAU",
+      "proprietaire": "V. MARC-MARTIN",
+      "musique_pmu": "DaDaDaDa3a5a7a0a8aDa",
+      "sexe": "Hongre",
+      "age_ans": 8,
+      "gains_euros": 419565.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "nom": "JE REVE DU BOIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "GO OR NOT-QUALIE PICARDE-HYPERIS",
+      "driver_jockey": "R. VILAULT",
+      "entraineur": "A. BONNEFOY",
+      "proprietaire": "A. BONNEFOY",
+      "ferrure": "D4",
+      "musique_pmu": "0m5m8a9m7m6m4m(25)0m7m",
+      "sexe": "Hongre",
+      "age_ans": 11,
+      "gains_euros": 446465.0,
+      "nom": "GO OR NOT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "HEDEN CRUZ-MIMONE-APPRENTI SORCIER",
+      "driver_jockey": "M. POTIER",
+      "entraineur": "L. LERENARD",
+      "proprietaire": "Ecurie de BELGRAVE",
+      "ferrure": "D4",
+      "musique_pmu": "DmDmDm3m3a5m5m9mDm2m",
+      "sexe": "Hongre",
+      "age_ans": 10,
+      "gains_euros": 499170.0,
+      "nom": "HEDEN CRUZ",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "GRANIT MESLOIS-SEXY MESLOISE-SHADOW D'ODYSSEE",
+      "driver_jockey": "Mme CH. L. DAVID",
+      "entraineur": "P. BELLOCHE",
+      "proprietaire": "Ecurie B",
+      "ferrure": "D4",
+      "musique_pmu": "7m0aDm9m0a5m4m8m0a(24)",
+      "sexe": "Hongre",
+      "age_ans": 11,
+      "gains_euros": 581880.0,
+      "nom": "GRANIT MESLOIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "HIDALGO DES NOES-ROSINA DU PONT-OPIUM",
+      "driver_jockey": "Mlle L.A. LECOQ",
+      "entraineur": "St. PROVOOST",
+      "proprietaire": "Ecurie DANOVER",
+      "ferrure": "DA",
+      "musique_pmu": "0m0a8a7a2a6a5a0a4a8a",
+      "sexe": "Hongre",
+      "age_ans": 10,
+      "gains_euros": 584230.0,
+      "nom": "HIDALGO DES NOES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "KELLY DE BANVILLE-BARTAVELLE DU RIB-ERIDAN",
+      "driver_jockey": "Mlle E. LACOMBLEZ",
+      "entraineur": "S. BOURLIER",
+      "proprietaire": "Y. FOURNIER",
+      "ferrure": "D4",
+      "musique_pmu": "3m3m7m6m3m5m7m(25)3m3m",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 610030.0,
+      "nom": "KELLY DE BANVILLE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+        "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C6/participants",
+          "capture_utc": "2026-12-30T13:33:30.336868+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

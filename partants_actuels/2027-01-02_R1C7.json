@@ -1,0 +1,558 @@
+{
+  "date": "2027-01-02",
+  "course": "R1C7",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "KISS ME DE MADKER",
+      "deferre": "DEFERRE_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 10708000,
+        "gainsVictoires": 5670000,
+        "gainsPlace": 5038000,
+        "gainsAnneeEnCours": 3577500,
+        "gainsAnneePrecedente": 4517000
+      }
+    },
+    {
+      "nom": "KRONA VIKING",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 10535000,
+        "gainsVictoires": 4365000,
+        "gainsPlace": 6170000,
+        "gainsAnneeEnCours": 2318000,
+        "gainsAnneePrecedente": 3269000
+      }
+    },
+    {
+      "nom": "KARA DE PIERREPONT",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 11388000,
+        "gainsVictoires": 9990000,
+        "gainsPlace": 1398000,
+        "gainsAnneeEnCours": 4735000,
+        "gainsAnneePrecedente": 3023000
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-30T13:33:38.780980+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "KISS ME DE MADKER-VODKA DE MADKER-SEDUISANT FOUTEAU",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "CH.A. MALLET",
+      "proprietaire": "Ecurie Christophe MALLET",
+      "ferrure": "DP",
+      "musique_pmu": "Da3a3a3a5a3a3a4a3a3a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 107080.0,
+      "nom": "KISS ME DE MADKER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "KRONA VIKING-CIRENE D'ELFE-OFFSHORE DREAM",
+      "driver_jockey": "D. BROHIER",
+      "entraineur": "D. BROHIER",
+      "proprietaire": "D. BROHIER",
+      "musique_pmu": "2a4a2a3a6a3aDa4a6aDa",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 105350.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "nom": "KRONA VIKING",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "KARA DE PIERREPONT-CORSICA CASTELETS-TAG WOOD",
+      "driver_jockey": "A. ABRIVARD",
+      "entraineur": "J.G. VAN EECKHAUTE",
+      "proprietaire": "Ecurie du COJEUL",
+      "ferrure": "D4",
+      "musique_pmu": "Da4a1a2a1a6a7a1a7a9a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 113880.0,
+      "nom": "KARA DE PIERREPONT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "KELLISIA GIRL-POM GIRL-UN AMOUR D'HAUFOR",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "Y. DREUX",
+      "proprietaire": "Y. DREUX",
+      "ferrure": "D4",
+      "musique_pmu": "8a1aDaDa5a7a7a2a1a7a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 109245.0,
+      "nom": "KELLISIA GIRL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "KAROLENE D'ETANG-SOIELENE-UN AMOUR D'HAUFOR",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "CH. BIGEON",
+      "proprietaire": "ELEVAGE DE L'ETANG",
+      "ferrure": "D4",
+      "musique_pmu": "4a0a0a0a5a7a(25)9a1a2a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 113255.0,
+      "nom": "KAROLENE D'ETANG",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "KALAMITY DE CHENU-VUELTA DE CHENU-EYE OF THE STORM",
+      "driver_jockey": "G. GELORMINI",
+      "entraineur": "Ch. DREUX",
+      "proprietaire": "Ecurie HORSE AVENIR",
+      "ferrure": "DP/PA",
+      "musique_pmu": "DaDaDaDa6a8a9a9aDa1a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 108020.0,
+      "nom": "KALAMITY DE CHENU",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "KATE DU RIL-SONATE D'AUNOU-BRILLANTISSIME",
+      "driver_jockey": "F. OUVRIE",
+      "entraineur": "R. DERIEUX",
+      "proprietaire": "L. DERIEUX",
+      "ferrure": "D4",
+      "musique_pmu": "0a9a1a4a1a2a1a3a1a1a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 110530.0,
+      "nom": "KATE DU RIL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "KATINKA COTON-VENUS FORCE-UNICLOVE",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "G. LESSIEU",
+      "proprietaire": "Michaël FAUVEL",
+      "ferrure": "D4",
+      "musique_pmu": "5a7aDa2aDa1aDa8a9a7a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 110185.0,
+      "nom": "KATINKA COTON",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "KELOMA DREAM-CAPUCINE FANAC-TRESOR WIC",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "L.M. DAVID",
+      "proprietaire": "Ecurie L.M. DAVID",
+      "ferrure": "D4",
+      "musique_pmu": "3a2a9aDaDa1a9a5a2a5a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 114915.0,
+      "nom": "KELOMA DREAM",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "KATYLAND-OPUNTIA-ROC MESLOIS",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "M. SASSIER",
+      "proprietaire": "Ecurie JYR",
+      "ferrure": "D4",
+      "musique_pmu": "7a6a1a1a1a4a2aDa5a(25)",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 103690.0,
+      "nom": "KATYLAND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "KOTKITA GIRL-CESSE GIRL-LOVE YOU",
+      "driver_jockey": "A. BOURGOIN-TIMBERT",
+      "entraineur": "Y. DREUX",
+      "proprietaire": "Y. DREUX",
+      "ferrure": "D4",
+      "musique_pmu": "6a2aDa0a0a5aDa0a(25)8a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 99140.0,
+      "nom": "KOTKITA GIRL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "KATELINE DE BRY-TEMPETE D'OR-BOLD EAGLE",
+      "driver_jockey": "M. MOTTIER",
+      "entraineur": "R. DERIEUX",
+      "proprietaire": "Ecurie SERENITE",
+      "ferrure": "D4",
+      "musique_pmu": "0a8a3a2a3a2a(25)4a0a3a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 101070.0,
+      "nom": "KATELINE DE BRY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "KAMTCHATKA-ULTRA CHARMEUSE-BILIBILI",
+      "driver_jockey": "F. DESMIGNEUX",
+      "entraineur": "PH. DAUGEARD",
+      "proprietaire": "V. MENACHE",
+      "ferrure": "PA",
+      "musique_pmu": "4a0a5a4aDa3a6a2a5a5a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 101280.0,
+      "nom": "KAMTCHATKA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "KELOWA STARDUST-BRITTANIA STARDUST-ORLANDO VICI",
+      "driver_jockey": "J.F. SENET",
+      "entraineur": "J.F. SENET",
+      "proprietaire": "Ecurie STARDUST RACING",
+      "ferrure": "D4",
+      "musique_pmu": "4a2a0a5a9a7a2a4a0a7a",
+      "sexe": "Femelle",
+      "age_ans": 7,
+      "gains_euros": 99950.0,
+      "nom": "KELOWA STARDUST",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "categorieParticularite",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 14,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+        "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027/R1/C7/participants",
+          "capture_utc": "2026-12-30T13:33:38.780980+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}

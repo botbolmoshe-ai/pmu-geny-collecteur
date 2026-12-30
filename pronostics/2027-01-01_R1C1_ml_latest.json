@@ -1,10 +1,10 @@
 {
   "date": "2027-01-01",
   "course": "R1C1",
-  "calcul_utc": "2026-12-30T11:17:19.255984+00:00",
+  "calcul_utc": "2026-12-30T13:31:45.699689+00:00",
   "depart": "2027-01-01T12:13:00+01:00",
-  "donnees_observees_utc": "2026-12-30T11:17:13.013494+00:00",
-  "avis_observes_utc": "2026-12-30T11:17:13.469481+00:00",
+  "donnees_observees_utc": "2026-12-30T13:31:35.849697+00:00",
+  "avis_observes_utc": "2026-12-30T13:31:36.036652+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -105,13 +105,13 @@
     "marge_plafond_gains_relative"
   ],
   "couverture_variables": {
-    "courses_30j": 11,
-    "courses_60j": 11,
-    "courses_120j": 11,
+    "courses_30j": 12,
+    "courses_60j": 12,
+    "courses_120j": 12,
     "podiums_30j": 10,
     "podiums_120j": 10,
-    "victoires_120j": 11,
-    "disqualifications_120j": 11,
+    "victoires_120j": 12,
+    "disqualifications_120j": 12,
     "score_forme": 10,
     "forme_30j": 10,
     "forme_ancien": 2,
@@ -140,13 +140,13 @@
     "discipline_montee": 15,
     "forme_pmu_discipline": 10,
     "forme_geny_comparable": 10,
-    "forme_ferrure_neutre": 5,
-    "forme_ferrure_moderee": 5,
-    "forme_ferrure_actuelle": 5,
+    "forme_ferrure_neutre": 7,
+    "forme_ferrure_moderee": 7,
+    "forme_ferrure_actuelle": 7,
     "chrono_comparable_mediane_sec_km": 0,
     "chrono_comparable_nb_sorties": 0,
-    "tandem_podium_lisse": 7,
-    "tandem_courses": 7,
+    "tandem_podium_lisse": 8,
+    "tandem_courses": 8,
     "avis_pmu_structure": 0,
     "position_autostart_absolue": 0,
     "depart_autostart": 0,
@@ -158,8 +158,8 @@
     "recul_depart_m": 15,
     "est_crack": 0,
     "est_haut_potentiel": 0,
-    "sorties_geny_comparables_120j": 11,
-    "ferrures_historiques_comparees": 5,
+    "sorties_geny_comparables_120j": 12,
+    "ferrures_historiques_comparees": 7,
     "duo_sorties": 3,
     "duo_victoires_pct": 3,
     "duo_podiums_pct": 3,
@@ -174,10 +174,10 @@
     "confrontations_gagnees_pct": 2,
     "avis_pmu_editorial_top3": 0,
     "avis_pmu_score_texte": 0,
-    "avis_geny_favori": 0,
-    "avis_geny_opposant": 0,
-    "avis_geny_outsider": 0,
-    "avis_geny_delaisse": 0,
+    "avis_geny_favori": 3,
+    "avis_geny_opposant": 3,
+    "avis_geny_outsider": 3,
+    "avis_geny_delaisse": 3,
     "avis_geny_aptitude_parcours": 0,
     "avis_geny_risque_faute": 0,
     "avis_geny_preparation": 0,
@@ -187,9 +187,9 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 9,
-    "carriere_victoires": 9,
-    "carriere_podiums": 9,
+    "carriere_sorties": 12,
+    "carriere_victoires": 12,
+    "carriere_podiums": 12,
     "saison_sorties": 0,
     "saison_taux_victoires": 0,
     "saison_taux_podiums": 0,
@@ -205,7 +205,7 @@
       }
     },
     "Geny": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 3,
       "observations_apprentissage": {
         "avis_geny_favori": 1235,
         "avis_geny_opposant": 1235,
@@ -228,7 +228,7 @@
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 9,
+      "partants_renseignes": 12,
       "observations_apprentissage": {
         "carriere_sorties": 921,
         "carriere_victoires": 921,
@@ -250,7 +250,7 @@
       }
     },
     "Tandem cheval-driver": {
-      "partants_renseignes": 8,
+      "partants_renseignes": 9,
       "observations_apprentissage": {
         "tandem_courses": 479,
         "tandem_podium_lisse": 479,
@@ -347,6 +347,10 @@
         "marge_plafond_gains_relative": 1.0,
         "effectif_partants_releve": 15,
         "rang_gains_lot": 10,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
         "age_relatif_lot": 0.0
       }
     },
@@ -444,6 +448,10 @@
         "marge_plafond_gains_relative": 1.0,
         "effectif_partants_releve": 15,
         "rang_gains_lot": 10,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
         "age_relatif_lot": 0.0
       }
     },
@@ -530,16 +538,21 @@
         "marge_plafond_gains_relative": 1.0,
         "effectif_partants_releve": 15,
         "rang_gains_lot": 10,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
         "age_relatif_lot": 0.0
       }
     },
     {
       "numero": 4,
-      "cheval_id": "",
+      "cheval_id": "2912238",
       "nom": "O SOLE MIO GRIFF",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
-        "tandem": "NON_VERIFIE",
+        "tandem": "QUALIFIE",
         "avis": "NON_VERIFIE",
         "crack": "NON_APPLICABLE",
         "haut_potentiel": "NON_APPLICABLE",
@@ -550,11 +563,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2912238-o-sole-mio-griff",
+      "historique_extrait_utc": "2026-12-30T12:08:15.039120+00:00",
       "intervenants_pmu": {
         "driver_score": "ACOLLETTE",
         "entraineur_score": "STEENTRETDHUE"
@@ -581,6 +594,9 @@
         "taux_podium_distance": 0.0,
         "nb_partants": 15.0,
         "sorties_geny_comparables_120j": 1,
+        "carriere_sorties": 1,
+        "carriere_victoires": 0,
+        "carriere_podiums": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.25,
@@ -602,6 +618,14 @@
         "entraineur_courses_observees_90j": 6,
         "entraineur_podiums_observes_90j": 0,
         "recul_depart_m": 0,
+        "tandem_podium_lisse": 0.20833333333333334,
+        "tandem_courses": 1,
+        "forme_ferrure_neutre": 1.2,
+        "ferrures_historiques_comparees": 1,
+        "forme_ferrure_moderee": 1.2,
+        "forme_ferrure_actuelle": 1.2,
+        "disqualifications_120j_documentees": 1,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -735,9 +759,10 @@
     },
     {
       "numero": 6,
-      "cheval_id": "",
+      "cheval_id": "2912241",
       "nom": "OVER AND OVER",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -750,11 +775,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2912241-over-and-over",
+      "historique_extrait_utc": "2026-12-30T12:09:20.544803+00:00",
       "intervenants_pmu": {
         "driver_score": "PYVERVA",
         "entraineur_score": "TLEBELLER"
@@ -781,6 +806,9 @@
         "taux_podium_distance": 0.0,
         "nb_partants": 15.0,
         "sorties_geny_comparables_120j": 1,
+        "carriere_sorties": 1,
+        "carriere_victoires": 0,
+        "carriere_podiums": 0,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.22580645161290322,
@@ -802,6 +830,12 @@
         "entraineur_courses_observees_90j": 2,
         "entraineur_podiums_observes_90j": 0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 1.2,
+        "ferrures_historiques_comparees": 1,
+        "forme_ferrure_moderee": 1.2,
+        "forme_ferrure_actuelle": 1.2,
+        "disqualifications_120j_documentees": 1,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1039,6 +1073,9 @@
       "cheval_id": "2910343",
       "nom": "ONE TURGOT",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "disqualifications_documentees": "INEXISTANT",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -1051,11 +1088,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
+      "historique_ok": true,
+      "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "source_historique": "https://www.geny.com/cheval/2910343-one-turgot",
+      "historique_extrait_utc": "2026-12-30T11:37:03.300484+00:00",
       "intervenants_pmu": {
         "driver_score": "AVOISIN",
         "entraineur_score": "FBLANDIN"
@@ -1063,13 +1100,13 @@
       "driver_pmu_libelle": "A. VOISIN",
       "score_direct_pmu": 4.22,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 0,
+        "courses_120j": 0,
         "podiums_30j": null,
         "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
         "score_forme": null,
         "forme_30j": null,
         "forme_ancien": null,
@@ -1081,6 +1118,10 @@
         "aptitude_hippodrome": null,
         "taux_podium_distance": null,
         "nb_partants": 15.0,
+        "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 3,
+        "carriere_victoires": 0,
+        "carriere_podiums": 1,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.21428571428571427,
@@ -1101,8 +1142,8 @@
         "entraineur_sorties_observees_90j": 10,
         "entraineur_courses_observees_90j": 8,
         "entraineur_podiums_observes_90j": 2,
-        "entraineur_sorties_observees_30j": 6,
-        "entraineur_podium_lisse_30j": 0.18181818181818182,
+        "entraineur_sorties_observees_30j": 5,
+        "entraineur_podium_lisse_30j": 0.2,
         "recul_depart_m": 0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
@@ -1309,8 +1350,8 @@
         "entraineur_sorties_observees_90j": 23,
         "entraineur_courses_observees_90j": 22,
         "entraineur_podiums_observes_90j": 9,
-        "entraineur_sorties_observees_30j": 16,
-        "entraineur_podium_lisse_30j": 0.3333333333333333,
+        "entraineur_sorties_observees_30j": 15,
+        "entraineur_podium_lisse_30j": 0.35,
         "recul_depart_m": 0,
         "tandem_podium_lisse": 0.33088235294117646,
         "tandem_courses": 1,
@@ -1735,8 +1776,8 @@
         "entraineur_sorties_observees_90j": 26,
         "entraineur_courses_observees_90j": 23,
         "entraineur_podiums_observes_90j": 7,
-        "entraineur_sorties_observees_30j": 19,
-        "entraineur_podium_lisse_30j": 0.16666666666666666,
+        "entraineur_sorties_observees_30j": 18,
+        "entraineur_podium_lisse_30j": 0.17391304347826086,
         "entraineur_g1_sorties_observees": 3,
         "entraineur_g1_courses_observees": 2,
         "entraineur_g1_podiums_observes": 1,
@@ -1861,16 +1902,16 @@
       "score_non_calibre": 0.52914
     },
     {
-      "numero": 2,
-      "nom": "ORAGE D'ETE",
-      "cheval_id": "",
-      "score_non_calibre": 0.43199
-    },
-    {
       "numero": 7,
       "nom": "OTHAN DE GODREL",
       "cheval_id": "2896538",
       "score_non_calibre": 0.41968
+    },
+    {
+      "numero": 6,
+      "nom": "OVER AND OVER",
+      "cheval_id": "2912241",
+      "score_non_calibre": 0.41621
     },
     {
       "numero": 12,
@@ -1879,28 +1920,28 @@
       "score_non_calibre": 0.39067
     },
     {
-      "numero": 1,
-      "nom": "OBIWAN DU NOYER",
-      "cheval_id": "",
-      "score_non_calibre": 0.36765
-    },
-    {
-      "numero": 3,
-      "nom": "ORIOL",
-      "cheval_id": "",
-      "score_non_calibre": 0.36555
-    },
-    {
       "numero": 9,
       "nom": "ONE TURGOT",
       "cheval_id": "2910343",
-      "score_non_calibre": 0.3471
+      "score_non_calibre": 0.38923
     },
     {
-      "numero": 6,
-      "nom": "OVER AND OVER",
+      "numero": 2,
+      "nom": "ORAGE D'ETE",
       "cheval_id": "",
-      "score_non_calibre": 0.31894
+      "score_non_calibre": 0.34162
+    },
+    {
+      "numero": 4,
+      "nom": "O SOLE MIO GRIFF",
+      "cheval_id": "2912238",
+      "score_non_calibre": 0.33549
+    },
+    {
+      "numero": 1,
+      "nom": "OBIWAN DU NOYER",
+      "cheval_id": "",
+      "score_non_calibre": 0.28401
     },
     {
       "numero": 5,
@@ -1909,10 +1950,10 @@
       "score_non_calibre": 0.28223
     },
     {
-      "numero": 4,
-      "nom": "O SOLE MIO GRIFF",
+      "numero": 3,
+      "nom": "ORIOL",
       "cheval_id": "",
-      "score_non_calibre": 0.25996
+      "score_non_calibre": 0.28218
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."

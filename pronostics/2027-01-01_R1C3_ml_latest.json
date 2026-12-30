@@ -1,10 +1,10 @@
 {
   "date": "2027-01-01",
   "course": "R1C3",
-  "calcul_utc": "2026-12-30T11:17:29.242658+00:00",
+  "calcul_utc": "2026-12-30T13:32:02.728645+00:00",
   "depart": "2027-01-01T13:23:00+01:00",
-  "donnees_observees_utc": "2026-12-30T11:17:24.568827+00:00",
-  "avis_observes_utc": "2026-12-30T11:17:24.860058+00:00",
+  "donnees_observees_utc": "2026-12-30T13:31:54.688809+00:00",
+  "avis_observes_utc": "2026-12-30T13:31:54.895309+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -105,21 +105,21 @@
     "marge_plafond_gains_relative"
   ],
   "couverture_variables": {
-    "courses_30j": 9,
-    "courses_60j": 9,
-    "courses_120j": 9,
-    "podiums_30j": 4,
-    "podiums_120j": 6,
-    "victoires_120j": 9,
-    "disqualifications_120j": 9,
-    "score_forme": 6,
-    "forme_30j": 4,
-    "forme_ancien": 4,
-    "jours_repos": 8,
+    "courses_30j": 12,
+    "courses_60j": 12,
+    "courses_120j": 12,
+    "podiums_30j": 7,
+    "podiums_120j": 9,
+    "victoires_120j": 12,
+    "disqualifications_120j": 12,
+    "score_forme": 9,
+    "forme_30j": 7,
+    "forme_ancien": 5,
+    "jours_repos": 11,
     "distance_m": 12,
-    "distance_ecart_m": 8,
-    "aptitude_hippodrome": 6,
-    "taux_podium_distance": 6,
+    "distance_ecart_m": 11,
+    "aptitude_hippodrome": 8,
+    "taux_podium_distance": 8,
     "nb_partants": 12,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -139,10 +139,10 @@
     "ferrure_pp": 12,
     "discipline_montee": 12,
     "forme_pmu_discipline": 11,
-    "forme_geny_comparable": 3,
-    "forme_ferrure_neutre": 8,
-    "forme_ferrure_moderee": 8,
-    "forme_ferrure_actuelle": 8,
+    "forme_geny_comparable": 5,
+    "forme_ferrure_neutre": 11,
+    "forme_ferrure_moderee": 11,
+    "forme_ferrure_actuelle": 11,
     "chrono_comparable_mediane_sec_km": 0,
     "chrono_comparable_nb_sorties": 0,
     "tandem_podium_lisse": 2,
@@ -158,8 +158,8 @@
     "recul_depart_m": 12,
     "est_crack": 0,
     "est_haut_potentiel": 0,
-    "sorties_geny_comparables_120j": 9,
-    "ferrures_historiques_comparees": 8,
+    "sorties_geny_comparables_120j": 12,
+    "ferrures_historiques_comparees": 11,
     "duo_sorties": 2,
     "duo_victoires_pct": 2,
     "duo_podiums_pct": 2,
@@ -187,9 +187,9 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 9,
-    "carriere_victoires": 9,
-    "carriere_podiums": 9,
+    "carriere_sorties": 12,
+    "carriere_victoires": 12,
+    "carriere_podiums": 12,
     "saison_sorties": 0,
     "saison_taux_victoires": 0,
     "saison_taux_podiums": 0,
@@ -228,7 +228,7 @@
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 9,
+      "partants_renseignes": 12,
       "observations_apprentissage": {
         "carriere_sorties": 921,
         "carriere_victoires": 921,
@@ -292,28 +292,28 @@
       "score_direct_pmu": 4.12,
       "confrontations_geny_candidat": {
         "all": {
-          "rencontres": 2,
-          "devances": 1,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.5
+          "rencontres": 3,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.6
         },
         "near": {
-          "rencontres": 2,
-          "devances": 1,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.5
+          "rencontres": 3,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.6
         },
         "all_24m": {
-          "rencontres": 2,
-          "devances": 1,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.5
+          "rencontres": 3,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.6
         },
         "near_24m": {
-          "rencontres": 2,
-          "devances": 1,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.5
+          "rencontres": 3,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.6
         }
       },
       "features": {
@@ -391,9 +391,10 @@
     },
     {
       "numero": 2,
-      "cheval_id": "",
+      "cheval_id": "2849496",
       "nom": "MONSEIGNEUR MADRIK",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -406,11 +407,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2849496-monseigneur-madrik",
+      "historique_extrait_utc": "2026-12-30T12:25:45.337036+00:00",
       "intervenants_pmu": {
         "driver_score": "AGENDROT",
         "entraineur_score": "STEENTRETDHUE"
@@ -418,24 +419,28 @@
       "driver_pmu_libelle": "A. GENDROT",
       "score_direct_pmu": 0.64,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
-        "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
-        "forme_30j": null,
+        "courses_30j": 1,
+        "courses_60j": 1,
+        "courses_120j": 1,
+        "podiums_30j": 0.0,
+        "podiums_120j": 0.0,
+        "victoires_120j": 0,
+        "disqualifications_120j": 1,
+        "score_forme": 0.0,
+        "forme_30j": 0.0,
         "forme_ancien": null,
-        "jours_repos": null,
+        "jours_repos": 30,
         "distance_m": 2175.0,
         "discipline_montee": 1,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "forme_geny_comparable": 0.0,
+        "distance_ecart_m": 25.0,
+        "aptitude_hippodrome": 0.0,
+        "taux_podium_distance": 0.0,
         "nb_partants": 12.0,
+        "sorties_geny_comparables_120j": 1,
+        "carriere_sorties": 13,
+        "carriere_victoires": 2,
+        "carriere_podiums": 2,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.13043478260869565,
@@ -457,6 +462,12 @@
         "entraineur_courses_observees_90j": 6,
         "entraineur_podiums_observes_90j": 0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 1.2,
+        "ferrures_historiques_comparees": 1,
+        "forme_ferrure_moderee": 1.3043,
+        "forme_ferrure_actuelle": 1.3953,
+        "disqualifications_120j_documentees": 1,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -480,9 +491,10 @@
     },
     {
       "numero": 3,
-      "cheval_id": "",
+      "cheval_id": "2855169",
       "nom": "MALAKY FAFA",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -495,36 +507,66 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2855169-malaky-fafa",
+      "historique_extrait_utc": "2026-12-30T12:27:55.567224+00:00",
       "intervenants_pmu": {
         "driver_score": "PYVERVA",
         "entraineur_score": "MARIOVANDOOYEWEERD"
       },
       "driver_pmu_libelle": "P.Y. VERVA",
       "score_direct_pmu": 4.8,
+      "confrontations_geny_candidat": {
+        "all": {
+          "rencontres": 2,
+          "devances": 0,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.25
+        },
+        "near": {
+          "rencontres": 2,
+          "devances": 0,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.25
+        },
+        "all_24m": {
+          "rencontres": 2,
+          "devances": 0,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.25
+        },
+        "near_24m": {
+          "rencontres": 2,
+          "devances": 0,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.25
+        }
+      },
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
-        "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
-        "forme_30j": null,
-        "forme_ancien": null,
-        "jours_repos": null,
+        "courses_30j": 1,
+        "courses_60j": 2,
+        "courses_120j": 2,
+        "podiums_30j": 0.0,
+        "podiums_120j": 0.5,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
+        "score_forme": 1.75,
+        "forme_30j": 1.0,
+        "forme_ancien": 2.5,
+        "jours_repos": 30,
         "distance_m": 2175.0,
         "discipline_montee": 1,
-        "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "forme_geny_comparable": 1.75,
+        "distance_ecart_m": 25.0,
+        "aptitude_hippodrome": 0.0,
+        "taux_podium_distance": 0.5,
         "nb_partants": 12.0,
+        "sorties_geny_comparables_120j": 2,
+        "carriere_sorties": 24,
+        "carriere_victoires": 1,
+        "carriere_podiums": 9,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.22580645161290322,
@@ -546,6 +588,12 @@
         "entraineur_courses_observees_90j": 1,
         "entraineur_podiums_observes_90j": 0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 1.7514,
+        "ferrures_historiques_comparees": 2,
+        "forme_ferrure_moderee": 1.779,
+        "forme_ferrure_actuelle": 1.8041,
+        "disqualifications_120j_documentees": 0,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -673,9 +721,11 @@
     },
     {
       "numero": 5,
-      "cheval_id": "",
+      "cheval_id": "2851745",
       "nom": "MINEFIELDS",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "aptitude_hippodrome_normalisee": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -688,11 +738,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2851745-minefields",
+      "historique_extrait_utc": "2026-12-30T12:26:50.171294+00:00",
       "intervenants_pmu": {
         "driver_score": "MMEDBEAUFILSERNAULT",
         "entraineur_score": "SERNAULT"
@@ -700,24 +750,28 @@
       "driver_pmu_libelle": "Mme D. BEAUFILS ERNAULT",
       "score_direct_pmu": 9.3,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
-        "podiums_30j": null,
-        "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
-        "score_forme": null,
-        "forme_30j": null,
+        "courses_30j": 1,
+        "courses_60j": 1,
+        "courses_120j": 1,
+        "podiums_30j": 1.0,
+        "podiums_120j": 1.0,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
+        "score_forme": 3.5,
+        "forme_30j": 3.5,
         "forme_ancien": null,
-        "jours_repos": null,
+        "jours_repos": 14,
         "distance_m": 2175.0,
         "discipline_montee": 1,
         "forme_geny_comparable": null,
-        "distance_ecart_m": null,
+        "distance_ecart_m": 450.0,
         "aptitude_hippodrome": null,
         "taux_podium_distance": null,
         "nb_partants": 12.0,
+        "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 10,
+        "carriere_victoires": 2,
+        "carriere_podiums": 4,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": null,
@@ -739,6 +793,11 @@
         "entraineur_courses_observees_90j": 1,
         "entraineur_podiums_observes_90j": 0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 2.1576,
+        "ferrures_historiques_comparees": 5,
+        "forme_ferrure_moderee": 2.1574,
+        "forme_ferrure_actuelle": 2.1573,
+        "disqualifications_120j_documentees": 0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -992,28 +1051,28 @@
       "score_direct_pmu": 3.08,
       "confrontations_geny_candidat": {
         "all": {
-          "rencontres": 2,
-          "devances": 1,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.5
+          "rencontres": 3,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.6
         },
         "near": {
-          "rencontres": 2,
-          "devances": 1,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.5
+          "rencontres": 3,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.6
         },
         "all_24m": {
-          "rencontres": 2,
-          "devances": 1,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.5
+          "rencontres": 3,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.6
         },
         "near_24m": {
-          "rencontres": 2,
-          "devances": 1,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.5
+          "rencontres": 3,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.6
         }
       },
       "features": {
@@ -1203,7 +1262,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2858202-marley-de-baille/course/1699754",
       "historique_extrait_utc": "2026-11-24T20:45:13.918774+00:00",
       "intervenants_pmu": {
@@ -1571,6 +1630,12 @@
       "score_non_calibre": 0.76701
     },
     {
+      "numero": 5,
+      "nom": "MINEFIELDS",
+      "cheval_id": "2851745",
+      "score_non_calibre": 0.7631
+    },
+    {
       "numero": 8,
       "nom": "MILLESIME GRIFF",
       "cheval_id": "2838359",
@@ -1589,28 +1654,22 @@
       "score_non_calibre": 0.69576
     },
     {
+      "numero": 3,
+      "nom": "MALAKY FAFA",
+      "cheval_id": "2855169",
+      "score_non_calibre": 0.65202
+    },
+    {
       "numero": 10,
       "nom": "MARLEY DE BAILLE",
       "cheval_id": "2858202",
       "score_non_calibre": 0.64643
     },
     {
-      "numero": 5,
-      "nom": "MINEFIELDS",
-      "cheval_id": "",
-      "score_non_calibre": 0.64496
-    },
-    {
       "numero": 1,
       "nom": "MELO DU LOCHEUR",
       "cheval_id": "2886626",
       "score_non_calibre": 0.53797
-    },
-    {
-      "numero": 3,
-      "nom": "MALAKY FAFA",
-      "cheval_id": "",
-      "score_non_calibre": 0.53078
     },
     {
       "numero": 6,
@@ -1621,8 +1680,8 @@
     {
       "numero": 2,
       "nom": "MONSEIGNEUR MADRIK",
-      "cheval_id": "",
-      "score_non_calibre": 0.23129
+      "cheval_id": "2849496",
+      "score_non_calibre": 0.3311
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
