@@ -304744,7 +304744,26 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2027-01-01T11:13:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-30T12:35:33.959467+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:88/90"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 90,
+        "nombre_extrait": 88,
+        "diagnostic": "resultats/incremental/2683782/1798634132552291604/resultat.json",
+        "preuve_ecart_unitaire": {
+          "empreinte": "7a8533f9aac4bf7acdf2e1a924ba519315c3520a0a6aab6fe99dbdbaea6c4bec",
+          "capture_utc": "2026-12-30T12:35:33.806228+00:00"
+        },
+        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
+      }
     },
     "2688477": {
       "nom": "INVICTUS DE NILREM",
@@ -304823,13 +304842,13 @@
     }
   },
   "passage_utc": "2026-12-30T12:06:07.958308+00:00",
-  "maj_utc": "2026-12-30T12:35:27.971241+00:00",
+  "maj_utc": "2026-12-30T12:35:34.002612+00:00",
   "bilan": {
     "chevaux_suivis": 7230,
     "tentatives_collecte": 37,
     "captures_validees": 20,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 14,
+    "captures_incompletes_rejetees": 15,
     "collectes_rejetees": 17,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5356
@@ -305738,24 +305757,24 @@
   "sync_kpi_utc": "2026-12-30T11:41:34.501648+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-30T12:06:07.958308+00:00",
-    "controle_utc": "2026-12-30T12:35:27.971241+00:00",
+    "controle_utc": "2026-12-30T12:35:34.002612+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 20,
     "premiere_carriere_validee_secondes": 127.16,
-    "captures_incompletes_rejetees": 14,
+    "captures_incompletes_rejetees": 15,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 37,
+    "requetes_http_geny": 38,
     "requetes_geny_par_ressource": {
-      "document": 37
+      "document": 38
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 1233.47,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 35.63,
+    "duree_acces_geny_secondes": 37.04,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 40.91,
+    "carrieres_validees_par_heure_cycle": 40.77,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
