@@ -1,17 +1,17 @@
 {
   "date": "2027-01-02",
   "course": "R1C8",
-  "calcul_utc": "2026-12-30T15:47:31.759110+00:00",
+  "calcul_utc": "2026-12-30T18:07:23.260719+00:00",
   "depart": "2027-01-02T17:39:00+01:00",
-  "donnees_observees_utc": "2026-12-30T15:47:26.883308+00:00",
-  "avis_observes_utc": "2026-12-30T15:47:27.102009+00:00",
-  "modele": "regression_logistique",
+  "donnees_observees_utc": "2026-12-30T18:07:18.075157+00:00",
+  "avis_observes_utc": "2026-12-30T18:07:18.392492+00:00",
+  "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-29T18:08:19.262223+00:00",
-  "dernier_label_entrainement_utc": "2026-12-29T17:33:53.382939+00:00",
-  "empreinte_modele": "ea7f535e369834312f604c0e7d826df17ab5ad32aa27c55671cea87f9c771f98",
+  "entrainement_utc": "2026-12-30T17:52:13.740277+00:00",
+  "dernier_label_entrainement_utc": "2026-12-30T17:50:55.440553+00:00",
+  "empreinte_modele": "3db543cbe1547909e7c3dc9f2f2186650d40fd152308d8ca12c99860e8afd92e",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -105,21 +105,21 @@
     "marge_plafond_gains_relative"
   ],
   "couverture_variables": {
-    "courses_30j": 9,
-    "courses_60j": 9,
-    "courses_120j": 9,
+    "courses_30j": 10,
+    "courses_60j": 10,
+    "courses_120j": 10,
     "podiums_30j": 7,
     "podiums_120j": 9,
-    "victoires_120j": 9,
-    "disqualifications_120j": 9,
+    "victoires_120j": 10,
+    "disqualifications_120j": 10,
     "score_forme": 9,
     "forme_30j": 7,
-    "forme_ancien": 8,
-    "jours_repos": 9,
+    "forme_ancien": 9,
+    "jours_repos": 10,
     "distance_m": 10,
-    "distance_ecart_m": 9,
-    "aptitude_hippodrome": 9,
-    "taux_podium_distance": 8,
+    "distance_ecart_m": 10,
+    "aptitude_hippodrome": 10,
+    "taux_podium_distance": 10,
     "nb_partants": 10,
     "avis_experts_score": 0,
     "info_ecurie_score": 0,
@@ -140,11 +140,11 @@
     "discipline_montee": 10,
     "forme_pmu_discipline": 10,
     "forme_geny_comparable": 7,
-    "forme_ferrure_neutre": 8,
-    "forme_ferrure_moderee": 8,
-    "forme_ferrure_actuelle": 8,
-    "chrono_comparable_mediane_sec_km": 5,
-    "chrono_comparable_nb_sorties": 5,
+    "forme_ferrure_neutre": 10,
+    "forme_ferrure_moderee": 10,
+    "forme_ferrure_actuelle": 10,
+    "chrono_comparable_mediane_sec_km": 6,
+    "chrono_comparable_nb_sorties": 6,
     "tandem_podium_lisse": 5,
     "tandem_courses": 5,
     "avis_pmu_structure": 0,
@@ -156,16 +156,16 @@
     "forme_geny_meme_depart": 0,
     "sorties_geny_meme_depart": 0,
     "recul_depart_m": 10,
-    "est_crack": 8,
-    "est_haut_potentiel": 8,
-    "sorties_geny_comparables_120j": 9,
-    "ferrures_historiques_comparees": 8,
+    "est_crack": 10,
+    "est_haut_potentiel": 10,
+    "sorties_geny_comparables_120j": 10,
+    "ferrures_historiques_comparees": 10,
     "duo_sorties": 5,
     "duo_victoires_pct": 5,
     "duo_podiums_pct": 5,
-    "parcours_sorties": 6,
-    "parcours_victoires_pct": 6,
-    "parcours_podiums_pct": 6,
+    "parcours_sorties": 8,
+    "parcours_victoires_pct": 8,
+    "parcours_podiums_pct": 8,
     "objectif_course_annonce": 0,
     "course_transition_annoncee": 0,
     "preparation_longue_attestee": 0,
@@ -187,9 +187,9 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 8,
-    "carriere_victoires": 8,
-    "carriere_podiums": 8,
+    "carriere_sorties": 10,
+    "carriere_victoires": 10,
+    "carriere_podiums": 10,
     "saison_sorties": 0,
     "saison_taux_victoires": 0,
     "saison_taux_podiums": 0,
@@ -199,73 +199,74 @@
     "PMU": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "avis_pmu_editorial_top3": 934,
-        "avis_pmu_score_texte": 523,
+        "avis_pmu_editorial_top3": 1022,
+        "avis_pmu_score_texte": 567,
         "avis_pmu_structure": 0
       }
     },
     "Geny": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "avis_geny_favori": 1235,
-        "avis_geny_opposant": 1235,
-        "avis_geny_outsider": 1235,
-        "avis_geny_delaisse": 1235,
-        "avis_geny_aptitude_parcours": 776,
-        "avis_geny_risque_faute": 776,
-        "avis_geny_preparation": 776
+        "avis_geny_favori": 1291,
+        "avis_geny_opposant": 1291,
+        "avis_geny_outsider": 1291,
+        "avis_geny_delaisse": 1291,
+        "avis_geny_aptitude_parcours": 780,
+        "avis_geny_risque_faute": 780,
+        "avis_geny_preparation": 780
       }
     },
     "ZEturf": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "zeturf_commentaire_parcours": 109,
-        "zeturf_commentaire_faute": 109,
-        "zeturf_commentaire_engagement": 109,
-        "zeturf_ecurie_parcours": 18,
-        "zeturf_ecurie_faute": 18,
-        "zeturf_ecurie_engagement": 18
+        "zeturf_commentaire_parcours": 110,
+        "zeturf_commentaire_faute": 110,
+        "zeturf_commentaire_engagement": 110,
+        "zeturf_ecurie_parcours": 21,
+        "zeturf_ecurie_faute": 21,
+        "zeturf_ecurie_engagement": 21
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 8,
+      "partants_renseignes": 10,
       "observations_apprentissage": {
-        "carriere_sorties": 921,
-        "carriere_victoires": 921,
-        "carriere_podiums": 921
+        "carriere_sorties": 1009,
+        "carriere_victoires": 1009,
+        "carriere_podiums": 1009
       }
     },
     "Forme depuis janvier": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "saison_sorties": 874,
-        "saison_taux_victoires": 874,
-        "saison_taux_podiums": 874
+        "saison_sorties": 956,
+        "saison_taux_victoires": 956,
+        "saison_taux_podiums": 956
       }
     },
     "Engagement aux gains": {
       "partants_renseignes": 0,
       "observations_apprentissage": {
-        "marge_plafond_gains_relative": 2853
+        "marge_plafond_gains_relative": 2917
       }
     },
     "Tandem cheval-driver": {
       "partants_renseignes": 6,
       "observations_apprentissage": {
-        "tandem_courses": 479,
-        "tandem_podium_lisse": 479,
-        "duo_sorties": 420,
-        "duo_victoires_pct": 420,
-        "duo_podiums_pct": 420
+        "tandem_courses": 506,
+        "tandem_podium_lisse": 506,
+        "duo_sorties": 441,
+        "duo_victoires_pct": 441,
+        "duo_podiums_pct": 441
       }
     }
   },
   "entrees_modele": [
     {
       "numero": 1,
-      "cheval_id": "",
+      "cheval_id": "2740630",
       "nom": "HUMANITY PELLINI",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -276,11 +277,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2740630-humanity-pellini",
+      "historique_extrait_utc": "2026-12-30T15:54:52.975197+00:00",
       "intervenants_pmu": {
         "driver_score": "ERAFFIN",
         "entraineur_score": "CHERIKSSON"
@@ -289,27 +290,30 @@
       "score_direct_pmu": 11.6,
       "features": {
         "courses_30j": 1,
-        "courses_60j": 1,
-        "courses_120j": 1,
+        "courses_60j": 2,
+        "courses_120j": 3,
         "podiums_30j": 1.0,
-        "podiums_120j": 1.0,
+        "podiums_120j": 0.66667,
         "victoires_120j": 0,
         "disqualifications_120j": 0,
-        "score_forme": 3.5,
+        "score_forme": 2.33333,
         "forme_30j": 3.5,
-        "forme_ancien": null,
+        "forme_ancien": 1.75,
         "jours_repos": 21,
         "distance_m": 2850.0,
         "discipline_montee": 0,
         "forme_geny_comparable": null,
-        "distance_ecart_m": 750.0,
-        "aptitude_hippodrome": 1.0,
-        "taux_podium_distance": null,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.66667,
+        "taux_podium_distance": 0.45455,
         "nb_partants": 10.0,
         "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 59,
+        "carriere_victoires": 16,
+        "carriere_podiums": 31,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.34523809523809523,
+        "driver_score": 0.34705882352941175,
         "entraineur_score": 0.14285714285714285,
         "pmu_score_direct": 11.6,
         "age_ans": 8.0,
@@ -329,7 +333,15 @@
         "entraineur_podiums_observes_90j": 1,
         "entraineur_sorties_observees_30j": 7,
         "entraineur_podium_lisse_30j": 0.16666666666666666,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
+        "forme_ferrure_neutre": 2.6578,
+        "ferrures_historiques_comparees": 7,
+        "forme_ferrure_moderee": 2.6578,
+        "forme_ferrure_actuelle": 2.6578,
+        "disqualifications_120j_documentees": 0,
+        "aptitude_hippodrome_normalisee": 0.6666666666666666,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -346,6 +358,14 @@
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 10,
         "rang_gains_lot": 10,
+        "parcours_sorties": 1,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 1.0,
+        "chrono_record_sec_km": 72.9,
+        "chrono_record_nb_sorties": 3,
+        "chrono_record_age_jours": 642,
+        "chrono_parcours_recent_sec_km": 73.3,
+        "chrono_parcours_recent_nb_sorties": 1,
         "age_relatif_lot": 0.5
       }
     },
@@ -419,8 +439,8 @@
         "entraineur_sorties_observees_90j": 16,
         "entraineur_courses_observees_90j": 13,
         "entraineur_podiums_observes_90j": 3,
-        "entraineur_sorties_observees_30j": 12,
-        "entraineur_podium_lisse_30j": 0.17647058823529413,
+        "entraineur_sorties_observees_30j": 10,
+        "entraineur_podium_lisse_30j": 0.13333333333333333,
         "est_crack": 0,
         "est_haut_potentiel": 0,
         "recul_depart_m": 0,
@@ -520,7 +540,7 @@
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.3877551020408163,
-        "entraineur_score": 0.3,
+        "entraineur_score": 0.30120481927710846,
         "pmu_score_direct": 5.86,
         "age_ans": 6.0,
         "gains_euros": 303160.0,
@@ -534,11 +554,11 @@
         "ferrure_pa": 0.0,
         "ferrure_pp": 0.0,
         "forme_pmu_discipline": 1.5421,
-        "entraineur_sorties_observees_90j": 75,
-        "entraineur_courses_observees_90j": 65,
-        "entraineur_podiums_observes_90j": 23,
-        "entraineur_sorties_observees_30j": 54,
-        "entraineur_podium_lisse_30j": 0.2711864406779661,
+        "entraineur_sorties_observees_90j": 78,
+        "entraineur_courses_observees_90j": 68,
+        "entraineur_podiums_observes_90j": 24,
+        "entraineur_sorties_observees_30j": 57,
+        "entraineur_podium_lisse_30j": 0.27419354838709675,
         "entraineur_g1_sorties_observees": 1,
         "entraineur_g1_courses_observees": 1,
         "entraineur_g1_podiums_observes": 0,
@@ -756,7 +776,7 @@
         "carriere_podiums": 15,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.2679738562091503,
+        "driver_score": 0.27741935483870966,
         "entraineur_score": 0.43859649122807015,
         "pmu_score_direct": 15.2,
         "age_ans": 6.0,
@@ -785,7 +805,7 @@
         "geny_forme_tandem": 1.5,
         "geny_chrono_parcours": 71.5,
         "geny_forme_niveau": 2.5,
-        "tandem_podium_lisse": 0.38997821350762524,
+        "tandem_podium_lisse": 0.3978494623655913,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 2.7067,
         "ferrures_historiques_comparees": 12,
@@ -879,7 +899,7 @@
         "carriere_podiums": 14,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.22033898305084745,
+        "driver_score": 0.22950819672131148,
         "entraineur_score": 0.26865671641791045,
         "pmu_score_direct": 4.96,
         "age_ans": 7.0,
@@ -943,9 +963,11 @@
     },
     {
       "numero": 7,
-      "cheval_id": "",
+      "cheval_id": "2780785",
       "nom": "LUCIANO MENUET",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
+        "disqualifications_documentees": "INEXISTANT",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -956,11 +978,11 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
-      "methode_liaison": "NON_ASSOCIE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "historique_ok": true,
+      "historique_complet": true,
+      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "source_historique": "https://www.geny.com/cheval/2780785-luciano-menuet",
+      "historique_extrait_utc": "2026-12-30T17:24:10.743252+00:00",
       "intervenants_pmu": {
         "driver_score": "DLOCQUENEUX",
         "entraineur_score": "DLOCQUENEUX"
@@ -968,24 +990,28 @@
       "driver_pmu_libelle": "D. LOCQUENEUX",
       "score_direct_pmu": 0.0,
       "features": {
-        "courses_30j": null,
-        "courses_60j": null,
-        "courses_120j": null,
+        "courses_30j": 0,
+        "courses_60j": 0,
+        "courses_120j": 0,
         "podiums_30j": null,
         "podiums_120j": null,
-        "victoires_120j": null,
-        "disqualifications_120j": null,
+        "victoires_120j": 0,
+        "disqualifications_120j": 0,
         "score_forme": null,
         "forme_30j": null,
         "forme_ancien": null,
-        "jours_repos": null,
+        "jours_repos": 328,
         "distance_m": 2850.0,
         "discipline_montee": 0,
         "forme_geny_comparable": null,
-        "distance_ecart_m": null,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": null,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.0,
+        "taux_podium_distance": 0.0,
         "nb_partants": 10.0,
+        "sorties_geny_comparables_120j": 0,
+        "carriere_sorties": 29,
+        "carriere_victoires": 6,
+        "carriere_podiums": 10,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": null,
@@ -1008,7 +1034,16 @@
         "entraineur_podiums_observes_90j": 6,
         "entraineur_sorties_observees_30j": 15,
         "entraineur_podium_lisse_30j": 0.3,
+        "est_crack": 0,
+        "est_haut_potentiel": 0,
         "recul_depart_m": 25,
+        "chrono_comparable_mediane_sec_km": 73.1,
+        "chrono_comparable_nb_sorties": 3,
+        "forme_ferrure_neutre": 1.1628,
+        "ferrures_historiques_comparees": 3,
+        "forme_ferrure_moderee": 1.1943,
+        "forme_ferrure_actuelle": 1.219,
+        "aptitude_hippodrome_normalisee": 0.0,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1025,6 +1060,9 @@
         "piste_pmu_mixte": 0,
         "effectif_partants_releve": 10,
         "rang_gains_lot": 4,
+        "parcours_sorties": 1,
+        "parcours_victoires_pct": 0.0,
+        "parcours_podiums_pct": 0.0,
         "age_relatif_lot": -1.5
       }
     },
@@ -1080,7 +1118,7 @@
         "carriere_podiums": 16,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.30303030303030304,
+        "driver_score": 0.3,
         "entraineur_score": 0.26865671641791045,
         "pmu_score_direct": 6.3,
         "age_ans": 6.0,
@@ -1109,7 +1147,7 @@
         "est_crack": 0,
         "est_haut_potentiel": 0,
         "recul_depart_m": 25,
-        "tandem_podium_lisse": 0.25252525252525254,
+        "tandem_podium_lisse": 0.25,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 0.8431,
         "ferrures_historiques_comparees": 3,
@@ -1202,7 +1240,7 @@
         "carriere_podiums": 31,
         "avis_experts_score": null,
         "info_ecurie_score": null,
-        "driver_score": 0.3220338983050847,
+        "driver_score": 0.31932773109243695,
         "entraineur_score": 0.10526315789473684,
         "pmu_score_direct": 10.44,
         "age_ans": 9.0,
@@ -1237,7 +1275,7 @@
         "geny_forme_tandem": 5.0,
         "geny_chrono_parcours": 73.2,
         "geny_forme_niveau": 5.0,
-        "tandem_podium_lisse": 0.2683615819209039,
+        "tandem_podium_lisse": 0.2661064425770308,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 2.2437,
         "ferrures_historiques_comparees": 11,
@@ -1391,90 +1429,90 @@
     "version": "record-parcours-departage-v1",
     "comparaison_disponible": false,
     "effectif": 10,
-    "partants_documentes": 0,
+    "partants_documentes": 1,
     "scores_modifies": 0,
     "bonus_max": 0.015
   },
   "top3": [
     {
-      "numero": 10,
-      "nom": "IDEAL DU ROCHER",
-      "cheval_id": "2702420",
-      "score_non_calibre": 0.88292
+      "numero": 1,
+      "nom": "HUMANITY PELLINI",
+      "cheval_id": "2740630",
+      "score_non_calibre": 0.5289
     },
     {
       "numero": 5,
       "nom": "LAROZE DU GERS",
       "cheval_id": "2802967",
-      "score_non_calibre": 0.8317
+      "score_non_calibre": 0.43925
     },
     {
-      "numero": 9,
-      "nom": "IBISCUS MAN",
-      "cheval_id": "2656613",
-      "score_non_calibre": 0.79207
+      "numero": 10,
+      "nom": "IDEAL DU ROCHER",
+      "cheval_id": "2702420",
+      "score_non_calibre": 0.41047
     }
   ],
   "classement_complet": [
     {
-      "numero": 10,
-      "nom": "IDEAL DU ROCHER",
-      "cheval_id": "2702420",
-      "score_non_calibre": 0.88292
+      "numero": 1,
+      "nom": "HUMANITY PELLINI",
+      "cheval_id": "2740630",
+      "score_non_calibre": 0.5289
     },
     {
       "numero": 5,
       "nom": "LAROZE DU GERS",
       "cheval_id": "2802967",
-      "score_non_calibre": 0.8317
+      "score_non_calibre": 0.43925
     },
     {
-      "numero": 9,
-      "nom": "IBISCUS MAN",
-      "cheval_id": "2656613",
-      "score_non_calibre": 0.79207
-    },
-    {
-      "numero": 1,
-      "nom": "HUMANITY PELLINI",
-      "cheval_id": "",
-      "score_non_calibre": 0.75651
-    },
-    {
-      "numero": 6,
-      "nom": "KELLE BEAUTE",
-      "cheval_id": "2758452",
-      "score_non_calibre": 0.69047
-    },
-    {
-      "numero": 8,
-      "nom": "L'ECRIN D'OR",
-      "cheval_id": "2802274",
-      "score_non_calibre": 0.66434
+      "numero": 10,
+      "nom": "IDEAL DU ROCHER",
+      "cheval_id": "2702420",
+      "score_non_calibre": 0.41047
     },
     {
       "numero": 3,
       "nom": "LORD DELO",
       "cheval_id": "2803560",
-      "score_non_calibre": 0.61565
+      "score_non_calibre": 0.32476
+    },
+    {
+      "numero": 6,
+      "nom": "KELLE BEAUTE",
+      "cheval_id": "2758452",
+      "score_non_calibre": 0.32359
+    },
+    {
+      "numero": 9,
+      "nom": "IBISCUS MAN",
+      "cheval_id": "2656613",
+      "score_non_calibre": 0.2971
+    },
+    {
+      "numero": 8,
+      "nom": "L'ECRIN D'OR",
+      "cheval_id": "2802274",
+      "score_non_calibre": 0.24645
     },
     {
       "numero": 2,
       "nom": "LAREDO BOKO",
       "cheval_id": "2708590",
-      "score_non_calibre": 0.54894
-    },
-    {
-      "numero": 7,
-      "nom": "LUCIANO MENUET",
-      "cheval_id": "",
-      "score_non_calibre": 0.36078
+      "score_non_calibre": 0.19271
     },
     {
       "numero": 4,
       "nom": "EDIBEAR",
       "cheval_id": "2661422",
-      "score_non_calibre": 0.356
+      "score_non_calibre": 0.13823
+    },
+    {
+      "numero": 7,
+      "nom": "LUCIANO MENUET",
+      "cheval_id": "2780785",
+      "score_non_calibre": 0.11708
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
