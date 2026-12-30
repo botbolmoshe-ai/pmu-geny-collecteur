@@ -197,27 +197,59 @@
   ],
   "diagnostic_pmu": {
     "date": "2027-01-02",
-    "horodatage_utc": "2026-12-30T14:18:06.096721+00:00",
+    "horodatage_utc": "2026-12-30T15:01:33.699723+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 9,
-    "reunions_recues": 5,
+    "reunions_recues": 6,
     "reunions_francaises": 3,
     "reunions_pays_inconnu": 0,
-    "reunions_etrangeres": 2,
-    "courses_recues": 38,
+    "reunions_etrangeres": 3,
+    "courses_recues": 44,
     "exclusions": {
-      "metier_hors_perimetre_vincennes_40k": 15,
-      "pays_etranger": 2
+      "pays_etranger": 3,
+      "metier_hors_perimetre_vincennes_40k": 15
     },
     "pays_observes": {
       "FRA": 3,
+      "ESP": 1,
       "BEL": 1,
       "ARG": 1
     },
     "exemples_reunions": [
       {
         "pays": "FRA",
+        "champs_reunion": [
+          "audience",
+          "cached",
+          "cagnottes",
+          "courses",
+          "dateReunion",
+          "derniereReunion",
+          "disciplinesMere",
+          "hippodrome",
+          "meteo",
+          "nature",
+          "numExterne",
+          "numOfficiel",
+          "numOfficielReunionPrecedente",
+          "numOfficielReunionSuivante",
+          "offresInternet",
+          "parisEvenement",
+          "pays",
+          "prochaineCourse",
+          "specialites",
+          "statut",
+          "timezoneOffset"
+        ],
+        "champs_hippodrome": [
+          "code",
+          "libelleCourt",
+          "libelleLong"
+        ]
+      },
+      {
+        "pays": "ESP",
         "champs_reunion": [
           "audience",
           "cached",
@@ -331,37 +363,6 @@
           "pays",
           "prochaineCourse",
           "regionHippique",
-          "specialites",
-          "statut",
-          "timezoneOffset"
-        ],
-        "champs_hippodrome": [
-          "code",
-          "libelleCourt",
-          "libelleLong"
-        ]
-      },
-      {
-        "pays": "ARG",
-        "champs_reunion": [
-          "audience",
-          "cached",
-          "cagnottes",
-          "courses",
-          "dateReunion",
-          "derniereReunion",
-          "disciplinesMere",
-          "hippodrome",
-          "meteo",
-          "nature",
-          "numExterne",
-          "numOfficiel",
-          "numOfficielReunionPrecedente",
-          "numOfficielReunionSuivante",
-          "offresInternet",
-          "parisEvenement",
-          "pays",
-          "prochaineCourse",
           "specialites",
           "statut",
           "timezoneOffset"
@@ -1609,5 +1610,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-30T14:18:06.096721+00:00"
+  "dernier_controle_pmu": "2026-12-30T15:01:33.699723+00:00"
 }
