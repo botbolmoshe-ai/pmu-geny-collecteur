@@ -85,7 +85,8 @@ def zeturf_non_visitees(cache, courses, debut):
 
 def geny_rotation_partielle(cache, courses, debut, now):
     """Repérer les courses avec des partants encore sans tentative attestée."""
-    if not (instant(debut) and instant(debut) < now):
+    debut = instant(debut)
+    if not courses or not debut or debut >= now:
         return []
     state = lire(cache / ETAT)
     if state.get('jour') != courses[0]['date']:
@@ -102,7 +103,7 @@ def geny_rotation_partielle(cache, courses, debut, now):
                 continue
             essai = essais.get(f'{engagement}_{numero}', {})
             releve = instant(essai.get('releve_utc'))
-            visite_attestee |= bool(releve and instant(debut) <= releve <= now)
+            visite_attestee |= bool(releve and debut <= releve <= now)
             a_visiter |= not bool(essai)
         if a_visiter:
             non_visitees.append({**course, 'continuation_geny': True})
@@ -188,14 +189,21 @@ def preparation_j1(cache, source, now):
     recu = lire(cache / ANTICIPATION[source])
     reprise = recu.get('date_cible') == date
     continuation_zeturf = False
+    continuation_geny = False
     if reprise:
         premier = instant(recu.get('controle_utc'))
         if (recu.get('reprise_soir_utc') or locale.hour < REPRISE_J1_HEURE_PARIS
                 or not premier or premier >= now or premier.astimezone(PARIS).date() != locale.date()
                 or premier.astimezone(PARIS).hour >= REPRISE_J1_HEURE_PARIS):
-            if source != 'zeturf' or not premier or premier >= now:
+            if not premier or premier >= now:
                 return []
-            continuation_zeturf = True
+            if source == 'geny':
+                if (recu.get('reprise_soir_utc') or locale.hour < REPRISE_J1_HEURE_PARIS
+                        or premier.astimezone(PARIS).date() != locale.date()):
+                    return []
+                continuation_geny = True
+            else:
+                continuation_zeturf = True
     doc = lire(cache / 'sources_pmu' / f'programme_{date}.json')
     stamp = instant(doc.get('date_controle_utc'))
     if not stamp or stamp > now:
@@ -210,6 +218,8 @@ def preparation_j1(cache, source, now):
                 and profil_preparation_disponible(cache, date, c, now)
                 and (not (reprise or soir) or commentaire_incomplet(cache, source, c, depart, now))):
             valides.append({**c, 'reprise_avis_j1': True} if reprise else c)
+    if continuation_geny:
+        valides = geny_rotation_partielle(cache, valides, recu['controle_utc'], now)
     if continuation_zeturf:
         # Le reçu reste celui de la rotation en cours, non celui du prochain lot.
         debut = recu.get('reprise_soir_utc') or recu.get('controle_utc')
