@@ -11562,7 +11562,26 @@
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "depart_a_venir_utc": "2027-01-02T15:27:00+00:00",
       "premier_depart_reunion_utc": "2027-01-02T12:23:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-30T15:53:16.578819+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:93/95"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 95,
+        "nombre_extrait": 93,
+        "diagnostic": "resultats/incremental/2681830/1798645995263406764/resultat.json",
+        "preuve_ecart_unitaire": {
+          "empreinte": "4111f257c8db3a566c8452b45e079a89c100e84952ed25c5c027317686a78f42",
+          "capture_utc": "2026-12-30T15:53:16.485119+00:00"
+        },
+        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
+      }
     },
     "2682162": {
       "nom": "IPSOS DE BANVILLE",
@@ -306588,13 +306607,13 @@
     }
   },
   "passage_utc": "2026-12-30T15:36:15.653871+00:00",
-  "maj_utc": "2026-12-30T15:53:11.852175+00:00",
+  "maj_utc": "2026-12-30T15:53:16.610000+00:00",
   "bilan": {
     "chevaux_suivis": 7261,
     "tentatives_collecte": 23,
     "captures_validees": 9,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 11,
+    "captures_incompletes_rejetees": 12,
     "collectes_rejetees": 14,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5349
@@ -307754,24 +307773,24 @@
   "sync_kpi_utc": "2026-12-30T15:07:58.871691+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-30T15:36:15.653871+00:00",
-    "controle_utc": "2026-12-30T15:53:11.852175+00:00",
+    "controle_utc": "2026-12-30T15:53:16.610000+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 9,
     "premiere_carriere_validee_secondes": 575.88,
-    "captures_incompletes_rejetees": 11,
+    "captures_incompletes_rejetees": 12,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 23,
+    "requetes_http_geny": 24,
     "requetes_geny_par_ressource": {
-      "document": 23
+      "document": 24
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 753.25,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 18.31,
+    "duree_acces_geny_secondes": 19.63,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 31.88,
+    "carrieres_validees_par_heure_cycle": 31.73,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
