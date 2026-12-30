@@ -303559,7 +303559,21 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2027-01-01T11:13:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: HISTORIQUE_NON_VALIDE",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-30T12:12:35.245919+00:00",
+        "statut": "AUCUN_DEPART_GENY",
+        "motifs": [
+          "AUCUN_DEPART_GENY"
+        ],
+        "erreur": "HISTORIQUE_NON_VALIDE",
+        "identite_verifiee": null,
+        "nombre_annonce_geny": 0,
+        "nombre_extrait": 0,
+        "diagnostic": "resultats/incremental/2912685/1798632754770560931/resultat.json"
+      }
     },
     "2754292": {
       "nom": "JULIE DU NORD",
@@ -304413,7 +304427,7 @@
     }
   },
   "passage_utc": "2026-12-30T12:06:07.958308+00:00",
-  "maj_utc": "2026-12-30T12:12:30.483550+00:00",
+  "maj_utc": "2026-12-30T12:12:35.302925+00:00",
   "bilan": {
     "chevaux_suivis": 7230,
     "tentatives_collecte": 5,
@@ -305328,7 +305342,7 @@
   "sync_kpi_utc": "2026-12-30T11:41:34.501648+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-30T12:06:07.958308+00:00",
-    "controle_utc": "2026-12-30T12:12:30.483550+00:00",
+    "controle_utc": "2026-12-30T12:12:35.302925+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 127.16,
@@ -305336,16 +305350,16 @@
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 5,
+    "requetes_http_geny": 6,
     "requetes_geny_par_ressource": {
-      "document": 5
+      "document": 6
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 305.52,
     "intervalle_inter_chevaux_secondes": 60,
-    "duree_acces_geny_secondes": 3.39,
+    "duree_acces_geny_secondes": 3.87,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 18.82,
+    "carrieres_validees_par_heure_cycle": 18.59,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
