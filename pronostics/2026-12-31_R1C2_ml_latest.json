@@ -1,17 +1,17 @@
 {
   "date": "2026-12-31",
   "course": "R1C2",
-  "calcul_utc": "2026-12-29T18:06:08.669114+00:00",
+  "calcul_utc": "2026-12-30T05:01:54.485778+00:00",
   "depart": "2026-12-31T12:48:00+01:00",
-  "donnees_observees_utc": "2026-12-29T18:06:03.678523+00:00",
-  "avis_observes_utc": "2026-12-29T18:06:03.964722+00:00",
+  "donnees_observees_utc": "2026-12-30T05:01:48.588095+00:00",
+  "avis_observes_utc": "2026-12-30T05:01:48.914598+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-29T17:35:26.905902+00:00",
+  "entrainement_utc": "2026-12-29T18:08:19.262223+00:00",
   "dernier_label_entrainement_utc": "2026-12-29T17:33:53.382939+00:00",
-  "empreinte_modele": "1d0c52eab4497cfe969b410a16e79e31b57ce1f9ac43f6d7b2dda3c96ea36454",
+  "empreinte_modele": "ea7f535e369834312f604c0e7d826df17ab5ad32aa27c55671cea87f9c771f98",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -101,7 +101,8 @@
     "carriere_podiums",
     "saison_sorties",
     "saison_taux_victoires",
-    "saison_taux_podiums"
+    "saison_taux_podiums",
+    "marge_plafond_gains_relative"
   ],
   "couverture_variables": {
     "courses_30j": 13,
@@ -191,7 +192,8 @@
     "carriere_podiums": 13,
     "saison_sorties": 5,
     "saison_taux_victoires": 5,
-    "saison_taux_podiums": 5
+    "saison_taux_podiums": 5,
+    "marge_plafond_gains_relative": 13
   },
   "couverture_signaux": {
     "PMU": {
@@ -239,6 +241,12 @@
         "saison_sorties": 874,
         "saison_taux_victoires": 874,
         "saison_taux_podiums": 874
+      }
+    },
+    "Engagement aux gains": {
+      "partants_renseignes": 13,
+      "observations_apprentissage": {
+        "marge_plafond_gains_relative": 2853
       }
     },
     "Tandem cheval-driver": {
@@ -1587,19 +1595,19 @@
       "numero": 11,
       "nom": "NYDAM DE FELLIERE",
       "cheval_id": "2886685",
-      "score_non_calibre": 0.85079
+      "score_non_calibre": 0.84669
     },
     {
       "numero": 9,
       "nom": "NOMEO",
       "cheval_id": "2884844",
-      "score_non_calibre": 0.8401
+      "score_non_calibre": 0.83608
     },
     {
       "numero": 4,
       "nom": "NEW MAN DU CHENE",
       "cheval_id": "2903818",
-      "score_non_calibre": 0.71416
+      "score_non_calibre": 0.69449
     }
   ],
   "classement_complet": [
@@ -1607,79 +1615,79 @@
       "numero": 11,
       "nom": "NYDAM DE FELLIERE",
       "cheval_id": "2886685",
-      "score_non_calibre": 0.85079
+      "score_non_calibre": 0.84669
     },
     {
       "numero": 9,
       "nom": "NOMEO",
       "cheval_id": "2884844",
-      "score_non_calibre": 0.8401
+      "score_non_calibre": 0.83608
     },
     {
       "numero": 4,
       "nom": "NEW MAN DU CHENE",
       "cheval_id": "2903818",
-      "score_non_calibre": 0.71416
+      "score_non_calibre": 0.69449
     },
     {
       "numero": 7,
       "nom": "NOBLE SALICE",
       "cheval_id": "2906483",
-      "score_non_calibre": 0.42609
+      "score_non_calibre": 0.4134
     },
     {
       "numero": 10,
       "nom": "NARCOS DE MELLERAY",
       "cheval_id": "2898062",
-      "score_non_calibre": 0.40838
+      "score_non_calibre": 0.3974
     },
     {
       "numero": 2,
       "nom": "NOBEL DE BUSSET",
       "cheval_id": "2909195",
-      "score_non_calibre": 0.33622
+      "score_non_calibre": 0.31691
     },
     {
       "numero": 13,
       "nom": "NIGHTWISH TOR",
       "cheval_id": "2866941",
-      "score_non_calibre": 0.2645
-    },
-    {
-      "numero": 6,
-      "nom": "NIKE DE JANEIRO",
-      "cheval_id": "2876039",
-      "score_non_calibre": 0.25157
-    },
-    {
-      "numero": 1,
-      "nom": "NOBLE LOVE",
-      "cheval_id": "2896570",
-      "score_non_calibre": 0.2483
+      "score_non_calibre": 0.2689
     },
     {
       "numero": 12,
       "nom": "NAOS DE CHOC",
       "cheval_id": "2861686",
-      "score_non_calibre": 0.24276
+      "score_non_calibre": 0.24741
+    },
+    {
+      "numero": 6,
+      "nom": "NIKE DE JANEIRO",
+      "cheval_id": "2876039",
+      "score_non_calibre": 0.23864
+    },
+    {
+      "numero": 1,
+      "nom": "NOBLE LOVE",
+      "cheval_id": "2896570",
+      "score_non_calibre": 0.23275
     },
     {
       "numero": 5,
       "nom": "NEVE LEMAN",
       "cheval_id": "2880407",
-      "score_non_calibre": 0.2341
+      "score_non_calibre": 0.2206
     },
     {
       "numero": 3,
       "nom": "NAVARO DU CAPRE",
       "cheval_id": "2896946",
-      "score_non_calibre": 0.21181
+      "score_non_calibre": 0.19629
     },
     {
       "numero": 8,
       "nom": "NUEVO D'ARELINE",
       "cheval_id": "2886866",
-      "score_non_calibre": 0.19
+      "score_non_calibre": 0.18338
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."

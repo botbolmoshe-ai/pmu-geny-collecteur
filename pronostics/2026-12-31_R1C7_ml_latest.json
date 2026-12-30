@@ -1,17 +1,17 @@
 {
   "date": "2026-12-31",
   "course": "R1C7",
-  "calcul_utc": "2026-12-29T18:06:35.705527+00:00",
+  "calcul_utc": "2026-12-30T05:02:33.095881+00:00",
   "depart": "2026-12-31T15:50:00+01:00",
-  "donnees_observees_utc": "2026-12-29T18:06:30.569015+00:00",
-  "avis_observes_utc": "2026-12-29T18:06:30.815258+00:00",
+  "donnees_observees_utc": "2026-12-30T05:02:27.301077+00:00",
+  "avis_observes_utc": "2026-12-30T05:02:27.470003+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-29T17:35:26.905902+00:00",
+  "entrainement_utc": "2026-12-29T18:08:19.262223+00:00",
   "dernier_label_entrainement_utc": "2026-12-29T17:33:53.382939+00:00",
-  "empreinte_modele": "1d0c52eab4497cfe969b410a16e79e31b57ce1f9ac43f6d7b2dda3c96ea36454",
+  "empreinte_modele": "ea7f535e369834312f604c0e7d826df17ab5ad32aa27c55671cea87f9c771f98",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -101,7 +101,8 @@
     "carriere_podiums",
     "saison_sorties",
     "saison_taux_victoires",
-    "saison_taux_podiums"
+    "saison_taux_podiums",
+    "marge_plafond_gains_relative"
   ],
   "couverture_variables": {
     "courses_30j": 11,
@@ -191,7 +192,8 @@
     "carriere_podiums": 11,
     "saison_sorties": 11,
     "saison_taux_victoires": 11,
-    "saison_taux_podiums": 11
+    "saison_taux_podiums": 11,
+    "marge_plafond_gains_relative": 0
   },
   "couverture_signaux": {
     "PMU": {
@@ -239,6 +241,12 @@
         "saison_sorties": 874,
         "saison_taux_victoires": 874,
         "saison_taux_podiums": 874
+      }
+    },
+    "Engagement aux gains": {
+      "partants_renseignes": 0,
+      "observations_apprentissage": {
+        "marge_plafond_gains_relative": 2853
       }
     },
     "Tandem cheval-driver": {
@@ -814,8 +822,8 @@
         "tandem_c_parcours_podiums_pct": 0.75,
         "tandem_c_ecart_age_dernier_podium": 0,
         "tandem_c_podiums_age_proche_pct": 0.6,
-        "tandem_c_forme_sorties_120j": 5,
-        "tandem_c_forme_podiums_120j": 0.6,
+        "tandem_c_forme_sorties_120j": 4,
+        "tandem_c_forme_podiums_120j": 0.75,
         "age_relatif_lot": 0.0
       }
     },
@@ -1698,19 +1706,19 @@
       "numero": 9,
       "nom": "NACRE DU MOUTHIEUX",
       "cheval_id": "2860422",
-      "score_non_calibre": 0.89266
+      "score_non_calibre": 0.89329
     },
     {
       "numero": 7,
       "nom": "NELSON DU PONT",
       "cheval_id": "2867293",
-      "score_non_calibre": 0.77322
+      "score_non_calibre": 0.77513
     },
     {
       "numero": 11,
       "nom": "NOBEL SPEED",
       "cheval_id": "2875114",
-      "score_non_calibre": 0.63872
+      "score_non_calibre": 0.64318
     }
   ],
   "classement_complet": [
@@ -1718,73 +1726,73 @@
       "numero": 9,
       "nom": "NACRE DU MOUTHIEUX",
       "cheval_id": "2860422",
-      "score_non_calibre": 0.89266
+      "score_non_calibre": 0.89329
     },
     {
       "numero": 7,
       "nom": "NELSON DU PONT",
       "cheval_id": "2867293",
-      "score_non_calibre": 0.77322
+      "score_non_calibre": 0.77513
     },
     {
       "numero": 11,
       "nom": "NOBEL SPEED",
       "cheval_id": "2875114",
-      "score_non_calibre": 0.63872
+      "score_non_calibre": 0.64318
     },
     {
       "numero": 8,
       "nom": "NIKITA",
       "cheval_id": "2860329",
-      "score_non_calibre": 0.49888
+      "score_non_calibre": 0.49587
     },
     {
       "numero": 5,
       "nom": "NOCCATO D'ORLY",
       "cheval_id": "2878242",
-      "score_non_calibre": 0.47388
+      "score_non_calibre": 0.47695
     },
     {
       "numero": 2,
       "nom": "IRIDIO",
       "cheval_id": "2855843",
-      "score_non_calibre": 0.35831
+      "score_non_calibre": 0.3607
     },
     {
       "numero": 1,
       "nom": "CHECK THIS GARDE",
       "cheval_id": "2860974",
-      "score_non_calibre": 0.31006
+      "score_non_calibre": 0.31721
     },
     {
       "numero": 12,
       "nom": "NORMA JEANE",
       "cheval_id": "2856272",
-      "score_non_calibre": 0.24718
+      "score_non_calibre": 0.24906
     },
     {
       "numero": 10,
       "nom": "NOVECENTO",
       "cheval_id": "2861006",
-      "score_non_calibre": 0.23016
+      "score_non_calibre": 0.22939
     },
     {
       "numero": 6,
       "nom": "NEWTON DE MONGOCHY",
       "cheval_id": "2867899",
-      "score_non_calibre": 0.21026
+      "score_non_calibre": 0.21897
     },
     {
       "numero": 3,
       "nom": "ICE GIO",
       "cheval_id": "2863255",
-      "score_non_calibre": 0.19099
+      "score_non_calibre": 0.19857
     },
     {
       "numero": 4,
       "nom": "INDIANFIRE WF",
       "cheval_id": "",
-      "score_non_calibre": 0.17367
+      "score_non_calibre": 0.18768
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."

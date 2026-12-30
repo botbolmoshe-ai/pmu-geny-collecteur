@@ -1,17 +1,17 @@
 {
   "date": "2026-12-31",
   "course": "R1C1",
-  "calcul_utc": "2026-12-29T18:06:03.442903+00:00",
+  "calcul_utc": "2026-12-30T05:01:46.585849+00:00",
   "depart": "2026-12-31T12:13:00+01:00",
-  "donnees_observees_utc": "2026-12-29T18:05:57.274382+00:00",
-  "avis_observes_utc": "2026-12-29T18:05:57.447155+00:00",
+  "donnees_observees_utc": "2026-12-30T05:01:39.235800+00:00",
+  "avis_observes_utc": "2026-12-30T05:01:39.396739+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-29T17:35:26.905902+00:00",
+  "entrainement_utc": "2026-12-29T18:08:19.262223+00:00",
   "dernier_label_entrainement_utc": "2026-12-29T17:33:53.382939+00:00",
-  "empreinte_modele": "1d0c52eab4497cfe969b410a16e79e31b57ce1f9ac43f6d7b2dda3c96ea36454",
+  "empreinte_modele": "ea7f535e369834312f604c0e7d826df17ab5ad32aa27c55671cea87f9c771f98",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -101,7 +101,8 @@
     "carriere_podiums",
     "saison_sorties",
     "saison_taux_victoires",
-    "saison_taux_podiums"
+    "saison_taux_podiums",
+    "marge_plafond_gains_relative"
   ],
   "couverture_variables": {
     "courses_30j": 10,
@@ -191,7 +192,8 @@
     "carriere_podiums": 10,
     "saison_sorties": 10,
     "saison_taux_victoires": 10,
-    "saison_taux_podiums": 10
+    "saison_taux_podiums": 10,
+    "marge_plafond_gains_relative": 10
   },
   "couverture_signaux": {
     "PMU": {
@@ -239,6 +241,12 @@
         "saison_sorties": 874,
         "saison_taux_victoires": 874,
         "saison_taux_podiums": 874
+      }
+    },
+    "Engagement aux gains": {
+      "partants_renseignes": 10,
+      "observations_apprentissage": {
+        "marge_plafond_gains_relative": 2853
       }
     },
     "Tandem cheval-driver": {
@@ -1446,84 +1454,84 @@
   },
   "top3": [
     {
-      "numero": 2,
-      "nom": "ONIRIQUE",
-      "cheval_id": "2895409",
-      "score_non_calibre": 0.77319
-    },
-    {
       "numero": 8,
       "nom": "OVATION DU CHOQUEL",
       "cheval_id": "2894481",
-      "score_non_calibre": 0.76888
+      "score_non_calibre": 0.76821
+    },
+    {
+      "numero": 2,
+      "nom": "ONIRIQUE",
+      "cheval_id": "2895409",
+      "score_non_calibre": 0.76308
     },
     {
       "numero": 10,
       "nom": "ON THE BEACH",
       "cheval_id": "2900152",
-      "score_non_calibre": 0.56661
+      "score_non_calibre": 0.56665
     }
   ],
   "classement_complet": [
     {
-      "numero": 2,
-      "nom": "ONIRIQUE",
-      "cheval_id": "2895409",
-      "score_non_calibre": 0.77319
-    },
-    {
       "numero": 8,
       "nom": "OVATION DU CHOQUEL",
       "cheval_id": "2894481",
-      "score_non_calibre": 0.76888
+      "score_non_calibre": 0.76821
+    },
+    {
+      "numero": 2,
+      "nom": "ONIRIQUE",
+      "cheval_id": "2895409",
+      "score_non_calibre": 0.76308
     },
     {
       "numero": 10,
       "nom": "ON THE BEACH",
       "cheval_id": "2900152",
-      "score_non_calibre": 0.56661
+      "score_non_calibre": 0.56665
     },
     {
       "numero": 7,
       "nom": "ONLY AFRICA",
       "cheval_id": "2900155",
-      "score_non_calibre": 0.56419
+      "score_non_calibre": 0.55949
     },
     {
       "numero": 1,
       "nom": "OLADYLADYLAY",
       "cheval_id": "2905293",
-      "score_non_calibre": 0.39633
+      "score_non_calibre": 0.38615
     },
     {
       "numero": 4,
       "nom": "OF AMERICA",
       "cheval_id": "2895424",
-      "score_non_calibre": 0.35172
+      "score_non_calibre": 0.34545
     },
     {
       "numero": 5,
       "nom": "OLIVIA DE MER",
       "cheval_id": "2895406",
-      "score_non_calibre": 0.31384
+      "score_non_calibre": 0.31155
     },
     {
       "numero": 3,
       "nom": "OURAGANE JENILOU",
       "cheval_id": "2901965",
-      "score_non_calibre": 0.29975
+      "score_non_calibre": 0.29221
     },
     {
       "numero": 6,
       "nom": "OLYMPE DE BELINE",
       "cheval_id": "2898896",
-      "score_non_calibre": 0.25811
+      "score_non_calibre": 0.25917
     },
     {
       "numero": 9,
       "nom": "OLA VALLIERE",
       "cheval_id": "2896137",
-      "score_non_calibre": 0.18961
+      "score_non_calibre": 0.1912
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."

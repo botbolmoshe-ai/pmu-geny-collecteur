@@ -1,17 +1,17 @@
 {
   "date": "2026-12-31",
   "course": "R1C4",
-  "calcul_utc": "2026-12-29T18:06:19.390838+00:00",
+  "calcul_utc": "2026-12-30T05:02:10.096223+00:00",
   "depart": "2026-12-31T13:58:00+01:00",
-  "donnees_observees_utc": "2026-12-29T18:06:14.239543+00:00",
-  "avis_observes_utc": "2026-12-29T18:06:14.487563+00:00",
+  "donnees_observees_utc": "2026-12-30T05:02:04.188469+00:00",
+  "avis_observes_utc": "2026-12-30T05:02:04.512197+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-29T17:35:26.905902+00:00",
+  "entrainement_utc": "2026-12-29T18:08:19.262223+00:00",
   "dernier_label_entrainement_utc": "2026-12-29T17:33:53.382939+00:00",
-  "empreinte_modele": "1d0c52eab4497cfe969b410a16e79e31b57ce1f9ac43f6d7b2dda3c96ea36454",
+  "empreinte_modele": "ea7f535e369834312f604c0e7d826df17ab5ad32aa27c55671cea87f9c771f98",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -101,7 +101,8 @@
     "carriere_podiums",
     "saison_sorties",
     "saison_taux_victoires",
-    "saison_taux_podiums"
+    "saison_taux_podiums",
+    "marge_plafond_gains_relative"
   ],
   "couverture_variables": {
     "courses_30j": 13,
@@ -191,7 +192,8 @@
     "carriere_podiums": 13,
     "saison_sorties": 13,
     "saison_taux_victoires": 13,
-    "saison_taux_podiums": 13
+    "saison_taux_podiums": 13,
+    "marge_plafond_gains_relative": 13
   },
   "couverture_signaux": {
     "PMU": {
@@ -239,6 +241,12 @@
         "saison_sorties": 874,
         "saison_taux_victoires": 874,
         "saison_taux_podiums": 874
+      }
+    },
+    "Engagement aux gains": {
+      "partants_renseignes": 13,
+      "observations_apprentissage": {
+        "marge_plafond_gains_relative": 2853
       }
     },
     "Tandem cheval-driver": {
@@ -1269,7 +1277,7 @@
         "parcours_podiums_pct": 1.0,
         "chrono_record_sec_km": 72.3,
         "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 98,
+        "chrono_record_age_jours": 99,
         "chrono_parcours_recent_sec_km": 72.3,
         "chrono_parcours_recent_nb_sorties": 1,
         "age_relatif_lot": 0.0
@@ -1806,7 +1814,7 @@
         "parcours_podiums_pct": 0.0,
         "chrono_record_sec_km": 73.2,
         "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 388,
+        "chrono_record_age_jours": 389,
         "age_relatif_lot": 0.0
       }
     },
@@ -1926,7 +1934,7 @@
         "parcours_podiums_pct": 1.0,
         "chrono_record_sec_km": 72.6,
         "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 115,
+        "chrono_record_age_jours": 116,
         "chrono_parcours_recent_sec_km": 72.6,
         "chrono_parcours_recent_nb_sorties": 1,
         "age_relatif_lot": 0.0
@@ -1949,19 +1957,19 @@
       "numero": 6,
       "nom": "MARDONIOS",
       "cheval_id": "2841125",
-      "score_non_calibre": 0.86875
+      "score_non_calibre": 0.86726
     },
     {
       "numero": 4,
       "nom": "MAGICO",
       "cheval_id": "2854986",
-      "score_non_calibre": 0.84841
+      "score_non_calibre": 0.84744
     },
     {
       "numero": 13,
       "nom": "MAN ON THE MOON",
       "cheval_id": "2866507",
-      "score_non_calibre": 0.78671
+      "score_non_calibre": 0.78024
     }
   ],
   "classement_complet": [
@@ -1969,79 +1977,79 @@
       "numero": 6,
       "nom": "MARDONIOS",
       "cheval_id": "2841125",
-      "score_non_calibre": 0.86875
+      "score_non_calibre": 0.86726
     },
     {
       "numero": 4,
       "nom": "MAGICO",
       "cheval_id": "2854986",
-      "score_non_calibre": 0.84841
+      "score_non_calibre": 0.84744
     },
     {
       "numero": 13,
       "nom": "MAN ON THE MOON",
       "cheval_id": "2866507",
-      "score_non_calibre": 0.78671
+      "score_non_calibre": 0.78024
     },
     {
       "numero": 3,
       "nom": "MIKA DE LA VALLEE",
       "cheval_id": "2828227",
-      "score_non_calibre": 0.49996
+      "score_non_calibre": 0.50137
     },
     {
       "numero": 9,
       "nom": "MAESTRO D'AVEL",
       "cheval_id": "2853706",
-      "score_non_calibre": 0.48126
+      "score_non_calibre": 0.4772
     },
     {
       "numero": 2,
       "nom": "MOTTEAUX DAIRPET",
       "cheval_id": "2820729",
-      "score_non_calibre": 0.44856
+      "score_non_calibre": 0.45363
     },
     {
       "numero": 7,
       "nom": "MY MILLION ATOUT",
       "cheval_id": "2829216",
-      "score_non_calibre": 0.42173
+      "score_non_calibre": 0.41872
     },
     {
       "numero": 12,
       "nom": "MAKIAVEL DE BUSSET",
       "cheval_id": "2853558",
-      "score_non_calibre": 0.35187
+      "score_non_calibre": 0.35396
     },
     {
       "numero": 5,
       "nom": "MAMBO DE JAUDRAIS",
       "cheval_id": "2817561",
-      "score_non_calibre": 0.31269
+      "score_non_calibre": 0.31441
     },
     {
       "numero": 10,
       "nom": "MEDELLIN ELLIS",
       "cheval_id": "2861818",
-      "score_non_calibre": 0.30736
+      "score_non_calibre": 0.31048
     },
     {
       "numero": 8,
       "nom": "MACBETH",
       "cheval_id": "2839118",
-      "score_non_calibre": 0.276
+      "score_non_calibre": 0.27931
     },
     {
       "numero": 1,
       "nom": "MURO",
       "cheval_id": "2826020",
-      "score_non_calibre": 0.14028
+      "score_non_calibre": 0.14107
     },
     {
       "numero": 11,
       "nom": "MOVING QUICK",
       "cheval_id": "2828230",
-      "score_non_calibre": 0.1369
+      "score_non_calibre": 0.1363
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."

@@ -1,17 +1,17 @@
 {
   "date": "2026-12-31",
   "course": "R1C6",
-  "calcul_utc": "2026-12-29T18:06:30.186778+00:00",
+  "calcul_utc": "2026-12-30T05:02:25.389020+00:00",
   "depart": "2026-12-31T15:15:00+01:00",
-  "donnees_observees_utc": "2026-12-29T18:06:25.095573+00:00",
-  "avis_observes_utc": "2026-12-29T18:06:25.329782+00:00",
+  "donnees_observees_utc": "2026-12-30T05:02:19.496000+00:00",
+  "avis_observes_utc": "2026-12-30T05:02:19.658162+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-29T17:35:26.905902+00:00",
+  "entrainement_utc": "2026-12-29T18:08:19.262223+00:00",
   "dernier_label_entrainement_utc": "2026-12-29T17:33:53.382939+00:00",
-  "empreinte_modele": "1d0c52eab4497cfe969b410a16e79e31b57ce1f9ac43f6d7b2dda3c96ea36454",
+  "empreinte_modele": "ea7f535e369834312f604c0e7d826df17ab5ad32aa27c55671cea87f9c771f98",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -101,7 +101,8 @@
     "carriere_podiums",
     "saison_sorties",
     "saison_taux_victoires",
-    "saison_taux_podiums"
+    "saison_taux_podiums",
+    "marge_plafond_gains_relative"
   ],
   "couverture_variables": {
     "courses_30j": 15,
@@ -191,7 +192,8 @@
     "carriere_podiums": 15,
     "saison_sorties": 15,
     "saison_taux_victoires": 15,
-    "saison_taux_podiums": 15
+    "saison_taux_podiums": 15,
+    "marge_plafond_gains_relative": 15
   },
   "couverture_signaux": {
     "PMU": {
@@ -239,6 +241,12 @@
         "saison_sorties": 874,
         "saison_taux_victoires": 874,
         "saison_taux_podiums": 874
+      }
+    },
+    "Engagement aux gains": {
+      "partants_renseignes": 15,
+      "observations_apprentissage": {
+        "marge_plafond_gains_relative": 2853
       }
     },
     "Tandem cheval-driver": {
@@ -524,7 +532,7 @@
         "parcours_podiums_pct": 0.0,
         "chrono_record_sec_km": 73.9,
         "chrono_record_nb_sorties": 7,
-        "chrono_record_age_jours": 784,
+        "chrono_record_age_jours": 785,
         "age_relatif_lot": 1.0
       }
     },
@@ -690,7 +698,7 @@
         "tandem_c_forme_podiums_120j": 0.0,
         "chrono_record_sec_km": 73.0,
         "chrono_record_nb_sorties": 4,
-        "chrono_record_age_jours": 647,
+        "chrono_record_age_jours": 648,
         "chrono_parcours_recent_sec_km": 73.3,
         "chrono_parcours_recent_nb_sorties": 1,
         "confrontations_classees": 2,
@@ -839,7 +847,7 @@
         "parcours_podiums_pct": 0.3333333333333333,
         "chrono_record_sec_km": 73.0,
         "chrono_record_nb_sorties": 6,
-        "chrono_record_age_jours": 396,
+        "chrono_record_age_jours": 397,
         "chrono_parcours_recent_sec_km": 73.75,
         "chrono_parcours_recent_nb_sorties": 2,
         "confrontations_classees": 2,
@@ -1711,7 +1719,7 @@
         "avis_geny_preparation": 0,
         "chrono_record_sec_km": 75.2,
         "chrono_record_nb_sorties": 2,
-        "chrono_record_age_jours": 368,
+        "chrono_record_age_jours": 369,
         "age_relatif_lot": 2.0
       }
     },
@@ -1857,7 +1865,7 @@
         "avis_geny_delaisse": 0,
         "chrono_record_sec_km": 73.5,
         "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 1044,
+        "chrono_record_age_jours": 1045,
         "age_relatif_lot": 0.0
       }
     },
@@ -2206,7 +2214,7 @@
         "avis_pmu_score_texte": 0.0,
         "chrono_record_sec_km": 72.9,
         "chrono_record_nb_sorties": 11,
-        "chrono_record_age_jours": 464,
+        "chrono_record_age_jours": 465,
         "age_relatif_lot": 2.0
       }
     }
@@ -2227,19 +2235,19 @@
       "numero": 9,
       "nom": "JUST A LADY (DEN)",
       "cheval_id": "2770041",
-      "score_non_calibre": 0.91454
+      "score_non_calibre": 0.91379
     },
     {
       "numero": 12,
       "nom": "ESPERIA FONT",
       "cheval_id": "2758245",
-      "score_non_calibre": 0.8486
+      "score_non_calibre": 0.85045
     },
     {
       "numero": 5,
       "nom": "KEY LADY",
       "cheval_id": "2762415",
-      "score_non_calibre": 0.69955
+      "score_non_calibre": 0.69305
     }
   ],
   "classement_complet": [
@@ -2247,91 +2255,91 @@
       "numero": 9,
       "nom": "JUST A LADY (DEN)",
       "cheval_id": "2770041",
-      "score_non_calibre": 0.91454
+      "score_non_calibre": 0.91379
     },
     {
       "numero": 12,
       "nom": "ESPERIA FONT",
       "cheval_id": "2758245",
-      "score_non_calibre": 0.8486
+      "score_non_calibre": 0.85045
     },
     {
       "numero": 5,
       "nom": "KEY LADY",
       "cheval_id": "2762415",
-      "score_non_calibre": 0.69955
+      "score_non_calibre": 0.69305
     },
     {
       "numero": 10,
       "nom": "NILLA LANE",
       "cheval_id": "2768107",
-      "score_non_calibre": 0.56824
+      "score_non_calibre": 0.56467
     },
     {
       "numero": 3,
       "nom": "DADA DEL RONCO",
       "cheval_id": "2712333",
-      "score_non_calibre": 0.53741
+      "score_non_calibre": 0.55197
     },
     {
       "numero": 14,
       "nom": "KOUREAS D'ELA",
       "cheval_id": "2782525",
-      "score_non_calibre": 0.45493
+      "score_non_calibre": 0.45225
     },
     {
       "numero": 8,
       "nom": "KOUFRA IRIS'EYES",
       "cheval_id": "2765623",
-      "score_non_calibre": 0.40787
+      "score_non_calibre": 0.40487
     },
     {
       "numero": 13,
       "nom": "JOIE DE LA COTE",
       "cheval_id": "2722836",
-      "score_non_calibre": 0.34508
+      "score_non_calibre": 0.34625
     },
     {
       "numero": 2,
       "nom": "JESTA BUISSONAY",
       "cheval_id": "2724368",
-      "score_non_calibre": 0.25053
+      "score_non_calibre": 0.24826
     },
     {
       "numero": 15,
       "nom": "IDOLE DE MEAT",
       "cheval_id": "2679609",
-      "score_non_calibre": 0.22425
+      "score_non_calibre": 0.23
     },
     {
       "numero": 4,
       "nom": "KASSYA",
       "cheval_id": "2755700",
-      "score_non_calibre": 0.15716
-    },
-    {
-      "numero": 1,
-      "nom": "TOSCANA SOUTHWIND",
-      "cheval_id": "2683459",
-      "score_non_calibre": 0.13929
+      "score_non_calibre": 0.15442
     },
     {
       "numero": 11,
       "nom": "IENA D'ORGERES",
       "cheval_id": "2674769",
-      "score_non_calibre": 0.13469
+      "score_non_calibre": 0.13695
+    },
+    {
+      "numero": 1,
+      "nom": "TOSCANA SOUTHWIND",
+      "cheval_id": "2683459",
+      "score_non_calibre": 0.13431
     },
     {
       "numero": 7,
       "nom": "CORAL COGER",
       "cheval_id": "2749243",
-      "score_non_calibre": 0.12534
+      "score_non_calibre": 0.12529
     },
     {
       "numero": 6,
       "nom": "JAFLOSA GIRL",
       "cheval_id": "2731918",
-      "score_non_calibre": 0.0134
+      "score_non_calibre": 0.01251
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."

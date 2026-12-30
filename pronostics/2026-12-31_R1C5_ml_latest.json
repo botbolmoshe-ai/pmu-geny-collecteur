@@ -1,17 +1,17 @@
 {
   "date": "2026-12-31",
   "course": "R1C5",
-  "calcul_utc": "2026-12-29T18:06:24.789451+00:00",
+  "calcul_utc": "2026-12-30T05:02:17.747328+00:00",
   "depart": "2026-12-31T14:33:00+01:00",
-  "donnees_observees_utc": "2026-12-29T18:06:19.641252+00:00",
-  "avis_observes_utc": "2026-12-29T18:06:19.985888+00:00",
+  "donnees_observees_utc": "2026-12-30T05:02:11.957735+00:00",
+  "avis_observes_utc": "2026-12-30T05:02:12.116988+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-29T17:35:26.905902+00:00",
+  "entrainement_utc": "2026-12-29T18:08:19.262223+00:00",
   "dernier_label_entrainement_utc": "2026-12-29T17:33:53.382939+00:00",
-  "empreinte_modele": "1d0c52eab4497cfe969b410a16e79e31b57ce1f9ac43f6d7b2dda3c96ea36454",
+  "empreinte_modele": "ea7f535e369834312f604c0e7d826df17ab5ad32aa27c55671cea87f9c771f98",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -101,7 +101,8 @@
     "carriere_podiums",
     "saison_sorties",
     "saison_taux_victoires",
-    "saison_taux_podiums"
+    "saison_taux_podiums",
+    "marge_plafond_gains_relative"
   ],
   "couverture_variables": {
     "courses_30j": 12,
@@ -191,7 +192,8 @@
     "carriere_podiums": 12,
     "saison_sorties": 11,
     "saison_taux_victoires": 11,
-    "saison_taux_podiums": 11
+    "saison_taux_podiums": 11,
+    "marge_plafond_gains_relative": 12
   },
   "couverture_signaux": {
     "PMU": {
@@ -239,6 +241,12 @@
         "saison_sorties": 874,
         "saison_taux_victoires": 874,
         "saison_taux_podiums": 874
+      }
+    },
+    "Engagement aux gains": {
+      "partants_renseignes": 12,
+      "observations_apprentissage": {
+        "marge_plafond_gains_relative": 2853
       }
     },
     "Tandem cheval-driver": {
@@ -1668,19 +1676,19 @@
       "numero": 7,
       "nom": "KELMONDO BOY",
       "cheval_id": "2771923",
-      "score_non_calibre": 0.90075
+      "score_non_calibre": 0.90039
     },
     {
       "numero": 9,
       "nom": "KAMES MERITE",
       "cheval_id": "2779709",
-      "score_non_calibre": 0.70171
+      "score_non_calibre": 0.70087
     },
     {
       "numero": 12,
       "nom": "KRACKSMAN",
       "cheval_id": "2763968",
-      "score_non_calibre": 0.55393
+      "score_non_calibre": 0.55735
     }
   ],
   "classement_complet": [
@@ -1688,73 +1696,73 @@
       "numero": 7,
       "nom": "KELMONDO BOY",
       "cheval_id": "2771923",
-      "score_non_calibre": 0.90075
+      "score_non_calibre": 0.90039
     },
     {
       "numero": 9,
       "nom": "KAMES MERITE",
       "cheval_id": "2779709",
-      "score_non_calibre": 0.70171
+      "score_non_calibre": 0.70087
     },
     {
       "numero": 12,
       "nom": "KRACKSMAN",
       "cheval_id": "2763968",
-      "score_non_calibre": 0.55393
+      "score_non_calibre": 0.55735
     },
     {
       "numero": 4,
       "nom": "KINGALO DU CHENE",
       "cheval_id": "2774282",
-      "score_non_calibre": 0.53911
+      "score_non_calibre": 0.53723
     },
     {
       "numero": 10,
       "nom": "KERSIGAN",
       "cheval_id": "2783334",
-      "score_non_calibre": 0.50533
+      "score_non_calibre": 0.5018
     },
     {
       "numero": 2,
       "nom": "KING STALLION",
       "cheval_id": "2756213",
-      "score_non_calibre": 0.35859
+      "score_non_calibre": 0.35744
     },
     {
       "numero": 5,
       "nom": "KIVIANA",
       "cheval_id": "2763991",
-      "score_non_calibre": 0.26743
+      "score_non_calibre": 0.26933
     },
     {
       "numero": 3,
       "nom": "KLEOPATRE D'ALFORT",
       "cheval_id": "2783483",
-      "score_non_calibre": 0.20095
+      "score_non_calibre": 0.19901
     },
     {
       "numero": 6,
       "nom": "KIKI DU ROC",
       "cheval_id": "2762177",
-      "score_non_calibre": 0.1935
+      "score_non_calibre": 0.1901
     },
     {
       "numero": 11,
       "nom": "KAISER DE MORTREE",
       "cheval_id": "2754274",
-      "score_non_calibre": 0.17175
+      "score_non_calibre": 0.1733
     },
     {
       "numero": 8,
       "nom": "KING EVOLUTION",
       "cheval_id": "2796597",
-      "score_non_calibre": 0.15541
+      "score_non_calibre": 0.15635
     },
     {
       "numero": 1,
       "nom": "KOKA DE MALAC",
       "cheval_id": "2759647",
-      "score_non_calibre": 0.0948
+      "score_non_calibre": 0.09108
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."

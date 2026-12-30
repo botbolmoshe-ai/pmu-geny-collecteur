@@ -1,17 +1,17 @@
 {
   "date": "2026-12-31",
   "course": "R1C3",
-  "calcul_utc": "2026-12-29T18:06:14.029360+00:00",
+  "calcul_utc": "2026-12-30T05:02:02.138341+00:00",
   "depart": "2026-12-31T13:23:00+01:00",
-  "donnees_observees_utc": "2026-12-29T18:06:08.935594+00:00",
-  "avis_observes_utc": "2026-12-29T18:06:09.224806+00:00",
+  "donnees_observees_utc": "2026-12-30T05:01:56.399242+00:00",
+  "avis_observes_utc": "2026-12-30T05:01:56.558478+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
   "promotion_production": false,
-  "entrainement_utc": "2026-12-29T17:35:26.905902+00:00",
+  "entrainement_utc": "2026-12-29T18:08:19.262223+00:00",
   "dernier_label_entrainement_utc": "2026-12-29T17:33:53.382939+00:00",
-  "empreinte_modele": "1d0c52eab4497cfe969b410a16e79e31b57ce1f9ac43f6d7b2dda3c96ea36454",
+  "empreinte_modele": "ea7f535e369834312f604c0e7d826df17ab5ad32aa27c55671cea87f9c771f98",
   "features_schema": "pmu-podium-actif-v2",
   "variables_modele": [
     "courses_30j",
@@ -101,7 +101,8 @@
     "carriere_podiums",
     "saison_sorties",
     "saison_taux_victoires",
-    "saison_taux_podiums"
+    "saison_taux_podiums",
+    "marge_plafond_gains_relative"
   ],
   "couverture_variables": {
     "courses_30j": 12,
@@ -191,7 +192,8 @@
     "carriere_podiums": 12,
     "saison_sorties": 12,
     "saison_taux_victoires": 12,
-    "saison_taux_podiums": 12
+    "saison_taux_podiums": 12,
+    "marge_plafond_gains_relative": 12
   },
   "couverture_signaux": {
     "PMU": {
@@ -239,6 +241,12 @@
         "saison_sorties": 874,
         "saison_taux_victoires": 874,
         "saison_taux_podiums": 874
+      }
+    },
+    "Engagement aux gains": {
+      "partants_renseignes": 12,
+      "observations_apprentissage": {
+        "marge_plafond_gains_relative": 2853
       }
     },
     "Tandem cheval-driver": {
@@ -1605,19 +1613,19 @@
       "numero": 5,
       "nom": "NOMONEYNOHONEY",
       "cheval_id": "2882199",
-      "score_non_calibre": 0.74496
+      "score_non_calibre": 0.74304
     },
     {
       "numero": 10,
       "nom": "NEW STAR ROC",
       "cheval_id": "2896847",
-      "score_non_calibre": 0.70258
+      "score_non_calibre": 0.70429
     },
     {
       "numero": 8,
       "nom": "NAELLE DE MIELOUI",
       "cheval_id": "2881468",
-      "score_non_calibre": 0.64322
+      "score_non_calibre": 0.64937
     }
   ],
   "classement_complet": [
@@ -1625,73 +1633,73 @@
       "numero": 5,
       "nom": "NOMONEYNOHONEY",
       "cheval_id": "2882199",
-      "score_non_calibre": 0.74496
+      "score_non_calibre": 0.74304
     },
     {
       "numero": 10,
       "nom": "NEW STAR ROC",
       "cheval_id": "2896847",
-      "score_non_calibre": 0.70258
+      "score_non_calibre": 0.70429
     },
     {
       "numero": 8,
       "nom": "NAELLE DE MIELOUI",
       "cheval_id": "2881468",
-      "score_non_calibre": 0.64322
+      "score_non_calibre": 0.64937
     },
     {
       "numero": 4,
       "nom": "NORIA BERRY",
       "cheval_id": "2884822",
-      "score_non_calibre": 0.51605
+      "score_non_calibre": 0.50843
     },
     {
       "numero": 1,
       "nom": "NOBLESSE DELA COUR",
       "cheval_id": "2904521",
-      "score_non_calibre": 0.43666
+      "score_non_calibre": 0.42577
     },
     {
       "numero": 9,
       "nom": "NINIVICI WIND",
       "cheval_id": "2898168",
-      "score_non_calibre": 0.40933
+      "score_non_calibre": 0.41019
     },
     {
       "numero": 12,
       "nom": "NAYA QUEEN",
       "cheval_id": "2856363",
-      "score_non_calibre": 0.35089
+      "score_non_calibre": 0.35308
     },
     {
       "numero": 2,
       "nom": "NOVA DE BAILLY",
       "cheval_id": "2897730",
-      "score_non_calibre": 0.33522
+      "score_non_calibre": 0.31915
     },
     {
       "numero": 6,
       "nom": "NANOU DE PADD",
       "cheval_id": "2879001",
-      "score_non_calibre": 0.30209
+      "score_non_calibre": 0.30585
     },
     {
       "numero": 7,
       "nom": "NAVY DE CAPONET",
       "cheval_id": "2882469",
-      "score_non_calibre": 0.22949
+      "score_non_calibre": 0.23019
     },
     {
       "numero": 3,
       "nom": "NO ONE DE SOUVELLE",
       "cheval_id": "2879457",
-      "score_non_calibre": 0.2023
+      "score_non_calibre": 0.20014
     },
     {
       "numero": 11,
       "nom": "NOUR STARDUST",
       "cheval_id": "2887812",
-      "score_non_calibre": 0.18926
+      "score_non_calibre": 0.19727
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
