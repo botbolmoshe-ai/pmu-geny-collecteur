@@ -303473,23 +303473,35 @@
       "recherche_geny_par_nom": true,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2026-12-31T11:13:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "prochain_essai_utc": "2026-12-30T05:35:54.861030+00:00",
+      "dernier_echec_collecte": {
+        "utc": "2026-12-30T05:05:54.861030+00:00",
+        "statut": "RECHERCHE_GENY_NON_AUTORISEE"
+      },
+      "collecte": "A_REPRENDRE",
+      "recherche_identite_geny": {
+        "statut": "RECHERCHE_BLOQUEE",
+        "motif": "RECHERCHE_GENY_NON_AUTORISEE",
+        "utc": "2026-12-30T05:05:54.861030+00:00",
+        "reprise_utc": "2026-12-30T05:35:54.861030+00:00"
+      }
     }
   },
   "passage_utc": "2026-12-30T05:05:48.821198+00:00",
-  "maj_utc": "2026-12-30T05:05:50.814520+00:00",
+  "maj_utc": "2026-12-30T05:05:54.988965+00:00",
   "bilan": {
-    "chevaux_suivis": 7190,
+    "chevaux_suivis": 7191,
     "tentatives_collecte": 0,
     "captures_validees": 0,
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 0,
     "collectes_rejetees": 0,
     "synchronisations_en_attente": 3,
-    "actualisations_en_attente": 5331
+    "actualisations_en_attente": 5320
   },
   "statut": "PARTIEL_REPRENABLE",
-  "sync_kpi": "OK",
+  "sync_kpi": "A_REPRENDRE",
   "sync_kpi_details": {
     "Data Quality & KPI": {
       "indicateurs_actualises": 0,
@@ -303502,7 +303514,7 @@
   },
   "priorite_collecte": "ENGAGEMENTS_JOUR",
   "preparation_prochaines_courses": {
-    "controle_utc": "2026-12-30T05:05:48.821198+00:00",
+    "controle_utc": "2026-12-30T05:05:54.887079+00:00",
     "pret": false,
     "partants_a_venir": 204,
     "couverture_par_jour": {
@@ -303924,7 +303936,7 @@
   "sync_kpi_utc": "2026-12-29T22:39:33.759685+00:00",
   "collecte_cycle": {
     "debut_utc": "2026-12-30T05:05:48.821198+00:00",
-    "controle_utc": "2026-12-30T05:05:50.814520+00:00",
+    "controle_utc": "2026-12-30T05:05:54.988965+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 0,
     "premiere_carriere_validee_secondes": null,
@@ -303949,7 +303961,7 @@
       "403": 0,
       "429": 0
     },
-    "chevaux_differes_sans_lien_geny": 0,
+    "chevaux_differes_sans_lien_geny": 1,
     "prochain_acces_geny_utc": null,
     "statut_acquisition": "AUCUNE_TENTATIVE",
     "statut_sauvegarde": "PERSISTEE_DANS_GIT",
@@ -304351,5 +304363,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "motif_fin_passage": "IDENTITES_J_J1_PRIORITAIRES"
 }
