@@ -1,0 +1,708 @@
+{
+  "date": "2027-01-03",
+  "course": "R1C4",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "placeCorde",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "IDAO DE TILLARD",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 340698500,
+        "gainsVictoires": 303345000,
+        "gainsPlace": 37353500,
+        "gainsAnneeEnCours": 45976700,
+        "gainsAnneePrecedente": 49855800
+      }
+    },
+    {
+      "nom": "GO ON BOY",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 320169700,
+        "gainsVictoires": 143153000,
+        "gainsPlace": 177016700,
+        "gainsAnneeEnCours": 54240000,
+        "gainsAnneePrecedente": 95429300
+      }
+    },
+    {
+      "nom": "INMAROSA",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 129127700,
+        "gainsVictoires": 35685000,
+        "gainsPlace": 93442700,
+        "gainsAnneeEnCours": 14786600,
+        "gainsAnneePrecedente": 35502100
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2026-12-31T11:16:49.649577+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "IDAO DE TILLARD-AMERICA DE TILLARD-SEVERINO",
+      "driver_jockey": "CL. DUVALDESTIN",
+      "entraineur": "TH. DUVALDESTIN",
+      "proprietaire": "C. SEVESTRE",
+      "musique_pmu": "1a2a1a1a1a1a0a4a5a1a",
+      "sexe": "Mâle",
+      "age_ans": 9,
+      "gains_euros": 3406985.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "nom": "IDAO DE TILLARD",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 1,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "GO ON BOY-BALGINETTE-PASSWORD",
+      "driver_jockey": "R. DERIEUX",
+      "entraineur": "R. DERIEUX",
+      "proprietaire": "Mme C. LOGIER",
+      "musique_pmu": "0a2a1aDa2a3a1a2a3a2a",
+      "sexe": "Mâle",
+      "age_ans": 11,
+      "gains_euros": 3201697.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "nom": "GO ON BOY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 2,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "INMAROSA-VARKAVA-AMIRAL SACHA",
+      "driver_jockey": "LEO ABRIVARD",
+      "entraineur": "L.CL. ABRIVARD",
+      "proprietaire": "J. COTTEL",
+      "ferrure": "D4",
+      "musique_pmu": "1a1a5a6a4a8a4a8a7a4a",
+      "sexe": "Femelle",
+      "age_ans": 9,
+      "gains_euros": 1291277.0,
+      "nom": "INMAROSA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 3,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "HOOKER BERRY-OSAKA BERRY-BOOSTER WINNER",
+      "driver_jockey": "A. LHERETE",
+      "entraineur": "Antoine LHERETE",
+      "proprietaire": "M. ALADENISE",
+      "ferrure": "D4",
+      "musique_pmu": "8a8a3a3a6a6a6a6a5a5a",
+      "sexe": "Mâle",
+      "age_ans": 10,
+      "gains_euros": 1991499.0,
+      "nom": "HOOKER BERRY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 4,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "IGUSKI SAUTONNE-SARA SAUTONNE-VILLAGE MYSTIC",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "M. ABRIVARD",
+      "proprietaire": "Ecurie LD-M. ABRIVARD",
+      "ferrure": "D4",
+      "musique_pmu": "Da5aDa1a5a1m(25)5a3m5a",
+      "sexe": "Mâle",
+      "age_ans": 9,
+      "gains_euros": 1138280.0,
+      "nom": "IGUSKI SAUTONNE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 5,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "KOCTEL DU DAIN-OPHELIE-BOCCADOR DE SIMM",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "PH. ALLAIRE",
+      "proprietaire": "PH. ALLAIRE",
+      "ferrure": "D4",
+      "musique_pmu": "0a1aDaDa3a3aDa0aDa(25)",
+      "sexe": "Mâle",
+      "age_ans": 7,
+      "gains_euros": 1357930.0,
+      "nom": "KOCTEL DU DAIN",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 6,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "JUSHUA TREE-MA SISSI JAMES-BOLD EAGLE",
+      "driver_jockey": "J.M. BAZIRE",
+      "entraineur": "N. BAZIRE",
+      "proprietaire": "Ecurie OLMENHOF (BEL)",
+      "musique_pmu": "6a2a(25)1a2a1aDaDa(24)1a",
+      "sexe": "Mâle",
+      "age_ans": 8,
+      "gains_euros": 1154990.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "nom": "JUSHUA TREE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 7,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "HOKKAIDO JIEL-VICTORY JIEL-BRILLANTISSIME",
+      "driver_jockey": "F. NIVARD",
+      "entraineur": "J.L. DERSOIR",
+      "proprietaire": "Ecurie LUCK",
+      "ferrure": "D4",
+      "musique_pmu": "0aDa2a7aDaDa8a1a(25)4a",
+      "sexe": "Mâle",
+      "age_ans": 10,
+      "gains_euros": 1507720.0,
+      "nom": "HOKKAIDO JIEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 8,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "JOSH POWER-BALGINETTE-OFFSHORE DREAM",
+      "driver_jockey": "S. ERNAULT",
+      "entraineur": "S. ERNAULT",
+      "proprietaire": "Ecurie BG TROT",
+      "ferrure": "D4",
+      "musique_pmu": "0a4aDa9aDa2a(25)0a0a1a",
+      "sexe": "Mâle",
+      "age_ans": 8,
+      "gains_euros": 1151850.0,
+      "nom": "JOSH POWER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 9,
+        "champ_position": "placeCorde",
+        "ligne": 1,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "IDEAL LIGNERIES-OURAGANE-REPEAT LOVE",
+      "driver_jockey": "A. BARRIER",
+      "entraineur": "J.PH. MONCLIN",
+      "proprietaire": "Roger WITTMANN SPORTMANAG. E.K. (SWE)",
+      "ferrure": "D4",
+      "musique_pmu": "9a7a0a4a2a2a7a7a2aDa",
+      "sexe": "Mâle",
+      "age_ans": 9,
+      "gains_euros": 866491.0,
+      "nom": "IDEAL LIGNERIES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 10,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "JET EXPRESS-VERSION ROYALE-CLIF DU POMMEREUX",
+      "driver_jockey": "PH. DAUGEARD",
+      "entraineur": "PH. DAUGEARD",
+      "proprietaire": "R. DE HANNUNA",
+      "musique_pmu": "5aDa2a2a2a2a1a1a4a5a",
+      "sexe": "Mâle",
+      "age_ans": 8,
+      "gains_euros": 420050.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "nom": "JET EXPRESS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 11,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "CLARISSA (ITY)-NIKELIA-EXPLOIT CAF",
+      "driver_jockey": "A. GUZZINATI",
+      "entraineur": "A. GOCCIADORO",
+      "proprietaire": "SCUD. NATALINO 96 SAS DI (ITY)",
+      "ferrure": "DA",
+      "musique_pmu": "4aDa2a2a5a1a",
+      "sexe": "Femelle",
+      "age_ans": 9,
+      "gains_euros": 791233.0,
+      "nom": "CLARISSA (ITY)",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 12,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "13": {
+      "id_pmu": "LIONHEART-DECADENCE-FALCAO DE LAURMA",
+      "driver_jockey": "N. BAZIRE",
+      "entraineur": "N. BAZIRE",
+      "proprietaire": "Ecurie de LORADOUR",
+      "musique_pmu": "3m5a0a0a4a2a9a1m7a0a",
+      "sexe": "Mâle",
+      "age_ans": 6,
+      "gains_euros": 814700.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "nom": "LIONHEART",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 13,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "14": {
+      "id_pmu": "EPIC KRONOS-FIRELY-MUSCLE HILL",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "Daniel REDEN",
+      "proprietaire": "Stall ZET AB (SWE)",
+      "musique_pmu": "1a1a1a2a2a2a1a",
+      "sexe": "Mâle",
+      "age_ans": 7,
+      "gains_euros": 1093102.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "nom": "EPIC KRONOS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 14,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "15": {
+      "id_pmu": "DIVA EK-NIKE EK-TRIXTON",
+      "driver_jockey": "A. GOCCIADORO",
+      "entraineur": "A. GOCCIADORO",
+      "proprietaire": "Antonio NUCERA (ITY)",
+      "ferrure": "D4",
+      "musique_pmu": "1a0a2a1a2a6a(22)3a",
+      "sexe": "Femelle",
+      "age_ans": 8,
+      "gains_euros": 986789.0,
+      "nom": "DIVA EK",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 15,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "16": {
+      "id_pmu": "KAMEHAMEHA-VIVOLTA JET-UNICLOVE",
+      "driver_jockey": "A. COLLETTE",
+      "entraineur": "Antoine LHERETE",
+      "proprietaire": "Ec. ELEVAGE JC",
+      "ferrure": "D4",
+      "musique_pmu": "3a9a0a7aDa7a3a8a(25)5a",
+      "sexe": "Mâle",
+      "age_ans": 7,
+      "gains_euros": 375080.0,
+      "nom": "KAMEHAMEHA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 16,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "17": {
+      "id_pmu": "LA YUCA-KOMIGEN PIPPI-FACE TIME BOURBON",
+      "driver_jockey": "B. GOOP",
+      "entraineur": "Daniel REDEN",
+      "proprietaire": "EAGLES RISING AB (SWE)",
+      "ferrure": "D4",
+      "musique_pmu": "7a5a1a2a1a2a",
+      "sexe": "Femelle",
+      "age_ans": 6,
+      "gains_euros": 834728.0,
+      "nom": "LA YUCA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 17,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "18": {
+      "id_pmu": "HARLEY GEMA-REEDITE GEDE-BOLD EAGLE",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "M. SASSIER",
+      "proprietaire": "Ecurie Marc SASSIER",
+      "ferrure": "D4",
+      "musique_pmu": "4aDa2aDa6a5a6a4a3a7a",
+      "sexe": "Femelle",
+      "age_ans": 10,
+      "gains_euros": 742727.0,
+      "nom": "HARLEY GEMA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "mode": "Autostart",
+        "champ_mode": "conditions",
+        "capacite": 9,
+        "source_capacite": "https://www.pmu.fr/turf/faq/culture-des-courses-et-paris-hippiques/comment-fonctionne-autostart-course-hippique/",
+        "position": 18,
+        "champ_position": "placeCorde",
+        "ligne": 2,
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+        "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/03012027/R1/C4/participants",
+          "capture_utc": "2026-12-31T11:16:49.649577+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
