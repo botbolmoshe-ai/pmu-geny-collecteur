@@ -40,5 +40,3028 @@
     "courses": 331,
     "observations_totales": 5705
   },
-  "rapport": "ml/experiences/20261215T193709972623Z/rapport.json"
+  "rapport": "ml/experiences/20261215T193709972623Z/rapport.json",
+  "decision": "REJETE",
+  "decision_utc": "2026-12-31T19:37:32.259999+00:00",
+  "courses_a_la_decision": 563,
+  "prospective": {
+    "courses": 100,
+    "completude": 0.9347496206373292,
+    "moyenne_ml": 1.14,
+    "moyenne_direct": 1.12,
+    "taux_3_sur_3_ml": 0.02,
+    "taux_3_sur_3_direct": 0.0,
+    "taux_au_moins_2_sur_3_ml": 0.27,
+    "taux_au_moins_2_sur_3_direct": 0.31,
+    "comparaison": {
+      "courses": 100,
+      "ecart_moyen": 0.02,
+      "ic95_bootstrap_par_course": [
+        -0.13,
+        0.18
+      ]
+    }
+  },
+  "preuve": [
+    {
+      "course": "2026-12-16_R1C1",
+      "arrivee_verifiee_utc": "2026-12-16T17:43:22.016043+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 14,
+        "completes": 14,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 14,
+          "Historique comparable": 14,
+          "Distance": 14,
+          "Discipline": 14,
+          "Ferrure sourcée": 14,
+          "Âge": 14,
+          "Sexe": 14,
+          "Gains": 14,
+          "Driver": 14,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 8,
+          "Comparaison ferrures historiques": 14,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "7cd2ac84121754bd2e10e8023eebf678f855bcd67e93a20ae50fd3cfdb34c4b8",
+      "sha256_arrivee": "ccdd4ce2c077e8663e603bc07c2390d78d0eab0b317c7bff47753a568d8c5986"
+    },
+    {
+      "course": "2026-12-16_R1C2",
+      "arrivee_verifiee_utc": "2026-12-16T17:43:23.081876+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 13,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 13,
+          "Historique comparable": 9,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 9,
+          "Entraîneur": 13,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 13,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "b2767a63adff79d275ac03b8430d97916f7ca6ef1e59466c9be48d5ad896a99c",
+      "sha256_arrivee": "178fca17b16f1f5b0ce7530c7029bcd0c1d7787a4f043d42ac712a7c614c8ec5"
+    },
+    {
+      "course": "2026-12-16_R1C3",
+      "arrivee_verifiee_utc": "2026-12-16T17:43:24.137701+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 17,
+        "completes": 17,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 17,
+          "Historique comparable": 10,
+          "Distance": 17,
+          "Discipline": 17,
+          "Ferrure sourcée": 17,
+          "Âge": 17,
+          "Sexe": 17,
+          "Gains": 17,
+          "Driver": 16,
+          "Entraîneur": 14,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 17,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "8d14a488c49a0bcf5d8a570f3169219817001178706f57278932f21a68a6b391",
+      "sha256_arrivee": "96159a3272c388efe1617b1f22a560b5ffe13cdbf5ec4edd5b76f06c117aee7b"
+    },
+    {
+      "course": "2026-12-16_R1C4",
+      "arrivee_verifiee_utc": "2026-12-16T17:43:25.005084+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 14,
+        "completes": 10,
+        "completude": 0.7142857142857143,
+        "criteres": {
+          "Forme PMU": 10,
+          "Historique comparable": 11,
+          "Distance": 14,
+          "Discipline": 14,
+          "Ferrure sourcée": 14,
+          "Âge": 14,
+          "Sexe": 14,
+          "Gains": 14,
+          "Driver": 12,
+          "Entraîneur": 6,
+          "Tandem cheval-driver": 5,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "79c5e5948ab47dd2239e343d4a6569af51749f33395f96e007151255e33be45d",
+      "sha256_arrivee": "2a082c453387f538acf7a506e1d3ec076fc4387bfa003daad16680bd33fd64d8"
+    },
+    {
+      "course": "2026-12-16_R1C5",
+      "arrivee_verifiee_utc": "2026-12-16T17:43:25.917727+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 18,
+        "completes": 18,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 18,
+          "Historique comparable": 15,
+          "Distance": 18,
+          "Discipline": 18,
+          "Ferrure sourcée": 18,
+          "Âge": 18,
+          "Sexe": 18,
+          "Gains": 18,
+          "Driver": 17,
+          "Entraîneur": 16,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 18,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "da6af83ce92ed123b14619f2acfec67a7e8092f888aa961d15f39f92c063bf02",
+      "sha256_arrivee": "9b629b31773d25543ec5996384bd2d255a8155da50baa010dfdeb7c1f22c9ff7"
+    },
+    {
+      "course": "2026-12-16_R1C6",
+      "arrivee_verifiee_utc": "2026-12-16T17:43:26.837675+00:00",
+      "scores": {
+        "ml": 3,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 11,
+        "completude": 0.9166666666666666,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 5,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 12,
+          "Entraîneur": 4,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "0e47020981b89bc617f10bd362f88b11f76e8b104fb43ebf83c1846102ca0b96",
+      "sha256_arrivee": "e4a682e2f2c0558b17f8090a6685e0170794d1e651878280ef9a169c0993ae72"
+    },
+    {
+      "course": "2026-12-16_R1C7",
+      "arrivee_verifiee_utc": "2026-12-16T17:43:27.949286+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 12,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 12,
+          "Historique comparable": 4,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 11,
+          "Entraîneur": 8,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "3bc71e64af85aca063824292c4eedb21b30058bd8f22c7799ceaddd2185924d7",
+      "sha256_arrivee": "ed3ac2b4d7387391f7e71853e3f0a9e58275577f61ca55212f227140514b7626"
+    },
+    {
+      "course": "2026-12-16_R1C8",
+      "arrivee_verifiee_utc": "2026-12-16T17:43:28.809990+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 14,
+        "completude": 0.875,
+        "criteres": {
+          "Forme PMU": 14,
+          "Historique comparable": 11,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 15,
+          "Entraîneur": 8,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "d4e034ee8dfa1c7143b31ae881530dee2b571d7e89e3dc840d3d6a77171032b6",
+      "sha256_arrivee": "ea813889d8e0c4501ce598be6f67ec81de57e013f6c30f6365827c3df6e7a17f"
+    },
+    {
+      "course": "2026-12-17_R1C1",
+      "arrivee_verifiee_utc": "2026-12-17T17:34:24.905373+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 14,
+        "completes": 14,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 14,
+          "Historique comparable": 6,
+          "Distance": 14,
+          "Discipline": 14,
+          "Ferrure sourcée": 14,
+          "Âge": 14,
+          "Sexe": 14,
+          "Gains": 14,
+          "Driver": 13,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 9,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "578739db62cd9ece8b17ab87ee4b205d428abc09e822d2db9a26ccf3c755c505",
+      "sha256_arrivee": "42471c198809ff69999451eae42bddf93d6824f0b268eba8ef9ed9b243d62552"
+    },
+    {
+      "course": "2026-12-17_R1C2",
+      "arrivee_verifiee_utc": "2026-12-17T17:34:25.795743+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 15,
+        "completes": 15,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 15,
+          "Historique comparable": 4,
+          "Distance": 15,
+          "Discipline": 15,
+          "Ferrure sourcée": 15,
+          "Âge": 15,
+          "Sexe": 15,
+          "Gains": 15,
+          "Driver": 14,
+          "Entraîneur": 6,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "462ae60509c8efa1f2efa2ef7f6f4044130dbcbbf317eaf6532d0ca558b64416",
+      "sha256_arrivee": "9e7c23c600392171364b3121c3759b57b677ed2f79161e1733fe1b50b38a5d09"
+    },
+    {
+      "course": "2026-12-17_R1C3",
+      "arrivee_verifiee_utc": "2026-12-17T17:34:26.639398+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 11,
+        "completes": 11,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 5,
+          "Distance": 11,
+          "Discipline": 11,
+          "Ferrure sourcée": 11,
+          "Âge": 11,
+          "Sexe": 11,
+          "Gains": 11,
+          "Driver": 9,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 7,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "c00db923ef1b9822bbdff0781af745ba4bf3f20c40d2c2e5b76b7badca9ecd70",
+      "sha256_arrivee": "569c6e4aff253ceff4b15790cb3f9ee6ec00cbefcff7fcb442206faeb7162945"
+    },
+    {
+      "course": "2026-12-17_R1C4",
+      "arrivee_verifiee_utc": "2026-12-17T17:34:27.481896+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 14,
+        "completes": 14,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 14,
+          "Historique comparable": 6,
+          "Distance": 14,
+          "Discipline": 14,
+          "Ferrure sourcée": 14,
+          "Âge": 14,
+          "Sexe": 14,
+          "Gains": 14,
+          "Driver": 13,
+          "Entraîneur": 12,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 7,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "f5ff7db41d9bc971d87121de53e49b83d17590ac0e1fdcf4fd3ec8ef9a5a3bb7",
+      "sha256_arrivee": "63c3b3def07872848ac8f0ae21b9bc149755f2f82d4b2e477ef952b4b66beecf"
+    },
+    {
+      "course": "2026-12-17_R1C5",
+      "arrivee_verifiee_utc": "2026-12-17T17:34:28.433703+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 16,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 16,
+          "Historique comparable": 6,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 16,
+          "Entraîneur": 13,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 9,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "028531073ebb985a3f517b706826ab2d1c7b3694ff4ca0e172b7f3688f2e023f",
+      "sha256_arrivee": "b7429f221b2ce372a93a90398d7c3947195262f6709b32866dfd2568dde743af"
+    },
+    {
+      "course": "2026-12-17_R1C6",
+      "arrivee_verifiee_utc": "2026-12-17T17:34:29.489305+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 12,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 12,
+          "Historique comparable": 11,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 9,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "b54efb4ca46e9329f6d2a6165a275bc87096cfd23e28befc053e9881f5b9f011",
+      "sha256_arrivee": "ae9efcabf7e1f1e313446e2743edaa57d0c589da190a6d02f5e9557f9460b38e"
+    },
+    {
+      "course": "2026-12-17_R1C7",
+      "arrivee_verifiee_utc": "2026-12-17T17:34:30.415038+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 13,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 13,
+          "Historique comparable": 10,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 12,
+          "Entraîneur": 10,
+          "Tandem cheval-driver": 5,
+          "Comparaison ferrures historiques": 10,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "a2fcece9ed53f67646236578e1758d8e6405cfc2a466682f90e50a6fe75d9cc8",
+      "sha256_arrivee": "c1cf77e6f7c140ee3cf5ca86442afa7cf4b6a62612b5779d9fe3d0b09055b9c6"
+    },
+    {
+      "course": "2026-12-17_R1C8",
+      "arrivee_verifiee_utc": "2026-12-17T17:34:31.269269+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 16,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 16,
+          "Historique comparable": 6,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 16,
+          "Entraîneur": 13,
+          "Tandem cheval-driver": 5,
+          "Comparaison ferrures historiques": 10,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "66a0747fc6e7140b29095e8b64742818fc552438facce3f8a9345776e9a2ce17",
+      "sha256_arrivee": "396158450d1082b957fd82659482457bc5d9e979786d0396f36bb744730b62a5"
+    },
+    {
+      "course": "2026-12-19_R2C5",
+      "arrivee_verifiee_utc": "2026-12-19T13:51:28.984268+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 15,
+        "completes": 14,
+        "completude": 0.9333333333333333,
+        "criteres": {
+          "Forme PMU": 14,
+          "Historique comparable": 15,
+          "Distance": 15,
+          "Discipline": 15,
+          "Ferrure sourcée": 15,
+          "Âge": 15,
+          "Sexe": 15,
+          "Gains": 15,
+          "Driver": 14,
+          "Entraîneur": 9,
+          "Tandem cheval-driver": 1,
+          "Comparaison ferrures historiques": 15,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "4dc4e5712d6813360a228c17dc714e83a66781dfc3f03fd5e1e65aba6a17619a",
+      "sha256_arrivee": "a6ead35c1c15e220d5ff553d4b73e3721adf850a6044810c29db413ad4989850"
+    },
+    {
+      "course": "2026-12-19_R1C1",
+      "arrivee_verifiee_utc": "2026-12-19T17:44:28.839737+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 15,
+        "completes": 15,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 15,
+          "Historique comparable": 15,
+          "Distance": 15,
+          "Discipline": 15,
+          "Ferrure sourcée": 15,
+          "Âge": 15,
+          "Sexe": 15,
+          "Gains": 15,
+          "Driver": 13,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 15,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "d318bd9fda5b1298305c77a99365e93fbb9f63044d7d00fe2023964e57891c63",
+      "sha256_arrivee": "639c4b9a9704ad531d32c3a08fcb72016e6a73ff5ca527d192f1eeacc40d57f5"
+    },
+    {
+      "course": "2026-12-19_R1C2",
+      "arrivee_verifiee_utc": "2026-12-19T17:44:29.708542+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 11,
+        "completes": 11,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 6,
+          "Distance": 11,
+          "Discipline": 11,
+          "Ferrure sourcée": 11,
+          "Âge": 11,
+          "Sexe": 11,
+          "Gains": 11,
+          "Driver": 11,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 8,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "4761b595c997b8f82c8e3b477cde324b5a45b04d9ca76d6c99cf14c919ebc7ab",
+      "sha256_arrivee": "8e8c4b69e1ec35748e3b6756263598ef0aed0afdfa445ce31ffff44f265ca31b"
+    },
+    {
+      "course": "2026-12-19_R1C3",
+      "arrivee_verifiee_utc": "2026-12-19T17:44:30.733048+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 15,
+        "completude": 0.9375,
+        "criteres": {
+          "Forme PMU": 15,
+          "Historique comparable": 12,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 13,
+          "Entraîneur": 2,
+          "Tandem cheval-driver": 9,
+          "Comparaison ferrures historiques": 14,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "2e5f50498c16afc656f587a73030234e486e49ee26017ca5dbe55ef84e57d95e",
+      "sha256_arrivee": "299d19ecf9dff58b92f74c05263fdb17eefff1f3b466986034b2cec761175e77"
+    },
+    {
+      "course": "2026-12-19_R1C4",
+      "arrivee_verifiee_utc": "2026-12-19T17:44:31.662239+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 15,
+        "completude": 0.9375,
+        "criteres": {
+          "Forme PMU": 15,
+          "Historique comparable": 13,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 15,
+          "Entraîneur": 13,
+          "Tandem cheval-driver": 7,
+          "Comparaison ferrures historiques": 16,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "a441000cd59c511c1decee363edf2ee74607cbff5e3de5cd3f781f937fe0b282",
+      "sha256_arrivee": "536ae3300ee6faecceb74fa6cd5bc83ac42a47ca3f0619470fea112ba36b810f"
+    },
+    {
+      "course": "2026-12-19_R1C5",
+      "arrivee_verifiee_utc": "2026-12-19T17:44:32.533372+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 12,
+        "completude": 0.9230769230769231,
+        "criteres": {
+          "Forme PMU": 12,
+          "Historique comparable": 12,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 13,
+          "Entraîneur": 6,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "f6c694dd54c7940464837c515bbc0a27f1d771cf0362ce26a2194a5da605494a",
+      "sha256_arrivee": "c7a2ad99c0d3d4fad2f570a9e74a2ef26d2d1cc2bf87edbf30ec27a2a22a3044"
+    },
+    {
+      "course": "2026-12-19_R1C6",
+      "arrivee_verifiee_utc": "2026-12-19T17:44:33.588292+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 10,
+        "completes": 10,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 10,
+          "Historique comparable": 9,
+          "Distance": 10,
+          "Discipline": 10,
+          "Ferrure sourcée": 10,
+          "Âge": 10,
+          "Sexe": 10,
+          "Gains": 10,
+          "Driver": 8,
+          "Entraîneur": 7,
+          "Tandem cheval-driver": 1,
+          "Comparaison ferrures historiques": 10,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "5a481d36b085c45d00ac312b46a2f4caebce049ced68cf3682472ead5ba03e74",
+      "sha256_arrivee": "1fe9085255fcc3daa4cb576298d1486d5650199363b33ec3443d81ab837dcb2e"
+    },
+    {
+      "course": "2026-12-19_R1C7",
+      "arrivee_verifiee_utc": "2026-12-19T17:44:34.550972+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 13,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 13,
+          "Historique comparable": 7,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 13,
+          "Entraîneur": 9,
+          "Tandem cheval-driver": 1,
+          "Comparaison ferrures historiques": 13,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "fe8fc2d82077995a2a3bcde542f7010d2b377d096759a3ecb3cb185ba39db1be",
+      "sha256_arrivee": "c78209d569afc83775085a440aae61f1928ce827a2f3543b5ae46231c11ee760"
+    },
+    {
+      "course": "2026-12-19_R1C8",
+      "arrivee_verifiee_utc": "2026-12-19T17:44:35.537837+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 13,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 13,
+          "Historique comparable": 6,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 13,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 6,
+          "Comparaison ferrures historiques": 13,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "0f472fb3dab077f80b0a336388253944e99b1faa5b3c3f1ca0a7197e68690e34",
+      "sha256_arrivee": "34bb83c700b4cf724ced30321adccb26040e6fee9b388816f4a0073a380d8721"
+    },
+    {
+      "course": "2026-12-19_R1C9",
+      "arrivee_verifiee_utc": "2026-12-19T17:44:36.391777+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 13,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 13,
+          "Historique comparable": 13,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 13,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 13,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "ae44aea9af080d2091f7286f484a7bc01f735fd3c1b6e93d3a3747ab046bbdd2",
+      "sha256_arrivee": "859880e4231f4fe328996e7ed5e48f1971ad5ccc2fd9a52997bbd27408b660b6"
+    },
+    {
+      "course": "2026-12-20_R1C1",
+      "arrivee_verifiee_utc": "2026-12-20T17:40:29.357760+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 12,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 12,
+          "Historique comparable": 8,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 12,
+          "Entraîneur": 12,
+          "Tandem cheval-driver": 10,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "119fe79f900f01c8225da60497b6b67e529a6305471c3484808b320ed13f4ea8",
+      "sha256_arrivee": "ea6cfeaac10a6eb0016ec1189487d886ca0dc42053369c0c1ffc10f894a17cf1"
+    },
+    {
+      "course": "2026-12-20_R1C2",
+      "arrivee_verifiee_utc": "2026-12-20T17:40:30.469129+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 12,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 12,
+          "Historique comparable": 4,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 11,
+          "Entraîneur": 10,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "352b2860fc5c1f5ce416bbb583515f6bde9f62409ece3db5003317a5eda97395",
+      "sha256_arrivee": "f6f0d8cf9461fc320f036c72eabf6cd440f0c0a520627bf46e8a3b8a34b48c76"
+    },
+    {
+      "course": "2026-12-20_R1C3",
+      "arrivee_verifiee_utc": "2026-12-20T17:40:31.625099+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 11,
+        "completude": 0.8461538461538461,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 11,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 13,
+          "Entraîneur": 4,
+          "Tandem cheval-driver": 9,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "c8cb854411768e38a0ed40d5c62aa65fe48c7748863b32de59049f5fa65007a3",
+      "sha256_arrivee": "4341946d82b1c98281bfe39534e93d93434d80ad61449a0880e9d3509e06a7ce"
+    },
+    {
+      "course": "2026-12-20_R1C4",
+      "arrivee_verifiee_utc": "2026-12-20T17:40:32.803886+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 17,
+        "completes": 17,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 17,
+          "Historique comparable": 16,
+          "Distance": 17,
+          "Discipline": 17,
+          "Ferrure sourcée": 17,
+          "Âge": 17,
+          "Sexe": 17,
+          "Gains": 17,
+          "Driver": 17,
+          "Entraîneur": 10,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 17,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "e89075d5a8649d05e5e257a031e0f73ffb2d03ba811e3d2da13d4b28ecf1d01e",
+      "sha256_arrivee": "9219e46d356ed4bde506e8179b84201d2eb787d120239453ce26c291f1eda996"
+    },
+    {
+      "course": "2026-12-20_R1C5",
+      "arrivee_verifiee_utc": "2026-12-20T17:40:33.959646+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 11,
+        "completude": 0.9166666666666666,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 7,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 12,
+          "Entraîneur": 7,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "65e46954f04e42680fc7baa8e656608677e63ef61104290057dc08f59f090a1b",
+      "sha256_arrivee": "b22fbed201385fb09c245a84d3761346c490d850a98c4192a10c75186471f6d0"
+    },
+    {
+      "course": "2026-12-20_R1C6",
+      "arrivee_verifiee_utc": "2026-12-20T17:40:34.997140+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 18,
+        "completes": 18,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 18,
+          "Historique comparable": 13,
+          "Distance": 18,
+          "Discipline": 18,
+          "Ferrure sourcée": 18,
+          "Âge": 18,
+          "Sexe": 18,
+          "Gains": 18,
+          "Driver": 16,
+          "Entraîneur": 15,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 16,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "25949fe7a8fb4da2f71fb6f6c881b662dfcf63ec7c864f431cb51818147155eb",
+      "sha256_arrivee": "1a80e4d9e6b2fd68e098b40d8f2dbdcd3ed8a7f704b3711ae9a96caee36d7d0a"
+    },
+    {
+      "course": "2026-12-20_R1C7",
+      "arrivee_verifiee_utc": "2026-12-20T17:40:36.188146+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 11,
+        "completes": 8,
+        "completude": 0.7272727272727273,
+        "criteres": {
+          "Forme PMU": 8,
+          "Historique comparable": 5,
+          "Distance": 11,
+          "Discipline": 11,
+          "Ferrure sourcée": 11,
+          "Âge": 11,
+          "Sexe": 11,
+          "Gains": 11,
+          "Driver": 11,
+          "Entraîneur": 7,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 8,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "b54215a9c00bf93744ed680e52d68673a6cfeb60eb639824711c8f83865c47c3",
+      "sha256_arrivee": "31786f4235dc6b05d096e3881ca9c5b2a45df6cea6c11d081855032e46fdda50"
+    },
+    {
+      "course": "2026-12-20_R1C8",
+      "arrivee_verifiee_utc": "2026-12-20T17:40:37.381594+00:00",
+      "scores": {
+        "ml": 3,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 13,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 13,
+          "Historique comparable": 11,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 12,
+          "Entraîneur": 10,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "3f799bdea0210d06a970ef8d09e11b910b74ceaec0a5beb0abfb8715e0cb1bf0",
+      "sha256_arrivee": "5fce564294c715ca0d4f1e23a2ef6797994eccd3a6467cb106ca5ebbac72d41b"
+    },
+    {
+      "course": "2026-12-20_R1C9",
+      "arrivee_verifiee_utc": "2026-12-20T17:40:38.510705+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 16,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 16,
+          "Historique comparable": 14,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 14,
+          "Entraîneur": 14,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 15,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "ed6bb1ed788cc70e898eae5427703b3aa30d7d7d81dca55879c024a3f0c965ee",
+      "sha256_arrivee": "5c3d1c9e19ba2d1412bba5f697778180791440e67387f413e38960c27e6b3c88"
+    },
+    {
+      "course": "2026-12-22_R1C1",
+      "arrivee_verifiee_utc": "2026-12-22T17:30:30.027025+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 17,
+        "completes": 17,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 17,
+          "Historique comparable": 15,
+          "Distance": 17,
+          "Discipline": 17,
+          "Ferrure sourcée": 17,
+          "Âge": 17,
+          "Sexe": 17,
+          "Gains": 17,
+          "Driver": 14,
+          "Entraîneur": 14,
+          "Tandem cheval-driver": 5,
+          "Comparaison ferrures historiques": 16,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "76a824ba557ac55a69ed11bfff464c18eb1fb8bd02d02cbb422d6d8d97d9e963",
+      "sha256_arrivee": "6032850e2f2011f8805b22de2dbd080f0016fef5b291dc622beaf6612d0af8db"
+    },
+    {
+      "course": "2026-12-22_R1C2",
+      "arrivee_verifiee_utc": "2026-12-22T17:30:30.849411+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 9,
+        "completes": 8,
+        "completude": 0.8888888888888888,
+        "criteres": {
+          "Forme PMU": 8,
+          "Historique comparable": 8,
+          "Distance": 9,
+          "Discipline": 9,
+          "Ferrure sourcée": 9,
+          "Âge": 9,
+          "Sexe": 9,
+          "Gains": 9,
+          "Driver": 8,
+          "Entraîneur": 6,
+          "Tandem cheval-driver": 1,
+          "Comparaison ferrures historiques": 8,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "3cb0522ddfa0613e23a3ad52777d36e286ddeb8c5bcd9fd7e64b0bc53d623302",
+      "sha256_arrivee": "d92d8689610bfba4015157c3f4a3fa9b67356ba5f3e51f7a58330ba14471ad3b"
+    },
+    {
+      "course": "2026-12-22_R1C3",
+      "arrivee_verifiee_utc": "2026-12-22T17:30:31.856723+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 11,
+        "completes": 11,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 8,
+          "Distance": 11,
+          "Discipline": 11,
+          "Ferrure sourcée": 11,
+          "Âge": 11,
+          "Sexe": 11,
+          "Gains": 11,
+          "Driver": 8,
+          "Entraîneur": 9,
+          "Tandem cheval-driver": 7,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "236b74412064e31870c02a3d2862faf30bacb237c99c960b46af16a35e1aaaa8",
+      "sha256_arrivee": "041b529e081f3a27a8509237f45b4d5b3f25f25121b50b2e3bada6963d3529f1"
+    },
+    {
+      "course": "2026-12-22_R1C4",
+      "arrivee_verifiee_utc": "2026-12-22T17:30:32.750854+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 15,
+        "completes": 15,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 15,
+          "Historique comparable": 12,
+          "Distance": 15,
+          "Discipline": 15,
+          "Ferrure sourcée": 15,
+          "Âge": 15,
+          "Sexe": 15,
+          "Gains": 15,
+          "Driver": 14,
+          "Entraîneur": 13,
+          "Tandem cheval-driver": 6,
+          "Comparaison ferrures historiques": 15,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "3302288cfeef667b0b121ef42d1af14d3fc5de8c14b77638ac4359d831d54554",
+      "sha256_arrivee": "6d46c33f9d2e221d53fb62eb18015a83a947c1427a12203c7b8c76e5b34d9d99"
+    },
+    {
+      "course": "2026-12-22_R1C5",
+      "arrivee_verifiee_utc": "2026-12-22T17:30:33.738017+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 11,
+        "completude": 0.9166666666666666,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 10,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 11,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "5d27cfec995ebf9cb3c6038469540d67c0e6dfdcf31bad474145611eaa180a0d",
+      "sha256_arrivee": "af7db44c90f501f80dbf5a958cc2aca9f145e464faca752e09adb638aa81953d"
+    },
+    {
+      "course": "2026-12-22_R1C6",
+      "arrivee_verifiee_utc": "2026-12-22T17:30:34.574310+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 14,
+        "completude": 0.875,
+        "criteres": {
+          "Forme PMU": 14,
+          "Historique comparable": 11,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 12,
+          "Entraîneur": 13,
+          "Tandem cheval-driver": 5,
+          "Comparaison ferrures historiques": 15,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "b699ab6a20a536aa2aa9a42d2a956f62553c6386e81fec3b7eeeb5d9083667d7",
+      "sha256_arrivee": "dde4789ea90aacb13fa9eb5aeabfd6472f73c5547689d9413d3f7e60d3f72d58"
+    },
+    {
+      "course": "2026-12-22_R1C7",
+      "arrivee_verifiee_utc": "2026-12-22T17:30:35.633582+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 11,
+        "completes": 11,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 10,
+          "Distance": 11,
+          "Discipline": 11,
+          "Ferrure sourcée": 11,
+          "Âge": 11,
+          "Sexe": 11,
+          "Gains": 11,
+          "Driver": 10,
+          "Entraîneur": 4,
+          "Tandem cheval-driver": 6,
+          "Comparaison ferrures historiques": 10,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "33ed8c0397c7b764f99bfde2f32dbc786db1af578732a11fb6e4a13c1290f2a1",
+      "sha256_arrivee": "b336ab8532989c3b73c63c612ee7d116377e21d70367eb6c7f3599206a107c6b"
+    },
+    {
+      "course": "2026-12-22_R1C8",
+      "arrivee_verifiee_utc": "2026-12-22T17:30:36.523978+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 14,
+        "completes": 14,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 14,
+          "Historique comparable": 12,
+          "Distance": 14,
+          "Discipline": 14,
+          "Ferrure sourcée": 14,
+          "Âge": 14,
+          "Sexe": 14,
+          "Gains": 14,
+          "Driver": 13,
+          "Entraîneur": 12,
+          "Tandem cheval-driver": 7,
+          "Comparaison ferrures historiques": 14,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "79727ff833e436bc27bf9654f2e9597b1184f0b01dad186893f8c264fc8542aa",
+      "sha256_arrivee": "a53275c8327237cbff1fc160f35a8306c393f41a4e940da6e577e6113a138aa2"
+    },
+    {
+      "course": "2026-12-24_R1C1",
+      "arrivee_verifiee_utc": "2026-12-24T16:38:32.565755+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 11,
+        "completude": 0.6875,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 5,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 7,
+          "Entraîneur": 2,
+          "Tandem cheval-driver": 0,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "7aae4719d9079dcc825e6bb87465913acabc66aab7378d588e514a4f887963ae",
+      "sha256_arrivee": "52d02c36bd9896dd1a3303582608fca7b6dc202a2fe9b39114e42ecd104c98d9"
+    },
+    {
+      "course": "2026-12-24_R1C2",
+      "arrivee_verifiee_utc": "2026-12-24T16:38:33.852522+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 13,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 13,
+          "Historique comparable": 11,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 12,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 8,
+          "Comparaison ferrures historiques": 13,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "b92cc4f2d0731d0bd62c71d210f09b14e266f1f8e79dd0f3ebe9c2002c5fb2eb",
+      "sha256_arrivee": "9026f8f3c0b99c7888679f7b679a305a543a3b3e1685816055c12934c70b07c3"
+    },
+    {
+      "course": "2026-12-24_R1C3",
+      "arrivee_verifiee_utc": "2026-12-24T16:38:34.789195+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 10,
+        "completude": 0.7692307692307693,
+        "criteres": {
+          "Forme PMU": 10,
+          "Historique comparable": 7,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 12,
+          "Entraîneur": 7,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 10,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "375bea64e62e74ca323ae701c30cbd8c9205662aed1667efa5c409f68b407da9",
+      "sha256_arrivee": "54c4ebb56ce574211c8be3700d1b06d39ec4a63f5610a67937f8855c16cb7d27"
+    },
+    {
+      "course": "2026-12-24_R1C4",
+      "arrivee_verifiee_utc": "2026-12-24T16:38:35.931191+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 12,
+        "completude": 0.9230769230769231,
+        "criteres": {
+          "Forme PMU": 12,
+          "Historique comparable": 11,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 9,
+          "Entraîneur": 13,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 13,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "7fe51e1910f56d12e0b3add32f7decd93705d5390db1bdb18290bde336157e96",
+      "sha256_arrivee": "0b3fbbfaaeaee7e6b9f4c460eb6a21f79dfdcaf1d1bf24d59fd70e5d99219674"
+    },
+    {
+      "course": "2026-12-24_R1C5",
+      "arrivee_verifiee_utc": "2026-12-24T16:38:37.004221+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 8,
+        "completes": 7,
+        "completude": 0.875,
+        "criteres": {
+          "Forme PMU": 7,
+          "Historique comparable": 6,
+          "Distance": 8,
+          "Discipline": 8,
+          "Ferrure sourcée": 8,
+          "Âge": 8,
+          "Sexe": 8,
+          "Gains": 8,
+          "Driver": 7,
+          "Entraîneur": 4,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 7,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "c0c0b3076a745251cb40c0390dea3fff3189486aab55f6545faddcae9af970cf",
+      "sha256_arrivee": "fe320c5f927168be41cd5b9960c83bb0d5fc3d7360f46f763e8b9965f5793ea4"
+    },
+    {
+      "course": "2026-12-24_R1C6",
+      "arrivee_verifiee_utc": "2026-12-24T16:38:37.941979+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 16,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 16,
+          "Historique comparable": 9,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 14,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 16,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "ffb69b0d40c5a47407f6cd71e90c60afda204b16c3b40c6a06253ca0ce030843",
+      "sha256_arrivee": "d7fff6b2745886c9ed31a557281183f9ed192b003480ed7c0bc336b8f89fe411"
+    },
+    {
+      "course": "2026-12-24_R1C8",
+      "arrivee_verifiee_utc": "2026-12-24T16:38:39.811275+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 13,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 13,
+          "Historique comparable": 11,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 13,
+          "Entraîneur": 12,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 13,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "359cfd0ee9b7d1f29b23f74db966624c72f181360d0cf99228807c3b428ff237",
+      "sha256_arrivee": "41281acd22c28de9af288f241daf563aa0180c4b4aa01e68603a0e4cf214665f"
+    },
+    {
+      "course": "2026-12-24_R1C9",
+      "arrivee_verifiee_utc": "2026-12-24T16:38:40.780949+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 13,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 13,
+          "Historique comparable": 11,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 13,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "4cce4ae121ab1d3958757c478142868b4a81f7b77d62efec62574055f7edcd06",
+      "sha256_arrivee": "6abf76d8b262261b9cde38ccc9b7df07b15262815c8773c8bef94fd6ab810b35"
+    },
+    {
+      "course": "2026-12-25_R1C1",
+      "arrivee_verifiee_utc": "2026-12-25T16:32:26.048822+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 13,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 13,
+          "Historique comparable": 11,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 11,
+          "Entraîneur": 9,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 13,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "f3c62ebf0d6536e8bccee3cc54d0e7ff2ab36a5abc4e73cc31b878d156c7ae6d",
+      "sha256_arrivee": "73332eaeab9cfc79355692046b3e2059ccaa11e67817d3cd3dde19da04e2ae9e"
+    },
+    {
+      "course": "2026-12-25_R1C2",
+      "arrivee_verifiee_utc": "2026-12-25T16:32:26.914648+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 14,
+        "completes": 7,
+        "completude": 0.5,
+        "criteres": {
+          "Forme PMU": 7,
+          "Historique comparable": 7,
+          "Distance": 14,
+          "Discipline": 14,
+          "Ferrure sourcée": 14,
+          "Âge": 14,
+          "Sexe": 14,
+          "Gains": 14,
+          "Driver": 14,
+          "Entraîneur": 7,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 7,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "bd58278c3f7ea36ab1e6949aa88d891795a65a801133a4eae7a1bf59c764427e",
+      "sha256_arrivee": "7e7609ce1978e9c8f8d238876cadf20735eccde067cc3f126ea195e4fdcac23b"
+    },
+    {
+      "course": "2026-12-25_R1C3",
+      "arrivee_verifiee_utc": "2026-12-25T16:32:27.795140+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 10,
+        "completes": 10,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 10,
+          "Historique comparable": 6,
+          "Distance": 10,
+          "Discipline": 10,
+          "Ferrure sourcée": 10,
+          "Âge": 10,
+          "Sexe": 10,
+          "Gains": 10,
+          "Driver": 9,
+          "Entraîneur": 9,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 10,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "abcdb6191e252e7fe8ef139e50f8234866a18765aabd8828c7a115822983eeb3",
+      "sha256_arrivee": "ea44de93ff2ff2320d708add649752ab0c11dea380576feb76f70d470dd121d9"
+    },
+    {
+      "course": "2026-12-25_R1C4",
+      "arrivee_verifiee_utc": "2026-12-25T16:32:28.594949+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 11,
+        "completude": 0.8461538461538461,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 9,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 13,
+          "Entraîneur": 8,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "221a632801dcb0c139adda2902fee95b44d35025ba4f77f2715967b22b44d988",
+      "sha256_arrivee": "5d082c2fb0194aff471dd0373d28e315ac3ebb52b5fa84ec0ceee5afbc802b9c"
+    },
+    {
+      "course": "2026-12-25_R1C5",
+      "arrivee_verifiee_utc": "2026-12-25T16:32:29.493117+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 17,
+        "completes": 17,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 17,
+          "Historique comparable": 11,
+          "Distance": 17,
+          "Discipline": 17,
+          "Ferrure sourcée": 17,
+          "Âge": 17,
+          "Sexe": 17,
+          "Gains": 17,
+          "Driver": 16,
+          "Entraîneur": 10,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 17,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "c8aaa1cd379fe4419eeabc778097a7b2a1892d4089bcb0f5ffc700d60c412c2f",
+      "sha256_arrivee": "72e61331249e8fec4d50eff6095f120813869f41fb556a39df82d2a77bcf2c1a"
+    },
+    {
+      "course": "2026-12-25_R1C6",
+      "arrivee_verifiee_utc": "2026-12-25T16:32:30.346977+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 10,
+        "completes": 10,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 10,
+          "Historique comparable": 2,
+          "Distance": 10,
+          "Discipline": 10,
+          "Ferrure sourcée": 10,
+          "Âge": 10,
+          "Sexe": 10,
+          "Gains": 10,
+          "Driver": 9,
+          "Entraîneur": 8,
+          "Tandem cheval-driver": 6,
+          "Comparaison ferrures historiques": 10,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "22b3bd0dd2d16ebf456a996b8ba7d44969fc34c352dc7eba75ca2260fe85c81a",
+      "sha256_arrivee": "b8f66108c3f25ffe867cfae81b3ac8869194ea84ecacc488522f1602b0ba1449"
+    },
+    {
+      "course": "2026-12-25_R1C7",
+      "arrivee_verifiee_utc": "2026-12-25T16:32:31.360774+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 12,
+        "completude": 0.9230769230769231,
+        "criteres": {
+          "Forme PMU": 12,
+          "Historique comparable": 12,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 11,
+          "Entraîneur": 12,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "05ec12543ee817b5544c7ae4302c5918fe4198836293e28576862a271995976b",
+      "sha256_arrivee": "11b032dee52b987f03296ef535fad4999c1acc4fe31018b7029702f224c89912"
+    },
+    {
+      "course": "2026-12-25_R1C8",
+      "arrivee_verifiee_utc": "2026-12-25T16:32:32.878439+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 15,
+        "completude": 0.9375,
+        "criteres": {
+          "Forme PMU": 15,
+          "Historique comparable": 4,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 14,
+          "Entraîneur": 14,
+          "Tandem cheval-driver": 0,
+          "Comparaison ferrures historiques": 15,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "f46b71279fb038890751b144649215a0cc6801b24db0e9b8edb9b58a19c3b346",
+      "sha256_arrivee": "76415c876d8ae6853c6d7b4a79faa49f93875c1ae3c40aa944f0c906900c899d"
+    },
+    {
+      "course": "2026-12-26_R1C1",
+      "arrivee_verifiee_utc": "2026-12-26T17:40:32.373629+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 10,
+        "completude": 0.8333333333333334,
+        "criteres": {
+          "Forme PMU": 10,
+          "Historique comparable": 1,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 12,
+          "Entraîneur": 4,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "8740a47b6d04995a9e8f0701bbb11b32a20b6e402f7fb6869b2e26899d6fd9d7",
+      "sha256_arrivee": "cf10891b13f0c69dc83cc73f69119f363f74e4f433d70fa4baea7e20625741fe"
+    },
+    {
+      "course": "2026-12-26_R1C2",
+      "arrivee_verifiee_utc": "2026-12-26T17:40:33.646830+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 12,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 12,
+          "Historique comparable": 6,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 12,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 5,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "1f4b3fb61af0a16f6e1c6ba066237ec179c2408ef463b4e97cd963aa171385e4",
+      "sha256_arrivee": "7cb057897120bda010684b223497035327d673f5a643773c97487dc746a90d52"
+    },
+    {
+      "course": "2026-12-26_R1C3",
+      "arrivee_verifiee_utc": "2026-12-26T17:40:35.049774+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 9,
+        "completes": 5,
+        "completude": 0.5555555555555556,
+        "criteres": {
+          "Forme PMU": 5,
+          "Historique comparable": 4,
+          "Distance": 9,
+          "Discipline": 9,
+          "Ferrure sourcée": 9,
+          "Âge": 9,
+          "Sexe": 9,
+          "Gains": 9,
+          "Driver": 9,
+          "Entraîneur": 6,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 5,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "9e7df6ec5fc09d11ab11457b3ca70022e3c9d39264ac8f5a1fb7ff318a083856",
+      "sha256_arrivee": "16039b0012d59a7094d3c4251e5ae8600dc75279f214dfd7f46fb88eaf2efe71"
+    },
+    {
+      "course": "2026-12-26_R1C4",
+      "arrivee_verifiee_utc": "2026-12-26T17:40:36.369867+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 14,
+        "completes": 14,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 14,
+          "Historique comparable": 14,
+          "Distance": 14,
+          "Discipline": 14,
+          "Ferrure sourcée": 14,
+          "Âge": 14,
+          "Sexe": 14,
+          "Gains": 14,
+          "Driver": 13,
+          "Entraîneur": 9,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 14,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "bac943b9d2ee0406c23bbc0e072647b3a515cba83be042bafa534d594640b8c4",
+      "sha256_arrivee": "a884c4d209e0dec5f890edc41ca2e89171b61fce0902b1b15c130541c7519383"
+    },
+    {
+      "course": "2026-12-26_R1C5",
+      "arrivee_verifiee_utc": "2026-12-26T17:40:37.488387+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 15,
+        "completude": 0.9375,
+        "criteres": {
+          "Forme PMU": 15,
+          "Historique comparable": 16,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 15,
+          "Entraîneur": 14,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 16,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "9413e1a79b1463cdb5a6dcc5238c83c8cb0e700a328de7994be55eeca0cb7836",
+      "sha256_arrivee": "c36e669298f1035a2a5de7825c407dc0bd6db011fb00fc97a67bebbc782b2fb8"
+    },
+    {
+      "course": "2026-12-26_R1C6",
+      "arrivee_verifiee_utc": "2026-12-26T17:40:38.768633+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 10,
+        "completes": 6,
+        "completude": 0.6,
+        "criteres": {
+          "Forme PMU": 6,
+          "Historique comparable": 4,
+          "Distance": 10,
+          "Discipline": 10,
+          "Ferrure sourcée": 10,
+          "Âge": 10,
+          "Sexe": 10,
+          "Gains": 10,
+          "Driver": 9,
+          "Entraîneur": 4,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 6,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "b433b51e3576fdace11dc234dc45da21a0247d8abadd84d110f75a2148f476b5",
+      "sha256_arrivee": "b4a7d741f32d7bea452334ecf8786858b8c9c4ec6e46f98bbaacb51c37495ad1"
+    },
+    {
+      "course": "2026-12-26_R1C7",
+      "arrivee_verifiee_utc": "2026-12-26T17:40:39.960548+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 16,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 16,
+          "Historique comparable": 15,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 14,
+          "Entraîneur": 13,
+          "Tandem cheval-driver": 6,
+          "Comparaison ferrures historiques": 16,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "219b9720d6af3f9becb37249a901e5f559fbcb68d1e3597d0a793479fa0cffd0",
+      "sha256_arrivee": "6cca3abd0d72bf9c27a250adaff4b0fd50be65705af5d68c2e52a9d23c0d330b"
+    },
+    {
+      "course": "2026-12-26_R1C8",
+      "arrivee_verifiee_utc": "2026-12-26T17:40:41.103521+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 9,
+        "completes": 9,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 9,
+          "Historique comparable": 4,
+          "Distance": 9,
+          "Discipline": 9,
+          "Ferrure sourcée": 9,
+          "Âge": 9,
+          "Sexe": 9,
+          "Gains": 9,
+          "Driver": 9,
+          "Entraîneur": 7,
+          "Tandem cheval-driver": 5,
+          "Comparaison ferrures historiques": 9,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "d667d4e62786653de5f7a901e0f720b57573cb5a270d137b30332767b3c126bc",
+      "sha256_arrivee": "882c556fbf7f00953ebe6e14c5343b7f8d7089629b4e823dbae21889212a93fd"
+    },
+    {
+      "course": "2026-12-26_R1C9",
+      "arrivee_verifiee_utc": "2026-12-26T17:40:42.659956+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 15,
+        "completes": 15,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 15,
+          "Historique comparable": 11,
+          "Distance": 15,
+          "Discipline": 15,
+          "Ferrure sourcée": 15,
+          "Âge": 15,
+          "Sexe": 15,
+          "Gains": 15,
+          "Driver": 12,
+          "Entraîneur": 12,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 14,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "5d6cb54cffc8bda84a6a554088c7e9e58015363342521104394bff59833d6b21",
+      "sha256_arrivee": "74ff018bd0c2daf452c1c8bb8f1896332b743cd3263a8016e99766bc05618f5f"
+    },
+    {
+      "course": "2026-12-27_R1C1",
+      "arrivee_verifiee_utc": "2026-12-27T17:43:30.207616+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 11,
+        "completes": 8,
+        "completude": 0.7272727272727273,
+        "criteres": {
+          "Forme PMU": 8,
+          "Historique comparable": 6,
+          "Distance": 11,
+          "Discipline": 11,
+          "Ferrure sourcée": 11,
+          "Âge": 11,
+          "Sexe": 11,
+          "Gains": 11,
+          "Driver": 11,
+          "Entraîneur": 3,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 7,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "a515869d1979d73c6a466e0a2cda45df2f4d64685e994ea90b08f61c84c1c525",
+      "sha256_arrivee": "49f7335fd26408138d37c72ce2db76f8da9150d482d7e1fd01132e8a0d940601"
+    },
+    {
+      "course": "2026-12-27_R1C2",
+      "arrivee_verifiee_utc": "2026-12-27T17:43:31.217090+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 14,
+        "completes": 14,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 14,
+          "Historique comparable": 7,
+          "Distance": 14,
+          "Discipline": 14,
+          "Ferrure sourcée": 14,
+          "Âge": 14,
+          "Sexe": 14,
+          "Gains": 14,
+          "Driver": 13,
+          "Entraîneur": 14,
+          "Tandem cheval-driver": 7,
+          "Comparaison ferrures historiques": 14,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "5e3c73ab045d1699e90370c5215778891893d39b660aa6f99345ca470d9867c0",
+      "sha256_arrivee": "3168f19f9c09f949f16979a7edc29e2cff828198a31875438c0aca6d9b300be7"
+    },
+    {
+      "course": "2026-12-27_R1C3",
+      "arrivee_verifiee_utc": "2026-12-27T17:43:32.110408+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 12,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 12,
+          "Historique comparable": 4,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 9,
+          "Entraîneur": 9,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "6ab1649d0b7fafcc8da42bf258a33bec38a132173c34b2aeeb65935774d98255",
+      "sha256_arrivee": "1e66e36e16793002f64fdb03e9769d5dfcedc1913ef9c38cc7f188ef208a8369"
+    },
+    {
+      "course": "2026-12-27_R1C4",
+      "arrivee_verifiee_utc": "2026-12-27T17:43:33.026200+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 18,
+        "completes": 18,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 18,
+          "Historique comparable": 15,
+          "Distance": 18,
+          "Discipline": 18,
+          "Ferrure sourcée": 18,
+          "Âge": 18,
+          "Sexe": 18,
+          "Gains": 18,
+          "Driver": 14,
+          "Entraîneur": 16,
+          "Tandem cheval-driver": 12,
+          "Comparaison ferrures historiques": 18,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "9490207a93aaab19e912acfa3810df8e7e44270f0555656981a42d0cf2d8068e",
+      "sha256_arrivee": "94805679c0e0b429d963601c9aa6f108a9b47a527a0373db026e69b7c4c45350"
+    },
+    {
+      "course": "2026-12-27_R1C5",
+      "arrivee_verifiee_utc": "2026-12-27T17:43:33.969643+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 12,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 12,
+          "Historique comparable": 12,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 11,
+          "Entraîneur": 10,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "ea83e7dbff8e3b8f4ce6a23daea2f9fb3d4ab549e5365114428e8559cb89317f",
+      "sha256_arrivee": "38c8f301c2344376f9be3024ad5775dc60daccb59991494f6eb0cb1f635ea68c"
+    },
+    {
+      "course": "2026-12-27_R1C6",
+      "arrivee_verifiee_utc": "2026-12-27T17:43:34.878386+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 11,
+        "completes": 11,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 8,
+          "Distance": 11,
+          "Discipline": 11,
+          "Ferrure sourcée": 11,
+          "Âge": 11,
+          "Sexe": 11,
+          "Gains": 11,
+          "Driver": 10,
+          "Entraîneur": 5,
+          "Tandem cheval-driver": 6,
+          "Comparaison ferrures historiques": 10,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "3442d2fe291524957c711131029aeb3a2aaeb722282b361a504bf47fde00f205",
+      "sha256_arrivee": "e376de8722188a50e7e20c9b6bd00456e5e131c4a9c6fc3660dee50e7c1a4915"
+    },
+    {
+      "course": "2026-12-27_R1C7",
+      "arrivee_verifiee_utc": "2026-12-27T17:43:35.808721+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 18,
+        "completes": 18,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 18,
+          "Historique comparable": 14,
+          "Distance": 18,
+          "Discipline": 18,
+          "Ferrure sourcée": 18,
+          "Âge": 18,
+          "Sexe": 18,
+          "Gains": 18,
+          "Driver": 13,
+          "Entraîneur": 15,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 17,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "6d8a3a3a7206e76e6ba86fd55c310410c9c1a7be065b0538ae71e039ed082d0d",
+      "sha256_arrivee": "6a668ec08b21e0884f77f8d98d83a0dff8c017cf808e382886a17dd2def40686"
+    },
+    {
+      "course": "2026-12-27_R1C8",
+      "arrivee_verifiee_utc": "2026-12-27T17:43:36.731212+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 14,
+        "completes": 14,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 14,
+          "Historique comparable": 14,
+          "Distance": 14,
+          "Discipline": 14,
+          "Ferrure sourcée": 14,
+          "Âge": 14,
+          "Sexe": 14,
+          "Gains": 14,
+          "Driver": 14,
+          "Entraîneur": 8,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 14,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "8bd3666aa897aaf5292a3b4a2ea7665e511539fed406e641724a680364ff0888",
+      "sha256_arrivee": "4c228ec084c5f554d71c94e3d1a50b570436f76cb212a2ea286f5d3af59bcb08"
+    },
+    {
+      "course": "2026-12-27_R1C9",
+      "arrivee_verifiee_utc": "2026-12-27T17:43:37.655659+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 10,
+        "completes": 8,
+        "completude": 0.8,
+        "criteres": {
+          "Forme PMU": 8,
+          "Historique comparable": 8,
+          "Distance": 10,
+          "Discipline": 10,
+          "Ferrure sourcée": 10,
+          "Âge": 10,
+          "Sexe": 10,
+          "Gains": 10,
+          "Driver": 10,
+          "Entraîneur": 6,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 8,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "a54f5bd9860f9347dabfe47be223c26d8efd815b66bd45763ec4d84cca544229",
+      "sha256_arrivee": "af466ea43ccccb61d2d461ede2aa80f21d272a812da0cd43b72adefa1852b0ea"
+    },
+    {
+      "course": "2026-12-27_R4C5",
+      "arrivee_verifiee_utc": "2026-12-27T19:36:48.388204+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 12,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 12,
+          "Historique comparable": 11,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 10,
+          "Entraîneur": 9,
+          "Tandem cheval-driver": 1,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "4c27580eb279c096ab4a72b8f9943b181075fefbc8bc794af72b98d19c5eb71f",
+      "sha256_arrivee": "f1a421811f754a96af9bcbc71d8d14c84a2d47f862fc9fcbe08447ecc3884ffe"
+    },
+    {
+      "course": "2026-12-28_R2C8",
+      "arrivee_verifiee_utc": "2026-12-28T15:34:28.801279+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 11,
+        "completes": 11,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 10,
+          "Distance": 11,
+          "Discipline": 11,
+          "Ferrure sourcée": 11,
+          "Âge": 11,
+          "Sexe": 11,
+          "Gains": 11,
+          "Driver": 8,
+          "Entraîneur": 9,
+          "Tandem cheval-driver": 1,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "c8855009eb18430fe336ad18668cbdae6a928b4e7180382cb648ec06bd88ca8b",
+      "sha256_arrivee": "9ee9d72e245af7dff519a4afe228deaad6fa6681ecf793d22c9836f33f1cfcf9"
+    },
+    {
+      "course": "2026-12-29_R1C1",
+      "arrivee_verifiee_utc": "2026-12-29T17:33:47.147473+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 13,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 13,
+          "Historique comparable": 11,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 13,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 13,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "20caa8700b9359600558b97e64ce1a2433b523d3262ced0bb45076549c8c3d94",
+      "sha256_arrivee": "35b9941625d02ddb26df1c843558d940e2f0516ea8c2aa019a5be0feb488bcc6"
+    },
+    {
+      "course": "2026-12-29_R1C2",
+      "arrivee_verifiee_utc": "2026-12-29T17:33:48.066050+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 11,
+        "completude": 0.6875,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 11,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 15,
+          "Entraîneur": 8,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 6,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "8a0d0d57861281123db46ed7f0e1ee432732deedf31699d058768c9e2db82566",
+      "sha256_arrivee": "ec6f781dcb6aa9d74d321b73f97210f7ef82da126f7534ad99fee0d4691b938e"
+    },
+    {
+      "course": "2026-12-29_R1C3",
+      "arrivee_verifiee_utc": "2026-12-29T17:33:48.973542+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 16,
+        "completes": 16,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 16,
+          "Historique comparable": 5,
+          "Distance": 16,
+          "Discipline": 16,
+          "Ferrure sourcée": 16,
+          "Âge": 16,
+          "Sexe": 16,
+          "Gains": 16,
+          "Driver": 6,
+          "Entraîneur": 13,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 16,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "3c18365f99868eb452d1e7ebcfe5742d4c15debf65e54dfe1692ec33e6c096ba",
+      "sha256_arrivee": "ea47514de7440c51c12174e6f499f5fcd1322bcaca318872a8c31c4a2cb6b35f"
+    },
+    {
+      "course": "2026-12-29_R1C4",
+      "arrivee_verifiee_utc": "2026-12-29T17:33:49.777541+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 9,
+        "completes": 8,
+        "completude": 0.8888888888888888,
+        "criteres": {
+          "Forme PMU": 8,
+          "Historique comparable": 8,
+          "Distance": 9,
+          "Discipline": 9,
+          "Ferrure sourcée": 9,
+          "Âge": 9,
+          "Sexe": 9,
+          "Gains": 9,
+          "Driver": 7,
+          "Entraîneur": 5,
+          "Tandem cheval-driver": 5,
+          "Comparaison ferrures historiques": 7,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "c041baf6901585a4499a6790052ac657046de780b38c4521579c202e166c0433",
+      "sha256_arrivee": "36691f0c147c349e99cc13b7a74b097a227afaea1b531032ce510fa37dfd74f4"
+    },
+    {
+      "course": "2026-12-29_R1C5",
+      "arrivee_verifiee_utc": "2026-12-29T17:33:50.590565+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 13,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 13,
+          "Historique comparable": 11,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 10,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 13,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "9ddc7adef8a954d4474ade6798fc09c25ff257b18a7ae591824a92a9e3835adf",
+      "sha256_arrivee": "867e32dbdc7d9939a5b1e7c8fa1f108252f397ec0faf4844360dc36bfa087198"
+    },
+    {
+      "course": "2026-12-29_R1C6",
+      "arrivee_verifiee_utc": "2026-12-29T17:33:51.381199+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 9,
+        "completude": 0.6923076923076923,
+        "criteres": {
+          "Forme PMU": 9,
+          "Historique comparable": 0,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 10,
+          "Entraîneur": 3,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 10,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "ad91bf321fb012fe16a6ce0ee64b9f34fd300821021989a4e6a0c70289fd4502",
+      "sha256_arrivee": "bc69276c5a29a9f25180515ee04217d88742f6ada86e857b8ba4f10722c13c33"
+    },
+    {
+      "course": "2026-12-29_R1C7",
+      "arrivee_verifiee_utc": "2026-12-29T17:33:52.202647+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 17,
+        "completes": 17,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 17,
+          "Historique comparable": 4,
+          "Distance": 17,
+          "Discipline": 17,
+          "Ferrure sourcée": 17,
+          "Âge": 17,
+          "Sexe": 17,
+          "Gains": 17,
+          "Driver": 15,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 17,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "824434e393cd29229ee4d1b781d96c0d14aeebecd0b24588e73eb9ab9b39c497",
+      "sha256_arrivee": "9e7ff8948e9ac17a9e8cfe28626c96a9bbc26479f240eb03f427a982b82521c8"
+    },
+    {
+      "course": "2026-12-29_R1C8",
+      "arrivee_verifiee_utc": "2026-12-29T17:33:53.382939+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 11,
+        "completude": 0.9166666666666666,
+        "criteres": {
+          "Forme PMU": 11,
+          "Historique comparable": 7,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 11,
+          "Entraîneur": 11,
+          "Tandem cheval-driver": 5,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "95bc22e7529f0483972d40eede199215d38ccbc65ae0b0169d5f441363159e5d",
+      "sha256_arrivee": "c8ed0b71fd46970a5c4eef80be535b05e188cd2db8179e66cf96cdd8a80f034e"
+    },
+    {
+      "course": "2026-12-30_R4C1",
+      "arrivee_verifiee_utc": "2026-12-30T17:50:49.220546+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 12,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 12,
+          "Historique comparable": 10,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 2,
+          "Entraîneur": 8,
+          "Tandem cheval-driver": 0,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "d20b48c50ee6c128ff804f241d6b37944c2c151616771fe85a75b829b57f0c93",
+      "sha256_arrivee": "bcc6e903ef590976c58ddb42cb595766074ed3059b1ac362bec2258f82310d09"
+    },
+    {
+      "course": "2026-12-30_R4C2",
+      "arrivee_verifiee_utc": "2026-12-30T17:50:50.141595+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 10,
+        "completude": 0.8333333333333334,
+        "criteres": {
+          "Forme PMU": 10,
+          "Historique comparable": 6,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 4,
+          "Entraîneur": 9,
+          "Tandem cheval-driver": 5,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "4fd94e6f2be40d7a7d9f8a87babf7f3cd8230dbbcafc311a480f61b284ee5316",
+      "sha256_arrivee": "faac4f5ccd2892deb07d4f27442f1a47ff6df3c52f245c192a05bf3d823bb969"
+    },
+    {
+      "course": "2026-12-30_R4C3",
+      "arrivee_verifiee_utc": "2026-12-30T17:50:50.995530+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 8,
+        "completes": 7,
+        "completude": 0.875,
+        "criteres": {
+          "Forme PMU": 7,
+          "Historique comparable": 4,
+          "Distance": 8,
+          "Discipline": 8,
+          "Ferrure sourcée": 8,
+          "Âge": 8,
+          "Sexe": 8,
+          "Gains": 8,
+          "Driver": 8,
+          "Entraîneur": 4,
+          "Tandem cheval-driver": 1,
+          "Comparaison ferrures historiques": 6,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "ace66428d30a2de2262c2a882eae623e2a0605193886e5c16267212215ee55f9",
+      "sha256_arrivee": "8ff25a6df46a07b5db72e43391b9e95fe5b7e5c10bf970e472349289d87ceedf"
+    },
+    {
+      "course": "2026-12-30_R4C4",
+      "arrivee_verifiee_utc": "2026-12-30T17:50:51.910123+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 15,
+        "completes": 15,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 15,
+          "Historique comparable": 12,
+          "Distance": 15,
+          "Discipline": 15,
+          "Ferrure sourcée": 15,
+          "Âge": 15,
+          "Sexe": 15,
+          "Gains": 15,
+          "Driver": 14,
+          "Entraîneur": 14,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 15,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "d1eeba96665459128b2de56f08ab1e0862b69e7ca0923bf0e70a0a7302d1f226",
+      "sha256_arrivee": "018dc2de66227a4557feeb6aa38daa31da812e76a255d67bfe84f4017f9d0b37"
+    },
+    {
+      "course": "2026-12-30_R4C5",
+      "arrivee_verifiee_utc": "2026-12-30T17:50:52.691484+00:00",
+      "scores": {
+        "ml": 2,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 9,
+        "completes": 7,
+        "completude": 0.7777777777777778,
+        "criteres": {
+          "Forme PMU": 7,
+          "Historique comparable": 4,
+          "Distance": 9,
+          "Discipline": 9,
+          "Ferrure sourcée": 9,
+          "Âge": 9,
+          "Sexe": 9,
+          "Gains": 9,
+          "Driver": 8,
+          "Entraîneur": 3,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 6,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "90492bd61fc00ab96568d7f3963540fc99c37d7d92cbf82b219492a2cd288d42",
+      "sha256_arrivee": "4990bf76192ba398897808285fabb3e4ae7d1f9f24712e843caa0de608dc642c"
+    },
+    {
+      "course": "2026-12-30_R4C6",
+      "arrivee_verifiee_utc": "2026-12-30T17:50:53.633420+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 15,
+        "completes": 15,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 15,
+          "Historique comparable": 15,
+          "Distance": 15,
+          "Discipline": 15,
+          "Ferrure sourcée": 15,
+          "Âge": 15,
+          "Sexe": 15,
+          "Gains": 15,
+          "Driver": 15,
+          "Entraîneur": 13,
+          "Tandem cheval-driver": 8,
+          "Comparaison ferrures historiques": 15,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "3031a9e0a72c3fea10e090ea3eaa3bc2d18499ba8d8edbc02f8951662888a6c6",
+      "sha256_arrivee": "6c2fe0f92472a852beeac2fab4104a3783a3f5e02dda44069e5604346c307df2"
+    },
+    {
+      "course": "2026-12-30_R4C7",
+      "arrivee_verifiee_utc": "2026-12-30T17:50:54.538652+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 2
+      },
+      "couverture": {
+        "observations": 9,
+        "completes": 9,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 9,
+          "Historique comparable": 6,
+          "Distance": 9,
+          "Discipline": 9,
+          "Ferrure sourcée": 9,
+          "Âge": 9,
+          "Sexe": 9,
+          "Gains": 9,
+          "Driver": 8,
+          "Entraîneur": 7,
+          "Tandem cheval-driver": 3,
+          "Comparaison ferrures historiques": 9,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "e0a9321e2e6daf6dcd5b24527143e5f60ba6d23abef4a426493f901ee3724ab0",
+      "sha256_arrivee": "1a23154f80e5f007ecc5ad2d0e231bb7b659234296e78d6fc9b8c92133f0e127"
+    },
+    {
+      "course": "2026-12-30_R4C8",
+      "arrivee_verifiee_utc": "2026-12-30T17:50:55.440553+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 11,
+        "completes": 9,
+        "completude": 0.8181818181818182,
+        "criteres": {
+          "Forme PMU": 9,
+          "Historique comparable": 8,
+          "Distance": 11,
+          "Discipline": 11,
+          "Ferrure sourcée": 11,
+          "Âge": 11,
+          "Sexe": 11,
+          "Gains": 11,
+          "Driver": 10,
+          "Entraîneur": 6,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 9,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "60491167f83cf3b10ea8c8ea322bcce59e4ac6c61f87b9390e306d9e9f5e33a4",
+      "sha256_arrivee": "97b20614c7b2c6b9c1aceb3841e7bcb1d0573ace94c4064bdd1290da78dfa5e0"
+    },
+    {
+      "course": "2026-12-31_R1C1",
+      "arrivee_verifiee_utc": "2026-12-31T16:36:46.178890+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 10,
+        "completes": 10,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 10,
+          "Historique comparable": 10,
+          "Distance": 10,
+          "Discipline": 10,
+          "Ferrure sourcée": 10,
+          "Âge": 10,
+          "Sexe": 10,
+          "Gains": 10,
+          "Driver": 10,
+          "Entraîneur": 9,
+          "Tandem cheval-driver": 9,
+          "Comparaison ferrures historiques": 10,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "f0d1eb5a8a4b5888808235383b9e9f4849aaef0ae49eb6d27a67ea79a9b5f371",
+      "sha256_arrivee": "05ffba7bfc9731541c68c942403d712dc188e5c867fd5cca9fe578a6f2833a33"
+    },
+    {
+      "course": "2026-12-31_R1C2",
+      "arrivee_verifiee_utc": "2026-12-31T16:36:47.024926+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 5,
+        "completude": 0.38461538461538464,
+        "criteres": {
+          "Forme PMU": 5,
+          "Historique comparable": 2,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 10,
+          "Entraîneur": 5,
+          "Tandem cheval-driver": 0,
+          "Comparaison ferrures historiques": 6,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "3506682062dad87c86c16e641b72f0bbfb05790e6cd6dd5b4b12246ceb391ba6",
+      "sha256_arrivee": "064475ede2faeaf005280527bfa5ef274699ff074e3146f0a1fd8647eb265514"
+    },
+    {
+      "course": "2026-12-31_R1C3",
+      "arrivee_verifiee_utc": "2026-12-31T16:36:47.730705+00:00",
+      "scores": {
+        "ml": 0,
+        "direct": 0
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 12,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 12,
+          "Historique comparable": 10,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 12,
+          "Entraîneur": 7,
+          "Tandem cheval-driver": 4,
+          "Comparaison ferrures historiques": 12,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "4f945d921d4fb5b8ff57c1b0de0ed3859a3ce256e8cb146cd28e0da80cc1784b",
+      "sha256_arrivee": "626f660ac097e814a282473b2837ef13a67dae33fdee15172fdf4cd66d0b26d9"
+    },
+    {
+      "course": "2026-12-31_R1C4",
+      "arrivee_verifiee_utc": "2026-12-31T16:36:48.524336+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 13,
+        "completes": 13,
+        "completude": 1.0,
+        "criteres": {
+          "Forme PMU": 13,
+          "Historique comparable": 9,
+          "Distance": 13,
+          "Discipline": 13,
+          "Ferrure sourcée": 13,
+          "Âge": 13,
+          "Sexe": 13,
+          "Gains": 13,
+          "Driver": 10,
+          "Entraîneur": 8,
+          "Tandem cheval-driver": 2,
+          "Comparaison ferrures historiques": 13,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "fba80787f377cfbea4e56ec96efa3f08ef54376516d82470582c155a6555ac9a",
+      "sha256_arrivee": "4b19eaa89b4c2bea78cdde95425dc804a9be2c9f8ed9f3ea6441ed60b1ee96e8"
+    },
+    {
+      "course": "2026-12-31_R1C5",
+      "arrivee_verifiee_utc": "2026-12-31T16:36:49.229905+00:00",
+      "scores": {
+        "ml": 1,
+        "direct": 1
+      },
+      "couverture": {
+        "observations": 12,
+        "completes": 10,
+        "completude": 0.8333333333333334,
+        "criteres": {
+          "Forme PMU": 10,
+          "Historique comparable": 10,
+          "Distance": 12,
+          "Discipline": 12,
+          "Ferrure sourcée": 12,
+          "Âge": 12,
+          "Sexe": 12,
+          "Gains": 12,
+          "Driver": 7,
+          "Entraîneur": 4,
+          "Tandem cheval-driver": 1,
+          "Comparaison ferrures historiques": 11,
+          "Avis PMU structuré": 0
+        }
+      },
+      "sha256_prevision": "03812a92d9826524071d9b95a2ad4f92a7edee834ca38c2605138ff0ab4af536",
+      "sha256_arrivee": "f2ac608b194502a579ca5dea83426fd3a0d6c4eaf92c24b048390bf78bec5a0a"
+    }
+  ]
 }
