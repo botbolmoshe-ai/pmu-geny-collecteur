@@ -1,10 +1,10 @@
 {
   "date": "2027-01-03",
   "course": "R1C6",
-  "calcul_utc": "2026-12-31T13:32:09.049480+00:00",
+  "calcul_utc": "2026-12-31T15:51:45.039157+00:00",
   "depart": "2027-01-03T16:25:00+01:00",
-  "donnees_observees_utc": "2026-12-31T13:32:02.869166+00:00",
-  "avis_observes_utc": "2026-12-31T13:32:03.108549+00:00",
+  "donnees_observees_utc": "2026-12-31T15:51:40.021286+00:00",
+  "avis_observes_utc": "2026-12-31T15:51:40.293157+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -114,11 +114,11 @@
     "disqualifications_120j": 15,
     "score_forme": 15,
     "forme_30j": 14,
-    "forme_ancien": 13,
+    "forme_ancien": 14,
     "jours_repos": 15,
     "distance_m": 16,
     "distance_ecart_m": 15,
-    "aptitude_hippodrome": 13,
+    "aptitude_hippodrome": 14,
     "taux_podium_distance": 15,
     "nb_partants": 16,
     "avis_experts_score": 0,
@@ -140,11 +140,11 @@
     "discipline_montee": 16,
     "forme_pmu_discipline": 16,
     "forme_geny_comparable": 14,
-    "forme_ferrure_neutre": 13,
-    "forme_ferrure_moderee": 13,
-    "forme_ferrure_actuelle": 13,
-    "chrono_comparable_mediane_sec_km": 4,
-    "chrono_comparable_nb_sorties": 4,
+    "forme_ferrure_neutre": 14,
+    "forme_ferrure_moderee": 14,
+    "forme_ferrure_actuelle": 14,
+    "chrono_comparable_mediane_sec_km": 5,
+    "chrono_comparable_nb_sorties": 5,
     "tandem_podium_lisse": 7,
     "tandem_courses": 7,
     "avis_pmu_structure": 0,
@@ -159,7 +159,7 @@
     "est_crack": 12,
     "est_haut_potentiel": 12,
     "sorties_geny_comparables_120j": 15,
-    "ferrures_historiques_comparees": 13,
+    "ferrures_historiques_comparees": 14,
     "duo_sorties": 5,
     "duo_victoires_pct": 5,
     "duo_podiums_pct": 5,
@@ -187,9 +187,9 @@
     "zeturf_ecurie_parcours": 0,
     "zeturf_ecurie_faute": 0,
     "zeturf_ecurie_engagement": 0,
-    "carriere_sorties": 13,
-    "carriere_victoires": 13,
-    "carriere_podiums": 13,
+    "carriere_sorties": 14,
+    "carriere_victoires": 14,
+    "carriere_podiums": 14,
     "saison_sorties": 0,
     "saison_taux_victoires": 0,
     "saison_taux_podiums": 0,
@@ -228,7 +228,7 @@
       }
     },
     "Palmarès carrière": {
-      "partants_renseignes": 13,
+      "partants_renseignes": 14,
       "observations_apprentissage": {
         "carriere_sorties": 1009,
         "carriere_victoires": 1009,
@@ -376,6 +376,7 @@
       "cheval_id": "2803548",
       "nom": "LIBERTY JIEL",
       "qualite_criteres": {
+        "historique": "QUALIFIE",
         "ferrure_courante": "QUALIFIE",
         "tandem": "NON_VERIFIE",
         "avis": "NON_VERIFIE",
@@ -386,37 +387,66 @@
         "corde_pmu": "QUALIFIE",
         "categorie_pmu": "NON_VERIFIE"
       },
-      "historique_ok": false,
-      "historique_complet": false,
+      "historique_ok": true,
+      "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
-      "source_historique": null,
-      "historique_extrait_utc": null,
+      "source_historique": "https://www.geny.com/cheval/2803548-liberty-jiel",
+      "historique_extrait_utc": "2026-12-31T14:45:30.488284+00:00",
       "intervenants_pmu": {
         "driver_score": "MMOTTIER",
         "entraineur_score": "JLDERSOIR"
       },
       "driver_pmu_libelle": "M. MOTTIER",
       "score_direct_pmu": 11.46,
+      "confrontations_geny_candidat": {
+        "all": {
+          "rencontres": 4,
+          "devances": 0,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.16666666666666666
+        },
+        "near": {
+          "rencontres": 2,
+          "devances": 0,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.25
+        },
+        "all_24m": {
+          "rencontres": 4,
+          "devances": 0,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.16666666666666666
+        },
+        "near_24m": {
+          "rencontres": 2,
+          "devances": 0,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.25
+        }
+      },
       "features": {
-        "courses_30j": 1,
-        "courses_60j": 1,
-        "courses_120j": 1,
+        "courses_30j": 2,
+        "courses_60j": 3,
+        "courses_120j": 8,
         "podiums_30j": 1.0,
-        "podiums_120j": 1.0,
-        "victoires_120j": 1,
-        "disqualifications_120j": 0,
-        "score_forme": 5.0,
+        "podiums_120j": 0.75,
+        "victoires_120j": 2,
+        "disqualifications_120j": 1,
+        "score_forme": 2.625,
         "forme_30j": 5.0,
-        "forme_ancien": null,
+        "forme_ancien": 1.83333,
         "jours_repos": 20,
         "distance_m": 2850.0,
         "discipline_montee": 0,
-        "forme_geny_comparable": 5.0,
-        "distance_ecart_m": 150.0,
-        "aptitude_hippodrome": null,
-        "taux_podium_distance": 1.0,
+        "forme_geny_comparable": 2.5,
+        "distance_ecart_m": 0.0,
+        "aptitude_hippodrome": 0.5,
+        "taux_podium_distance": 0.3913,
         "nb_partants": 16.0,
-        "sorties_geny_comparables_120j": 1,
+        "sorties_geny_comparables_120j": 6,
+        "carriere_sorties": 33,
+        "carriere_victoires": 5,
+        "carriere_podiums": 11,
         "avis_experts_score": null,
         "info_ecurie_score": null,
         "driver_score": 0.31932773109243695,
@@ -446,6 +476,13 @@
         "entraineur_g1_chevaux_distincts_podium": 0,
         "entraineur_g1_chevaux_distincts_victoire": 0,
         "recul_depart_m": 0,
+        "chrono_comparable_mediane_sec_km": 75.35,
+        "chrono_comparable_nb_sorties": 2,
+        "forme_ferrure_neutre": 2.0401,
+        "ferrures_historiques_comparees": 15,
+        "forme_ferrure_moderee": 2.0674,
+        "forme_ferrure_actuelle": 2.1034,
+        "aptitude_hippodrome_normalisee": 0.5,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -1256,28 +1293,28 @@
       "score_direct_pmu": 11.7,
       "confrontations_geny_candidat": {
         "all": {
-          "rencontres": 1,
-          "devances": 0,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.3333333333333333
+          "rencontres": 3,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.6
         },
         "near": {
-          "rencontres": 1,
-          "devances": 0,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.3333333333333333
-        },
-        "all_24m": {
-          "rencontres": 3,
+          "rencontres": 2,
           "devances": 1,
           "adversaires_distincts": 2,
-          "taux_lisse": 0.4
+          "taux_lisse": 0.5
+        },
+        "all_24m": {
+          "rencontres": 5,
+          "devances": 3,
+          "adversaires_distincts": 3,
+          "taux_lisse": 0.5714285714285714
         },
         "near_24m": {
-          "rencontres": 1,
-          "devances": 0,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.3333333333333333
+          "rencontres": 2,
+          "devances": 1,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.5
         }
       },
       "features": {
@@ -1596,28 +1633,28 @@
       "score_direct_pmu": 3.8,
       "confrontations_geny_candidat": {
         "all": {
-          "rencontres": 1,
-          "devances": 1,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.6666666666666666
+          "rencontres": 3,
+          "devances": 3,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.8
         },
         "near": {
-          "rencontres": 1,
-          "devances": 1,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.6666666666666666
-        },
-        "all_24m": {
           "rencontres": 2,
           "devances": 2,
-          "adversaires_distincts": 1,
+          "adversaires_distincts": 2,
           "taux_lisse": 0.75
         },
+        "all_24m": {
+          "rencontres": 4,
+          "devances": 4,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.8333333333333334
+        },
         "near_24m": {
-          "rencontres": 1,
-          "devances": 1,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.6666666666666666
+          "rencontres": 2,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.75
         }
       },
       "features": {
@@ -2045,12 +2082,6 @@
   },
   "top3": [
     {
-      "numero": 2,
-      "nom": "LIBERTY JIEL",
-      "cheval_id": "2803548",
-      "score_non_calibre": 0.47041
-    },
-    {
       "numero": 14,
       "nom": "LOGANE DU VIVIER",
       "cheval_id": "2841128",
@@ -2061,16 +2092,16 @@
       "nom": "LOUISIANE LEMAN",
       "cheval_id": "2807992",
       "score_non_calibre": 0.41233
+    },
+    {
+      "numero": 2,
+      "nom": "LIBERTY JIEL",
+      "cheval_id": "2803548",
+      "score_non_calibre": 0.35519
     }
   ],
   "classement_complet": [
     {
-      "numero": 2,
-      "nom": "LIBERTY JIEL",
-      "cheval_id": "2803548",
-      "score_non_calibre": 0.47041
-    },
-    {
       "numero": 14,
       "nom": "LOGANE DU VIVIER",
       "cheval_id": "2841128",
@@ -2081,6 +2112,12 @@
       "nom": "LOUISIANE LEMAN",
       "cheval_id": "2807992",
       "score_non_calibre": 0.41233
+    },
+    {
+      "numero": 2,
+      "nom": "LIBERTY JIEL",
+      "cheval_id": "2803548",
+      "score_non_calibre": 0.35519
     },
     {
       "numero": 13,

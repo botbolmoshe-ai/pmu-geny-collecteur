@@ -205,7 +205,7 @@
       "identifiant_geny": null,
       "etat": "GENY_NON_ASSOCIE",
       "tentative_anticipation_utc": "2026-12-30T18:47:17.171565+00:00",
-      "depart": "2026-12-31T17:02:00+01:00",
+      "depart": "2026-12-31T17:06:00+01:00",
       "nom": "PRIX DE MONTAUBAN",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nombre_declares": 13,
@@ -223,7 +223,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     }
   },
@@ -259,7 +259,7 @@
   ],
   "diagnostic_pmu": {
     "date": "2026-12-31",
-    "horodatage_utc": "2026-12-31T15:01:18.657996+00:00",
+    "horodatage_utc": "2026-12-31T15:51:02.963655+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/31122026",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 9,
@@ -329,7 +329,6 @@
           "offresInternet",
           "parisEvenement",
           "pays",
-          "prochaineCourse",
           "regionHippique",
           "specialites",
           "statut",
@@ -779,9 +778,13 @@
         "date": "2026-12-31",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2026-12-31T15:50:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          9,
+          11,
+          7
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 90000,
@@ -807,10 +810,14 @@
         "code": "R1C8",
         "date": "2026-12-31",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-        "depart": "2026-12-31T16:25:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "depart": "2026-12-31T16:31:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          2,
+          6,
+          10
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 41000,
@@ -836,8 +843,8 @@
         "code": "R1C9",
         "date": "2026-12-31",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-        "depart": "2026-12-31T17:02:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-31T17:06:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -930,10 +937,14 @@
         "code": "R2C6",
         "date": "2026-12-31",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
-        "depart": "2026-12-31T16:11:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "depart": "2026-12-31T16:15:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          1,
+          6,
+          9
+        ]
       }
     ],
     "courses_jalons": [
@@ -1145,13 +1156,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE CHATEAU CHINON",
         "depart": "2026-12-31T15:50:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 12,
         "num_reunion": 1,
         "num_course": 7,
         "distance_m": 2700,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          9,
+          11,
+          7
+        ],
         "parametres_pmu": {
           "distance": 2700,
           "discipline": "ATTELE",
@@ -1173,14 +1188,18 @@
         "code": "R1C8",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE BOURG-EN-BRESSE",
-        "depart": "2026-12-31T16:25:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "depart": "2026-12-31T16:31:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 13,
         "num_reunion": 1,
         "num_course": 8,
         "distance_m": 2100,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          2,
+          6,
+          10
+        ],
         "parametres_pmu": {
           "distance": 2100,
           "discipline": "ATTELE",
@@ -1202,8 +1221,8 @@
         "code": "R1C9",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE MONTAUBAN",
-        "depart": "2026-12-31T17:02:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2026-12-31T17:06:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "nombre_declares": 13,
         "num_reunion": 1,
         "num_course": 9,
@@ -1236,5 +1255,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2026-12-31T15:01:18.657996+00:00"
+  "dernier_controle_pmu": "2026-12-31T15:51:02.963655+00:00"
 }
