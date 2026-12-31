@@ -100,3 +100,20 @@ class RotationGeny(unittest.TestCase):
         sauver(self.cache/a.ANTICIPATION['geny'],recu)
         self.run_slot('2026-12-30T19:45:00+01:00')
         self.assertEqual(self.counts,[10,10,0])
+
+    def test_w02_reserve_only_eligible_predeparture_slot(self):
+        def priorite(heure):
+            with patch.object(a, 'profil_preparation_disponible', return_value=True):
+                return a.priorite_avis_geny(self.cache, datetime.fromisoformat(f'{self.day}T{heure}:00+01:00'))
+        self.assertEqual(priorite('07:05'), ['R1C1', 'R1C2'])
+        # Un refus W02 à 07:06 bloque normalement le créneau 07:15.
+        sauver(self.cache/'etat_persistant.json', {'dernier_blocage_geny': {
+            'utc': '2026-12-31T07:06:00+01:00', 'code':'403'}})
+        self.assertEqual(priorite('07:10'), [])
+        self.assertEqual(priorite('07:35'), ['R1C1', 'R1C2'])
+        self.run_slot(f'{self.day}T07:45:00+01:00')
+        self.assertEqual(priorite('08:05'), ['R1C1', 'R1C2'])
+        self.run_slot(f'{self.day}T08:15:00+01:00')
+        self.run_slot(f'{self.day}T08:45:00+01:00')
+        self.assertEqual(priorite('09:05'), [])
+        self.assertEqual(priorite('10:05'), []) # H2 à 10:15

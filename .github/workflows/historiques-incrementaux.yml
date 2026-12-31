@@ -64,7 +64,7 @@ jobs:
     env:
       ACQUISITION_INDEPENDANTE: ${{ (inputs.acquisition_independante || (vars.GENY_ACQUISITION_INDEPENDANTE != 'false' && inputs.minuteur_externe)) }}
     outputs:
-      recensement_date: ${{ steps.reprise.outputs.date_courses }}
+      recensement_date: ${{ steps.priorite_avis.outputs.differe != 'true' && steps.reprise.outputs.date_courses || '' }}
       recensement_hippodrome: ${{ steps.reprise.outputs.hippodrome }}
       recensement_archive: ${{ steps.reprise.outputs.archive_execution }}
     steps:
@@ -136,9 +136,25 @@ jobs:
           if [ "$ACQUISITION_INDEPENDANTE" != 'true' ]; then
             python -m pip install -q google-auth==2.43.0 requests
           fi
-          if [ "${{ steps.plan.outputs.geny }}" = 'true' ]; then
-            python -m playwright install chromium
-          fi
+      - name: Réserver les créneaux d’avis Geny du jour
+        id: priorite_avis
+        if: steps.plan.outputs.geny == 'true' && inputs.minuteur_externe
+        run: |
+          python - <<'PY'
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from pmu_geny.avis_futurs import priorite_avis_geny
+
+          codes = priorite_avis_geny(Path('cache_pmu'), datetime.now(timezone.utc))
+          if codes:
+              print('WF02_DIFFERE_PRIORITE_AVIS_GENY', ','.join(codes), flush=True)
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                  print('differe=true', file=out)
+          PY
+      - name: Installer le navigateur pour les historiques
+        if: steps.plan.outputs.geny == 'true' && steps.priorite_avis.outputs.differe != 'true'
+        run: python -m playwright install chromium
       - name: Enrichir les historiques depuis les archives Geny
         if: steps.plan.outputs.geny == 'true'
         run: |
@@ -146,20 +162,20 @@ jobs:
           python -m pmu_geny.persistance_production --cache cache_pmu
       - name: Résoudre les identités des partants sans historique
         continue-on-error: true
-        if: steps.plan.outputs.geny == 'true'
+        if: steps.plan.outputs.geny == 'true' && steps.priorite_avis.outputs.differe != 'true'
         run: |
           heure=$(date +%H%M)
           if (( 10#$heure < 600 || 10#$heure >= 2355 )); then exit 0; fi
           timeout 45s python -m pmu_geny.geny_public --identites-en-attente
       - name: Résoudre les correspondances des courses prioritaires
         continue-on-error: true
-        if: steps.plan.outputs.geny == 'true'
+        if: steps.plan.outputs.geny == 'true' && steps.priorite_avis.outputs.differe != 'true'
         run: |
           heure=$(date +%H%M)
           if (( 10#$heure < 600 || 10#$heure >= 2355 )); then exit 0; fi
           timeout 60s python -m pmu_geny.index_programmes_geny --cache cache_pmu --respecter-jalons --identites-en-attente
       - name: Acquérir les carrières et conserver les captures avant Sheets
-        if: env.ACQUISITION_INDEPENDANTE == 'true' && steps.plan.outputs.geny == 'true'
+        if: env.ACQUISITION_INDEPENDANTE == 'true' && steps.plan.outputs.geny == 'true' && steps.priorite_avis.outputs.differe != 'true'
         env:
           MAX_MINUTES: ${{ inputs.max_minutes }}
         run: |
@@ -179,7 +195,7 @@ jobs:
           GOOGLE_SHEETS_ID: '1BjzDzC6NsLRMax2XjrCIcCIIgz6hyCJ1YTWOa5hiGLo'
           MAX_MINUTES: ${{ inputs.max_minutes }}
           GH_TOKEN: ${{ github.token }}
-          GENY_AUTORISE: ${{ steps.plan.outputs.geny }}
+          GENY_AUTORISE: ${{ steps.priorite_avis.outputs.differe != 'true' && steps.plan.outputs.geny || 'false' }}
         run: |
           options=()
           if [ "$GENY_AUTORISE" != 'true' ]; then options+=(--local); fi

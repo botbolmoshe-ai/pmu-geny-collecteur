@@ -151,6 +151,26 @@ def preparation_jour(cache, source, now):
     return phase, manquants, passages
 
 
+def priorite_avis_geny(cache, now):
+    """Réserver le prochain créneau ordinaire si des avis du jour sont éligibles.
+
+    W02 ne doit pas consommer l'accès Geny juste avant ce créneau. Aucun
+    changement de pause, de quota ou d'échéance ; la publication locale reste libre.
+    """
+    locale = now.astimezone(PARIS)
+    if not 6 <= locale.hour < 23:
+        return []
+    slot = locale.replace(minute=15 if locale.minute < 30 else 45, second=0, microsecond=0)
+    if slot <= locale < slot + timedelta(minutes=5):
+        slot = locale
+    elif slot < locale:
+        slot += timedelta(minutes=30)
+    if not 7 <= slot.hour < 23:
+        return []
+    _, courses, _ = preparation_jour(cache, 'geny', slot.astimezone(timezone.utc))
+    return [c['code'] for c in courses]
+
+
 def jour_confirme_sans_course(cache, now):
     """Un programme absent n'est pas une journée confirmée hors périmètre."""
     jour = now.astimezone(PARIS).date().isoformat()
