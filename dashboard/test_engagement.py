@@ -21,3 +21,20 @@ class EngagementTests(unittest.TestCase):
                 "Recul de 25 m à 125.000.", "n’ayant pas gagné 1234.99 €.", None):
             with self.subTest(conditions=ambiguous):
                 self.assertIsNone(plafond_gains(ambiguous))
+
+    def test_fourchette_du_quinte_du_1er_janvier(self):
+        conditions = "Pour 5 et 6 ans (M et L), ayant gagné au moins 35.000, mais pas 245.000."
+        self.assertEqual(plafond_gains(conditions), 245000)
+        self.assertEqual(ecart_plafond(conditions, 35000), (245000, 35000, 210000))
+        self.assertEqual(ecart_plafond(conditions, 244999), (245000, 244999, 1))
+        self.assertIsNone(ecart_plafond(conditions, 34999))
+        self.assertIsNone(ecart_plafond(conditions, 245000))
+        self.assertEqual(plafond_gains("Ayant gagné au moins 35 000 euros mais pas 245 000 euros."), 245000)
+        for ambiguous in (
+            "Ayant gagné au moins 245.000, mais pas 35.000.",
+            "Ayant gagné au moins 35.000, mais pas 245.000 depuis janvier.",
+            "Ayant gagné au moins 35.000, mais pas 245.000. Femelles n’ayant pas gagné 240.000.",
+            "Ayant gagné au moins 35.000, mais pas 245.000, sauf exceptions.",
+        ):
+            with self.subTest(conditions=ambiguous):
+                self.assertIsNone(plafond_gains(ambiguous))
