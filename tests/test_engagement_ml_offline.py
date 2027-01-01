@@ -71,3 +71,12 @@ class EngagementMLTest(unittest.TestCase):
             self.assertEqual(status, 'OK')
             h = next(x for x in rows if x['numero'] == 1)
             self.assertAlmostEqual(h['features']['marge_plafond_gains_relative'], 65/54000)
+
+    def test_fourchette_gains_alimente_le_ml(self):
+        self.course['parametres_pmu']['conditions'] = "Ayant gagné au moins 35.000, mais pas 245.000."
+        self.profils[1]['gains_euros'] = 244935
+        self.profils[2]['gains_euros'] = 34999
+        calc = calculer(self.course, self.profils, self.releve)
+        self.assertEqual(calc[1]['marge_plafond_gains_eur'], 65)
+        self.assertAlmostEqual(calc[1]['marge_plafond_gains_relative'], 65/245000)
+        self.assertNotIn('marge_plafond_gains_relative', calc[2])
