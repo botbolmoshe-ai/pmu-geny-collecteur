@@ -213,7 +213,7 @@ def palmares_champion(elite):
     return None
 
 
-def classer(ident, historique, preuves, observation):
+def classer(ident, historique, preuves, observation, *, crack_series=None):
     date_obs = observation.astimezone(PARIS).date()
     jour = date_obs.isoformat()
     recent = (date_obs - timedelta(days=365)).isoformat()
@@ -247,6 +247,12 @@ def classer(ident, historique, preuves, observation):
                 indices.append(f'Victoire · {titre_v} · {date_v} · {url_v}')
         indices.append(f'{profil} · {titre} · {discipline} · {date}' + (f' · rang {rang}' if rang else ''))
         indices.append(f'Preuve : {url}')
+    if crack_series:
+        from .crack_series import indice
+        indices.append(indice(crack_series))
+        if crack_series['rang'] <= 10 and not profil:
+            profil = 'Candidat Crack'
+            indices.append('Top 10 annuel : potentiel élite à confirmer par le palmarès Groupe I')
     for libelle, (m, w, q, _) in regulieres:
         if m >= MIN_SORTIES and (w >= 3 or q * 2 >= m):
             profil = profil or 'Performeur Régulier'
