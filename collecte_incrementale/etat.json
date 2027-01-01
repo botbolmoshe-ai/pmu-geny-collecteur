@@ -117825,7 +117825,7 @@
       "nombre_performances": 22,
       "nombre_annonce_geny": 22,
       "ferrures_manquantes": 0,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2827424",
         "nom": "Lola de Villard",
@@ -117875,11 +117875,25 @@
         }
       },
       "sync_utc": "2026-12-17T11:52:38.101916+00:00",
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "derniere_verification_utc": "2026-12-16T06:17:43.372457+00:00",
       "prochaine_verification_utc": "2026-12-17T06:17:43.372457+00:00",
       "derniere_course_officielle": "2026-12-16_R1C3",
-      "couverture_derniere_sortie_pmu": ""
+      "couverture_derniere_sortie_pmu": "",
+      "dernier_echec_collecte": {
+        "utc": "2027-01-01T21:01:48.598862+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:21/23"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 23,
+        "nombre_extrait": 21,
+        "diagnostic": "resultats/incremental/2827424/1798837307778184930/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS",
+        "course_url_essayee": "https://www.geny.com/course/1702771/partants-pronostics"
+      }
     },
     "2827816": {
       "nom": "MADINA MESLOISE",
@@ -310571,13 +310585,13 @@
     }
   },
   "passage_utc": "2027-01-01T20:42:19.330728+00:00",
-  "maj_utc": "2027-01-01T21:01:44.212973+00:00",
+  "maj_utc": "2027-01-01T21:01:48.630120+00:00",
   "bilan": {
     "chevaux_suivis": 7327,
     "tentatives_collecte": 46,
     "captures_validees": 26,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 20,
+    "captures_incompletes_rejetees": 21,
     "collectes_rejetees": 20,
     "synchronisations_en_attente": 35,
     "actualisations_en_attente": 5320
@@ -311578,24 +311592,24 @@
   "sync_kpi_utc": "2027-01-01T20:40:58.709162+00:00",
   "collecte_cycle": {
     "debut_utc": "2027-01-01T20:42:19.330728+00:00",
-    "controle_utc": "2027-01-01T21:01:44.212973+00:00",
+    "controle_utc": "2027-01-01T21:01:48.630120+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 26,
     "premiere_carriere_validee_secondes": 122.86,
-    "captures_incompletes_rejetees": 20,
+    "captures_incompletes_rejetees": 21,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 46,
+    "requetes_http_geny": 47,
     "requetes_geny_par_ressource": {
-      "document": 46
+      "document": 47
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 605.44,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 52.99,
+    "duree_acces_geny_secondes": 53.81,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 80.35,
+    "carrieres_validees_par_heure_cycle": 80.05,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
