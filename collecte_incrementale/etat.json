@@ -311018,7 +311018,7 @@
     }
   },
   "passage_utc": "2027-01-01T22:36:01.475179+00:00",
-  "maj_utc": "2027-01-01T22:43:38.772183+00:00",
+  "maj_utc": "2027-01-01T22:43:43.012342+00:00",
   "bilan": {
     "chevaux_suivis": 7327,
     "tentatives_collecte": 7,
@@ -311026,8 +311026,8 @@
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 5,
     "collectes_rejetees": 5,
-    "synchronisations_en_attente": 3,
-    "actualisations_en_attente": 5285
+    "synchronisations_en_attente": 5,
+    "actualisations_en_attente": 5283
   },
   "statut": "PARTIEL_REPRENABLE",
   "sync_kpi": "A_REPRENDRE",
@@ -311043,7 +311043,7 @@
   },
   "priorite_collecte": "PARTANTS_SANS_HISTORIQUE_NUIT",
   "preparation_prochaines_courses": {
-    "controle_utc": "2027-01-01T22:36:01.475179+00:00",
+    "controle_utc": "2027-01-01T22:43:42.782293+00:00",
     "pret": false,
     "partants_a_venir": 343,
     "couverture_par_jour": {
@@ -311063,9 +311063,9 @@
       },
       "2027-01-04": {
         "partants": 103,
-        "historiques_complets": 80,
-        "sans_historique_complet": 23,
-        "historiques_a_actualiser": 53,
+        "historiques_complets": 82,
+        "sans_historique_complet": 21,
+        "historiques_a_actualiser": 51,
         "historiques_couverts_par_sortie_pmu_relue": 22
       }
     },
@@ -311202,8 +311202,7 @@
       },
       {
         "course": "2027-01-04_R1C1",
-        "numero": "1",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2027-01-04_R1C1",
@@ -311237,8 +311236,7 @@
       },
       {
         "course": "2027-01-04_R1C1",
-        "numero": "11",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2027-01-04_R1C1",
@@ -311642,10 +311640,10 @@
         "priorite_metier": "P1",
         "partants": 16,
         "statuts": 0,
-        "avis": 0,
+        "avis": 2,
         "statuts_absents_source": 0,
         "commentaires_absents_source": 0,
-        "non_lus_ou_en_erreur": 16
+        "non_lus_ou_en_erreur": 14
       },
       "2027-01-04_R1C2": {
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
@@ -311722,7 +311720,7 @@
   "sync_kpi_utc": "2027-01-01T22:08:29.989277+00:00",
   "collecte_cycle": {
     "debut_utc": "2027-01-01T22:36:01.475179+00:00",
-    "controle_utc": "2027-01-01T22:43:38.772183+00:00",
+    "controle_utc": "2027-01-01T22:43:43.012342+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 2,
     "premiere_carriere_validee_secondes": 388.44,
@@ -311739,7 +311737,7 @@
     "intervalle_inter_chevaux_secondes": 60,
     "duree_acces_geny_secondes": 7.94,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 15.74,
+    "carrieres_validees_par_heure_cycle": 15.6,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
@@ -312151,5 +312149,6 @@
       "resultat": "COURSE_SANS_AVIS_INTERPRETABLE",
       "partants_lus": 0
     }
-  }
+  },
+  "motif_fin_passage": "CADENCE_GENY_DIFFEREE"
 }
