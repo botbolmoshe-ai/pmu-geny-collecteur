@@ -2232,7 +2232,7 @@
         "url_geny": "https://www.geny.com/cheval/2619152-rossi-garline",
         "course": "1707878"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2619152",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-11-30T03:52:04.466587+00:00",
@@ -2240,7 +2240,7 @@
       "prochaine_verification_utc": "2026-12-01T03:52:04.466587+00:00",
       "nombre_performances": 98,
       "nombre_annonce_geny": 98,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-22",
       "sync_details": {
@@ -2266,7 +2266,22 @@
       },
       "sync_utc": "2026-11-30T03:52:27.109748+00:00",
       "derniere_course_officielle_utc": "2026-11-30T15:50:00+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2027-01-01T20:17:21.326498+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:98/99"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 99,
+        "nombre_extrait": 98,
+        "diagnostic": "resultats/incremental/2619152/1798834640298939375/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1707878/partants-pronostics"
+      }
     },
     "2620286": {
       "nom": "HORACE D'ARTHENAY",
@@ -310262,13 +310277,13 @@
     }
   },
   "passage_utc": "2027-01-01T20:06:20.184839+00:00",
-  "maj_utc": "2027-01-01T20:17:16.722981+00:00",
+  "maj_utc": "2027-01-01T20:17:21.361576+00:00",
   "bilan": {
     "chevaux_suivis": 7327,
     "tentatives_collecte": 16,
     "captures_validees": 12,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 4,
+    "captures_incompletes_rejetees": 5,
     "collectes_rejetees": 4,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5372
@@ -311401,17 +311416,17 @@
   "sync_kpi_utc": "2027-01-01T19:42:06.326060+00:00",
   "collecte_cycle": {
     "debut_utc": "2027-01-01T20:06:20.184839+00:00",
-    "controle_utc": "2027-01-01T20:17:16.722981+00:00",
+    "controle_utc": "2027-01-01T20:17:21.361576+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 12,
     "premiere_carriere_validee_secondes": 263.06,
-    "captures_incompletes_rejetees": 4,
+    "captures_incompletes_rejetees": 5,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 94,
+    "requetes_http_geny": 95,
     "requetes_geny_par_ressource": {
-      "document": 18,
+      "document": 19,
       "stylesheet": 2,
       "script": 67,
       "font": 3,
@@ -311421,9 +311436,9 @@
     "ressources_geny_servies_du_cache_http": 47,
     "attente_inter_chevaux_secondes": 452.99,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 16.48,
+    "duree_acces_geny_secondes": 17.5,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 65.8,
+    "carrieres_validees_par_heure_cycle": 65.34,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
