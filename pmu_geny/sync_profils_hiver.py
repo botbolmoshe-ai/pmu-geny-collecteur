@@ -9,9 +9,10 @@ from .referentiel_chevaux import ONGLET, ENTETES, date_paris, palmares_documente
 from .echeances_production import PARIS, instant
 from .selection_metier_v20_4 import normaliser_hippodrome, normaliser
 from .sorties_pmu import STATUTS_PMU_CONFIRMES, CONFIRME
+from .crack_series import charger, pour_cheval
 
 
-def planifier(valeurs, preuves, historique, engagements, observation):
+def planifier(valeurs, preuves, historique, engagements, observation, *, classement_crack=None):
     """Calculer uniquement pour les identités dont la sortie PMU a été publiée."""
     if len(valeurs) < 7 or tuple(valeurs[6][:len(ENTETES)]) != ENTETES:
         return []
@@ -42,7 +43,8 @@ def planifier(valeurs, preuves, historique, engagements, observation):
         preuve = list(preuves.get(('GENY', ident), ()))
         if id_pmu:
             preuve.extend(preuves.get(('PMU', id_pmu, nom), ()))
-        nature, indices = classer(ident, courses_identifiees[ident], preuve, observation)
+        nature, indices = classer(ident, courses_identifiees[ident], preuve, observation,
+                                  crack_series=pour_cheval(classement_crack or {}, ident, nom))
         if row[2:4] != [nature, indices]:
             changements.append((index, 2, [nature, indices, date_paris(observation)]))
         donnees = compteurs(courses_identifiees[ident], observation, row)
@@ -111,7 +113,7 @@ def actualiser(engine, historique, engagements, observation):
     r = engine.session.get(f'{engine.base}/values/{plage}', params={'valueRenderOption': 'UNFORMATTED_VALUE'}, timeout=25)
     engine.check(r)
     lignes = planifier(r.json().get('values', []), preuves_pmu(engine.cache, observation),
-                       historique, engagements, observation)
+                       historique, engagements, observation, classement_crack=charger(engine.cache, observation))
     if not lignes:
         return 0
     def cellule(x):

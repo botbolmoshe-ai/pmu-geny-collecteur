@@ -414,6 +414,8 @@ def source_rows(cache, *, now=None):
     archives_driver = ArchivesDriver(cache, now, load_json, course_info)
     from .palmares_officiel import charger_palmares
     palmares_officiel = charger_palmares(cache, now)
+    from .crack_series import charger as charger_cracks, pour_cheval as crack_du_cheval, indice as indice_crack
+    classement_crack = charger_cracks(cache, now)
 
     def correspondance(date, code, numero, nom, pmu_id, geny_id, methode):
         tentative = tentatives_geny.retrouver(f'{date}_{code}', numero, nom, pmu_id)
@@ -716,6 +718,16 @@ def source_rows(cache, *, now=None):
                 current['profil_partant'], current['profil_partant_indices'] = (
                     afficher_profils(signal, palmares_officiel.get((str(signal.get('identifiant_historique')), nom), ()))
                     if identite_confirmee and not np else ('', ''))
+                if (identite_confirmee and not np and pmu_atteste and now < depart
+                        and statut_np == 'PARTANT'):
+                    crack = crack_du_cheval(classement_crack, signal.get('identifiant_historique'), nom)
+                    if crack:
+                        profile = current['profil_partant']
+                        current['profil_partant_indices'] = '\n'.join(filter(None, (
+                            current['profil_partant_indices'], indice_crack(crack))))
+                        if crack['rang'] <= 10 and 'Crack confirmé' not in profile:
+                            current['profil_partant'] = 'Candidat Crack' + (
+                                ' + ' + profile if profile and profile not in ('Non évaluable', 'Aucun profil') else '')
                 authoritative.update(PROFILE_COLUMNS)
             if marche or cotes_source or statut_np == 'NON_PARTANT':
                 authoritative.update(('top3_cotes_top3', 'top3_cotes_rang', 'top3_cotes_utc'))

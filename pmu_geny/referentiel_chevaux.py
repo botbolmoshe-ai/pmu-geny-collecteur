@@ -188,6 +188,8 @@ def lignes(cache, now, *, profils_hiver=False):
     palmares = charger_palmares(cache, now) if not profils_hiver else {}
     if profils_hiver:
         from .profils_hiver import classer, preuves_pmu
+        from .crack_series import charger, pour_cheval
+        classement_crack = charger(cache, now)
         from .sync_google_sheets import source_historique
         preuves_hiver = preuves_pmu(cache, now, index=index)
         compte_ids_pmu = Counter(str(profil.get('id_pmu')) for _, profil, _, _ in observations.values()
@@ -214,7 +216,8 @@ def lignes(cache, now, *, profils_hiver=False):
             preuves_cheval = list(preuves_hiver.get(('GENY', ident), ()))
             if (id_pmu := str(horse.get('id_pmu') or '')) and compte_ids_pmu[id_pmu] == 1:
                 preuves_cheval.extend(preuves_hiver.get(('PMU', id_pmu, nom_normalise(horse.get('nom'))), ()))
-            nature, indices = classer(ident, sorties_classees[ident], preuves_cheval, now)
+            nature, indices = classer(ident, sorties_classees[ident], preuves_cheval, now,
+                                     crack_series=pour_cheval(classement_crack, ident, nom))
         else:
             nature, indices = afficher_profils(signal, preuves)
         performances = document.get('performances', [])
@@ -285,7 +288,7 @@ def pourcentages(sheet_id, taille):
 CRITERES_HIVER = (
     ('Nature du cheval', '', 'Profils descriptifs · palmarès de carrière et résultats documentés'),
     ('Grand Champion / Crack confirmé', '', 'Grand Champion : 2 grandes finales gagnées sur 2 saisons, ou 3 grandes finales, ou 3 Groupes I sur 2 saisons dont une grande finale, dans une même discipline. Crack confirmé : podium documenté dans un Groupe I ou grande finale de référence.'),
-    ('Candidat Crack', '', 'Départ officiel en qualification Amérique Races ou Cornulier Races, ou engagement disputé en finale, sans podium qualifiant documenté.'),
+    ('Candidat Crack', '', 'Départ officiel en qualification Amérique Races ou Cornulier Races, ou engagement disputé en finale, sans podium qualifiant documenté ; ou Top 10 Crack Series annuel daté sans preuve de Groupe I. Le Top 100 corrobore le profil sans remplacer le palmarès.'),
     ('Performeur Régulier', '', '10 sorties au moins dans une même discipline (attelé ou monté) sur 365 jours, et 3 victoires ou au moins 50 % de podiums.'),
     ('Palmarès carrière', '', 'Le taux de podiums (victoires incluses) décrit la carrière. Il ne qualifie pas un gagnant : les chances dépendent de la course, de la forme et de l’opposition du jour.'),
     ('Périmètre', '', 'Carrière entière : Groupes I explicitement documentés ; qualifications d’hiver attestées. Forme actuelle distincte du palmarès. Résultats inconnus non comptés comme succès. Les profils ne changent pas les scores Direct/ML.'),
