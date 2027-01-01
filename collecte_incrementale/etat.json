@@ -3471,7 +3471,7 @@
       "historique_complet_au_utc": "2026-11-22T22:16:40.730450+00:00",
       "derniere_performance_date": "2026-11-22",
       "nombre_performances": 71,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2630371",
         "nom": "Hokitolove",
@@ -3489,14 +3489,20 @@
       "course_url": "https://www.geny.com/course/1707878/partants-pronostics",
       "premier_depart_reunion_utc": "2027-01-02T12:23:00+00:00",
       "preparation_pmu_ok": true,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "dernier_echec_collecte": {
-        "utc": "2026-11-22T22:16:42.083202+00:00",
-        "statut": "COMPLET",
-        "motifs": [],
-        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "utc": "2027-01-01T20:17:45.872790+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:71/73"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
         "identite_verifiee": true,
-        "diagnostic": "resultats/incremental/2630371/1795385794342657998/resultat.json"
+        "nombre_annonce_geny": 73,
+        "nombre_extrait": 71,
+        "diagnostic": "resultats/incremental/2630371/1798834665073380683/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS",
+        "course_url_essayee": "https://www.geny.com/course/1707878/partants-pronostics"
       },
       "derniere_verification_utc": "2026-11-22T22:16:40.730450+00:00",
       "prochaine_verification_utc": "2026-11-23T22:16:40.730450+00:00",
@@ -3530,7 +3536,8 @@
       "sync_utc": "2026-11-22T22:48:41.395611+00:00",
       "nombre_annonce_geny": 71,
       "id_pmu": "HOKITOLOVE-OKITA-REPEAT LOVE",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true
     },
     "2630709": {
       "nom": "HALTO MESSI",
@@ -310277,13 +310284,13 @@
     }
   },
   "passage_utc": "2027-01-01T20:06:20.184839+00:00",
-  "maj_utc": "2027-01-01T20:17:41.410397+00:00",
+  "maj_utc": "2027-01-01T20:17:45.914364+00:00",
   "bilan": {
     "chevaux_suivis": 7327,
     "tentatives_collecte": 17,
     "captures_validees": 12,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 5,
+    "captures_incompletes_rejetees": 6,
     "collectes_rejetees": 5,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5372
@@ -311416,17 +311423,17 @@
   "sync_kpi_utc": "2027-01-01T19:42:06.326060+00:00",
   "collecte_cycle": {
     "debut_utc": "2027-01-01T20:06:20.184839+00:00",
-    "controle_utc": "2027-01-01T20:17:41.410397+00:00",
+    "controle_utc": "2027-01-01T20:17:45.914364+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 12,
     "premiere_carriere_validee_secondes": 263.06,
-    "captures_incompletes_rejetees": 5,
+    "captures_incompletes_rejetees": 6,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 95,
+    "requetes_http_geny": 96,
     "requetes_geny_par_ressource": {
-      "document": 19,
+      "document": 20,
       "stylesheet": 2,
       "script": 67,
       "font": 3,
@@ -311436,9 +311443,9 @@
     "ressources_geny_servies_du_cache_http": 47,
     "attente_inter_chevaux_secondes": 466.23,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 17.5,
+    "duree_acces_geny_secondes": 18.3,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 63.42,
+    "carrieres_validees_par_heure_cycle": 63.0,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
