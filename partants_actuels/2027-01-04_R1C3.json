@@ -1,0 +1,315 @@
+{
+  "date": "2027-01-04",
+  "course": "R1C3",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NO EXPECTATIONS",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 745000,
+        "gainsVictoires": 562500,
+        "gainsPlace": 182500,
+        "gainsAnneeEnCours": 745000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NAGILI MAGNIFIQUE",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 865000,
+        "gainsVictoires": 540000,
+        "gainsPlace": 325000,
+        "gainsAnneeEnCours": 865000,
+        "gainsAnneePrecedente": 0
+      }
+    },
+    {
+      "nom": "NO DOUBT MESLOIS",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 1169500,
+        "gainsVictoires": 0,
+        "gainsPlace": 1169500,
+        "gainsAnneeEnCours": 1169500,
+        "gainsAnneePrecedente": 0
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2027-01-01T05:04:50.094423+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NO EXPECTATIONS-DANSE MAJYC-EROS DU CHENE",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "Raffaele CEPPARULO",
+      "proprietaire": "Raffaele CEPPARULO",
+      "musique_pmu": "7aDaDa7a7a4a0a1a9aDa",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 7450.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+          "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+        }
+      },
+      "nom": "NO EXPECTATIONS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+        "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NAGILI MAGNIFIQUE-BEST LIFE-ITALIANO VERO",
+      "driver_jockey": "G. GELORMINI",
+      "entraineur": "W. VAN DER ZWAAN",
+      "proprietaire": "W. VAN DER ZWAAN",
+      "musique_pmu": "Da1aDaDa2a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 8650.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+          "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+        }
+      },
+      "nom": "NAGILI MAGNIFIQUE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+        "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NO DOUBT MESLOIS-EUROPE MESLOISE-GOTLAND",
+      "driver_jockey": "P. BELLOCHE",
+      "entraineur": "P. BELLOCHE",
+      "proprietaire": "Ecurie B",
+      "ferrure": "D4",
+      "musique_pmu": "2a3a4a3a3a7a7a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 11695.0,
+      "nom": "NO DOUBT MESLOIS",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+        "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+          "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NEVADA PIERJI-FUNNY PIERJI-ECU PIERJI",
+      "driver_jockey": "A. BARRIER",
+      "entraineur": "CH.A. MARY",
+      "proprietaire": "Ec. Pierre JULIENNE",
+      "ferrure": "D4",
+      "musique_pmu": "2a5aDaDa4a1a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 13290.0,
+      "nom": "NEVADA PIERJI",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+        "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+          "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NON STOP BOY-ALONG GIRL-ROYAL DREAM",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "Y. DREUX",
+      "proprietaire": "Y. DREUX",
+      "ferrure": "DP",
+      "musique_pmu": "5aDa1a2a2a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 14325.0,
+      "nom": "NON STOP BOY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+        "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+          "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NEW FRIEND-ARETHUSE-INVINCIBLE CASH",
+      "driver_jockey": "J.M. BAZIRE",
+      "entraineur": "N. BAZIRE",
+      "proprietaire": "Ecurie BREIZH D'ESPACE",
+      "ferrure": "D4",
+      "musique_pmu": "DaDa8a3aDa8a3a8aDa1a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 14590.0,
+      "nom": "NEW FRIEND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+        "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+          "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NESPO-ETOILE DE LA LOGE-BIRD PARKER",
+      "driver_jockey": "R. DERIEUX",
+      "entraineur": "R. DERIEUX",
+      "proprietaire": "H. BOUKRICHE",
+      "ferrure": "DP",
+      "musique_pmu": "4a3aDaDa1a",
+      "sexe": "Mâle",
+      "age_ans": 4,
+      "gains_euros": 14905.0,
+      "nom": "NESPO",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+        "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+          "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NOW WITH US-ETINCELLE DESTINEE-HOHNECK",
+      "driver_jockey": "CL. DUVALDESTIN",
+      "entraineur": "TH. DUVALDESTIN",
+      "proprietaire": "Théo DUVALDESTIN",
+      "ferrure": "D4",
+      "musique_pmu": "3a4a2a7a1a",
+      "sexe": "Hongre",
+      "age_ans": 4,
+      "gains_euros": 15645.0,
+      "nom": "NOW WITH US",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+        "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027/R1/C3/participants",
+          "capture_utc": "2027-01-01T05:04:50.094423+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
