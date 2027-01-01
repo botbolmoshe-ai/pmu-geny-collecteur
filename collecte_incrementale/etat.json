@@ -309921,7 +309921,26 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2027-01-03T12:23:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2027-01-01T20:49:20.889728+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:88/90"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 90,
+        "nombre_extrait": 88,
+        "diagnostic": "resultats/incremental/2643961/1798836559177844428/resultat.json",
+        "preuve_ecart_unitaire": {
+          "empreinte": "7974ed1e39631be6cf7d04c36430787f6f3c25ca389ba9bb0327f5b4717adc04",
+          "capture_utc": "2027-01-01T20:49:20.814141+00:00"
+        },
+        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
+      }
     },
     "2693580": {
       "nom": "INTELLO DE CHENU",
@@ -310325,13 +310344,13 @@
     }
   },
   "passage_utc": "2027-01-01T20:42:19.330728+00:00",
-  "maj_utc": "2027-01-01T20:49:15.271395+00:00",
+  "maj_utc": "2027-01-01T20:49:20.916115+00:00",
   "bilan": {
     "chevaux_suivis": 7327,
     "tentatives_collecte": 16,
     "captures_validees": 8,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 8,
+    "captures_incompletes_rejetees": 9,
     "collectes_rejetees": 8,
     "synchronisations_en_attente": 35,
     "actualisations_en_attente": 5320
@@ -311332,24 +311351,24 @@
   "sync_kpi_utc": "2027-01-01T20:40:58.709162+00:00",
   "collecte_cycle": {
     "debut_utc": "2027-01-01T20:42:19.330728+00:00",
-    "controle_utc": "2027-01-01T20:49:15.271395+00:00",
+    "controle_utc": "2027-01-01T20:49:20.916115+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 8,
     "premiere_carriere_validee_secondes": 122.86,
-    "captures_incompletes_rejetees": 8,
+    "captures_incompletes_rejetees": 9,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 16,
+    "requetes_http_geny": 17,
     "requetes_geny_par_ressource": {
-      "document": 16
+      "document": 17
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 218.14,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 18.33,
+    "duree_acces_geny_secondes": 20.04,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 69.24,
+    "carrieres_validees_par_heure_cycle": 68.31,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
