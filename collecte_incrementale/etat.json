@@ -310971,7 +310971,7 @@
     }
   },
   "passage_utc": "2027-01-01T21:36:14.369154+00:00",
-  "maj_utc": "2027-01-01T21:50:42.125250+00:00",
+  "maj_utc": "2027-01-01T21:50:45.454242+00:00",
   "bilan": {
     "chevaux_suivis": 7327,
     "tentatives_collecte": 22,
@@ -310979,8 +310979,8 @@
     "captures_partielles": 0,
     "captures_incompletes_rejetees": 13,
     "collectes_rejetees": 14,
-    "synchronisations_en_attente": 3,
-    "actualisations_en_attente": 5293
+    "synchronisations_en_attente": 11,
+    "actualisations_en_attente": 5285
   },
   "statut": "PARTIEL_REPRENABLE",
   "sync_kpi": "A_REPRENDRE",
@@ -310996,7 +310996,7 @@
   },
   "priorite_collecte": "ENGAGEMENTS_JOUR",
   "preparation_prochaines_courses": {
-    "controle_utc": "2027-01-01T21:36:14.369154+00:00",
+    "controle_utc": "2027-01-01T21:50:45.306240+00:00",
     "pret": false,
     "partants_a_venir": 343,
     "couverture_par_jour": {
@@ -311009,9 +311009,9 @@
       },
       "2027-01-03": {
         "partants": 119,
-        "historiques_complets": 108,
-        "sans_historique_complet": 11,
-        "historiques_a_actualiser": 26,
+        "historiques_complets": 116,
+        "sans_historique_complet": 3,
+        "historiques_a_actualiser": 18,
         "historiques_couverts_par_sortie_pmu_relue": 23
       },
       "2027-01-04": {
@@ -311070,8 +311070,7 @@
       },
       {
         "course": "2027-01-03_R1C1",
-        "numero": "5",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2027-01-03_R1C1",
@@ -311085,8 +311084,7 @@
       },
       {
         "course": "2027-01-03_R1C2",
-        "numero": "12",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2027-01-03_R1C3",
@@ -311100,23 +311098,19 @@
       },
       {
         "course": "2027-01-03_R1C4",
-        "numero": "15",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2027-01-03_R1C5",
-        "numero": "7",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2027-01-03_R1C5",
-        "numero": "10",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2027-01-03_R1C5",
-        "numero": "15",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2027-01-03_R1C5",
@@ -311125,8 +311119,7 @@
       },
       {
         "course": "2027-01-03_R1C5",
-        "numero": "18",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2027-01-03_R1C6",
@@ -311180,8 +311173,7 @@
       },
       {
         "course": "2027-01-03_R1C8",
-        "numero": "7",
-        "motif": "HISTORIQUE_ABSENT_OU_NON_DATE"
+        "motif": "PUBLICATION_HISTORIQUE_EN_ATTENTE"
       },
       {
         "course": "2027-01-03_R1C8",
@@ -311715,7 +311707,7 @@
   "sync_kpi_utc": "2027-01-01T21:11:51.955945+00:00",
   "collecte_cycle": {
     "debut_utc": "2027-01-01T21:36:14.369154+00:00",
-    "controle_utc": "2027-01-01T21:50:42.125250+00:00",
+    "controle_utc": "2027-01-01T21:50:45.454242+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 8,
     "premiere_carriere_validee_secondes": 385.9,
@@ -311733,7 +311725,7 @@
     "intervalle_inter_chevaux_secondes": 60,
     "duree_acces_geny_secondes": 26.3,
     "refus_sans_validation": 1,
-    "carrieres_validees_par_heure_cycle": 33.19,
+    "carrieres_validees_par_heure_cycle": 33.06,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 1,
@@ -312146,5 +312138,6 @@
       "partants_lus": 0
     }
   },
-  "prochain_acces_geny_utc": "2027-01-01T22:10:38.437150+00:00"
+  "prochain_acces_geny_utc": "2027-01-01T22:10:38.437150+00:00",
+  "motif_fin_passage": "COOLDOWN"
 }
