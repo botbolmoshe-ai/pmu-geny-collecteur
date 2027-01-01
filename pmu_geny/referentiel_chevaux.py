@@ -286,7 +286,7 @@ CRITERES_HIVER = (
     ('Nature du cheval', '', 'Profils descriptifs · palmarès de carrière et résultats documentés'),
     ('Grand Champion / Crack confirmé', '', 'Grand Champion : 2 grandes finales gagnées sur 2 saisons, ou 3 grandes finales, ou 3 Groupes I sur 2 saisons dont une grande finale, dans une même discipline. Crack confirmé : podium documenté dans un Groupe I ou grande finale de référence.'),
     ('Candidat Crack', '', 'Départ officiel en qualification Amérique Races ou Cornulier Races, ou engagement disputé en finale, sans podium qualifiant documenté.'),
-    ('Performeur Régulier', '', '10 sorties au moins à l’attelé sur 365 jours, et 3 victoires ou au moins 50 % de podiums.'),
+    ('Performeur Régulier', '', '10 sorties au moins dans une même discipline (attelé ou monté) sur 365 jours, et 3 victoires ou au moins 50 % de podiums.'),
     ('Palmarès carrière', '', 'Le taux de podiums (victoires incluses) décrit la carrière. Il ne qualifie pas un gagnant : les chances dépendent de la course, de la forme et de l’opposition du jour.'),
     ('Périmètre', '', 'Carrière entière : Groupes I explicitement documentés ; qualifications d’hiver attestées. Forme actuelle distincte du palmarès. Résultats inconnus non comptés comme succès. Les profils ne changent pas les scores Direct/ML.'),
 )
