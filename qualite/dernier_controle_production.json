@@ -1,25 +1,91 @@
 {
-  "controle_utc": "2027-01-01T09:02:59.725865+00:00",
+  "controle_utc": "2027-01-01T09:15:53.094767+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2027-01-01T09:00:59.809485+00:00",
+    "plan_utc": "2027-01-01T09:13:23.509139+00:00",
     "date": "2027-01-01",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "GLOBAL",
+    "mode": "JALONS",
     "date_preparation": null,
     "preparation_j1": null,
     "date_bilan": null,
-    "global_du": true,
+    "global_du": false,
     "secours_pmu": true,
     "reference_jalons_utc": "2027-01-01T11:13:00+00:00",
-    "selection": [],
-    "prochain_jalon_utc": "2027-01-01T09:13:00+00:00",
-    "jalons_dus": [],
+    "selection": [
+      "R1C1",
+      "R1C2",
+      "R1C3",
+      "R1C4",
+      "R1C5",
+      "R1C6",
+      "R1C7",
+      "R1C8"
+    ],
+    "prochain_jalon_utc": null,
+    "jalons_dus": [
+      {
+        "course": "2027-01-01_R1C1",
+        "phase": "H2",
+        "echeance": "2027-01-01T09:13:00+00:00",
+        "reference_utc": "2027-01-01T11:13:00+00:00",
+        "depart": "2027-01-01T12:13:00+01:00"
+      },
+      {
+        "course": "2027-01-01_R1C2",
+        "phase": "H2",
+        "echeance": "2027-01-01T09:13:00+00:00",
+        "reference_utc": "2027-01-01T11:13:00+00:00",
+        "depart": "2027-01-01T12:48:00+01:00"
+      },
+      {
+        "course": "2027-01-01_R1C3",
+        "phase": "H2",
+        "echeance": "2027-01-01T09:13:00+00:00",
+        "reference_utc": "2027-01-01T11:13:00+00:00",
+        "depart": "2027-01-01T13:23:00+01:00"
+      },
+      {
+        "course": "2027-01-01_R1C4",
+        "phase": "H2",
+        "echeance": "2027-01-01T09:13:00+00:00",
+        "reference_utc": "2027-01-01T11:13:00+00:00",
+        "depart": "2027-01-01T13:58:00+01:00"
+      },
+      {
+        "course": "2027-01-01_R1C5",
+        "phase": "H2",
+        "echeance": "2027-01-01T09:13:00+00:00",
+        "reference_utc": "2027-01-01T11:13:00+00:00",
+        "depart": "2027-01-01T14:33:00+01:00"
+      },
+      {
+        "course": "2027-01-01_R1C6",
+        "phase": "H2",
+        "echeance": "2027-01-01T09:13:00+00:00",
+        "reference_utc": "2027-01-01T11:13:00+00:00",
+        "depart": "2027-01-01T15:15:00+01:00"
+      },
+      {
+        "course": "2027-01-01_R1C7",
+        "phase": "H2",
+        "echeance": "2027-01-01T09:13:00+00:00",
+        "reference_utc": "2027-01-01T11:13:00+00:00",
+        "depart": "2027-01-01T15:50:00+01:00"
+      },
+      {
+        "course": "2027-01-01_R1C8",
+        "phase": "H2",
+        "echeance": "2027-01-01T09:13:00+00:00",
+        "reference_utc": "2027-01-01T11:13:00+00:00",
+        "depart": "2027-01-01T16:25:00+01:00"
+      }
+    ],
     "rapprochements_dus": [],
     "prochain_rapprochement_utc": "2027-01-01T15:55:00+00:00",
-    "prochain_besoin_utc": "2027-01-01T09:13:00+00:00"
+    "prochain_besoin_utc": "2027-01-01T09:45:00+00:00"
   },
   "courses": [
     {
@@ -118,6 +184,59 @@
               "empreinte_modele": "5eff0f5830bf8fcfa104ac7d6fd0e8c4ab4837d34ba46e8c70c8ac3549a33291",
               "lecture_sheets_utc": "2027-01-01T08:15:29.441692+00:00",
               "capture_partants_utc": "2027-01-01T08:13:32.172163+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C1",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE BEAUMONT-LE-ROGER",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2200
+                },
+                "depart": "2027-01-01T12:13:00+01:00"
+              }
+            }
+          }
+        },
+        "H2": {
+          "echeance": "2027-01-01T09:13:00+00:00",
+          "controle_utc": "2027-01-01T09:15:53.094767+00:00",
+          "reference_utc": "2027-01-01T11:13:00+00:00",
+          "demarrage_utc": "2027-01-01T09:13:23.509139+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2027-01-01T09:13:44.636536+00:00",
+          "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 172.921855,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2027-01-01T09:13:38.461034+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "40ecd0d4830927fc4a4165e3f144a0d800a00c998ff761ad2014b4c88b9c07a6",
+              "fichier": "jalons/2027-01-01_R1C1/H2_direct_20270101T091338461034Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:35.228913+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C1",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE BEAUMONT-LE-ROGER",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2200
+                },
+                "depart": "2027-01-01T12:13:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2027-01-01T09:13:44.636536+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "6ff4b77198373a5814fc33a438b2c092083cb577cd8be13ded5e7f723d4c6ba5",
+              "fichier": "jalons/2027-01-01_R1C1/H2_ml_20270101T091344636536Z.json",
+              "empreinte_modele": "5eff0f5830bf8fcfa104ac7d6fd0e8c4ab4837d34ba46e8c70c8ac3549a33291",
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:35.228913+00:00",
               "programme_pmu": {
                 "identite": {
                   "date": "2027-01-01",
@@ -243,6 +362,59 @@
               }
             }
           }
+        },
+        "H2": {
+          "echeance": "2027-01-01T09:13:00+00:00",
+          "controle_utc": "2027-01-01T09:15:53.094767+00:00",
+          "reference_utc": "2027-01-01T11:13:00+00:00",
+          "demarrage_utc": "2027-01-01T09:13:23.509139+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2027-01-01T09:13:52.915189+00:00",
+          "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 172.921855,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2027-01-01T09:13:48.056542+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "84b1837310da7de8c39e5fbdb84364b65dcfc8ae788c598581823b2da2c4fdcf",
+              "fichier": "jalons/2027-01-01_R1C2/H2_direct_20270101T091348056542Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:35.349501+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C2",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE SAINT-DENIS",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2850
+                },
+                "depart": "2027-01-01T12:48:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2027-01-01T09:13:52.915189+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "234a80264c7d81771727b85194a0d05e1260a574c4a4ce31f416787ecd2eb091",
+              "fichier": "jalons/2027-01-01_R1C2/H2_ml_20270101T091352915189Z.json",
+              "empreinte_modele": "5eff0f5830bf8fcfa104ac7d6fd0e8c4ab4837d34ba46e8c70c8ac3549a33291",
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:35.349501+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C2",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE SAINT-DENIS",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2850
+                },
+                "depart": "2027-01-01T12:48:00+01:00"
+              }
+            }
+          }
         }
       }
     },
@@ -342,6 +514,59 @@
               "empreinte_modele": "5eff0f5830bf8fcfa104ac7d6fd0e8c4ab4837d34ba46e8c70c8ac3549a33291",
               "lecture_sheets_utc": "2027-01-01T08:15:29.441692+00:00",
               "capture_partants_utc": "2027-01-01T08:13:32.544964+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C3",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE BRIOUZE",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2175
+                },
+                "depart": "2027-01-01T13:23:00+01:00"
+              }
+            }
+          }
+        },
+        "H2": {
+          "echeance": "2027-01-01T09:13:00+00:00",
+          "controle_utc": "2027-01-01T09:15:53.094767+00:00",
+          "reference_utc": "2027-01-01T11:13:00+00:00",
+          "demarrage_utc": "2027-01-01T09:13:23.509139+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2027-01-01T09:14:01.237388+00:00",
+          "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 172.921855,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2027-01-01T09:13:56.367414+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "882f3b0d881f6b237efe6543e7ee02b19f9b50554aa2adea96f3ded075c786cd",
+              "fichier": "jalons/2027-01-01_R1C3/H2_direct_20270101T091356367414Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:35.521858+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C3",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE BRIOUZE",
+                  "discipline": "TROT_MONTE",
+                  "distance_m": 2175
+                },
+                "depart": "2027-01-01T13:23:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2027-01-01T09:14:01.237388+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "680784a5d16e9ecfc1efdac782452cb5b92eff82574cba5eb54ab4a0b0774d04",
+              "fichier": "jalons/2027-01-01_R1C3/H2_ml_20270101T091401237388Z.json",
+              "empreinte_modele": "5eff0f5830bf8fcfa104ac7d6fd0e8c4ab4837d34ba46e8c70c8ac3549a33291",
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:35.521858+00:00",
               "programme_pmu": {
                 "identite": {
                   "date": "2027-01-01",
@@ -467,6 +692,59 @@
               }
             }
           }
+        },
+        "H2": {
+          "echeance": "2027-01-01T09:13:00+00:00",
+          "controle_utc": "2027-01-01T09:15:53.094767+00:00",
+          "reference_utc": "2027-01-01T11:13:00+00:00",
+          "demarrage_utc": "2027-01-01T09:13:23.509139+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2027-01-01T09:14:09.511359+00:00",
+          "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 172.921855,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2027-01-01T09:14:04.664350+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "e965f9f721b5d3d48257092eb86434f0c538e22f5fe65764bbb5e2d112b4727a",
+              "fichier": "jalons/2027-01-01_R1C4/H2_direct_20270101T091404664350Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:35.702749+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C4",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE COMPIEGNE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2850
+                },
+                "depart": "2027-01-01T13:58:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2027-01-01T09:14:09.511359+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "e94c1578efe6f26d80ab11364a95ab1e253b792d0eb75cbb356fbd86bb1f5bce",
+              "fichier": "jalons/2027-01-01_R1C4/H2_ml_20270101T091409511359Z.json",
+              "empreinte_modele": "5eff0f5830bf8fcfa104ac7d6fd0e8c4ab4837d34ba46e8c70c8ac3549a33291",
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:35.702749+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C4",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE COMPIEGNE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2850
+                },
+                "depart": "2027-01-01T13:58:00+01:00"
+              }
+            }
+          }
         }
       }
     },
@@ -566,6 +844,59 @@
               "empreinte_modele": "5eff0f5830bf8fcfa104ac7d6fd0e8c4ab4837d34ba46e8c70c8ac3549a33291",
               "lecture_sheets_utc": "2027-01-01T08:15:29.441692+00:00",
               "capture_partants_utc": "2027-01-01T08:13:32.822438+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C5",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DU MELE SUR SARTHE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2100
+                },
+                "depart": "2027-01-01T14:33:00+01:00"
+              }
+            }
+          }
+        },
+        "H2": {
+          "echeance": "2027-01-01T09:13:00+00:00",
+          "controle_utc": "2027-01-01T09:15:53.094767+00:00",
+          "reference_utc": "2027-01-01T11:13:00+00:00",
+          "demarrage_utc": "2027-01-01T09:13:23.509139+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2027-01-01T09:14:17.760333+00:00",
+          "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 172.921855,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2027-01-01T09:14:12.932741+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "c1b47e1fbcee88d3f68c9864a100e7eaa52c7f175300ed54bde9d28f4061057f",
+              "fichier": "jalons/2027-01-01_R1C5/H2_direct_20270101T091412932741Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:36.063022+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C5",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DU MELE SUR SARTHE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2100
+                },
+                "depart": "2027-01-01T14:33:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2027-01-01T09:14:17.760333+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "202af00cd41768d32655740e047b390225caddb792b6c8b321f83e5c1dd6bce2",
+              "fichier": "jalons/2027-01-01_R1C5/H2_ml_20270101T091417760333Z.json",
+              "empreinte_modele": "5eff0f5830bf8fcfa104ac7d6fd0e8c4ab4837d34ba46e8c70c8ac3549a33291",
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:36.063022+00:00",
               "programme_pmu": {
                 "identite": {
                   "date": "2027-01-01",
@@ -691,6 +1022,59 @@
               }
             }
           }
+        },
+        "H2": {
+          "echeance": "2027-01-01T09:13:00+00:00",
+          "controle_utc": "2027-01-01T09:15:53.094767+00:00",
+          "reference_utc": "2027-01-01T11:13:00+00:00",
+          "demarrage_utc": "2027-01-01T09:13:23.509139+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2027-01-01T09:14:26.094826+00:00",
+          "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 172.921855,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2027-01-01T09:14:21.208468+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "23f59cc1ad8859408a25a3e4b7941360e8c27cf3c6238b1396d8c3e779a123c8",
+              "fichier": "jalons/2027-01-01_R1C6/H2_direct_20270101T091421208468Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:36.186930+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C6",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DOMINIK CORDEAU",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2100
+                },
+                "depart": "2027-01-01T15:15:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2027-01-01T09:14:26.094826+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "af976f9ca713384eff2487b139dcc51195c88efee691de402abf0b6407a16ebb",
+              "fichier": "jalons/2027-01-01_R1C6/H2_ml_20270101T091426094826Z.json",
+              "empreinte_modele": "5eff0f5830bf8fcfa104ac7d6fd0e8c4ab4837d34ba46e8c70c8ac3549a33291",
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:36.186930+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C6",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DOMINIK CORDEAU",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2100
+                },
+                "depart": "2027-01-01T15:15:00+01:00"
+              }
+            }
+          }
         }
       }
     },
@@ -790,6 +1174,59 @@
               "empreinte_modele": "5eff0f5830bf8fcfa104ac7d6fd0e8c4ab4837d34ba46e8c70c8ac3549a33291",
               "lecture_sheets_utc": "2027-01-01T08:15:29.441692+00:00",
               "capture_partants_utc": "2027-01-01T08:13:33.197814+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C7",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE DEUIL-LA-BARRE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2027-01-01T15:50:00+01:00"
+              }
+            }
+          }
+        },
+        "H2": {
+          "echeance": "2027-01-01T09:13:00+00:00",
+          "controle_utc": "2027-01-01T09:15:53.094767+00:00",
+          "reference_utc": "2027-01-01T11:13:00+00:00",
+          "demarrage_utc": "2027-01-01T09:13:23.509139+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2027-01-01T09:14:34.434812+00:00",
+          "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 172.921855,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2027-01-01T09:14:29.586965+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "8efebe4138cc4666b4a5788213f7c6391ce6443b7205d0e758618f8c46d25806",
+              "fichier": "jalons/2027-01-01_R1C7/H2_direct_20270101T091429586965Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:36.309428+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C7",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE DEUIL-LA-BARRE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2027-01-01T15:50:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2027-01-01T09:14:34.434812+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "4a718e7fc0a5b5b4a2268f91b32674882c6f28d64c1886b49955b85a25c8fcc8",
+              "fichier": "jalons/2027-01-01_R1C7/H2_ml_20270101T091434434812Z.json",
+              "empreinte_modele": "5eff0f5830bf8fcfa104ac7d6fd0e8c4ab4837d34ba46e8c70c8ac3549a33291",
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:36.309428+00:00",
               "programme_pmu": {
                 "identite": {
                   "date": "2027-01-01",
@@ -915,18 +1352,64 @@
               }
             }
           }
+        },
+        "H2": {
+          "echeance": "2027-01-01T09:13:00+00:00",
+          "controle_utc": "2027-01-01T09:15:53.094767+00:00",
+          "reference_utc": "2027-01-01T11:13:00+00:00",
+          "demarrage_utc": "2027-01-01T09:13:23.509139+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2027-01-01T09:14:42.727676+00:00",
+          "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 172.921855,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2027-01-01T09:14:37.871948+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "f1f676ccab4660b9ae8dde50dd1b52d588b368b795a9dfdf4af11623be205cf9",
+              "fichier": "jalons/2027-01-01_R1C8/H2_direct_20270101T091437871948Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:36.434199+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C8",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DU CROISE-LAROCHE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2850
+                },
+                "depart": "2027-01-01T16:25:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2027-01-01T09:14:42.727676+00:00",
+              "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+              "sha256": "22dc3b37061840b4b12bc3c58094c605eff6c9e193ed821084b3b4d047afc1f2",
+              "fichier": "jalons/2027-01-01_R1C8/H2_ml_20270101T091442727676Z.json",
+              "empreinte_modele": "5eff0f5830bf8fcfa104ac7d6fd0e8c4ab4837d34ba46e8c70c8ac3549a33291",
+              "lecture_sheets_utc": "2027-01-01T09:15:52.921855+00:00",
+              "capture_partants_utc": "2027-01-01T09:13:36.434199+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-01",
+                  "code": "R1C8",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DU CROISE-LAROCHE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2850
+                },
+                "depart": "2027-01-01T16:25:00+01:00"
+              }
+            }
+          }
         }
       }
     }
   ],
   "erreurs": [],
-  "global": {
-    "statut": "PUBLIE",
-    "programmes": {
-      "2027-01-01": "2027-01-01T09:01:12.577359+00:00",
-      "2027-01-02": "2027-01-01T09:01:43.372610+00:00"
-    }
-  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2027-01-01",
@@ -989,9 +1472,47 @@
         "courses_sans_preuve": [],
         "publication_utc": "2027-01-01T08:15:29.441692+00:00",
         "retard_secondes": 149.441692
+      },
+      "H2": {
+        "statut": "PUBLIE_A_TEMPS",
+        "echeance": "2027-01-01T09:13:00+00:00",
+        "courses_attendues": [
+          "R1C1",
+          "R1C2",
+          "R1C3",
+          "R1C4",
+          "R1C5",
+          "R1C6",
+          "R1C7",
+          "R1C8"
+        ],
+        "courses_certifiees": [
+          "R1C1",
+          "R1C2",
+          "R1C3",
+          "R1C4",
+          "R1C5",
+          "R1C6",
+          "R1C7",
+          "R1C8"
+        ],
+        "courses_eligibles_apres_echeance": {},
+        "courses_a_reprendre": [],
+        "courses_sans_preuve": [],
+        "publication_utc": "2027-01-01T09:15:52.921855+00:00",
+        "retard_secondes": 172.921855
       }
     },
     "reference_utc": "2027-01-01T11:13:00+00:00"
   },
-  "ipr_jalons_figes": {}
+  "ipr_jalons_figes": {
+    "2027-01-01_R1C1": "H2",
+    "2027-01-01_R1C2": "H2",
+    "2027-01-01_R1C3": "H2",
+    "2027-01-01_R1C4": "H2",
+    "2027-01-01_R1C5": "H2",
+    "2027-01-01_R1C6": "H2",
+    "2027-01-01_R1C7": "H2",
+    "2027-01-01_R1C8": "H2"
+  }
 }
