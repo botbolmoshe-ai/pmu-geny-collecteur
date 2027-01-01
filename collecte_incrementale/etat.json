@@ -70390,7 +70390,7 @@
       "id_pmu": "LUNE DU DOUET-NAKITA DU DOUET-COUP DE POKER",
       "verification_periodique": true,
       "id": "2787814",
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2787814",
         "nom": "Lune du Douet",
@@ -70411,7 +70411,7 @@
       "prochaine_verification_utc": "2026-12-15T20:50:16.510713+00:00",
       "nombre_performances": 44,
       "nombre_annonce_geny": 44,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-16",
       "format_structure_geny": true,
@@ -70439,7 +70439,20 @@
       "sync_utc": "2026-12-14T21:07:05.349194+00:00",
       "derniere_course_officielle_utc": "2026-12-16T14:09:00+00:00",
       "derniere_course_officielle": "2026-12-16_R1C3",
-      "couverture_derniere_sortie_pmu": ""
+      "couverture_derniere_sortie_pmu": "",
+      "dernier_echec_collecte": {
+        "utc": "2027-01-01T20:58:54.903234+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:42/45"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 45,
+        "nombre_extrait": 42,
+        "diagnostic": "resultats/incremental/2787814/1798837133239871566/resultat.json",
+        "diagnostic_tolerance_ecart": "ECART_NON_UNITAIRE_OU_COMPTEURS_ABSENTS"
+      }
     },
     "2787822": {
       "nom": "KEFIR COHIAIS",
@@ -310550,13 +310563,13 @@
     }
   },
   "passage_utc": "2027-01-01T20:42:19.330728+00:00",
-  "maj_utc": "2027-01-01T20:58:49.526220+00:00",
+  "maj_utc": "2027-01-01T20:58:54.936218+00:00",
   "bilan": {
     "chevaux_suivis": 7327,
     "tentatives_collecte": 39,
     "captures_validees": 21,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 18,
+    "captures_incompletes_rejetees": 19,
     "collectes_rejetees": 18,
     "synchronisations_en_attente": 35,
     "actualisations_en_attente": 5320
@@ -311557,24 +311570,24 @@
   "sync_kpi_utc": "2027-01-01T20:40:58.709162+00:00",
   "collecte_cycle": {
     "debut_utc": "2027-01-01T20:42:19.330728+00:00",
-    "controle_utc": "2027-01-01T20:58:49.526220+00:00",
+    "controle_utc": "2027-01-01T20:58:54.936218+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 21,
     "premiere_carriere_validee_secondes": 122.86,
-    "captures_incompletes_rejetees": 18,
+    "captures_incompletes_rejetees": 19,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 39,
+    "requetes_http_geny": 40,
     "requetes_geny_par_ressource": {
-      "document": 39
+      "document": 40
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 513.88,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 45.13,
+    "duree_acces_geny_secondes": 46.8,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 76.35,
+    "carrieres_validees_par_heure_cycle": 75.93,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
