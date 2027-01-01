@@ -174319,7 +174319,7 @@
       "historique_complet_au_utc": "2026-12-04T17:31:13.309783+00:00",
       "derniere_performance_date": "2026-11-12",
       "nombre_performances": 12,
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "geny": {
         "id": "2874984",
         "nom": "Nala Fab",
@@ -174340,7 +174340,7 @@
       "preparation_pmu_ok": true,
       "derniere_verification_utc": "2026-12-04T17:31:13.309783+00:00",
       "prochaine_verification_utc": "2026-12-05T17:31:13.309783+00:00",
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "sync_details": {
         "Historique chevaux": {
           "controle": {
@@ -174363,7 +174363,22 @@
         }
       },
       "sync_utc": "2026-12-04T17:39:39.539107+00:00",
-      "format_structure_geny": false
+      "format_structure_geny": false,
+      "lecture_incidents_v2": true,
+      "dernier_echec_collecte": {
+        "utc": "2027-01-01T20:15:43.123186+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:12/13"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 13,
+        "nombre_extrait": 12,
+        "diagnostic": "resultats/incremental/2874984/1798834542676624291/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
+        "course_url_essayee": "https://www.geny.com/course/1707876/partants-pronostics"
+      }
     },
     "2874987": {
       "nom": "NAUSICAA",
@@ -310247,13 +310262,13 @@
     }
   },
   "passage_utc": "2027-01-01T20:06:20.184839+00:00",
-  "maj_utc": "2027-01-01T20:15:39.128995+00:00",
+  "maj_utc": "2027-01-01T20:15:43.167822+00:00",
   "bilan": {
     "chevaux_suivis": 7327,
     "tentatives_collecte": 12,
     "captures_validees": 9,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 3,
+    "captures_incompletes_rejetees": 4,
     "collectes_rejetees": 3,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5372
@@ -311386,17 +311401,17 @@
   "sync_kpi_utc": "2027-01-01T19:42:06.326060+00:00",
   "collecte_cycle": {
     "debut_utc": "2027-01-01T20:06:20.184839+00:00",
-    "controle_utc": "2027-01-01T20:15:39.128995+00:00",
+    "controle_utc": "2027-01-01T20:15:43.167822+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 9,
     "premiere_carriere_validee_secondes": 263.06,
-    "captures_incompletes_rejetees": 3,
+    "captures_incompletes_rejetees": 4,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 90,
+    "requetes_http_geny": 91,
     "requetes_geny_par_ressource": {
-      "document": 14,
+      "document": 15,
       "stylesheet": 2,
       "script": 67,
       "font": 3,
@@ -311406,9 +311421,9 @@
     "ressources_geny_servies_du_cache_http": 47,
     "attente_inter_chevaux_secondes": 401.58,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 13.96,
+    "duree_acces_geny_secondes": 14.4,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 57.97,
+    "carrieres_validees_par_heure_cycle": 57.55,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
