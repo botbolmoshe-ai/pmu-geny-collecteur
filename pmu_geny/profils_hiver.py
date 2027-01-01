@@ -155,7 +155,7 @@ def preuves_geny(ident, historique, date_observation):
     return preuves
 
 
-def compte_sorties(historique, date_observation, *, attele_depuis=None, observation=None):
+def compte_sorties(historique, date_observation, *, depuis=None, discipline_cible=None, observation=None):
     """Compter par course documentée, sans faire d'un résultat inconnu un succès."""
     sorties = defaultdict(set)
     for row in historique:
@@ -167,7 +167,7 @@ def compte_sorties(historique, date_observation, *, attele_depuis=None, observat
                             and (stamp := instant(row.get('sortie_pmu_verifiee_utc'))) and stamp <= observation)
         if (not jour or jour > date_observation or (jour == date_observation and not officiel_du_jour) or not hip
                 or normaliser(brut) in {'np', 'n p', 'non partant', 'non partante', 'forfait'}
-                or attele_depuis and (jour < attele_depuis or discipline != 'a')):
+                or depuis and jour < depuis or discipline_cible and discipline != discipline_cible):
             continue
         cle = jour, hip, discipline, ''.join(str(row.get('distance_m') or '').split())
         rang = rang_signale(brut)
@@ -218,7 +218,8 @@ def classer(ident, historique, preuves, observation):
     jour = date_obs.isoformat()
     recent = (date_obs - timedelta(days=365)).isoformat()
     n, v, p, connus = compte_sorties(historique, jour, observation=observation)
-    m, w, q, _ = compte_sorties(historique, jour, attele_depuis=recent, observation=observation)
+    regulieres = [(libelle, compte_sorties(historique, jour, depuis=recent, discipline_cible=d, observation=observation))
+                  for d, libelle in (('a', 'Attelé'), ('m', 'Monté'))]
     from .profils_partants import VICTOIRES_GROUPE_I_ATTESTEES
 
     preuves_anciennes = [
@@ -246,11 +247,12 @@ def classer(ident, historique, preuves, observation):
                 indices.append(f'Victoire · {titre_v} · {date_v} · {url_v}')
         indices.append(f'{profil} · {titre} · {discipline} · {date}' + (f' · rang {rang}' if rang else ''))
         indices.append(f'Preuve : {url}')
-    if m >= MIN_SORTIES and (w >= 3 or q * 2 >= m):
-        profil = profil or 'Performeur Régulier'
-        indices.append(f'Performeur Régulier · {w} victoire(s), {q} podium(s) / {m} sorties attelé sur 12 mois')
-    else:
-        indices.append(f'Attelé · {w} victoire(s), {q} podium(s) / {m} sorties sur 12 mois')
+    for libelle, (m, w, q, _) in regulieres:
+        if m >= MIN_SORTIES and (w >= 3 or q * 2 >= m):
+            profil = profil or 'Performeur Régulier'
+            indices.append(f'Performeur Régulier · {w} victoire(s), {q} podium(s) / {m} sorties {libelle.lower()} sur 12 mois')
+        elif m or libelle == 'Attelé':
+            indices.append(f'{libelle} · {w} victoire(s), {q} podium(s) / {m} sorties sur 12 mois')
     if n and p * 100 > 65 * n:
         if n >= MIN_SORTIES:
             indices.append(f'Palmarès carrière · {p}/{n} podiums ({100*p/n:.1f} %) · {v} victoire(s)')

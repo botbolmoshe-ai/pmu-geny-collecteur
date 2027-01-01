@@ -36,17 +36,24 @@ class ProfilsHiverTests(unittest.TestCase):
     def test_regularite_12_mois_ou_sans_melanger_monte(self):
         self.assertEqual(classer('12345', serie([1]*3+[9]*7), [], NOW)[0], 'Performeur Régulier')
         self.assertEqual(classer('12345', serie([2]*5+[9]*5), [], NOW)[0], 'Performeur Régulier')
-        self.assertEqual(classer('12345', serie([1]*3+[9]*7, discipline='Monté'), [], NOW)[0],
+        profil, indices = classer('12345', serie([1]*3+[9]*7, discipline='Monté'), [], NOW)
+        self.assertEqual(profil, 'Performeur Régulier')
+        self.assertIn('10 sorties monté', indices)
+        self.assertEqual(classer('12345', serie([1]*2+[9]*3) + serie([1]*2+[9]*3, discipline='Monté'), [], NOW)[0],
                          'Évalué · aucun profil confirmé')
+        impala = serie([1]*9+[2]*2+['Dai'], discipline='Monté') + serie([11])
+        profil, indices = classer('2736637', impala, [], NOW)
+        self.assertEqual(profil, 'Performeur Régulier')
+        self.assertIn('9 victoire(s), 11 podium(s) / 12 sorties monté', indices)
 
     def test_taux_carriere_ne_qualifie_pas_un_gagnant_permanent(self):
         profil, indices = classer('12345', serie([2]*7+[9]*3, discipline='Monté'), [], NOW)
-        self.assertEqual(profil, 'Évalué · aucun profil confirmé')
+        self.assertEqual(profil, 'Performeur Régulier')
         self.assertIn('7/10 podiums', indices)
         self.assertNotIn('Possible Gagnant', indices)
         self.assertEqual(classer('12345', serie([1]*2, discipline='Monté'), [], NOW)[0], 'Données insuffisantes')
         self.assertEqual(classer('12345', serie([2]*13+[9]*7, discipline='Monté'), [], NOW)[0],
-                         'Évalué · aucun profil confirmé')
+                         'Performeur Régulier')
         self.assertEqual(compte_sorties(serie([1, 'NP', 'Dai', '']), '2026-12-21'), (3, 1, 1, 2))
 
     def test_actualisation_ciblee_apres_arrivee(self):
