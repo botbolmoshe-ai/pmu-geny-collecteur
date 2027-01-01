@@ -80719,14 +80719,14 @@
         "url_geny": "https://www.geny.com/cheval/2800192-l-havana-d-elma",
         "course": "1708029"
       },
-      "collecte": "COMPLET",
+      "collecte": "A_REPRENDRE",
       "id": "2800192",
       "preuve_identite": "COURSE_GENY_VERIFIEE",
       "historique_complet_au_utc": "2026-12-16T06:16:46.266343+00:00",
       "derniere_verification_utc": "2026-12-16T06:16:46.266343+00:00",
       "prochaine_verification_utc": "2026-12-17T06:16:46.266343+00:00",
       "nombre_performances": 32,
-      "erreur": "",
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
       "ferrures_manquantes": 0,
       "derniere_performance_date": "2026-11-26",
       "sync_details": {
@@ -80757,12 +80757,17 @@
       "format_structure_geny": false,
       "lecture_incidents_v2": true,
       "dernier_echec_collecte": {
-        "utc": "2026-12-14T20:55:33.112641+00:00",
-        "statut": "COMPLET",
-        "motifs": [],
-        "erreur": "REGRESSION_HISTORIQUE_A_CONTROLER",
+        "utc": "2027-01-01T20:59:44.789589+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:32/33"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
         "identite_verifiee": true,
-        "diagnostic": "resultats/incremental/2800192/1797281732465836787/resultat.json",
+        "nombre_annonce_geny": 33,
+        "nombre_extrait": 32,
+        "diagnostic": "resultats/incremental/2800192/1798837183436729233/resultat.json",
+        "diagnostic_tolerance_ecart": "CAPTURE_COMPLETE_DEJA_DISPONIBLE",
         "course_url_essayee": "https://www.geny.com/course/1700109/partants-pronostics"
       },
       "derniere_course_officielle": "2026-12-16_R1C3",
@@ -310563,13 +310568,13 @@
     }
   },
   "passage_utc": "2027-01-01T20:42:19.330728+00:00",
-  "maj_utc": "2027-01-01T20:59:39.713223+00:00",
+  "maj_utc": "2027-01-01T20:59:44.820645+00:00",
   "bilan": {
     "chevaux_suivis": 7327,
     "tentatives_collecte": 41,
     "captures_validees": 22,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 19,
+    "captures_incompletes_rejetees": 20,
     "collectes_rejetees": 19,
     "synchronisations_en_attente": 35,
     "actualisations_en_attente": 5320
@@ -311570,24 +311575,24 @@
   "sync_kpi_utc": "2027-01-01T20:40:58.709162+00:00",
   "collecte_cycle": {
     "debut_utc": "2027-01-01T20:42:19.330728+00:00",
-    "controle_utc": "2027-01-01T20:59:39.713223+00:00",
+    "controle_utc": "2027-01-01T20:59:44.820645+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 22,
     "premiere_carriere_validee_secondes": 122.86,
-    "captures_incompletes_rejetees": 19,
+    "captures_incompletes_rejetees": 20,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 41,
+    "requetes_http_geny": 42,
     "requetes_geny_par_ressource": {
-      "document": 41
+      "document": 42
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 539.76,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 47.79,
+    "duree_acces_geny_secondes": 49.14,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 76.13,
+    "carrieres_validees_par_heure_cycle": 75.75,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
