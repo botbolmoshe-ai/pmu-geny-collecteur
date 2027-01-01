@@ -1,10 +1,10 @@
 {
   "date": "2027-01-01",
   "course": "R1C4",
-  "calcul_utc": "2026-12-31T18:46:44.499429+00:00",
+  "calcul_utc": "2027-01-01T07:13:57.689705+00:00",
   "depart": "2027-01-01T13:58:00+01:00",
-  "donnees_observees_utc": "2026-12-31T18:46:37.235075+00:00",
-  "avis_observes_utc": "2026-12-31T18:46:37.298449+00:00",
+  "donnees_observees_utc": "2027-01-01T07:13:30.857383+00:00",
+  "avis_observes_utc": "2027-01-01T07:13:52.641482+00:00",
   "modele": "regression_logistique",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -174,19 +174,19 @@
     "confrontations_gagnees_pct": 0,
     "avis_pmu_editorial_top3": 14,
     "avis_pmu_score_texte": 7,
-    "avis_geny_favori": 2,
-    "avis_geny_opposant": 2,
-    "avis_geny_outsider": 2,
-    "avis_geny_delaisse": 2,
-    "avis_geny_aptitude_parcours": 1,
-    "avis_geny_risque_faute": 1,
-    "avis_geny_preparation": 1,
+    "avis_geny_favori": 4,
+    "avis_geny_opposant": 4,
+    "avis_geny_outsider": 4,
+    "avis_geny_delaisse": 4,
+    "avis_geny_aptitude_parcours": 3,
+    "avis_geny_risque_faute": 3,
+    "avis_geny_preparation": 3,
     "zeturf_commentaire_parcours": 0,
     "zeturf_commentaire_faute": 0,
     "zeturf_commentaire_engagement": 0,
-    "zeturf_ecurie_parcours": 0,
-    "zeturf_ecurie_faute": 0,
-    "zeturf_ecurie_engagement": 0,
+    "zeturf_ecurie_parcours": 1,
+    "zeturf_ecurie_faute": 1,
+    "zeturf_ecurie_engagement": 1,
     "carriere_sorties": 14,
     "carriere_victoires": 14,
     "carriere_podiums": 14,
@@ -205,7 +205,7 @@
       }
     },
     "Geny": {
-      "partants_renseignes": 2,
+      "partants_renseignes": 4,
       "observations_apprentissage": {
         "avis_geny_favori": 1332,
         "avis_geny_opposant": 1332,
@@ -217,7 +217,7 @@
       }
     },
     "ZEturf": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 1,
       "observations_apprentissage": {
         "zeturf_commentaire_parcours": 125,
         "zeturf_commentaire_faute": 125,
@@ -390,7 +390,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2813947-le-tresor-kraailo/course/1698190",
       "historique_extrait_utc": "2026-11-13T14:02:49.218042+00:00",
       "intervenants_pmu": {
@@ -482,8 +482,8 @@
         "tandem_c_podiums_pct": 0.4,
         "tandem_c_leader_victoires": 1,
         "tandem_c_leader_podiums": 1,
-        "tandem_c_ecart_age_dernier_podium": 0,
-        "tandem_c_podiums_age_proche_pct": 0.4,
+        "tandem_c_ecart_age_dernier_podium": 1,
+        "tandem_c_podiums_age_proche_pct": 0.5,
         "age_relatif_lot": 0.0
       }
     },
@@ -505,7 +505,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2814349-little-cash",
       "historique_extrait_utc": "2026-12-16T21:39:07.864970+00:00",
       "intervenants_pmu": {
@@ -595,7 +595,7 @@
         "parcours_podiums_pct": 0.0,
         "chrono_record_sec_km": 72.9,
         "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 195,
+        "chrono_record_age_jours": 196,
         "chrono_parcours_recent_sec_km": 72.9,
         "chrono_parcours_recent_nb_sorties": 1,
         "age_relatif_lot": 0.0
@@ -713,8 +713,8 @@
         "tandem_c_podiums_pct": 0.6,
         "tandem_c_leader_victoires": 1,
         "tandem_c_leader_podiums": 1,
-        "tandem_c_ecart_age_dernier_podium": 0,
-        "tandem_c_podiums_age_proche_pct": 0.6,
+        "tandem_c_ecart_age_dernier_podium": 1,
+        "tandem_c_podiums_age_proche_pct": 0.5,
         "tandem_c_forme_sorties_120j": 7,
         "tandem_c_forme_podiums_120j": 0.2857142857142857,
         "age_relatif_lot": 0.0
@@ -956,7 +956,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2801669-l-intouchable",
       "historique_extrait_utc": "2026-12-30T13:18:55.964057+00:00",
       "intervenants_pmu": {
@@ -1268,7 +1268,7 @@
         "tandem_c_podiums_pct": 0.5714285714285714,
         "tandem_c_leader_victoires": 1,
         "tandem_c_leader_podiums": 1,
-        "tandem_c_ecart_age_dernier_podium": 0,
+        "tandem_c_ecart_age_dernier_podium": 1,
         "tandem_c_podiums_age_proche_pct": 0.5,
         "age_relatif_lot": 0.0
       }
@@ -1291,7 +1291,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2802333-little-dragon",
       "historique_extrait_utc": "2026-12-30T12:28:46.463950+00:00",
       "intervenants_pmu": {
@@ -1373,9 +1373,16 @@
         "effectif_partants_releve": 14,
         "rang_gains_lot": 5,
         "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "chrono_record_sec_km": 75.4,
         "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 466,
+        "chrono_record_age_jours": 467,
         "age_relatif_lot": 0.0
       }
     },
@@ -1492,6 +1499,16 @@
         "rang_gains_lot": 4,
         "avis_pmu_editorial_top3": 1,
         "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 1,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
+        "zeturf_ecurie_parcours": 0,
+        "zeturf_ecurie_faute": 0,
+        "zeturf_ecurie_engagement": 0,
         "duo_sorties": 9,
         "duo_victoires_pct": 0.1111111111111111,
         "duo_podiums_pct": 0.3333333333333333,
@@ -1505,8 +1522,8 @@
         "tandem_c_leader_podiums": 1,
         "tandem_c_parcours_sorties": 2,
         "tandem_c_parcours_podiums_pct": 0.0,
-        "tandem_c_ecart_age_dernier_podium": 0,
-        "tandem_c_podiums_age_proche_pct": 0.35714285714285715,
+        "tandem_c_ecart_age_dernier_podium": 1,
+        "tandem_c_podiums_age_proche_pct": 0.3333333333333333,
         "age_relatif_lot": 0.0
       }
     },
@@ -1528,7 +1545,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2786167-latino-pura-vida/course/1698538",
       "historique_extrait_utc": "2026-11-15T13:28:28.642914+00:00",
       "intervenants_pmu": {
@@ -1617,7 +1634,7 @@
         "tandem_c_podiums_pct": 1.0,
         "tandem_c_leader_victoires": 0,
         "tandem_c_leader_podiums": 0,
-        "tandem_c_ecart_age_dernier_podium": 0,
+        "tandem_c_ecart_age_dernier_podium": 1,
         "tandem_c_podiums_age_proche_pct": 1.0,
         "age_relatif_lot": 0.0
       }
@@ -1744,7 +1761,7 @@
       },
       "historique_ok": true,
       "historique_complet": true,
-      "methode_liaison": "NOM_EXACT_UNIQUE",
+      "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2814752-l-amiral-de-lune",
       "historique_extrait_utc": "2026-12-30T13:19:21.320555+00:00",
       "intervenants_pmu": {
@@ -1852,7 +1869,7 @@
       "numero": 11,
       "nom": "LOUVIERS",
       "cheval_id": "2785055",
-      "score_non_calibre": 0.75607
+      "score_non_calibre": 0.7417
     },
     {
       "numero": 6,
@@ -1872,7 +1889,7 @@
       "numero": 11,
       "nom": "LOUVIERS",
       "cheval_id": "2785055",
-      "score_non_calibre": 0.75607
+      "score_non_calibre": 0.7417
     },
     {
       "numero": 6,
@@ -1917,12 +1934,6 @@
       "score_non_calibre": 0.47455
     },
     {
-      "numero": 10,
-      "nom": "LITTLE DRAGON",
-      "cheval_id": "2802333",
-      "score_non_calibre": 0.38139
-    },
-    {
       "numero": 2,
       "nom": "LE TRESOR KRAAILO",
       "cheval_id": "2813947",
@@ -1939,6 +1950,12 @@
       "nom": "LORD SUN DRALIAM",
       "cheval_id": "2798174",
       "score_non_calibre": 0.27007
+    },
+    {
+      "numero": 10,
+      "nom": "LITTLE DRAGON",
+      "cheval_id": "2802333",
+      "score_non_calibre": 0.2681
     },
     {
       "numero": 7,
