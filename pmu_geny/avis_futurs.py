@@ -15,7 +15,7 @@ from .echeances_production import (
     pause_geny_active, profil_preparation_disponible, sauver, selection_predictive,
 )
 from .garde_avis import avant_depart, h2_certifie
-from .liaison_chevaux_v22 import nom_geny_concordant
+from .liaison_chevaux_v22 import nom_geny_concordant, nom_normalise, separer_pays_pmu
 from .rapprochement_v20_6 import norm
 from .repertoires_geny import hippodrome_geny
 
@@ -302,6 +302,25 @@ def ordre_individuel_equilibre(candidats, effectifs, lus, connus):
             del groupes[engagement]
 
 
+def nom_avis_geny(nom, fiche, partants, liens):
+    """Correspondance locale à une course et à un numéro déjà attestés.
+
+    Le répertoire Geny omet parfois le pays. N'autoriser un suffixe PMU
+    reconnu que si sa base est unique des deux côtés et sans pays en conflit.
+    La fiche structurée devra ensuite confirmer l'identifiant et la course.
+    """
+    if nom_geny_concordant(nom, fiche):
+        return True
+    base, pays = separer_pays_pmu(nom)
+    cible = nom_normalise(base)
+    return bool(pays and cible and not fiche.get('nationalite_geny')
+                and cible == nom_normalise(fiche.get('nom'))
+                and sum(nom_normalise(separer_pays_pmu(p.get('nom'))[0]) == cible
+                        for p in partants.values()) == 1
+                and sum(nom_normalise(separer_pays_pmu(f.get('nom'))[0]) == cible
+                        for f in liens.values()) == 1)
+
+
 def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, individuel_only=False):
     # Une seule lecture du répertoire, puis au plus QUOTA_GENY fiches avant départ.
     path = cache / ETAT
@@ -407,7 +426,7 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
             effectifs[engagement] = sum(p.get('statut_np') == 'PARTANT' for p in partants.values())
         for numero, p in partants.items():
             fiche = liens.get(numero)
-            if not fiche or p.get('statut_np') != 'PARTANT' or not nom_geny_concordant(p['nom'], fiche):
+            if not fiche or p.get('statut_np') != 'PARTANT' or not nom_avis_geny(p['nom'], fiche, partants, liens):
                 ecarts['non_partant' if p.get('statut_np') != 'PARTANT' else
                        'lien_absent' if not fiche else 'nom_divergent'] += 1
                 continue
@@ -541,9 +560,20 @@ def geny(cache, courses, clock, fetch=geny_public.charger, sleep=time.sleep, *, 
             return
         if not eligible(c, fin):
             continue
-        valeurs, structure = avis_geny.extraire_engagement(
-            html, identifiant=fiche['id'], course_id=fiche['course'], jour=jour,
-            code=c['code'], hippodrome=c['hippodrome'], numero=numero, nom=p['nom'])
+        nom_source = fiche['nom']
+        suffixe = nom_normalise(nom_source) != nom_normalise(p['nom'])
+        if suffixe:
+            # Un cartouche seul ne suffit pas pour une identité avec suffixe.
+            _, pays = separer_pays_pmu(p['nom'])
+            valeurs = avis_geny.extraire_fiche_structuree(
+                html, identifiant=fiche['id'], course_id=fiche['course'], jour=jour,
+                hippodrome=c['hippodrome'], numero=numero, nom=nom_source,
+                pays_attendu=pays)
+            structure = valeurs is not None
+        else:
+            valeurs, structure = avis_geny.extraire_engagement(
+                html, identifiant=fiche['id'], course_id=fiche['course'], jour=jour,
+                code=c['code'], hippodrome=c['hippodrome'], numero=numero, nom=p['nom'])
         ajoute = False
         if valeurs is not None:
             ajoute = avis_geny.enregistrer(cache, engagement, numero, p, valeurs, url, fin, structure=structure)

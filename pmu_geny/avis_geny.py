@@ -147,7 +147,7 @@ def decoder_pronostic(pronostic, participation_id):
     return avis
 
 
-def extraire_fiche_structuree(html, *, identifiant, course_id, jour, hippodrome, numero, nom):
+def extraire_fiche_structuree(html, *, identifiant, course_id, jour, hippodrome, numero, nom, pays_attendu=None):
     if not course_id:
         return None
     candidats = []
@@ -160,6 +160,8 @@ def extraire_fiche_structuree(html, *, identifiant, course_id, jour, hippodrome,
                 or hippodrome_geny((reunion.get('hippodrome') or {}).get('nom')) != hippodrome_geny(hippodrome)
                 or str(part.get('numero')) != numero or str(cheval.get('id')) != str(identifiant)
                 or nom_normalise(cheval.get('nom')) != nom_normalise(nom)
+                or (pays_attendu and cheval.get('nationaliteIso')
+                    and cheval['nationaliteIso'] != pays_attendu)
                 or part.get('etatParticipation') != 'PARTANT' or not part.get('id')):
             continue
         candidats.append(decoder_pronostic(donnees.get('pronostic'), part['id']))
