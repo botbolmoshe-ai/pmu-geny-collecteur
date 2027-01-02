@@ -3,8 +3,8 @@
   "course": "R1C7",
   "depart": "2027-01-04T17:25:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2027-01-02T14:18:02.017027+00:00",
-  "avis_observes_utc": "2027-01-02T14:18:02.370742+00:00",
+  "donnees_observees_utc": "2027-01-02T16:32:59.004638+00:00",
+  "avis_observes_utc": "2027-01-02T16:32:59.194052+00:00",
   "version_moteur": "direct-v35-engagement-gains",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -189,7 +189,9 @@
       "score_direct": 2.4163,
       "score_direct_sans_avis": 2.4163,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -217,13 +219,17 @@
     {
       "numero": 14,
       "nom": "MERIBEL",
-      "score_direct": 2.3239,
+      "score_direct": 2.3739,
       "score_direct_sans_avis": 2.3239,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 8675.0,
@@ -266,12 +272,63 @@
       }
     },
     {
+      "numero": 18,
+      "nom": "MI FA SOL",
+      "score_direct": 1.96,
+      "score_direct_sans_avis": 1.8337,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {
+          "engagement": {
+            "favorable": [
+              "PMU"
+            ],
+            "defavorable": []
+          }
+        },
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.1
+      },
+      "engagement_gains": {
+        "marge_plafond_gains_eur": 3505.0,
+        "marge_plafond_gains_relative": 0.04123529411764706,
+        "effectif_partants_releve": 18,
+        "rang_gains_lot": 1,
+        "bonus_direct": 0.0263
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 1.6684,
+      "forme_geny_direct": 1.9045,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 12,
+      "distance_proche": 8,
+      "comparabilite_moyenne": 0.5026,
+      "ferrures_historiques_comparees": 11,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2839286",
+      "record_parcours": {
+        "chrono_record_sec_km": 73.4,
+        "chrono_record_nb_sorties": 6,
+        "chrono_record_age_jours": 78,
+        "chrono_parcours_recent_sec_km": 73.5,
+        "chrono_parcours_recent_nb_sorties": 4
+      }
+    },
+    {
       "numero": 12,
       "nom": "MELODICA BELLA",
       "score_direct": 1.9359,
       "score_direct_sans_avis": 1.9359,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -319,44 +376,6 @@
         "sorties_parcours": 1,
         "podiums_parcours": 0,
         "capture_historique_utc": "2026-12-05T00:58:38.371518+00:00"
-      }
-    },
-    {
-      "numero": 18,
-      "nom": "MI FA SOL",
-      "score_direct": 1.86,
-      "score_direct_sans_avis": 1.8337,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "engagement_gains": {
-        "marge_plafond_gains_eur": 3505.0,
-        "marge_plafond_gains_relative": 0.04123529411764706,
-        "effectif_partants_releve": 18,
-        "rang_gains_lot": 1,
-        "bonus_direct": 0.0263
-      },
-      "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 1.6684,
-      "forme_geny_direct": 1.9045,
-      "poids_geny_direct": 0.7,
-      "qualite_score": "CONTEXTE_DOCUMENTE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 12,
-      "distance_proche": 8,
-      "comparabilite_moyenne": 0.5026,
-      "ferrures_historiques_comparees": 11,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2839286",
-      "record_parcours": {
-        "chrono_record_sec_km": 73.4,
-        "chrono_record_nb_sorties": 6,
-        "chrono_record_age_jours": 78,
-        "chrono_parcours_recent_sec_km": 73.5,
-        "chrono_parcours_recent_nb_sorties": 4
       }
     },
     {
@@ -559,13 +578,17 @@
     {
       "numero": 5,
       "nom": "MISS DISCO",
-      "score_direct": 1.2506,
+      "score_direct": 1.3006,
       "score_direct_sans_avis": 1.2506,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 14990.0,
@@ -631,7 +654,9 @@
       "score_direct": 1.16,
       "score_direct_sans_avis": 1.16,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -693,7 +718,9 @@
       "score_direct": 0.9403,
       "score_direct_sans_avis": 0.9403,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -890,7 +917,7 @@
       "gains_carriere_euros": 51010.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 16,
       "sorties_observees": 16,
       "fenetre_crack_jours": 1095,
@@ -906,7 +933,7 @@
       "historique_extrait_utc": "2026-12-17T13:42:43.607153+00:00",
       "source_historique": "https://www.geny.com/cheval/2842102-melope-du-goutier",
       "identifiant_historique": "2842102",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "2": {
       "nom": "MARIE DI LEONE",
@@ -920,7 +947,7 @@
       "gains_carriere_euros": 68390.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 19,
       "sorties_observees": 19,
       "fenetre_crack_jours": 1095,
@@ -936,7 +963,7 @@
       "historique_extrait_utc": "2026-12-02T22:29:13.063908+00:00",
       "source_historique": "https://www.geny.com/cheval/2846201-marie-di-leone",
       "identifiant_historique": "2846201",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "3": {
       "nom": "MIDDLE EARTH",
@@ -950,7 +977,7 @@
       "gains_carriere_euros": 69480.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -966,7 +993,7 @@
       "historique_extrait_utc": "2027-01-02T05:19:17.429228+00:00",
       "source_historique": "https://www.geny.com/cheval/2846202-middle-earth",
       "identifiant_historique": "2846202",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "4": {
       "nom": "MOONLIGHT STAR",
@@ -980,7 +1007,7 @@
       "gains_carriere_euros": 69860.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 17,
       "sorties_observees": 17,
       "fenetre_crack_jours": 1095,
@@ -996,7 +1023,7 @@
       "historique_extrait_utc": "2026-12-05T00:57:00.251354+00:00",
       "source_historique": "https://www.geny.com/cheval/2849276-moonlight-star",
       "identifiant_historique": "2849276",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "5": {
       "nom": "MISS DISCO",
@@ -1010,7 +1037,7 @@
       "gains_carriere_euros": 70010.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 17,
       "sorties_observees": 17,
       "fenetre_crack_jours": 1095,
@@ -1026,7 +1053,7 @@
       "historique_extrait_utc": "2026-12-14T21:04:04.543061+00:00",
       "source_historique": "https://www.geny.com/cheval/2832894-miss-disco",
       "identifiant_historique": "2832894",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "6": {
       "nom": "MOUNTAIN",
@@ -1040,7 +1067,7 @@
       "gains_carriere_euros": 70335.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 24,
       "sorties_observees": 24,
       "fenetre_crack_jours": 1095,
@@ -1056,7 +1083,7 @@
       "historique_extrait_utc": "2026-12-16T06:20:06.486110+00:00",
       "source_historique": "https://www.geny.com/cheval/2818052-mountain",
       "identifiant_historique": "2818052",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "7": {
       "nom": "MORNING PRAYER",
@@ -1070,7 +1097,7 @@
       "gains_carriere_euros": 72265.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 19,
       "sorties_observees": 19,
       "fenetre_crack_jours": 1095,
@@ -1086,7 +1113,7 @@
       "historique_extrait_utc": "2026-12-03T23:48:55.268826+00:00",
       "source_historique": "https://www.geny.com/cheval/2849457-morning-prayer",
       "identifiant_historique": "2849457",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "8": {
       "nom": "MEGAFLECHE",
@@ -1100,7 +1127,7 @@
       "gains_carriere_euros": 72330.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 13,
       "sorties_observees": 13,
       "fenetre_crack_jours": 1095,
@@ -1116,7 +1143,7 @@
       "historique_extrait_utc": "2026-12-16T06:22:28.428525+00:00",
       "source_historique": "https://www.geny.com/cheval/2846218-megafleche",
       "identifiant_historique": "2846218",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "9": {
       "nom": "MORNING NEWS",
@@ -1130,7 +1157,7 @@
       "gains_carriere_euros": 72390.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 19,
       "sorties_observees": 19,
       "fenetre_crack_jours": 1095,
@@ -1146,7 +1173,7 @@
       "historique_extrait_utc": "2026-12-03T06:23:12.165315+00:00",
       "source_historique": "https://www.geny.com/cheval/2814728-morning-news",
       "identifiant_historique": "2814728",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "10": {
       "nom": "MIGRAINE DE CONNEE",
@@ -1160,7 +1187,7 @@
       "gains_carriere_euros": 74120.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 16,
       "sorties_observees": 16,
       "fenetre_crack_jours": 1095,
@@ -1176,7 +1203,7 @@
       "historique_extrait_utc": "2026-11-28T21:45:39.249860+00:00",
       "source_historique": "https://www.geny.com/cheval/2862333-migraine-de-connee",
       "identifiant_historique": "2862333",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "11": {
       "nom": "MAYA DE MAHEY",
@@ -1190,7 +1217,7 @@
       "gains_carriere_euros": 74570.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 19,
       "sorties_observees": 19,
       "fenetre_crack_jours": 1095,
@@ -1206,7 +1233,7 @@
       "historique_extrait_utc": "2026-11-20T10:50:29.375046+00:00",
       "source_historique": "https://www.geny.com/cheval/2833059-maya-de-mahey/course/1699161",
       "identifiant_historique": "2833059",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "12": {
       "nom": "MELODICA BELLA",
@@ -1220,7 +1247,7 @@
       "gains_carriere_euros": 74655.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 13,
       "sorties_observees": 13,
       "fenetre_crack_jours": 1095,
@@ -1236,7 +1263,7 @@
       "historique_extrait_utc": "2026-12-05T00:58:38.371518+00:00",
       "source_historique": "https://www.geny.com/cheval/2858661-melodica-bella",
       "identifiant_historique": "2858661",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "13": {
       "nom": "MANOLA DE MUZE",
@@ -1250,7 +1277,7 @@
       "gains_carriere_euros": 74850.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 19,
       "sorties_observees": 19,
       "fenetre_crack_jours": 1095,
@@ -1266,7 +1293,7 @@
       "historique_extrait_utc": "2026-12-03T06:24:36.579817+00:00",
       "source_historique": "https://www.geny.com/cheval/2844532-manola-de-muze",
       "identifiant_historique": "2844532",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "14": {
       "nom": "MERIBEL",
@@ -1280,7 +1307,7 @@
       "gains_carriere_euros": 76325.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 14,
       "sorties_observees": 14,
       "fenetre_crack_jours": 1095,
@@ -1296,7 +1323,7 @@
       "historique_extrait_utc": "2026-11-28T21:24:38.820773+00:00",
       "source_historique": "https://www.geny.com/cheval/2838457-meribel",
       "identifiant_historique": "2838457",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "15": {
       "nom": "MARILYN MONROE",
@@ -1310,7 +1337,7 @@
       "gains_carriere_euros": 78105.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 25,
       "sorties_observees": 25,
       "fenetre_crack_jours": 1095,
@@ -1326,7 +1353,7 @@
       "historique_extrait_utc": "2026-12-14T21:03:15.891242+00:00",
       "source_historique": "https://www.geny.com/cheval/2826111-marilyn-monroe",
       "identifiant_historique": "2826111",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "16": {
       "nom": "MIA DE SIMM",
@@ -1340,7 +1367,7 @@
       "gains_carriere_euros": 78800.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 29,
       "sorties_observees": 29,
       "fenetre_crack_jours": 1095,
@@ -1356,7 +1383,7 @@
       "historique_extrait_utc": "2026-12-16T06:21:03.287116+00:00",
       "source_historique": "https://www.geny.com/cheval/2830185-mia-de-simm",
       "identifiant_historique": "2830185",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "17": {
       "nom": "METALLICA SMART",
@@ -1370,7 +1397,7 @@
       "gains_carriere_euros": 81055.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 15,
       "sorties_observees": 15,
       "fenetre_crack_jours": 1095,
@@ -1386,7 +1413,7 @@
       "historique_extrait_utc": "2026-12-07T11:18:32.231161+00:00",
       "source_historique": "https://www.geny.com/cheval/2847249-metallica-smart",
       "identifiant_historique": "2847249",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     },
     "18": {
       "nom": "MI FA SOL",
@@ -1400,7 +1427,7 @@
       "gains_carriere_euros": 81495.0,
       "age_ans": 5,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:18:02.017027+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:59.004638+00:00",
       "sorties_verifiees": 17,
       "sorties_observees": 17,
       "fenetre_crack_jours": 1095,
@@ -1416,7 +1443,7 @@
       "historique_extrait_utc": "2026-12-14T21:04:28.771350+00:00",
       "source_historique": "https://www.geny.com/cheval/2839286-mi-fa-sol",
       "identifiant_historique": "2839286",
-      "calcul_utc": "2027-01-02T14:18:03.724601+00:00"
+      "calcul_utc": "2027-01-02T16:33:00.575092+00:00"
     }
   },
   "candidat_geny": {
@@ -1450,7 +1477,7 @@
   },
   "couverture_sources": {
     "avis_direct": {
-      "PMU": 0,
+      "PMU": 7,
       "Geny": 0,
       "ZEturf": 0
     },
@@ -1460,6 +1487,6 @@
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2027-01-02T14:18:03.724601+00:00",
+  "calcul_utc": "2027-01-02T16:33:00.575092+00:00",
   "premier_calcul_utc": "2027-01-01T05:05:27.838395+00:00"
 }

@@ -3,8 +3,8 @@
   "course": "R1C1",
   "depart": "2027-01-04T13:55:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2027-01-02T14:17:27.960708+00:00",
-  "avis_observes_utc": "2027-01-02T14:17:28.459413+00:00",
+  "donnees_observees_utc": "2027-01-02T16:32:25.489359+00:00",
+  "avis_observes_utc": "2027-01-02T16:32:25.674585+00:00",
   "version_moteur": "direct-v35-engagement-gains",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -18,6 +18,7 @@
       "score_direct_sans_avis": 2.7279,
       "avis_direct": {
         "sources": [
+          "PMU",
           "Geny"
         ],
         "signaux": {},
@@ -50,7 +51,9 @@
       "score_direct": 2.6722,
       "score_direct_sans_avis": 2.591,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -99,53 +102,26 @@
       }
     },
     {
-      "numero": 11,
-      "nom": "KISS ME",
-      "score_direct": 2.525,
-      "score_direct_sans_avis": 2.4847,
-      "avis_direct": {
-        "sources": [
-          "Geny"
-        ],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "engagement_gains": {
-        "marge_plafond_gains_eur": 5815.0,
-        "marge_plafond_gains_relative": 0.03657232704402516,
-        "effectif_partants_releve": 16,
-        "rang_gains_lot": 6,
-        "bonus_direct": 0.0403
-      },
-      "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 3.3211,
-      "forme_geny_direct": 2.1262,
-      "poids_geny_direct": 0.7,
-      "qualite_score": "CONTEXTE_DOCUMENTE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 16,
-      "distance_proche": 12,
-      "comparabilite_moyenne": 0.5231,
-      "ferrures_historiques_comparees": 16,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2742414",
-      "record_parcours": {
-        "chrono_record_sec_km": 74.6,
-        "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 759
-      }
-    },
-    {
       "numero": 16,
       "nom": "ELEONORA GRIF",
-      "score_direct": 2.4918,
+      "score_direct": 2.5918,
       "score_direct_sans_avis": 2.3637,
       "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {
+          "engagement": {
+            "favorable": [
+              "PMU"
+            ],
+            "defavorable": []
+          }
+        },
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.1
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 1162.0,
@@ -198,15 +174,58 @@
       }
     },
     {
-      "numero": 15,
-      "nom": "COSMEA",
-      "score_direct": 2.0788,
-      "score_direct_sans_avis": 1.9522,
+      "numero": 11,
+      "nom": "KISS ME",
+      "score_direct": 2.525,
+      "score_direct_sans_avis": 2.4847,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU",
+          "Geny"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
+      },
+      "engagement_gains": {
+        "marge_plafond_gains_eur": 5815.0,
+        "marge_plafond_gains_relative": 0.03657232704402516,
+        "effectif_partants_releve": 16,
+        "rang_gains_lot": 6,
+        "bonus_direct": 0.0403
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 3.3211,
+      "forme_geny_direct": 2.1262,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 16,
+      "distance_proche": 12,
+      "comparabilite_moyenne": 0.5231,
+      "ferrures_historiques_comparees": 16,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2742414",
+      "record_parcours": {
+        "chrono_record_sec_km": 74.6,
+        "chrono_record_nb_sorties": 1,
+        "chrono_record_age_jours": 759
+      }
+    },
+    {
+      "numero": 15,
+      "nom": "COSMEA",
+      "score_direct": 2.1288,
+      "score_direct_sans_avis": 1.9522,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {},
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 1238.0,
@@ -231,13 +250,17 @@
     {
       "numero": 14,
       "nom": "KELMEC",
-      "score_direct": 2.014,
+      "score_direct": 2.064,
       "score_direct_sans_avis": 1.8953,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 1660.0,
@@ -289,6 +312,7 @@
       "score_direct_sans_avis": 1.7987,
       "avis_direct": {
         "sources": [
+          "PMU",
           "Geny"
         ],
         "signaux": {},
@@ -321,7 +345,9 @@
       "score_direct": 1.6386,
       "score_direct_sans_avis": 1.6011,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -375,7 +401,9 @@
       "score_direct": 1.4848,
       "score_direct_sans_avis": 1.4848,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -414,6 +442,7 @@
       "score_direct_sans_avis": 1.4688,
       "avis_direct": {
         "sources": [
+          "PMU",
           "Geny"
         ],
         "signaux": {},
@@ -446,7 +475,9 @@
       "score_direct": 1.4671,
       "score_direct_sans_avis": 1.4671,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -502,7 +533,9 @@
       "score_direct": 1.438,
       "score_direct_sans_avis": 1.4161,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -552,7 +585,9 @@
       "score_direct": 1.3826,
       "score_direct_sans_avis": 1.3826,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -583,7 +618,9 @@
       "score_direct": 0.9834,
       "score_direct_sans_avis": 0.9385,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -619,7 +656,9 @@
       "score_direct": 0.9704,
       "score_direct_sans_avis": 0.9704,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -650,7 +689,9 @@
       "score_direct": 0.5437,
       "score_direct_sans_avis": 0.5437,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -684,6 +725,7 @@
       "score_direct_sans_avis": 2.7279,
       "avis_direct": {
         "sources": [
+          "PMU",
           "Geny"
         ],
         "signaux": {},
@@ -716,7 +758,9 @@
       "score_direct": 2.6722,
       "score_direct_sans_avis": 2.591,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -765,41 +809,75 @@
       }
     },
     {
-      "numero": 11,
-      "nom": "KISS ME",
-      "score_direct": 2.525,
-      "score_direct_sans_avis": 2.4847,
+      "numero": 16,
+      "nom": "ELEONORA GRIF",
+      "score_direct": 2.5918,
+      "score_direct_sans_avis": 2.3637,
       "avis_direct": {
         "sources": [
-          "Geny"
+          "PMU"
         ],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "signaux": {
+          "engagement": {
+            "favorable": [
+              "PMU"
+            ],
+            "defavorable": []
+          }
+        },
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.1
       },
       "engagement_gains": {
-        "marge_plafond_gains_eur": 5815.0,
-        "marge_plafond_gains_relative": 0.03657232704402516,
+        "marge_plafond_gains_eur": 1162.0,
+        "marge_plafond_gains_relative": 0.007308176100628931,
         "effectif_partants_releve": 16,
-        "rang_gains_lot": 6,
-        "bonus_direct": 0.0403
+        "rang_gains_lot": 1,
+        "bonus_direct": 0.1281
       },
       "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 3.3211,
-      "forme_geny_direct": 2.1262,
+      "forme_pmu_direct": 2.5105,
+      "forme_geny_direct": 2.3008,
       "poids_geny_direct": 0.7,
       "qualite_score": "CONTEXTE_DOCUMENTE",
       "musique_exploitable": 5,
-      "historique_exploitable": 16,
-      "distance_proche": 12,
-      "comparabilite_moyenne": 0.5231,
-      "ferrures_historiques_comparees": 16,
+      "historique_exploitable": 8,
+      "distance_proche": 5,
+      "comparabilite_moyenne": 0.5105,
+      "ferrures_historiques_comparees": 7,
       "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2742414",
+      "identifiant_historique": "2743186",
+      "tandem_carriere": {
+        "variables": {
+          "tandem_c_sorties": 2,
+          "tandem_c_victoires_pct": 0.0,
+          "tandem_c_podiums_pct": 0.5,
+          "tandem_c_leader_victoires": 0,
+          "tandem_c_leader_podiums": 0,
+          "tandem_c_ecart_age_dernier_podium": 1,
+          "tandem_c_podiums_age_proche_pct": 0.5,
+          "tandem_c_forme_sorties_120j": 5,
+          "tandem_c_forme_podiums_120j": 0.8
+        },
+        "bonus_direct": 0.0,
+        "bonus_direct_age_forme": 0.0,
+        "age_dernier_podium_tandem": 6,
+        "jours_depuis_derniere_sortie_documentee": 9,
+        "sorties": 2,
+        "victoires": 0,
+        "podiums": 1,
+        "sorties_parcours": 0,
+        "podiums_parcours": 0,
+        "capture_historique_utc": "2026-12-22T17:40:31.236243+00:00"
+      },
       "record_parcours": {
-        "chrono_record_sec_km": 74.6,
-        "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 759
+        "chrono_record_sec_km": 72.8,
+        "chrono_record_nb_sorties": 2,
+        "chrono_record_age_jours": 23,
+        "chrono_parcours_recent_sec_km": 72.8,
+        "chrono_parcours_recent_nb_sorties": 1
       }
     }
   ],
@@ -818,7 +896,7 @@
       "gains_carriere_euros": 75755.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 40,
       "sorties_observees": 40,
       "fenetre_crack_jours": 1095,
@@ -834,7 +912,7 @@
       "historique_extrait_utc": "2027-01-01T22:43:34.551002+00:00",
       "source_historique": "https://www.geny.com/cheval/2766674-light-in",
       "identifiant_historique": "2766674",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "2": {
       "nom": "NICKEL OCCAGNES",
@@ -848,7 +926,7 @@
       "gains_carriere_euros": 100533.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 28,
       "sorties_observees": 28,
       "fenetre_crack_jours": 1095,
@@ -864,7 +942,7 @@
       "historique_extrait_utc": "2027-01-02T05:13:21.387322+00:00",
       "source_historique": "https://www.geny.com/cheval/2787127-nickel-occagnes",
       "identifiant_historique": "2787127",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "3": {
       "nom": "EK DEL RONCO",
@@ -878,7 +956,7 @@
       "gains_carriere_euros": 103636.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 28,
       "sorties_observees": 28,
       "fenetre_crack_jours": 1095,
@@ -894,7 +972,7 @@
       "historique_extrait_utc": "2026-12-06T18:51:43.883835+00:00",
       "source_historique": "https://www.geny.com/cheval/2742598-ek-del-ronco",
       "identifiant_historique": "2742598",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "4": {
       "nom": "JUBII VANG",
@@ -908,7 +986,7 @@
       "gains_carriere_euros": 131114.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 43,
       "sorties_observees": 43,
       "fenetre_crack_jours": 1095,
@@ -924,7 +1002,7 @@
       "historique_extrait_utc": "2026-12-06T18:55:54.871405+00:00",
       "source_historique": "https://www.geny.com/cheval/2769676-jubii-vang",
       "identifiant_historique": "2769676",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "5": {
       "nom": "NELSON DAYTONA",
@@ -938,7 +1016,7 @@
       "gains_carriere_euros": 146227.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 27,
       "sorties_observees": 27,
       "fenetre_crack_jours": 1095,
@@ -954,7 +1032,7 @@
       "historique_extrait_utc": "2027-01-02T05:12:16.916201+00:00",
       "source_historique": "https://www.geny.com/cheval/2775129-nelson-daytona",
       "identifiant_historique": "2775129",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "6": {
       "nom": "KING GEORGES",
@@ -968,7 +1046,7 @@
       "gains_carriere_euros": 146775.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 28,
       "sorties_observees": 28,
       "fenetre_crack_jours": 1095,
@@ -984,7 +1062,7 @@
       "historique_extrait_utc": "2026-12-05T01:15:50.618863+00:00",
       "source_historique": "https://www.geny.com/cheval/2778453-king-georges",
       "identifiant_historique": "2778453",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "7": {
       "nom": "KASSIOPEIA",
@@ -998,7 +1076,7 @@
       "gains_carriere_euros": 149090.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 33,
       "sorties_observees": 33,
       "fenetre_crack_jours": 1095,
@@ -1014,7 +1092,7 @@
       "historique_extrait_utc": "2026-12-20T15:45:49.981594+00:00",
       "source_historique": "https://www.geny.com/cheval/2788426-kassiopeia",
       "identifiant_historique": "2788426",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "8": {
       "nom": "PURE STEEL",
@@ -1028,7 +1106,7 @@
       "gains_carriere_euros": 149376.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 32,
       "sorties_observees": 32,
       "fenetre_crack_jours": 1095,
@@ -1044,7 +1122,7 @@
       "historique_extrait_utc": "2026-12-08T07:41:08.585399+00:00",
       "source_historique": "https://www.geny.com/cheval/2744600-pure-steel",
       "identifiant_historique": "2744600",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "9": {
       "nom": "KOQUERY DU BUISSON",
@@ -1058,7 +1136,7 @@
       "gains_carriere_euros": 152210.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 36,
       "sorties_observees": 36,
       "fenetre_crack_jours": 1095,
@@ -1074,7 +1152,7 @@
       "historique_extrait_utc": "2026-11-20T08:52:23.647924+00:00",
       "source_historique": "https://www.geny.com/cheval/2781317-koquery-du-buisson/course/1699164",
       "identifiant_historique": "2781317",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "10": {
       "nom": "KANSAS QUESNOT",
@@ -1088,7 +1166,7 @@
       "gains_carriere_euros": 153040.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 28,
       "sorties_observees": 28,
       "fenetre_crack_jours": 1095,
@@ -1104,7 +1182,7 @@
       "historique_extrait_utc": "2026-11-29T15:46:07.824333+00:00",
       "source_historique": "https://www.geny.com/cheval/2768312-kansas-quesnot",
       "identifiant_historique": "2768312",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "11": {
       "nom": "KISS ME",
@@ -1118,7 +1196,7 @@
       "gains_carriere_euros": 153185.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 38,
       "sorties_observees": 38,
       "fenetre_crack_jours": 1095,
@@ -1134,7 +1212,7 @@
       "historique_extrait_utc": "2027-01-01T22:42:29.674693+00:00",
       "source_historique": "https://www.geny.com/cheval/2742414-kiss-me",
       "identifiant_historique": "2742414",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "12": {
       "nom": "KOSY D'ERONVILLE",
@@ -1148,7 +1226,7 @@
       "gains_carriere_euros": 153430.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 33,
       "sorties_observees": 33,
       "fenetre_crack_jours": 1095,
@@ -1164,7 +1242,7 @@
       "historique_extrait_utc": "2026-12-12T21:52:56.586561+00:00",
       "source_historique": "https://www.geny.com/cheval/2763993-kosy-d-eronville",
       "identifiant_historique": "2763993",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "13": {
       "nom": "KALINE DE COSSE",
@@ -1178,7 +1256,7 @@
       "gains_carriere_euros": 155355.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 33,
       "sorties_observees": 33,
       "fenetre_crack_jours": 1095,
@@ -1194,7 +1272,7 @@
       "historique_extrait_utc": "2026-12-03T17:39:40.388469+00:00",
       "source_historique": "https://www.geny.com/cheval/2773965-kaline-de-cosse",
       "identifiant_historique": "2773965",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "14": {
       "nom": "KELMEC",
@@ -1208,7 +1286,7 @@
       "gains_carriere_euros": 157340.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 19,
       "sorties_observees": 19,
       "fenetre_crack_jours": 1095,
@@ -1224,7 +1302,7 @@
       "historique_extrait_utc": "2026-12-05T01:13:19.136303+00:00",
       "source_historique": "https://www.geny.com/cheval/2768380-kelmec",
       "identifiant_historique": "2768380",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "15": {
       "nom": "COSMEA",
@@ -1238,7 +1316,7 @@
       "gains_carriere_euros": 157762.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 24,
       "sorties_observees": 24,
       "fenetre_crack_jours": 1095,
@@ -1254,7 +1332,7 @@
       "historique_extrait_utc": "2026-12-08T07:43:05.337585+00:00",
       "source_historique": "https://www.geny.com/cheval/2766963-cosmea",
       "identifiant_historique": "2766963",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     },
     "16": {
       "nom": "ELEONORA GRIF",
@@ -1268,7 +1346,7 @@
       "gains_carriere_euros": 157838.0,
       "age_ans": 7,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:27.960708+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:25.489359+00:00",
       "sorties_verifiees": 28,
       "sorties_observees": 28,
       "fenetre_crack_jours": 1095,
@@ -1284,7 +1362,7 @@
       "historique_extrait_utc": "2026-12-22T17:40:31.236243+00:00",
       "source_historique": "https://www.geny.com/cheval/2743186-eleonora-grif",
       "identifiant_historique": "2743186",
-      "calcul_utc": "2027-01-02T14:17:29.836876+00:00"
+      "calcul_utc": "2027-01-02T16:32:27.070878+00:00"
     }
   },
   "candidat_geny": {
@@ -1300,7 +1378,7 @@
     "top3": [
       2,
       13,
-      11
+      16
     ],
     "partants_documentes": 6,
     "bonus_max": 0.15,
@@ -1310,7 +1388,7 @@
     "top3": [
       2,
       13,
-      11
+      16
     ],
     "partants_documentes": 6,
     "bonus_max": 0.15,
@@ -1318,7 +1396,7 @@
   },
   "couverture_sources": {
     "avis_direct": {
-      "PMU": 0,
+      "PMU": 16,
       "Geny": 4,
       "ZEturf": 0
     },
@@ -1328,6 +1406,6 @@
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2027-01-02T14:17:29.836876+00:00",
+  "calcul_utc": "2027-01-02T16:32:27.070878+00:00",
   "premier_calcul_utc": "2027-01-01T05:04:35.161262+00:00"
 }

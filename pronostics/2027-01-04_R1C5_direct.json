@@ -3,8 +3,8 @@
   "course": "R1C5",
   "depart": "2027-01-04T16:15:00+01:00",
   "mode": "DIRECT",
-  "donnees_observees_utc": "2027-01-02T14:17:50.786398+00:00",
-  "avis_observes_utc": "2027-01-02T14:17:50.999958+00:00",
+  "donnees_observees_utc": "2027-01-02T16:32:47.610506+00:00",
+  "avis_observes_utc": "2027-01-02T16:32:47.791800+00:00",
   "version_moteur": "direct-v35-engagement-gains",
   "non_partants_confirmes": [],
   "statut": "COMPLET",
@@ -14,13 +14,17 @@
     {
       "numero": 12,
       "nom": "NEW DOLLAR",
-      "score_direct": 3.1654,
+      "score_direct": 3.2154,
       "score_direct_sans_avis": 3.1654,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 2800.0,
@@ -111,7 +115,9 @@
       "score_direct": 2.3071,
       "score_direct_sans_avis": 2.3071,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -160,53 +166,19 @@
       }
     },
     {
-      "numero": 2,
-      "nom": "NARKOS DU PAIN",
-      "score_direct": 2.253,
-      "score_direct_sans_avis": 2.253,
-      "avis_direct": {
-        "sources": [],
-        "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
-      },
-      "engagement_gains": {
-        "marge_plafond_gains_eur": 7670.0,
-        "marge_plafond_gains_relative": 0.15653061224489795,
-        "effectif_partants_releve": 15,
-        "rang_gains_lot": 14,
-        "bonus_direct": 0.0
-      },
-      "source_forme": "PMU+GENY_CONTEXTUEL",
-      "forme_pmu_direct": 2.1526,
-      "forme_geny_direct": 2.2961,
-      "poids_geny_direct": 0.7,
-      "qualite_score": "CONTEXTE_DOCUMENTE",
-      "musique_exploitable": 5,
-      "historique_exploitable": 9,
-      "distance_proche": 9,
-      "comparabilite_moyenne": 0.4606,
-      "ferrures_historiques_comparees": 9,
-      "source_ferrure_courante": "PMU",
-      "identifiant_historique": "2881496",
-      "record_parcours": {
-        "chrono_record_sec_km": 74.0,
-        "chrono_record_nb_sorties": 2,
-        "chrono_record_age_jours": 104,
-        "chrono_parcours_recent_sec_km": 74.75,
-        "chrono_parcours_recent_nb_sorties": 2
-      }
-    },
-    {
       "numero": 5,
       "nom": "NICO DU CAIEU",
-      "score_direct": 2.241,
+      "score_direct": 2.291,
       "score_direct_sans_avis": 2.241,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 5930.0,
@@ -250,15 +222,62 @@
       }
     },
     {
-      "numero": 15,
-      "nom": "NUMBER WAY",
-      "score_direct": 2.0849,
-      "score_direct_sans_avis": 1.938,
+      "numero": 2,
+      "nom": "NARKOS DU PAIN",
+      "score_direct": 2.253,
+      "score_direct_sans_avis": 2.253,
       "avis_direct": {
         "sources": [],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
+      },
+      "engagement_gains": {
+        "marge_plafond_gains_eur": 7670.0,
+        "marge_plafond_gains_relative": 0.15653061224489795,
+        "effectif_partants_releve": 15,
+        "rang_gains_lot": 14,
+        "bonus_direct": 0.0
+      },
+      "source_forme": "PMU+GENY_CONTEXTUEL",
+      "forme_pmu_direct": 2.1526,
+      "forme_geny_direct": 2.2961,
+      "poids_geny_direct": 0.7,
+      "qualite_score": "CONTEXTE_DOCUMENTE",
+      "musique_exploitable": 5,
+      "historique_exploitable": 9,
+      "distance_proche": 9,
+      "comparabilite_moyenne": 0.4606,
+      "ferrures_historiques_comparees": 9,
+      "source_ferrure_courante": "PMU",
+      "identifiant_historique": "2881496",
+      "record_parcours": {
+        "chrono_record_sec_km": 74.0,
+        "chrono_record_nb_sorties": 2,
+        "chrono_record_age_jours": 104,
+        "chrono_parcours_recent_sec_km": 74.75,
+        "chrono_parcours_recent_nb_sorties": 2
+      }
+    },
+    {
+      "numero": 15,
+      "nom": "NUMBER WAY",
+      "score_direct": 2.1849,
+      "score_direct_sans_avis": 1.938,
+      "avis_direct": {
+        "sources": [
+          "PMU"
+        ],
+        "signaux": {
+          "engagement": {
+            "favorable": [
+              "PMU"
+            ],
+            "defavorable": []
+          }
+        },
+        "soutien_editorial": [],
+        "ajustement": 0.1
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 50.0,
@@ -321,13 +340,17 @@
     {
       "numero": 11,
       "nom": "NICE ATOUT",
-      "score_direct": 1.8732,
+      "score_direct": 1.9232,
       "score_direct_sans_avis": 1.8732,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 2925.0,
@@ -393,7 +416,9 @@
       "score_direct": 1.6709,
       "score_direct_sans_avis": 1.6648,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -480,7 +505,9 @@
       "score_direct": 1.463,
       "score_direct_sans_avis": 1.463,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -635,13 +662,17 @@
     {
       "numero": 12,
       "nom": "NEW DOLLAR",
-      "score_direct": 3.1654,
+      "score_direct": 3.2154,
       "score_direct_sans_avis": 3.1654,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
-        "soutien_editorial": [],
-        "ajustement": 0.0
+        "soutien_editorial": [
+          "PMU"
+        ],
+        "ajustement": 0.05
       },
       "engagement_gains": {
         "marge_plafond_gains_eur": 2800.0,
@@ -732,7 +763,9 @@
       "score_direct": 2.3071,
       "score_direct_sans_avis": 2.3071,
       "avis_direct": {
-        "sources": [],
+        "sources": [
+          "PMU"
+        ],
         "signaux": {},
         "soutien_editorial": [],
         "ajustement": 0.0
@@ -796,7 +829,7 @@
       "gains_carriere_euros": 38090.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 14,
       "sorties_observees": 14,
       "fenetre_crack_jours": 1095,
@@ -812,7 +845,7 @@
       "historique_extrait_utc": "2026-12-21T19:10:18.316595+00:00",
       "source_historique": "https://www.geny.com/cheval/2866422-ninio-de-malac",
       "identifiant_historique": "2866422",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "2": {
       "nom": "NARKOS DU PAIN",
@@ -826,7 +859,7 @@
       "gains_carriere_euros": 41330.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -842,7 +875,7 @@
       "historique_extrait_utc": "2027-01-02T05:17:16.104191+00:00",
       "source_historique": "https://www.geny.com/cheval/2881496-narkos-du-pain",
       "identifiant_historique": "2881496",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "3": {
       "nom": "NEW WORLD",
@@ -856,7 +889,7 @@
       "gains_carriere_euros": 42060.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 16,
       "sorties_observees": 16,
       "fenetre_crack_jours": 1095,
@@ -872,7 +905,7 @@
       "historique_extrait_utc": "2026-12-12T21:59:34.468431+00:00",
       "source_historique": "https://www.geny.com/cheval/2856659-new-world",
       "identifiant_historique": "2856659",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "4": {
       "nom": "NAEL D'AVEL",
@@ -886,7 +919,7 @@
       "gains_carriere_euros": 42075.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -902,7 +935,7 @@
       "historique_extrait_utc": "2026-12-04T03:15:09.040844+00:00",
       "source_historique": "https://www.geny.com/cheval/2878099-nael-d-avel",
       "identifiant_historique": "2878099",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "5": {
       "nom": "NICO DU CAIEU",
@@ -916,7 +949,7 @@
       "gains_carriere_euros": 43070.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 6,
       "sorties_observees": 6,
       "fenetre_crack_jours": 1095,
@@ -932,7 +965,7 @@
       "historique_extrait_utc": "2026-11-28T13:21:21.983856+00:00",
       "source_historique": "https://www.geny.com/cheval/2880594-nico-du-caieu",
       "identifiant_historique": "2880594",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "6": {
       "nom": "NUMBER DU GERS",
@@ -946,7 +979,7 @@
       "gains_carriere_euros": 43625.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -962,7 +995,7 @@
       "historique_extrait_utc": "2026-12-21T19:11:32.721066+00:00",
       "source_historique": "https://www.geny.com/cheval/2882268-number-du-gers",
       "identifiant_historique": "2882268",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "7": {
       "nom": "NARCO AS",
@@ -976,7 +1009,7 @@
       "gains_carriere_euros": 43970.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -992,7 +1025,7 @@
       "historique_extrait_utc": "2026-12-05T05:12:30.750322+00:00",
       "source_historique": "https://www.geny.com/cheval/2883505-narco-as",
       "identifiant_historique": "2883505",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "8": {
       "nom": "NIERMES DE GUEZ",
@@ -1006,7 +1039,7 @@
       "gains_carriere_euros": 44290.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -1022,7 +1055,7 @@
       "historique_extrait_utc": "2026-12-20T15:59:05.390225+00:00",
       "source_historique": "https://www.geny.com/cheval/2883055-niermes-de-guez",
       "identifiant_historique": "2883055",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "9": {
       "nom": "NEHO CINQ",
@@ -1036,7 +1069,7 @@
       "gains_carriere_euros": 45400.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 10,
       "sorties_observees": 10,
       "fenetre_crack_jours": 1095,
@@ -1052,7 +1085,7 @@
       "historique_extrait_utc": "2027-01-02T05:16:51.838745+00:00",
       "source_historique": "https://www.geny.com/cheval/2877176-neho-cinq",
       "identifiant_historique": "2877176",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "10": {
       "nom": "N'OUBLIE JAMAIS",
@@ -1066,7 +1099,7 @@
       "gains_carriere_euros": 45870.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 8,
       "sorties_observees": 8,
       "fenetre_crack_jours": 1095,
@@ -1082,7 +1115,7 @@
       "historique_extrait_utc": "2026-12-07T10:29:51.665438+00:00",
       "source_historique": "https://www.geny.com/cheval/2860775-n-oublie-jamais",
       "identifiant_historique": "2860775",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "11": {
       "nom": "NICE ATOUT",
@@ -1096,7 +1129,7 @@
       "gains_carriere_euros": 46075.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 10,
       "sorties_observees": 10,
       "fenetre_crack_jours": 1095,
@@ -1112,7 +1145,7 @@
       "historique_extrait_utc": "2026-12-12T22:01:07.081672+00:00",
       "source_historique": "https://www.geny.com/cheval/2872409-nice-atout",
       "identifiant_historique": "2872409",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "12": {
       "nom": "NEW DOLLAR",
@@ -1126,7 +1159,7 @@
       "gains_carriere_euros": 46200.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 5,
       "sorties_observees": 5,
       "fenetre_crack_jours": 1095,
@@ -1142,7 +1175,7 @@
       "historique_extrait_utc": "2026-12-05T05:11:37.275806+00:00",
       "source_historique": "https://www.geny.com/cheval/2880557-new-dollar",
       "identifiant_historique": "2880557",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "13": {
       "nom": "NEED FOR LOVE",
@@ -1156,7 +1189,7 @@
       "gains_carriere_euros": 46405.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 10,
       "sorties_observees": 10,
       "fenetre_crack_jours": 1095,
@@ -1172,7 +1205,7 @@
       "historique_extrait_utc": "2026-12-02T22:25:31.777225+00:00",
       "source_historique": "https://www.geny.com/cheval/2875490-need-for-love",
       "identifiant_historique": "2875490",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "14": {
       "nom": "NINO DU CHOQUEL",
@@ -1186,7 +1219,7 @@
       "gains_carriere_euros": 46650.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 10,
       "sorties_observees": 10,
       "fenetre_crack_jours": 1095,
@@ -1202,7 +1235,7 @@
       "historique_extrait_utc": "2026-12-09T07:17:19.667007+00:00",
       "source_historique": "https://www.geny.com/cheval/2870781-nino-du-choquel",
       "identifiant_historique": "2870781",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     },
     "15": {
       "nom": "NUMBER WAY",
@@ -1216,7 +1249,7 @@
       "gains_carriere_euros": 48950.0,
       "age_ans": 4,
       "version_profils": "trot-attele-v4",
-      "calcule_sur_releve_utc": "2027-01-02T14:17:50.786398+00:00",
+      "calcule_sur_releve_utc": "2027-01-02T16:32:47.610506+00:00",
       "sorties_verifiees": 9,
       "sorties_observees": 9,
       "fenetre_crack_jours": 1095,
@@ -1232,7 +1265,7 @@
       "historique_extrait_utc": "2026-12-04T02:01:30.042589+00:00",
       "source_historique": "https://www.geny.com/cheval/2876430-number-way",
       "identifiant_historique": "2876430",
-      "calcul_utc": "2027-01-02T14:17:52.356523+00:00"
+      "calcul_utc": "2027-01-02T16:32:49.184475+00:00"
     }
   },
   "candidat_geny": {
@@ -1266,7 +1299,7 @@
   },
   "couverture_sources": {
     "avis_direct": {
-      "PMU": 0,
+      "PMU": 7,
       "Geny": 0,
       "ZEturf": 0
     },
@@ -1276,6 +1309,6 @@
     "sans_score": 0,
     "effectif_declare_confirme": true
   },
-  "calcul_utc": "2027-01-02T14:17:52.356523+00:00",
+  "calcul_utc": "2027-01-02T16:32:49.184475+00:00",
   "premier_calcul_utc": "2027-01-01T05:05:10.127813+00:00"
 }
