@@ -1,32 +1,201 @@
 {
-  "controle_utc": "2027-01-02T17:02:17.349706+00:00",
+  "controle_utc": "2027-01-02T17:16:52.356532+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2027-01-02T17:01:29.301877+00:00",
+    "plan_utc": "2027-01-02T17:15:44.017741+00:00",
     "date": "2027-01-02",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "PREPARATION_J1",
-    "date_preparation": "2027-01-02",
-    "preparation_j1": {
-      "date": "2027-01-03",
-      "creneau": "2027-01-02T18:00:00+01:00",
-      "controle_21h": false
-    },
+    "mode": "GLOBAL",
+    "date_preparation": null,
+    "preparation_j1": null,
     "date_bilan": null,
-    "global_du": false,
+    "global_du": true,
     "secours_pmu": true,
     "reference_jalons_utc": "2027-01-02T12:23:00+00:00",
     "selection": [],
     "prochain_jalon_utc": null,
     "jalons_dus": [],
     "rapprochements_dus": [],
-    "prochain_rapprochement_utc": "2027-01-02T17:45:00+00:00",
-    "prochain_besoin_utc": "2027-01-02T17:15:00+00:00"
+    "prochain_rapprochement_utc": "2027-01-02T17:54:00+00:00",
+    "prochain_besoin_utc": "2027-01-02T17:54:00+00:00"
   },
-  "courses": [],
+  "courses": [
+    {
+      "course": "2027-01-02_R1C9",
+      "top3_direct_et_ml": true,
+      "jalons": {
+        "H4": {
+          "echeance": "2027-01-02T08:23:00+00:00",
+          "controle_utc": "2027-01-02T08:25:54.478196+00:00",
+          "reference_utc": "2027-01-02T12:23:00+00:00",
+          "demarrage_utc": "2027-01-02T08:23:27.358246+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2027-01-02T08:25:05.358401+00:00",
+          "publication_utc": "2027-01-02T08:25:54.289333+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 174.289333,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2027-01-02T08:24:59.896318+00:00",
+              "publication_utc": "2027-01-02T08:25:54.289333+00:00",
+              "sha256": "f409847eee5b4e2e16710120dd082b019de5e3745ccdb367a4c450cd3ec2dedb",
+              "fichier": "jalons/2027-01-02_R1C9/H4_direct_20270102T082459896318Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2027-01-02T08:25:54.289333+00:00",
+              "capture_partants_utc": "2027-01-02T08:23:44.194733+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-02",
+                  "code": "R1C9",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE LA TOURAINE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2027-01-02T18:15:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2027-01-02T08:25:05.358401+00:00",
+              "publication_utc": "2027-01-02T08:25:54.289333+00:00",
+              "sha256": "afac1a00d08e9d9cbadb3710ff995ca608a3d027c2a7054381cc9d599c8886a9",
+              "fichier": "jalons/2027-01-02_R1C9/H4_ml_20270102T082505358401Z.json",
+              "empreinte_modele": "7f23aa9d556515f5c0986bda7c2a36f04fe1c6bc0df16cb89cb83df3b8716f24",
+              "lecture_sheets_utc": "2027-01-02T08:25:54.289333+00:00",
+              "capture_partants_utc": "2027-01-02T08:23:44.194733+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-02",
+                  "code": "R1C9",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE LA TOURAINE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2027-01-02T18:15:00+01:00"
+              }
+            }
+          }
+        },
+        "H3": {
+          "echeance": "2027-01-02T09:23:00+00:00",
+          "controle_utc": "2027-01-02T09:26:14.597670+00:00",
+          "reference_utc": "2027-01-02T12:23:00+00:00",
+          "demarrage_utc": "2027-01-02T09:23:23.167396+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2027-01-02T09:25:14.156190+00:00",
+          "publication_utc": "2027-01-02T09:26:14.403156+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 194.403156,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2027-01-02T09:25:07.818773+00:00",
+              "publication_utc": "2027-01-02T09:26:14.403156+00:00",
+              "sha256": "f4a6faa7962809f116a6d7597344b53c104934f8e4f0e2c59efa27750fa581dc",
+              "fichier": "jalons/2027-01-02_R1C9/H3_direct_20270102T092507818773Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2027-01-02T09:26:14.403156+00:00",
+              "capture_partants_utc": "2027-01-02T09:23:37.128567+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-02",
+                  "code": "R1C9",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE LA TOURAINE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2027-01-02T18:15:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2027-01-02T09:25:14.156190+00:00",
+              "publication_utc": "2027-01-02T09:26:14.403156+00:00",
+              "sha256": "c325b68b6c1229202293d4821c91f280aef6e112993df7a73c74248e78d1474a",
+              "fichier": "jalons/2027-01-02_R1C9/H3_ml_20270102T092514156190Z.json",
+              "empreinte_modele": "7f23aa9d556515f5c0986bda7c2a36f04fe1c6bc0df16cb89cb83df3b8716f24",
+              "lecture_sheets_utc": "2027-01-02T09:26:14.403156+00:00",
+              "capture_partants_utc": "2027-01-02T09:23:37.128567+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-02",
+                  "code": "R1C9",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE LA TOURAINE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2027-01-02T18:15:00+01:00"
+              }
+            }
+          }
+        },
+        "H2": {
+          "echeance": "2027-01-02T10:23:00+00:00",
+          "controle_utc": "2027-01-02T10:25:19.072198+00:00",
+          "reference_utc": "2027-01-02T12:23:00+00:00",
+          "demarrage_utc": "2027-01-02T10:23:21.025097+00:00",
+          "version_jalons": "H3_H2_QUOTIDIENS",
+          "fin_calcul_utc": "2027-01-02T10:24:38.582538+00:00",
+          "publication_utc": "2027-01-02T10:25:18.864402+00:00",
+          "statut": "PUBLIE_A_TEMPS",
+          "retard_secondes": 138.864402,
+          "versions": {
+            "direct": {
+              "calcul_utc": "2027-01-02T10:24:33.854722+00:00",
+              "publication_utc": "2027-01-02T10:25:18.864402+00:00",
+              "sha256": "df4b5c16b0f17abd16371774752dbc972ce53dfe3d3a88e6b56550b119a30b08",
+              "fichier": "jalons/2027-01-02_R1C9/H2_direct_20270102T102433854722Z.json",
+              "empreinte_modele": null,
+              "lecture_sheets_utc": "2027-01-02T10:25:18.864402+00:00",
+              "capture_partants_utc": "2027-01-02T10:23:34.296388+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-02",
+                  "code": "R1C9",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE LA TOURAINE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2027-01-02T18:15:00+01:00"
+              }
+            },
+            "ml": {
+              "calcul_utc": "2027-01-02T10:24:38.582538+00:00",
+              "publication_utc": "2027-01-02T10:25:18.864402+00:00",
+              "sha256": "c0614a2c181d5e0ca4696161ea1ed542f395260191e456a0b4af1c49d24b55f1",
+              "fichier": "jalons/2027-01-02_R1C9/H2_ml_20270102T102438582538Z.json",
+              "empreinte_modele": "7f23aa9d556515f5c0986bda7c2a36f04fe1c6bc0df16cb89cb83df3b8716f24",
+              "lecture_sheets_utc": "2027-01-02T10:25:18.864402+00:00",
+              "capture_partants_utc": "2027-01-02T10:23:34.296388+00:00",
+              "programme_pmu": {
+                "identite": {
+                  "date": "2027-01-02",
+                  "code": "R1C9",
+                  "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+                  "nom": "PRIX DE LA TOURAINE",
+                  "discipline": "TROT_ATTELE",
+                  "distance_m": 2700
+                },
+                "depart": "2027-01-02T18:15:00+01:00"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "erreurs": [],
+  "global": {
+    "statut": "PUBLIE",
+    "programmes": {
+      "2027-01-02": "2027-01-02T17:15:55.478367+00:00",
+      "2027-01-03": "2027-01-02T17:16:05.536777+00:00"
+    }
+  },
   "rapprochements": [],
   "jalons_quotidiens": {
     "date": "2027-01-02",
@@ -128,6 +297,5 @@
     },
     "reference_utc": "2027-01-02T12:23:00+00:00"
   },
-  "ipr_jalons_figes": {},
-  "ipr_controle": "INDISPONIBLE"
+  "ipr_jalons_figes": {}
 }
