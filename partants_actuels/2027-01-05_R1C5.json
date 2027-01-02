@@ -1,0 +1,432 @@
+{
+  "date": "2027-01-05",
+  "course": "R1C5",
+  "champs_participant_pmu_observes": [
+    "age",
+    "allure",
+    "avisEntraineur",
+    "deferre",
+    "driver",
+    "driverChange",
+    "eleveur",
+    "engagement",
+    "entraineur",
+    "gainsParticipant",
+    "handicapDistance",
+    "idCheval",
+    "indicateurInedit",
+    "jumentPleine",
+    "musique",
+    "nom",
+    "nomMere",
+    "nomPere",
+    "nombreCourses",
+    "nombrePlaces",
+    "nombrePlacesSecond",
+    "nombrePlacesTroisieme",
+    "nombreVictoires",
+    "numPmu",
+    "oeilleres",
+    "poidsConditionMonteChange",
+    "proprietaire",
+    "race",
+    "robe",
+    "sexe",
+    "statut",
+    "supplement",
+    "urlCasaque"
+  ],
+  "diagnostic_profils_pmu": [
+    {
+      "nom": "NINA DU COJEUL",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 3767000,
+        "gainsVictoires": 900000,
+        "gainsPlace": 2867000,
+        "gainsAnneeEnCours": 0,
+        "gainsAnneePrecedente": 3767000
+      }
+    },
+    {
+      "nom": "NEW ORLEANS WIND",
+      "deferre": null,
+      "gainsParticipant": {
+        "gainsCarriere": 3883000,
+        "gainsVictoires": 2610000,
+        "gainsPlace": 1273000,
+        "gainsAnneeEnCours": 0,
+        "gainsAnneePrecedente": 3883000
+      }
+    },
+    {
+      "nom": "NOTRE HISTOIRE",
+      "deferre": "DEFERRE_ANTERIEURS_POSTERIEURS",
+      "gainsParticipant": {
+        "gainsCarriere": 4056500,
+        "gainsVictoires": 877500,
+        "gainsPlace": 3179000,
+        "gainsAnneeEnCours": 0,
+        "gainsAnneePrecedente": 3971500
+      }
+    }
+  ],
+  "source": "PMU_API_PARTICIPANTS",
+  "capture_utc": "2027-01-02T11:16:28.000271+00:00",
+  "chevaux": {
+    "1": {
+      "id_pmu": "NINA DU COJEUL-REBELLION-BOCCADOR DE SIMM",
+      "driver_jockey": "P.PH. PLOQUIN",
+      "entraineur": "J.G. VAN EECKHAUTE",
+      "proprietaire": "Ecurie du COJEUL",
+      "ferrure": "D4",
+      "musique_pmu": "(26)Da6aDaDa2a2a7a1aDa",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 37670.0,
+      "nom": "NINA DU COJEUL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+        "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+          "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "2": {
+      "id_pmu": "NEW ORLEANS WIND-BRASILIA-DOLLAR MACKER",
+      "driver_jockey": "F. GIARD",
+      "entraineur": "F. GIARD",
+      "proprietaire": "Y. CANTAREL",
+      "musique_pmu": "(26)1m2m1aDm3a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 38830.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+          "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+        }
+      },
+      "nom": "NEW ORLEANS WIND",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+        "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "3": {
+      "id_pmu": "NOTRE HISTOIRE-GAELLA-BOOSTER WINNER",
+      "driver_jockey": "D. THOMAIN",
+      "entraineur": "Sté. Ent. Etienne DUBOIS",
+      "proprietaire": "Sté. Ent. Etienne DUBOIS",
+      "ferrure": "D4",
+      "musique_pmu": "(26)8a3a4a3a6a5aDa5a6a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 40565.0,
+      "nom": "NOTRE HISTOIRE",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+        "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+          "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "4": {
+      "id_pmu": "NOBLESSE MIKA-CERISE MIKA-DIJON",
+      "driver_jockey": "P.Y. VERVA",
+      "entraineur": "S. ROGER",
+      "proprietaire": "Ecurie La PETTEVINIERE",
+      "ferrure": "D4",
+      "musique_pmu": "(26)Da5a6a0a5aDa4a4a3a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 40910.0,
+      "nom": "NOBLESSE MIKA",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+        "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+          "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "5": {
+      "id_pmu": "NICE GRIFF-VALANA GRIFF-GOLDEN BRIDGE",
+      "driver_jockey": "F. NIVARD",
+      "entraineur": "Sté. Ent. R. et D. HUE",
+      "proprietaire": "Ecurie GRIFF",
+      "ferrure": "DP",
+      "musique_pmu": "(26)4a0a8aDa2a1a1aDa2a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 40980.0,
+      "nom": "NICE GRIFF",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+        "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+          "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "6": {
+      "id_pmu": "NEWMARKET-VIA MALA-FACE TIME BOURBON",
+      "driver_jockey": "G. GELORMINI",
+      "entraineur": "H.E. BONDO",
+      "proprietaire": "Stall COURANT AB",
+      "ferrure": "D4",
+      "musique_pmu": "(26)1a4a2aDa3a3aDaDa1a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 42180.0,
+      "nom": "NEWMARKET",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+        "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+          "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "7": {
+      "id_pmu": "NYMPHE DAXEL-HYACINTHE DAXEL-NIKY",
+      "driver_jockey": "M. ABRIVARD",
+      "entraineur": "M. ABRIVARD",
+      "proprietaire": "Ecurie MARECHAL",
+      "musique_pmu": "(26)1a2a1aDa1a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 42500.0,
+      "ferrure": "F",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "champ": "deferre",
+          "valeur_brute": null,
+          "convention": "TROT_SANS_DECLARATION_DEFERRAGE",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+          "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+        }
+      },
+      "nom": "NYMPHE DAXEL",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+        "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+      },
+      "ferrure_qualification": "CONVENTION_PMU",
+      "divergences_sources": []
+    },
+    "8": {
+      "id_pmu": "NOUBA D'ATOUT-RIVIERE ESPERANCE-GU D'HERIPRE",
+      "driver_jockey": "CH. FEYTE",
+      "entraineur": "CH. FEYTE",
+      "proprietaire": "Ecurie LOUISE B",
+      "ferrure": "D4",
+      "musique_pmu": "(26)8a3aDa1a1a3a4aDa1a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 43315.0,
+      "nom": "NOUBA D'ATOUT",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+        "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+          "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "9": {
+      "id_pmu": "NOBLESS DU NOYER-EXCITING LADY-HOHNECK",
+      "driver_jockey": "Y. LEBOURGEOIS",
+      "entraineur": "M. SASSIER",
+      "proprietaire": "Ecurie de la GAUTELLERIE",
+      "ferrure": "D4",
+      "musique_pmu": "(26)9a1a2a2a2a1a4a(25)6a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 43330.0,
+      "nom": "NOBLESS DU NOYER",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+        "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+          "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "10": {
+      "id_pmu": "NOUMEA LIGNERIES-GRANDE LIGNERIES-GOOD BOY LIGNERIES",
+      "driver_jockey": "E. RAFFIN",
+      "entraineur": "Julien RAFFESTIN",
+      "proprietaire": "Mme Sylvie HUMBERT",
+      "ferrure": "DP/PA",
+      "musique_pmu": "(26)1a3aDa3a3aDa3a6a1a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 43590.0,
+      "nom": "NOUMEA LIGNERIES",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+        "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+          "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "11": {
+      "id_pmu": "NATIVE DE PLAY-HERMINA DE GODREL-ORLANDO VICI",
+      "driver_jockey": "F. BLANDIN",
+      "entraineur": "F. BLANDIN",
+      "proprietaire": "Ecurie Franck BLANDIN",
+      "ferrure": "DP/PA",
+      "musique_pmu": "(26)Da5a5a3a1a3a4a2a3a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 46720.0,
+      "nom": "NATIVE DE PLAY",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+        "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+          "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+        }
+      },
+      "divergences_sources": []
+    },
+    "12": {
+      "id_pmu": "NOLITA MADRIK-AIMA DE VILLENEUVE-READY CASH",
+      "driver_jockey": "P. BELLOCHE",
+      "entraineur": "P. BELLOCHE",
+      "proprietaire": "Ecurie B",
+      "ferrure": "DP/PA",
+      "musique_pmu": "(26)9a0a6a1a3aDa3a(25)3a",
+      "sexe": "Femelle",
+      "age_ans": 4,
+      "gains_euros": 48410.0,
+      "nom": "NOLITA MADRIK",
+      "statut_np": "PARTANT",
+      "depart_trot": {
+        "recul_m": 0,
+        "champ_recul": "handicapDistance",
+        "source": "PMU_API_PARTICIPANTS",
+        "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+        "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+      },
+      "ferrure_qualification": "CODE_RECONNU",
+      "provenance_champs": {
+        "ferrure": {
+          "source": "PMU_API_PARTICIPANTS",
+          "url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/05012027/R1/C5/participants",
+          "capture_utc": "2027-01-02T11:16:28.000271+00:00"
+        }
+      },
+      "divergences_sources": []
+    }
+  }
+}
