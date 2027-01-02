@@ -242,7 +242,7 @@
   ],
   "diagnostic_pmu": {
     "date": "2027-01-02",
-    "horodatage_utc": "2027-01-02T17:15:55.478367+00:00",
+    "horodatage_utc": "2027-01-02T18:02:43.286827+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 9,
@@ -283,7 +283,6 @@
           "offresInternet",
           "parisEvenement",
           "pays",
-          "prochaineCourse",
           "specialites",
           "statut",
           "timezoneOffset"
@@ -1045,9 +1044,13 @@
         "date": "2027-01-02",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2027-01-02T18:24:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          13,
+          15,
+          16
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 40000,
@@ -1390,25 +1393,33 @@
         "date": "2027-01-02",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
         "depart": "2027-01-02T18:06:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          11,
+          12,
+          3
+        ]
       },
       {
         "code": "R4C6",
         "date": "2027-01-02",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
-        "depart": "2027-01-02T18:33:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2027-01-02T18:42:00+01:00",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          2,
+          9,
+          10
+        ]
       },
       {
         "code": "R4C7",
         "date": "2027-01-02",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
-        "depart": "2027-01-02T19:05:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2027-01-02T19:17:00+01:00",
+        "statut_pmu": "ROUGE_AUX_PARTANTS",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -1928,13 +1939,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE LA TOURAINE",
         "depart": "2027-01-02T18:24:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 18,
         "num_reunion": 1,
         "num_course": 9,
         "distance_m": 2700,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          13,
+          15,
+          16
+        ],
         "parametres_pmu": {
           "distance": 2700,
           "discipline": "ATTELE",
@@ -1961,5 +1976,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2027-01-02T17:15:55.478367+00:00"
+  "dernier_controle_pmu": "2027-01-02T18:02:43.286827+00:00"
 }
