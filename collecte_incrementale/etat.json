@@ -311125,7 +311125,26 @@
       "recherche_geny_par_nom": false,
       "motif_actualisation": "HISTORIQUE_ABSENT_OU_NON_DATE",
       "premier_depart_reunion_utc": "2027-01-04T12:55:00+00:00",
-      "preparation_pmu_ok": true
+      "preparation_pmu_ok": true,
+      "lecture_incidents_v2": true,
+      "erreur": "ValueError: CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+      "dernier_echec_collecte": {
+        "utc": "2027-01-02T05:20:56.511499+00:00",
+        "statut": "PARTIEL_HISTORIQUE",
+        "motifs": [
+          "NB_COURSES_DIFFERENT:49/50"
+        ],
+        "erreur": "CAPTURE_GENY_INCOMPLETE_NON_SAUVEGARDEE",
+        "identite_verifiee": true,
+        "nombre_annonce_geny": 50,
+        "nombre_extrait": 49,
+        "diagnostic": "resultats/incremental/2730345/1798867255727986225/resultat.json",
+        "preuve_ecart_unitaire": {
+          "empreinte": "2c9d647838e4655d2bd9b7bb6df67defce146fa41080994ced82bcd7e7d0fd6f",
+          "capture_utc": "2027-01-02T05:20:56.449937+00:00"
+        },
+        "diagnostic_tolerance_ecart": "PREMIERE_PREUVE_CONSERVEE"
+      }
     },
     "2699613": {
       "nom": "DUMA NEH D'ASTI",
@@ -311254,13 +311273,13 @@
     }
   },
   "passage_utc": "2027-01-02T05:05:52.946793+00:00",
-  "maj_utc": "2027-01-02T05:20:51.998306+00:00",
+  "maj_utc": "2027-01-02T05:20:56.549629+00:00",
   "bilan": {
     "chevaux_suivis": 7327,
     "tentatives_collecte": 23,
     "captures_validees": 17,
     "captures_partielles": 0,
-    "captures_incompletes_rejetees": 6,
+    "captures_incompletes_rejetees": 7,
     "collectes_rejetees": 6,
     "synchronisations_en_attente": 3,
     "actualisations_en_attente": 5283
@@ -312033,24 +312052,24 @@
   "sync_kpi_utc": "2027-01-01T22:47:03.233076+00:00",
   "collecte_cycle": {
     "debut_utc": "2027-01-02T05:05:52.946793+00:00",
-    "controle_utc": "2027-01-02T05:20:51.998306+00:00",
+    "controle_utc": "2027-01-02T05:20:56.549629+00:00",
     "source": "Geny",
     "carrieres_completes_distinctes": 17,
     "premiere_carriere_validee_secondes": 384.06,
-    "captures_incompletes_rejetees": 6,
+    "captures_incompletes_rejetees": 7,
     "captures_avec_reserve": 0,
     "chevaux_confirmes_sheets": 0,
     "performances_ajoutees_et_confirmees_sheets": 0,
-    "requetes_http_geny": 23,
+    "requetes_http_geny": 24,
     "requetes_geny_par_ressource": {
-      "document": 23
+      "document": 24
     },
     "ressources_geny_servies_du_cache_http": 0,
     "attente_inter_chevaux_secondes": 632.51,
     "intervalle_inter_chevaux_secondes": 20,
-    "duree_acces_geny_secondes": 15.46,
+    "duree_acces_geny_secondes": 16.25,
     "refus_sans_validation": 0,
-    "carrieres_validees_par_heure_cycle": 68.07,
+    "carrieres_validees_par_heure_cycle": 67.73,
     "carrieres_publiees_par_heure_cycle": 0.0,
     "refus_geny": {
       "403": 0,
