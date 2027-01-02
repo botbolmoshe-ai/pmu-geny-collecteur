@@ -1,10 +1,10 @@
 {
   "date": "2027-01-02",
   "course": "R1C8",
-  "calcul_utc": "2027-01-01T18:47:40.299454+00:00",
+  "calcul_utc": "2027-01-02T08:24:56.239889+00:00",
   "depart": "2027-01-02T17:39:00+01:00",
-  "donnees_observees_utc": "2027-01-01T18:47:31.755844+00:00",
-  "avis_observes_utc": "2027-01-01T18:47:31.934421+00:00",
+  "donnees_observees_utc": "2027-01-02T08:23:43.788159+00:00",
+  "avis_observes_utc": "2027-01-02T08:24:49.066847+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -156,8 +156,8 @@
     "forme_geny_meme_depart": 0,
     "sorties_geny_meme_depart": 0,
     "recul_depart_m": 10,
-    "est_crack": 10,
-    "est_haut_potentiel": 10,
+    "est_crack": 9,
+    "est_haut_potentiel": 9,
     "sorties_geny_comparables_120j": 10,
     "ferrures_historiques_comparees": 10,
     "duo_sorties": 5,
@@ -174,13 +174,13 @@
     "confrontations_gagnees_pct": 0,
     "avis_pmu_editorial_top3": 10,
     "avis_pmu_score_texte": 6,
-    "avis_geny_favori": 0,
-    "avis_geny_opposant": 0,
-    "avis_geny_outsider": 0,
-    "avis_geny_delaisse": 0,
-    "avis_geny_aptitude_parcours": 0,
-    "avis_geny_risque_faute": 0,
-    "avis_geny_preparation": 0,
+    "avis_geny_favori": 4,
+    "avis_geny_opposant": 4,
+    "avis_geny_outsider": 4,
+    "avis_geny_delaisse": 4,
+    "avis_geny_aptitude_parcours": 4,
+    "avis_geny_risque_faute": 4,
+    "avis_geny_preparation": 4,
     "zeturf_commentaire_parcours": 0,
     "zeturf_commentaire_faute": 0,
     "zeturf_commentaire_engagement": 0,
@@ -205,7 +205,7 @@
       }
     },
     "Geny": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 4,
       "observations_apprentissage": {
         "avis_geny_favori": 1369,
         "avis_geny_opposant": 1369,
@@ -288,6 +288,20 @@
       },
       "driver_pmu_libelle": "E. RAFFIN",
       "score_direct_pmu": 11.6,
+      "confrontations_geny_candidat": {
+        "all_24m": {
+          "rencontres": 4,
+          "devances": 2,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.5
+        },
+        "near_24m": {
+          "rencontres": 2,
+          "devances": 0,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.25
+        }
+      },
       "features": {
         "courses_30j": 1,
         "courses_60j": 2,
@@ -360,12 +374,19 @@
         "rang_gains_lot": 10,
         "avis_pmu_editorial_top3": 0,
         "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 1.0,
         "chrono_record_sec_km": 72.9,
         "chrono_record_nb_sorties": 3,
-        "chrono_record_age_jours": 644,
+        "chrono_record_age_jours": 645,
         "chrono_parcours_recent_sec_km": 73.3,
         "chrono_parcours_recent_nb_sorties": 1,
         "age_relatif_lot": 0.5
@@ -391,34 +412,48 @@
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
       "source_historique": "https://www.geny.com/cheval/2708590-laredo-boko",
-      "historique_extrait_utc": "2026-12-03T06:15:40.612481+00:00",
+      "historique_extrait_utc": "2027-01-01T20:23:36.305278+00:00",
       "intervenants_pmu": {
         "driver_score": "RBERGH",
         "entraineur_score": "RBERGH"
       },
       "driver_pmu_libelle": "R. BERGH",
       "score_direct_pmu": 3.22,
+      "confrontations_geny_candidat": {
+        "all_24m": {
+          "rencontres": 4,
+          "devances": 2,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.5
+        },
+        "near_24m": {
+          "rencontres": 2,
+          "devances": 2,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.75
+        }
+      },
       "features": {
-        "courses_30j": 1,
-        "courses_60j": 3,
-        "courses_120j": 6,
+        "courses_30j": 2,
+        "courses_60j": 4,
+        "courses_120j": 7,
         "podiums_30j": 0.0,
-        "podiums_120j": 0.33333,
+        "podiums_120j": 0.28571,
         "victoires_120j": 0,
         "disqualifications_120j": 0,
-        "score_forme": 1.0,
-        "forme_30j": 0.0,
+        "score_forme": 1.04286,
+        "forme_30j": 0.65,
         "forme_ancien": 1.2,
         "jours_repos": 14,
         "distance_m": 2850.0,
         "discipline_montee": 0,
         "forme_geny_comparable": 1.25,
         "distance_ecart_m": 0.0,
-        "aptitude_hippodrome": 0.33333,
+        "aptitude_hippodrome": 0.25,
         "taux_podium_distance": 0.66667,
         "nb_partants": 10.0,
         "sorties_geny_comparables_120j": 2,
-        "carriere_sorties": 91,
+        "carriere_sorties": 92,
         "carriere_victoires": 15,
         "carriere_podiums": 49,
         "avis_experts_score": null,
@@ -449,12 +484,12 @@
         "geny_forme_niveau": 1.25,
         "tandem_podium_lisse": 0.08403361344537816,
         "tandem_courses": 2,
-        "forme_ferrure_neutre": 1.8727,
-        "ferrures_historiques_comparees": 16,
-        "forme_ferrure_moderee": 1.882,
-        "forme_ferrure_actuelle": 1.8867,
+        "forme_ferrure_neutre": 1.839,
+        "ferrures_historiques_comparees": 18,
+        "forme_ferrure_moderee": 1.839,
+        "forme_ferrure_actuelle": 1.839,
         "disqualifications_120j_documentees": 0,
-        "aptitude_hippodrome_normalisee": 0.5,
+        "aptitude_hippodrome_normalisee": 0.25,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
         "groupe_pmu_3": 0,
@@ -472,21 +507,33 @@
         "effectif_partants_releve": 10,
         "rang_gains_lot": 9,
         "avis_pmu_editorial_top3": 0,
-        "duo_sorties": 9,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
+        "duo_sorties": 4,
         "duo_victoires_pct": 0.0,
-        "duo_podiums_pct": 0.4444444444444444,
+        "duo_podiums_pct": 0.25,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 1.0,
-        "tandem_c_sorties": 54,
-        "tandem_c_victoires_pct": 0.16666666666666666,
-        "tandem_c_podiums_pct": 0.5555555555555556,
+        "tandem_c_sorties": 12,
+        "tandem_c_victoires_pct": 0.08333333333333333,
+        "tandem_c_podiums_pct": 0.3333333333333333,
         "tandem_c_leader_victoires": 1,
         "tandem_c_leader_podiums": 1,
         "tandem_c_ecart_age_dernier_podium": 1,
-        "tandem_c_podiums_age_proche_pct": 0.4444444444444444,
-        "tandem_c_forme_sorties_120j": 6,
-        "tandem_c_forme_podiums_120j": 0.3333333333333333,
+        "tandem_c_podiums_age_proche_pct": 0.25,
+        "tandem_c_forme_sorties_120j": 7,
+        "tandem_c_forme_podiums_120j": 0.2857142857142857,
+        "chrono_record_sec_km": 73.6,
+        "chrono_record_nb_sorties": 1,
+        "chrono_record_age_jours": 37,
+        "chrono_parcours_recent_sec_km": 73.6,
+        "chrono_parcours_recent_nb_sorties": 1,
         "age_relatif_lot": 1.5
       }
     },
@@ -874,35 +921,61 @@
       "historique_ok": true,
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
-      "source_historique": "https://www.geny.com/cheval/2758452-kelle-beaute/course/1699526",
-      "historique_extrait_utc": "2026-11-22T23:49:46.495809+00:00",
+      "source_historique": "https://www.geny.com/cheval/2758452-kelle-beaute",
+      "historique_extrait_utc": "2027-01-01T20:24:01.164400+00:00",
       "intervenants_pmu": {
         "driver_score": "FLAGADEUC",
         "entraineur_score": "LCLABRIVARD"
       },
       "driver_pmu_libelle": "F. LAGADEUC",
       "score_direct_pmu": 4.96,
+      "confrontations_geny_candidat": {
+        "all": {
+          "rencontres": 1,
+          "devances": 0,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.3333333333333333
+        },
+        "near": {
+          "rencontres": 1,
+          "devances": 0,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.3333333333333333
+        },
+        "all_24m": {
+          "rencontres": 1,
+          "devances": 0,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.3333333333333333
+        },
+        "near_24m": {
+          "rencontres": 1,
+          "devances": 0,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.3333333333333333
+        }
+      },
       "features": {
-        "courses_30j": 1,
-        "courses_60j": 3,
-        "courses_120j": 6,
+        "courses_30j": 2,
+        "courses_60j": 4,
+        "courses_120j": 7,
         "podiums_30j": 0.0,
-        "podiums_120j": 0.33333,
+        "podiums_120j": 0.28571,
         "victoires_120j": 0,
         "disqualifications_120j": 1,
-        "score_forme": 1.16667,
+        "score_forme": 1.14286,
         "forme_30j": 1.0,
         "forme_ancien": 1.2,
         "jours_repos": 14,
         "distance_m": 2850.0,
         "discipline_montee": 0,
-        "forme_geny_comparable": 1.75,
+        "forme_geny_comparable": 1.6,
         "distance_ecart_m": 0.0,
         "aptitude_hippodrome": 0.23529,
-        "taux_podium_distance": 0.25,
+        "taux_podium_distance": 0.2381,
         "nb_partants": 10.0,
-        "sorties_geny_comparables_120j": 4,
-        "carriere_sorties": 53,
+        "sorties_geny_comparables_120j": 5,
+        "carriere_sorties": 54,
         "carriere_victoires": 6,
         "carriere_podiums": 14,
         "avis_experts_score": null,
@@ -933,19 +1006,16 @@
         "entraineur_g1_victoires_observees": 1,
         "entraineur_g1_chevaux_distincts_podium": 1,
         "entraineur_g1_chevaux_distincts_victoire": 1,
-        "est_crack": 1,
-        "est_haut_potentiel": 0,
         "recul_depart_m": 0,
         "chrono_comparable_mediane_sec_km": 72.7,
         "chrono_comparable_nb_sorties": 5,
         "geny_forme_parcours": 1.5,
         "geny_chrono_parcours": 72.7,
         "geny_forme_niveau": 2.5,
-        "forme_ferrure_neutre": 1.5927,
-        "ferrures_historiques_comparees": 13,
-        "forme_ferrure_moderee": 1.6601,
-        "forme_ferrure_actuelle": 1.7134,
-        "disqualifications_120j_documentees": 1,
+        "forme_ferrure_neutre": 1.5202,
+        "ferrures_historiques_comparees": 14,
+        "forme_ferrure_moderee": 1.5792,
+        "forme_ferrure_actuelle": 1.6258,
         "aptitude_hippodrome_normalisee": 0.23529411764705882,
         "groupe_pmu_1": 0,
         "groupe_pmu_2": 0,
@@ -965,9 +1035,21 @@
         "rang_gains_lot": 5,
         "avis_pmu_editorial_top3": 0,
         "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 1.0,
+        "chrono_record_sec_km": 72.7,
+        "chrono_record_nb_sorties": 4,
+        "chrono_record_age_jours": 328,
+        "chrono_parcours_recent_sec_km": 72.7,
+        "chrono_parcours_recent_nb_sorties": 1,
         "age_relatif_lot": -0.5
       }
     },
@@ -1359,6 +1441,32 @@
       },
       "driver_pmu_libelle": "CL. DUVALDESTIN",
       "score_direct_pmu": 8.64,
+      "confrontations_geny_candidat": {
+        "all": {
+          "rencontres": 1,
+          "devances": 1,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.6666666666666666
+        },
+        "near": {
+          "rencontres": 1,
+          "devances": 1,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.6666666666666666
+        },
+        "all_24m": {
+          "rencontres": 1,
+          "devances": 1,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.6666666666666666
+        },
+        "near_24m": {
+          "rencontres": 1,
+          "devances": 1,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.6666666666666666
+        }
+      },
       "features": {
         "courses_30j": 0,
         "courses_60j": 1,
@@ -1433,6 +1541,13 @@
         "rang_gains_lot": 1,
         "avis_pmu_editorial_top3": 0,
         "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "age_relatif_lot": 1.5
       }
     }
@@ -1444,7 +1559,7 @@
     "version": "record-parcours-departage-v1",
     "comparaison_disponible": false,
     "effectif": 10,
-    "partants_documentes": 1,
+    "partants_documentes": 3,
     "scores_modifies": 0,
     "bonus_max": 0.015
   },
@@ -1459,7 +1574,7 @@
       "numero": 1,
       "nom": "HUMANITY PELLINI",
       "cheval_id": "2740630",
-      "score_non_calibre": 0.58792
+      "score_non_calibre": 0.58972
     },
     {
       "numero": 3,
@@ -1479,7 +1594,7 @@
       "numero": 1,
       "nom": "HUMANITY PELLINI",
       "cheval_id": "2740630",
-      "score_non_calibre": 0.58792
+      "score_non_calibre": 0.58972
     },
     {
       "numero": 3,
@@ -1497,7 +1612,7 @@
       "numero": 10,
       "nom": "IDEAL DU ROCHER",
       "cheval_id": "2702420",
-      "score_non_calibre": 0.33917
+      "score_non_calibre": 0.29212
     },
     {
       "numero": 8,
@@ -1509,7 +1624,7 @@
       "numero": 6,
       "nom": "KELLE BEAUTE",
       "cheval_id": "2758452",
-      "score_non_calibre": 0.18964
+      "score_non_calibre": 0.23576
     },
     {
       "numero": 4,
@@ -1521,7 +1636,7 @@
       "numero": 2,
       "nom": "LAREDO BOKO",
       "cheval_id": "2708590",
-      "score_non_calibre": 0.15013
+      "score_non_calibre": 0.13298
     },
     {
       "numero": 7,

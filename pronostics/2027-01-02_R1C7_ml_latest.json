@@ -1,10 +1,10 @@
 {
   "date": "2027-01-02",
   "course": "R1C7",
-  "calcul_utc": "2027-01-01T18:47:29.430885+00:00",
+  "calcul_utc": "2027-01-02T08:24:47.250329+00:00",
   "depart": "2027-01-02T17:03:00+01:00",
-  "donnees_observees_utc": "2027-01-01T18:47:20.845329+00:00",
-  "avis_observes_utc": "2027-01-01T18:47:21.098887+00:00",
+  "donnees_observees_utc": "2027-01-02T08:23:43.448791+00:00",
+  "avis_observes_utc": "2027-01-02T08:24:39.948859+00:00",
   "modele": "gradient_boosting",
   "statut": "ML_EXPERIMENTAL_ENTRAINE_NON_CALIBRE",
   "experimental": true,
@@ -153,8 +153,8 @@
     "distance_autostart": 14,
     "position_autostart_relative": 14,
     "ligne_autostart": 14,
-    "forme_geny_meme_depart": 8,
-    "sorties_geny_meme_depart": 8,
+    "forme_geny_meme_depart": 7,
+    "sorties_geny_meme_depart": 7,
     "recul_depart_m": 0,
     "est_crack": 14,
     "est_haut_potentiel": 14,
@@ -174,13 +174,13 @@
     "confrontations_gagnees_pct": 0,
     "avis_pmu_editorial_top3": 14,
     "avis_pmu_score_texte": 7,
-    "avis_geny_favori": 0,
-    "avis_geny_opposant": 0,
-    "avis_geny_outsider": 0,
-    "avis_geny_delaisse": 0,
-    "avis_geny_aptitude_parcours": 0,
-    "avis_geny_risque_faute": 0,
-    "avis_geny_preparation": 0,
+    "avis_geny_favori": 6,
+    "avis_geny_opposant": 6,
+    "avis_geny_outsider": 6,
+    "avis_geny_delaisse": 6,
+    "avis_geny_aptitude_parcours": 6,
+    "avis_geny_risque_faute": 6,
+    "avis_geny_preparation": 6,
     "zeturf_commentaire_parcours": 0,
     "zeturf_commentaire_faute": 0,
     "zeturf_commentaire_engagement": 0,
@@ -205,7 +205,7 @@
       }
     },
     "Geny": {
-      "partants_renseignes": 0,
+      "partants_renseignes": 6,
       "observations_apprentissage": {
         "avis_geny_favori": 1369,
         "avis_geny_opposant": 1369,
@@ -278,7 +278,7 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
@@ -376,6 +376,13 @@
         "rang_gains_lot": 8,
         "avis_pmu_editorial_top3": 0,
         "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "duo_sorties": 4,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.5,
@@ -409,7 +416,7 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
@@ -424,11 +431,29 @@
       "driver_pmu_libelle": "D. BROHIER",
       "score_direct_pmu": 9.08,
       "confrontations_geny_candidat": {
-        "all_24m": {
-          "rencontres": 1,
-          "devances": 1,
+        "all": {
+          "rencontres": 2,
+          "devances": 0,
           "adversaires_distincts": 1,
-          "taux_lisse": 0.6666666666666666
+          "taux_lisse": 0.25
+        },
+        "near": {
+          "rencontres": 1,
+          "devances": 0,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.3333333333333333
+        },
+        "all_24m": {
+          "rencontres": 4,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.5
+        },
+        "near_24m": {
+          "rencontres": 1,
+          "devances": 0,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.3333333333333333
         }
       },
       "features": {
@@ -514,7 +539,7 @@
         "avis_pmu_editorial_top3": 0,
         "chrono_record_sec_km": 71.7,
         "chrono_record_nb_sorties": 1,
-        "chrono_record_age_jours": 401,
+        "chrono_record_age_jours": 402,
         "age_relatif_lot": 0.0
       }
     },
@@ -535,7 +560,7 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
@@ -677,7 +702,7 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
@@ -792,7 +817,7 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
@@ -915,7 +940,7 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
@@ -1057,7 +1082,7 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
@@ -1175,32 +1200,58 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
       "historique_complet": true,
       "methode_liaison": "ID_PMU_VERIFIE",
-      "source_historique": "https://www.geny.com/cheval/2786829-katinka-coton/course/1699037",
-      "historique_extrait_utc": "2026-11-19T09:08:45.695147+00:00",
+      "source_historique": "https://www.geny.com/cheval/2786829-katinka-coton",
+      "historique_extrait_utc": "2027-01-01T20:23:11.376471+00:00",
       "intervenants_pmu": {
         "driver_score": "PPHPLOQUIN",
         "entraineur_score": "GLESSIEU"
       },
       "driver_pmu_libelle": "P.PH. PLOQUIN",
       "score_direct_pmu": 3.24,
+      "confrontations_geny_candidat": {
+        "all": {
+          "rencontres": 3,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.6
+        },
+        "near": {
+          "rencontres": 1,
+          "devances": 1,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.6666666666666666
+        },
+        "all_24m": {
+          "rencontres": 5,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.42857142857142855
+        },
+        "near_24m": {
+          "rencontres": 2,
+          "devances": 1,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.5
+        }
+      },
       "features": {
         "courses_30j": 0,
-        "courses_60j": 1,
-        "courses_120j": 5,
+        "courses_60j": 2,
+        "courses_120j": 6,
         "podiums_30j": null,
-        "podiums_120j": 0.4,
+        "podiums_120j": 0.33333,
         "victoires_120j": 1,
         "disqualifications_120j": 2,
-        "score_forme": 1.7,
+        "score_forme": 1.58333,
         "forme_30j": null,
-        "forme_ancien": 1.7,
-        "jours_repos": 56,
+        "forme_ancien": 1.58333,
+        "jours_repos": 44,
         "distance_m": 2100.0,
         "discipline_montee": 0,
         "forme_geny_comparable": 3.5,
@@ -1209,7 +1260,7 @@
         "taux_podium_distance": 0.33333,
         "nb_partants": 14.0,
         "sorties_geny_comparables_120j": 1,
-        "carriere_sorties": 49,
+        "carriere_sorties": 50,
         "carriere_victoires": 5,
         "carriere_podiums": 15,
         "avis_experts_score": null,
@@ -1241,10 +1292,10 @@
         "position_autostart_relative": 0.7777777777777778,
         "geny_forme_autostart": 2.25,
         "geny_forme_niveau": 2.25,
-        "forme_ferrure_neutre": 1.8332,
-        "ferrures_historiques_comparees": 13,
-        "forme_ferrure_moderee": 1.8663,
-        "forme_ferrure_actuelle": 1.8919,
+        "forme_ferrure_neutre": 1.7794,
+        "ferrures_historiques_comparees": 14,
+        "forme_ferrure_moderee": 1.8156,
+        "forme_ferrure_actuelle": 1.8439,
         "disqualifications_120j_documentees": 2,
         "aptitude_hippodrome_normalisee": 0.5,
         "autostart_pmu_atteste": 1,
@@ -1270,9 +1321,21 @@
         "effectif_partants_releve": 14,
         "rang_gains_lot": 5,
         "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.0,
+        "chrono_record_sec_km": 71.3,
+        "chrono_record_nb_sorties": 1,
+        "chrono_record_age_jours": 328,
+        "chrono_parcours_recent_sec_km": 71.3,
+        "chrono_parcours_recent_nb_sorties": 1,
         "age_relatif_lot": 0.0
       }
     },
@@ -1293,7 +1356,7 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
@@ -1309,16 +1372,16 @@
       "score_direct_pmu": 5.58,
       "confrontations_geny_candidat": {
         "all": {
-          "rencontres": 1,
-          "devances": 1,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.6666666666666666
+          "rencontres": 2,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.75
         },
         "all_24m": {
-          "rencontres": 1,
-          "devances": 1,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.6666666666666666
+          "rencontres": 2,
+          "devances": 2,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.75
         }
       },
       "features": {
@@ -1405,7 +1468,7 @@
         "avis_pmu_score_texte": 0.0,
         "chrono_record_sec_km": 71.7,
         "chrono_record_nb_sorties": 2,
-        "chrono_record_age_jours": 387,
+        "chrono_record_age_jours": 388,
         "age_relatif_lot": 0.0
       }
     },
@@ -1426,7 +1489,7 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
@@ -1524,6 +1587,13 @@
         "effectif_partants_releve": 14,
         "rang_gains_lot": 10,
         "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 0.0,
@@ -1547,20 +1617,40 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2767486-kotkita-girl",
-      "historique_extrait_utc": "2026-11-28T19:07:55.516082+00:00",
+      "historique_extrait_utc": "2027-01-01T20:22:47.041629+00:00",
       "intervenants_pmu": {
         "driver_score": "ABOURGOINTIMBERT",
         "entraineur_score": "YDREUX"
       },
       "driver_pmu_libelle": "A. BOURGOIN-TIMBERT",
       "score_direct_pmu": 3.08,
+      "confrontations_geny_candidat": {
+        "all": {
+          "rencontres": 3,
+          "devances": 1,
+          "adversaires_distincts": 3,
+          "taux_lisse": 0.4
+        },
+        "all_24m": {
+          "rencontres": 4,
+          "devances": 2,
+          "adversaires_distincts": 3,
+          "taux_lisse": 0.5
+        },
+        "near_24m": {
+          "rencontres": 1,
+          "devances": 1,
+          "adversaires_distincts": 1,
+          "taux_lisse": 0.6666666666666666
+        }
+      },
       "features": {
         "courses_30j": 1,
         "courses_60j": 3,
@@ -1619,14 +1709,12 @@
         "geny_forme_autostart": 1.75,
         "geny_chrono_parcours": 72.55,
         "geny_forme_niveau": 0.0,
-        "forme_geny_meme_depart": 2.5426,
-        "sorties_geny_meme_depart": 1,
         "forme_ferrure_neutre": 1.5158,
-        "ferrures_historiques_comparees": 7,
-        "forme_ferrure_moderee": 1.5496,
-        "forme_ferrure_actuelle": 1.5733,
+        "ferrures_historiques_comparees": 8,
+        "forme_ferrure_moderee": 1.5397,
+        "forme_ferrure_actuelle": 1.5581,
         "disqualifications_120j_documentees": 1,
-        "aptitude_hippodrome_normalisee": 0.375,
+        "aptitude_hippodrome_normalisee": 0.3333333333333333,
         "autostart_pmu_atteste": 1,
         "position_auto_pmu_attestee": 11,
         "ligne_auto_pmu_attestee": 2,
@@ -1651,6 +1739,13 @@
         "rang_gains_lot": 14,
         "avis_pmu_editorial_top3": 0,
         "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 1,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "duo_sorties": 1,
         "duo_victoires_pct": 0.0,
         "duo_podiums_pct": 0.0,
@@ -1662,6 +1757,13 @@
         "tandem_c_podiums_pct": 0.0,
         "tandem_c_leader_victoires": 0,
         "tandem_c_leader_podiums": 0,
+        "tandem_c_forme_sorties_120j": 5,
+        "tandem_c_forme_podiums_120j": 0.2,
+        "chrono_record_sec_km": 70.8,
+        "chrono_record_nb_sorties": 3,
+        "chrono_record_age_jours": 36,
+        "chrono_parcours_recent_sec_km": 70.8,
+        "chrono_parcours_recent_nb_sorties": 1,
         "age_relatif_lot": 0.0
       }
     },
@@ -1682,7 +1784,7 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
@@ -1780,6 +1882,13 @@
         "rang_gains_lot": 12,
         "avis_pmu_editorial_top3": 0,
         "avis_pmu_score_texte": 0.0,
+        "avis_geny_favori": 1,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 0,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "parcours_sorties": 1,
         "parcours_victoires_pct": 0.0,
         "parcours_podiums_pct": 1.0,
@@ -1803,7 +1912,7 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
@@ -1933,14 +2042,14 @@
         "classe_pmu": "QUALIFIE",
         "parcours_pmu": "QUALIFIE",
         "surface_pmu": "NON_COLLECTE",
-        "corde_pmu": "NON_COLLECTE",
+        "corde_pmu": "QUALIFIE",
         "categorie_pmu": "QUALIFIE"
       },
       "historique_ok": true,
       "historique_complet": true,
       "methode_liaison": "NOM_EXACT_UNIQUE",
       "source_historique": "https://www.geny.com/cheval/2744322-kelowa-stardust",
-      "historique_extrait_utc": "2026-12-24T13:50:00.723308+00:00",
+      "historique_extrait_utc": "2027-01-01T20:22:22.591209+00:00",
       "intervenants_pmu": {
         "driver_score": "JFSENET",
         "entraineur_score": "JFSENET"
@@ -1949,16 +2058,16 @@
       "score_direct_pmu": 5.22,
       "confrontations_geny_candidat": {
         "all": {
-          "rencontres": 1,
-          "devances": 0,
-          "adversaires_distincts": 1,
-          "taux_lisse": 0.3333333333333333
+          "rencontres": 2,
+          "devances": 1,
+          "adversaires_distincts": 2,
+          "taux_lisse": 0.5
         },
         "all_24m": {
-          "rencontres": 2,
-          "devances": 0,
-          "adversaires_distincts": 2,
-          "taux_lisse": 0.25
+          "rencontres": 3,
+          "devances": 1,
+          "adversaires_distincts": 3,
+          "taux_lisse": 0.4
         }
       },
       "features": {
@@ -2016,11 +2125,11 @@
         "tandem_podium_lisse": 0.15873015873015872,
         "tandem_courses": 1,
         "forme_ferrure_neutre": 1.642,
-        "ferrures_historiques_comparees": 16,
-        "forme_ferrure_moderee": 1.6925,
-        "forme_ferrure_actuelle": 1.7339,
+        "ferrures_historiques_comparees": 17,
+        "forme_ferrure_moderee": 1.6911,
+        "forme_ferrure_actuelle": 1.7313,
         "disqualifications_120j_documentees": 0,
-        "aptitude_hippodrome_normalisee": 0.5,
+        "aptitude_hippodrome_normalisee": 0.3333333333333333,
         "autostart_pmu_atteste": 1,
         "position_auto_pmu_attestee": 14,
         "ligne_auto_pmu_attestee": 2,
@@ -2044,6 +2153,13 @@
         "effectif_partants_releve": 14,
         "rang_gains_lot": 13,
         "avis_pmu_editorial_top3": 0,
+        "avis_geny_favori": 0,
+        "avis_geny_opposant": 0,
+        "avis_geny_outsider": 1,
+        "avis_geny_delaisse": 0,
+        "avis_geny_aptitude_parcours": 0,
+        "avis_geny_risque_faute": 0,
+        "avis_geny_preparation": 0,
         "age_relatif_lot": 0.0
       }
     }
@@ -2055,7 +2171,7 @@
     "version": "record-parcours-departage-v1",
     "comparaison_disponible": false,
     "effectif": 14,
-    "partants_documentes": 2,
+    "partants_documentes": 4,
     "scores_modifies": 0,
     "bonus_max": 0.015
   },
@@ -2076,7 +2192,7 @@
       "numero": 1,
       "nom": "KISS ME DE MADKER",
       "cheval_id": "2780627",
-      "score_non_calibre": 0.35173
+      "score_non_calibre": 0.3573
     }
   ],
   "classement_complet": [
@@ -2096,7 +2212,7 @@
       "numero": 1,
       "nom": "KISS ME DE MADKER",
       "cheval_id": "2780627",
-      "score_non_calibre": 0.35173
+      "score_non_calibre": 0.3573
     },
     {
       "numero": 2,
@@ -2111,6 +2227,12 @@
       "score_non_calibre": 0.27085
     },
     {
+      "numero": 12,
+      "nom": "KATELINE DE BRY",
+      "cheval_id": "2752668",
+      "score_non_calibre": 0.23542
+    },
+    {
       "numero": 4,
       "nom": "KELLISIA GIRL",
       "cheval_id": "2773992",
@@ -2120,13 +2242,7 @@
       "numero": 10,
       "nom": "KATYLAND",
       "cheval_id": "2783455",
-      "score_non_calibre": 0.21482
-    },
-    {
-      "numero": 12,
-      "nom": "KATELINE DE BRY",
-      "cheval_id": "2752668",
-      "score_non_calibre": 0.20409
+      "score_non_calibre": 0.20936
     },
     {
       "numero": 6,
@@ -2141,28 +2257,28 @@
       "score_non_calibre": 0.17144
     },
     {
-      "numero": 14,
-      "nom": "KELOWA STARDUST",
-      "cheval_id": "2744322",
-      "score_non_calibre": 0.16128
+      "numero": 11,
+      "nom": "KOTKITA GIRL",
+      "cheval_id": "2767486",
+      "score_non_calibre": 0.16274
     },
     {
       "numero": 8,
       "nom": "KATINKA COTON",
       "cheval_id": "2786829",
-      "score_non_calibre": 0.15334
-    },
-    {
-      "numero": 11,
-      "nom": "KOTKITA GIRL",
-      "cheval_id": "2767486",
-      "score_non_calibre": 0.12911
+      "score_non_calibre": 0.1425
     },
     {
       "numero": 13,
       "nom": "KAMTCHATKA",
       "cheval_id": "2779684",
       "score_non_calibre": 0.10878
+    },
+    {
+      "numero": 14,
+      "nom": "KELOWA STARDUST",
+      "cheval_id": "2744322",
+      "score_non_calibre": 0.10309
     }
   ],
   "note": "Score de classement non calibre; departage chrono trace; cotes exclues."
