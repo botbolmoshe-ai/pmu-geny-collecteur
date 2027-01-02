@@ -164,24 +164,24 @@
   },
   "alertes": [],
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2027-01-02T12:03:01.475981+00:00",
+  "dernier_controle_pmu": "2027-01-02T12:46:34.681513+00:00",
   "diagnostic_pmu": {
     "date": "2027-01-04",
-    "horodatage_utc": "2027-01-02T12:03:01.475981+00:00",
+    "horodatage_utc": "2027-01-02T12:46:34.681513+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 8,
-    "reunions_recues": 4,
-    "reunions_francaises": 2,
+    "reunions_recues": 5,
+    "reunions_francaises": 3,
     "reunions_pays_inconnu": 0,
     "reunions_etrangeres": 2,
-    "courses_recues": 27,
+    "courses_recues": 34,
     "exclusions": {
       "pays_etranger": 2,
-      "metier_hors_trot": 7
+      "metier_hors_trot": 14
     },
     "pays_observes": {
-      "FRA": 2,
+      "FRA": 3,
       "MAR": 1,
       "ARG": 1
     },
@@ -238,6 +238,38 @@
           "parisEvenement",
           "pays",
           "prochaineCourse",
+          "specialites",
+          "statut",
+          "timezoneOffset"
+        ],
+        "champs_hippodrome": [
+          "code",
+          "libelleCourt",
+          "libelleLong"
+        ]
+      },
+      {
+        "pays": "FRA",
+        "champs_reunion": [
+          "audience",
+          "cached",
+          "cagnottes",
+          "courses",
+          "dateReunion",
+          "derniereReunion",
+          "disciplinesMere",
+          "hippodrome",
+          "meteo",
+          "nature",
+          "numExterne",
+          "numOfficiel",
+          "numOfficielReunionPrecedente",
+          "numOfficielReunionSuivante",
+          "offresInternet",
+          "parisEvenement",
+          "pays",
+          "prochaineCourse",
+          "regionHippique",
           "specialites",
           "statut",
           "timezoneOffset"
@@ -479,6 +511,83 @@
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "hippodrome_normalise": "cagnes mer",
         "nombre_partants": 9
+      },
+      {
+        "code": "R4C1",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 12500,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "hippodrome_normalise": "lyon la soie",
+        "nombre_partants": 12
+      },
+      {
+        "code": "R4C2",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 17300,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "hippodrome_normalise": "lyon la soie",
+        "nombre_partants": 14
+      },
+      {
+        "code": "R4C3",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 19200,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "hippodrome_normalise": "lyon la soie",
+        "nombre_partants": 10
+      },
+      {
+        "code": "R4C4",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 15400,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "hippodrome_normalise": "lyon la soie",
+        "nombre_partants": 14
+      },
+      {
+        "code": "R4C5",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 19200,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "hippodrome_normalise": "lyon la soie",
+        "nombre_partants": 12
+      },
+      {
+        "code": "R4C6",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 11500,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "hippodrome_normalise": "lyon la soie",
+        "nombre_partants": 8
+      },
+      {
+        "code": "R4C7",
+        "niveau": "EXCLU",
+        "motif": "HORS_TROT",
+        "discipline": "AUTRE",
+        "allocation_eur": 16300,
+        "groupe": false,
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "hippodrome_normalise": "lyon la soie",
+        "nombre_partants": 14
       }
     ],
     "hippodromes_a_verifier": [],
@@ -775,6 +884,69 @@
         "date": "2027-01-04",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2027-01-04T15:22:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R4C1",
+        "date": "2027-01-04",
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "depart": "2027-01-04T15:57:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R4C2",
+        "date": "2027-01-04",
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "depart": "2027-01-04T16:32:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R4C3",
+        "date": "2027-01-04",
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "depart": "2027-01-04T17:07:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R4C4",
+        "date": "2027-01-04",
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "depart": "2027-01-04T17:42:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R4C5",
+        "date": "2027-01-04",
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "depart": "2027-01-04T18:15:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R4C6",
+        "date": "2027-01-04",
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "depart": "2027-01-04T18:45:00+01:00",
+        "statut_pmu": "PROGRAMMEE",
+        "top3_attendu": false,
+        "podium_definitif_pmu": []
+      },
+      {
+        "code": "R4C7",
+        "date": "2027-01-04",
+        "hippodrome": "HIPPODROME DE LYON LA SOIE",
+        "depart": "2027-01-04T19:15:00+01:00",
         "statut_pmu": "PROGRAMMEE",
         "top3_attendu": false,
         "podium_definitif_pmu": []
