@@ -1,19 +1,20 @@
 {
   "date": "2027-01-04",
-  "horodatage_utc": "2027-01-02T11:16:02.433993+00:00",
+  "horodatage_utc": "2027-01-02T12:03:01.475981+00:00",
   "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/04012027",
   "statut": "COURSES_DISPONIBLES",
   "courses_retenues": 8,
-  "reunions_recues": 3,
-  "reunions_francaises": 1,
+  "reunions_recues": 4,
+  "reunions_francaises": 2,
   "reunions_pays_inconnu": 0,
   "reunions_etrangeres": 2,
-  "courses_recues": 20,
+  "courses_recues": 27,
   "exclusions": {
-    "pays_etranger": 2
+    "pays_etranger": 2,
+    "metier_hors_trot": 7
   },
   "pays_observes": {
-    "FRA": 1,
+    "FRA": 2,
     "MAR": 1,
     "ARG": 1
   },
@@ -70,6 +71,38 @@
         "parisEvenement",
         "pays",
         "prochaineCourse",
+        "specialites",
+        "statut",
+        "timezoneOffset"
+      ],
+      "champs_hippodrome": [
+        "code",
+        "libelleCourt",
+        "libelleLong"
+      ]
+    },
+    {
+      "pays": "FRA",
+      "champs_reunion": [
+        "audience",
+        "cached",
+        "cagnottes",
+        "courses",
+        "dateReunion",
+        "derniereReunion",
+        "disciplinesMere",
+        "hippodrome",
+        "meteo",
+        "nature",
+        "numExterne",
+        "numOfficiel",
+        "numOfficielReunionPrecedente",
+        "numOfficielReunionSuivante",
+        "offresInternet",
+        "parisEvenement",
+        "pays",
+        "prochaineCourse",
+        "regionHippique",
         "specialites",
         "statut",
         "timezoneOffset"
@@ -202,6 +235,83 @@
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "hippodrome_normalise": "vincennes",
       "nombre_partants": 18
+    },
+    {
+      "code": "R3C1",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 19000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 7
+    },
+    {
+      "code": "R3C2",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 19000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 6
+    },
+    {
+      "code": "R3C3",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 32000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 5
+    },
+    {
+      "code": "R3C4",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 19000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 8
+    },
+    {
+      "code": "R3C5",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 37000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 8
+    },
+    {
+      "code": "R3C6",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 32000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 12
+    },
+    {
+      "code": "R3C7",
+      "niveau": "EXCLU",
+      "motif": "HORS_TROT",
+      "discipline": "AUTRE",
+      "allocation_eur": 34000,
+      "groupe": false,
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "hippodrome_normalise": "cagnes mer",
+      "nombre_partants": 9
     }
   ],
   "hippodromes_a_verifier": [],
@@ -438,6 +548,69 @@
         "montantPrix": 49000,
         "corde": "CORDE_GAUCHE"
       }
+    },
+    {
+      "code": "R3C1",
+      "date": "2027-01-04",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2027-01-04T11:48:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R3C2",
+      "date": "2027-01-04",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2027-01-04T12:20:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R3C3",
+      "date": "2027-01-04",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2027-01-04T12:52:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R3C4",
+      "date": "2027-01-04",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2027-01-04T13:27:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R3C5",
+      "date": "2027-01-04",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2027-01-04T14:12:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R3C6",
+      "date": "2027-01-04",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2027-01-04T14:47:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
+    },
+    {
+      "code": "R3C7",
+      "date": "2027-01-04",
+      "hippodrome": "HIPPODROME DE CAGNES/MER",
+      "depart": "2027-01-04T15:22:00+01:00",
+      "statut_pmu": "PROGRAMMEE",
+      "top3_attendu": false,
+      "podium_definitif_pmu": []
     }
   ],
   "courses_jalons": [
