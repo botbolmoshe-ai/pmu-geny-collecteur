@@ -1,19 +1,15 @@
 {
-  "controle_utc": "2027-01-02T17:32:09.556725+00:00",
+  "controle_utc": "2027-01-02T17:56:27.703750+00:00",
   "publication_reussie": true,
   "plan": {
-    "plan_utc": "2027-01-02T17:31:03.513482+00:00",
+    "plan_utc": "2027-01-02T17:54:24.613205+00:00",
     "date": "2027-01-02",
     "erreurs": [],
     "version_jalons": "H3_H2_QUOTIDIENS",
     "executer": true,
-    "mode": "PREPARATION_J1",
-    "date_preparation": null,
-    "preparation_j1": {
-      "date": "2027-01-03",
-      "creneau": "2027-01-02T18:30:00+01:00",
-      "controle_21h": false
-    },
+    "mode": "RAPPROCHEMENT",
+    "date_preparation": "2027-01-02",
+    "preparation_j1": null,
     "date_bilan": null,
     "global_du": false,
     "secours_pmu": true,
@@ -21,13 +17,36 @@
     "selection": [],
     "prochain_jalon_utc": null,
     "jalons_dus": [],
-    "rapprochements_dus": [],
-    "prochain_rapprochement_utc": "2027-01-02T17:54:00+00:00",
-    "prochain_besoin_utc": "2027-01-02T17:54:00+00:00"
+    "rapprochements_dus": [
+      {
+        "reunion": "2027-01-02_R1",
+        "date": "2027-01-02",
+        "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+        "echeance": "2027-01-02T17:54:00+00:00"
+      }
+    ],
+    "prochain_rapprochement_utc": "2027-01-03T17:05:00+00:00",
+    "prochain_besoin_utc": "2027-01-02T18:00:00+00:00"
   },
   "courses": [],
   "erreurs": [],
-  "rapprochements": [],
+  "rapprochements": [
+    {
+      "lecture_confirmee": true,
+      "reunion": "2027-01-02_R1",
+      "echeance": "2027-01-02T17:54:00+00:00",
+      "declenchement_utc": "2027-01-02T17:54:26.575113+00:00",
+      "statut": "COMPLET",
+      "arrivees_a_reprendre": [],
+      "publication_sheets_utc": "2027-01-02T17:56:27.557937+00:00",
+      "premiere_lecture_sheets_utc": "2027-01-02T17:56:27.557937+00:00",
+      "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
+      "fin_utc": "2027-01-02T17:54:38.801106+00:00",
+      "dernier_demarrage_utc": "2027-01-02T17:54:26.575113+00:00",
+      "retard_declenchement_secondes": 26.575113,
+      "prochaine_reprise_utc": null
+    }
+  ],
   "jalons_quotidiens": {
     "date": "2027-01-02",
     "version_jalons": "H3_H2_QUOTIDIENS",
@@ -128,6 +147,5 @@
     },
     "reference_utc": "2027-01-02T12:23:00+00:00"
   },
-  "ipr_jalons_figes": {},
   "ipr_controle": "INDISPONIBLE"
 }
