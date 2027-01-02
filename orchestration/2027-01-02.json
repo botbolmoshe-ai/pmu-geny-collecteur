@@ -155,7 +155,7 @@
       "identifiant_geny": null,
       "etat": "GENY_NON_ASSOCIE",
       "tentative_anticipation_utc": "2027-01-01T18:47:20.531030+00:00",
-      "depart": "2027-01-02T17:03:00+01:00",
+      "depart": "2027-01-02T17:08:00+01:00",
       "nom": "PRIX DE CHATEAUPONSAC",
       "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
       "nombre_declares": 14,
@@ -173,7 +173,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C8": {
@@ -198,7 +198,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     },
     "R1C9": {
@@ -223,7 +223,7 @@
       "statut_cotes": "COTES_RELEVEES",
       "statut_top3_cotes": "CALCULE_COMPLET",
       "historique_geny": "FILE_INCREMENTALE_INDEPENDANTE",
-      "motif_attente_geny": "QUOTA_DECOUVERTE_ATTEINT",
+      "motif_attente_geny": "COOLDOWN_GENY",
       "statut_snapshot_ml": "DEJA_CAPTURE"
     }
   },
@@ -242,7 +242,7 @@
   ],
   "diagnostic_pmu": {
     "date": "2027-01-02",
-    "horodatage_utc": "2027-01-02T15:01:30.852977+00:00",
+    "horodatage_utc": "2027-01-02T15:45:58.023190+00:00",
     "source_url": "https://online.turfinfo.api.pmu.fr/rest/client/1/programme/02012027",
     "statut": "COURSES_DISPONIBLES",
     "courses_retenues": 9,
@@ -913,9 +913,13 @@
         "date": "2027-01-02",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "depart": "2027-01-02T15:54:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": true,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          12,
+          4,
+          14
+        ],
         "priorite_metier": "P1",
         "motif_selection": "VINCENNES",
         "allocation_eur": 53000,
@@ -941,8 +945,8 @@
         "code": "R1C6",
         "date": "2027-01-02",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-        "depart": "2027-01-02T16:27:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2027-01-02T16:31:00+01:00",
+        "statut_pmu": "ARRIVEE_PROVISOIRE_AVEC_PHOTO",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
         "priorite_metier": "P1",
@@ -970,7 +974,7 @@
         "code": "R1C7",
         "date": "2027-01-02",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
-        "depart": "2027-01-02T17:03:00+01:00",
+        "depart": "2027-01-02T17:08:00+01:00",
         "statut_pmu": "PROGRAMMEE",
         "top3_attendu": true,
         "podium_definitif_pmu": [],
@@ -1335,16 +1339,20 @@
         "date": "2027-01-02",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
         "depart": "2027-01-02T16:12:00+01:00",
-        "statut_pmu": "ROUGE_AUX_PARTANTS",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": []
+        "podium_definitif_pmu": [
+          13,
+          2,
+          4
+        ]
       },
       {
         "code": "R4C3",
         "date": "2027-01-02",
         "hippodrome": "HIPPODROME DE DEAUVILLE",
-        "depart": "2027-01-02T16:45:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2027-01-02T16:51:00+01:00",
+        "statut_pmu": "CHEVAUX_ENTRENT_EN_PISTE",
         "top3_attendu": false,
         "podium_definitif_pmu": []
       },
@@ -1563,9 +1571,13 @@
         "date": "2027-01-02",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2027-01-02T16:02:00+01:00",
-        "statut_pmu": "DEPART_DANS_TROIS_MINUTES",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "top3_attendu": false,
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          7,
+          6,
+          10
+        ],
         "priorite_metier": null,
         "motif_selection": "HORS_PERIMETRE_VINCENNES_40K",
         "allocation_eur": 16500,
@@ -1592,7 +1604,7 @@
         "date": "2027-01-02",
         "hippodrome": "HIPPODROME DE CAGNES/MER",
         "depart": "2027-01-02T16:30:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "statut_pmu": "ARRIVEE_PROVISOIRE",
         "top3_attendu": false,
         "podium_definitif_pmu": [],
         "priorite_metier": null,
@@ -1760,13 +1772,17 @@
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE TENCE",
         "depart": "2027-01-02T15:54:00+01:00",
-        "statut_pmu": "ARRIVEE_PROVISOIRE_NON_VALIDEE",
+        "statut_pmu": "ARRIVEE_DEFINITIVE_COMPLETE",
         "nombre_declares": 15,
         "num_reunion": 1,
         "num_course": 5,
         "distance_m": 2700,
         "discipline": "TROT_ATTELE",
-        "podium_definitif_pmu": [],
+        "podium_definitif_pmu": [
+          12,
+          4,
+          14
+        ],
         "parametres_pmu": {
           "distance": 2700,
           "discipline": "ATTELE",
@@ -1788,8 +1804,8 @@
         "code": "R1C6",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX YVONNICK BODIN",
-        "depart": "2027-01-02T16:27:00+01:00",
-        "statut_pmu": "PROGRAMMEE",
+        "depart": "2027-01-02T16:31:00+01:00",
+        "statut_pmu": "ARRIVEE_PROVISOIRE_AVEC_PHOTO",
         "nombre_declares": 14,
         "num_reunion": 1,
         "num_course": 6,
@@ -1817,7 +1833,7 @@
         "code": "R1C7",
         "hippodrome": "HIPPODROME DE PARIS-VINCENNES",
         "nom": "PRIX DE CHATEAUPONSAC",
-        "depart": "2027-01-02T17:03:00+01:00",
+        "depart": "2027-01-02T17:08:00+01:00",
         "statut_pmu": "PROGRAMMEE",
         "nombre_declares": 14,
         "num_reunion": 1,
@@ -1909,5 +1925,5 @@
   },
   "fiches_geny_budget_consommees": 0,
   "source_programme": "PMU_API",
-  "dernier_controle_pmu": "2027-01-02T15:01:30.852977+00:00"
+  "dernier_controle_pmu": "2027-01-02T15:45:58.023190+00:00"
 }
